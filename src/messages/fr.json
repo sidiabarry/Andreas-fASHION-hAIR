@@ -1125,7 +1125,12 @@
     "consultShort": "Un doute sur la couleur ou la quantité ?",
     "consultShortHair": "Des questions sur la couleur ou l'ajustement ?",
     "benefitsFull": "Ce que cela vous apporte",
-    "specsTitle": "Caractéristiques"
+    "specsTitle": "Caractéristiques",
+    "rulerChin": "Menton",
+    "rulerShoulder": "Épaule",
+    "rulerCollar": "Clavicule",
+    "rulerChest": "Poitrine",
+    "rulerWaist": "Taille"
   },
   "cat": {
     "toolsLabel": "Adapter l’affichage",
@@ -1237,8 +1242,11 @@
       "requestCta": "Demander cette technique",
       "otherColors": "Aussi dans d'autres couleurs sur demande",
       "film": "Film",
-      "diagram": "Schéma : comment {name} se fixe sur vos propres cheveux",
-      "onRequestBadge": "Sur demande"
+      "diagram": "Illustration : comment {name} se fixe sur vos propres cheveux, avec un gros plan de la fixation",
+      "onRequestBadge": "Sur demande",
+      "legendOwn": "Vos cheveux",
+      "legendExt": "Extension",
+      "legendFix": "Fixation"
     },
     "methods": {
       "clip": {

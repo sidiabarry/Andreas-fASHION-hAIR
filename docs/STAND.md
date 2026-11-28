@@ -3,6 +3,17 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 28.11.2026 (Illustrationen neu gezeichnet)
+
+- **Technik-Illustrationen (7 Methoden)** ersetzen die alten Strich-Skizzen. Sie zeigen den Hinterkopf einer Frisierpuppe mit fallendem, glänzendem Haar. Ein Guckloch zeigt die Befestigung unter dem Deckhaar, die Lupe zeigt sie vergrößert: Clip mit Kamm, Mikroringe mit Naht, Butterfly-Flügel, Klebestreifen-Sandwich, Invisible Tape, Keratin-Bonding.
+  - Farbcode: dunkel = eigenes Haar, Honiggold = Extension, Metall = Befestigung. Farbschlüssel unter großen Darstellungen (`ext.labels.legend*`).
+  - Statische SVG-Dateien in `public/assets/illustrations/technik-<id>.svg` (groß) und `-detail.svg` (nur Lupe, für Menü, Leiste, Tabelle, Finder), je ca. 15 KB bzw. 5 KB komprimiert.
+  - Erzeugt mit `node scripts/illustrationen/technik.mjs` (fester Zufalls-Startwert, reproduzierbar).
+- **„Wie fällt das Haar bei mir?“** neu: Figur in Vorderansicht. Das Haar fällt über die Schultern, in der gemessenen Farbe des Stücks (`swatch`). Skala Kinn/Schulter/Schlüsselbein/Brust/Taille, aktuelle Zone in Gold. Logik der Zonen unverändert.
+- **Scheitel** neu: Kopf von oben mit Nase und Ohren zur Orientierung, gekämmte Strähnen in Produktfarbe. Links/Mitte/Rechts blenden weich über, bei reduzierter Bewegung ohne Übergang.
+- **Gewicht** mit Symbolen und Skala.
+- Gemeinsame Zeichen-Bausteine: `src/components/pdp/hairDraw.ts`.
+
 ## Stand 28.11.2026 (Produktseite in drei Ebenen)
 
 Auftrag: Produktseiten waren zu lang, die Entscheidung soll schneller fallen, ohne Information zu verlieren.

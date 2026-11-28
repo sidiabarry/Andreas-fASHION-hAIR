@@ -116,7 +116,7 @@
 .xe-ch__detail { position: absolute; right: 0; bottom: 0; z-index: 2; width: 44%; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; border: 6px solid var(--af-bg); border-radius: 20px; background: #fff; box-shadow: var(--af-shadow); }
 .xe-ch__detail img { object-fit: cover; }
 .xe-ch[data-flip] .xe-ch__detail { right: auto; left: 0; }
-.xe-ch__diagram { position: absolute; top: 7%; right: 0; z-index: 3; width: 42%; margin: 0; padding: 10px 12px 6px; border: 1px solid var(--af-line); border-radius: 18px; background: color-mix(in srgb, var(--af-raise) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--af-shadow-s); }
+.xe-ch__diagram { position: absolute; top: 4%; right: 0; z-index: 3; width: 60%; margin: 0; padding: 10px 12px 6px; border: 1px solid var(--af-line); border-radius: 18px; background: color-mix(in srgb, var(--af-raise) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--af-shadow-s); }
 .xe-ch[data-flip] .xe-ch__diagram { right: auto; left: 0; }
 .xe-ch__count { margin: 0; font-family: var(--af-mono); font-size: 0.74rem; letter-spacing: 0.16em; color: var(--af-gold); }
 .xe-ch__name { margin: 10px 0 12px; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.02; letter-spacing: -0.042em; font-weight: 600; text-wrap: balance; }
@@ -208,7 +208,7 @@
   .xe-hero__tile { width: 38%; }
   .xe-ch__main { width: 86%; }
   .xe-ch__detail { width: 48%; border-width: 4px; }
-  .xe-ch__diagram { width: 54%; }
+  .xe-ch__diagram { width: 76%; top: 2%; }
   .xe-ch__facts { grid-template-columns: 1fr; }
   .xe-ch__lists { grid-template-columns: 1fr; }
   .xf__pick { grid-template-columns: 88px 1fr; gap: 14px; }
@@ -217,8 +217,9 @@
 
 /* ---------- Auf Anfrage (Techniken ohne Packung im Shop: Skizze statt Foto) ---------- */
 .xe-badge { display: inline-flex; align-items: center; margin-left: 12px; padding: 4px 10px; border: 1px solid var(--af-gold); border-radius: 999px; font-family: var(--af-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--af-gold); vertical-align: 1px; }
-.xe-ch__main[data-diagram] { display: grid; place-items: center; padding: 12%; background: linear-gradient(160deg, var(--af-raise), color-mix(in srgb, var(--af-cream) 70%, var(--af-raise))); }
+.xe-ch__main[data-diagram] { display: grid; place-items: center; align-content: center; padding: 9% 5% 6%; aspect-ratio: auto; background: linear-gradient(160deg, var(--af-raise), color-mix(in srgb, var(--af-cream) 70%, var(--af-raise))); }
 .xe-ch__main[data-diagram] .xd { width: 100%; }
+.xe-ch__main[data-diagram] img { transform: none; }
 .xe-ch__symbol--req { border: 1px solid var(--af-gold); color: var(--af-gold); }
 .xe-nav__img[data-diagram], .xe-table__img[data-diagram], .xf__img[data-diagram] { display: grid; place-items: center; padding: 3px; background: var(--af-raise); }
 .xe-table__req { display: block; margin-top: 1px; font-family: var(--af-mono); font-size: 0.56rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--af-gold); }

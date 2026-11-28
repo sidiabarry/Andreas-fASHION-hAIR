@@ -1125,7 +1125,12 @@
     "consultShort": "¿Dudas sobre el color o la cantidad?",
     "consultShortHair": "¿Preguntas sobre el color o el ajuste?",
     "benefitsFull": "Lo que significa para usted",
-    "specsTitle": "Características"
+    "specsTitle": "Características",
+    "rulerChin": "Barbilla",
+    "rulerShoulder": "Hombro",
+    "rulerCollar": "Clavícula",
+    "rulerChest": "Pecho",
+    "rulerWaist": "Cintura"
   },
   "cat": {
     "toolsLabel": "Ajustar la vista",
@@ -1237,8 +1242,11 @@
       "requestCta": "Consultar esta técnica",
       "otherColors": "También en otros colores bajo consulta",
       "film": "Vídeo",
-      "diagram": "Esquema: cómo se fija {name} en su propio cabello",
-      "onRequestBadge": "Bajo consulta"
+      "diagram": "Ilustración: cómo se fija {name} en su propio cabello, con un primer plano de la fijación",
+      "onRequestBadge": "Bajo consulta",
+      "legendOwn": "Su cabello",
+      "legendExt": "Extensión",
+      "legendFix": "Fijación"
     },
     "methods": {
       "clip": {

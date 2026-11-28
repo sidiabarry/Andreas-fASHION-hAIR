@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
-import { MethodDiagram } from "@/components/extensions/MethodDiagram";
+import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagram";
 import { OpenDetailsOnWide } from "@/components/pdp/OpenDetailsOnWide";
 import { company } from "@/config/company";
 import { deliveryParams } from "@/config/shipping";
@@ -98,6 +98,7 @@ export async function TechniqueSpotlight({ method, image, locale }: { method: Me
         ) : null}
         <figure className="pdp-tech__diagram">
           <MethodDiagram id={method} title={t("ext.labels.diagram", { name })} />
+          <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />
         </figure>
       </div>
       <div className="pdp-tech__copy">

@@ -210,7 +210,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
 
             <SpecChips extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />
             {hair ? <ColorRow isExtension={isExtension} locale={locale} product={product} text={text} /> : null}
-            {hair && !isExtension ? <MicroHelpers base={baseCm} clips={hasClips} lengthCm={lengthCm} /> : null}
+            {hair && !isExtension ? <MicroHelpers base={baseCm} clips={hasClips} colors={product.swatch ?? null} lengthCm={lengthCm} /> : null}
 
             {isSold ? (
               <p className="af-msg">{t("product.soldMsg")}</p>
@@ -291,7 +291,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
         <div className="af-wrap">
           {isExtension && method ? <TechniqueSpotlight image={techImage} locale={locale} method={method} /> : null}
           {isExtension ? <ColorsBand images={otherPacks} locale={locale} product={`${text.name}, ${text.subtitle}`} /> : null}
-          {hair && !isExtension ? <PartingCompass extraAlt="" extraImage={null} /> : null}
+          {hair && !isExtension ? <PartingCompass colors={product.swatch ?? null} extraAlt="" extraImage={null} /> : null}
           {product.netWeightGrams ? <WeightCompare grams={product.netWeightGrams} locale={locale} /> : null}
           {hair && !isExtension ? <CustomStrip product={`${text.name}, ${text.subtitle}`} /> : null}
           <RecentlyViewed exclude={product.slug} />

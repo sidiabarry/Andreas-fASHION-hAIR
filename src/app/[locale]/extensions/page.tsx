@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { JsonLd } from "@/components/JsonLd";
-import { MethodDiagram } from "@/components/extensions/MethodDiagram";
+import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagram";
 import { TechniqueFinder, type FinderMethod } from "@/components/extensions/TechniqueFinder";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
 import { CustomStrip } from "@/components/product/CustomStrip";
@@ -60,6 +60,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const minPrice = packs.length ? Math.min(...packs.map((p) => p.priceCents)) : null;
   const whatsapp = company.social.whatsapp;
   const m = (id: MethodId, key: string) => t(`ext.methods.${id}.${key}`);
+  const legend = <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />;
   const list = (id: MethodId, key: string) => t.raw(`ext.methods.${id}.${key}`) as string[];
   const packsHref = (id: MethodId) => `/${locale}/kollektion?kategorie=extensions&methode=${id}`;
 
@@ -198,7 +199,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 <li key={s.id}>
                   <a className="xe-nav__item" href={`#technik-${s.id}`}>
                     <span aria-hidden="true" className="xe-nav__img" data-diagram={s.image ? undefined : ""}>
-                      {s.image ? <Image alt="" height={120} sizes="56px" src={s.image} width={90} /> : <MethodDiagram id={s.id} title="" />}
+                      {s.image ? <Image alt="" height={120} sizes="56px" src={s.image} width={90} /> : <MethodDiagram id={s.id} title="" variant="detail" />}
                     </span>
                     <span className="xe-nav__txt">
                       <i>{String(i + 1).padStart(2, "0")}</i>
@@ -275,7 +276,14 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
               <div className="af-wrap xe-ch__grid">
                 <div className="xe-ch__media">
                   <figure className="xe-ch__main" data-diagram={s.image ? undefined : ""}>
-                    {s.image ? <Image alt={name} fill sizes="(max-width: 900px) 92vw, 46vw" src={s.image} /> : <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />}
+                    {s.image ? (
+                      <Image alt={name} fill sizes="(max-width: 900px) 92vw, 46vw" src={s.image} />
+                    ) : (
+                      <>
+                        <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
+                        {legend}
+                      </>
+                    )}
                     {s.film ? <AmbientVideo className="xe-ch__film" desktop={s.film.src} mobile={s.film.src} /> : null}
                     {s.onRequest ? <figcaption className="xe-ch__symbol xe-ch__symbol--req">{t("ext.labels.onRequestBadge")}</figcaption> : null}
                     {s.film ? <figcaption className="xe-ch__symbol">{t("ext.labels.film")}</figcaption> : null}
@@ -288,6 +296,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                   {s.image ? (
                     <figure className="xe-ch__diagram">
                       <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
+                      {legend}
                     </figure>
                   ) : null}
                 </div>
@@ -382,7 +391,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                     <th key={s.id} scope="col">
                       <a href={`#technik-${s.id}`}>
                         <span className="xe-table__img" data-diagram={s.image ? undefined : ""}>
-                          {s.image ? <Image alt="" height={96} sizes="48px" src={s.image} width={72} /> : <MethodDiagram id={s.id} title="" />}
+                          {s.image ? <Image alt="" height={96} sizes="48px" src={s.image} width={72} /> : <MethodDiagram id={s.id} title="" variant="detail" />}
                         </span>
                         {m(s.id, "name")}
                         {s.onRequest ? <small className="xe-table__req">{t("ext.labels.onRequestBadge")}</small> : null}

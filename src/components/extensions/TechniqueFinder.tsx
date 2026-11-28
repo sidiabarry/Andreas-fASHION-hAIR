@@ -58,7 +58,7 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
               return (
                 <li className="xf__pick" data-first={i === 0 || undefined} key={methodId}>
                   <div className="xf__img" data-diagram={m.image ? undefined : ""}>
-                    {m.image ? <Image alt="" height={400} sizes="(max-width: 760px) 40vw, 220px" src={m.image} width={300} /> : <MethodDiagram id={m.id} title="" />}
+                    {m.image ? <Image alt="" height={400} sizes="(max-width: 760px) 40vw, 220px" src={m.image} width={300} /> : <MethodDiagram id={m.id} title="" variant="detail" />}
                     {m.onRequest ? <span className="xf__symbol">{labels.onRequest}</span> : null}
                   </div>
                   <div className="xf__body">

@@ -136,7 +136,7 @@ export function Header({ methods = [] }: { methods?: NavMethod[] }) {
                         <li key={m.id}>
                           <Link className="af-mega__tile" href={{ hash: `technik-${m.id}`, pathname: "/extensions" }}>
                             <span className="af-mega__img" data-diagram={m.image ? undefined : ""}>
-                              {m.image ? <Image alt="" height={240} sizes="140px" src={m.image} width={180} /> : <MethodDiagram id={m.id} title="" />}
+                              {m.image ? <Image alt="" height={240} sizes="140px" src={m.image} width={180} /> : <MethodDiagram id={m.id} title="" variant="detail" />}
                               {m.onRequest ? <i className="af-mega__badge">{t("ext.labels.onRequestBadge")}</i> : null}
                             </span>
                             <b>{t(`ext.methods.${m.id}.name`)}</b>

@@ -1125,7 +1125,12 @@
     "consultShort": "Unsure about colour or quantity?",
     "consultShortHair": "Questions about colour or fit?",
     "benefitsFull": "What it means for you",
-    "specsTitle": "Specifications"
+    "specsTitle": "Specifications",
+    "rulerChin": "Chin",
+    "rulerShoulder": "Shoulder",
+    "rulerCollar": "Collarbone",
+    "rulerChest": "Chest",
+    "rulerWaist": "Waist"
   },
   "cat": {
     "toolsLabel": "Adjust the view",
@@ -1237,8 +1242,11 @@
       "requestCta": "Ask about this technique",
       "otherColors": "Also in other colours on request",
       "film": "Film",
-      "diagram": "Diagram: how {name} sits on your own hair",
-      "onRequestBadge": "On request"
+      "diagram": "Illustration: how {name} sits on your own hair, with a close-up of the attachment",
+      "onRequestBadge": "On request",
+      "legendOwn": "Your hair",
+      "legendExt": "Extension",
+      "legendFix": "Attachment"
     },
     "methods": {
       "clip": {

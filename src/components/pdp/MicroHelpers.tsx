@@ -12,12 +12,12 @@ import { SoftClipAudio } from "./SoftClipAudio";
  * Module 9, 10, 11 als ein Akkordeon: es ist immer höchstens ein Helfer offen (eine Bühne, ein Akteur).
  * Jeder Helfer erscheint nur, wenn die Daten dafür da sind.
  */
-export function MicroHelpers({ lengthCm, base, clips }: { lengthCm: number | null; base: { width: number; height: number } | null; clips: boolean }) {
+export function MicroHelpers({ lengthCm, base, clips, colors = null }: { lengthCm: number | null; base: { width: number; height: number } | null; clips: boolean; colors?: string[] | null }) {
   const t = useTranslations("pdp");
   const [open, setOpen] = useState<string | null>(null);
   type Item = { body: ReactNode; id: string; title: string };
   const items: Item[] = [];
-  if (lengthCm) items.push({ body: <HeightSimulator lengthCm={lengthCm} />, id: "height", title: t("heightTitle") });
+  if (lengthCm) items.push({ body: <HeightSimulator colors={colors} lengthCm={lengthCm} />, id: "height", title: t("heightTitle") });
   if (base) items.push({ body: <BasisScale heightCm={base.height} widthCm={base.width} />, id: "base", title: t("baseTitle") });
   if (clips) items.push({ body: <SoftClipAudio />, id: "clip", title: t("clipTitle") });
   if (!items.length) return null;

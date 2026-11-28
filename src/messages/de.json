@@ -1125,7 +1125,12 @@
     "consultShort": "Unsicher bei Farbe oder Menge?",
     "consultShortHair": "Fragen zu Farbe oder Passform?",
     "benefitsFull": "Was Sie davon haben",
-    "specsTitle": "Eigenschaften"
+    "specsTitle": "Eigenschaften",
+    "rulerChin": "Kinn",
+    "rulerShoulder": "Schulter",
+    "rulerCollar": "Schlüsselbein",
+    "rulerChest": "Brust",
+    "rulerWaist": "Taille"
   },
   "cat": {
     "toolsLabel": "Ansicht anpassen",
@@ -1237,8 +1242,11 @@
       "requestCta": "Diese Technik anfragen",
       "otherColors": "Auch in anderen Farben auf Anfrage",
       "film": "Film",
-      "diagram": "Schema: So sitzt {name} am eigenen Haar",
-      "onRequestBadge": "Auf Anfrage"
+      "diagram": "Illustration: So sitzt {name} am eigenen Haar, mit Lupe auf die Befestigung",
+      "onRequestBadge": "Auf Anfrage",
+      "legendOwn": "Ihr Haar",
+      "legendExt": "Extension",
+      "legendFix": "Befestigung"
     },
     "methods": {
       "clip": {

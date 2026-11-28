@@ -150,7 +150,7 @@
 .pdp-tech__media { position: relative; padding-bottom: 10%; }
 .pdp-tech__img { position: relative; width: 84%; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--af-radius-xl); background: #fff; box-shadow: var(--af-shadow-l); }
 .pdp-tech__img img { object-fit: cover; }
-.pdp-tech__diagram { position: absolute; right: 0; bottom: 0; width: 54%; margin: 0; padding: 10px 12px 6px; border: 1px solid var(--af-line); border-radius: 18px; background: color-mix(in srgb, var(--af-raise) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--af-shadow); }
+.pdp-tech__diagram { position: absolute; right: 0; bottom: 0; width: 66%; margin: 0; padding: 10px 12px 6px; border: 1px solid var(--af-line); border-radius: 18px; background: color-mix(in srgb, var(--af-raise) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--af-shadow); }
 .pdp-tech__copy { display: grid; justify-items: start; gap: 12px; }
 .pdp-tech__copy .af-h2 { margin: 0; }
 .pdp-tech__tag { margin: 0; font-family: var(--af-display); font-size: clamp(1.3rem, 2vw, 1.7rem); font-style: italic; line-height: 1.25; }
@@ -174,23 +174,14 @@
   .pdp-tech__facts { grid-template-columns: 1fr; }
 }
 
-/* ===== Technik-Skizze (Extensions-Seite und Produktseite) ===== */
+/* ===== Technik-Illustration (Extensions-Seite und Produktseite) ===== */
 .xd { display: block; width: 100%; height: auto; }
-.xd__scalp { fill: none; stroke: var(--af-ink); stroke-width: 1.6; stroke-linecap: round; }
-.xd__own { fill: none; stroke: color-mix(in srgb, var(--af-muted) 55%, transparent); stroke-width: 1.1; stroke-linecap: round; }
-.xd__ext { fill: none; stroke: var(--af-gold-fill); stroke-width: 1.3; stroke-linecap: round; opacity: 0.9; }
-.xd__band { fill: var(--af-ink); stroke: var(--af-ink); stroke-width: 2.4; stroke-linecap: round; }
-.xd__band--flat { stroke-width: 2; }
-.xd__band--hair { stroke-width: 1.2; }
-.xd__ring { fill: var(--af-raise); stroke: var(--af-ink); stroke-width: 1.3; }
-.xd__stitch { fill: none; stroke: var(--af-gold); stroke-width: 0.9; stroke-dasharray: 2 2; }
-.xd__flap { fill: color-mix(in srgb, var(--af-gold-fill) 34%, transparent); stroke: var(--af-gold); stroke-width: 1.2; }
-.xd__clip rect { fill: var(--af-ink); }
-.xd__clip path { fill: none; stroke: var(--af-raise); stroke-width: 1.4; }
-.xd__tape { fill: color-mix(in srgb, var(--af-muted) 28%, var(--af-raise)); stroke: var(--af-ink); stroke-width: 1.1; }
-.xd__tape--thin { stroke-width: 0.9; }
-.xd__bond { fill: color-mix(in srgb, var(--af-gold-fill) 55%, var(--af-raise)); stroke: var(--af-gold); stroke-width: 1; }
-
+.xd-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 8px 0 2px; padding: 0; list-style: none; font-family: var(--af-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--af-muted); }
+.xd-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.xd-legend li::before { content: ""; flex: none; width: 16px; height: 6px; border-radius: 3px; }
+.xd-legend [data-k="own"]::before { background: linear-gradient(90deg, #4a3526, #1f150e); }
+.xd-legend [data-k="ext"]::before { background: linear-gradient(90deg, #b5864a, #e0bc7e); }
+.xd-legend [data-k="fix"]::before { width: 9px; height: 9px; border-radius: 3px; background: linear-gradient(180deg, #6b5c50, #15100c); }
 
 /* ===== Kopfzeile: Extensions-Menü mit Bildern je Technik ===== */
 .af-mega { display: inline-flex; align-items: center; gap: 2px; }
@@ -267,4 +258,32 @@
 @media (max-width: 480px) {
   /* Kaufleiste flach halten: auf schmalen Handys ohne Produktnamen (steht direkt darüber); Preis und Grundpreis bleiben vollständig (PAngV) */
   .af-sticky__name { display: none; }
+}
+
+/* ===== Illustrationen der Produktseite: Länge, Scheitel, Gewicht ===== */
+.af-pdp__figure { width: min(100%, 400px); }
+.af-pdp__ruler { font-family: var(--af-mono); font-size: 10.5px; letter-spacing: 0.04em; fill: var(--af-muted); }
+.af-pdp__ruler[data-on] { fill: var(--af-gold); font-weight: 600; }
+.af-pdp__ruler--len { fill: var(--af-gold); font-weight: 600; }
+.af-parting { grid-template-columns: minmax(0, 1fr) 260px auto; }
+.af-parting__state { opacity: 0; transition: opacity 0.5s var(--af-ease); }
+.af-parting__state[data-on] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .af-parting__state { transition: none; } }
+@media (max-width: 900px) { .af-parting { grid-template-columns: 1fr; } .af-parting__head { max-width: 280px; } }
+.af-weight__chart { display: grid; gap: 10px; max-width: 620px; }
+.af-weight__row { display: grid; grid-template-columns: minmax(150px, auto) minmax(0, 1fr) 72px; align-items: center; gap: 14px; font-size: 0.9rem; }
+.af-weight__label { display: inline-flex; align-items: center; gap: 10px; color: var(--af-ink); }
+.af-weight__row[data-k="this"] .af-weight__label svg { color: var(--af-gold); }
+.af-weight__row[data-k="phone"] .af-weight__label svg { color: var(--af-muted); }
+.af-weight__track { position: relative; display: block; height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--af-line) 60%, transparent); overflow: hidden; }
+.af-weight__track i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #d6ad6d, var(--af-gold-fill)); }
+.af-weight__row[data-k="phone"] .af-weight__track i { background: linear-gradient(90deg, #cbbfb3, #a99b8d); }
+.af-weight__row b { justify-self: end; font-family: var(--af-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.af-weight__scale { display: grid; grid-template-columns: minmax(150px, auto) minmax(0, 1fr) 72px; gap: 14px; }
+.af-weight__ticks { display: flex; justify-content: space-between; border-top: 1px solid var(--af-line); padding-top: 6px; font-family: var(--af-mono); font-size: 0.7rem; color: var(--af-muted); }
+.af-weight__ticks em { font-style: normal; }
+@media (max-width: 560px) {
+  .af-weight__row, .af-weight__scale { grid-template-columns: minmax(0, 1fr) 64px; }
+  .af-weight__label { grid-column: 1 / -1; }
+  .af-weight__scale > span:first-child { display: none; }
 }
