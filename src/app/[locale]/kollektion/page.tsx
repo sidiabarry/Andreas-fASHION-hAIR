@@ -227,7 +227,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
             </div>
           ) : null}
           <p aria-live="polite" className="af-note" style={{ marginTop: 18 }}>
-            {t("collection.results", { count: list.length })}. {t("collection.soldHint")}
+            {t("collection.results", { count: list.length })}. {t("collection.soldHint")} {t("collection.imageNote")}
           </p>
           {list.length ? (
             <>

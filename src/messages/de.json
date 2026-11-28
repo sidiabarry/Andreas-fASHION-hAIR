@@ -341,7 +341,7 @@
     "flagSold": "Verkauft",
     "flagCustom": "Nach Maß",
     "flagUnique": "Einzelstück",
-    "imageAlt": "{name}, {subtitle}: Produktfoto im Studiolicht",
+    "imageAlt": "{name}, {subtitle}: Produktfoto, Licht und Hintergrund mit KI bearbeitet",
     "originalAlt": "{name}, {subtitle}: unbearbeitete Aufnahme aus dem Atelier, Bild {index}",
     "showImage": "Bild {index} von {total} zeigen",
     "soldMsg": "Dieses Stück hat bereits sein Zuhause gefunden.",
@@ -373,8 +373,8 @@
     "packSize": "je Packung {grams} g",
     "setSize": "Set ({pieces} Tressen) {grams} g",
     "imageAltStaged": "{name}, {subtitle}: KI-gestützt inszeniertes Studiobild",
-    "imageNoteRelit": "Bild mit KI bearbeitet.",
-    "imageNoteStaged": "Bild mit KI bearbeitet.",
+    "imageNoteRelit": "Licht und Hintergrund mit KI bearbeitet.",
+    "imageNoteStaged": "Mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
     "consultTitle": "Beratung",
     "consultText": "Fragen zu Farbe, Größe oder Passform? Sie erhalten eine persönliche Antwort aus dem Atelier.",
     "consultExtensions": "Unsicher bei Farbe oder Menge? Senden Sie ein Foto Ihres Haares bei Tageslicht und erhalten Sie eine ehrliche Empfehlung.",
@@ -465,7 +465,8 @@
       "kurz": "bis 30 cm",
       "mittel": "31 bis 45 cm",
       "lang": "ab 46 cm"
-    }
+    },
+    "imageNote": "Produktbilder mit KI bearbeitet."
   },
   "cart": {
     "title": "Ihr Warenkorb",
@@ -1263,7 +1264,8 @@
       "legendOwn": "Ihr Haar",
       "legendExt": "Extension",
       "legendFix": "Befestigung",
-      "detailCaption": "Nahaufnahme"
+      "detailCaption": "Nahaufnahme",
+      "pairRegion": "{name}: Tafel und Nahaufnahme, zum Wischen"
     },
     "methods": {
       "clip": {

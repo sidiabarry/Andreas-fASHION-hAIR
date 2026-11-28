@@ -422,3 +422,11 @@ ul.af-seg .af-seg__code { text-transform: uppercase; }
   html:not([data-motion="paused"]) .af-sheet[data-level="ext"] .af-sheet__extcta { animation-delay: 470ms; }
 }
 html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { transform: none; transition-duration: 0s; }
+
+/* Grundpreis gut lesbar (§ 4 Abs. 1 PAngV: „klar erkennbar und gut lesbar“): volle Deckkraft, Textfarbe gedämpft (6,5 : 1), nicht kleiner als die Zeile */
+.af-body .af-base { color: var(--af-muted); font-size: 1em; opacity: 1; }
+.af-body .af-card__sub:last-child { font-size: 0.8rem; }
+
+/* KI-Hinweis (KI-Verordnung Art. 50 Abs. 4 und 5: klar, unterscheidbar, barrierefrei, beim ersten Zeigen) – ruhig, aber voll lesbar */
+.af-body .af-imgnote, .af-body .xc__fine p { color: var(--af-muted); font-size: 0.75rem !important; opacity: 1; }
+.af-hx__spotnote { margin: 8px 2px 0; font-size: 0.72rem; line-height: 1.4; color: var(--af-muted); }

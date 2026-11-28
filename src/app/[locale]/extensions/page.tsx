@@ -279,7 +279,8 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                     {s.film ? <figcaption className="xe-ch__symbol">{t("ext.labels.film")}</figcaption> : null}
                   </figure>
                   {s.image ? (
-                    <div className="xe-ch__pair">
+                    // Am Handy wischbar: als benannter Bereich mit der Tastatur erreichbar (WCAG 2.1.1)
+                    <div aria-label={s.detail ? t("ext.labels.pairRegion", { name }) : undefined} className="xe-ch__pair" role={s.detail ? "region" : undefined} tabIndex={s.detail ? 0 : undefined}>
                       <figure className="xe-plate">
                         <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
                         <figcaption>{legend}</figcaption>

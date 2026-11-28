@@ -134,6 +134,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>Se aplican los derechos legales en caso de defectos (artículos 434 y siguientes BGB). El plazo para reclamaciones por defectos es de dos años desde la entrega de la mercancía.</li>
           <li>En caso de defecto, contáctenos: {c.email}, teléfono {c.phone}, o por correo postal: {addressLine(c)}.</li>
           <li>Solo concedemos una garantía comercial adicional si la indicamos expresamente para un producto.</li>
+          <li>Las imágenes de producto de la tienda están editadas con IA, sobre todo la luz y el fondo; en las extensiones, la forma, el volumen y la disposición están escenificados. La indicación aparece junto a cada imagen. Las fotos y vídeos reales del taller están señalados como tales.</li>
         </ol>
       </section>
 

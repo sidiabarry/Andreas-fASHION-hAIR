@@ -3,6 +3,13 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 28.11.2026, nachts (Rechtliche Prüfung, Barrierefreiheit, Ladezeit)
+
+- Grundpreis geprüft (Pflicht bei den Extensions-Packungen) und gut lesbar; Werbeaussagen in 38 Produkten entschärft; KI-Hinweis klar lesbar an Bild, Kollektion und Startseiten-Schaufenster; AGB-Satz zu Originalfotos berichtigt; Verfügbarkeit in den strukturierten Daten ehrlich. Details: `docs/COMPLIANCE.md` Abschnitt 4d.
+- Barrierefreiheit: axe ohne Verstöße auf Start, Extensions, Kollektion, Maßanfertigung und Produktseiten (vorher Kontrast Grundpreis, nicht fokussierbare Wischbereiche).
+- Ladezeit Produktseite am Handy (gedrosselt wie Lighthouse mobil): Vergrößerungsbild wird nicht mehr vorgeladen, Hauptbild mit hoher Priorität und passender Größe, nur noch die Textschrift vorgeladen (4 statt 10 Dateien) → Hauptbild nach 1,4–2,3 s statt 2,6–3,8 s, Seiten 15–37 % leichter.
+- Rohfotos WA0015/17/18 und WA0034–38 bewusst nicht verwendet (Begründung in 4d).
+
 ## Stand 28.11.2026, spät (Atelier-Stimme und Menü)
 
 Auftrag: kein Gesprächston („Andréia antwortet“, Ich-Form), keine doppelte „Maßanfertigung anfragen“, Texte auf Einwände der Kundin zuschneiden; Menü auf Desktop und Handy neu, auf höchstem Niveau.

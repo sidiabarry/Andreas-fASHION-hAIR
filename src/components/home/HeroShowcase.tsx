@@ -23,6 +23,7 @@ export type ShowcaseTexts = {
   spotlightPrev: string;
   spotlightNext: string;
   spotlightShow: string;
+  spotlightNote?: string;
   customKicker: string;
   customTitle: string;
   symbolImage: string;
@@ -98,7 +99,7 @@ export function HeroShowcase({ t, pieces }: { t: ShowcaseTexts; pieces: Spotligh
           />
         </div>
 
-        <HeroSpotlight nextLabel={t.spotlightNext} pieces={pieces} prevLabel={t.spotlightPrev} showTemplate={t.spotlightShow} title={t.spotlightTitle} />
+        <HeroSpotlight nextLabel={t.spotlightNext} note={t.spotlightNote} pieces={pieces} prevLabel={t.spotlightPrev} showTemplate={t.spotlightShow} title={t.spotlightTitle} />
 
         <Link className="af-hx__ext af-ondark" href="/massanfertigung">
           <Image alt="" fill sizes="(max-width: 759px) 46vw, (max-width: 1099px) 38vw, 300px" src="/assets/content/craft.jpg" />

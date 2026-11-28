@@ -164,6 +164,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>Les droits légaux en cas de défaut s'appliquent (articles 434 et suivants BGB). Le délai de prescription des droits pour défaut est de deux ans à compter de la livraison.</li>
           <li>En cas de défaut, contactez-nous : {c.email}, téléphone {c.phone}, ou par courrier : {addressLine(c)}.</li>
           <li>Nous n'accordons de garantie commerciale supplémentaire que si nous l'indiquons expressément pour un produit.</li>
+          <li>Les images des produits de la boutique sont retouchées par IA, surtout la lumière et l'arrière-plan ; pour les extensions, la forme, le volume et la disposition sont mis en scène. La mention figure à côté de chaque image. Les vraies photos et vidéos de l'atelier sont signalées comme telles.</li>
         </ol>
       </section>
 

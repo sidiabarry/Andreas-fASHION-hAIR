@@ -132,7 +132,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     name: `${text.name}, ${text.subtitle}`,
     offers: {
       "@type": "Offer",
-      availability: isSold ? "https://schema.org/SoldOut" : product.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+      // Nur bestätigter Bestand heißt „auf Lager“; ungeprüfte Einzelstücke sind „begrenzt verfügbar“ (nichts behaupten, was nicht abgeglichen ist)
+      availability: isSold ? "https://schema.org/SoldOut" : product.madeToOrder ? "https://schema.org/PreOrder" : product.availability === "in_stock" ? "https://schema.org/InStock" : "https://schema.org/LimitedAvailability",
       itemCondition: "https://schema.org/NewCondition",
       price: (product.priceCents / 100).toFixed(2),
       priceCurrency: "EUR",

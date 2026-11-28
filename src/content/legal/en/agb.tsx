@@ -173,6 +173,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>The statutory rights in the event of defects apply (Sections 434 et seq. BGB). The limitation period for claims based on defects is two years from delivery of the goods.</li>
           <li>If there is a defect, please contact us: {c.email}, phone {c.phone}, or by post at {addressLine(c)}.</li>
           <li>We only give an additional guarantee if we expressly state it for a product.</li>
+          <li>The product images in the shop are edited with AI, mainly lighting and background; for the extensions, shape, volume and arrangement are staged. The note is shown next to each image. Real photos and films from the atelier are labelled as such.</li>
         </ol>
       </section>
 

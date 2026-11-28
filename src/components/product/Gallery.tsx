@@ -141,7 +141,7 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
                   }}
                 />
               ) : (
-                <Image alt={shot.alt} height={1600} priority={i === 0} sizes="(max-width: 900px) 100vw, 640px" src={shot.src} width={1200} />
+                <Image alt={shot.alt} fetchPriority={i === 0 ? "high" : undefined} height={1600} priority={i === 0} sizes="(max-width: 900px) calc(100vw - 48px), 640px" src={shot.src} width={1200} />
               )}
               {i === index && lens && !shot.video ? (
                 <span aria-hidden="true" className="af-loupe" style={{ left: lens.x - 80, top: lens.y - 80 }}>
@@ -273,8 +273,8 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
         <p className="af-sr">{labels.hint}</p>
         <div className="af-zoom__stage" onWheel={(e) => setScale((s) => Math.min(3, Math.max(1, s - e.deltaY * 0.002)))}>
           {isVideo ? null : (
-            /* eslint-disable-next-line @next/next/no-img-element -- volle Auflösung für die Vergrößerung */
-            <img alt={current.alt} onClick={() => setScale((s) => (s > 1 ? 1 : 2))} src={current.src} style={{ transform: `scale(${scale})` }} />
+            /* eslint-disable-next-line @next/next/no-img-element -- volle Auflösung für die Vergrößerung; lazy, damit React sie nicht beim Seitenaufbau vorlädt (konkurriert sonst mit dem Hauptbild) */
+            <img alt={current.alt} decoding="async" fetchPriority="low" loading="lazy" onClick={() => setScale((s) => (s > 1 ? 1 : 2))} src={current.src} style={{ transform: `scale(${scale})` }} />
           )}
         </div>
       </dialog>

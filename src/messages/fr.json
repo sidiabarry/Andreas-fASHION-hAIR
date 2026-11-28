@@ -341,7 +341,7 @@
     "flagSold": "Vendu",
     "flagCustom": "Sur mesure",
     "flagUnique": "Pièce unique",
-    "imageAlt": "{name}, {subtitle} : photo du produit en lumière de studio",
+    "imageAlt": "{name}, {subtitle} : photo du produit, lumière et arrière-plan retouchés par IA",
     "originalAlt": "{name}, {subtitle} : photo non retouchée de l'atelier, image {index}",
     "showImage": "Afficher l'image {index} sur {total}",
     "soldMsg": "Cette pièce a déjà trouvé sa place.",
@@ -373,8 +373,8 @@
     "packSize": "par paquet {grams} g",
     "setSize": "lot ({pieces} trames) {grams} g",
     "imageAltStaged": "{name}, {subtitle} : image de studio mise en scène à l'aide de l'IA",
-    "imageNoteRelit": "Image retouchée par IA.",
-    "imageNoteStaged": "Image retouchée par IA.",
+    "imageNoteRelit": "Lumière et arrière-plan retouchés par IA.",
+    "imageNoteStaged": "Retouché par IA : forme, volume et disposition mis en scène.",
     "consultTitle": "Conseil",
     "consultText": "Des questions sur la couleur, la taille ou l'ajustement ? Vous recevez une réponse personnelle de l'atelier.",
     "consultExtensions": "Un doute sur la couleur ou la quantité ? Envoyez une photo de vos cheveux à la lumière du jour et recevez une recommandation honnête.",
@@ -465,7 +465,8 @@
       "kurz": "jusqu'à 30 cm",
       "mittel": "31 à 45 cm",
       "lang": "à partir de 46 cm"
-    }
+    },
+    "imageNote": "Images des produits retouchées par IA."
   },
   "cart": {
     "title": "Votre panier",
@@ -1263,7 +1264,8 @@
       "legendOwn": "Vos cheveux",
       "legendExt": "Extension",
       "legendFix": "Fixation",
-      "detailCaption": "Gros plan"
+      "detailCaption": "Gros plan",
+      "pairRegion": "{name} : planche et gros plan, à faire défiler"
     },
     "methods": {
       "clip": {

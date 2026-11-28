@@ -217,8 +217,9 @@ export default function Page({ company: c }: { company: Company }) {
             angeben.
           </li>
           <li>
-            Die Produktbilder im Shop sind mit KI bearbeitet, vor allem der Hintergrund.
-            Unbearbeitete Originalfotos aus dem Atelier zeigen wir auf jeder Produktseite.
+            Die Produktbilder im Shop sind mit KI bearbeitet, vor allem Licht und Hintergrund; bei den
+            Extensions sind Form, Fülle und Anordnung inszeniert. Der Hinweis steht jeweils am Bild. Echte
+            Aufnahmen und Filme aus dem Atelier sind als solche gekennzeichnet.
           </li>
         </ol>
       </section>

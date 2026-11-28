@@ -341,7 +341,7 @@
     "flagSold": "Sold",
     "flagCustom": "Made to measure",
     "flagUnique": "One of a kind",
-    "imageAlt": "{name}, {subtitle}: product photo in studio light",
+    "imageAlt": "{name}, {subtitle}: product photo, lighting and background edited with AI",
     "originalAlt": "{name}, {subtitle}: unedited photo from the atelier, image {index}",
     "showImage": "Show image {index} of {total}",
     "soldMsg": "This piece has already found its home.",
@@ -373,8 +373,8 @@
     "packSize": "per pack {grams} g",
     "setSize": "set ({pieces} wefts) {grams} g",
     "imageAltStaged": "{name}, {subtitle}: AI-assisted staged studio image",
-    "imageNoteRelit": "Image edited with AI.",
-    "imageNoteStaged": "Image edited with AI.",
+    "imageNoteRelit": "Lighting and background edited with AI.",
+    "imageNoteStaged": "Edited with AI: shape, volume and arrangement staged.",
     "consultTitle": "Advice",
     "consultText": "Questions about colour, size or fit? You'll receive a personal reply from the atelier.",
     "consultExtensions": "Unsure about colour or quantity? Send a photo of your hair in daylight and receive an honest recommendation.",
@@ -465,7 +465,8 @@
       "kurz": "up to 30 cm",
       "mittel": "31 to 45 cm",
       "lang": "46 cm and longer"
-    }
+    },
+    "imageNote": "Product images edited with AI."
   },
   "cart": {
     "title": "Your bag",
@@ -1263,7 +1264,8 @@
       "legendOwn": "Your hair",
       "legendExt": "Extension",
       "legendFix": "Attachment",
-      "detailCaption": "Close-up"
+      "detailCaption": "Close-up",
+      "pairRegion": "{name}: plate and close-up, swipe to see both"
     },
     "methods": {
       "clip": {

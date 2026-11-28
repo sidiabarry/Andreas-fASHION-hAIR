@@ -106,6 +106,16 @@ Inhaberin: **Andreia Pereira Da Costa**, Einzelunternehmen, Geschäftsbezeichnun
 - **Lieferzeit Maßanfertigung:** einheitlich als Gesamtlieferzeit innerhalb Deutschlands, ab Vorliegen aller Angaben und (bei Vorkasse/PayPal) der Zahlung, ohne „etwa“ und ohne „in der Regel“ (Art. 246a § 1 Abs. 1 Nr. 7 EGBGB).
 - **GPSR:** `check:launch` blockiert, solange kein Feld `manufacturer` je Produkt gepflegt ist.
 
+## 4d. Prüfung 28.11.2026 (spät)
+
+- **Grundpreis (§ 4 PAngV) am Wortlaut geprüft:** Pflicht bleibt für die sechs Extensions-Packungen (nach Gewicht angeboten). Keine Ausnahme nach Abs. 3 greift: „Unikat“ ist keine Ausnahme, Nr. 7 (kosmetische Mittel) erfasst nur Stoffe/Gemische. Topper, Perücken, Pony und V-Toupet: kein Grundpreis (Stückware). Anzeige auf den Karten war zu blass (2,67 : 1, 10 px) → jetzt volle Deckkraft, 6,5 : 1, 12,8 px („gut lesbar“).
+- **Werbeaussagen (§ 5 UWG):** „… und niemand sieht einen Übergang“ (36 Produkte) und „damit niemand einen Übergang sieht“ (21) → „Der Übergang zu Ihrem eigenen Haar wirkt natürlich“; 241: „praktisch verschwindet“/„wie eigener Haarwuchs“ → „legt sich flach an die Kopfhaut“/„wirkt natürlich“; in allen vier Sprachen. `check:launch` meldet keine Werbeaussagen mehr.
+- **KI-Hinweis (Art. 50 Abs. 4 und 5 KI-VO, seit 2.8.2026; § 5 UWG):** fast durchsichtige Darstellung (Deckkraft 0,4) entfernt, Hinweis jetzt klar und lesbar am Bild (Produktseite: „Licht und Hintergrund mit KI bearbeitet.“ bzw. bei Extensions „Form, Fülle und Anordnung inszeniert“), in der Kollektion über dem Raster und im Startseiten-Schaufenster; Alt-Texte nennen die Bearbeitung. Ein bewusst versteckter Hinweis schützt nicht, er wäre eher ein Indiz für Irreführung.
+- **AGB-Satz korrigiert:** „Unbearbeitete Originalfotos … auf jeder Produktseite“ stimmte nicht mehr (Rohfotos werden nicht gezeigt) → beschreibt jetzt die tatsächliche Bearbeitung und Kennzeichnung (de/en/fr/es).
+- **Verfügbarkeit:** Strukturierte Daten sagen „InStock“ nur bei bestätigtem Bestand, sonst „LimitedAvailability“ (Einzelstück, Bestätigung vor Vertragsschluss).
+- **Impressum:** für eine Kleinunternehmerin ohne USt-IdNr. korrekt (§ 5 Abs. 1 Nr. 6 DDG „sofern vorhanden“). Offen nur, ob eine USt-IdNr. oder Wirtschafts-IdNr. erteilt wurde (Bescheid des BZSt); dann eintragen.
+- **Rohfotos WA0015/17/18, WA0034–38:** nicht verwendet. 0015/17/18: Farbe = 423/424/428, Befestigung verdeckt. 0034–38: Haar wie 426, aber mehrere Teile mit Clips; 426 ist „1 Tresse, 50 g“ → Abbildung würde mehr zeigen als geliefert. Auffällig: Auch die 426-Fotos WA0013/14/39 zeigen Clips an der Borte, die Beschreibung nennt Befestigung mit Ringen – mit der Inhaberin klären.
+
 ## 5. Von Anwalt prüfen lassen (mit Begründung)
 
 1. **Mehrere Waren, getrennte Lieferung:** Die Belehrung kombiniert Gestaltungshinweis 1 b und 1 c in einem Satz. Das ist verbreitete Praxis, weicht aber vom reinen Muster ab (Verlust der Gesetzlichkeitsfiktion möglich). Alternative: Lieferung immer in einer Sendung und nur 1 b verwenden.

@@ -106,6 +106,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     pause: t("hero.pause"),
     play: t("hero.play"),
     spotlightNext: t("hero.spotlightNext"),
+    spotlightNote: t("home.ext.imageNote"),
     spotlightPrev: t("hero.spotlightPrev"),
     spotlightShow: t.raw("hero.spotlightShow") as string,
     spotlightTitle: t("home.ext.galleryLabel"),

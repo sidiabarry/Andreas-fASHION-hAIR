@@ -18,9 +18,12 @@ export function HeroSpotlight({
   showTemplate,
   prevLabel,
   nextLabel,
+  note,
 }: {
   pieces: SpotlightPiece[];
   title: string;
+  /** Hinweis zu KI-bearbeiteten Produktbildern (KI-Verordnung Art. 50: beim ersten Zeigen, gut lesbar) */
+  note?: string;
   /** z. B. „Stück {index} von {total} zeigen“ */
   showTemplate: string;
   prevLabel: string;
@@ -79,6 +82,7 @@ export function HeroSpotlight({
           </button>
         ))}
       </div>
+      {note ? <p className="af-hx__spotnote">{note}</p> : null}
     </div>
   );
 }

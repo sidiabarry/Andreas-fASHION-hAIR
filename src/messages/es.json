@@ -341,7 +341,7 @@
     "flagSold": "Vendido",
     "flagCustom": "A medida",
     "flagUnique": "Pieza única",
-    "imageAlt": "{name}, {subtitle}: foto del producto con luz de estudio",
+    "imageAlt": "{name}, {subtitle}: foto del producto, luz y fondo editados con IA",
     "originalAlt": "{name}, {subtitle}: foto sin retocar del taller, imagen {index}",
     "showImage": "Mostrar imagen {index} de {total}",
     "soldMsg": "Esta pieza ya ha encontrado su hogar.",
@@ -373,8 +373,8 @@
     "packSize": "por paquete {grams} g",
     "setSize": "set ({pieces} cortinas) {grams} g",
     "imageAltStaged": "{name}, {subtitle}: imagen de estudio escenificada con ayuda de IA",
-    "imageNoteRelit": "Imagen editada con IA.",
-    "imageNoteStaged": "Imagen editada con IA.",
+    "imageNoteRelit": "Luz y fondo editados con IA.",
+    "imageNoteStaged": "Editado con IA: forma, volumen y disposición escenificados.",
     "consultTitle": "Asesoramiento",
     "consultText": "¿Preguntas sobre color, talla o ajuste? Recibirá una respuesta personal del taller.",
     "consultExtensions": "¿Dudas con el color o la cantidad? Envíe una foto de su cabello con luz natural y reciba una recomendación sincera.",
@@ -465,7 +465,8 @@
       "kurz": "hasta 30 cm",
       "mittel": "de 31 a 45 cm",
       "lang": "desde 46 cm"
-    }
+    },
+    "imageNote": "Imágenes de producto editadas con IA."
   },
   "cart": {
     "title": "Su cesta",
@@ -1263,7 +1264,8 @@
       "legendOwn": "Su cabello",
       "legendExt": "Extensión",
       "legendFix": "Fijación",
-      "detailCaption": "Primer plano"
+      "detailCaption": "Primer plano",
+      "pairRegion": "{name}: lámina y primer plano, deslice para ver ambos"
     },
     "methods": {
       "clip": {
