@@ -1,15 +1,13 @@
 /**
- * Technik-Illustrationen der Extensions (7 Methoden), als statische SVG-Dateien.
+ * Technik-Tafeln der Extensions (7 Methoden) im Stil eines Kupferstichs aus dem Atelierhandbuch.
  *
- * Bildsprache: feine Atelier-Illustration. Hinterkopf einer Frisierpuppe; das Deckhaar fällt in Strähnen vom Wirbel
- * über die Kopfform. Ein Einblick-Fenster lässt das Deckhaar an der Befestigungsreihe durchscheinen: darunter der
- * schmale Abteilungsscheitel, die Befestigung und der Ansatz der Extension. Eine Lupe zeigt die Befestigung vergrößert.
- * Farbcode wie in der Legende der Seite: dunkles Haar = eigenes Haar, Honiggold = Extension, Metall/Klebestreifen/Bonding = Befestigung.
+ * Bildsprache: Tusche auf Elfenbein, nur Linien. Jede Haarlinie schwillt an und läuft spitz aus; Licht und Schatten
+ * entstehen allein aus der Strichstärke (Licht von links oben, Glanzband auf der Kuppel). Gold ausschließlich als
+ * Haarlinie: die Extension, die Ziffern, die Medaille. Eine Detail-Medaille mit doppeltem Ring zeigt die Befestigung
+ * vergrößert. Römische Ziffern: I eigenes Haar, II Befestigung, III Extension (Legende in der Seite, übersetzt).
  *
- * Ebenen (von hinten nach vorn): Haarbasis, Scheitel, Extension, Befestigung, Deckhaar mit Glanz.
- *
- * Ausgabe: public/assets/illustrations/technik-<id>.svg (mit Lupe) und technik-<id>-detail.svg (nur die Lupe,
- * für kleine Kacheln). Fester Zufalls-Startwert: jeder Lauf erzeugt dieselben Dateien.
+ * Ausgabe: public/assets/illustrations/technik-<id>.svg (Tafel, quadratisch) und technik-<id>-detail.svg
+ * (nur die Medaille, für kleine Kacheln). Fester Zufalls-Startwert: jeder Lauf erzeugt dieselben Dateien.
  *
  * Aufruf: node scripts/illustrationen/technik.mjs
  */
@@ -35,16 +33,18 @@ export function rng(seed) {
 export const seedOf = (text) => [...text].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
 const q = (v) => Math.round(v * 10) / 10;
 export const n = (v) => String(q(v));
-const lerp = (a, b, t) => a + (b - a) * t;
 const num = (v) => String(q(v)).replace(/^0\./, ".").replace(/^-0\./, "-.");
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const smoothstep = (a, b, v) => {
+  const t = clamp((v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
-/**
- * Glatter Pfad durch Punkte (Catmull-Rom als kubische Bézierkurven). Relativ notiert und auf 0,1 gerundet,
- * ohne dass sich Rundungsfehler aufsummieren. move=false liefert den Pfad ohne Startbefehl (zum Anhängen).
- */
+/** Glatter Pfad durch Punkte (Catmull-Rom → kubische Bézier), relativ notiert, ohne aufsummierte Rundungsfehler */
 export function smooth(points, move = true) {
   let cur = [q(points[0][0]), q(points[0][1])];
-  let d = `${move ? "M" : ""}${num(cur[0])} ${num(cur[1])}c`;
+  const d = `${move ? "M" : ""}${num(cur[0])} ${num(cur[1])}c`;
   const segs = [];
   for (let i = 0; i < points.length - 1; i++) {
     const p0 = points[i - 1] ?? points[i];
@@ -52,14 +52,13 @@ export function smooth(points, move = true) {
     const p2 = points[i + 1];
     const p3 = points[i + 2] ?? p2;
     const abs = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(q);
-    const rel = abs.map((v, j) => num(v - cur[j % 2]));
-    segs.push(rel.join(" ").replace(/ -/g, "-"));
+    segs.push(abs.map((v, j) => num(v - cur[j % 2])).join(" ").replace(/ -/g, "-"));
     cur = [abs[4], abs[5]];
   }
   return d + segs.join(" ").replace(/ -/g, "-");
 }
 
-/** Catmull-Rom-Kurve fein abtasten */
+/** Catmull-Rom-Kurve abtasten */
 export function sample(pts, per = 3) {
   const out = [];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -79,10 +78,10 @@ export function sample(pts, per = 3) {
 }
 
 /**
- * Strähne als gefülltes, sich verjüngendes Band entlang einer Mittellinie (wie ein Pinselstrich).
- * width(t) gibt die Breite bei t ∈ [0, 1] (0 = Ansatz, 1 = Spitze).
+ * Stichlinie: gefülltes Band entlang einer Mittellinie, Breite aus width(t, punkt).
+ * So schwillt jede Linie an und läuft spitz aus wie ein Kupferstich-Strich.
  */
-export function ribbon(pts, width, per = 3) {
+export function line(pts, width, per = 3) {
   const c = sample(pts, per);
   const L = [];
   const R = [];
@@ -94,398 +93,351 @@ export function ribbon(pts, width, per = 3) {
     const len = Math.hypot(dx, dy) || 1;
     dx /= len;
     dy /= len;
-    const w = width(i / (c.length - 1)) / 2;
+    const w = Math.max(0.04, width(i / (c.length - 1), c[i])) / 2;
     L.push([c[i][0] - dy * w, c[i][1] + dx * w]);
     R.push([c[i][0] + dy * w, c[i][1] - dx * w]);
   }
   const keep = (arr) => arr.filter((_, i) => i % 2 === 0 || i === arr.length - 1);
   return `${smooth(keep(L))}L${smooth(keep(R).reverse(), false)}Z`;
 }
+/** Anschwellen und spitz Auslaufen (Kupferstich-Taille) */
+const swell = (t, a = 0.1, b = 0.22) => smoothstep(0, a, t) * smoothstep(1, 1 - b, t);
 const P = (d, attrs = "") => `<path d="${d}"${attrs ? " " + attrs : ""}/>`;
 
-/* ---------- Farben (aus den Marken-Tokens abgeleitet) ---------- */
-const C = {
-  skinHi: "#f8f1e8",
-  skinLo: "#e7d6c2",
-  skinLine: "#d2bda2",
-  base: "#2a1d14",
-  own: ["#2b1e15", "#33241a", "#3a2a1e", "#433022", "#4d3727"],
-  ownHi: "#a27d60",
-  ext: ["#b07f3f", "#bf8f4c", "#cb9d59", "#d6ac69", "#e0bc7e"],
-  extDeep: "#8e6125",
-  extHi: "#f4e3bd",
-  ink: "#1e1813",
-  line: "#8c5e06",
-  lens: "#fffaf3",
-  lensRing: "#c9a35c",
-};
-const pick = (arr, r) => arr[Math.min(arr.length - 1, Math.floor(r * arr.length))];
+/* ---------- Farben ---------- */
+const INK = "#2b2119";
+const GOLD = "#a5824a";
+const GOLD_LIGHT = "#c4a46c";
+const PAPER = "#fffdf8";
 
-/* ---------- Geometrie: Hinterkopf ---------- */
-const CX = 122;
-const SKULL = { cy: 108, r: 84 }; // Haaroberfläche (Kugel in Rückansicht)
-const ROW = { half: 56, y: 148, rise: 7 }; // Befestigungsreihe: leichter Bogen, Mitte tiefer
+/* ---------- Geometrie der Tafel (360 × 360) ---------- */
+const CX = 140;
+const DOME = { cy: 118, r: 80 };
+const ROW = { half: 52, rise: 6, y: 156 };
 const rowY = (x) => ROW.y - ROW.rise * ((x - CX) / ROW.half) ** 2;
-const LENS = { x: 316, y: 146, r: 76 };
-const PEEK = { x: CX + 34, y: ROW.y - 4 - 7 * (34 / 56) ** 2 }; // Guckloch auf der Reihe
-
-const headOutline = `M${CX - 28} 242C${CX - 28} 218 ${CX - 32} 194 ${CX - 40} 176A76 78 0 1 1 ${CX + 40} 176C${CX + 32} 194 ${CX + 28} 218 ${CX + 28} 242C${CX + 28} 254 ${CX + 64} 258 ${CX + 96} 266C${CX + 112} 270 ${CX + 120} 284 ${CX + 122} 300L${CX - 122} 300C${CX - 120} 284 ${CX - 112} 270 ${CX - 96} 266C${CX - 64} 258 ${CX - 28} 254 ${CX - 28} 242Z`;
-
-/** Punkt auf der Haaroberfläche: s = quer (−1…1), lat = Breitengrad in Grad (90 = Wirbel, 0 = breiteste Stelle) */
+const MED = { r: 60, x: 284, y: 226 };
 const onDome = (s, lat) => {
-  const r = (lat * Math.PI) / 180;
-  return [CX + SKULL.r * Math.cos(r) * s, SKULL.cy - SKULL.r * Math.sin(r)];
+  const a = (lat * Math.PI) / 180;
+  return [CX + DOME.r * Math.cos(a) * s, DOME.cy - DOME.r * Math.sin(a)];
 };
 
-/** Haarbasis unter dem Deckhaar (dunkel) bis knapp unter die Reihe: im Einblick-Fenster sieht man Haar, keine Kopfhaut */
-const baseMass = `M${CX - 85} ${SKULL.cy}A85 85 0 0 1 ${CX + 85} ${SKULL.cy}C${CX + 86} 140 ${CX + 82} 160 ${CX + 72} 172C${CX + 40} 182 ${CX - 40} 182 ${CX - 72} 172C${CX - 82} 160 ${CX - 86} 140 ${CX - 85} ${SKULL.cy}Z`;
+/** Kalligrafischer Strich: Mittellinie, Breite schwillt an und läuft spitz aus */
+const stroke = (pts, max, a = 0.12, b = 0.25, per = 3) => P(line(pts, (t) => max * swell(t, a, b) + 0.05, per));
 
 /**
- * Unterkante aus spitz auslaufenden Strähnen, von rechts (x1) nach links (x2), in weicher V-Linie.
- * Die Kurven laufen an jeder Spitze zusammen, dazwischen liegen Kerben unterschiedlicher Tiefe.
+ * Deckhaar als Croquis: zwei kalligrafische Konturen, fließende Strähnenlinien mit S-Schwung, die an
+ * unterschiedlichen Stellen der Kuppel beginnen. Auf dem Glanzband (links oben) setzen die Linien aus.
  */
-function tipEdge(rand, { x1, x2, base, drop, count, depth }) {
-  const half = (x1 - x2) / 2;
-  const mid = (x1 + x2) / 2;
-  const tipY = (x) => base - drop * Math.abs((x - mid) / half) ** 1.4;
-  const start = [x1, tipY(x1) - depth * 0.9];
-  const tips = [];
-  let prev = start;
-  let d = "";
-  for (let j = 0; j < count; j++) {
-    const tx = lerp(x1, x2, (j + 0.5) / count) + (rand() - 0.5) * 4;
-    // abwechselnd längere und kürzere Spitzen, damit die Kante nicht wie eine Borte wirkt
-    const ty = tipY(tx) + (rand() - 0.5) * 6 + (j % 3 === 1 ? 8 + rand() * 6 : -rand() * 6);
-    const nx = lerp(x1, x2, (j + 1) / count);
-    const ny = Math.min(tipY(nx), ty) - depth * (0.45 + rand() * 0.6);
-    const h1 = ty - prev[1];
-    d += `C${n(prev[0] + (tx - prev[0]) * 0.15)} ${n(prev[1] + h1 * 0.55)} ${n(tx + (prev[0] - tx) * 0.06)} ${n(ty - h1 * 0.42)} ${n(tx)} ${n(ty)}`;
-    const h2 = ty - ny;
-    d += `C${n(tx + (nx - tx) * 0.06)} ${n(ty - h2 * 0.42)} ${n(nx + (tx - nx) * 0.15)} ${n(ny + h2 * 0.55)} ${n(nx)} ${n(ny)}`;
-    tips.push([tx, ty]);
-    prev = [nx, ny];
-  }
-  return { d, end: prev, start, tips };
-}
-
-/** Feine Haare, die über die Strähnenspitzen hinaus auslaufen */
-function wisps(rand, tips, color) {
-  return tips
-    .flatMap(([x, y]) =>
-      Array.from({ length: 4 }, () => {
-        const x0 = x + (rand() - 0.5) * 12;
-        const y0 = y - 18 - rand() * 14;
-        return P(smooth([[x0, y0], [x0 + (rand() - 0.5) * 4, y - 3], [x0 + (rand() - 0.5) * 9, y + 3 + rand() * 9]]), `stroke="${color}" stroke-width="${n(0.35 + rand() * 0.35)}" opacity="${n(0.4 + rand() * 0.4)}"`);
-      }),
-    )
-    .join("");
-}
-
-/** Deckhaar: geschlossene Silhouette (Kuppel, fallende Seiten, Strähnenspitzen), Fließlinien und Glanzstreifen */
 function ownHair(rand) {
-  const edge = tipEdge(rand, { base: 268, count: 10, depth: 20, drop: 30, x1: CX + 84, x2: CX - 84 });
-  const dome = Array.from({ length: 13 }, (_, k) => {
-    const a = Math.PI - (Math.PI * k) / 12;
-    return [CX + 86 * Math.cos(a), SKULL.cy - 86 * Math.sin(a)];
-  });
-  const side = [edge.end, [CX - 83, 214], [CX - 82, 184], [CX - 85.5, 146], [CX - 86.3, 124], ...dome, [CX + 86.3, 124], [CX + 85.5, 146], [CX + 82, 184], [CX + 83, 214], edge.start];
-  const mass = `M${n(edge.start[0])} ${n(edge.start[1])}${edge.d}L${smooth(side, false)}Z`;
-
-  const lines = [];
-  for (let i = 0; i < 46; i++) {
-    const s = -0.985 + (1.97 * (i + rand())) / 46;
-    const lat0 = 79 + rand() * 9;
-    const pts = [lat0, 60, 38, 18, 4].map((lat) => onDome(s, lat));
-    const xe = CX + SKULL.r * s;
-    const tip = 268 - 30 * Math.abs(s) ** 1.4 - 6 - rand() * 24;
-    const amp = 0.8 + rand() * 2;
-    const ph = rand() * Math.PI * 2;
-    for (const t of [0.3, 0.62, 1]) pts.push([CX + (xe - CX) * (1 - 0.1 * t * t) + amp * Math.sin(ph + t * 4) * t, SKULL.cy + (tip - SKULL.cy) * t]);
-    const dark = rand() < 0.58;
-    lines.push(P(smooth(pts), `stroke="${dark ? "#120c08" : C.ownHi}" stroke-width="${n(dark ? 0.55 + rand() * 0.75 : 0.4 + rand() * 0.5)}" opacity="${n(dark ? 0.3 + rand() * 0.35 : 0.18 + rand() * 0.3)}"`));
+  const out = [];
+  const contour = (side) => {
+    const m = (x) => CX + side * x;
+    const pts = [
+      [m(5), 37],
+      [m(46), 49],
+      [m(73), 81],
+      [m(83.5), 118],
+      [m(84.5), 162],
+      [m(81), 210],
+      [m(76), 246],
+      [m(70), 270 + (side > 0 ? 4 : 0)],
+    ];
+    return stroke(pts, side > 0 ? 2.5 : 1.7, 0.06, 0.2);
+  };
+  out.push(contour(-1), contour(1));
+  const strands = 19;
+  for (let i = 0; i < strands; i++) {
+    const s = -0.86 + (1.72 * (i + 0.2 + rand() * 0.6)) / strands;
+    const lat0 = 34 + rand() * 46;
+    const dome = [];
+    for (let lat = lat0; lat > 0; lat -= 12) dome.push(onDome(s, lat));
+    dome.push(onDome(s, 0));
+    const xe = CX + DOME.r * s;
+    const tipX = CX + DOME.r * 0.84 * s + (rand() - 0.5) * 6;
+    const tipY = 266 - 28 * Math.abs(s) ** 1.4 - rand() * 26;
+    const sway = (rand() - 0.5) * 12;
+    const fall = [
+      [lerp(xe, tipX, 0.3) + sway * 0.5, lerp(DOME.cy, tipY, 0.32)],
+      [lerp(xe, tipX, 0.62) - sway * 0.35, lerp(DOME.cy, tipY, 0.66)],
+      [tipX, tipY],
+    ];
+    const max = 0.7 + 1.05 * clamp((s + 1) / 2) + rand() * 0.2;
+    const pts = [...dome, ...fall];
+    // Glanzband: Linien links der Mitte setzen zwischen 44° und 58° aus
+    const inSheen = s < 0.25 && lat0 > 50;
+    if (inSheen) {
+      const cut = dome.findIndex(([, y]) => y > DOME.cy - DOME.r * Math.sin((56 * Math.PI) / 180));
+      const resume = dome.findIndex(([, y]) => y > DOME.cy - DOME.r * Math.sin((42 * Math.PI) / 180));
+      if (cut > 1) out.push(stroke(pts.slice(0, cut + 1), max * 0.55, 0.2, 0.35));
+      if (resume > 0) out.push(stroke(pts.slice(resume), max, 0.08, 0.22));
+      else out.push(stroke(pts, max));
+    } else out.push(stroke(pts, max));
   }
-  const streaks = [];
-  for (let i = 0; i < 42; i++) {
-    const s = -0.9 + (1.8 * (i + rand())) / 42;
-    const bend = 1 - s * s;
-    const a = 62 + 4 * bend + (rand() - 0.5) * 10;
-    const b = 40 + 4 * bend + (rand() - 0.5) * 10;
-    streaks.push(P(smooth([a, (a + b) / 2, b].map((lat) => onDome(s, lat))), `stroke-width="${n(0.6 + rand() * 1)}" opacity="${n(0.15 + rand() * 0.5 * bend)}"`));
+  // kurze Striche an den Spitzen: trennen die Strähnen
+  for (let i = 0; i < 9; i++) {
+    const u = ((i + 0.5) / 9) * 2 - 1;
+    const x = CX + 72 * u + (rand() - 0.5) * 6;
+    const y1 = 214 + rand() * 18;
+    const y2 = 262 - 26 * Math.abs(u) ** 1.4 + rand() * 8;
+    out.push(stroke([[x, y1], [x + (rand() - 0.5) * 3, (y1 + y2) / 2], [x + u * 4, y2]], 0.8 + 0.7 * clamp((u + 1) / 2), 0.2, 0.4));
   }
-  const glow = (() => {
-    const up = [];
-    const down = [];
-    for (let k = 0; k <= 10; k++) {
-      const sx = -0.9 + (1.8 * k) / 10;
-      const bend = 1 - sx * sx;
-      up.push(onDome(sx, 60 + 5 * bend));
-      down.push(onDome(sx, 42 + 3 * bend));
-    }
-    return `${smooth(up)}L${smooth(down.reverse(), false)}Z`;
-  })();
-  return { glow, lines: lines.join(""), mass, streaks: streaks.join(""), tips: edge.tips };
+  return `<g fill="${INK}">${out.join("")}</g>`;
 }
 
-/** Extension: eigene Silhouette ab der Reihe, reicht tiefer als das eigene Haar, Fließlinien in Hell und Dunkel */
-function extHair(rand) {
-  const edge = tipEdge(rand, { base: 296, count: 9, depth: 18, drop: 26, x1: CX + 77, x2: CX - 77 });
-  const top = Array.from({ length: 9 }, (_, k) => CX - ROW.half - 2 + ((2 * ROW.half + 4) * k) / 8).map((x) => [x, rowY(x) - 1]);
-  const side = [edge.end, [CX - 75, 238], [CX - 67, 192], [CX - ROW.half - 3, rowY(CX - ROW.half) + 8], ...top, [CX + ROW.half + 3, rowY(CX + ROW.half) + 8], [CX + 67, 192], [CX + 75, 238], edge.start];
-  const mass = `M${n(edge.start[0])} ${n(edge.start[1])}${edge.d}L${smooth(side, false)}Z`;
-  const lines = [];
-  for (let i = 0; i < 34; i++) {
-    const rel = -0.97 + (1.94 * (i + rand())) / 34;
-    const x0 = CX + ROW.half * rel;
-    const tip = 296 - 28 * Math.abs(rel) ** 1.4 - 4 - rand() * 18;
-    const xt = CX + 77 * rel * 0.98;
-    const amp = 1 + rand() * 2;
-    const ph = rand() * Math.PI * 2;
-    const pts = [[x0, rowY(x0) + 1]];
-    for (const t of [0.3, 0.62, 1]) pts.push([lerp(x0, xt, t ** 1.2) + amp * Math.sin(ph + t * 4) * t, lerp(rowY(x0), tip, t)]);
-    const dark = rand() < 0.5;
-    lines.push(P(smooth(pts), `stroke="${dark ? C.extDeep : C.extHi}" stroke-width="${n(0.45 + rand() * 0.6)}" opacity="${n(dark ? 0.3 + rand() * 0.35 : 0.3 + rand() * 0.4)}"`));
-  }
-  return { lines: lines.join(""), mass, tips: edge.tips };
-}
-
-/** Feine Einzelhaare an der Silhouette (lockert die Kontur) */
-function flyaways(rand, count) {
+/** Extension: wenige feine Goldlinien ab der Reihe, mit S-Schwung, reichen tiefer als das eigene Haar */
+function extHair(rand, roots) {
+  const xs = roots.map(([x]) => x);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const count = 15;
   const out = [];
   for (let i = 0; i < count; i++) {
-    const side = i % 2 ? 1 : -1;
-    const s = side * (0.9 + rand() * 0.1);
-    const [x0, y0] = onDome(s, 20 + rand() * 50);
-    const xt = CX + side * (86 + rand() * 7);
-    const yt = 190 + rand() * 60;
-    out.push(P(smooth([[x0, y0], [lerp(x0, xt, 0.6) + side * 2.5, lerp(y0, yt, 0.45)], [xt, yt]]), `stroke-width="${n(0.35 + rand() * 0.3)}" opacity="${n(0.35 + rand() * 0.35)}"`));
+    const f = (i + 0.2 + rand() * 0.6) / count;
+    const x0 = lerp(minX, maxX, f);
+    const u = f * 2 - 1;
+    const y0 = rowY(x0) + 3;
+    const tipX = CX + 78 * u + (rand() - 0.5) * 5;
+    const tipY = 324 - 28 * Math.abs(u) ** 1.4 - rand() * 18;
+    const sway = (rand() - 0.5) * 8;
+    out.push(stroke([[x0, y0], [lerp(x0, tipX, 0.3) + sway, lerp(y0, tipY, 0.33)], [lerp(x0, tipX, 0.66) - sway * 0.5, lerp(y0, tipY, 0.68)], [tipX, tipY]], 0.9 + rand() * 0.6, 0.06, 0.3));
   }
-  return out.join("");
+  return `<g fill="${GOLD}">${out.join("")}</g>`;
+}
+const rowRoots = (rand, count, x1 = CX - ROW.half + 2, x2 = CX + ROW.half - 2, dy = 2.5) =>
+  Array.from({ length: count }, (_, i) => {
+    const x = x1 + ((x2 - x1) * (i + 0.2 + rand() * 0.6)) / count;
+    return [x, rowY(x) + dy];
+  });
+
+/** Schultern und Nacken außerhalb des Haars: kalligrafische Kontur, Schraffur im Schatten, unten ausgeblendet */
+function bust() {
+  const right = [
+    [CX + 70, 262],
+    [CX + 98, 276],
+    [CX + 118, 296],
+    [CX + 128, 330],
+    [CX + 132, 362],
+  ];
+  const left = right.map(([x, y]) => [2 * CX - x, y]);
+  const contour = (pts, heavy) => P(line(pts, (t) => (heavy ? 1.8 : 1.05) * swell(t, 0.15, 0.3) + 0.2), `fill="${INK}"`);
+  const hatch = [];
+  for (let k = 0; k < 16; k++) {
+    const x = CX + 84 + k * 2.6;
+    const y = 270 + k * 1.9;
+    hatch.push(P(line([[x, y], [x + 5, y + 9], [x + 8, y + 17]], (t) => 0.6 * swell(t, 0.2, 0.3)), ""));
+  }
+  return `<g mask="url(#fade)">${contour(right, true)}${contour(left, false)}<g fill="${INK}" opacity=".7">${hatch.join("")}</g></g>`;
 }
 
+/* ---------- Befestigung an der Reihe (zart, liegt unter dem Deckhaar) ---------- */
 const ringXs = (count) => Array.from({ length: count }, (_, i) => CX - ROW.half + 6 + ((2 * ROW.half - 12) * i) / (count - 1));
 const rowArc = (x1, x2, dy = 0) => smooth(Array.from({ length: 9 }, (_, k) => x1 + ((x2 - x1) * k) / 8).map((x) => [x, rowY(x) + dy]));
-
-/** Abteilungsscheitel: schmaler Streifen Kopfhaut genau über der Reihe */
-const parting = P(rowArc(CX - ROW.half - 4, CX + ROW.half + 4, -5.2), `stroke="${C.skinLo}" stroke-opacity=".9" stroke-width="2.2" stroke-linecap="round" fill="none"`);
-
-/* ---------- Befestigung am Kopf ---------- */
-const ringAt = (x, y) => `<rect x="${n(x - 2.7)}" y="${n(y - 3.5)}" width="5.4" height="7" rx="2.1" fill="url(#metal)"/><path d="M${n(x - 1.1)} ${n(y - 2.2)}v4.4" stroke="#fff" stroke-opacity=".55" stroke-width=".8" stroke-linecap="round"/>`;
-const band = (w, dy) => P(rowArc(CX - ROW.half, CX + ROW.half, dy), `stroke="${C.extDeep}" stroke-width="${w}" stroke-linecap="round" fill="none"`);
-
+const headRing = (x) => `<rect x="${n(x - 2.4)}" y="${n(rowY(x) - 4.4)}" width="4.8" height="6" rx="1.8" fill="${PAPER}" stroke="${INK}" stroke-width=".6"/>`;
 const HEAD_FIX = {
-  clip: () =>
-    band(3.4, 2.4) +
-    [CX - 34, CX, CX + 34]
-      .map((x) => `<rect x="${n(x - 7.5)}" y="${n(rowY(x) - 3.6)}" width="15" height="6.6" rx="2.4" fill="url(#metal)"/><path d="M${n(x - 5)} ${n(rowY(x) - 1.8)}h10" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>`)
-      .join(""),
-  thin: () => band(1.4, 2.6) + ringXs(7).map((x) => ringAt(x, rowY(x) - 1.6)).join(""),
-  genius: () => band(2.6, 3) + ringXs(7).map((x) => ringAt(x, rowY(x) - 1.6)).join(""),
-  butterfly: () =>
-    band(2.6, 3) +
-    ringXs(7).map((x) => ringAt(x, rowY(x) - 1.6)).join("") +
-    P(`M${CX - ROW.half - 3} ${n(rowY(CX - ROW.half) + 3)}C${CX - 30} ${ROW.y - 19} ${CX + 30} ${ROW.y - 19} ${CX + ROW.half + 3} ${n(rowY(CX + ROW.half) + 3)}C${CX + 30} ${ROW.y - 4} ${CX - 30} ${ROW.y - 4} ${CX - ROW.half - 3} ${n(rowY(CX - ROW.half) + 3)}Z`, `fill="url(#wingFill)" stroke="${C.ext[0]}" stroke-opacity=".6" stroke-width=".6"`),
-  invisible: () => [CX - 37, CX, CX + 37].map((x) => `<rect x="${n(x - 16)}" y="${n(rowY(x) - 2.6)}" width="32" height="4.6" rx="1.8" fill="#fffaf3" fill-opacity=".78" stroke="#cbb79c" stroke-width=".6"/>`).join(""),
-  tape: () => [CX - 37, CX, CX + 37].map((x) => `<rect x="${n(x - 16.5)}" y="${n(rowY(x) - 4.8)}" width="33" height="4.4" rx="1.2" fill="url(#tape)" stroke="#b9a58c" stroke-width=".6"/><rect x="${n(x - 16.5)}" y="${n(rowY(x) + 0.4)}" width="33" height="4.4" rx="1.2" fill="url(#tape)" stroke="#a89277" stroke-width=".6"/>`).join(""),
-  keratin: () => ringXs(8).map((x) => `<path d="M${n(x)} ${n(rowY(x) - 5.5)}c2.8 2.5 2.8 8.5 0 11-2.8-2.5-2.8-8.5 0-11Z" fill="url(#bond)"/>`).join(""),
+  butterfly: () => P(rowArc(CX - ROW.half, CX + ROW.half, 2), `fill="none" stroke="${GOLD}" stroke-width="1.6"`) + ringXs(7).map(headRing).join(""),
+  clip: () => P(rowArc(CX - ROW.half, CX + ROW.half, 2), `fill="none" stroke="${GOLD}" stroke-width="2"`) + [CX - 32, CX, CX + 32].map((x) => `<rect x="${n(x - 7)}" y="${n(rowY(x) - 3.6)}" width="14" height="5.6" rx="2" fill="${PAPER}" stroke="${INK}" stroke-width=".7"/>`).join(""),
+  genius: () => P(rowArc(CX - ROW.half, CX + ROW.half, 2), `fill="none" stroke="${GOLD}" stroke-width="1.6"`) + ringXs(7).map(headRing).join(""),
+  invisible: () => [CX - 35, CX, CX + 35].map((x) => `<rect x="${n(x - 15)}" y="${n(rowY(x) - 2.6)}" width="30" height="4" rx="1.4" fill="${PAPER}" fill-opacity=".85" stroke="${INK}" stroke-width=".5" stroke-dasharray="1.6 1.2"/>`).join(""),
+  keratin: () => ringXs(8).map((x) => `<path d="M${n(x)} ${n(rowY(x) - 5)}c2.4 2.2 2.4 7.8 0 10-2.4-2.2-2.4-7.8 0-10Z" fill="${PAPER}" stroke="${INK}" stroke-width=".55"/>`).join(""),
+  tape: () => [CX - 35, CX, CX + 35].map((x) => `<rect x="${n(x - 15)}" y="${n(rowY(x) - 3.4)}" width="30" height="5.4" rx="1" fill="${PAPER}" stroke="${INK}" stroke-width=".6"/>`).join(""),
+  thin: () => P(rowArc(CX - ROW.half, CX + ROW.half, 2), `fill="none" stroke="${GOLD}" stroke-width="1"`) + ringXs(7).map(headRing).join(""),
 };
+function headRoots(id, rand) {
+  if (id === "invisible" || id === "tape") return [CX - 35, CX, CX + 35].flatMap((x) => rowRoots(rand, 18, x - 14, x + 14, 2.5));
+  if (id === "keratin") return ringXs(8).flatMap((x) => rowRoots(rand, 7, x - 1.6, x + 1.6, 5.5));
+  return rowRoots(rand, 64);
+}
 
-/* ---------- Lupe (Koordinaten relativ zur Lupenmitte) ---------- */
-const scalpY = (x) => -46 + 5 * (x / 76) ** 2;
+/* ---------- Medaille (Koordinaten relativ zur Mitte, Radius 60) ---------- */
+const scalpY = (x) => -34 + 4 * (x / 60) ** 2;
 
-/** Eigenes Haar in der Lupe: freie Strähnen (hinten) und gefasste Bündel durch Ringe/Bondings */
-function lensOwn(rand, { bundles = null, free = 22, grip = false } = {}) {
-  const back = [];
-  const front = [];
+/** Kopfhaut oben in der Medaille: feine waagerechte Schraffur über der Kontur */
+function medScalp() {
+  const lines = [];
+  for (let y = -60; y < -36; y += 2.6) lines.push(`M-66 ${n(y)}H66`);
+  return `<g clip-path="url(#scalpClip)"><path d="${lines.join("")}" stroke="${INK}" stroke-width=".3" opacity=".45"/></g>${P(smooth(Array.from({ length: 9 }, (_, k) => -66 + (132 * k) / 8).map((x) => [x, scalpY(x)])), `fill="none" stroke="${INK}" stroke-width=".8"`)}`;
+}
+
+/** Eigenes Haar in der Medaille: frei fallend oder zu Bündeln gefasst (durch Ring oder Bonding) */
+function medOwn(rand, { bundles = null, free = 26, faint = false } = {}) {
+  const out = [];
   for (let i = 0; i < free; i++) {
-    const x0 = -76 + (152 * (i + 0.2 + rand() * 0.6)) / free;
-    const drift = (rand() - 0.5) * 10;
-    const pts = [[x0, scalpY(x0)], [x0 + drift * 0.2, -14], [x0 + drift * 0.6, 30], [x0 + drift, 86]];
-    const w = 1.5 + rand() * 0.5;
-    back.push(P(ribbon(pts, (t) => w * (0.45 + 0.55 * Math.min(1, t * 7))), `fill="${pick(C.own, rand())}" opacity="${n(0.45 + rand() * 0.35)}"`));
+    const x0 = -64 + (128 * (i + 0.2 + rand() * 0.6)) / free;
+    const drift = (rand() - 0.5) * 6;
+    const pts = [[x0, scalpY(x0)], [x0 + drift * 0.3, -6], [x0 + drift * 0.7, 30], [x0 + drift, 66]];
+    out.push(P(line(pts, (t) => (faint ? 0.65 : 1.05) * swell(t, 0.05, 0.1) + 0.06, 2), faint ? `opacity=".6"` : ""));
   }
   if (bundles) {
     for (const b of bundles) {
-      for (let j = 0; j < 6; j++) {
-        const k = j - 2.5;
-        const x0 = b.x + k * 3 + (rand() - 0.5) * 1.2;
-        const inside = b.x + k * (b.w / 7);
-        const below = b.x + k * 2.2 + (rand() - 0.5) * 3;
-        const pts = [[x0, scalpY(x0)], [lerp(x0, inside, 0.7), lerp(scalpY(x0), b.y, 0.62)], [inside, b.y], [lerp(inside, below, 0.4), b.y + 14], [below, 86]];
-        front.push(P(ribbon(pts, (t) => 1.6 * (0.45 + 0.55 * Math.min(1, t * 7))), `fill="${pick(C.own, rand())}"`));
+      for (let j = 0; j < 5; j++) {
+        const k = j - 2;
+        const x0 = b.x + k * 3.4 + (rand() - 0.5);
+        const inside = b.x + k * (b.w / 6);
+        const below = b.x + k * 2.6 + (rand() - 0.5) * 2;
+        const pts = [[x0, scalpY(x0)], [lerp(x0, inside, 0.7), lerp(scalpY(x0), b.y, 0.6)], [inside, b.y], [lerp(inside, below, 0.4), b.y + 12], [below, 66]];
+        out.push(P(line(pts, (t) => 1.3 * swell(t, 0.04, 0.08) + 0.1, 2)));
       }
     }
   }
-  if (grip) {
-    for (let i = 0; i < 12; i++) {
-      const x0 = -27 + (54 * (i + 0.5)) / 12 + (rand() - 0.5) * 1.6;
-      const pts = [[x0, scalpY(x0)], [x0, -6], [x0 + (rand() - 0.5) * 3, 40], [x0 + (rand() - 0.5) * 7, 86]];
-      front.push(P(ribbon(pts, (t) => 1.7 * (0.45 + 0.55 * Math.min(1, t * 7))), `fill="${pick(C.own, rand())}"`));
-    }
-  }
-  return { back: back.join(""), front: front.join("") };
+  return `<g fill="${INK}">${out.join("")}</g>`;
 }
 
-function lensExt(rand, roots, w = 3.4) {
-  return roots
+function medExt(rand, roots) {
+  return `<g fill="${GOLD}">${roots
     .map(([x, y]) => {
-      const drift = (rand() - 0.5) * 16 + (x / 76) * 6;
-      const pts = [[x, y], [x + drift * 0.12, y + (86 - y) * 0.3], [x + drift * 0.55, y + (86 - y) * 0.66], [x + drift, 88]];
-      const ww = w * (0.85 + rand() * 0.5);
-      return P(ribbon(pts, (t) => ww * (0.75 + 0.25 * Math.min(1, t * 4))), `fill="${pick(C.ext, rand())}"`);
+      const drift = (rand() - 0.5) * 7;
+      const w = 0.8 + rand() * 0.55;
+      return P(line([[x, y], [x + drift * 0.2, lerp(y, 66, 0.35)], [x + drift * 0.7, lerp(y, 66, 0.7)], [x + drift, 68]], (t) => w * smoothstep(0, 0.08, t) + 0.05, 2));
     })
-    .join("");
+    .join("")}</g>`;
 }
 const spread = (rand, count, x1, x2, y) => Array.from({ length: count }, (_, i) => [x1 + ((x2 - x1) * (i + 0.2 + rand() * 0.6)) / count, y]);
 
-const lensScalp = `<path d="M-90 -90H90V-41C44 -51 -44 -51 -90 -41Z" fill="url(#skinL)"/><path d="M-90 -41C-44 -51 44 -51 90 -41" fill="none" stroke="${C.skinLine}" stroke-width="1"/>`;
-
-/** Mikroring: Metallhülse mit Lichtkante */
-const lensRing = (x, y) =>
-  `<rect x="${n(x - 7.5)}" y="${n(y - 9)}" width="15" height="18" rx="6.5" fill="url(#metalL)"/><path d="M${n(x - 3.6)} ${n(y - 5.6)}v11.2" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/><path d="M${n(x + 4.4)} ${n(y - 5)}v10" stroke="#000" stroke-opacity=".3" stroke-width="1" stroke-linecap="round"/>`;
-
-/** Naht: Faden vom Band zu den Ringen */
-const stitches = (xs, yRing, yBand) => {
+/** Schraffur innerhalb eines Rechtecks (senkrecht), für Schattenseiten von Metall und Band */
+const vhatch = (x1, x2, y1, y2, step = 1.5, w = 0.32) => {
   let d = "";
-  xs.forEach((x, i) => {
-    d += `M${n(x - 4)} ${n(yRing + 8.5)}L${n(x - 7)} ${n(yBand)}M${n(x + 4)} ${n(yRing + 8.5)}L${n(x + 7)} ${n(yBand)}`;
-    if (i < xs.length - 1) d += `M${n(x + 7)} ${n(yBand)}L${n(xs[i + 1] - 7)} ${n(yBand)}`;
-  });
-  return P(d, `stroke="${C.ink}" stroke-width=".9" stroke-dasharray="2.4 1.8" stroke-linecap="round" fill="none" opacity=".7"`);
+  for (let x = x1; x <= x2; x += step) d += `M${n(x)} ${n(y1)}V${n(y2)}`;
+  return P(d, `stroke="${INK}" stroke-width="${w}"`);
 };
-const lensBand = (y, h) => `<rect x="-80" y="${n(y)}" width="160" height="${n(h)}" rx="${n(Math.min(1.5, h / 2))}" fill="url(#bandL)"/><path d="M-80 ${n(y + 0.6)}H80" stroke="${C.extHi}" stroke-opacity=".7" stroke-width=".7"/>`;
+const dhatch = (x1, x2, y1, y2, step = 2.2, color = GOLD, w = 0.45) => {
+  let d = "";
+  for (let x = x1 - (y2 - y1); x <= x2; x += step) d += `M${n(Math.max(x1, x))} ${n(y2 - Math.max(0, x1 - x))}L${n(Math.min(x2, x + (y2 - y1)))} ${n(y1 + Math.max(0, x + (y2 - y1) - x2))}`;
+  return P(d, `stroke="${color}" stroke-width="${w}"`);
+};
 
-const LENS_FIX = {
+/** Mikroring: Hülse mit Kontur, Schattenschraffur rechts, Goldlicht links */
+const medRing = (x, y) =>
+  `<rect x="${n(x - 6)}" y="${n(y - 8)}" width="12" height="16" rx="5" fill="${PAPER}" stroke="${INK}" stroke-width="1.15"/>` +
+  `<g clip-path="url(#r${Math.round(x + 100)})">${vhatch(x + 0.5, x + 6, y - 8, y + 8, 1.3, 0.34)}</g>` +
+  `<clipPath id="r${Math.round(x + 100)}"><rect x="${n(x - 6)}" y="${n(y - 8)}" width="12" height="16" rx="5"/></clipPath>` +
+  `<path d="M${n(x - 3.2)} ${n(y - 5)}v10" stroke="${GOLD_LIGHT}" stroke-width=".9" stroke-linecap="round"/>`;
+
+/** Naht: goldener Faden vom Band zu den Ringen */
+const stitches = (xs, yRing, yBand) =>
+  P(
+    xs.map((x) => `M${n(x - 3.5)} ${n(yRing + 8)}L${n(x - 6.5)} ${n(yBand)}M${n(x + 3.5)} ${n(yRing + 8)}L${n(x + 6.5)} ${n(yBand)}`).join(""),
+    `stroke="${GOLD}" stroke-width=".7" stroke-dasharray="1.8 1.4" fill="none"`,
+  );
+
+/** Tressenband: Kontur in Tusche, Fläche golden schraffiert */
+const medBand = (y, h) => `<rect x="-66" y="${n(y)}" width="132" height="${n(h)}" fill="${PAPER}" stroke="${INK}" stroke-width=".7"/>${h > 2.5 ? dhatch(-66, 66, y, y + h, 2, GOLD, 0.5) : P(`M-66 ${n(y + h / 2)}H66`, `stroke="${GOLD}" stroke-width="${n(h * 0.7)}"`)}`;
+
+const MED_FIX = {
   clip(rand) {
-    const own = lensOwn(rand, { free: 20, grip: true });
-    const ext = lensExt(rand, spread(rand, 20, -72, 72, 18));
-    // Haarclip: Bügel mit Silikonsteg, Kamm greift das eigene Haar
-    const teeth = Array.from({ length: 7 }, (_, i) => -21 + i * 7).map((x) => `<path d="M${n(x - 1.5)} -9V7.5a1.5 1.5 0 0 0 3 0V-9Z" fill="url(#metalL)"/>`).join("");
-    const body = `<path d="M-27 -21H27a6 6 0 0 1 6 6V-8a6 6 0 0 1-6 6H-27a6 6 0 0 1-6-6V-15a6 6 0 0 1 6-6Z" fill="url(#metalL)"/><rect x="-19" y="-16.5" width="38" height="9" rx="4.5" fill="#efe4d6"/><path d="M-25 -19H25" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>`;
-    const stitch = `<path d="M-30 -2V14M30 -2V14" stroke="${C.ink}" stroke-width=".9" stroke-dasharray="2 1.6" opacity=".6"/>`;
-    return own.back + lensBand(12, 9) + ext + own.front + stitch + teeth + body;
+    const own = medOwn(rand, { free: 22 });
+    const ext = medExt(rand, spread(rand, 26, -60, 60, 13));
+    const teeth = Array.from({ length: 6 }, (_, i) => -17.5 + i * 7).map((x) => P(line([[x, -6], [x, 1], [x, 8]], (t) => 1.3 - 0.6 * t), `fill="${INK}"`)).join("");
+    const body = `<rect x="-24" y="-21" width="48" height="15" rx="5" fill="${PAPER}" stroke="${INK}" stroke-width=".95"/><g clip-path="url(#clipBody)">${vhatch(-24, 24, -14, -6, 1.4, 0.34)}</g><clipPath id="clipBody"><rect x="-24" y="-21" width="48" height="15" rx="5"/></clipPath><rect x="-15" y="-17" width="30" height="6" rx="3" fill="${PAPER}" stroke="${INK}" stroke-width=".6"/><path d="M-20 -19.2H20" stroke="${GOLD_LIGHT}" stroke-width=".9" stroke-linecap="round"/>`;
+    return own + medBand(8, 6) + ext + teeth + body;
   },
   thin(rand) {
-    const xs = [-40, 0, 40];
-    const own = lensOwn(rand, { bundles: xs.map((x) => ({ w: 9, x, y: -12 })), free: 16 });
-    const ext = lensExt(rand, spread(rand, 24, -74, 74, 14), 3.4);
-    return own.back + lensBand(11.5, 3.2) + ext + stitches(xs, -12, 13) + own.front + xs.map((x) => lensRing(x, -12)).join("");
+    const xs = [-34, 0, 34];
+    const own = medOwn(rand, { bundles: xs.map((x) => ({ w: 7, x, y: -14 })), faint: true, free: 18 });
+    const ext = medExt(rand, spread(rand, 28, -62, 62, 11.5));
+    return own + medBand(9, 2) + ext + stitches(xs, -14, 10) + xs.map((x) => medRing(x, -14)).join("");
   },
   genius(rand) {
-    const xs = [-40, 0, 40];
-    const own = lensOwn(rand, { bundles: xs.map((x) => ({ w: 9, x, y: -12 })), free: 16 });
-    const ext = lensExt(rand, spread(rand, 22, -74, 74, 17), 3.8);
-    return own.back + lensBand(10.5, 6.5) + ext + stitches(xs, -12, 12) + own.front + xs.map((x) => lensRing(x, -12)).join("");
+    const xs = [-34, 0, 34];
+    const own = medOwn(rand, { bundles: xs.map((x) => ({ w: 7, x, y: -14 })), faint: true, free: 18 });
+    const ext = medExt(rand, spread(rand, 26, -62, 62, 14));
+    return own + medBand(8, 6) + ext + stitches(xs, -14, 8.5) + xs.map((x) => medRing(x, -14)).join("");
   },
   butterfly(rand) {
-    const xs = [-40, 0, 40];
-    const own = lensOwn(rand, { bundles: xs.map((x) => ({ w: 9, x, y: -14 })), free: 16 });
-    const ext = lensExt(rand, spread(rand, 22, -74, 74, 17), 3.8);
-    // Flügel: das obere Haar der Tresse wird über die Ringe gelegt und fällt als Schleier darüber
-    const flap = `<path d="M-88 15C-62 -38 62 -38 88 15C62 -6 -62 -6 -88 15Z" fill="url(#wingFill)"/>`;
-    const veil = [];
+    const xs = [-34, 0, 34];
+    const own = medOwn(rand, { bundles: xs.map((x) => ({ w: 7, x, y: -16 })), faint: true, free: 18 });
+    const ext = medExt(rand, spread(rand, 26, -62, 62, 14));
+    // Flügel: das Haar der Tresse wird über die Ringreihe gelegt und fällt als Schleier davor
+    const wings = [];
     for (let i = 0; i < 16; i++) {
-      const x = -78 + (156 * (i + 0.3 + rand() * 0.4)) / 16;
-      const top = -26 + 24 * (x / 84) ** 2;
-      veil.push(P(smooth([[x - 5, 14], [x - 2, top + 5], [x + 4, top], [x + 10, top + 7], [x + 12, 40], [x + 14, 88]]), `stroke-width="${n(0.7 + rand() * 0.6)}" opacity="${n(0.5 + rand() * 0.35)}"`));
+      const x = -60 + (120 * (i + 0.3 + rand() * 0.4)) / 16;
+      const top = -34 + 18 * (x / 64) ** 2;
+      wings.push(P(line([[x - 4, 10], [x - 3, top + 8], [x + 2, top], [x + 7, top + 8], [x + 9, 30], [x + 10, 68]], (t) => 0.6 * swell(t, 0.06, 0.05) + 0.05)));
     }
-    return own.back + lensBand(10.5, 6.5) + ext + stitches(xs, -14, 12) + own.front + xs.map((x) => lensRing(x, -14)).join("") + flap + `<g fill="none" stroke="${C.ext[1]}" stroke-linecap="round">${veil.join("")}</g>`;
+    return own + medBand(8, 6) + ext + stitches(xs, -16, 8.5) + xs.map((x) => medRing(x, -16)).join("") + `<g fill="${GOLD}" opacity=".9">${wings.join("")}</g>`;
   },
   invisible(rand) {
-    const own = lensOwn(rand, { free: 20 });
-    // Haar ist in den hauchdünnen Streifen eingearbeitet und tritt wie aus der Kopfhaut aus
-    const roots = spread(rand, 26, -66, 66, -2);
-    const ext = lensExt(rand, roots, 2.8);
-    const tape = `<rect x="-72" y="-9" width="144" height="12" rx="3.5" fill="#fffaf3" fill-opacity=".6" stroke="#c8b397" stroke-width=".9"/><path d="M-68 -6.5H68" stroke="#fff" stroke-opacity=".85" stroke-width="1"/>`;
-    const dots = roots.map(([x]) => `<circle cx="${n(x)}" cy="${n(-3 + (rand() - 0.5) * 4)}" r="1" fill="${C.extDeep}" opacity=".7"/>`).join("");
-    return own.back + own.front + ext + tape + dots;
-  },
-  tape(rand) {
-    const own = lensOwn(rand, { free: 20 });
-    const ext = lensExt(rand, spread(rand, 22, -64, 64, 15), 3.8);
-    // Sandwich: ein Klebestreifen hinter dem eigenen Haar, einer davor
-    const back = `<path d="M-64 -18H60l4 4V-4H-60l-4-4Z" fill="url(#tape)" stroke="#b9a58c" stroke-width=".9"/>`;
-    const front = `<path d="M-68 -6H64l4 4V12H-64l-4-4Z" fill="url(#tape)" fill-opacity=".94" stroke="#a48d72" stroke-width="1"/><path d="M-64 -2.5H63" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/>`;
-    return back + own.back + own.front + ext + front;
+    const own = medOwn(rand, { faint: true, free: 22 });
+    const roots = spread(rand, 26, -58, 58, -4);
+    const ext = medExt(rand, roots);
+    const tape = `<rect x="-62" y="-10" width="124" height="10" rx="2.5" fill="${PAPER}" fill-opacity=".7" stroke="${INK}" stroke-width=".7"/>`;
+    const dots = roots.map(([x]) => `<circle cx="${n(x)}" cy="${n(-5 + (rand() - 0.5) * 3)}" r=".75" fill="${INK}"/>`).join("");
+    return own + tape + ext + dots;
   },
   keratin(rand) {
-    const xs = [-42, 0, 42];
-    const own = lensOwn(rand, { bundles: xs.map((x) => ({ w: 5, x, y: -20 })), free: 16 });
-    const ext = lensExt(rand, xs.flatMap((x) => spread(rand, 6, x - 5, x + 5, 16)), 2.8);
-    // Bonding: spindelförmig, das Keratin umschließt eigenes Haar und Extension-Strähne
-    const bonds = xs.map((x) => `<path d="M${x} -26c9 10 9 36 0 46-9-10-9-36 0-46Z" fill="url(#bond)"/><path d="M${x - 2.8} -15c-.8 9-.8 17 0 24" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" fill="none"/>`).join("");
-    return own.back + ext + own.front + bonds;
+    const xs = [-34, 0, 34];
+    const own = medOwn(rand, { bundles: xs.map((x) => ({ w: 4, x, y: -24 })), faint: true, free: 16 });
+    const ext = medExt(rand, xs.flatMap((x) => spread(rand, 7, x - 4, x + 4, 16)));
+    const bonds = xs
+      .map((x, i) => {
+        const id = `b${i}`;
+        return `<path d="M${x} -27c8 9 8 36 0 45-8-9-8-36 0-45Z" fill="${PAPER}" stroke="${INK}" stroke-width=".85"/><clipPath id="${id}"><path d="M${x} -27c8 9 8 36 0 45-8-9-8-36 0-45Z"/></clipPath><g clip-path="url(#${id})">${vhatch(x + 0.6, x + 8, -27, 18, 1.4, 0.34)}${dhatch(x + 1, x + 8, -18, 10, 2.4, INK, 0.28)}</g><path d="M${x - 2.6} -16c-.6 8-.6 17 0 25" stroke="${GOLD_LIGHT}" stroke-width="1" stroke-linecap="round" fill="none"/>`;
+      })
+      .join("");
+    return own + ext + bonds;
+  },
+  tape(rand) {
+    const back = `<rect x="-58" y="-20" width="114" height="11" rx="1.5" fill="none" stroke="${INK}" stroke-width=".6" stroke-dasharray="2 1.6"/>`;
+    const own = medOwn(rand, { free: 22 });
+    const ext = medExt(rand, spread(rand, 26, -58, 58, 9));
+    let h = "";
+    for (let y = -6; y < 8; y += 2.2) h += `M-60 ${n(y)}H58`;
+    const front = `<rect x="-62" y="-9" width="122" height="18" rx="1.5" fill="${PAPER}" fill-opacity=".86" stroke="${INK}" stroke-width=".85"/>${P(h, `stroke="${INK}" stroke-width=".28" opacity=".6"`)}<path d="M-60 -7.4H58" stroke="${GOLD_LIGHT}" stroke-width=".9"/>`;
+    return back + own + ext + front;
   },
 };
 
+/* ---------- Ziffern I, II, III als Pfade (keine Schrift nötig, überall gleich) ---------- */
+function numeral(count, x, y, s = 1) {
+  const stems = Array.from({ length: count }, (_, i) => x + i * 4.2 * s);
+  const w = (count - 1) * 4.2 * s;
+  const stem = stems.map((sx) => `M${n(sx)} ${n(y)}v${n(9 * s)}`).join("");
+  const serif = `M${n(x - 1.6 * s)} ${n(y)}h${n(w + 3.2 * s)}M${n(x - 1.6 * s)} ${n(y + 9 * s)}h${n(w + 3.2 * s)}`;
+  return `<path d="${stem}" stroke="${GOLD}" stroke-width="${n(1.15 * s)}"/><path d="${serif}" stroke="${GOLD}" stroke-width="${n(0.6 * s)}"/>`;
+}
+const leader = (from, to) => `<path d="M${n(from[0])} ${n(from[1])}L${n(to[0])} ${n(to[1])}" stroke="${GOLD}" stroke-width=".85"/><circle cx="${n(to[0])}" cy="${n(to[1])}" r="1.9" fill="${GOLD}"/>`;
+
 /* ---------- Zusammensetzen ---------- */
-function defs(lens, withHead) {
-  const ly = lens.y;
-  const head = withHead
-    ? `<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="120" y2="300"><stop offset="0" stop-color="${C.skinHi}"/><stop offset="1" stop-color="${C.skinLo}"/></linearGradient>
-<linearGradient id="bust" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="300"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="bustFade" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300"><rect width="400" height="300" fill="url(#bust)"/></mask>
-<radialGradient id="peek" gradientUnits="userSpaceOnUse" cx="${PEEK.x}" cy="${PEEK.y}" r="15"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset=".72" stop-color="#000" stop-opacity=".86"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<mask id="topMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300"><rect width="400" height="300" fill="#fff"/><circle cx="${PEEK.x}" cy="${PEEK.y}" r="15" fill="url(#peek)"/></mask>
-<radialGradient id="ownFill" gradientUnits="userSpaceOnUse" cx="${CX - 22}" cy="${SKULL.cy - 40}" r="200"><stop offset="0" stop-color="#5b4230"/><stop offset=".3" stop-color="#3c2a1e"/><stop offset=".7" stop-color="#261a12"/><stop offset="1" stop-color="#1a110b"/></radialGradient>
-<linearGradient id="extFill" gradientUnits="userSpaceOnUse" x1="0" y1="${ROW.y - 8}" x2="0" y2="298"><stop offset="0" stop-color="#94672f"/><stop offset=".3" stop-color="#bb8c4c"/><stop offset=".75" stop-color="#d6ad6d"/><stop offset="1" stop-color="#e4c48d"/></linearGradient>
-<filter id="soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
-<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5c50"/><stop offset=".5" stop-color="#2d241d"/><stop offset="1" stop-color="#15100c"/></linearGradient>`
-    : "";
-  return `<defs>${head}
-<linearGradient id="skinL" gradientUnits="userSpaceOnUse" x1="0" y1="${ly - 80}" x2="0" y2="${ly - 40}"><stop offset="0" stop-color="${C.skinHi}"/><stop offset="1" stop-color="${C.skinLo}"/></linearGradient>
-<linearGradient id="metalL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a221c"/><stop offset=".3" stop-color="#5e5045"/><stop offset=".6" stop-color="#2a221c"/><stop offset="1" stop-color="#120d0a"/></linearGradient>
-<linearGradient id="bandL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87533"/><stop offset="1" stop-color="#7a5320"/></linearGradient>
-<linearGradient id="tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf5ec"/><stop offset="1" stop-color="#e2d2bc"/></linearGradient>
-<linearGradient id="bond" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8752a"/><stop offset=".42" stop-color="#ecc97e"/><stop offset="1" stop-color="#946426"/></linearGradient>
-<linearGradient id="wingFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ext[3]}" stop-opacity=".72"/><stop offset="1" stop-color="${C.ext[1]}" stop-opacity=".38"/></linearGradient>
-<radialGradient id="lensShade" cx=".5" cy=".42" r=".62"><stop offset=".78" stop-color="#4a341c" stop-opacity="0"/><stop offset="1" stop-color="#4a341c" stop-opacity=".16"/></radialGradient>
-<filter id="lift" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4a341c" flood-opacity=".2"/></filter>
-<clipPath id="lensClip"><circle cx="${lens.x}" cy="${lens.y}" r="${lens.r}"/></clipPath>
-</defs>`;
+function medallion(id, rand, m, { frame = true } = {}) {
+  return `<g clip-path="url(#medClip)"><circle cx="${m.x}" cy="${m.y}" r="${m.r}" fill="${PAPER}"/><g transform="translate(${m.x} ${m.y})">${medScalp()}${MED_FIX[id](rand)}</g></g>${
+    frame ? `<circle cx="${m.x}" cy="${m.y}" r="${m.r + 3.5}" fill="none" stroke="${PAPER}" stroke-width="7"/>` : ""
+  }<circle cx="${m.x}" cy="${m.y}" r="${m.r}" fill="none" stroke="${GOLD}" stroke-width="1.7"/><circle cx="${m.x}" cy="${m.y}" r="${m.r - 3.5}" fill="none" stroke="${INK}" stroke-width=".6"/>`;
 }
+const defs = (m, extra = "") =>
+  `<defs><clipPath id="medClip"><circle cx="${m.x}" cy="${m.y}" r="${m.r}"/></clipPath><clipPath id="scalpClip"><path d="M-70 -70H70V${n(scalpY(70))}C30 -38 -30 -38 -70 ${n(scalpY(-70))}Z"/></clipPath>${extra}</defs>`;
 
-function lensGroup(id, rand, lens) {
-  return `<g clip-path="url(#lensClip)"><circle cx="${lens.x}" cy="${lens.y}" r="${lens.r}" fill="${C.lens}"/><g transform="translate(${lens.x} ${lens.y})">${lensScalp}${LENS_FIX[id](rand)}</g><circle cx="${lens.x}" cy="${lens.y}" r="${lens.r}" fill="url(#lensShade)"/></g>`;
-}
-const lensFrame = (lens) => `<circle cx="${lens.x}" cy="${lens.y}" r="${lens.r + 2.5}" fill="none" stroke="#fff" stroke-width="5" filter="url(#lift)"/><circle cx="${lens.x}" cy="${lens.y}" r="${lens.r}" fill="none" stroke="${C.lensRing}" stroke-width="1.5"/>`;
-
-function full(id) {
-  const rand = rng(seedOf(id));
-  const mark = PEEK;
-  const dx = LENS.x - mark.x;
-  const dy = LENS.y - mark.y;
+function plate(id) {
+  const rand = rng(seedOf(id) + 3);
+  const mark = [CX + 34, rowY(CX + 34)];
+  const dx = MED.x - mark[0];
+  const dy = MED.y - mark[1];
   const len = Math.hypot(dx, dy);
-  const [ux, uy] = [dx / len, dy / len];
-  const end = [LENS.x - ux * (LENS.r + 4), LENS.y - uy * (LENS.r + 4)];
-  const lead = `<circle cx="${n(mark.x)}" cy="${n(mark.y)}" r="12" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.6"/><circle cx="${n(mark.x)}" cy="${n(mark.y)}" r="12" fill="none" stroke="${C.line}" stroke-width="1.1"/><path d="M${n(mark.x + ux * 12)} ${n(mark.y + uy * 12)}L${n(end[0])} ${n(end[1])}" stroke="${C.line}" stroke-width="1"/><circle cx="${n(end[0])}" cy="${n(end[1])}" r="2" fill="${C.line}"/>`;
-  const own = ownHair(rand);
-  const ext = extHair(rand);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600">${defs(LENS, true)}
-<clipPath id="ownClip"><path d="${own.mass}"/></clipPath><clipPath id="extClip"><path d="${ext.mass}"/></clipPath>
-<path d="${headOutline}" fill="url(#skin)" stroke="${C.skinLine}" stroke-width="1" mask="url(#bustFade)"/>
-<path d="${baseMass}" fill="${C.base}"/>
-${parting}
-<path d="${ext.mass}" fill="url(#extFill)"/><g clip-path="url(#extClip)" fill="none" stroke-linecap="round">${ext.lines}</g><g fill="none" stroke-linecap="round">${wisps(rand, ext.tips, "#c99f63")}</g>
+  const edge = [MED.x - (dx / len) * (MED.r + 7), MED.y - (dy / len) * (MED.r + 7)];
+  const fade = `<linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><rect width="360" height="360" fill="url(#fadeG)"/></mask>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="720" height="720">${defs(MED, fade)}
+${bust()}
+${extHair(rand, headRoots(id, rand))}
 ${HEAD_FIX[id]()}
-<g mask="url(#topMask)"><path d="${own.mass}" fill="url(#ownFill)"/><g clip-path="url(#ownClip)"><g fill="none" stroke-linecap="round">${own.lines}</g><path d="${own.glow}" fill="#d9b48e" opacity=".3" filter="url(#soft)"/><g fill="none" stroke="#dcbb98" stroke-linecap="round">${own.streaks}</g></g><g fill="none" stroke-linecap="round">${wisps(rand, own.tips, "#2a1d14")}</g></g>
-<g fill="none" stroke="${C.ownHi}" stroke-linecap="round">${flyaways(rand, 8)}</g>
-${lead}
-${lensGroup(id, rand, LENS)}
-${lensFrame(LENS)}
+${ownHair(rand)}
+<circle cx="${n(mark[0])}" cy="${n(mark[1])}" r="7" fill="none" stroke="${PAPER}" stroke-width="2.4"/><circle cx="${n(mark[0])}" cy="${n(mark[1])}" r="7" fill="none" stroke="${GOLD}" stroke-width="1.3"/>
+<path d="M${n(mark[0] + (dx / len) * 7)} ${n(mark[1] + (dy / len) * 7)}L${n(edge[0])} ${n(edge[1])}" stroke="${GOLD}" stroke-width="1"/>
+${medallion(id, rand, MED)}
+${numeral(1, 24, 88, 1.45)}${leader([36, 101], [CX - 72, 112])}
+${numeral(2, MED.x - 5, MED.y - MED.r - 28, 1.45)}
+${numeral(3, 16, 316, 1.45)}${leader([38, 329], [CX - 50, 300])}
 </svg>`;
 }
 
 function detail(id) {
-  const rand = rng(seedOf(id) + 1);
-  const lens = { r: 76, x: 80, y: 80 };
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="320" height="320">${defs(lens, false)}${lensGroup(id, rand, lens)}<circle cx="80" cy="80" r="75.5" fill="none" stroke="${C.lensRing}" stroke-width="1.6"/></svg>`;
+  const rand = rng(seedOf(id) + 5);
+  const m = { r: 64, x: 70, y: 70 };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="280" height="280">${defs(m)}${medallion(id, rand, m, { frame: false })}</svg>`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(OUT, { recursive: true });
   for (const id of METHODS) {
-    writeFileSync(join(OUT, `technik-${id}.svg`), full(id).replace(/\n/g, ""));
+    writeFileSync(join(OUT, `technik-${id}.svg`), plate(id).replace(/\n/g, ""));
     writeFileSync(join(OUT, `technik-${id}-detail.svg`), detail(id).replace(/\n/g, ""));
   }
-  console.log(`${METHODS.length * 2} Illustrationen nach ${OUT}`);
+  console.log(`${METHODS.length * 2} Tafeln nach ${OUT}`);
 }

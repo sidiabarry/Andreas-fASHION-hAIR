@@ -84,23 +84,18 @@ export async function Assurance({ locale, madeToOrder }: { locale: Locale; madeT
   );
 }
 
-/** Extensions: die Technik hinter der Packung, kompakt mit Skizze und Sprung in den Vergleich. */
-export async function TechniqueSpotlight({ method, image, locale }: { method: MethodId; image: string | null; locale: Locale }) {
+/** Extensions: die Technik hinter der Packung als gerahmte Tafel (Croquis mit Detail-Medaille) und Sprung in den Vergleich. */
+export async function TechniqueSpotlight({ method, locale }: { method: MethodId; locale: Locale }) {
   const t = await getTranslations({ locale });
   const name = t(`ext.methods.${method}.name`);
   return (
     <section aria-labelledby="pdp-tech-title" className="pdp-tech">
-      <div className="pdp-tech__media">
-        {image ? (
-          <figure className="pdp-tech__img">
-            <Image alt="" fill sizes="(max-width: 760px) 92vw, 360px" src={image} />
-          </figure>
-        ) : null}
-        <figure className="pdp-tech__diagram">
-          <MethodDiagram id={method} title={t("ext.labels.diagram", { name })} />
+      <figure className="xe-plate pdp-tech__plate">
+        <MethodDiagram id={method} title={t("ext.labels.diagram", { name })} />
+        <figcaption>
           <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />
-        </figure>
-      </div>
+        </figcaption>
+      </figure>
       <div className="pdp-tech__copy">
         <p className="af-mono">{t("pdp.techKicker")}</p>
         <h2 className="af-h2" id="pdp-tech-title">

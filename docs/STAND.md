@@ -3,6 +3,20 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 28.11.2026, abends (Königliches Atelier: Tafeln und ruhige Kompositionen)
+
+Auftrag: Darstellungen „hochprofessionell, wie ein königliches Atelier, nicht wie aus dem Bastelkasten“.
+
+- **Technik-Tafeln im Stil eines Atelierhandbuchs (Kupferstich, Croquis):**
+  - Tusche auf Elfenbein, wenige an- und abschwellende Federstriche, Licht von links oben mit Lichtlücke auf dem Oberkopf.
+  - Extension als feine Goldlinien; Detail-Medaille mit doppeltem Ring (Befestigung in Stichtechnik mit Schraffur).
+  - Römische Ziffern I eigenes Haar · II Befestigung · III Extension; Schlüssel darunter, übersetzt.
+  - Erzeugt mit `node scripts/illustrationen/technik.mjs`; je Tafel ca. 35 KB, komprimiert ca. 10 KB.
+- **Kopfbereich der Extensions-Seite:** keine schrägen, schwebenden Produktkarten mehr. Atelierfilm im Rundbogen mit feiner Innenlinie; darunter „Film aus dem Atelier“ und das Stück aus dem Film mit Preis und Link.
+- **Technik-Kapitel:** nichts überlappt mehr. Großes Produktfoto mit Passepartout-Linie, darunter gerahmte Tafel (doppelte Linie: Gold außen, Tusche innen) und Nahaufnahme; am Handy zum Wischen.
+- **Produktseite „Die Technik dahinter“:** gerahmte Tafel statt Collage aus Foto und Skizze.
+- **„Wie fällt das Haar bei mir?“ und Scheitel** als lavierte Federzeichnung: Tuschestriche und zarter Farbhauch in der gemessenen Haarfarbe des Stücks.
+
 ## Stand 28.11.2026 (Illustrationen neu gezeichnet)
 
 - **Technik-Illustrationen (7 Methoden)** ersetzen die alten Strich-Skizzen. Sie zeigen den Hinterkopf einer Frisierpuppe mit fallendem, glänzendem Haar. Ein Guckloch zeigt die Befestigung unter dem Deckhaar, die Lupe zeigt sie vergrößert: Clip mit Kamm, Mikroringe mit Naht, Butterfly-Flügel, Klebestreifen-Sandwich, Invisible Tape, Keratin-Bonding.

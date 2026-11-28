@@ -120,7 +120,6 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     : [];
   const quick = method ? (t.raw(`ext.methods.${method}.pros`) as string[]) : (copy?.benefits ?? []).map((line) => line.split("→")[0].trim());
   // Detailaufnahme der Packung für „Die Technik dahinter“
-  const techImage = product.extraImages?.at(-1) ?? product.secondImage ?? null;
   const otherPacks = isExtension ? byCategory("extensions").filter((item) => item.slug !== product.slug && available(item)).map((item) => item.image) : [];
 
   const productJson = {
@@ -289,7 +288,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       </div>
       <div className="af-zone-light af-zone-fade-top af-zone-band af-pdp__after">
         <div className="af-wrap">
-          {isExtension && method ? <TechniqueSpotlight image={techImage} locale={locale} method={method} /> : null}
+          {isExtension && method ? <TechniqueSpotlight locale={locale} method={method} /> : null}
           {isExtension ? <ColorsBand images={otherPacks} locale={locale} product={`${text.name}, ${text.subtitle}`} /> : null}
           {hair && !isExtension ? <PartingCompass colors={product.swatch ?? null} extraAlt="" extraImage={null} /> : null}
           {product.netWeightGrams ? <WeightCompare grams={product.netWeightGrams} locale={locale} /> : null}

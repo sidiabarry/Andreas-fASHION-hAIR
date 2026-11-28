@@ -64,11 +64,10 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const list = (id: MethodId, key: string) => t.raw(`ext.methods.${id}.${key}`) as string[];
   const packsHref = (id: MethodId) => `/${locale}/kollektion?kategorie=extensions&methode=${id}`;
 
-  // Hero: Film der Locken (echte Aufnahme) und zwei Detailkacheln
-  const heroFilm = showcases.find((s) => s.film)?.film ?? null;
-  const heroTiles = [showcases.find((s) => s.id === "butterfly"), showcases.find((s) => s.id === "invisible")].filter(
-    (s): s is (typeof showcases)[number] & { image: string } => Boolean(s && s.image),
-  );
+  // Hero: Atelierfilm (echte Aufnahme) im Rundbogen, darunter das Stück aus dem Film
+  const heroShow = showcases.find((s) => s.film) ?? null;
+  const heroFilm = heroShow?.film ?? null;
+  const heroProduct = heroShow ? (heroShow.products.find((p) => p.video) ?? heroShow.products[0] ?? null) : null;
 
   const finderMethods: FinderMethod[] = showcases.map((s) => ({
     best: m(s.id, "best"),
@@ -156,24 +155,22 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
           <div className="xe-hero__stage">
             {heroFilm ? (
               <figure className="xe-hero__film">
-                <Image alt="" fill priority sizes="(max-width: 900px) 70vw, 420px" src={heroFilm.poster} />
+                <Image alt="" fill priority sizes="(max-width: 900px) 80vw, 440px" src={heroFilm.poster} />
                 <AmbientVideo desktop={heroFilm.src} mobile={heroFilm.src} />
-                <figcaption>{t("ext.hero.filmLabel")}</figcaption>
               </figure>
             ) : null}
-            {heroTiles.map((tile, i) => {
-              const product = tile.products[0];
-              const name = m(tile.id, "name");
-              return (
-                <Link aria-label={t("ext.hero.tileLabel", { name })} className={`xe-hero__tile xe-hero__tile--${i + 1}`} href={`/produkt/${product.slug}`} key={tile.id}>
-                  <Image alt="" height={520} sizes="200px" src={tile.image} width={390} />
-                  <span>
-                    <b>{name}</b>
-                    <i>{formatPrice(product.priceCents, locale)}</i>
-                  </span>
-                </Link>
-              );
-            })}
+            {heroFilm ? (
+              <p className="xe-hero__cap">
+                <span>{t("ext.hero.filmKicker")}</span>
+                {heroShow && heroProduct ? (
+                  <Link className="xe-hero__piece" href={`/produkt/${heroProduct.slug}`}>
+                    <em>{m(heroShow.id, "name")}</em>
+                    <i>{formatPrice(heroProduct.priceCents, locale)}</i>
+                    <Arrow />
+                  </Link>
+                ) : null}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
@@ -276,29 +273,29 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
               <div className="af-wrap xe-ch__grid">
                 <div className="xe-ch__media">
                   <figure className="xe-ch__main" data-diagram={s.image ? undefined : ""}>
-                    {s.image ? (
-                      <Image alt={name} fill sizes="(max-width: 900px) 92vw, 46vw" src={s.image} />
-                    ) : (
-                      <>
-                        <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
-                        {legend}
-                      </>
-                    )}
+                    {s.image ? <Image alt={name} fill sizes="(max-width: 900px) 92vw, 46vw" src={s.image} /> : <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />}
                     {s.film ? <AmbientVideo className="xe-ch__film" desktop={s.film.src} mobile={s.film.src} /> : null}
                     {s.onRequest ? <figcaption className="xe-ch__symbol xe-ch__symbol--req">{t("ext.labels.onRequestBadge")}</figcaption> : null}
                     {s.film ? <figcaption className="xe-ch__symbol">{t("ext.labels.film")}</figcaption> : null}
                   </figure>
-                  {s.detail ? (
-                    <figure className="xe-ch__detail">
-                      <Image alt="" fill sizes="220px" src={s.detail} />
-                    </figure>
-                  ) : null}
                   {s.image ? (
-                    <figure className="xe-ch__diagram">
-                      <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
-                      {legend}
-                    </figure>
-                  ) : null}
+                    <div className="xe-ch__pair">
+                      <figure className="xe-plate">
+                        <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
+                        <figcaption>{legend}</figcaption>
+                      </figure>
+                      {s.detail ? (
+                        <figure className="xe-ch__detail">
+                          <span>
+                            <Image alt="" fill sizes="(max-width: 640px) 80vw, 280px" src={s.detail} />
+                          </span>
+                          <figcaption>{t("ext.labels.detailCaption")}</figcaption>
+                        </figure>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <div className="xe-plate__legend">{legend}</div>
+                  )}
                 </div>
 
                 <div className="xe-ch__copy">
