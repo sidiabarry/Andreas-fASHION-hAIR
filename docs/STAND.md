@@ -3,6 +3,19 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 28.11.2026, spät (Atelier-Stimme und Menü)
+
+Auftrag: kein Gesprächston („Andréia antwortet“, Ich-Form), keine doppelte „Maßanfertigung anfragen“, Texte auf Einwände der Kundin zuschneiden; Menü auf Desktop und Handy neu, auf höchstem Niveau.
+
+- **Stimme (alle vier Sprachen, rund 125 Schlüssel je Sprache):** Das Atelier spricht ruhig, mit „Sie“. Andréias Name nur an würdigen Stellen: Über Andréia, echte Zitate, „Handgefertigt von Andréia“, Gründerin auf der Startseite, „Treffen Sie Andréia im Atelier“, Marke, Rechtstexte. Ablauf heißt „nach der persönlichen Bestätigung“, Beratung „Persönliche Antwort aus dem Atelier“.
+- **Nutzen statt Verneinungen:** z. B. Clip-in „Selbst eingesetzt, wann immer Sie möchten“ und „Schont Ihr eigenes Haar: nichts wird geklebt oder erhitzt“ statt „Kein Friseurtermin, kein Kleber, keine Wärme“.
+- **Einwände Schritt für Schritt:** FAQ der Extensions-Seite mit zehn Fragen (neu: „Sieht man, dass ich Extensions trage?“, „Schaden Extensions meinem eigenen Haar?“, „Warum kostet Echthaar mehr als Kunsthaar?“); zehn Produkt-FAQ-Antworten der Stücke 422–428 neu.
+- **Doppelte „Maßanfertigung anfragen“:** Block in der Fußzeile gestrichen (stand direkt unter dem Maßanfertigungs-Streifen der Seiten).
+- **Menü Desktop:** Einträge in gesperrten Versalien mit goldener Haarlinie. Extensions öffnet ein Panel: Serifentitel „Sieben Techniken. Eine passt zu Ihnen.“, Technik-Finder, die sieben Techniken als Medaillons mit Kurzsatz und Siegel „Auf Anfrage“. Rechts Beratung als goldene Kapsel, „DE · cm“ öffnet Sprache und Maße, Merkliste, Warenkorb (unter 1367 px als Tasche mit Zahl). In allen vier Sprachen von 962 bis 1440 px ohne Überlauf.
+- **Menü Handy:** Vollbild unter der Kopfzeile; nummerierte Einträge in großer Serif mit Beschreibung. Extensions öffnet eine Unterebene (Zurück, Medaillons, Finder, „Alle Extensions ansehen“). Gerahmte Beratungskarte (WhatsApp, Anfrage senden), Kontakt, Merkliste, Sprache und Maße als gleich hohe Umschalter.
+- **Bedienung:** Escape schließt und gibt den Fokus an die Menü-Schaltfläche zurück; Fokus springt beim Öffnen auf den ersten Eintrag der Ebene; die Seite darunter scrollt nicht mit; wächst das Fenster auf Desktop-Breite, schließt das Menü. Bewegung nur mit transform/opacity, aus bei reduzierter Bewegung und Pause-Schalter.
+- Dateien: `src/components/site/Header.tsx`, `src/components/site/MenuPrefs.tsx` (neu), Stile in `src/components/shop.css` (Abschnitt „Kopfzeile und Menü im Atelier-Stil“).
+
 ## Stand 28.11.2026, abends (Königliches Atelier: Tafeln und ruhige Kompositionen)
 
 Auftrag: Darstellungen „hochprofessionell, wie ein königliches Atelier, nicht wie aus dem Bastelkasten“.

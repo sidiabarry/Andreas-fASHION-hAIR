@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { CartDrawer } from "@/components/cart/CartDrawer";
@@ -14,19 +13,33 @@ import type { MethodId } from "@/lib/collection";
 
 import "../shop.css";
 
-import { LocaleSwitcher } from "./LocaleSwitcher";
-import { UnitToggle } from "./UnitToggle";
+import { LocaleLinks, PrefsMenu, UnitSegment } from "./MenuPrefs";
 
 export type NavMethod = { id: MethodId; image: string | null; onRequest: boolean };
 
-export function Header({ methods = [] }: { methods?: NavMethod[] }) {
+const Chevron = ({ dir = "down" }: { dir?: "down" | "right" | "left" }) => (
+  <svg aria-hidden="true" className="af-chev" data-dir={dir} fill="none" height="12" viewBox="0 0 12 12" width="12">
+    <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.3" />
+  </svg>
+);
+
+/**
+ * Kopfzeile und Menü im Stil eines Ateliers.
+ * Desktop: vier Einträge in gesperrten Versalien, Extensions mit Panel (sieben Techniken als Medaillons),
+ * rechts Beratung, Sprache/Maße, Merkliste, Warenkorb.
+ * Handy: Vollbild-Menü mit großen Serifen-Einträgen und Beschreibung; Extensions öffnet eine Unterseite
+ * (Baymard: Kategorien zuoberst, Unterebenen mit „Alle ansehen“), darunter Beratung, Sprache und Maße.
+ */
+export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[]; whatsapp?: string | null }) {
   const t = useTranslations();
   const cart = useCart();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [level, setLevel] = useState<"main" | "ext">("main");
   const [mega, setMega] = useState(false);
   const megaTimer = useRef<number | undefined>(undefined);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const count = cart.ready ? cart.count : 0;
   const wishlist = useLocalList(WISHLIST_KEY);
 
@@ -35,10 +48,11 @@ export function Header({ methods = [] }: { methods?: NavMethod[] }) {
   if (seenPath !== pathname) {
     setSeenPath(pathname);
     setOpen(false);
+    setLevel("main");
     setMega(false);
   }
 
-  // Extensions-Menü: Escape schließt
+  // Extensions-Panel: Escape schließt
   useEffect(() => {
     if (!mega) return;
     const onKey = (event: KeyboardEvent) => {
@@ -49,50 +63,64 @@ export function Header({ methods = [] }: { methods?: NavMethod[] }) {
   }, [mega]);
   const megaOpen = () => {
     window.clearTimeout(megaTimer.current);
-    setMega(true);
+    megaTimer.current = window.setTimeout(() => setMega(true), 90);
   };
   const megaClose = () => {
     window.clearTimeout(megaTimer.current);
-    megaTimer.current = window.setTimeout(() => setMega(false), 180);
+    megaTimer.current = window.setTimeout(() => setMega(false), 200);
   };
 
+  // Handy-Menü: Escape schließt, Seite darunter scrollt nicht mit, Fokus auf den ersten Eintrag der Ebene
   useEffect(() => {
     if (!open) return;
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        setLevel("main");
         menuButton.current?.focus();
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = before;
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
+  // Wächst das Fenster auf Desktop-Breite, schließt das Handy-Menü (sonst bliebe die Seite gesperrt)
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia("(min-width: 961px)");
+    const onChange = () => {
+      if (wide.matches) {
+        setOpen(false);
+        setLevel("main");
+      }
+    };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const id = requestAnimationFrame(() => sheet.current?.querySelector<HTMLElement>(`[data-pane="${level}"] [data-autofocus]`)?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
+  }, [open, level]);
 
   const current = (href: string) => (pathname === href ? "page" : undefined);
-  // Reihenfolge laut Rangfolge: Extensions, Perücken und Topper, Maßanfertigung (immer sichtbar), Pflege, Andréia, Beratung
-  const extLink = (
-    <Link aria-current={current("/extensions")} href="/extensions">
-      {t("nav.extensions")}
-    </Link>
-  );
-  const links = (
-    <>
-      <Link href={{ pathname: "/kollektion", query: { kategorie: "topper" } }}>{t("nav.wigs")}</Link>
-      <Link aria-current={current("/massanfertigung")} href="/massanfertigung">
-        {t("nav.custom")}
-      </Link>
-      <Link aria-current={current("/ueber-andrea")} href="/ueber-andrea">
-        {t("nav.about")}
-      </Link>
-      <Link aria-current={current("/anfrage")} className="af-nav__consult af-glass" href="/anfrage">
-        {t("nav.consultation")}
-      </Link>
-    </>
-  );
+  const primary = [
+    { desc: t("nav.desc.wigs"), href: { pathname: "/kollektion", query: { kategorie: "topper" } } as const, key: "wigs", label: t("nav.wigs") },
+    { desc: t("nav.desc.custom"), href: "/massanfertigung" as const, key: "custom", label: t("nav.custom") },
+    { desc: t("nav.desc.about"), href: "/ueber-andrea" as const, key: "about", label: t("nav.about") },
+  ];
+  const name = (id: MethodId) => t(`ext.methods.${id}.name`);
+  const headline = t("ext.mega.headline");
+  const [hMain, hEm] = headline.split("*").filter(Boolean);
 
   return (
     <>
-      <header className="af-nav">
+      <header className="af-nav" data-sheet={open || undefined}>
         <div className="af-wrap af-nav__in">
           <Link className="af-homelink" href="/">
             <Logo claim priority size={40} />
@@ -113,34 +141,36 @@ export function Header({ methods = [] }: { methods?: NavMethod[] }) {
               </Link>
               {methods.length ? (
                 <button aria-controls="af-mega-panel" aria-expanded={mega} aria-label={t("ext.mega.toggle")} className="af-mega__btn" onClick={() => setMega((v) => !v)} type="button">
-                  <svg aria-hidden="true" fill="none" height="10" viewBox="0 0 12 8" width="12">
-                    <path d="M1 1.5 6 6.5l5-5" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
+                  <Chevron />
                 </button>
               ) : null}
               {methods.length ? (
                 <div className="af-mega__panel" hidden={!mega} id="af-mega-panel">
                   <div className="af-wrap af-mega__in">
                     <div className="af-mega__intro">
-                      <p className="af-mono">{t("ext.mega.title")}</p>
+                      <p className="af-mega__kicker">{t("nav.extensions")}</p>
+                      <p className="af-mega__title">
+                        {hMain}
+                        {hEm ? <em>{hEm}</em> : null}
+                      </p>
                       <p className="af-mega__text">{t("ext.mega.text")}</p>
                       <Link className="af-mega__cta" href={{ hash: "finder", pathname: "/extensions" }}>
-                        {t("ext.mega.finder")}
+                        {t("ext.mega.finder")} <Chevron dir="right" />
                       </Link>
                       <Link className="af-mega__all" href="/extensions">
                         {t("ext.mega.all")}
                       </Link>
                     </div>
                     <ul className="af-mega__grid">
-                      {methods.map((m) => (
-                        <li key={m.id}>
+                      {methods.map((m, i) => (
+                        <li key={m.id} style={{ "--i": i } as React.CSSProperties}>
                           <Link className="af-mega__tile" href={{ hash: `technik-${m.id}`, pathname: "/extensions" }}>
-                            <span className="af-mega__img" data-diagram={m.image ? undefined : ""}>
-                              {m.image ? <Image alt="" height={240} sizes="140px" src={m.image} width={180} /> : <MethodDiagram id={m.id} title="" variant="detail" />}
-                              {m.onRequest ? <i className="af-mega__badge">{t("ext.labels.onRequestBadge")}</i> : null}
+                            <span className="af-mega__medal">
+                              <MethodDiagram id={m.id} title="" variant="detail" />
                             </span>
-                            <b>{t(`ext.methods.${m.id}.name`)}</b>
+                            <b>{name(m.id)}</b>
                             <span className="af-mega__tag">{t(`ext.methods.${m.id}.tagline`)}</span>
+                            {m.onRequest ? <i className="af-mega__badge">{t("ext.labels.onRequestBadge")}</i> : null}
                           </Link>
                         </li>
                       ))}
@@ -149,39 +179,157 @@ export function Header({ methods = [] }: { methods?: NavMethod[] }) {
                 </div>
               ) : null}
             </div>
-            {links}
+            {primary.map((item) => (
+              <Link aria-current={typeof item.href === "string" ? current(item.href) : undefined} href={item.href} key={item.key}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
           <div className="af-nav__right">
-            <UnitToggle />
-            <LocaleSwitcher id="locale-head" />
+            <Link aria-current={current("/anfrage")} className="af-nav__consult" href="/anfrage">
+              {t("nav.consultation")}
+            </Link>
+            <PrefsMenu />
             <Link aria-label={t("wishlist.nav", { count: wishlist.items.length })} className="af-iconbtn af-glass" href="/merkliste">
               <svg aria-hidden="true" fill={wishlist.items.length ? "currentColor" : "none"} height="18" viewBox="0 0 24 24" width="18">
                 <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.9 3.8 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.4 0 5.5 3.4 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4Z" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </Link>
             <Link aria-label={t("common.cartWithCount", { count })} className="af-bag af-glass af-glass--lens" href="/warenkorb">
-              <span aria-hidden="true">{t("common.cart")}</span> <b aria-hidden="true">{count}</b>
+              <svg aria-hidden="true" className="af-bag__icon" fill="none" height="19" viewBox="0 0 24 24" width="19">
+                <path d="M5.4 8.6h13.2l-1 11a1.7 1.7 0 0 1-1.7 1.5H8.1a1.7 1.7 0 0 1-1.7-1.5l-1-11Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
+                <path d="M9 8.6V7.2a3 3 0 0 1 6 0v1.4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+              </svg>
+              <span aria-hidden="true" className="af-bag__text">
+                {t("common.cart")}
+              </span>{" "}
+              <b aria-hidden="true">{count}</b>
             </Link>
             <button
               aria-controls="af-sheet"
               aria-expanded={open}
-              className="af-menu af-glass"
-              onClick={() => setOpen((value) => !value)}
+              aria-label={open ? t("common.close") : t("common.menu")}
+              className="af-menu"
+              onClick={() => {
+                setOpen((value) => !value);
+                setLevel("main");
+              }}
               ref={menuButton}
               type="button"
             >
-              {open ? t("common.close") : t("common.menu")}
+              <span aria-hidden="true" className="af-menu__icon">
+                <i />
+                <i />
+              </span>
+              {/* „Menü“ rollt beim Öffnen weg, das Kreuz bleibt; die Breite bleibt gleich, der Vorlesename wechselt */}
+              <span aria-hidden="true" className="af-menu__label" data-open={open || undefined}>
+                {t("common.menu")}
+              </span>
             </button>
           </div>
         </div>
       </header>
-      <nav aria-label={t("nav.mobile")} className="af-sheet" hidden={!open} id="af-sheet">
-        {extLink}
-        {links}
-        <Link href="/kontakt">{t("nav.contact")}</Link>
-        <UnitToggle />
-        <LocaleSwitcher id="locale-sheet" />
-      </nav>
+
+      <div className="af-sheet" data-level={level} hidden={!open} id="af-sheet" ref={sheet}>
+        <nav aria-label={t("nav.mobile")} className="af-sheet__panes">
+          <div className="af-sheet__pane" data-pane="main" inert={level !== "main"}>
+            <ol className="af-sheet__list">
+              <li style={{ "--i": 0 } as React.CSSProperties}>
+                <button aria-expanded={level === "ext"} className="af-sheet__item" data-autofocus="" onClick={() => setLevel("ext")} type="button">
+                  <i>01</i>
+                  <span>
+                    <b>{t("nav.extensions")}</b>
+                    <small>{t("nav.desc.extensions")}</small>
+                  </span>
+                  <Chevron dir="right" />
+                </button>
+              </li>
+              {primary.map((item, i) => (
+                <li key={item.key} style={{ "--i": i + 1 } as React.CSSProperties}>
+                  <Link aria-current={typeof item.href === "string" ? current(item.href) : undefined} className="af-sheet__item" href={item.href}>
+                    <i>{String(i + 2).padStart(2, "0")}</i>
+                    <span>
+                      <b>{item.label}</b>
+                      <small>{item.desc}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+
+            <aside className="af-sheet__consult" style={{ "--i": 5 } as React.CSSProperties}>
+              <p className="af-sheet__consulttitle">{t("nav.consultTitle")}</p>
+              <p className="af-sheet__consulttext">{t("nav.consultText")}</p>
+              <div className="af-sheet__consultcta">
+                {whatsapp ? (
+                  <a className="af-sheet__btn af-sheet__btn--gold" href={whatsapp} rel="noopener noreferrer" target="_blank">
+                    {t("nav.consultWhatsapp")}
+                    <span className="af-sr"> {t("common.newTab")}</span>
+                  </a>
+                ) : null}
+                <Link className="af-sheet__btn" href="/anfrage">
+                  {t("nav.consultRequest")}
+                </Link>
+              </div>
+            </aside>
+
+            <ul className="af-sheet__minor" style={{ "--i": 6 } as React.CSSProperties}>
+              <li>
+                <Link href="/kontakt">{t("nav.contact")}</Link>
+              </li>
+              <li>
+                <Link href="/merkliste">{t("wishlist.title")}</Link>
+              </li>
+            </ul>
+
+            <div className="af-sheet__prefs" style={{ "--i": 7 } as React.CSSProperties}>
+              <div>
+                <p className="af-sheet__label">{t("nav.language")}</p>
+                <LocaleLinks />
+              </div>
+              <div>
+                <p className="af-sheet__label">{t("nav.units")}</p>
+                <UnitSegment />
+              </div>
+            </div>
+          </div>
+
+          <div className="af-sheet__pane" data-pane="ext" inert={level !== "ext"}>
+            <button className="af-sheet__back" data-autofocus="" onClick={() => setLevel("main")} type="button">
+              <Chevron dir="left" /> {t("nav.back")}
+            </button>
+            <p className="af-sheet__kicker">{t("nav.extensions")}</p>
+            <p className="af-sheet__title">
+              {hMain}
+              {hEm ? <em>{hEm}</em> : null}
+            </p>
+            <ul className="af-sheet__methods">
+              {methods.map((m, i) => (
+                <li key={m.id} style={{ "--i": i } as React.CSSProperties}>
+                  <Link className="af-sheet__method" href={{ hash: `technik-${m.id}`, pathname: "/extensions" }}>
+                    <span className="af-sheet__medal">
+                      <MethodDiagram id={m.id} title="" variant="detail" />
+                    </span>
+                    <span>
+                      <b>{name(m.id)}</b>
+                      <small>{t(`ext.methods.${m.id}.tagline`)}</small>
+                    </span>
+                    {m.onRequest ? <i className="af-sheet__badge">{t("ext.labels.onRequestBadge")}</i> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="af-sheet__extcta">
+              <Link className="af-sheet__btn af-sheet__btn--gold" href={{ hash: "finder", pathname: "/extensions" }}>
+                {t("ext.mega.finder")}
+              </Link>
+              <Link className="af-sheet__all" href="/extensions">
+                {t("ext.mega.all")} <Chevron dir="right" />
+              </Link>
+            </div>
+          </div>
+        </nav>
+      </div>
       <CartDrawer checkoutOpen={cart.checkoutOpen} />
     </>
   );

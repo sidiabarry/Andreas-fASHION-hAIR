@@ -39,7 +39,22 @@
     "contact": "Contacto",
     "wigs": "Pelucas y toppers",
     "custom": "A medida",
-    "care": "Cuidado y accesorios"
+    "care": "Cuidado y accesorios",
+    "desc": {
+      "extensions": "Siete técnicas en cabello natural",
+      "wigs": "Hechos a mano, cada pieza única",
+      "custom": "Hecho según sus deseos",
+      "about": "La historia detrás del taller"
+    },
+    "consultTitle": "Asesoría personal",
+    "consultText": "Por WhatsApp, por teléfono o en el taller de Iserlohn. Discreta y sin compromiso.",
+    "consultWhatsapp": "WhatsApp",
+    "consultRequest": "Enviar una consulta",
+    "back": "Atrás",
+    "language": "Idioma",
+    "units": "Medidas",
+    "prefs": "Idioma y medidas",
+    "openExtensions": "Abrir extensiones"
   },
   "locale": {
     "label": "Idioma",
@@ -81,7 +96,7 @@
   "home": {
     "whatsappNote": "abre WhatsApp",
     "symbolImage": "Imagen ilustrativa",
-    "dock": "Preguntar a Andréia",
+    "dock": "Pedir asesoría",
     "ribbonLabel": "Lo que puede esperar",
     "ribbon": [
       "Hecho a mano en Iserlohn",
@@ -97,7 +112,7 @@
     "ext": {
       "kicker": "Extensiones",
       "title": "Más largo. *Más volumen.*",
-      "lead": "Cabello natural en siete métodos, desde el clip-in de colocación propia hasta la cortina extrafina. Los paquetes de aquí se piden directamente. Qué método y cuánto cabello le convienen, se lo dice Andréia personalmente.",
+      "lead": "Cabello natural en siete métodos, desde el clip-in que se pone usted misma hasta la banda extrafina. Los paquetes se piden aquí directamente. Qué método y cuánto cabello le van, lo sabrá en una asesoría personal.",
       "methodsLabel": "Siete métodos",
       "methods": [
         "Clip-in",
@@ -108,7 +123,7 @@
         "Tape-In",
         "Bondings de queratina"
       ],
-      "methodsNote": "Andréia prepara otros métodos, largos y cantidades bajo petición.",
+      "methodsNote": "Otros métodos, largos y cantidades a petición.",
       "cta": "Ver todas las extensiones",
       "salon": "Para salones y peluqueros: consultar cantidades",
       "view": "Ver {name}, {color}",
@@ -144,10 +159,10 @@
     "color": {
       "kicker": "Color y cantidad",
       "title": "Su color. *Su cantidad.*",
-      "lead": "Andréia ajusta su color personalmente y le dice cuántos paquetes necesita para su objetivo.",
+      "lead": "Su tono se comprueba en persona, y sabrá cuántos paquetes necesita para su objetivo.",
       "fanLabel": "Colores en el taller",
       "customTitle": "¿No encuentra su color?",
-      "customText": "Andréia lo prepara a medida.",
+      "customText": "Entonces se hace a medida para usted.",
       "stepsLabel": "Así de sencillo es el ajuste de color",
       "steps": [
         {
@@ -155,15 +170,15 @@
           "text": "Junto a la ventana, sin flash, con la raíz y los largos bien visibles."
         },
         {
-          "title": "Envíela a Andréia",
+          "title": "Enviar una foto",
           "text": "Por WhatsApp o mediante el formulario, si quiere con su deseo: más largo, más volumen o ambas cosas."
         },
         {
           "title": "Respuesta personal",
-          "text": "Andréia le dice qué color le va bien y cuántos paquetes necesita."
+          "text": "Sabrá qué color le va y cuántos paquetes necesita."
         }
       ],
-      "cta": "Enviar una foto a Andréia",
+      "cta": "Enviar una foto",
       "ctaForm": "Prefiero consultar por formulario"
     },
     "topper": {
@@ -172,7 +187,7 @@
       "lead": "Para más volumen en la coronilla, una frente bonita o un look totalmente nuevo: toppers, pelucas, flequillos y sistemas capilares de cabello natural. Cada una de estas piezas existe una sola vez.",
       "needsLabel": "¿Qué busca?",
       "cta": "Ver toppers y pelucas",
-      "consult": "¿No sabe qué le conviene? Andréia le asesora por foto o en el taller.",
+      "consult": "¿No sabe qué le va? Asesoría personal por foto o en el taller.",
       "unique": "Pieza única",
       "sold": "Vendido",
       "custom": "A medida",
@@ -183,7 +198,7 @@
     "custom": {
       "kicker": "A medida",
       "title": "Su pieza. *A medida.*",
-      "lead": "Su color, su largo, su estructura: lo que no encuentre en la tienda, Andréia lo prepara para usted. Toppers, pelucas, sistemas capilares y extensiones.",
+      "lead": "Su color, su largo, su textura: lo que no encuentre en la tienda se hace para usted en el taller. Toppers, pelucas, sistemas capilares y extensiones.",
       "stepsLabel": "Seis datos para su solicitud",
       "steps": [
         {
@@ -192,7 +207,7 @@
         },
         {
           "title": "Largo",
-          "text": "El largo que desee. Andréia le dice qué es posible."
+          "text": "El largo que desea. Qué es posible, lo sabrá en la asesoría."
         },
         {
           "title": "Color",
@@ -232,27 +247,27 @@
       "items": [
         {
           "q": "¿El color me va bien?",
-          "a": "Envíe a Andréia una foto de su cabello con luz natural. Ella la compara con las piezas del taller y le dice con franqueza qué le va bien y qué no."
+          "a": "Envíe una foto de su cabello con luz natural. Se compara con las piezas del taller y sabrá con franqueza qué le va y qué no."
         },
         {
           "q": "¿Cuántos paquetes necesito?",
-          "a": "Depende de su cabello y de lo que quiera lograr. Andréia se lo dice personalmente después de ver una foto. Mejor una respuesta honesta que una tabla genérica."
+          "a": "Depende de su cabello y de su objetivo. Recibe una recomendación personal en cuanto haya una foto. Mejor una respuesta sincera que una tabla genérica."
         },
         {
           "q": "¿Qué método me conviene?",
-          "a": "Los clip-ins los coloca usted en casa y los quita por la noche. Las cintas, las cortinas y los bondings los coloca una profesional con técnica. Andréia comenta con usted qué encaja con su cabello y su día a día."
+          "a": "Los clip-ins se los pone usted misma y se los quita por la noche. Cintas, cortinas y queratina se colocan de forma profesional. Qué va con su cabello y su día a día se aclara en una asesoría personal."
         },
         {
           "q": "¿Se nota?",
-          "a": "Las tapes y las tiras son planas y estrechas y quedan pegadas a la cabeza. Andréia le dice con sinceridad qué es posible en su caso."
+          "a": "Las cintas y las cortinas son planas y estrechas y quedan pegadas a la cabeza, con su propio cabello cayendo por encima. Qué es posible en su caso, lo sabrá con sinceridad en la asesoría."
         },
         {
           "q": "¿Cuánto tarda en llegar?",
-          "a": "Desde el almacén, en {stock} días laborables tras la confirmación de Andréia, enviado con {carrier}. Una pieza a medida necesita {custom} días laborables, porque solo se elabora para usted una vez pedida."
+          "a": "Desde stock en {stock} días laborables tras la confirmación personal, enviado con {carrier}. Una pieza a medida necesita {custom} días laborables, porque primero se hace para usted."
         },
         {
           "q": "¿Cuándo pago?",
-          "a": "No al hacer el pedido. Andréia revisa su pedido y lo confirma personalmente. Solo entonces recibe los datos de pago."
+          "a": "Cuando quiera: justo después del pedido con el código QR en su app bancaria, o tras la confirmación personal. No se cobra nada automáticamente."
         },
         {
           "q": "¿Y si no me convence?",
@@ -260,7 +275,7 @@
         },
         {
           "q": "¿Envían al extranjero?",
-          "a": "Sí, con {carrier}: a la UE por {euShip}. Para otros países, Andréia le indica los gastos de envío antes de la confirmación."
+          "a": "Sí, con {carrier}: a la UE por {euShip}. Para otros países recibe los gastos de envío antes de la confirmación."
         }
       ],
       "returnsLink": "El desistimiento en detalle",
@@ -274,7 +289,7 @@
           "text": "En la tienda, por WhatsApp o en el taller. Usted envía su pedido sin pagar."
         },
         {
-          "title": "Andréia confirma personalmente",
+          "title": "Confirmado en persona",
           "text": "Ella revisa su pedido una vez más y se pone en contacto con usted. Puede pagar enseguida con código QR o tras su confirmación."
         },
         {
@@ -286,7 +301,7 @@
     },
     "close": {
       "title": "Como *volver a nacer.*",
-      "lead": "Más largo, más volumen, más usted. Quizá su pieza ya le esté esperando. Y si no, Andréia la prepara para usted.",
+      "lead": "Más largo, más volumen, más usted. Puede que su pieza ya esté esperando. Y si no, nace para usted en el taller.",
       "imageAlt": "Alas de fénix hechas de mechones dorados que se elevan desde una brasa"
     }
   },
@@ -319,7 +334,7 @@
     "extensions": {
       "label": "Extensiones",
       "need": "Más largo y volumen",
-      "caption": "Extensiones de cabello natural en varios métodos. Los paquetes listados se pueden pedir directamente; todo lo demás lo prepara Andréia personalmente para usted."
+      "caption": "Extensiones de cabello natural en varios métodos. Los paquetes de la lista se piden directamente; todo lo demás se prepara para usted en persona."
     }
   },
   "product": {
@@ -351,7 +366,7 @@
     "compareLabel": "Mover la comparación: luz de estudio a la izquierda, foto original sin retocar a la derecha",
     "compareStudio": "Luz de estudio",
     "compareOriginal": "Foto original del taller",
-    "askWhatsapp": "¿Preguntas sobre esta pieza? Escriba a Andréia directamente por WhatsApp",
+    "askWhatsapp": "¿Preguntas sobre esta pieza? Escriba directamente al taller por WhatsApp",
     "askWhatsappShort": "Preguntar por WhatsApp",
     "stickyLabel": "Compra rápida",
     "unitPrice": "{amount} / 1 kg",
@@ -361,10 +376,10 @@
     "imageNoteRelit": "Imagen editada con IA.",
     "imageNoteStaged": "Imagen editada con IA.",
     "consultTitle": "Asesoramiento",
-    "consultText": "¿Dudas sobre el color, la talla o el ajuste? Andréia le responde personalmente.",
-    "consultExtensions": "¿Duda con el color o la cantidad? Envíe a Andréia una foto de su cabello con luz natural. Ella le dice con honestidad qué le va bien.",
+    "consultText": "¿Preguntas sobre color, talla o ajuste? Recibirá una respuesta personal del taller.",
+    "consultExtensions": "¿Dudas con el color o la cantidad? Envíe una foto de su cabello con luz natural y reciba una recomendación sincera.",
     "accessories": "Cuidado y accesorios del taller",
-    "accessoriesNote": "Andréia los usa ella misma en el taller.",
+    "accessoriesNote": "En uso en el propio taller.",
     "moreExtensions": "Más paquetes",
     "spec": {
       "title": "Características de un vistazo",
@@ -404,7 +419,7 @@
     "filmAlt": "{name}, {subtitle}: vídeo del atelier",
     "colorLabel": "Color",
     "colorNote": "Debido a los distintos ajustes de pantalla, el color puede variar ligeramente.",
-    "colorMatch": "¿Tiene dudas? Andréia compara su tono de antemano con una foto de su cabello.",
+    "colorMatch": "¿Dudas? Su tono se compara antes con una foto de su cabello.",
     "otherColors": "También en otros colores bajo consulta",
     "otherColorsCta": "Consultar su color",
     "otherColorsTopic": "{name}, en otro color"
@@ -428,8 +443,8 @@
     "sortLength": "Largo del cabello",
     "apply": "Aplicar",
     "results": "{count, plural, one {# pieza} other {# piezas}} en esta selección",
-    "soldHint": "¿Vendida? Andréia le confecciona con gusto una pieza similar a medida.",
-    "leadExtensions": "Más largo, más volumen, más usted. Los paquetes se piden directamente. Para otros métodos, largos y cantidades, Andréia lo prepara todo personalmente.",
+    "soldHint": "¿Vendida? Una pieza similar se puede hacer a medida con gusto.",
+    "leadExtensions": "Más largo, más volumen, más usted. Los paquetes se piden directamente. Otros métodos, largos y cantidades se preparan para usted en persona.",
     "hubLink": "Métodos, ayuda con el color y asesoramiento sobre extensiones",
     "byMethod": "Método",
     "byColor": "Color",
@@ -454,7 +469,7 @@
   },
   "cart": {
     "title": "Su cesta",
-    "lead": "Todavía no paga nada. Andréia confirma primero su pieza personalmente.",
+    "lead": "Todavía no paga nada. Su pieza se revisa y confirma primero en persona.",
     "empty": "Todavía está vacía. Quizá su pieza ya esté terminada y le espere en el taller.",
     "unique": "Pieza única: solo existe una vez",
     "quantity": "Cantidad",
@@ -468,7 +483,7 @@
     "toCheckout": "Ir a pagar",
     "storageNote": "Su cesta solo se guarda en este dispositivo (en su navegador), no en nuestros servidores.",
     "inquiryTitle": "Por ahora, pedidos por consulta",
-    "inquiryLead": "La caja en línea está cerrada por el momento. Envíe su selección a Andréia como consulta o contacte con ella directamente por teléfono, correo electrónico o WhatsApp. Solo paga cuando Andréia haya confirmado su pieza.",
+    "inquiryLead": "La caja en línea está cerrada en este momento. Envíe su selección como consulta o póngase en contacto directamente por teléfono, correo o WhatsApp. Solo paga cuando su pieza esté confirmada.",
     "inquiryCta": "Enviar la selección como consulta"
   },
   "checkout": {
@@ -483,17 +498,17 @@
     "postalCode": "Código postal",
     "city": "Localidad",
     "country": "País",
-    "countryHint": "Puede pedir en línea dentro de la UE. Enviamos a todo el mundo: para otros países, envíe a Andréia una <link>consulta</link> y ella le indicará los gastos de envío antes de confirmar.",
-    "note": "Mensaje para Andréia",
+    "countryHint": "Dentro de la UE puede pedir en línea. Enviamos a todo el mundo: para otros países, envíe una <link>consulta</link>; recibirá los gastos de envío antes de la confirmación.",
+    "note": "Mensaje para el taller",
     "noteHint": "Por ejemplo, una pregunta sobre el color o la sujeción. Por favor, no indique datos de salud.",
     "items": "Artículos",
     "deliveryAddress": "Dirección de entrega",
     "deliveryTime": "Plazo de entrega",
-    "deliveryTimeDe": "Normalmente de {from} a {to} días laborables tras la confirmación de Andréia, envío con {carrier}.",
-    "deliveryTimeEu": "Normalmente de {from} a {to} días laborables tras la confirmación de Andréia, envío con {carrier}. A otros países de la UE puede tardar unos días más.",
+    "deliveryTimeDe": "Normalmente de {from} a {to} días laborables tras la confirmación personal, envío con {carrier}.",
+    "deliveryTimeEu": "Normalmente de {from} a {to} días laborables tras la confirmación personal, envío con {carrier}. A otros países de la UE puede tardar unos días más.",
     "deliveryCustom": "Las piezas a medida necesitan de {mFrom} a {mTo} días laborables.",
     "payment": "Pago",
-    "paymentText": "No se carga nada automáticamente. Tras enviar, paga por transferencia con un código QR en su app bancaria, enseguida o tras la confirmación de Andréia. PayPal si lo desea.",
+    "paymentText": "No se cobra nada automáticamente. Tras el envío, transfiere cómodamente con el código QR en su app bancaria, enseguida o tras la confirmación personal. Si lo desea, también con PayPal.",
     "total": "Total",
     "shippingFree": "gratis",
     "consentsLegend": "Conformidad",
@@ -509,9 +524,9 @@
     "metaTitle": "Su pedido",
     "number": "Número de pedido {id}",
     "thanks": "Gracias, {name}. Hemos recibido su pedido.",
-    "lead": "Andréia revisa ahora su pieza una vez más a mano y le escribirá a {email}. Puede pagar aquí mismo o tras su confirmación.",
+    "lead": "Su pieza se revisa ahora una vez más a mano; recibirá un mensaje en {email}. Puede pagar aquí mismo o tras la confirmación.",
     "mailSent": "El acuse de recibo va de camino a su correo electrónico.",
-    "mailNotSent": "No se ha podido enviar el acuse de recibo por correo electrónico en este momento. Su pedido está guardado igualmente; Andréia se pondrá en contacto con usted.",
+    "mailNotSent": "El correo de confirmación no se ha podido enviar ahora. Su pedido está guardado igualmente y recibirá un mensaje personal.",
     "notFound": "No encontramos este pedido.",
     "notFoundLead": "Compruebe el enlace de su confirmación.",
     "demoGone": "En el modo de vista previa, los pedidos solo se guardan brevemente en memoria. Este ya no está disponible.",
@@ -533,13 +548,13 @@
     },
     "intro": {
       "beratung": {
-        "title": "Andréia responde personalmente.",
+        "title": "Una respuesta personal del taller.",
         "lead": "Describa lo que desea. No hace falta una foto; para empezar basta con una descripción sincera.",
         "hint": "Por ejemplo: su color de cabello, el largo que le gustaría llevar y si busca un topper o un sistema capilar."
       },
       "extensions": {
         "title": "Sus extensiones, preparadas para usted.",
-        "lead": "Indíquenos el método, el largo deseado y el color de su cabello. Andréia le responderá con una propuesta y un precio fijo.",
+        "lead": "Indique el método, el largo deseado y el color de su cabello. Recibirá una propuesta con precio fijo.",
         "hint": "Por ejemplo: tape-in, unos 50 cm, rubio medio, para cabello fino."
       },
       "massanfertigung": {
@@ -554,7 +569,7 @@
       },
       "bestellung": {
         "title": "Su selección, confirmada personalmente.",
-        "lead": "Envíe su selección a Andréia. Ella revisa las piezas y le escribe con el precio total, los gastos de envío y los siguientes pasos. Con esta consulta todavía no compra nada.",
+        "lead": "Envíe su selección. Las piezas se revisan y recibe el precio total, los gastos de envío y los siguientes pasos. Con esta consulta todavía no compra nada.",
         "hint": "Por ejemplo, su dirección de entrega o una pregunta sobre el color."
       }
     },
@@ -568,12 +583,12 @@
     "privacy": "He leído la <link>política de privacidad</link>. Mis datos solo se usarán para responder a mi consulta.",
     "submit": "Enviar consulta",
     "doneKicker": "Consulta enviada",
-    "doneTitle": "Gracias. Andréia se pondrá en contacto con usted.",
+    "doneTitle": "Gracias. Recibirá una respuesta personal.",
     "doneLead": "Lee cada mensaje ella misma y responde por correo electrónico.",
     "doneDemo": "Modo de vista previa: esta consulta no se ha enviado, solo se ha guardado para pruebas.",
     "failed": "No se ha podido enviar su consulta. Inténtelo de nuevo o escriba directamente a {email}.",
     "unavailableTitle": "El formulario no está disponible en este momento.",
-    "unavailable": "Escriba directamente un correo electrónico a Andréia, llámela o use WhatsApp. Así su mensaje no se perderá.",
+    "unavailable": "Escriba directamente un correo, llame o use WhatsApp. Así sus datos no se pierden.",
     "contactAlt": "¿Prefiere el contacto directo?",
     "method": "Método",
     "methodUnsure": "Todavía no lo sé",
@@ -583,9 +598,9 @@
     "amountHint": "Por ejemplo, número de mechones o gramos, si lo sabe.",
     "company": "Salón o empresa",
     "contactPerson": "Persona de contacto",
-    "salonNote": "Para salones, Andréia elabora una oferta individual. Las condiciones generales de la tienda se aplican a consumidores.",
+    "salonNote": "Los salones reciben una oferta individual. Las condiciones de la tienda se aplican a consumidores.",
     "country": "País de entrega",
-    "countryHint": "Para países fuera de la UE, Andréia le indica los gastos de envío antes de confirmar."
+    "countryHint": "Para países fuera de la UE, recibe los gastos de envío antes de la confirmación."
   },
   "about": {
     "metaTitle": "Sobre Andréia",
@@ -726,7 +741,7 @@
     "whatsapp": "Escribir a Andréia's Fashion Hair por WhatsApp",
     "socialNote": "Enlaces externos. La simple visita a esta página no transmite ningún dato a estos servicios.",
     "newsTitle": "Ver primero las piezas nuevas",
-    "newsNote": "Cada pieza capilar existe una sola vez. Siga a Andréia en Instagram, donde muestra primero las piezas nuevas.",
+    "newsNote": "Cada pieza existe una sola vez. El taller muestra las piezas nuevas primero en Instagram.",
     "extensionsHub": "Extensiones: métodos y asesoramiento"
   },
   "newsletter": {
@@ -760,7 +775,7 @@
     "doneLead": "Recibido el {date} a las {time}. Se envía a {email} un acuse de recibo con el contenido de su declaración.",
     "doneMailFailed": "No se ha podido enviar el acuse de recibo por correo electrónico en este momento. Guarde esta página (imprímala o guárdela como PDF) y escriba además a {email}.",
     "doneDemo": "Modo de vista previa: este desistimiento solo se ha guardado para pruebas y no se ha enviado.",
-    "doneNote": "La confirmación acredita la recepción de su declaración. Andréia se pondrá en contacto con usted con los siguientes pasos para la devolución.",
+    "doneNote": "La confirmación acredita la recepción de su declaración. El taller se pondrá en contacto con usted con los siguientes pasos para la devolución.",
     "unavailableTitle": "La función de desistimiento no funciona en este momento.",
     "unavailable": "Puede declarar su desistimiento en cualquier momento sin formalidades, por ejemplo por correo electrónico a {email} o por correo postal a {address}. No es necesario indicar ningún motivo.",
     "otherWays": "También puede declarar su desistimiento sin formalidades por correo electrónico o postal. Todo lo demás figura en la <link>información sobre el desistimiento</link>.",
@@ -821,7 +836,7 @@
     "orderLink": "Ver su pedido en línea: {url}",
     "orderWithdraw": "Desistir del contrato: {url}",
     "withdrawalIntro": "Recibimos su declaración de desistimiento el {date} a las {time}. Este correo confirma la recepción y contiene el contenido de su declaración:",
-    "withdrawalOutro": "Andréia se pondrá en contacto con usted con los siguientes pasos para la devolución."
+    "withdrawalOutro": "El taller se pondrá en contacto con usted con los siguientes pasos para la devolución."
   },
   "checkoutLegal": {
     "buyButton": "Pedido con obligación de pago",
@@ -841,7 +856,7 @@
     "delivery": "Plazo de entrega de piezas en stock: de {from} a {to} días laborables con {carrier}; piezas a medida, de {mFrom} a {mTo} días laborables.",
     "contact": "Su persona de contacto: Andréia, teléfono <tel>{phone}</tel>",
     "atelier": "Taller en {city}, asesoramiento con cita previa",
-    "payLater": "Usted decide cuándo pagar: enseguida con código QR o tras la confirmación personal de Andréia. Si una pieza no está disponible, le devolvemos el dinero sin demora.",
+    "payLater": "Usted decide cuándo pagar: enseguida con el código QR o tras la confirmación personal. Si una pieza no está disponible, recibe su dinero de vuelta de inmediato.",
     "world": "Envíos a todo el mundo: para países fuera de la UE le indicamos los gastos de envío antes de confirmar. Allí pueden aplicarse aranceles e impuestos de importación."
   },
   "objections": {
@@ -849,19 +864,19 @@
     "visibleQ": "¿Se nota que llevo un postizo?",
     "visibleA": "Para eso está hecha la base nano skin: cada pelo se implanta por separado, así la raya se parece a su propio cuero cabelludo.",
     "colorQ": "¿El color combina con mi cabello?",
-    "colorA": "Envíe a Andréia una foto de su cabello a la luz del día, lo más fácil por WhatsApp. Ella le dirá con sinceridad si le va bien.",
+    "colorA": "Envíe una foto de su cabello con luz natural, lo más fácil por WhatsApp. Recibirá una valoración sincera de si el tono encaja antes de pagar.",
     "holdQ": "¿Cómo se sujeta la pieza?",
-    "holdClips": "Con pequeños clips en su propio cabello. Usted misma coloca la pieza y la retira, sin pegamento ni cita en la peluquería.",
-    "holdOther": "Andréia le explica personalmente qué sujeción le conviene.",
+    "holdClips": "Con pequeños clips en su propio cabello. Se pone la pieza usted misma y se la quita; su cabello no se pega ni se calienta.",
+    "holdOther": "Qué fijación va con usted se habla en una asesoría personal.",
     "fitQ": "¿Se adapta a la forma de mi cabeza?",
-    "fitBase": "La base mide {base} cm. ¿Duda? Envíe a Andréia las medidas de la zona que quiere cubrir.",
-    "fitNoBase": "Andréia le dice con gusto si le sienta bien.",
+    "fitBase": "La base mide {base} cm. ¿Dudas? Envíe las medidas de la zona que quiere cubrir y recibirá una valoración sincera.",
+    "fitNoBase": "Si le va, se aclara en una breve asesoría personal, lo más fácil con una foto.",
     "returnQ": "¿Y si no me queda bien?",
     "returnA": "Tiene 14 días de desistimiento desde la recepción. Lo demás figura en la información sobre desistimiento.",
     "payQ": "¿Cuándo pago?",
-    "payA": "Cuando quiera: justo después del pedido con código QR en su app bancaria, o tras la confirmación personal de Andréia. No se carga nada automáticamente. Si una pieza no está disponible, le devolvemos el dinero sin demora.",
+    "payA": "Cuando quiera: justo después del pedido con el código QR en su app bancaria, o solo después de la confirmación personal. No se cobra nada automáticamente. Si una pieza no estuviera disponible, recibe su dinero de vuelta de inmediato.",
     "packQ": "¿Cuántos paquetes necesito?",
-    "packA": "Andréia le dice personalmente cuántos paquetes encajan con su cabello y su deseo, lo más fácil por WhatsApp."
+    "packA": "Depende de su propio cabello y de lo que desee. Recibe una recomendación personal antes de pedir, lo más fácil por WhatsApp con una foto."
   },
   "drawer": {
     "title": "En su cesta",
@@ -896,13 +911,13 @@
     "progressOrder": "Pedir",
     "progressDone": "Confirmación",
     "undecidedTitle": "¿Todavía no está segura?",
-    "undecided": "Envíe su selección como consulta o escriba a Andréia por WhatsApp. Solo paga después de su confirmación.",
+    "undecided": "Envíe su selección como consulta o escriba por WhatsApp. Solo paga tras la confirmación personal.",
     "undecidedCta": "Enviar como consulta",
     "fieldsMissing": "Rellene los campos marcados."
   },
   "extensions": {
     "title": "Extensiones",
-    "lead": "Más largo, más volumen, más usted. Los paquetes de abajo se piden directamente. Para otros métodos, largos y cantidades, Andréia lo prepara todo personalmente y le indica un precio fijo.",
+    "lead": "Más largo, más volumen, más usted. Los paquetes de abajo se piden directamente. Otros métodos, largos y cantidades se preparan para usted en persona, con un precio fijo por adelantado.",
     "methodsTitle": "Seis métodos",
     "butterfly": "Butterfly Weft",
     "butterflyText": "Una cortina (weft) especialmente fina y flexible que queda plana sobre la cabeza.",
@@ -918,37 +933,37 @@
     "clipText": "Piezas listas para colocar usted misma con clips, sin ir a la peluquería. Por ejemplo, para más largo si su cabello llega a los hombros.",
     "formTitle": "Consultar extensiones",
     "salonTitle": "Para salones y peluqueras",
-    "salonText": "¿Quiere adquirir extensiones de cabello natural en cantidad para su salón? Andréia le hará una oferta individual.",
+    "salonText": "¿Desea comprar extensiones de cabello natural en cantidad para su salón? Recibirá una oferta individual.",
     "salonCta": "Consultar como salón",
     "otherTitle": "¿Otro método, largo o cantidad?",
-    "otherText": "Lo que no encuentre aquí, Andréia se lo prepara bajo consulta. Los salones y peluqueras también reciben una oferta personal.",
+    "otherText": "Lo que no encuentre aquí se prepara para usted a petición. Los salones y peluqueras también reciben una oferta personal.",
     "metaTitle": "Extensiones de cabello natural: métodos, color, asesoramiento",
     "heroTitle": "Más largo, más volumen, más usted.",
-    "heroLead": "Extensiones de cabello natural, hechas a mano por Andréia en Iserlohn. Los paquetes se piden directamente, todo lo demás lo prepara ella personalmente para usted.",
+    "heroLead": "Extensiones de cabello natural, hechas a mano en Iserlohn. Los paquetes se piden directamente; todo lo demás se prepara para usted en persona.",
     "shopCta": "Ver los paquetes",
     "adviceCta": "Solicitar asesoramiento",
-    "methodsLead": "Cuál encaja con su cabello y su día a día, lo decide con Andréia.",
+    "methodsLead": "Cuál va con su cabello y su día a día se aclara en una asesoría personal.",
     "inShop": "{count, plural, one {# paquete en la tienda} other {# paquetes en la tienda}}",
     "onRequest": "Bajo petición",
     "colorTitle": "Encontrar el color adecuado",
-    "colorLead": "Andréia compara personalmente su cabello con la pieza.",
+    "colorLead": "Su cabello se compara en persona con la pieza.",
     "colorSteps": {
       "light": {
         "title": "Aproveche la luz natural",
         "text": "Fotografíe su cabello junto a la ventana, sin flash y sin filtros."
       },
       "photo": {
-        "title": "Envíe la foto",
-        "text": "Lo más sencillo es por WhatsApp; si no, con una consulta."
+        "title": "Enviar una foto",
+        "text": "Lo más fácil por WhatsApp; si no, con una consulta."
       },
       "answer": {
-        "title": "Andréia responde",
-        "text": "Ella le dice con honestidad qué tono le va bien, aunque no sea ninguno de la tienda."
+        "title": "Una recomendación sincera",
+        "text": "Sabrá qué tono va con su cabello, aunque no esté en la tienda."
       }
     },
     "packKicker": "Asesoramiento",
     "packTitle": "¿Cuántos paquetes necesito?",
-    "packText": "Andréia le dice personalmente cuántos paquetes necesita. Pregúntele antes de pedir.",
+    "packText": "La cantidad de cabello que necesita depende de su propio cabello y de lo que desee. Recibe una recomendación personal antes de pedir.",
     "packWhatsapp": "Preguntar por WhatsApp",
     "packAsk": "O enviar una consulta",
     "productsTitle": "Extensiones en la tienda",
@@ -960,7 +975,7 @@
     "metaTitle": "Solicitar una pieza a medida",
     "kicker": "A medida",
     "title": "Una pieza que nace solo para usted.",
-    "lead": "El largo, el color, la estructura y la cantidad se adaptan a usted. En seis pasos breves le cuenta a Andréia lo que desea. Ella se pone en contacto con usted personalmente.",
+    "lead": "Largo, color, textura y cantidad se adaptan a usted. En seis pasos breves describe su deseo y recibe una respuesta personal.",
     "timing": "Plazo de entrega dentro de Alemania: de {mFrom} a {mTo} días laborables, una vez recibidos todos los datos y –con pago anticipado o PayPal– su pago. Las piezas a medida están excluidas del derecho de desistimiento, porque se elaboran solo para usted.",
     "stepOf": "Paso {step} de {total}",
     "next": "Siguiente",
@@ -970,7 +985,7 @@
     "strip": {
       "kicker": "A medida",
       "title": "¿No encuentra su color o su largo?",
-      "text": "Andréia lo confecciona a medida: sistema, longitud, color, textura y cantidad a su gusto.",
+      "text": "Hecho a medida en el taller: sistema, largo, color, textura y cantidad exactamente como usted desee.",
       "cta": "Solicitar una pieza a medida"
     },
     "steps": {
@@ -985,7 +1000,7 @@
       },
       "color": {
         "title": "¿Qué color?",
-        "hint": "Describa el tono con sus propias palabras. Una foto de su cabello con luz natural puede enviársela a Andréia después de la consulta, por WhatsApp o respondiendo a su correo.",
+        "hint": "Describa el tono con sus propias palabras. Una foto de su cabello con luz natural la puede enviar después de la consulta por WhatsApp o como respuesta al correo.",
         "label": "Color del cabello"
       },
       "structure": {
@@ -994,12 +1009,12 @@
       },
       "amount": {
         "title": "¿Qué cantidad?",
-        "hint": "Por ejemplo, el número de paquetes o los gramos. Si no lo sabe, deje el campo vacío. Andréia le asesora personalmente.",
+        "hint": "Por ejemplo, el número de paquetes o los gramos. Si no lo sabe, deje el campo vacío; recibirá asesoría personal.",
         "label": "Cantidad"
       },
       "contact": {
-        "title": "¿Adónde puede responderle Andréia?",
-        "hint": "Con esta consulta todavía no compra nada. Andréia se pone en contacto con una propuesta y un precio cerrado."
+        "title": "¿Adónde debe ir la respuesta?",
+        "hint": "Con esta consulta todavía no compra nada. Recibirá una propuesta con precio fijo."
       }
     },
     "systems": {
@@ -1039,10 +1054,10 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyLabel": "Copiar {label}",
-    "instant": "Con una transferencia inmediata el dinero suele llegar a Andréia en segundos.",
-    "when": "Puede pagar ahora o tras la confirmación de Andréia. Si una pieza no está disponible, le devolvemos el dinero sin demora.",
+    "instant": "Con una transferencia inmediata, el dinero suele llegar al taller en segundos.",
+    "when": "Puede pagar ahora o tras la confirmación personal. Si una pieza no estuviera disponible, recibe su dinero de vuelta de inmediato.",
     "paypal": "¿Prefiere PayPal? Un clic le lleva a PayPal con el importe y el número de pedido ya rellenados.",
-    "mailTitle": "Cómo pagar (ahora o tras la confirmación de Andréia):",
+    "mailTitle": "Cómo pagar (ahora o tras la confirmación personal):",
     "mailQr": "Código QR para su app bancaria: {url}",
     "paypalButton": "Pagar con PayPal",
     "paypalItem": "Pedido {id} · Andréia's Fashion Hair",
@@ -1053,7 +1068,7 @@
     "showCm": "Mostrar medidas en centímetros",
     "neutralBox": "Envío en una caja DHL neutra, sin indicar el contenido.",
     "videoOption": "Recibir antes del envío un breve vídeo de mi pieza a la luz del día (gratis)",
-    "videoHint": "Andréia se lo envía por WhatsApp a su número, unos 10 segundos."
+    "videoHint": "Lo recibe por WhatsApp en su número de teléfono, unos 10 segundos."
   },
   "pdp": {
     "helpersTitle": "¿Es para mí? Comprobación rápida",
@@ -1065,7 +1080,7 @@
     "zoneCollar": "a la clavícula",
     "zoneChest": "a la altura del pecho",
     "zoneWaist": "hasta la cintura o más abajo",
-    "heightNote": "Orientación según las proporciones del cuerpo. El cabello sigue la forma de la cabeza y parece algo más corto. Andréia le asesora con gusto.",
+    "heightNote": "Orientación según las proporciones del cuerpo. El cabello cae sobre la forma de la cabeza, por eso el largo parece algo más corto. Una valoración precisa la recibe en una asesoría personal.",
     "baseTitle": "¿Me quedará bien la base?",
     "baseLead": "Sostenga una tarjeta bancaria (85,6 × 54 mm) junto a la pantalla y mueva el control hasta que el rectángulo tenga el mismo tamaño. Después verá la base a tamaño real.",
     "baseSlider": "Ajustar el rectángulo a su tarjeta bancaria",
@@ -1114,7 +1129,7 @@
     "techKicker": "La técnica",
     "techLink": "Comparar las siete técnicas",
     "colorsTitle": "¿No está su color?",
-    "colorsText": "Todas nuestras extensiones están disponibles bajo consulta en otros colores, largos y cantidades. Envíe a Andréia una foto de su cabello con luz natural: ella compone su tono y le indica un precio fijo.",
+    "colorsText": "Cada extensión existe a petición en cualquier tono, largo y cantidad. Envíe una foto de su cabello con luz natural: su tono se prepara en persona y recibe un precio fijo por adelantado.",
     "colorsWhatsapp": "Enviar una foto por WhatsApp",
     "colorsAsk": "Consultar su color",
     "wearDaily": "De día",
@@ -1152,7 +1167,7 @@
     "demoChestnut": "Castaño",
     "demoGold": "Rubio dorado",
     "matchError": "No se pudo leer la foto. Pruebe con otra.",
-    "matchNote": "Una orientación en pantalla, no sustituye el consejo de Andréia. Las piezas se ordenan después por proximidad de color.",
+    "matchNote": "Una orientación en pantalla, que no sustituye a una asesoría personal. Después las piezas se ordenan por cercanía de color.",
     "matchBadge": "{pct} % de proximidad",
     "compareBar": "Comparar {count} favoritos",
     "compareTitle": "Mi comparación",
@@ -1181,15 +1196,15 @@
     "hero": {
       "kicker": "Extensiones · cabello natural · hechas a mano en Iserlohn",
       "title": "Su cabello. *Solo más largo y con más volumen.*",
-      "lead": "Siete técnicas, un objetivo: cabello que se siente como el suyo, porque es auténtico. Descubra en tres preguntas qué técnica va con su cabello y su día a día, y pida directamente o deje que Andréia le asesore personalmente.",
+      "lead": "Más largo, más volumen y la sensación de volver a ser plenamente usted. El cabello natural más fino, trabajado a mano en siete técnicas. Tres preguntas le llevan a la técnica que va con su cabello y su día a día; todo lo demás se aclara en una asesoría personal.",
       "ctaFinder": "Encontrar mi técnica",
       "ctaShop": "Disponible ya",
       "priceFrom": "desde {price} el paquete",
       "proof": [
-        "100 % cabello natural, extrafino",
-        "Comparación de color por foto antes de pagar",
+        "100 % cabello natural, especialmente fino",
+        "Tono comprobado por foto antes de pagar",
         "Pague cuando quiera",
-        "Cualquier color bajo consulta"
+        "Cualquier tono a petición"
       ],
       "filmLabel": "Vídeo del atelier: cortina extrafina, rizado natural",
       "tileLabel": "Ver {name}",
@@ -1203,7 +1218,7 @@
     "finder": {
       "kicker": "Buscador de técnicas",
       "title": "Tres preguntas para su *técnica ideal*",
-      "lead": "Una orientación honesta en medio minuto. La recomendación final se la da Andréia personalmente.",
+      "lead": "Una orientación sincera en medio minuto. La recomendación definitiva la recibe en persona antes de pedir.",
       "step": "Pregunta {n} de 3",
       "back": "Atrás",
       "restart": "Empezar de nuevo",
@@ -1220,13 +1235,13 @@
       "q3c": "Peinar con libertad, también recogido",
       "q3d": "Lo más plano posible",
       "resultTitle": "Esto es lo que le va",
-      "resultLead": "Esto es lo que indican sus respuestas. Andréia se lo confirma con gusto antes de su pedido.",
+      "resultLead": "Esto es lo que resulta de sus respuestas. Antes del pedido, la recomendación se confirma en persona, sin compromiso.",
       "best": "La mejor opción",
       "also": "También le va",
       "toTechnique": "Ver la técnica",
       "toPacks": "Ver paquetes",
-      "confirm": "Que Andréia lo confirme",
-      "selfNote": "Los clip-ins son la única técnica que se coloca usted misma. Todas las demás las coloca una especialista."
+      "confirm": "Confirmar la recomendación en persona",
+      "selfNote": "Los clip-ins se los pone usted misma. Todas las demás técnicas las coloca una peluquera o especialista en extensiones."
     },
     "labels": {
       "count": "{n} / 7",
@@ -1239,7 +1254,7 @@
       "pros": "Sus ventajas",
       "consider": "Bueno saber",
       "inShop": "Disponible ya",
-      "onRequest": "Bajo consulta en cualquier color, largo y cantidad. Andréia le indica un precio fijo.",
+      "onRequest": "A petición en cualquier tono, largo y cantidad. Recibe un precio fijo por adelantado.",
       "requestCta": "Consultar esta técnica",
       "otherColors": "También en otros colores bajo consulta",
       "film": "Vídeo",
@@ -1253,113 +1268,115 @@
     "methods": {
       "clip": {
         "name": "Clip-in",
-        "tagline": "Largo para esta noche. Mañana, de nuevo su propio cabello.",
-        "how": "Cortinas con pequeños clips en el borde superior. Por la mañana las engancha bajo una capa de su propio cabello y por la noche se las quita. Sin cita, sin adhesivo, sin calor.",
+        "tagline": "Largo para esta noche. Mañana, de nuevo todo su propio cabello.",
+        "how": "Cortinas con pequeños clips en el borde superior. Por la mañana las coloca bajo una capa de su propio cabello; por la noche se las quita. Su cabello queda como está: no se pega ni se calienta nada, y no necesita cita.",
         "who": "Usted misma",
         "fix": "Clips en la cortina",
         "wear": "Durante el día, por la noche se quitan",
-        "heatGlue": "Ninguno",
-        "best": "Cabello por los hombros o más largo, ocasiones, para probar",
+        "heatGlue": "Sin calor, sin pegamento",
+        "best": "Cabello a la altura de los hombros o más largo, ocasiones especiales y un primer paso hacia más largo",
         "pros": [
-          "Decidir cada día si lleva largo",
-          "Sin cita en la peluquería, sin adhesivo, sin calor",
-          "Probar primero el pelo largo"
+          "Se los pone usted misma, cuando quiera",
+          "Cuida su propio cabello: no se pega ni se calienta nada",
+          "La forma más sencilla de probar primero el largo"
         ],
         "consider": [
-          "Quitarlas antes de dormir",
-          "Con cabello muy fino, no llevarlas todos los días"
+          "Quíteselos por la noche: así cabello y cuero cabelludo descansan",
+          "Con cabello muy fino, haga de vez en cuando días de pausa"
         ]
       },
       "thin": {
         "name": "Cortina extrafina",
         "tagline": "Tan fina que se adapta a su cabeza.",
-        "how": "Mucho cabello en una cortina extrafina y flexible. Su peluquera la fija en una fila de pequeñas anillas en su propio cabello, normalmente cosiéndola. La cortina sigue la curva de su cabeza y su propio cabello cae por encima.",
+        "how": "Mucho cabello en una banda extrafina y flexible. Una peluquera o especialista en extensiones la fija a una fila de pequeñas anillas en su propio cabello, normalmente cosiéndola. La banda sigue la curva de su cabeza, y su propio cabello cae por encima y la cubre.",
         "who": "Peluquera o especialista en extensiones",
         "fix": "Fila de anillas, normalmente cosida",
         "wear": "Fija, se reajusta al crecer",
-        "heatGlue": "Ninguno",
+        "heatGlue": "Sin calor, sin pegamento",
         "best": "Cabello fino a medio, también rizado",
         "pros": [
-          "Apenas abulta, sigue la forma de la cabeza",
-          "Mucho volumen en una sola línea",
-          "Reutilizable en cada reajuste"
+          "Apenas abulta y sigue la forma de la cabeza",
+          "Mucho volumen en una sola fila plana",
+          "Reutilizable al recolocarla: su inversión perdura"
         ],
         "consider": [
-          "La coloca una especialista",
-          "Se reajusta cuando su cabello crece"
+          "La coloca una especialista, para una sujeción segura y plana",
+          "Cuando su cabello crece, la fila se vuelve a subir"
         ]
       },
       "genius": {
         "name": "Genius Weft",
         "tagline": "Una costura plana, cortada a la forma de su cabeza.",
-        "how": "Una cortina cosida a máquina, sin pelo de retorno en la costura. Se puede cortar en cualquier punto sin deshacerse y se fija en una fila de anillas en su propio cabello, normalmente cosida.",
+        "how": "Una cortina cosida a máquina sin pelo de retorno en la costura, por eso especialmente plana. Se puede cortar en cualquier punto sin deshacerse y se fija a una fila de anillas en su propio cabello, normalmente cosida.",
         "who": "Peluquera o especialista en extensiones",
         "fix": "Fila de anillas, normalmente cosida",
         "wear": "Fija, se reajusta al crecer",
-        "heatGlue": "Ninguno",
-        "best": "Cabello fino a medio, mucha densidad",
+        "heatGlue": "Sin calor, sin pegamento",
+        "best": "Cabello fino a medio que debe ganar mucha densidad",
         "pros": [
-          "Costura plana sin pelo de retorno",
-          "Se corta a cualquier ancho",
-          "Reutilizable en cada reajuste"
+          "Costura plana sin pelo de retorno, pegada a la cabeza",
+          "Cortada a la medida exacta de su cabeza",
+          "Reutilizable al recolocarla: su inversión perdura"
         ],
         "consider": [
-          "La coloca una especialista"
+          "La coloca una especialista, para una sujeción segura y plana",
+          "Cuando su cabello crece, la fila se vuelve a subir"
         ]
       },
       "butterfly": {
         "name": "Butterfly Weft",
-        "tagline": "La cortina cubre su propia fijación.",
-        "how": "La cortina se fija en una fila de anillas y queda encima de modo que su cabello cubre las anillas. Su propio cabello cae por encima. Fila a fila se crea volumen en toda la parte trasera de la cabeza.",
+        "tagline": "La cortina oculta su propia fijación.",
+        "how": "La cortina se fija a una fila de anillas y se coloca de modo que su cabello cubre las anillas. Su propio cabello cae por encima. Fila a fila, el volumen se reparte por toda la parte posterior de la cabeza.",
         "who": "Peluquera o especialista en extensiones",
         "fix": "Fila de anillas, cubierta por la cortina",
         "wear": "Fija, se reajusta al crecer",
-        "heatGlue": "Ninguno",
+        "heatGlue": "Sin calor, sin pegamento",
         "best": "Mucho largo y volumen que dura",
         "pros": [
-          "Las anillas quedan bajo el cabello de la cortina",
-          "Filas anchas dan volumen a toda la parte trasera",
-          "Reutilizable en cada reajuste"
+          "Las anillas desaparecen bajo el cabello de la cortina",
+          "Filas anchas dan volumen a toda la parte posterior de la cabeza",
+          "Reutilizable al recolocarla: su inversión perdura"
         ],
         "consider": [
-          "La coloca una especialista"
+          "La coloca una especialista, para una sujeción segura y plana",
+          "Cuando su cabello crece, la fila se vuelve a subir"
         ]
       },
       "invisible": {
         "name": "Invisible Tape",
-        "tagline": "La cinta adhesiva más fina. Para cambiar la raya y recogerse el pelo.",
-        "how": "Cabello sobre una cinta adhesiva especialmente fina y plana, implantado hasta su borde. La especialista coloca las cintas cerca de la raíz en mechones finos de su propio cabello.",
+        "tagline": "La cinta adhesiva más fina. Para cambiar la raya y recogidos.",
+        "how": "Cabello sobre una cinta adhesiva especialmente fina y plana, colocado hasta su borde. Así la transición a la raíz resulta especialmente discreta. La especialista coloca las cintas cerca de la raíz en mechones finos de su propio cabello.",
         "who": "Peluquera o especialista en extensiones",
         "fix": "Cinta adhesiva fina y plana",
         "wear": "Fija, se reajusta al crecer",
-        "heatGlue": "Sin calor, cinta adhesiva",
+        "heatGlue": "Sin calor, con cinta adhesiva",
         "best": "Cabello fino y quien se recoge el pelo a menudo",
         "pros": [
-          "Queda plana sobre la cabeza",
-          "Cambiar la raya, peinar hacia atrás",
-          "Reutilizable en cada reajuste con cinta nueva"
+          "Plana y ligera sobre la cabeza",
+          "Cambiar la raya, peinarse hacia atrás, recogerse",
+          "Reutilizable con cinta nueva al recolocarla"
         ],
         "consider": [
-          "No lavar durante las primeras 48 horas",
-          "Ni aceite ni acondicionador en las cintas"
+          "No lavar durante las primeras 48 horas, para que las cintas se adhieran bien",
+          "Aceite y acondicionador solo en los largos, no en las cintas"
         ]
       },
       "tape": {
         "name": "Tape-In",
-        "tagline": "El clásico de los métodos fijos.",
+        "tagline": "El clásico probado entre los métodos fijos.",
         "how": "Cintas adhesivas más anchas con cabello, colocadas cerca de la raíz en mechones finos de su propio cabello, a menudo como sándwich de dos cintas. Cuando su cabello crece, se retiran y se vuelven a colocar con cinta nueva.",
         "who": "Peluquera o especialista en extensiones",
         "fix": "Cintas adhesivas, a menudo en sándwich",
         "wear": "Fija, se reajusta al crecer",
-        "heatGlue": "Sin calor, cinta adhesiva",
-        "best": "Un método fijo y probado",
+        "heatGlue": "Sin calor, con cinta adhesiva",
+        "best": "Quienes buscan un método probado y duradero",
         "pros": [
-          "Volumen en bandas anchas",
-          "Sin calor al colocarlas",
-          "Reutilizable en cada reajuste con cinta nueva"
+          "Mucho volumen en franjas anchas y planas",
+          "Se coloca sin calor",
+          "Reutilizable con cinta nueva al recolocarla"
         ],
         "consider": [
-          "Ni aceite ni acondicionador en las cintas"
+          "Aceite y acondicionador solo en los largos, no en las cintas"
         ]
       },
       "keratin": {
@@ -1369,15 +1386,15 @@
         "who": "Peluquera o especialista en extensiones",
         "fix": "Unión de queratina por mechón",
         "wear": "Fija, crece con el cabello",
-        "heatGlue": "Con calor, queratina",
+        "heatGlue": "Con calor, unión de queratina",
         "best": "Peinado libre y recogidos",
         "pros": [
-          "Uniones pequeñas, colocadas una a una",
-          "Peinar con libertad, también coletas y recogidos"
+          "Uniones pequeñas, colocadas mechón a mechón",
+          "Peinado libre: suelto, en coleta o recogido"
         ],
         "consider": [
-          "Colocación con calor, cita más larga",
-          "Se retiran cuando han crecido"
+          "La colocación con calor requiere una cita más larga con la especialista",
+          "Una vez crecidas, las mechas se retiran"
         ]
       }
     },
@@ -1405,42 +1422,54 @@
     },
     "color": {
       "kicker": "Color",
-      "title": "Su color. *Aunque no esté en la tienda.*",
-      "lead": "Cada técnica está disponible bajo consulta en otros colores, largos y cantidades. Andréia compara personalmente una foto de su cabello con sus tonos y compone su color, del rubio platino al negro, de liso a rizado.",
+      "title": "Su tono. *Aunque no esté en la tienda.*",
+      "lead": "Cada técnica existe a petición en cualquier tono, largo y cantidad, del rubio platino al negro, de liso a rizado. Su tono se elige en persona a partir de una foto de su cabello, no con una carta de colores en la pantalla.",
       "whatsapp": "Enviar una foto por WhatsApp",
       "ask": "Consultar su color",
-      "note": "Debido a los distintos ajustes de pantalla, los colores pueden variar ligeramente. Por eso Andréia compara cada tono de antemano con una foto de su cabello."
+      "note": "Según la configuración de la pantalla, los colores pueden variar ligeramente. Por eso cada tono se compara antes con una foto de su cabello."
     },
     "shop": {
       "title": "Disponible *ya*",
-      "lead": "Estos paquetes están listos. Andréia le confirma personalmente el color y la cantidad antes de que pague."
+      "lead": "Estos paquetes están listos en el taller. Tono y cantidad se confirman en persona antes de que pague."
     },
     "faq": {
       "title": "Las preguntas que casi todas nuestras clientas hacen",
       "items": [
         {
-          "q": "¿Qué técnica va bien con el cabello fino?",
-          "a": "Con cabello fino lo importante es que la fijación quede plana y ligera. Se suelen elegir la cortina extrafina, Genius Weft e Invisible Tape. Envíe a Andréia una foto de su cabello y ella le dirá con sinceridad qué soporta bien."
+          "q": "¿Qué técnica va con el cabello fino?",
+          "a": "Con cabello fino, lo importante es que la fijación sea plana y ligera. La banda extrafina, el Genius Weft y el Invisible Tape han dado buen resultado. Envíe una foto de su cabello y recibirá una recomendación sincera de lo que su cabello soporta bien."
         },
         {
-          "q": "¿Puedo colocarme las extensiones yo misma?",
-          "a": "Los clip-ins, sí: se los pone por la mañana y se los quita por la noche. Todas las demás técnicas van fijas en su propio cabello y las coloca una peluquera o especialista en extensiones."
+          "q": "¿Se nota que llevo extensiones?",
+          "a": "La fijación queda bajo una capa de su propio cabello, que cae por encima. Lo importante es el tono adecuado y la cantidad adecuada, y ambos se acuerdan con usted por adelantado. Como es cabello natural, se mueve como el suyo y se cuida de la misma manera."
         },
         {
-          "q": "¿Quién coloca cortinas, cintas y bondings?",
-          "a": "Su peluquera o una especialista en extensiones. Andréia le asesora antes sobre técnica, color y cantidad, para que vaya a la cita con exactamente el cabello adecuado."
+          "q": "¿Las extensiones dañan mi propio cabello?",
+          "a": "Respuesta sincera: depende de la técnica y de la colocación. Los clip-ins solo se llevan de día, sin pegamento ni calor. Las cortinas reparten el peso a lo largo de toda una fila. Lo importante es una especialista con experiencia, la cantidad adecuada para su cabello y recolocar a tiempo. Justo en eso se le asesora antes."
         },
         {
-          "q": "¿Tienen mi color?",
-          "a": "Si no está en la tienda: bajo consulta. Cada técnica está disponible también en otros colores, largos y cantidades. Envíe a Andréia una foto de su cabello con luz natural, sin flash."
+          "q": "¿Puedo ponerme las extensiones yo misma?",
+          "a": "Los clip-ins, sí: se los pone por la mañana y se los quita por la noche. Todas las demás técnicas se fijan al propio cabello y las coloca una peluquera o especialista en extensiones."
+        },
+        {
+          "q": "¿Quién coloca cortinas, cintas y queratina?",
+          "a": "Su peluquera o una especialista en extensiones. Antes se acuerdan con usted técnica, tono y cantidad, para que llegue a la cita con exactamente el cabello adecuado."
+        },
+        {
+          "q": "¿Existe mi tono?",
+          "a": "Si no está en la tienda: a petición. Cada técnica existe en cualquier tono, largo y cantidad. Envíe una foto de su cabello con luz natural, sin flash."
         },
         {
           "q": "¿Cuántos paquetes necesito?",
-          "a": "Depende de su cabello y de lo que desee. Andréia se lo dice personalmente antes de su pedido, lo más fácil por WhatsApp."
+          "a": "Depende de su cabello y de lo que desee. Recibe una recomendación personal antes de pedir, lo más fácil por WhatsApp con una foto."
+        },
+        {
+          "q": "¿Por qué el cabello natural cuesta más que el sintético?",
+          "a": "El cabello natural se lava, se seca y se peina como el suyo, y también se siente así. Cada paquete es de cabello natural fino de Vietnam, trabajado en el taller de Iserlohn y revisado en persona antes del envío. Las cortinas y las cintas se pueden reutilizar al recolocarlas."
         },
         {
           "q": "¿Cuándo pago?",
-          "a": "Cuando quiera: justo después del pedido con código QR en su app bancaria o tras la confirmación personal de Andréia. No se carga nada automáticamente."
+          "a": "Cuando quiera: justo después del pedido con el código QR en su app bancaria, o solo después de la confirmación personal. No se cobra nada automáticamente."
         },
         {
           "q": "¿Y si las extensiones no me van?",
@@ -1448,13 +1477,14 @@
         }
       ]
     },
-    "note": "Imágenes de producto editadas con IA, colores comparados con fotos sin editar del atelier. Vídeos: grabaciones reales del atelier. Tape-In y bondings de queratina: bajo consulta, mostrados como esquema.",
+    "note": "Imágenes de producto editadas con IA, colores comparados con fotos sin editar del taller. Vídeos: grabaciones reales del taller. Tape-in y queratina: a petición, representadas con dibujos.",
     "mega": {
       "title": "Extensiones",
-      "text": "Siete técnicas en cabello natural, hechas a mano por Andréia en Iserlohn. Encuentre la suya en tres preguntas.",
+      "text": "Siete técnicas en cabello natural fino, hechas a mano en Iserlohn. Encuentre la suya en tres preguntas.",
       "finder": "Iniciar el buscador de técnicas",
       "all": "Ver todas las extensiones",
-      "toggle": "Mostrar técnicas"
+      "toggle": "Mostrar técnicas",
+      "headline": "Siete técnicas. *Una va con usted.*"
     }
   }
 }

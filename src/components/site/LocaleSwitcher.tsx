@@ -8,7 +8,7 @@ import { LOCALE_COOKIE, LOCALE_NAMES, LOCALES } from "@/i18n/locales";
 import type { Locale } from "@/i18n/locales";
 
 /** Technisch notwendiges Cookie, nur nach ausdrücklicher Wahl im Umschalter. */
-function rememberLocale(target: Locale) {
+export function rememberLocale(target: Locale) {
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${LOCALE_COOKIE}=${target}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
 }

@@ -35,15 +35,6 @@ export async function Footer({ demo }: { demo: boolean }) {
   return (
     <footer className="af-foot">
       <div className="af-wrap">
-        <div className="af-foot__custom">
-          <div>
-            <p className="af-mono">{t("custom.strip.kicker")}</p>
-            <p className="af-foot__customtitle">{t("custom.strip.title")}</p>
-          </div>
-          <Link className="af-cta-frame" href="/massanfertigung">
-            {t("custom.strip.cta")}
-          </Link>
-        </div>
         <div className="af-foot__grid">
           <div className="af-stack">
             <Link className="af-homelink" href="/">

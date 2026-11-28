@@ -13,6 +13,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Rise } from "@/components/site/Rise";
 import { ShopPreferences } from "@/components/site/ShopPreferences";
+import { company } from "@/config/company";
 import { products, toLite } from "@/data/catalog";
 import { methodShowcases } from "@/data/methods";
 import { routing } from "@/i18n/routing";
@@ -61,7 +62,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           <ShopPreferences>
           <CartProvider checkoutOpen={mode.checkoutOpen} products={products.map((product) => toLite(product, locale))}>
-            <Header methods={methodShowcases(() => true).map((m) => ({ id: m.id, image: m.image, onRequest: m.onRequest }))} />
+            <Header methods={methodShowcases(() => true).map((m) => ({ id: m.id, image: m.image, onRequest: m.onRequest }))} whatsapp={company.social.whatsapp ?? null} />
             <div id="inhalt" tabIndex={-1}>
               {children}
             </div>

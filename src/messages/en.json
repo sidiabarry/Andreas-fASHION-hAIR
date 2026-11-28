@@ -39,7 +39,22 @@
     "contact": "Contact",
     "wigs": "Wigs & toppers",
     "custom": "Made to measure",
-    "care": "Care & accessories"
+    "care": "Care & accessories",
+    "desc": {
+      "extensions": "Seven techniques in human hair",
+      "wigs": "Handmade, every piece only once",
+      "custom": "Made to your wishes",
+      "about": "The story behind the atelier"
+    },
+    "consultTitle": "Personal consultation",
+    "consultText": "Via WhatsApp, by phone or in the atelier in Iserlohn. Discreet and without obligation.",
+    "consultWhatsapp": "WhatsApp",
+    "consultRequest": "Send an enquiry",
+    "back": "Back",
+    "language": "Language",
+    "units": "Units",
+    "prefs": "Language and units",
+    "openExtensions": "Open extensions"
   },
   "locale": {
     "label": "Language",
@@ -81,7 +96,7 @@
   "home": {
     "whatsappNote": "opens WhatsApp",
     "symbolImage": "Illustrative image",
-    "dock": "Ask Andréia",
+    "dock": "Request advice",
     "ribbonLabel": "What you can expect",
     "ribbon": [
       "Handmade in Iserlohn",
@@ -97,7 +112,7 @@
     "ext": {
       "kicker": "Extensions",
       "title": "More length. *More fullness.*",
-      "lead": "Human hair in seven methods, from clip-ins you put in yourself to the extra-thin weft band. You can order the packs shown here directly. Andréia will tell you in person which method and how much hair suit you.",
+      "lead": "Human hair in seven methods, from clip-ins you put in yourself to the extra-thin band. You can order the packs here directly. Which method and how much hair suit you is something you'll learn in a personal consultation.",
       "methodsLabel": "Seven methods",
       "methods": [
         "Clip-in",
@@ -108,7 +123,7 @@
         "Tape-in",
         "Keratin bonds"
       ],
-      "methodsNote": "Andréia puts together other methods, lengths and quantities on request.",
+      "methodsNote": "Further methods, lengths and quantities on request.",
       "cta": "View all extensions",
       "salon": "For salons and hairdressers: request quantities",
       "view": "View {name}, {color}",
@@ -144,10 +159,10 @@
     "color": {
       "kicker": "Colour and quantity",
       "title": "Your colour. *Your amount.*",
-      "lead": "Andréia matches your colour personally and tells you how many packs you need for your goal.",
+      "lead": "Your shade is matched personally, and you'll learn how many packs you need for your goal.",
       "fanLabel": "Colours in the atelier",
       "customTitle": "Your colour isn't here?",
-      "customText": "Andréia makes it to measure.",
+      "customText": "Then it is made to measure for you.",
       "stepsLabel": "How colour matching works",
       "steps": [
         {
@@ -155,15 +170,15 @@
           "text": "By a window, without flash, with roots and lengths clearly visible."
         },
         {
-          "title": "Send it to Andréia",
+          "title": "Send a photo",
           "text": "Via WhatsApp or the form, ideally with your wish: more length, more fullness or both."
         },
         {
           "title": "A personal answer",
-          "text": "Andréia tells you which colour suits you and how many packs you need."
+          "text": "You'll learn which colour suits you and how many packs you need."
         }
       ],
-      "cta": "Send Andréia a photo",
+      "cta": "Send a photo",
       "ctaForm": "Prefer the form"
     },
     "topper": {
@@ -172,7 +187,7 @@
       "lead": "For more fullness on top, a lovely hairline or a whole new look: toppers, wigs, fringes and hair systems in human hair. Each of these pieces exists only once.",
       "needsLabel": "What are you looking for?",
       "cta": "View toppers and wigs",
-      "consult": "Not sure what suits you? Andréia advises you by photo or in the atelier.",
+      "consult": "Unsure what suits you? Personal advice by photo or in the atelier.",
       "unique": "One of a kind",
       "sold": "Sold",
       "custom": "Made to measure",
@@ -183,7 +198,7 @@
     "custom": {
       "kicker": "Made to measure",
       "title": "Your piece. *Made to measure.*",
-      "lead": "Your colour, your length, your texture: whatever you can't find in the shop, Andréia makes for you. Toppers, wigs, hair systems and extensions.",
+      "lead": "Your colour, your length, your texture: whatever you don't find in the shop is made for you in the atelier. Toppers, wigs, hair systems and extensions.",
       "stepsLabel": "Six details for your request",
       "steps": [
         {
@@ -192,7 +207,7 @@
         },
         {
           "title": "Length",
-          "text": "The length you would like. Andréia tells you what is possible."
+          "text": "Your desired length. What's possible, you'll learn in the consultation."
         },
         {
           "title": "Colour",
@@ -232,27 +247,27 @@
       "items": [
         {
           "q": "Will the colour suit me?",
-          "a": "Send Andréia a photo of your hair in daylight. She compares it with the pieces in the atelier and tells you openly what matches and what doesn't."
+          "a": "Send a photo of your hair in daylight. It is compared with the pieces in the atelier, and you'll learn openly what suits you and what doesn't."
         },
         {
           "q": "How many packs do I need?",
-          "a": "That depends on your hair and your goal. Andréia tells you in person once she has seen a photo. An honest answer rather than a one-size-fits-all table."
+          "a": "That depends on your hair and your goal. You receive a personal recommendation as soon as there's a photo. Better an honest answer than a one-size-fits-all table."
         },
         {
           "q": "Which method suits me?",
-          "a": "You put clip-ins in yourself and take them out in the evening. Tapes, wefts and bonds are fitted professionally. Andréia discusses with you what suits your hair and your everyday life."
+          "a": "You put clip-ins in yourself and take them out in the evening. Tapes, wefts and bonds are fitted professionally. What suits your hair and your everyday life is clarified in a personal consultation."
         },
         {
           "q": "Will it show?",
-          "a": "Tapes and wefts are made flat and narrow and sit close to the head. Andréia tells you honestly what is possible for you."
+          "a": "Tapes and wefts are made flat and narrow and lie close to the head, with your own hair falling over them. What's possible for you, you'll learn honestly in the consultation."
         },
         {
           "q": "How soon will it arrive?",
-          "a": "From stock in {stock} working days after Andréia's confirmation, shipped with {carrier}. A made-to-measure piece takes {custom} working days, because it is made for you."
+          "a": "From stock in {stock} working days after the personal confirmation, shipped with {carrier}. A made-to-measure piece takes {custom} working days, because it is made just for you."
         },
         {
           "q": "When do I pay?",
-          "a": "Not when you order. Andréia checks your order and confirms it in person. Only then do you receive the payment details."
+          "a": "Whenever you like: straight after ordering by QR code in your banking app, or after the personal confirmation. Nothing is debited automatically."
         },
         {
           "q": "And if it doesn't suit me?",
@@ -260,7 +275,7 @@
         },
         {
           "q": "Do you ship abroad?",
-          "a": "Yes, with {carrier}: to the EU for {euShip}. For other countries, Andréia tells you the shipping cost before confirming."
+          "a": "Yes, with {carrier}: to the EU for {euShip}. For other countries you'll receive the shipping costs before confirmation."
         }
       ],
       "returnsLink": "Withdrawal in detail",
@@ -274,7 +289,7 @@
           "text": "In the shop, via WhatsApp or in the atelier. You send your order without paying."
         },
         {
-          "title": "Andréia confirms in person",
+          "title": "Confirmed personally",
           "text": "She checks your order once more and gets in touch. You can pay straight away by QR code or after her confirmation."
         },
         {
@@ -286,7 +301,7 @@
     },
     "close": {
       "title": "As if *reborn.*",
-      "lead": "More length, more fullness, more you. Your piece may already be waiting. And if not, Andréia will make it for you.",
+      "lead": "More length, more fullness, more you. Your piece may already be waiting. And if not, it is made for you in the atelier.",
       "imageAlt": "Phoenix wings of golden strands of hair rising from embers"
     }
   },
@@ -319,7 +334,7 @@
     "extensions": {
       "label": "Extensions",
       "need": "More length and volume",
-      "caption": "Human hair extensions in several methods. You can order the packs listed here directly; anything else Andréia puts together personally for you."
+      "caption": "Human hair extensions in several methods. You can order the listed packs directly; everything else is put together for you personally."
     }
   },
   "product": {
@@ -351,7 +366,7 @@
     "compareLabel": "Move the comparison: studio light on the left, unedited original photo on the right",
     "compareStudio": "Studio light",
     "compareOriginal": "Original photo from the atelier",
-    "askWhatsapp": "Questions about this piece? Message Andréia directly on WhatsApp",
+    "askWhatsapp": "Questions about this piece? Message the atelier directly on WhatsApp",
     "askWhatsappShort": "Ask on WhatsApp",
     "stickyLabel": "Quick purchase",
     "unitPrice": "{amount} / 1 kg",
@@ -361,10 +376,10 @@
     "imageNoteRelit": "Image edited with AI.",
     "imageNoteStaged": "Image edited with AI.",
     "consultTitle": "Advice",
-    "consultText": "Questions about colour, size or fit? Andréia replies personally.",
-    "consultExtensions": "Unsure about colour or amount? Send Andréia a photo of your hair in daylight. She will tell you honestly what suits.",
+    "consultText": "Questions about colour, size or fit? You'll receive a personal reply from the atelier.",
+    "consultExtensions": "Unsure about colour or quantity? Send a photo of your hair in daylight and receive an honest recommendation.",
     "accessories": "Care and accessories from the atelier",
-    "accessoriesNote": "Andréia uses these herself in the atelier.",
+    "accessoriesNote": "In use in the atelier itself.",
     "moreExtensions": "More packs",
     "spec": {
       "title": "Properties at a glance",
@@ -404,7 +419,7 @@
     "filmAlt": "{name}, {subtitle}: film from the atelier",
     "colorLabel": "Colour",
     "colorNote": "Due to different screen settings, the colour may vary slightly.",
-    "colorMatch": "Not sure? Andréia will match your shade in advance using a photo of your hair.",
+    "colorMatch": "Unsure? Your shade is matched in advance with a photo of your hair.",
     "otherColors": "Also in other colours on request",
     "otherColorsCta": "Request your colour",
     "otherColorsTopic": "{name}, in another colour"
@@ -428,8 +443,8 @@
     "sortLength": "Hair length",
     "apply": "Apply",
     "results": "{count, plural, one {# piece} other {# pieces}} in this selection",
-    "soldHint": "Sold? Andréia will gladly make a similar piece to measure.",
-    "leadExtensions": "More length, more fullness, more of you. You can order the packs directly. For other methods, lengths and amounts Andréia puts everything together personally.",
+    "soldHint": "Sold? A similar piece can gladly be made to measure.",
+    "leadExtensions": "More length, more fullness, more you. You can order the packs directly. Other methods, lengths and quantities are put together for you personally.",
     "hubLink": "Methods, colour help and advice for extensions",
     "byMethod": "Method",
     "byColor": "Colour",
@@ -454,7 +469,7 @@
   },
   "cart": {
     "title": "Your bag",
-    "lead": "You do not pay anything yet. Andréia first confirms your piece personally.",
+    "lead": "You're not paying anything yet. Your piece is first checked and confirmed personally.",
     "empty": "Nothing in it yet. Your piece may already be finished and waiting in the atelier.",
     "unique": "One of a kind: exists only once",
     "quantity": "Quantity",
@@ -468,7 +483,7 @@
     "toCheckout": "Checkout",
     "storageNote": "Your bag is only stored on this device (in your browser), not with us.",
     "inquiryTitle": "Ordering by enquiry for now",
-    "inquiryLead": "The online checkout is closed at the moment. Send Andréia your selection as an enquiry, or contact her directly by phone, e-mail or WhatsApp. You only pay once Andréia has confirmed your piece.",
+    "inquiryLead": "The online checkout is closed right now. Send your selection as an enquiry, or get in touch directly by phone, email or WhatsApp. You only pay once your piece is confirmed.",
     "inquiryCta": "Send selection as an enquiry"
   },
   "checkout": {
@@ -483,17 +498,17 @@
     "postalCode": "Postcode",
     "city": "Town or city",
     "country": "Country",
-    "countryHint": "You can order online within the EU. We ship worldwide: for other countries, please send Andréia an <link>enquiry</link>; she will tell you the shipping costs before confirming.",
-    "note": "Message to Andréia",
+    "countryHint": "You can order online within the EU. We ship worldwide: for other countries, please send an <link>enquiry</link>; you'll receive the shipping costs before confirmation.",
+    "note": "Message to the atelier",
     "noteHint": "For example a question about colour or attachment. Please do not share any health information.",
     "items": "Items",
     "deliveryAddress": "Delivery address",
     "deliveryTime": "Delivery time",
-    "deliveryTimeDe": "Usually {from} to {to} working days after Andréia’s confirmation, shipped with {carrier}.",
-    "deliveryTimeEu": "Usually {from} to {to} working days after Andréia’s confirmation, shipped with {carrier}. Other EU countries may take a few days longer.",
+    "deliveryTimeDe": "Usually {from} to {to} working days after the personal confirmation, shipped with {carrier}.",
+    "deliveryTimeEu": "Usually {from} to {to} working days after the personal confirmation, shipped with {carrier}. Other EU countries may take a few days longer.",
     "deliveryCustom": "Made-to-measure pieces need {mFrom} to {mTo} working days.",
     "payment": "Payment",
-    "paymentText": "Nothing is charged automatically. After sending, you pay by bank transfer with a QR code in your banking app, straight away or after Andréia’s confirmation. PayPal on request.",
+    "paymentText": "Nothing is debited automatically. After sending, you transfer conveniently by QR code in your banking app, straight away or after the personal confirmation. PayPal is also possible on request.",
     "total": "Total",
     "shippingFree": "free",
     "consentsLegend": "Agreement",
@@ -509,9 +524,9 @@
     "metaTitle": "Your order",
     "number": "Order number {id}",
     "thanks": "Thank you, {name}. Your order has been received.",
-    "lead": "Andréia is now checking your piece once more by hand and will write to you at {email}. You can pay right here or after her confirmation.",
+    "lead": "Your piece is now checked by hand once more; you'll receive a message at {email}. You can pay right here or after the confirmation.",
     "mailSent": "A confirmation of receipt is on its way to your e-mail address.",
-    "mailNotSent": "The confirmation of receipt could not be sent by e-mail just now. Your order has still been saved; Andréia will get in touch with you.",
+    "mailNotSent": "The confirmation email couldn't be sent just now. Your order is saved nonetheless, and you'll receive a personal message.",
     "notFound": "We cannot find this order.",
     "notFoundLead": "Please check the link from your confirmation.",
     "demoGone": "In preview mode, orders are only kept in memory for a short time. This one is no longer available.",
@@ -533,13 +548,13 @@
     },
     "intro": {
       "beratung": {
-        "title": "Andréia answers personally.",
+        "title": "A personal reply from the atelier.",
         "lead": "Describe what you would like. A photo is not necessary; an honest description is enough to start with.",
         "hint": "For example: your hair colour, the length you would like to wear and whether you are looking for a topper or a hair system."
       },
       "extensions": {
         "title": "Your extensions, put together for you.",
-        "lead": "Tell us the method, desired length and hair colour. Andréia will get back to you with a proposal and a fixed price.",
+        "lead": "Name the method, desired length and hair colour. You'll receive a proposal with a fixed price.",
         "hint": "For example: tape-in, about 50 cm, medium blonde, for fine hair."
       },
       "massanfertigung": {
@@ -554,7 +569,7 @@
       },
       "bestellung": {
         "title": "Your selection, personally confirmed.",
-        "lead": "Send Andréia your selection. She checks the pieces and writes to you with the total price, shipping costs and next steps. This enquiry does not yet buy anything.",
+        "lead": "Send your selection. The pieces are checked, and you'll receive the total price, shipping costs and next steps. With this enquiry you're not buying anything yet.",
         "hint": "For example your delivery address or a question about colour."
       }
     },
@@ -568,12 +583,12 @@
     "privacy": "I have read the <link>privacy policy</link>. My details will only be used to answer my enquiry.",
     "submit": "Send enquiry",
     "doneKicker": "Enquiry sent",
-    "doneTitle": "Thank you. Andréia will get back to you.",
+    "doneTitle": "Thank you. You'll receive a personal reply.",
     "doneLead": "She reads every message herself and replies by e-mail.",
     "doneDemo": "Preview mode: this enquiry was not sent, only saved for testing.",
     "failed": "Your enquiry could not be sent. Please try again or write directly to {email}.",
     "unavailableTitle": "The form is not available right now.",
-    "unavailable": "Please e-mail Andréia directly, call or use WhatsApp. That way your message will not get lost.",
+    "unavailable": "Please email directly, call or use WhatsApp. That way your details won't get lost.",
     "contactAlt": "Prefer to get in touch directly?",
     "method": "Method",
     "methodUnsure": "I do not know yet",
@@ -583,9 +598,9 @@
     "amountHint": "For example number of strands or grams, if you know.",
     "company": "Salon or company",
     "contactPerson": "Contact person",
-    "salonNote": "For salons, Andréia prepares an individual offer. The shop terms and conditions apply to consumers.",
+    "salonNote": "Salons receive an individual offer. The shop's terms apply to consumers.",
     "country": "Delivery country",
-    "countryHint": "For countries outside the EU, Andréia will tell you the shipping costs before confirming."
+    "countryHint": "For countries outside the EU, you'll receive the shipping costs before confirmation."
   },
   "about": {
     "metaTitle": "About Andréia",
@@ -726,7 +741,7 @@
     "whatsapp": "Message Andréia's Fashion Hair on WhatsApp",
     "socialNote": "External links. Simply visiting this page does not transfer any data to these services.",
     "newsTitle": "See new pieces first",
-    "newsNote": "Every hairpiece exists once. Follow Andréia on Instagram, where she shows new pieces first.",
+    "newsNote": "Every hairpiece exists only once. The atelier shows new pieces first on Instagram.",
     "extensionsHub": "Extensions: methods and advice"
   },
   "newsletter": {
@@ -760,7 +775,7 @@
     "doneLead": "Received on {date} at {time}. A confirmation of receipt with the content of your declaration is being sent to {email}.",
     "doneMailFailed": "The confirmation of receipt could not be sent by e-mail just now. Please keep this page (print it or save it as a PDF) and also write to {email}.",
     "doneDemo": "Preview mode: this withdrawal was only saved for testing and not sent.",
-    "doneNote": "The confirmation proves that your declaration was received. Andréia will get back to you with the next steps for the return.",
+    "doneNote": "The confirmation proves that your declaration was received. The atelier will get back to you with the next steps for the return.",
     "unavailableTitle": "The withdrawal function is not working right now.",
     "unavailable": "You can declare your withdrawal informally at any time, for example by e-mail to {email} or by post to {address}. No reason is required.",
     "otherWays": "You can also declare your withdrawal informally by e-mail or post. Everything else is in the <link>cancellation policy</link>.",
@@ -821,7 +836,7 @@
     "orderLink": "View your order online: {url}",
     "orderWithdraw": "Withdraw from contract: {url}",
     "withdrawalIntro": "Your declaration of withdrawal was received on {date} at {time}. This e-mail confirms receipt and contains the content of your declaration:",
-    "withdrawalOutro": "Andréia will get back to you with the next steps for the return."
+    "withdrawalOutro": "The atelier will get back to you with the next steps for the return."
   },
   "checkoutLegal": {
     "buyButton": "Place order with obligation to pay",
@@ -841,7 +856,7 @@
     "delivery": "Delivery time for in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
     "contact": "Your personal contact: Andréia, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",
-    "payLater": "You decide when to pay: straight away by QR code or after Andréia’s personal confirmation. If a piece is not available, you get your money back without delay.",
+    "payLater": "You decide when to pay: straight away by QR code or after the personal confirmation. If a piece isn't available, you get your money back immediately.",
     "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs before confirming. Customs duties and import taxes may apply there."
   },
   "objections": {
@@ -849,19 +864,19 @@
     "visibleQ": "Can people tell that I am wearing a hair piece?",
     "visibleA": "That is what the nano skin base is made for: every hair is injected individually, so the parting looks much like your own scalp.",
     "colorQ": "Does the colour match my hair?",
-    "colorA": "Send Andréia a photo of your hair in daylight, most easily by WhatsApp. She will tell you honestly whether it suits you.",
+    "colorA": "Send a photo of your hair in daylight, most easily via WhatsApp. You'll receive an honest assessment of whether the shade matches before you pay.",
     "holdQ": "How is the piece attached?",
-    "holdClips": "With small clips on your own hair. You put the piece in yourself and take it out again, without glue and without a hairdresser’s appointment.",
-    "holdOther": "Andréia will show you personally which method suits you.",
+    "holdClips": "With small clips in your own hair. You put the piece in yourself and take it out again; your hair is neither glued nor heated.",
+    "holdOther": "Which attachment suits you is discussed with you in a personal consultation.",
     "fitQ": "Will it fit my head shape?",
-    "fitBase": "The base measures {base} cm. Not sure? Send Andréia the measurements of the area to be covered.",
-    "fitNoBase": "Andréia will gladly tell you whether it suits you.",
+    "fitBase": "The base measures {base} cm. Unsure? Send the measurements of the area to be covered and you'll receive an honest assessment.",
+    "fitNoBase": "Whether it suits you is settled in a short personal consultation, most easily with a photo.",
     "returnQ": "What if it does not fit?",
     "returnA": "You have a 14-day right of withdrawal from receipt of the goods. Everything else is in the withdrawal information.",
     "payQ": "When do I pay?",
-    "payA": "Whenever you like: right after ordering by QR code in your banking app, or after Andréia’s personal confirmation. Nothing is charged automatically. If a piece is unexpectedly not available, you get your money back without delay.",
+    "payA": "Whenever you like: straight after ordering by QR code in your banking app, or only after the personal confirmation. Nothing is debited automatically. If a piece is unexpectedly unavailable, you get your money back immediately.",
     "packQ": "How many packs do I need?",
-    "packA": "Andréia will tell you personally how many packs suit your hair and your goal, most easily by WhatsApp."
+    "packA": "That depends on your own hair and what you'd like. You receive a personal recommendation before you order, most easily via WhatsApp with a photo."
   },
   "drawer": {
     "title": "In your bag",
@@ -896,13 +911,13 @@
     "progressOrder": "Order",
     "progressDone": "Confirmation",
     "undecidedTitle": "Still unsure?",
-    "undecided": "Send your selection as an enquiry or message Andréia on WhatsApp. You only pay after her confirmation.",
+    "undecided": "Send your selection as an enquiry or write via WhatsApp. You only pay after the personal confirmation.",
     "undecidedCta": "Send as enquiry",
     "fieldsMissing": "Please fill in the marked fields."
   },
   "extensions": {
     "title": "Extensions",
-    "lead": "More length, more volume, more you. You can order the packs below directly. For other methods, lengths and amounts, Andréia puts everything together personally and gives you a fixed price.",
+    "lead": "More length, more fullness, more you. You can order the packs below directly. Other methods, lengths and quantities are put together for you personally, with a fixed price in advance.",
     "methodsTitle": "Six methods",
     "butterfly": "Butterfly Weft",
     "butterflyText": "A particularly fine, flexible weft that lies flat against the head.",
@@ -918,20 +933,20 @@
     "clipText": "Ready-made pieces you clip in yourself, without a salon visit. For example for more length if your hair is shoulder-length.",
     "formTitle": "Enquire about extensions",
     "salonTitle": "For salons and hairdressers",
-    "salonText": "Would you like to source human hair extensions in quantity for your salon? Andréia will make you an individual offer.",
+    "salonText": "Would you like to buy human hair extensions in quantity for your salon? You'll receive an individual offer.",
     "salonCta": "Enquire as a salon",
     "otherTitle": "Another method, length or amount?",
-    "otherText": "If you do not find it here, Andréia will put it together for you on request. Salons and hairdressers also receive a personal offer.",
+    "otherText": "Whatever you don't find here is put together for you on request. Salons and hairdressers also receive a personal offer.",
     "metaTitle": "Human-hair extensions: methods, colour, advice",
     "heroTitle": "More length, more fullness, more of you.",
-    "heroLead": "Human-hair extensions, handmade by Andréia in Iserlohn. You order the packs directly, everything else she puts together for you personally.",
+    "heroLead": "Human hair extensions, handmade in Iserlohn. Order the packs directly; everything else is put together for you personally.",
     "shopCta": "View the packs",
     "adviceCta": "Ask for advice",
-    "methodsLead": "Which one suits your hair and your everyday life, you settle with Andréia.",
+    "methodsLead": "Which one suits your hair and your everyday life is something you'll clarify in a personal consultation.",
     "inShop": "{count, plural, one {# pack in the shop} other {# packs in the shop}}",
     "onRequest": "On request",
     "colorTitle": "Finding the right colour",
-    "colorLead": "Andréia compares your hair with the piece personally.",
+    "colorLead": "Your hair is compared personally with the piece.",
     "colorSteps": {
       "light": {
         "title": "Use daylight",
@@ -942,13 +957,13 @@
         "text": "Easiest via WhatsApp, otherwise with an enquiry."
       },
       "answer": {
-        "title": "Andréia replies",
-        "text": "She tells you honestly which shade suits, even if it is not one from the shop."
+        "title": "An honest recommendation",
+        "text": "You'll learn which shade suits your hair, even if it isn't in the shop."
       }
     },
     "packKicker": "Advice",
     "packTitle": "How many packs do I need?",
-    "packText": "Andréia will tell you personally how many packs you need. Just ask before you order.",
+    "packText": "How much hair you need depends on your own hair and what you'd like. You receive a personal recommendation before you order.",
     "packWhatsapp": "Ask on WhatsApp",
     "packAsk": "Or send an enquiry",
     "productsTitle": "Extensions in the shop",
@@ -960,7 +975,7 @@
     "metaTitle": "Request made-to-measure",
     "kicker": "Made to measure",
     "title": "A piece made only for you.",
-    "lead": "Length, colour, texture and amount are tailored to you. In six short steps you tell Andréia what you wish for. She will get back to you personally.",
+    "lead": "Length, colour, texture and quantity are tailored to you. In six short steps you describe what you'd like, and you receive a personal reply.",
     "timing": "Delivery time within Germany: {mFrom} to {mTo} working days once all details and – for advance payment or PayPal – your payment have been received. Custom-made pieces are excluded from the right of withdrawal because they are made only for you.",
     "stepOf": "Step {step} of {total}",
     "next": "Next",
@@ -970,7 +985,7 @@
     "strip": {
       "kicker": "Made to measure",
       "title": "Your colour or length is not here?",
-      "text": "Andréia makes it to measure: system, length, colour, texture and quantity just as you wish.",
+      "text": "Made to measure in the atelier: system, length, colour, texture and quantity exactly as you wish.",
       "cta": "Request made-to-measure"
     },
     "steps": {
@@ -985,7 +1000,7 @@
       },
       "color": {
         "title": "Which colour?",
-        "hint": "Describe the shade in your own words. You can send Andréia a photo of your hair in daylight after the enquiry, via WhatsApp or as a reply to her email.",
+        "hint": "Describe the shade in your own words. You can send a photo of your hair in daylight after the enquiry via WhatsApp or as a reply to the email.",
         "label": "Hair colour"
       },
       "structure": {
@@ -994,12 +1009,12 @@
       },
       "amount": {
         "title": "Which amount?",
-        "hint": "For example number of packs or grams. If you do not know, leave it empty. Andréia will advise you personally.",
+        "hint": "For example the number of packs or grams. If you don't know, leave the field empty; you'll be advised personally.",
         "label": "Amount"
       },
       "contact": {
-        "title": "Where may Andréia reply?",
-        "hint": "This enquiry does not buy anything. Andréia gets back to you with a proposal and a fixed price."
+        "title": "Where should the reply go?",
+        "hint": "With this enquiry you're not buying anything yet. You'll receive a proposal with a fixed price."
       }
     },
     "systems": {
@@ -1039,10 +1054,10 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyLabel": "Copy {label}",
-    "instant": "With an instant transfer the money usually reaches Andréia within seconds.",
-    "when": "You can pay now or after Andréia’s confirmation. If a piece is unexpectedly not available, you get your money back without delay.",
+    "instant": "With an instant transfer, the money usually reaches the atelier within seconds.",
+    "when": "You can pay now or after the personal confirmation. If a piece is unexpectedly unavailable, you get your money back immediately.",
     "paypal": "Prefer PayPal? One click takes you to PayPal with the amount and order number already filled in.",
-    "mailTitle": "How to pay (now or after Andréia’s confirmation):",
+    "mailTitle": "How to pay (now or after the personal confirmation):",
     "mailQr": "QR code for your banking app: {url}",
     "paypalButton": "Pay with PayPal",
     "paypalItem": "Order {id} · Andréia's Fashion Hair",
@@ -1053,7 +1068,7 @@
     "showCm": "Show measurements in centimetres",
     "neutralBox": "Shipped in a plain DHL box with no indication of the contents.",
     "videoOption": "Receive a short daylight video of my piece before it ships (free)",
-    "videoHint": "Andréia sends it by WhatsApp to your phone number, about 10 seconds."
+    "videoHint": "You'll receive it via WhatsApp at your phone number, about 10 seconds."
   },
   "pdp": {
     "helpersTitle": "Will it suit me? Quick check",
@@ -1065,7 +1080,7 @@
     "zoneCollar": "to the collarbone",
     "zoneChest": "to chest height",
     "zoneWaist": "to the waist or below",
-    "heightNote": "A guide based on body proportions. Hair follows the shape of the head, so it looks slightly shorter. Andréia is happy to advise you more precisely.",
+    "heightNote": "A guide based on body proportions. Hair falls over the shape of the head, so the length looks slightly shorter. You'll receive a precise assessment in a personal consultation.",
     "baseTitle": "Will the base fit my head?",
     "baseLead": "Hold a bank card (85.6 × 54 mm) against the screen and drag the slider until the rectangle is the same size. Then you see the base at true size.",
     "baseSlider": "Match the rectangle to your bank card",
@@ -1114,7 +1129,7 @@
     "techKicker": "The technique behind it",
     "techLink": "Compare all seven techniques",
     "colorsTitle": "Your colour isn't here?",
-    "colorsText": "Every one of our extensions is also available in other colours, lengths and quantities on request. Send Andréia a photo of your hair in daylight: she'll put together your shade and give you a fixed price.",
+    "colorsText": "Every extension is available on request in any shade, length and quantity. Send a photo of your hair in daylight: your shade is put together personally, and you receive a fixed price in advance.",
     "colorsWhatsapp": "Send a photo via WhatsApp",
     "colorsAsk": "Request your colour",
     "wearDaily": "Daytime",
@@ -1152,7 +1167,7 @@
     "demoChestnut": "Chestnut brown",
     "demoGold": "Golden blonde",
     "matchError": "The photo could not be read. Please try another one.",
-    "matchNote": "A guide on screen, not a substitute for Andréia’s advice. Pieces are then sorted by colour similarity.",
+    "matchNote": "A guide on screen, no substitute for a personal consultation. The pieces are then sorted by colour similarity.",
     "matchBadge": "{pct} % colour match",
     "compareBar": "Compare {count} favourites",
     "compareTitle": "My comparison",
@@ -1181,15 +1196,15 @@
     "hero": {
       "kicker": "Extensions · human hair · handmade in Iserlohn",
       "title": "Your hair. *Just longer and fuller.*",
-      "lead": "Seven techniques, one goal: hair that feels like your own, because it is real. Find out in three questions which technique suits your hair and your everyday life, then order directly or let Andréia advise you in person.",
+      "lead": "More length, more fullness, and the feeling of being entirely yourself again. The finest human hair, worked by hand in seven techniques. Three questions lead you to the technique that suits your hair and your everyday life; everything else is settled in a personal consultation.",
       "ctaFinder": "Find your technique",
       "ctaShop": "Ready to order",
       "priceFrom": "from {price} per pack",
       "proof": [
-        "100 % human hair, extra fine",
-        "Colour match by photo before you pay",
-        "Pay when you like",
-        "Any colour on request"
+        "100 % human hair, especially fine",
+        "Colour matched by photo before you pay",
+        "Pay when it suits you",
+        "Every shade on request"
       ],
       "filmLabel": "Film from the atelier: extra-thin weft band, naturally curly",
       "tileLabel": "View {name}",
@@ -1203,7 +1218,7 @@
     "finder": {
       "kicker": "Technique finder",
       "title": "Three questions to your *perfect technique*",
-      "lead": "Honest guidance in half a minute. Andréia will give you her final recommendation in person.",
+      "lead": "Honest guidance in half a minute. You receive the final recommendation personally before you order.",
       "step": "Question {n} of 3",
       "back": "Back",
       "restart": "Start again",
@@ -1220,13 +1235,13 @@
       "q3c": "Free styling, even updos",
       "q3d": "As flat to the head as possible",
       "resultTitle": "This suits you",
-      "resultLead": "This is what your answers point to. Andréia is happy to confirm it before you order.",
+      "resultLead": "This is what your answers point to. Before you order, the recommendation is confirmed personally, with no obligation.",
       "best": "Best match",
       "also": "Also a good fit",
       "toTechnique": "See the technique",
       "toPacks": "View packs",
-      "confirm": "Have Andréia confirm it",
-      "selfNote": "Clip-ins are the only technique you put in yourself. All others are applied by a specialist."
+      "confirm": "Have the recommendation confirmed personally",
+      "selfNote": "You put clip-ins in yourself. All other techniques are applied by a hairdresser or extension specialist."
     },
     "labels": {
       "count": "{n} / 7",
@@ -1239,7 +1254,7 @@
       "pros": "Your benefits",
       "consider": "Good to know",
       "inShop": "Ready to order",
-      "onRequest": "On request in any colour, length and quantity. Andréia will give you a fixed price.",
+      "onRequest": "On request in any shade, length and quantity. You receive a fixed price in advance.",
       "requestCta": "Ask about this technique",
       "otherColors": "Also in other colours on request",
       "film": "Film",
@@ -1253,113 +1268,115 @@
     "methods": {
       "clip": {
         "name": "Clip-in",
-        "tagline": "Length for tonight. Your own hair again tomorrow.",
-        "how": "Wefts with small clips along the top edge. You clip them in under a layer of your own hair in the morning and take them out again in the evening. No appointment, no glue, no heat.",
+        "tagline": "Length for tonight. Tomorrow, entirely your own hair again.",
+        "how": "Wefts with small clips along the top edge. In the morning you place them under a layer of your own hair; in the evening you take them out again. Your hair stays as it is: nothing is glued or heated, and you don't need an appointment.",
         "who": "You",
         "fix": "Clips on the weft",
         "wear": "During the day, out in the evening",
-        "heatGlue": "Neither",
-        "best": "Shoulder-length or longer hair, occasions, trying it out",
+        "heatGlue": "No heat, no glue",
+        "best": "Shoulder-length or longer hair, special occasions and a first step towards more length",
         "pros": [
-          "Decide every day whether to wear length",
-          "No salon appointment, no glue, no heat",
-          "Try out long hair first"
+          "Put in yourself, whenever you like",
+          "Gentle on your own hair: nothing is glued or heated",
+          "The easiest way to try length first"
         ],
         "consider": [
-          "Take them out before sleeping",
-          "With very fine hair, don't wear them every day"
+          "Take them out at night, so hair and scalp can rest",
+          "With very fine hair, take a day off now and then"
         ]
       },
       "thin": {
         "name": "Extra-thin weft band",
         "tagline": "So thin it hugs the shape of your head.",
-        "how": "Lots of hair on an extra-thin, pliable band. Your hairdresser attaches it to a row of small rings in your own hair, usually by sewing. The band follows the curve of your head, and your own hair falls over it.",
+        "how": "Plenty of hair on an extra-thin, pliable band. A hairdresser or extension specialist attaches it to a row of small rings in your own hair, usually by sewing. The band follows the curve of your head, and your own hair falls over it and covers it.",
         "who": "Hairdresser or extension specialist",
         "fix": "Row of rings, usually sewn",
         "wear": "Permanent, moved up as hair grows",
-        "heatGlue": "Neither",
+        "heatGlue": "No heat, no glue",
         "best": "Fine to medium hair, curls too",
         "pros": [
-          "Adds hardly any bulk, follows the head's shape",
-          "Lots of fullness on a single line",
-          "Reusable at every move-up"
+          "Barely adds bulk and follows the shape of your head",
+          "Plenty of fullness from a single, flat row",
+          "Reusable when re-fitted: your investment lasts"
         ],
         "consider": [
-          "Applied by a specialist",
-          "Moved up as your hair grows"
+          "Fitted by a specialist for a secure, flat hold",
+          "As your hair grows, the row is moved up"
         ]
       },
       "genius": {
         "name": "Genius Weft",
         "tagline": "A flat seam, cut to the shape of your head.",
-        "how": "A machine-sewn weft with no return hair at the seam. It can be cut at any point without unravelling and is attached to a row of rings in your own hair, usually sewn in.",
+        "how": "A machine-sewn weft without return hair at the seam, which makes it especially flat. It can be cut at any point without unravelling and is attached to a row of rings in your own hair, usually sewn in.",
         "who": "Hairdresser or extension specialist",
         "fix": "Row of rings, usually sewn",
         "wear": "Permanent, moved up as hair grows",
-        "heatGlue": "Neither",
-        "best": "Fine to medium hair, lots of density",
+        "heatGlue": "No heat, no glue",
+        "best": "Fine to medium hair that should gain plenty of density",
         "pros": [
-          "Flat seam without return hair",
-          "Can be cut to any width",
-          "Reusable at every move-up"
+          "Flat seam without return hair, lies close to the head",
+          "Cut precisely to the width of your head",
+          "Reusable when re-fitted: your investment lasts"
         ],
         "consider": [
-          "Applied by a specialist"
+          "Fitted by a specialist for a secure, flat hold",
+          "As your hair grows, the row is moved up"
         ]
       },
       "butterfly": {
         "name": "Butterfly Weft",
-        "tagline": "The weft covers its own attachment.",
-        "how": "The weft is attached to a row of rings and lies over it so that its hair covers the rings. Your own hair falls over it from above. Row by row, fullness builds across the whole back of the head.",
+        "tagline": "The weft conceals its own attachment.",
+        "how": "The weft is attached to a row of rings and laid so that its hair covers the rings. Your own hair falls over it from above. Row by row, fullness builds across the whole back of the head.",
         "who": "Hairdresser or extension specialist",
         "fix": "Row of rings, covered by the weft",
         "wear": "Permanent, moved up as hair grows",
-        "heatGlue": "Neither",
+        "heatGlue": "No heat, no glue",
         "best": "Lots of length and fullness that lasts",
         "pros": [
-          "The rings sit under the weft's hair",
-          "Wide rows bring fullness across the back of the head",
-          "Reusable at every move-up"
+          "The rings disappear under the weft's own hair",
+          "Wide rows give fullness across the whole back of the head",
+          "Reusable when re-fitted: your investment lasts"
         ],
         "consider": [
-          "Applied by a specialist"
+          "Fitted by a specialist for a secure, flat hold",
+          "As your hair grows, the row is moved up"
         ]
       },
       "invisible": {
         "name": "Invisible Tape",
-        "tagline": "The thinnest tape. For changing your parting and wearing updos.",
-        "how": "Hair on an especially thin, flat adhesive strip, set right up to its edge. The specialist places the tapes close to the root on fine sections of your own hair.",
+        "tagline": "The finest tape. For changing your parting and wearing updos.",
+        "how": "Hair on an especially thin, flat tape, set right up to its edge. This keeps the transition to the root particularly discreet. The specialist places the tapes close to the root on fine sections of your own hair.",
         "who": "Hairdresser or extension specialist",
         "fix": "Thin, flat adhesive strip",
         "wear": "Permanent, moved up as hair grows",
-        "heatGlue": "No heat, adhesive strip",
+        "heatGlue": "No heat, with tape",
         "best": "Fine hair and anyone who loves updos",
         "pros": [
-          "Lies flat against the head",
-          "Change your parting, sweep your hair back",
-          "Reusable at every move-up with new tape"
+          "Lies flat and light against the head",
+          "Change your parting, sweep it back, put it up",
+          "Reusable with new tape when re-fitted"
         ],
         "consider": [
-          "Don't wash for the first 48 hours",
-          "No oil or conditioner on the tapes"
+          "Don't wash for the first 48 hours so the tapes bond firmly",
+          "Oil and conditioner only on the lengths, not on the tapes"
         ]
       },
       "tape": {
         "name": "Tape-in",
-        "tagline": "The classic among permanent methods.",
+        "tagline": "The proven classic among the permanent methods.",
         "how": "Wider adhesive strips with hair, placed close to the root on fine sections of your own hair, often as a sandwich of two tapes. When your hair grows, the tapes are removed and reapplied with new tape.",
         "who": "Hairdresser or extension specialist",
         "fix": "Adhesive strips, often as a sandwich",
         "wear": "Permanent, moved up as hair grows",
-        "heatGlue": "No heat, adhesive strip",
-        "best": "A proven, permanent method",
+        "heatGlue": "No heat, with tape",
+        "best": "Anyone looking for a proven, long-term method",
         "pros": [
-          "Fullness in wide panels",
-          "No heat when applying",
-          "Reusable at every move-up with new tape"
+          "Plenty of fullness in wide, flat panels",
+          "Applied without heat",
+          "Reusable with new tape when re-fitted"
         ],
         "consider": [
-          "No oil or conditioner on the tapes"
+          "Oil and conditioner only on the lengths, not on the tapes"
         ]
       },
       "keratin": {
@@ -1369,15 +1386,15 @@
         "who": "Hairdresser or extension specialist",
         "fix": "Keratin bond per strand",
         "wear": "Permanent, grows out with your hair",
-        "heatGlue": "With heat, keratin",
+        "heatGlue": "With heat, keratin bond",
         "best": "Free styling and updos",
         "pros": [
-          "Small bonds, placed individually",
-          "Style freely, even ponytails and updos"
+          "Small bonds, set strand by strand",
+          "Style freely: down, in a ponytail or up"
         ],
         "consider": [
-          "Applied with heat, a longer appointment",
-          "Removed once grown out"
+          "Fitting with heat takes a longer appointment with the specialist",
+          "Once grown out, the strands are removed"
         ]
       }
     },
@@ -1405,42 +1422,54 @@
     },
     "color": {
       "kicker": "Colour",
-      "title": "Your colour. *Even if it isn't in the shop.*",
-      "lead": "Every technique is also available in other colours, lengths and quantities on request. Andréia personally compares a photo of your hair with her shades and puts together your colour, from platinum blonde to black, straight to curly.",
+      "title": "Your shade. *Even if it isn't in the shop.*",
+      "lead": "Every technique is available on request in any shade, length and quantity, from platinum blonde to black, from straight to curly. Your shade is matched personally from a photo of your hair, not from a colour chart on a screen.",
       "whatsapp": "Send a photo via WhatsApp",
       "ask": "Request your colour",
-      "note": "Due to different screen settings, colours may vary slightly. That's why Andréia matches every shade in advance with a photo of your hair."
+      "note": "Colours can look slightly different depending on your screen settings. That's why every shade is matched in advance with a photo of your hair."
     },
     "shop": {
       "title": "Ready *to order*",
-      "lead": "These packs are ready to go. Andréia personally confirms colour and quantity before you pay."
+      "lead": "These packs are ready in the atelier. Shade and quantity are confirmed personally before you pay."
     },
     "faq": {
       "title": "Questions almost every customer asks",
       "items": [
         {
           "q": "Which technique suits fine hair?",
-          "a": "With fine hair, what matters is that the attachment stays flat and light. Popular choices are the extra-thin weft band, Genius Weft and Invisible Tape. Send Andréia a photo of your hair and she'll tell you honestly what your hair can carry well."
+          "a": "With fine hair, what matters is that the attachment stays flat and light. The extra-thin band, Genius Weft and Invisible Tape have proven themselves. Send a photo of your hair and you'll receive an honest recommendation of what your hair can carry well."
+        },
+        {
+          "q": "Will anyone see that I'm wearing extensions?",
+          "a": "The attachment sits under a layer of your own hair, which falls over it. What matters is the right shade and the right amount, and both are agreed with you in advance. Because it is real hair, it moves like yours and can be cared for just like yours."
+        },
+        {
+          "q": "Will extensions damage my own hair?",
+          "a": "An honest answer: it depends on the technique and how it is fitted. Clip-ins are only worn during the day, with no glue and no heat. Wefts spread the weight across a whole row. What matters is an experienced specialist, the right amount for your hair and re-fitting on time. That is exactly what you are advised on beforehand."
         },
         {
           "q": "Can I put extensions in myself?",
-          "a": "Clip-ins, yes: you put them in in the morning and take them out again in the evening. All other techniques sit firmly on your own hair and are applied by a hairdresser or extension specialist."
+          "a": "Clip-ins, yes: you put them in in the morning and take them out in the evening. All other techniques are attached firmly to your own hair and are applied by a hairdresser or extension specialist."
         },
         {
-          "q": "Who applies wefts, tapes and bonds?",
-          "a": "Your hairdresser or an extension specialist. Andréia advises you beforehand on technique, colour and quantity, so you go to your appointment with exactly the right hair."
+          "q": "Who fits wefts, tapes and bonds?",
+          "a": "Your hairdresser or an extension specialist. Beforehand, technique, shade and quantity are agreed with you, so you arrive at your appointment with exactly the right hair."
         },
         {
-          "q": "Do you have my colour?",
-          "a": "If it isn't in the shop: on request. Every technique is also available in other colours, lengths and quantities. Send Andréia a photo of your hair in daylight, without flash."
+          "q": "Is my shade available?",
+          "a": "If it isn't in the shop: on request. Every technique is available in any shade, length and quantity. Send a photo of your hair in daylight, without flash."
         },
         {
           "q": "How many packs do I need?",
-          "a": "That depends on your hair and what you'd like. Andréia will tell you in person before you order, most easily via WhatsApp."
+          "a": "That depends on your hair and what you'd like. You receive a personal recommendation before you order, most easily via WhatsApp with a photo."
+        },
+        {
+          "q": "Why does human hair cost more than synthetic hair?",
+          "a": "Human hair can be washed, blow-dried and styled like your own, and it feels like it too. Every pack is made from fine human hair from Vietnam, worked in the atelier in Iserlohn and checked personally before dispatch. Wefts and tapes can be reused when re-fitted."
         },
         {
           "q": "When do I pay?",
-          "a": "Whenever you like: right after ordering by QR code in your banking app or after Andréia's personal confirmation. Nothing is debited automatically."
+          "a": "Whenever you like: straight after ordering by QR code in your banking app, or only after the personal confirmation. Nothing is debited automatically."
         },
         {
           "q": "What if the extensions don't suit me?",
@@ -1448,13 +1477,14 @@
         }
       ]
     },
-    "note": "Product images edited with AI, colours matched against raw photos from the atelier. Films: real footage from the atelier. Tape-in and keratin bonds: on request, shown as a diagram.",
+    "note": "Product images edited with AI, colours checked against raw photos from the atelier. Films: real footage from the atelier. Tape-in and keratin bonds: on request, shown as drawings.",
     "mega": {
       "title": "Extensions",
-      "text": "Seven techniques in human hair, handmade by Andréia in Iserlohn. Find yours in three questions.",
+      "text": "Seven techniques in fine human hair, handmade in Iserlohn. Find yours in three questions.",
       "finder": "Start the technique finder",
       "all": "View all extensions",
-      "toggle": "Show techniques"
+      "toggle": "Show techniques",
+      "headline": "Seven techniques. *One suits you.*"
     }
   }
 }
