@@ -1157,7 +1157,9 @@
     "rulerShoulder": "Shoulder",
     "rulerCollar": "Collarbone",
     "rulerChest": "Chest",
-    "rulerWaist": "Waist"
+    "rulerWaist": "Waist",
+    "chapterTitle": "The piece *in detail.*",
+    "aboutImageAlt": "{name}, {subtitle}: close-up"
   },
   "cat": {
     "toolsLabel": "Adjust the view",
