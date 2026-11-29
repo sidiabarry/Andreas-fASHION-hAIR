@@ -33,7 +33,7 @@ export async function ExtensionsInquiry({ locale }: { locale: Locale }) {
           {t("extensions.formTitle")}
         </h2>
         {mode.demo || mode.inquiry ? (
-          <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice} fixedTopic ownerEmail={company.email} product="" topic="extensions" />
+          <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany(undefined, locale)).b2bNotice} fixedTopic ownerEmail={company.email} product="" topic="extensions" />
         ) : (
           <div className="af-msg" data-kind="info" role="status">
             <p>{t("inquiry.unavailable")}</p>

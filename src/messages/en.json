@@ -102,7 +102,7 @@
       "Handmade in Iserlohn",
       "Fine Vietnamese human hair",
       "Craft learned in Rio de Janeiro",
-      "Six extension methods",
+      "Seven extension methods",
       "Personal advice",
       "Pay by QR code in your banking app",
       "Shipping with {carrier}, also international",
@@ -707,7 +707,8 @@
     "closed": "closed",
     "formTitle": "Write to us",
     "formLead": "Tell us what you have in mind.",
-    "formCta": "To the enquiry form"
+    "formCta": "To the enquiry form",
+    "countryGermany": "Germany"
   },
   "days": {
     "1": "Monday",
@@ -919,7 +920,7 @@
   "extensions": {
     "title": "Extensions",
     "lead": "More length, more fullness, more you. You can order the packs below directly. Other methods, lengths and quantities are put together for you personally, with a fixed price in advance.",
-    "methodsTitle": "Six methods",
+    "methodsTitle": "Seven methods",
     "butterfly": "Butterfly Weft",
     "butterflyText": "A particularly fine, flexible weft that lies flat against the head.",
     "genius": "Genius Weft",

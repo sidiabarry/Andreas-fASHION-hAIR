@@ -102,7 +102,7 @@
       "Handgefertigt in Iserlohn",
       "Feines Echthaar aus Vietnam",
       "Handwerk gelernt in Rio de Janeiro",
-      "Sechs Extension-Methoden",
+      "Sieben Extension-Methoden",
       "Persönliche Beratung",
       "Bezahlen per QR-Code in der Banking-App",
       "Versand mit {carrier}, auch international",
@@ -707,7 +707,8 @@
     "closed": "geschlossen",
     "formTitle": "Schreiben Sie uns",
     "formLead": "Erzählen Sie uns, was Sie im Sinn haben.",
-    "formCta": "Zum Anfrageformular"
+    "formCta": "Zum Anfrageformular",
+    "countryGermany": "Deutschland"
   },
   "days": {
     "1": "Montag",
@@ -919,7 +920,7 @@
   "extensions": {
     "title": "Extensions",
     "lead": "Mehr Länge, mehr Fülle, mehr Sie selbst. Die Packungen unten bestellen Sie direkt. Andere Methoden, Längen und Mengen werden persönlich für Sie zusammengestellt, mit festem Preis vorab.",
-    "methodsTitle": "Sechs Methoden",
+    "methodsTitle": "Sieben Methoden",
     "butterfly": "Butterfly Weft",
     "butterflyText": "Eine besonders feine, flexible Tresse (Weft), die flach am Kopf anliegt.",
     "genius": "Genius Weft",

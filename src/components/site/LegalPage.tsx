@@ -51,7 +51,7 @@ export async function LegalPage({ locale, title, page, fields = [], children }: 
           </div>
         ) : null}
         <div className="af-prose" lang={legal.lang} style={{ marginTop: 32 }}>
-          <Content company={toLegalCompany()} />
+          <Content company={toLegalCompany(undefined, legal.lang)} />
         </div>
         {children}
       </div>

@@ -102,7 +102,7 @@
       "Hecho a mano en Iserlohn",
       "Cabello natural fino de Vietnam",
       "Oficio aprendido en Río de Janeiro",
-      "Seis métodos de extensiones",
+      "Siete métodos de extensiones",
       "Asesoramiento personal",
       "Pago con código QR en su app bancaria",
       "Envío con {carrier}, también al extranjero",
@@ -707,7 +707,8 @@
     "closed": "cerrado",
     "formTitle": "Escríbanos",
     "formLead": "Cuéntenos lo que tiene en mente.",
-    "formCta": "Al formulario de consulta"
+    "formCta": "Al formulario de consulta",
+    "countryGermany": "Alemania"
   },
   "days": {
     "1": "Lunes",
@@ -919,7 +920,7 @@
   "extensions": {
     "title": "Extensiones",
     "lead": "Más largo, más volumen, más usted. Los paquetes de abajo se piden directamente. Otros métodos, largos y cantidades se preparan para usted en persona, con un precio fijo por adelantado.",
-    "methodsTitle": "Seis métodos",
+    "methodsTitle": "Siete métodos",
     "butterfly": "Butterfly Weft",
     "butterflyText": "Una cortina (weft) especialmente fina y flexible que queda plana sobre la cabeza.",
     "genius": "Genius Weft",

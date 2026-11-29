@@ -29,7 +29,8 @@
     "men": "Sistema capilar para hombres",
     "care": "Sujeción y cuidado",
     "clipInSet": "Castaño oscuro natural, 3 piezas",
-    "geniusCurly": "Castaño café con ombré cobrizo, rizado natural"
+    "geniusCurly": "Castaño café con ombré cobrizo, rizado natural",
+    "vietnam": "Cabello natural fino de Vietnam"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Rubio con reflejos y rubio dorado oscuro",
@@ -78,15 +79,15 @@
     "plain": "{hair}."
   },
   "bodies": {
-    "topper": "Cada pelo se implanta a mano en una base nano skin finísima, por eso la raya cae donde usted quiere. Se sujeta con clips, se coloca en segundos y nadie ve una transición.",
-    "topperBase": "Cada pelo se implanta a mano en una base nano skin finísima ({base} cm), por eso la raya cae donde usted quiere. Se sujeta con clips, se coloca en segundos y nadie ve una transición.",
+    "topper": "Cada pelo se implanta a mano en una base nano skin finísima, por eso la raya cae donde usted quiere. Se sujeta con clips y se coloca en segundos. La transición con su propio cabello resulta natural.",
+    "topperBase": "Cada pelo se implanta a mano en una base nano skin finísima ({base} cm), por eso la raya cae donde usted quiere. Se sujeta con clips y se coloca en segundos. La transición con su propio cabello resulta natural.",
     "pony": "Un flequillo que rellena la frente y el nacimiento en segundos, sin cortar su propio cabello. Se sujeta con clips y se quita en cualquier momento.",
-    "wig": "La línea front lace está trabajada con tanta finura que el nacimiento parece su propio crecimiento. Colocarla, ajustarla, y el se siente bien al instante."
+    "wig": "La línea front lace está trabajada con tanta finura que el nacimiento parece su propio crecimiento. Colocarla, ajustarla y sentirse bien al instante."
   },
   "descriptions": {
-    "menSkin": "Sistema capilar de micropiel ultrafina que prácticamente desaparece sobre el cuero cabelludo. 100 % cabello natural, ligero, transpirable y elaborado para que el nacimiento parezca crecimiento propio.",
+    "menSkin": "Sistema capilar de micropiel ultrafina que se asienta plana sobre el cuero cabelludo. 100 % cabello natural, ligero, transpirable y elaborado para que el nacimiento resulte natural.",
     "menCustom": "Hecha a su medida: color, densidad, dirección del pelo y base se adaptan a usted. El resultado es cómodo, natural y discreto.",
-    "menSystem": "Sistema capilar de cabello natural premium con {len} cm de largo. Se adapta en el taller a su nacimiento y a su color, para que nadie vea una transición.",
+    "menSystem": "Sistema capilar de cabello natural fino de Vietnam con {len} cm de largo. Se adapta en el taller a su nacimiento y a su color, para que la transición resulte natural.",
     "glue": "Adhesivo líquido profesional de fuerte sujeción para postizos, pelucas y sistemas capilares. Dura mucho, resiste la humedad y resulta agradable sobre la piel.",
     "solvent": "Elimina rápida y suavemente los restos de adhesivo y cinta de postizos, pelucas y extensiones. La fórmula a base de cítricos actúa en pocos instantes.",
     "tapeRoll": "Cinta adhesiva de doble cara con fuerte sujeción para sistemas de reemplazo capilar, pelucas y extensiones. Sujeta firme, pasa desapercibida y resiste la humedad y el sudor.",
@@ -139,6 +140,7 @@
     "tapesPerPack": "{n} cintas por paquete",
     "weftWidth": "Ancho de cortina {width} cm por fila",
     "humanPlain": "Cabello natural",
-    "tapesSealed": "{n} cintas, selladas juntas en un solo paquete"
+    "tapesSealed": "{n} cintas, selladas juntas en un solo paquete",
+    "vietnam": "100 % cabello natural de Vietnam, extrafino"
   }
 }

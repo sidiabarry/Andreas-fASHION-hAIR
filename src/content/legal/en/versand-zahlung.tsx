@@ -63,8 +63,8 @@ export default function Page({ company: c }: { company: Company }) {
       <section>
         <h2 id="zahlungsarten">3. Payment methods</h2>
         <p>
-          After your order we personally check availability and send you an order confirmation with
-          the payment details. You can pay right after ordering or after our order confirmation. If a piece is not available, we refund any payment without delay.
+          After your order we personally check availability and send you an order
+          confirmation. You can pay right after ordering or after our order confirmation. If a piece is not available, we refund any payment without delay.
         </p>
         {!anyPayment(c) ? (
           <p>

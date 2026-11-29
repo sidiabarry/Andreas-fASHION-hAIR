@@ -56,7 +56,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     /** § 356a Abs. 1 BGB */
     withdrawalButtonLabel: "Desistir do contrato",
     /** § 356a Abs. 3 BGB */
-    withdrawalConfirmLabel: "Confirmar a desistência",
+    withdrawalConfirmLabel: "Confirmar desistência",
     /** Texto curto na página da função de arrependimento (etapa 2) */
     withdrawalFormIntro:
       "Informe o seu nome, o número do pedido (ou outros dados do pedido, por exemplo a data do pedido e os itens) e o endereço de e-mail para a confirmação de recebimento. Você pode desistir do pedido inteiro ou de apenas alguns itens. Confira os dados e clique em “Confirmar a desistência”.",

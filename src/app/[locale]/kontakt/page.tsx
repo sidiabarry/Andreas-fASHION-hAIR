@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
               <br />
               {company.address.postalCode} {company.address.city}
               <br />
-              {company.address.country}
+              {company.address.country === "Deutschland" ? t("contact.countryGermany") : company.address.country}
             </address>
           </div>
           <div>

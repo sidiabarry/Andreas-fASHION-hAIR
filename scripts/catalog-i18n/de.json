@@ -27,7 +27,8 @@
     "men": "Haarsystem für Männer",
     "care": "Befestigung und Pflege",
     "clipInSet": "Naturdunkelbraun, 3 Teile",
-    "geniusCurly": "Kaffeebraun mit Kupfer-Ombré, naturlockig"
+    "geniusCurly": "Kaffeebraun mit Kupfer-Ombré, naturlockig",
+    "vietnam": "Feines Echthaar aus Vietnam"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blond mit Reflexen und dunklem Goldblond",
@@ -76,15 +77,15 @@
     "plain": "{hair}."
   },
   "bodies": {
-    "topper": "Jedes Haar ist einzeln von Hand in eine hauchdünne Nano-Skin-Basis injiziert, deshalb fällt der Scheitel dorthin, wo Sie ihn möchten. Mit Clips befestigt, in Sekunden aufgesetzt, und niemand sieht einen Übergang.",
-    "topperBase": "Jedes Haar ist einzeln von Hand in eine hauchdünne Nano-Skin-Basis ({base} cm) injiziert, deshalb fällt der Scheitel dorthin, wo Sie ihn möchten. Mit Clips befestigt, in Sekunden aufgesetzt, und niemand sieht einen Übergang.",
+    "topper": "Jedes Haar ist einzeln von Hand in eine hauchdünne Nano-Skin-Basis injiziert, deshalb fällt der Scheitel dorthin, wo Sie ihn möchten. Mit Clips befestigt und in Sekunden aufgesetzt. Der Übergang zu Ihrem eigenen Haar wirkt natürlich.",
+    "topperBase": "Jedes Haar ist einzeln von Hand in eine hauchdünne Nano-Skin-Basis ({base} cm) injiziert, deshalb fällt der Scheitel dorthin, wo Sie ihn möchten. Mit Clips befestigt und in Sekunden aufgesetzt. Der Übergang zu Ihrem eigenen Haar wirkt natürlich.",
     "pony": "Ein Pony, der Stirn und Ansatz in Sekunden füllt, ohne dass Sie Ihr eigenes Haar schneiden. Mit Clips befestigt und jederzeit wieder abgenommen.",
     "wig": "Die Front-Lace-Linie ist so fein gearbeitet, dass der Ansatz wie Ihr eigener Haarwuchs wirkt. Aufsetzen, ausrichten, und Sie fühlen sich sofort wohl."
   },
   "descriptions": {
-    "menSkin": "Haarsystem aus ultradünner Mikrohaut, die auf der Kopfhaut praktisch verschwindet. 100 % Echthaar, leicht, atmungsaktiv und so gearbeitet, dass der Ansatz wie eigener Haarwuchs aussieht.",
+    "menSkin": "Haarsystem aus ultradünner Mikrohaut, die sich flach an die Kopfhaut legt. 100 % Echthaar, leicht, atmungsaktiv und so gearbeitet, dass der Ansatz natürlich wirkt.",
     "menCustom": "Nach Ihren Maßen gefertigt: Farbe, Dichte, Haarrichtung und Basis werden auf Sie abgestimmt. Das Ergebnis sitzt bequem, wirkt natürlich und bleibt diskret.",
-    "menSystem": "Haarsystem aus Premium-Echthaar mit {len} cm Haarlänge. Wird im Atelier auf Ihren Ansatz und Ihre Farbe abgestimmt, damit niemand einen Übergang sieht.",
+    "menSystem": "Haarsystem aus feinem Echthaar aus Vietnam mit {len} cm Haarlänge. Wird im Atelier auf Ihren Ansatz und Ihre Farbe abgestimmt, damit der Übergang natürlich wirkt.",
     "glue": "Professioneller Flüssigkleber mit starkem Halt für Haarteile, Perücken und Haarsysteme. Hält lange, widersteht Feuchtigkeit und bleibt dabei angenehm auf der Haut.",
     "solvent": "Löst Kleber- und Tape-Rückstände von Haarteilen, Perücken und Extensions schnell und schonend. Die Formel auf Zitrusbasis wirkt in wenigen Augenblicken.",
     "tapeRoll": "Doppelseitiges Klebeband mit starkem Halt für Haarersatzsysteme, Perücken und Extensions. Sitzt fest, bleibt unauffällig und hält Feuchtigkeit und Schweiß stand.",
@@ -137,6 +138,7 @@
     "tapesPerPack": "{n} Tapes je Packung",
     "weftWidth": "Tressenbreite {width} cm je Reihe",
     "humanPlain": "Echthaar",
-    "tapesSealed": "{n} Tapes, gemeinsam versiegelt in einer Packung"
+    "tapesSealed": "{n} Tapes, gemeinsam versiegelt in einer Packung",
+    "vietnam": "100 % Echthaar aus Vietnam, besonders fein"
   }
 }

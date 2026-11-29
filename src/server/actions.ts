@@ -82,7 +82,7 @@ export async function placeOrder(rawLocale: string, raw: unknown): Promise<Place
 
   const texts = germanLegal.checkoutTextsFor(toLegalCompany());
   const localLegal = legalFor(locale);
-  const localTexts = localLegal.translated ? localLegal.checkoutTextsFor(toLegalCompany()) : null;
+  const localTexts = localLegal.translated ? localLegal.checkoutTextsFor(toLegalCompany(undefined, localLegal.lang)) : null;
   // AGB: Einbeziehung durch deutlichen Hinweis direkt über dem Bestellknopf (§ 305 Abs. 2 BGB); kein Pflicht-Häkchen,
   // damit der Kauf keinen unnötigen Schritt hat.
 
@@ -362,7 +362,7 @@ export async function sendWithdrawal(_prev: FormState, data: FormData): Promise<
   const de = berlinDateTime(receivedAt, "de");
   const texts = germanLegal.checkoutTextsFor(toLegalCompany());
   const localLegal = legalFor(locale);
-  const localTexts = localLegal.translated ? localLegal.checkoutTextsFor(toLegalCompany()) : null;
+  const localTexts = localLegal.translated ? localLegal.checkoutTextsFor(toLegalCompany(undefined, localLegal.lang)) : null;
   const t = await getTranslations({ locale, namespace: "withdrawal" });
   const content = [
     `${t("statement")} ${input.items || t("wholeOrder")}`,

@@ -1,0 +1,1493 @@
+{
+  "meta": {
+    "siteName": "Andréia's Fashion Hair",
+    "claim": "HaarManufaktur",
+    "titleTemplate": "%s | Andréia's Fashion Hair",
+    "defaultTitle": "Andréia's Fashion Hair | Toppers, perucas e próteses capilares de cabelo humano",
+    "defaultDescription": "Como renascer. Extensões, toppers, perucas front lace, franjas e próteses capilares de cabelo humano, da HaarManufaktur em Iserlohn, Alemanha. Cada peça capilar é única.",
+    "ogAlt": "A fênix dourada da Andréia's Fashion Hair sobre fundo escuro"
+  },
+  "common": {
+    "skip": "Pular para o conteúdo",
+    "menu": "Menu",
+    "close": "Fechar",
+    "cart": "Sacola",
+    "cartWithCount": "Sacola, {count, plural, one {# item} other {# itens}}",
+    "home": "Início",
+    "required": "Campo obrigatório",
+    "optional": "opcional",
+    "loading": "Só um instante.",
+    "sending": "Enviando",
+    "edit": "Alterar",
+    "newTab": "(abre em uma nova aba)",
+    "demoLabel": "Demo",
+    "demoText": "Modo de visualização: pedidos e solicitações ficam guardados na memória apenas para teste e não são enviados.",
+    "breadcrumb": "Trilha de navegação"
+  },
+  "logo": {
+    "markAlt": "Fênix, o símbolo da Andréia's Fashion Hair"
+  },
+  "nav": {
+    "main": "Navegação principal",
+    "mobile": "Navegação móvel",
+    "collection": "Coleção",
+    "extensions": "Extensões",
+    "craft": "Ofício",
+    "story": "História",
+    "consultation": "Atendimento",
+    "about": "Sobre a Andréia",
+    "contact": "Contato",
+    "wigs": "Perucas e toppers",
+    "custom": "Sob medida",
+    "care": "Cuidados e acessórios",
+    "desc": {
+      "extensions": "Sete técnicas em cabelo humano",
+      "wigs": "Feito à mão, cada peça existe uma só vez",
+      "custom": "Feito de acordo com os seus desejos",
+      "about": "A história por trás do ateliê"
+    },
+    "consultTitle": "Atendimento personalizado",
+    "consultText": "Por WhatsApp, telefone ou no ateliê em Iserlohn. Com discrição e sem compromisso.",
+    "consultWhatsapp": "WhatsApp",
+    "consultRequest": "Enviar solicitação",
+    "back": "Voltar",
+    "language": "Idioma",
+    "units": "Medidas",
+    "prefs": "Idioma e medidas",
+    "openExtensions": "Abrir extensões"
+  },
+  "locale": {
+    "label": "Idioma",
+    "choose": "Escolher idioma",
+    "current": "Idioma atual: {language}"
+  },
+  "hero": {
+    "kicker": "HaarManufaktur · Iserlohn",
+    "line1": "Como *renascer.*",
+    "line2": "Mais comprimento. *Mais volume.*",
+    "line3": "Mais *você.*",
+    "lead": "Feito à mão pela Andréia em Iserlohn, com cabelo humano fino do Vietnã: extensões, toppers, perucas e peças sob medida. Com atendimento personalizado sobre cor e quantidade.",
+    "chapters": "Capítulos do filme",
+    "ch1": "Brasa",
+    "ch2": "Fênix",
+    "ch3": "Cabelo",
+    "pause": "Pausar a animação",
+    "play": "Retomar a animação",
+    "replay": "Ver de novo",
+    "trust": [
+      "Cabelo humano, feito à mão pela Andréia",
+      "Atendimento personalizado com a Andréia",
+      "Pagamento só após a confirmação dela",
+      "Envio por {carrier}, também para o exterior"
+    ],
+    "trustLabel": "Em resumo",
+    "filmAlt": "Filme sem som que se reproduz sozinho: brasas brilham na escuridão, delas surgem asas de fênix feitas de luz, que se transformam em cabelos longos cor de cobre sobre uma cabeça de manequim clara.",
+    "ctaExtensions": "Conhecer as extensões",
+    "ctaCustom": "Solicitar peça sob medida",
+    "ctaCollection": "Ver a coleção",
+    "ctaConsult": "Receber atendimento personalizado",
+    "ctaConsultVia": "pelo WhatsApp",
+    "liveCount": "{count, plural, one {# peça única} other {# peças únicas}} no ateliê",
+    "needsLabel": "O que você procura?",
+    "spotlightPrev": "Peça anterior",
+    "spotlightNext": "Próxima peça",
+    "spotlightShow": "Mostrar peça {index} de {total}"
+  },
+  "home": {
+    "whatsappNote": "abre o WhatsApp",
+    "symbolImage": "Imagem ilustrativa",
+    "dock": "Solicitar atendimento",
+    "ribbonLabel": "O que você pode esperar",
+    "ribbon": [
+      "Feito à mão em Iserlohn",
+      "Cabelo humano fino do Vietnã",
+      "Ofício aprendido no Rio de Janeiro",
+      "Sete métodos de extensão",
+      "Atendimento personalizado",
+      "Pagamento por QR Code no app do banco",
+      "Envio por {carrier}, também para o exterior",
+      "Sob medida em {custom} dias úteis"
+    ],
+    "chapterLabel": "Capítulo",
+    "ext": {
+      "kicker": "Extensões",
+      "title": "Mais comprimento. *Mais volume.*",
+      "lead": "Cabelo humano em sete métodos, do Clip-in, para aplicar por conta própria, à tela extrafina. Os pacotes desta página você pede diretamente. No atendimento personalizado, você descobre qual método e quanto cabelo combinam com você.",
+      "methodsLabel": "Sete métodos",
+      "methods": [
+        "Clip-in",
+        "Tela extrafina",
+        "Genius Weft",
+        "Butterfly Weft",
+        "Invisible Tape",
+        "Tape-In",
+        "Bondings de queratina"
+      ],
+      "methodsNote": "Outros métodos, comprimentos e quantidades sob consulta.",
+      "cta": "Ver todas as extensões",
+      "salon": "Para salões e cabeleireiros: solicitar quantidades",
+      "view": "Ver {name}, {color}",
+      "imageNote": "Imagens editadas com IA.",
+      "galleryLabel": "Extensões no ateliê"
+    },
+    "near": {
+      "kicker": "De perto",
+      "title": "Chegue *mais perto.*",
+      "lead": "A tela, a presilha e o tape definem como as extensões se comportam no uso. Veja as peças em detalhe.",
+      "shots": [
+        {
+          "label": "Clip-in",
+          "text": "Três telas com presilhas para aplicar por conta própria. Sem hora marcada no cabeleireiro, e à noite você as retira."
+        },
+        {
+          "label": "Genius Weft",
+          "text": "Uma tela fina que pode ser cortada na largura desejada."
+        },
+        {
+          "label": "Invisible Tape",
+          "text": "Tapes estreitos e finos, que se integram discretamente ao seu próprio cabelo."
+        },
+        {
+          "label": "Butterfly Weft",
+          "text": "Uma tela fina e flexível, que fica rente à cabeça."
+        }
+      ],
+      "shotAlt": "{name}, {color}: foto de detalhe",
+      "progress": "Imagem {index} de {total}",
+      "cta": "Comparar métodos"
+    },
+    "color": {
+      "kicker": "Cor e quantidade",
+      "title": "Sua cor. *Sua quantidade.*",
+      "lead": "Seu tom é comparado pessoalmente, e você descobre de quantos pacotes precisa para o seu objetivo.",
+      "fanLabel": "Cores no ateliê",
+      "customTitle": "Sua cor não está aqui?",
+      "customText": "Então ela é feita sob medida para você.",
+      "stepsLabel": "A comparação de cor é simples assim",
+      "steps": [
+        {
+          "title": "Foto com luz natural",
+          "text": "Perto da janela, sem flash, com a raiz e o comprimento bem visíveis."
+        },
+        {
+          "title": "Enviar a foto",
+          "text": "Pelo WhatsApp ou pelo formulário, se quiser, contando o que deseja: mais comprimento, mais volume ou os dois."
+        },
+        {
+          "title": "Resposta pessoal",
+          "text": "Você descobre qual cor combina e de quantos pacotes precisa."
+        }
+      ],
+      "cta": "Enviar foto",
+      "ctaForm": "Prefiro solicitar pelo formulário"
+    },
+    "topper": {
+      "kicker": "Toppers e perucas",
+      "title": "Volume *onde falta.*",
+      "lead": "Para mais volume no alto da cabeça, uma linha frontal bonita ou um visual totalmente novo: toppers, perucas, franjas e próteses capilares de cabelo humano. Cada uma dessas peças é única.",
+      "needsLabel": "O que você procura?",
+      "cta": "Ver toppers e perucas",
+      "consult": "Na dúvida sobre o que combina com você? Atendimento personalizado por foto ou no ateliê.",
+      "unique": "Peça única",
+      "sold": "Vendida",
+      "custom": "Sob medida",
+      "add": "Adicionar à sacola",
+      "inCart": "Na sacola",
+      "view": "Ver {name}"
+    },
+    "custom": {
+      "kicker": "Sob medida",
+      "title": "Sua peça. *Sob medida.*",
+      "lead": "Sua cor, seu comprimento, sua textura: o que você não encontra na loja é feito para você no ateliê. Toppers, perucas, próteses capilares e extensões.",
+      "stepsLabel": "Seis informações para a sua solicitação",
+      "steps": [
+        {
+          "title": "Tipo",
+          "text": "Extensões, topper, peruca ou prótese capilar."
+        },
+        {
+          "title": "Comprimento",
+          "text": "O comprimento que você deseja. O que é possível, você descobre no atendimento."
+        },
+        {
+          "title": "Cor",
+          "text": "Seu tom, se quiser com raiz ou ombré."
+        },
+        {
+          "title": "Textura",
+          "text": "Liso, ondulado, cacheado ou crespo."
+        },
+        {
+          "title": "Quantidade",
+          "text": "Quanto volume você deseja."
+        },
+        {
+          "title": "Foto",
+          "text": "Uma foto com luz natural ajuda na comparação."
+        }
+      ],
+      "time": "Prazo de entrega na Alemanha: {custom} dias úteis, a partir do momento em que todas as informações e o seu pagamento forem recebidos.",
+      "cta": "Solicitar peça sob medida",
+      "imageAlt": "Mãos que, com uma agulha fina, implantam fios de cabelo um a um em uma base fina"
+    },
+    "hand": {
+      "kicker": "As mãos por trás",
+      "title": "A Andréia sabe *como é.*",
+      "lead": "A Andréia trabalha com cabelo desde os 19 anos; começou no Rio de Janeiro. Ela conhece a perda de cabelo por experiência própria e usa uma peça capilar que ela mesma fez. Por isso, para ela vale uma regra: precisa ser autêntico e precisa funcionar no dia a dia.",
+      "quote": "“Sei muito bem o que o cabelo significa para uma pessoa, porque eu mesma vivi isso.”",
+      "by": "Andréia, fundadora da HaarManufaktur",
+      "cta": "Ler a história da Andréia",
+      "visitTitle": "Conheça a Andréia no ateliê",
+      "visitCta": "Agendar um horário pelo WhatsApp",
+      "imageAlt": "Uma mulher diante de um espelho com moldura dourada, tocando o cabelo"
+    },
+    "concerns": {
+      "title": "Suas perguntas. *Respostas sinceras.*",
+      "lead": "O que as clientes e os clientes querem saber antes de decidir. Respostas curtas e francas.",
+      "items": [
+        {
+          "q": "A cor combina comigo?",
+          "a": "Envie uma foto do seu cabelo com luz natural. Ela é comparada com as peças do ateliê, e você fica sabendo com franqueza o que combina e o que não combina."
+        },
+        {
+          "q": "De quantos pacotes eu preciso?",
+          "a": "Depende do seu cabelo e do seu objetivo. Você recebe uma recomendação personalizada assim que enviar uma foto. Melhor uma resposta sincera do que uma tabela genérica."
+        },
+        {
+          "q": "Qual método combina comigo?",
+          "a": "Os Clip-ins você aplica por conta própria e retira à noite. Tapes, telas e bondings são aplicados por um profissional. O que combina com o seu cabelo e a sua rotina fica claro no atendimento personalizado."
+        },
+        {
+          "q": "Dá para perceber?",
+          "a": "Tapes e telas são planos e estreitos e ficam rentes à cabeça; o seu próprio cabelo cai por cima. No atendimento, você recebe uma resposta sincera sobre o que é possível no seu caso."
+        },
+        {
+          "q": "Em quanto tempo chega?",
+          "a": "Peças em estoque: em {stock} dias úteis após a confirmação pessoal, com envio por {carrier}. Uma peça sob medida leva {custom} dias úteis, porque ela é criada especialmente para você."
+        },
+        {
+          "q": "Quando eu pago?",
+          "a": "Quando você preferir: logo após o pedido, por QR Code no app do seu banco, ou após a confirmação pessoal. Nada é debitado automaticamente."
+        },
+        {
+          "q": "E se não der certo?",
+          "a": "Vale o direito legal de arrependimento de 14 dias a partir do recebimento da mercadoria. Peças sob medida são exceção, porque são feitas só para você."
+        },
+        {
+          "q": "Vocês enviam para o exterior?",
+          "a": "Sim, por {carrier}: para a UE por {euShip}. Para outros países, você recebe o valor do frete antes da confirmação."
+        }
+      ],
+      "returnsLink": "Direito de arrependimento em detalhes",
+      "cta": "Receber atendimento personalizado"
+    },
+    "steps": {
+      "title": "Três passos *até a sua peça.*",
+      "items": [
+        {
+          "title": "Escolher",
+          "text": "Na loja, pelo WhatsApp ou no ateliê. Você envia o seu pedido sem pagar."
+        },
+        {
+          "title": "Confirmação pessoal",
+          "text": "Ela confere o seu pedido mais uma vez e entra em contato com você. Você pode pagar na hora, por QR Code, ou após a confirmação dela."
+        },
+        {
+          "title": "Chegada",
+          "text": "Envio por {carrier}: na Alemanha, {deShip}; grátis a partir de {freeFrom}. Em estoque, {stock} dias úteis; sob medida, {custom} dias úteis."
+        }
+      ],
+      "cta": "Conhecer as extensões"
+    },
+    "close": {
+      "title": "Como *renascer.*",
+      "lead": "Mais comprimento, mais volume, mais você. Talvez a sua peça já esteja pronta, à sua espera. E, se não estiver, ela nasce no ateliê para você.",
+      "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas, que se erguem das brasas"
+    }
+  },
+  "categories": {
+    "topper": {
+      "label": "Toppers",
+      "need": "Mais volume no topo da cabeça",
+      "caption": "Para mais volume na risca e no topo da cabeça – o seu próprio cabelo nas laterais é mantido."
+    },
+    "peruecken": {
+      "label": "Perucas",
+      "need": "Um visual totalmente novo",
+      "caption": "Front lace para a cabeça inteira, quando você quer escolher de novo a linha do cabelo e o comprimento."
+    },
+    "pony": {
+      "label": "Franjas",
+      "need": "Só a região da testa",
+      "caption": "Franja cortina (curtain bangs) e topper franja: testa e raiz preenchidas, sem cortar o seu próprio cabelo."
+    },
+    "maenner": {
+      "label": "Para homens",
+      "need": "Prótese capilar para ele",
+      "caption": "Próteses capilares com base de micropele, em estoque ou feitas sob medida."
+    },
+    "pflege": {
+      "label": "Cuidados",
+      "need": "Fixação e cuidados",
+      "caption": "Colas, fitas adesivas (tapes) e removedores que usamos no nosso próprio ateliê."
+    },
+    "extensions": {
+      "label": "Extensões",
+      "need": "Mais comprimento e volume",
+      "caption": "Extensões de cabelo humano em vários métodos. Os pacotes listados podem ser pedidos diretamente; todo o resto é montado pessoalmente para você."
+    }
+  },
+  "product": {
+    "flagSold": "Vendida",
+    "flagCustom": "Sob medida",
+    "flagUnique": "Peça única",
+    "imageAlt": "{name}, {subtitle}: foto do produto, luz e fundo editados com IA",
+    "originalAlt": "{name}, {subtitle}: foto original do ateliê, sem edição, imagem {index}",
+    "showImage": "Mostrar imagem {index} de {total}",
+    "soldMsg": "Esta peça já encontrou o seu lar.",
+    "uniqueMsg": "Peça única. Disponível só desta vez.",
+    "customMsg": "Feita de acordo com as suas medidas, em {mFrom} a {mTo} dias úteis.",
+    "similar": "Solicitar uma peça parecida",
+    "inCart": "Já está na sacola. Ir para a sacola",
+    "addToCart": "Adicionar à sacola",
+    "toCart": "Ir para a sacola",
+    "ask": "Fazer uma pergunta sobre esta peça",
+    "specs": "Características",
+    "safetyTitle": "Instruções de segurança",
+    "safetyPending": "As instruções de segurança do fabricante serão incluídas aqui. Até lá, leia as informações da embalagem e, se quiser, fale conosco antes.",
+    "more": "Também disponíveis.",
+    "wishAdd": "Adicionar aos favoritos",
+    "wishRemove": "Remover dos favoritos",
+    "wishSaved": "Salvo nos favoritos",
+    "zoom": "Ampliar imagem",
+    "zoomClose": "Fechar ampliação",
+    "zoomHint": "Amplie mais com dois dedos ou com a roda do mouse.",
+    "compareTitle": "Luz de estúdio e foto original lado a lado",
+    "compareLabel": "Mover a comparação: à esquerda, luz de estúdio; à direita, foto original sem edição",
+    "compareStudio": "Luz de estúdio",
+    "compareOriginal": "Foto original do ateliê",
+    "askWhatsapp": "Dúvidas sobre esta peça? Fale direto com o ateliê pelo WhatsApp",
+    "askWhatsappShort": "Perguntar pelo WhatsApp",
+    "stickyLabel": "Compra rápida",
+    "unitPrice": "{amount} / 1 kg",
+    "packSize": "pacote de {grams} g",
+    "setSize": "kit de {pieces} telas, {grams} g",
+    "imageAltStaged": "{name}, {subtitle}: imagem de estúdio produzida com auxílio de IA",
+    "imageNoteRelit": "Luz e fundo editados com IA.",
+    "imageNoteStaged": "Imagem editada com IA: forma, volume e disposição encenados.",
+    "consultTitle": "Atendimento",
+    "consultText": "Dúvidas sobre cor, tamanho ou ajuste? Você recebe uma resposta pessoal do ateliê.",
+    "consultExtensions": "Na dúvida sobre cor ou quantidade? Envie uma foto do seu cabelo com luz natural e receba uma recomendação sincera.",
+    "accessories": "Cuidados e acessórios do ateliê",
+    "accessoriesNote": "Usados no próprio ateliê.",
+    "moreExtensions": "Outros pacotes",
+    "spec": {
+      "title": "Características em resumo",
+      "method": "Método",
+      "length": "Comprimento",
+      "lengthValue": "{cm} cm",
+      "pack": "Pacote",
+      "set": "Kit",
+      "packValue": "{grams} g",
+      "setValue": "{pieces} telas, {grams} g",
+      "color": "Cor",
+      "texture": "Textura",
+      "base": "Base",
+      "baseValue": "{base} cm",
+      "textures": {
+        "glatt": "Liso",
+        "leichtGewellt": "Levemente ondulado",
+        "lockig": "Cacheado"
+      }
+    },
+    "copy": {
+      "title": "A peça em detalhes",
+      "benefits": "Características",
+      "how": "Como funciona",
+      "good": "Para quem é indicada",
+      "care": "Cuidados"
+    },
+    "flagStaged": "Imagem editada",
+    "compareStudioStaged": "Imagem editada",
+    "compareTitleStaged": "Imagem editada e foto original",
+    "compareLabelStaged": "Mover a comparação: à esquerda, imagem editada; à direita, foto original sem edição",
+    "manufacturer": "Fabricado por {name}, {address}, {email}",
+    "handmade": "Feito à mão pela Andréia em {city}",
+    "captionAtelier": "Foto real do ateliê; apenas a luz e o balanço de branco foram ajustados.",
+    "captionFilm": "Vídeo do ateliê: gravação real, encurtada e sem som.",
+    "atelierAlt": "{name}, {subtitle}: foto real do ateliê, imagem {index}",
+    "filmAlt": "{name}, {subtitle}: vídeo do ateliê",
+    "colorLabel": "Cor",
+    "colorNote": "Devido às diferentes configurações de tela, a cor pode variar levemente.",
+    "colorMatch": "Na dúvida? Seu tom é comparado previamente com uma foto do seu cabelo.",
+    "otherColors": "Também em outras cores, sob consulta",
+    "otherColorsCta": "Solicitar a cor desejada",
+    "otherColorsTopic": "{name}, em outra cor"
+  },
+  "price": {
+    "smallBusiness": "Conforme o § 19 da Lei alemã do IVA (UStG), não é cobrado IVA.",
+    "inclVat": "IVA legal incluído",
+    "unknownVat": "Preço final",
+    "plusShipping": "mais <link>custos de envio</link>"
+  },
+  "collection": {
+    "title": "A coleção",
+    "lead": "Feita à mão pela Andréia em Iserlohn. Cada peça capilar é única; as extensões vêm em pacotes.",
+    "available": "{count, plural, =0 {Nenhuma peça disponível} one {# peça disponível} other {# peças disponíveis}}",
+    "all": "Todas",
+    "filterLabel": "Filtrar por categoria",
+    "sortLabel": "Ordenar",
+    "sortFeatured": "Recomendação",
+    "sortPriceAsc": "Preço: do menor ao maior",
+    "sortPriceDesc": "Preço: do maior ao menor",
+    "sortLength": "Comprimento do cabelo",
+    "apply": "Aplicar",
+    "results": "{count, plural, one {# peça} other {# peças}} nesta seleção",
+    "soldHint": "Vendida? Uma peça parecida pode ser feita sob medida para você.",
+    "leadExtensions": "Mais comprimento, mais volume, mais você. Os pacotes você pede diretamente. Outros métodos, comprimentos e quantidades são combinados pessoalmente para você.",
+    "hubLink": "Métodos, ajuda com a cor e atendimento sobre extensões",
+    "byMethod": "Método",
+    "byColor": "Cor",
+    "byLength": "Comprimento",
+    "filterGroups": "Filtros",
+    "any": "Todos",
+    "reset": "Limpar filtros",
+    "empty": "No momento, não há nada assim. Amplie os filtros ou encomende uma peça sob medida.",
+    "colors": {
+      "blond": "Loiro",
+      "braun": "Castanho",
+      "kupfer": "Cobre e ruivo",
+      "schwarz": "Preto",
+      "grau": "Grisalho",
+      "andere": "Outras"
+    },
+    "lengths": {
+      "kurz": "até 30 cm",
+      "mittel": "31 a 45 cm",
+      "lang": "a partir de 46 cm"
+    },
+    "imageNote": "Imagens dos produtos editadas com IA."
+  },
+  "cart": {
+    "title": "Sua sacola",
+    "lead": "Por enquanto, você não paga nada. Primeiro, sua peça é verificada e confirmada pessoalmente.",
+    "empty": "Ainda não há nada aqui. Talvez sua peça já esteja pronta, esperando por você no ateliê.",
+    "unique": "Peça única: existe apenas uma",
+    "quantity": "Quantidade",
+    "quantityFor": "Quantidade de {name}",
+    "remove": "Remover",
+    "removeLabel": "Remover {name} da sacola",
+    "removed": "Item removido: {name}.",
+    "subtotal": "Subtotal",
+    "shipping": "Envio",
+    "shippingFrom": "Envio para a Alemanha: 6,00 €, grátis a partir de 150,00 € em compras. UE: 15,00 €. Demais países: informamos os custos antes da confirmação (pode haver taxas alfandegárias e impostos de importação).",
+    "toCheckout": "Finalizar compra",
+    "storageNote": "Sua sacola fica salva apenas neste dispositivo (no navegador), e não conosco.",
+    "inquiryTitle": "No momento, pedidos apenas por solicitação",
+    "inquiryLead": "A finalização de compra on-line está suspensa no momento. Envie sua seleção como solicitação ou entre em contato diretamente por telefone, e-mail ou WhatsApp. Você só paga quando sua peça estiver confirmada.",
+    "inquiryCta": "Enviar seleção como solicitação"
+  },
+  "checkout": {
+    "title": "Finalizar compra",
+    "metaTitle": "Finalizar compra",
+    "progress": "Etapas do pedido",
+    "name": "Nome e sobrenome",
+    "email": "E-mail",
+    "emailHint": "Enviaremos a confirmação de recebimento para este endereço.",
+    "phone": "Telefone para eventuais dúvidas",
+    "street": "Rua e número",
+    "postalCode": "Código postal",
+    "city": "Cidade",
+    "country": "País",
+    "countryHint": "Os pedidos on-line são possíveis dentro da UE. Enviamos para o mundo todo: para outros países, envie uma <link>solicitação</link>; você recebe os custos de envio antes da confirmação.",
+    "note": "Mensagem para o ateliê",
+    "noteHint": "Por exemplo, uma dúvida sobre a cor ou a fixação. Por favor, não informe dados de saúde.",
+    "items": "Itens",
+    "deliveryAddress": "Endereço de entrega",
+    "deliveryTime": "Prazo de entrega",
+    "deliveryTimeDe": "Em geral, de {from} a {to} dias úteis após a confirmação pessoal, com envio via {carrier}.",
+    "deliveryTimeEu": "Em geral, de {from} a {to} dias úteis após a confirmação pessoal, com envio via {carrier}. Para outros países da UE, pode levar alguns dias a mais.",
+    "deliveryCustom": "Peças sob medida levam de {mFrom} a {mTo} dias úteis.",
+    "payment": "Pagamento",
+    "paymentText": "Nada é debitado automaticamente. Depois de enviar o pedido, você faz a transferência com facilidade pelo QR code no aplicativo do seu banco, na hora ou após a confirmação pessoal. Se preferir, também por PayPal.",
+    "total": "Total",
+    "shippingFree": "grátis",
+    "consentsLegend": "Consentimento",
+    "fixErrors": "Verifique os dados destacados.",
+    "unavailable": "Infelizmente, uma peça da sua sacola não está mais disponível: {names}. Ela foi retirada da sacola.",
+    "failed": "Não foi possível enviar o pedido. Tente novamente ou entre em contato por telefone ou e-mail.",
+    "rateLimited": "Muitas tentativas em pouco tempo. Aguarde alguns minutos.",
+    "closed": "A finalização de compra on-line está suspensa no momento. Envie sua seleção como solicitação.",
+    "emptyCart": "Sua sacola está vazia.",
+    "agbNotice": "Nossos {agb} se aplicam ao seu pedido."
+  },
+  "order": {
+    "metaTitle": "Seu pedido",
+    "number": "Pedido nº {id}",
+    "thanks": "Obrigado, {name}. Recebemos o seu pedido.",
+    "lead": "Agora sua peça será verificada mais uma vez, à mão; você receberá uma mensagem em {email}. Você pode pagar aqui mesmo ou após a confirmação.",
+    "mailSent": "Uma confirmação de recebimento está a caminho do seu e-mail.",
+    "mailNotSent": "Não foi possível enviar a confirmação de recebimento por e-mail neste momento. Mesmo assim, seu pedido está salvo, e você receberá uma mensagem pessoal.",
+    "notFound": "Não encontramos este pedido.",
+    "notFoundLead": "Verifique o link da sua confirmação.",
+    "demoGone": "No modo de visualização, os pedidos ficam guardados na memória só por pouco tempo. Este não está mais disponível.",
+    "withdrawTitle": "Direito de arrependimento",
+    "withdrawText": "Você pode desistir do seu contrato aqui, a qualquer momento, dentro do prazo legal:",
+    "careCta": "Ver outras peças",
+    "print": "Você pode imprimir esta página ou salvá-la como PDF."
+  },
+  "inquiry": {
+    "metaTitle": "Atendimento e solicitação",
+    "kicker": "Atendimento",
+    "topicLabel": "Qual é o assunto?",
+    "topics": {
+      "beratung": "Atendimento personalizado",
+      "extensions": "Extensões",
+      "massanfertigung": "Sob medida",
+      "salon": "Solicitação para salão",
+      "bestellung": "Solicitação de pedido"
+    },
+    "intro": {
+      "beratung": {
+        "title": "Uma resposta pessoal do ateliê.",
+        "lead": "Descreva o que você deseja. Não é preciso enviar foto; para começar, basta uma descrição sincera.",
+        "hint": "Por exemplo: a cor do seu cabelo, o comprimento que você gostaria de usar e se procura um topper ou uma prótese capilar."
+      },
+      "extensions": {
+        "title": "Suas extensões, montadas para você.",
+        "lead": "Informe o método, o comprimento desejado e a cor do cabelo. Você receberá uma proposta com preço fixo.",
+        "hint": "Por exemplo: Tape-In, cerca de 50 cm, loiro médio, para cabelo fino."
+      },
+      "massanfertigung": {
+        "title": "Uma peça criada só para você.",
+        "lead": "Comprimento, cor, densidade e base são ajustados a você. A confecção leva de 15 a 20 dias úteis.",
+        "hint": "Por exemplo: topper para o topo da cabeça, 35 cm, loiro acinzentado, levemente ondulado."
+      },
+      "salon": {
+        "title": "Para salões e cabeleireiras.",
+        "lead": "Você quer adquirir cabelo humano para as suas clientes? Escreva para nós informando as quantidades e os métodos de que você precisa.",
+        "hint": "Por exemplo: quais métodos você oferece e quais cores são mais procuradas."
+      },
+      "bestellung": {
+        "title": "Sua seleção, confirmada pessoalmente.",
+        "lead": "Envie sua seleção. As peças são verificadas, e você recebe o preço total, os custos de envio e os próximos passos. Com esta solicitação, você ainda não está comprando nada.",
+        "hint": "Por exemplo, o seu endereço de entrega ou uma dúvida sobre a cor."
+      }
+    },
+    "about": "Sua pergunta se refere a: {product}",
+    "selection": "Sua seleção",
+    "name": "Seu nome",
+    "email": "E-mail",
+    "phone": "Telefone ou WhatsApp",
+    "message": "Sua mensagem",
+    "healthNote": "Por favor, não informe dados de saúde (por exemplo, diagnósticos ou tratamentos). Para a escolha, bastam a cor do cabelo, o comprimento e o que você deseja.",
+    "privacy": "Li a <link>Política de Privacidade</link>. Meus dados serão usados apenas para responder à minha solicitação.",
+    "submit": "Enviar solicitação",
+    "doneKicker": "Solicitação enviada",
+    "doneTitle": "Obrigado. Você receberá uma resposta pessoal.",
+    "doneLead": "A Andréia lê pessoalmente cada mensagem e responde por e-mail.",
+    "doneDemo": "Modo de visualização: esta solicitação não foi enviada, apenas salva para teste.",
+    "failed": "Não foi possível enviar a solicitação. Tente novamente ou escreva diretamente para {email}.",
+    "unavailableTitle": "O formulário está indisponível no momento.",
+    "unavailable": "Envie um e-mail diretamente, ligue ou use o WhatsApp. Assim, suas informações não se perdem.",
+    "contactAlt": "Prefere falar diretamente?",
+    "method": "Método",
+    "methodUnsure": "Ainda não sei",
+    "length": "Comprimento desejado",
+    "color": "Cor do cabelo",
+    "amount": "Quantidade",
+    "amountHint": "Por exemplo, o número de mechas ou a quantidade em gramas, se você souber.",
+    "company": "Salão ou empresa",
+    "contactPerson": "Pessoa de contato",
+    "salonNote": "Para salões, há uma proposta individual. Os Termos e Condições da loja valem para consumidoras e consumidores.",
+    "country": "País de entrega",
+    "countryHint": "Para países fora da UE, você recebe os custos de envio antes da confirmação."
+  },
+  "about": {
+    "metaTitle": "Sobre a Andréia",
+    "metaDescription": "A Andréia trabalha com cabelo desde os 19 anos, começando no Rio de Janeiro. Hoje, ela conduz o próprio ateliê em Iserlohn: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
+    "kicker": "Sobre a Andréia",
+    "title": "Não é só cabelo. *É muito mais.*",
+    "lead": "A história de Andréia Pereira Da Costa: do Rio de Janeiro a um ateliê em Iserlohn.",
+    "chaptersLabel": "Sete capítulos",
+    "chapters": [
+      {
+        "label": "Rio de Janeiro",
+        "title": "Aos 19, *tudo começa.*",
+        "text": "No Rio de Janeiro, a Andréia começa a trabalhar com cabelo e segue nesse ofício por muitos anos. No Brasil, o cabelo tem um grande valor. As pessoas dão muita importância a ele, porque é mais do que beleza.",
+        "quote": "“O cabelo mostra quem você é por dentro, de dentro para fora.”"
+      },
+      {
+        "label": "Recomeço",
+        "title": "Um novo país. *Uma nova língua.*",
+        "text": "A Andréia se muda para a Alemanha. Como no início quase não fala alemão, trabalha por muitos anos na área de cuidados, com pessoas com deficiência. Lá, aprende a lidar com as pessoas com paciência e dignidade. Isso marca até hoje a forma como ela atende."
+      },
+      {
+        "label": "Vivência própria",
+        "title": "Ela sabe *como é.*",
+        "text": "A Andréia conhece a perda de cabelo por experiência própria. Ela mesma usa uma peça capilar, que ela mesma confeccionou. Quem a procura conversa com alguém que conhece o olhar no espelho.",
+        "quote": "“Sei muito bem o que o cabelo significa para uma pessoa, porque eu mesma vivi isso.”"
+      },
+      {
+        "label": "Tem que ser de verdade",
+        "title": "De verdade. *E para o dia a dia.*",
+        "text": "Certa vez, ela experimentou uma peça capilar feita de outro tipo de cabelo. No dia a dia, a peça a decepcionou, por exemplo na sauna. Desde então, para ela está decidido: tem que ser cabelo de verdade, e ele precisa dar conta da vida real, não só diante do espelho."
+      },
+      {
+        "label": "O ateliê",
+        "title": "De volta *ao cabelo.*",
+        "text": "Há cerca de três anos, a Andréia abre o próprio ateliê em Iserlohn e volta ao seu ofício: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
+        "quote": "“Sou mais feliz no meu ateliê, quando estou confeccionando as minhas peças.”"
+      },
+      {
+        "label": "A fênix",
+        "title": "Como se *nascesse de novo.*",
+        "text": "O símbolo dela é a fênix. Ela representa o antes e o depois. Quem perdeu cabelo, por alopecia ou simplesmente com o passar dos anos, e volta a se reconhecer no espelho com uma peça capilar adequada, muitas vezes se sente como se tivesse nascido de novo.",
+        "quote": "“Quando o cabelo está de volta, a gente se torna outra pessoa. É como nascer de novo.”"
+      },
+      {
+        "label": "O que a move",
+        "title": "Para *todas e todos.*",
+        "text": "A Andréia quer ajudar pessoas que se sentem como ela mesma já se sentiu um dia. Para toda cor de cabelo, toda textura, toda origem: loiro, castanho, ruivo, preto, liso, ondulado, cacheado, crespo. Ninguém deve pensar: isso não é para mim.",
+        "quote": "“Para mim, o importante é ajudar as pessoas. Assim fico com a consciência tranquila.”"
+      }
+    ],
+    "quoteBy": "Andréia",
+    "colorsLabel": "Cabelo em muitos tons, direto do ateliê",
+    "trustTitle": "Com o que você *pode contar.*",
+    "trust": [
+      {
+        "title": "Cabelo humano, cuidadosamente selecionado",
+        "text": "Selecionado por uma mulher que trabalha com cabelo desde os 19 anos."
+      },
+      {
+        "title": "Confirmado pessoalmente",
+        "text": "Você paga na hora por QR Code ou só depois que a Andréia verificar e confirmar o seu pedido."
+      },
+      {
+        "title": "Sob medida, quando necessário",
+        "text": "O que não existe pronto, a Andréia confecciona no ateliê. Prazo de entrega: {custom} dias úteis."
+      },
+      {
+        "title": "Envio com {carrier}",
+        "text": "Dentro da Alemanha, para a UE e, sob consulta, para o mundo todo."
+      }
+    ],
+    "visitTitle": "Visite *o ateliê.*",
+    "visitLead": "Ou escreva para a Andréia pelo WhatsApp, de preferência com uma foto do seu cabelo à luz do dia. Ela responde pessoalmente.",
+    "visitCta": "Agendar horário pelo WhatsApp",
+    "visitForm": "Solicitação pelo formulário",
+    "hoursLabel": "Horário de funcionamento",
+    "closed": "fechado",
+    "nextTitle": "Chegou a hora *da sua peça?*",
+    "nextExtensions": "Conhecer as extensões",
+    "nextCustom": "Solicitar peça sob medida",
+    "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas sobre fundo escuro",
+    "craftAlt": "Mãos que, com uma agulha fina, implantam fios de cabelo um a um em uma base delicada",
+    "mirrorAlt": "Uma mulher diante de um espelho de moldura dourada, sorrindo e tocando o cabelo"
+  },
+  "consult": {
+    "kicker": "Atendimento privado",
+    "title": "Encontre a Andréia no ateliê",
+    "lead": "Não tem certeza do que procura? Agende um horário pessoal e conheça com calma texturas, cores e ajustes.",
+    "cta": "Agendar atendimento"
+  },
+  "contact": {
+    "metaTitle": "Contato",
+    "metaDescription": "Andréia's Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemanha. Telefone, e-mail, WhatsApp e horário de funcionamento do ateliê.",
+    "kicker": "Entre em contato",
+    "title": "Será um prazer ter notícias suas.",
+    "lead": "Escreva, ligue ou venha ao ateliê com hora marcada.",
+    "studio": "Ateliê",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "whatsapp": "Escrever pelo WhatsApp",
+    "whatsappNote": "Abre o WhatsApp (serviço externo). Os dados só são transmitidos ao WhatsApp quando você toca no link.",
+    "hours": "Horário de funcionamento",
+    "closed": "fechado",
+    "formTitle": "Escreva para nós",
+    "formLead": "Conte para nós o que você tem em mente.",
+    "formCta": "Ir para o formulário de solicitação",
+    "countryGermany": "Alemanha"
+  },
+  "days": {
+    "1": "Segunda-feira",
+    "2": "Terça-feira",
+    "3": "Quarta-feira",
+    "4": "Quinta-feira",
+    "5": "Sexta-feira",
+    "6": "Sábado",
+    "7": "Domingo",
+    "range": "{from} a {to}"
+  },
+  "footer": {
+    "claim": "Extensões de cabelo humano, perucas e toppers do ateliê da Andréia em Iserlohn. Se você desejar, feitos sob medida.",
+    "collection": "Coleção",
+    "atelier": "Ateliê",
+    "story": "A história da Andréia",
+    "faq": "Perguntas frequentes",
+    "custom": "Sob medida",
+    "service": "Ajuda",
+    "shipping": "Envio e pagamento",
+    "withdraw": "Desistir do contrato",
+    "legal": "Jurídico",
+    "imprint": "Informações legais (Impressum)",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos e Condições",
+    "withdrawal": "Direito de arrependimento",
+    "madeIn": "Made in Germany",
+    "shippedWith": "Envio via {carrier}",
+    "social": "Andréia's Fashion Hair nas redes sociais",
+    "instagram": "Andréia's Fashion Hair no Instagram",
+    "facebook": "Andréia's Fashion Hair no Facebook",
+    "whatsapp": "Escrever para a Andréia's Fashion Hair pelo WhatsApp",
+    "socialNote": "Links externos. Ao simplesmente abrir esta página, nenhum dado é transmitido a esses serviços.",
+    "newsTitle": "Veja as novas peças em primeira mão",
+    "newsNote": "Cada peça capilar existe uma só vez. O ateliê mostra as novas peças primeiro no Instagram.",
+    "extensionsHub": "Extensões: métodos e atendimento"
+  },
+  "newsletter": {
+    "lead": "Cada peça capilar existe uma só vez. Escrevemos para você assim que uma nova ficar pronta.",
+    "email": "Endereço de e-mail",
+    "consent": "Quero receber por e-mail informações sobre novas peças. Cancelamento a qualquer momento pelo link presente em cada e-mail. Detalhes na <link>Política de Privacidade</link>.",
+    "submit": "Inscrever-me",
+    "ok": "Quase lá: confirme a sua inscrição pelo link no e-mail.",
+    "okDemo": "Modo de visualização: inscrição salva apenas para teste, nenhum e-mail enviado.",
+    "error": "Não deu certo. Verifique o endereço."
+  },
+  "withdrawal": {
+    "metaTitle": "Desistir do contrato",
+    "kicker": "Direito de arrependimento",
+    "title": "Desistir do contrato",
+    "lead": "Aqui você pode desistir de um contrato celebrado on-line com a Andréia's Fashion Hair. Para isso, não é preciso ter uma conta. Você não precisa informar nenhum motivo.",
+    "name": "Seu nome",
+    "email": "Endereço de e-mail para a confirmação de recebimento",
+    "orderNumber": "Número do pedido",
+    "orderNumberHint": "Consta na confirmação do seu pedido, por exemplo, AF-7K2M9Q.",
+    "orderDate": "Data do pedido",
+    "items": "De quais itens você está desistindo?",
+    "itemsHint": "Deixe em branco se estiver desistindo do pedido inteiro.",
+    "next": "Continuar",
+    "reviewTitle": "Confirme a sua desistência",
+    "reviewLead": "Ao clicar em “Confirmar desistência”, você envia a seguinte declaração:",
+    "statement": "Por meio desta, comunico que desisto do contrato que celebrei para a compra das seguintes mercadorias:",
+    "wholeOrder": "pedido inteiro",
+    "confirm": "Confirmar desistência",
+    "doneTitle": "Recebemos a sua desistência.",
+    "doneLead": "Recebida em {date}, às {time}. Uma confirmação de recebimento com o conteúdo da sua declaração será enviada para {email}.",
+    "doneMailFailed": "Não foi possível enviar a confirmação de recebimento por e-mail neste momento. Guarde esta página (imprima ou salve como PDF) e escreva também para {email}.",
+    "doneDemo": "Modo de visualização: esta desistência foi salva apenas para teste e não foi enviada.",
+    "doneNote": "A confirmação comprova o recebimento da sua declaração. O ateliê entrará em contato com os próximos passos para a devolução.",
+    "unavailableTitle": "A função de desistência está com problemas no momento.",
+    "unavailable": "Você pode declarar a sua desistência a qualquer momento, sem formalidades, por exemplo, por e-mail para {email} ou por correio para {address}. Não é preciso justificar.",
+    "otherWays": "Você também pode declarar a desistência sem formalidades, por e-mail ou por correio. Todos os detalhes estão nas <link>informações sobre o direito de arrependimento</link>.",
+    "failed": "Não foi possível enviar a desistência. Tente novamente ou escreva para {email}."
+  },
+  "legal": {
+    "germanBinding": "A versão em alemão é a juridicamente vinculante. Uma tradução deste texto será publicada.",
+    "lastUpdated": "Atualizado em: {date}",
+    "devTitle": "Aviso para o desenvolvimento (visível apenas na pré-visualização e no desenvolvimento)",
+    "devText": "Faltam informações obrigatórias para esta página em src/config/company.ts. Nenhum texto substituto é inventado. Faltando:",
+    "imprint": "Informações legais (Impressum)",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos e Condições",
+    "withdrawal": "Informações sobre o direito de arrependimento",
+    "shipping": "Envio e pagamento",
+    "imprintDescription": "Identificação do fornecedor da Andréia's Fashion Hair, Iserlohn.",
+    "privacyDescription": "Como a Andréia's Fashion Hair trata os seus dados.",
+    "termsDescription": "Termos e Condições da Andréia's Fashion Hair.",
+    "withdrawalDescription": "Informações sobre o direito de arrependimento e modelo de formulário de arrependimento.",
+    "shippingDescription": "Custos de envio, prazos de entrega e pagamento na Andréia's Fashion Hair.",
+    "withdrawCta": "Desistir do contrato"
+  },
+  "notFound": {
+    "metaTitle": "Página não encontrada",
+    "kicker": "Página não encontrada",
+    "title": "Não há mais nada aqui.",
+    "lead": "Talvez a peça tenha sido vendida. Na coleção, você encontra todas as que ainda estão disponíveis.",
+    "cta": "Ir para a coleção",
+    "extensions": "Ou: extensões sob consulta"
+  },
+  "error": {
+    "kicker": "Algo deu errado",
+    "title": "Esta página não carregou.",
+    "lead": "Tente novamente.",
+    "retry": "Recarregar"
+  },
+  "errors": {
+    "required": "Preencha este campo.",
+    "tooShort": "Esta informação é curta demais.",
+    "tooLong": "Esta informação é longa demais.",
+    "email": "Informe um endereço de e-mail válido.",
+    "phone": "Use apenas números, espaços e + ( ) / -.",
+    "postalCode": "Verifique o código postal.",
+    "country": "Não é possível fazer pedidos on-line para este país. Envie-nos uma solicitação.",
+    "consent": "Marque este campo para continuar.",
+    "privacy": "Confirme que você leu a Política de Privacidade.",
+    "invalid": "Esta informação é inválida.",
+    "empty": "Sua sacola está vazia.",
+    "bot": "O formulário foi enviado rápido demais. Tente novamente.",
+    "summary": "{count, plural, one {Um campo ainda precisa} other {# campos ainda precisam}} da sua atenção."
+  },
+  "mail": {
+    "greeting": "Olá, {name},",
+    "orderIntro": "muito obrigada pelo seu pedido na Andréia's Fashion Hair. Nós o recebemos em {date}, às {time}.",
+    "orderItems": "Seu pedido:",
+    "orderShipping": "Envio: {amount}",
+    "orderTotal": "Total: {amount}",
+    "orderLink": "Veja o seu pedido on-line: {url}",
+    "orderWithdraw": "Desistir do contrato: {url}",
+    "withdrawalIntro": "Recebemos a sua declaração de desistência em {date}, às {time}. Este e-mail confirma o recebimento e traz o conteúdo da sua declaração:",
+    "withdrawalOutro": "O ateliê entrará em contato com os próximos passos para a devolução."
+  },
+  "checkoutLegal": {
+    "buyButton": "Finalizar pedido com obrigação de pagamento",
+    "agbConsent": "Li os {agb} e concordo com a sua aplicação.",
+    "withdrawalNote": "Você encontra informações sobre o seu direito de arrependimento nas {widerruf}.",
+    "privacyNote": "Saiba como tratamos os seus dados em nossa {datenschutz}.",
+    "notesTitle": "Avisos importantes",
+    "germanNotes": "A versão em alemão é a juridicamente vinculante.",
+    "linkAgb": "Termos e Condições",
+    "linkWiderruf": "informações sobre o direito de arrependimento",
+    "linkDatenschutz": "Política de Privacidade"
+  },
+  "trust": {
+    "title": "Compra segura",
+    "returns": "14 dias de direito de arrependimento a partir do recebimento da mercadoria, sem necessidade de justificativa. As exceções (por exemplo, peças sob medida) constam nas <link>informações sobre o direito de arrependimento</link>.",
+    "shipping": "Envio para a Alemanha: {de}, grátis a partir de {free} em compras. Para a UE: {eu}.",
+    "delivery": "Prazo de entrega para itens em estoque: de {from} a {to} dias úteis via {carrier}; peças sob medida: de {mFrom} a {mTo} dias úteis.",
+    "contact": "Contato pessoal: Andréia, telefone <tel>{phone}</tel>",
+    "atelier": "Ateliê em {city}, atendimento com hora marcada",
+    "payLater": "Você decide quando pagar: na hora, pelo QR code, ou após a confirmação pessoal. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio antes da confirmação. Nesses casos, pode haver taxas alfandegárias e impostos de importação."
+  },
+  "objections": {
+    "title": "O que você quer saber antes da compra",
+    "visibleQ": "Dá para perceber que estou usando uma peça capilar?",
+    "visibleA": "É para isso que a base nano-skin foi feita: cada fio é injetado individualmente, por isso a risca se parece com o próprio couro cabeludo.",
+    "colorQ": "A cor combina com o meu cabelo?",
+    "colorA": "Envie uma foto do seu cabelo com luz natural; o mais simples é pelo WhatsApp. Antes de pagar, você recebe uma avaliação sincera dizendo se o tom combina.",
+    "holdQ": "Como a peça é fixada?",
+    "holdClips": "Com pequenas presilhas no seu próprio cabelo. Você coloca e retira a peça por conta própria; seu cabelo não é colado nem aquecido.",
+    "holdOther": "A fixação ideal para você é definida em conjunto no atendimento personalizado.",
+    "fitQ": "Serve para o formato da minha cabeça?",
+    "fitBase": "A base mede {base} cm. Na dúvida? Envie as medidas da área que deve ser coberta e receba uma avaliação sincera.",
+    "fitNoBase": "Um breve atendimento personalizado esclarece se a peça serve para você; o mais simples é enviar uma foto.",
+    "returnQ": "E se não servir?",
+    "returnA": "14 dias de direito de arrependimento a partir do recebimento da mercadoria. Todos os detalhes estão nas informações sobre o direito de arrependimento.",
+    "payQ": "Quando eu pago?",
+    "payA": "Quando você preferir: logo após o pedido, por QR Code no app do seu banco, ou só depois da confirmação pessoal. Nada é debitado automaticamente. Se, contra o esperado, uma peça não estiver disponível, você recebe o seu dinheiro de volta imediatamente.",
+    "packQ": "De quantos pacotes eu preciso?",
+    "packA": "Depende do seu próprio cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido; o mais simples é pelo WhatsApp, com uma foto."
+  },
+  "drawer": {
+    "title": "Na sacola",
+    "added": "{name} já está na sacola.",
+    "close": "Fechar sacola",
+    "continue": "Continuar navegando",
+    "toCart": "Ver sacola",
+    "toCheckout": "Finalizar compra",
+    "toInquiry": "Enviar como solicitação",
+    "freeLeft": "Faltam {amount} para o envio grátis na Alemanha.",
+    "freeReached": "O envio na Alemanha é grátis para este pedido.",
+    "suggestTitle": "Combina com",
+    "suggestNote": "Fixação e cuidados do ateliê",
+    "add": "Adicionar {name}"
+  },
+  "wishlist": {
+    "title": "Favoritos",
+    "metaTitle": "Favoritos",
+    "lead": "Suas peças favoritas. A lista fica salva apenas neste dispositivo, e não conosco.",
+    "empty": "Nada salvo ainda. Em uma peça, toque em “Adicionar aos favoritos”.",
+    "nav": "Favoritos, {count, plural, =0 {vazio} one {# peça} other {# peças}}",
+    "sold": "Já vendida"
+  },
+  "recent": {
+    "title": "Vistos recentemente"
+  },
+  "checkoutx": {
+    "summaryTitle": "Seu pedido",
+    "contactTitle": "Contato",
+    "addressTitle": "Endereço de entrega",
+    "progressDetails": "Dados",
+    "progressOrder": "Pedido",
+    "progressDone": "Confirmação",
+    "undecidedTitle": "Ainda em dúvida?",
+    "undecided": "Envie sua seleção como solicitação ou escreva pelo WhatsApp. Você só paga após a confirmação pessoal.",
+    "undecidedCta": "Enviar como solicitação",
+    "fieldsMissing": "Preencha os campos destacados."
+  },
+  "extensions": {
+    "title": "Extensões",
+    "lead": "Mais comprimento, mais volume, mais você. Os pacotes abaixo você compra diretamente. Outros métodos, comprimentos e quantidades são montados pessoalmente para você, com preço fixo informado antes.",
+    "methodsTitle": "Sete métodos",
+    "butterfly": "Butterfly Weft",
+    "butterflyText": "Uma tela (weft) especialmente fina e flexível, que fica rente à cabeça.",
+    "genius": "Genius Weft",
+    "geniusText": "Uma tela fina que pode ser cortada na largura desejada.",
+    "invisible": "Invisible Tape",
+    "invisibleText": "Extensões de fita adesiva com uma fita especialmente fina e discreta.",
+    "tape": "Tape-In",
+    "tapeText": "Mechas com fita adesiva, aplicadas entre os fios do seu próprio cabelo.",
+    "keratin": "Bondings de queratina",
+    "keratinText": "Mechas individuais fixadas ao seu próprio cabelo com um ponto de queratina.",
+    "clip": "Clip-in",
+    "clipText": "Peças prontas para prender por conta própria, sem ir ao salão. Por exemplo, para ganhar comprimento quando o seu cabelo está na altura dos ombros.",
+    "formTitle": "Solicitar extensões",
+    "salonTitle": "Para salões e cabeleireiras",
+    "salonText": "Você quer adquirir extensões de cabelo humano em quantidade para o seu salão? Você recebe uma proposta individual.",
+    "salonCta": "Solicitar como salão",
+    "otherTitle": "Outro método, comprimento ou quantidade?",
+    "otherText": "O que você não encontra aqui é montado para você sob consulta. Salões e cabeleireiras também recebem uma proposta personalizada.",
+    "metaTitle": "Extensões de cabelo humano: métodos, cor, atendimento",
+    "heroTitle": "Mais comprimento, mais volume, mais você.",
+    "heroLead": "Extensões de cabelo humano, feitas à mão em Iserlohn. Os pacotes você compra diretamente; todo o resto é montado pessoalmente para você.",
+    "shopCta": "Ver pacotes",
+    "adviceCta": "Solicitar atendimento",
+    "methodsLead": "Em um atendimento personalizado, você descobre qual combina com o seu cabelo e a sua rotina.",
+    "inShop": "{count, plural, one {# pacote na loja} other {# pacotes na loja}}",
+    "onRequest": "Sob consulta",
+    "colorTitle": "Encontrar a cor certa",
+    "colorLead": "O seu cabelo é comparado pessoalmente com a peça.",
+    "colorSteps": {
+      "light": {
+        "title": "Use a luz do dia",
+        "text": "Fotografe o seu cabelo perto da janela, sem flash e sem filtro."
+      },
+      "photo": {
+        "title": "Envie uma foto",
+        "text": "O mais fácil é pelo WhatsApp; se preferir, por meio de uma solicitação."
+      },
+      "answer": {
+        "title": "Recomendação honesta",
+        "text": "Você fica sabendo qual tom combina com o seu cabelo, mesmo que ele não esteja na loja."
+      }
+    },
+    "packKicker": "Atendimento",
+    "packTitle": "De quantos pacotes eu preciso?",
+    "packText": "A quantidade de cabelo de que você precisa depende do seu próprio cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido.",
+    "packWhatsapp": "Perguntar pelo WhatsApp",
+    "packAsk": "Ou enviar como solicitação",
+    "productsTitle": "Extensões na loja",
+    "allPacks": "Todas as extensões da coleção",
+    "thin": "Tela extrafina",
+    "thinText": "Muito cabelo em uma tela extrafina e flexível, que se ajusta ao formato da cabeça."
+  },
+  "custom": {
+    "metaTitle": "Solicitar peça sob medida",
+    "kicker": "Sob medida",
+    "title": "Uma peça criada só para você.",
+    "lead": "Comprimento, cor, textura e quantidade são ajustados a você. Em seis passos curtos, você descreve o que deseja e recebe uma resposta pessoal.",
+    "timing": "Prazo de entrega dentro da Alemanha: {mFrom} a {mTo} dias úteis, assim que todas as informações e – no caso de pagamento antecipado ou PayPal – o seu pagamento forem recebidos. Peças sob medida não estão sujeitas ao direito de arrependimento, porque são feitas só para você.",
+    "stepOf": "Passo {step} de {total}",
+    "next": "Continuar",
+    "back": "Voltar",
+    "optional": "opcional",
+    "sending": "Enviando",
+    "strip": {
+      "kicker": "Sob medida",
+      "title": "Não encontrou a sua cor ou o seu comprimento?",
+      "text": "Feito sob medida no ateliê: tipo de peça, comprimento, cor, textura e quantidade, do jeito que você deseja.",
+      "cta": "Solicitar peça sob medida"
+    },
+    "steps": {
+      "system": {
+        "title": "Que tipo de peça?",
+        "hint": "Escolha o que deve ser confeccionado. Se estiver em dúvida, escolha a última opção."
+      },
+      "length": {
+        "title": "Qual comprimento?",
+        "hint": "Por exemplo, 55 cm. Em peças capilares, vale o comprimento do cabelo.",
+        "label": "Comprimento desejado"
+      },
+      "color": {
+        "title": "Qual cor?",
+        "hint": "Descreva o tom com as suas próprias palavras. Depois da solicitação, envie uma foto do seu cabelo à luz do dia pelo WhatsApp ou em resposta ao e-mail.",
+        "label": "Cor do cabelo"
+      },
+      "structure": {
+        "title": "Qual textura?",
+        "hint": "Liso, ondulado ou cacheado."
+      },
+      "amount": {
+        "title": "Qual quantidade?",
+        "hint": "Por exemplo, o número de pacotes ou os gramas. Se não souber, deixe o campo em branco; você receberá um atendimento personalizado.",
+        "label": "Quantidade"
+      },
+      "contact": {
+        "title": "Para onde enviamos a resposta?",
+        "hint": "Com esta solicitação, você ainda não está comprando nada. Você recebe uma proposta com preço fixo."
+      }
+    },
+    "systems": {
+      "topper": "Topper",
+      "peruecke": "Peruca",
+      "pony": "Franja",
+      "haarsystem": "Prótese capilar masculina",
+      "unsure": "Ainda não sei"
+    },
+    "methods": {
+      "butterfly": "Butterfly Weft",
+      "genius": "Genius Weft",
+      "invisible": "Invisible Tape",
+      "tape": "Tape-In",
+      "keratin": "Bondings de queratina",
+      "clip": "Clip-in",
+      "thin": "Tela extrafina"
+    },
+    "structures": {
+      "glatt": "Liso",
+      "wellig": "Ondulado",
+      "lockig": "Cacheado",
+      "unsure": "Ainda não sei"
+    }
+  },
+  "pay": {
+    "kicker": "Pagamento por transferência",
+    "title": "Pague sem digitar nada.",
+    "lead": "Abra o aplicativo do seu banco, escaneie o código e confirme. Beneficiária, valor e referência já estão preenchidos.",
+    "scanLabel": "GiroCode para o aplicativo do seu banco, valor {amount}",
+    "save": "Salvar código",
+    "saveHint": "No celular: salve o código e abra-o no aplicativo do banco em “Foto-Überweisung” (transferência por foto).",
+    "holder": "Beneficiária",
+    "iban": "IBAN",
+    "amount": "Valor",
+    "reference": "Referência",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyLabel": "Copiar {label}",
+    "instant": "Com uma transferência instantânea, o dinheiro costuma chegar ao ateliê em segundos.",
+    "when": "Você pode pagar agora ou após a confirmação pessoal. Se, contra todas as expectativas, uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "paypal": "Prefere PayPal? Com um clique, você vai para o PayPal, com o valor e o número do pedido já preenchidos.",
+    "mailTitle": "Como pagar (agora ou após a confirmação pessoal):",
+    "mailQr": "QR code para o aplicativo do seu banco: {url}",
+    "paypalButton": "Pagar com PayPal",
+    "paypalItem": "Pedido {id} · Andréia's Fashion Hair",
+    "mailPaypal": "Prefere PayPal? {url}"
+  },
+  "shop": {
+    "showInches": "Mostrar medidas em polegadas",
+    "showCm": "Mostrar medidas em centímetros",
+    "neutralBox": "Envio em caixa neutra da DHL, sem indicação do conteúdo.",
+    "videoOption": "Receber, antes do envio, um vídeo curto da minha peça à luz do dia (gratuito)",
+    "videoHint": "Você recebe o vídeo pelo WhatsApp no seu número de telefone, com cerca de 10 segundos."
+  },
+  "pdp": {
+    "helpersTitle": "Combina comigo? Faça uma medição rápida",
+    "heightTitle": "Até onde o cabelo chega em mim?",
+    "heightLabel": "Sua altura",
+    "heightResult": "Com {height}, este comprimento ({length}) chega mais ou menos {zone}.",
+    "zoneChin": "ao queixo",
+    "zoneShoulder": "ao ombro",
+    "zoneCollar": "à clavícula",
+    "zoneChest": "à altura do peito",
+    "zoneWaist": "até a cintura ou abaixo",
+    "heightNote": "Referência baseada nas proporções do corpo. O cabelo cai acompanhando o formato da cabeça, por isso o comprimento parece um pouco menor. Você recebe uma avaliação exata no atendimento personalizado.",
+    "baseTitle": "A base serve na minha cabeça?",
+    "baseLead": "Segure um cartão bancário (85,6 × 54 mm) junto à tela e arraste o controle até o retângulo ficar exatamente do mesmo tamanho. Depois, você vê a base em tamanho real.",
+    "baseSlider": "Ajustar o retângulo ao seu cartão bancário",
+    "baseCard": "Cartão bancário",
+    "baseActual": "Base {size} em tamanho real",
+    "baseTooBig": "Grande demais para o tamanho real nesta tela. Gire o aparelho ou use uma tela maior.",
+    "baseFinger": "Para comparar: quatro dedos lado a lado costumam medir cerca de 7 a 8 cm de largura.",
+    "clipTitle": "Como soa a presilha?",
+    "clipPlay": "Tocar o som do clique",
+    "clipNote": "Simulação: um som de clique recriado, não uma gravação da peça.",
+    "loupe": "Ativar a lupa: ampliar a raiz e a textura do cabelo",
+    "loupeOff": "Desativar a lupa",
+    "daily": "Exemplo de cálculo: cerca de {perDay} por dia em 2 anos de uso ({price} ÷ 730 dias).",
+    "partingTitle": "A risca é sua",
+    "partingText": "Cada fio é implantado individualmente. Por isso, você usa a risca onde quiser, sem uma linha costurada fixa.",
+    "partingLabel": "Escolher a risca",
+    "partingLeft": "Esquerda",
+    "partingCenter": "Meio",
+    "partingRight": "Direita",
+    "partingMore": "Outra foto original",
+    "weightTitle": "Leve na cabeça",
+    "weightText": "Um pacote pesa {grams} g. Para comparar: um smartphone pesa cerca de 200 g.",
+    "weightThis": "Este pacote",
+    "weightPhone": "Smartphone (aprox.)",
+    "returnOpen": "Como funciona a prova em casa",
+    "returnTitle": "Avalie com calma em casa",
+    "returnStep1": "Receba a peça e observe-a com luz natural.",
+    "returnStep2": "Experimente com cuidado, como numa loja. Por favor, não corte, não pinte, não lave nem cole.",
+    "returnStep3": "Exerça o direito de arrependimento em até 14 dias, sem precisar justificar. Os custos da devolução ficam por sua conta.",
+    "returnCustom": "Peças sob medida estão excluídas do direito de arrependimento.",
+    "returnLink": "Ler as informações sobre o direito de arrependimento",
+    "share": "Compartilhar com alguém de confiança",
+    "shareCopied": "Link copiado",
+    "shareText": "Olha só esta peça da Andréia’s Fashion Hair: {name}",
+    "trustFold": "Envio, devolução e pagamento",
+    "prev": "Imagem anterior",
+    "next": "Próxima imagem",
+    "play": "Reproduzir vídeo",
+    "pause": "Pausar vídeo",
+    "film": "Vídeo",
+    "benefitsTitle": "O que você ganha",
+    "assureTitle": "Compra segura",
+    "assurePay": "Pague quando preferir",
+    "assureReturn": "<link>14 dias de direito de arrependimento</link>",
+    "assureShip": "Entrega em {from}–{to} dias úteis",
+    "techKicker": "A técnica por trás",
+    "techLink": "Comparar as sete técnicas",
+    "colorsTitle": "Sua cor não está aqui?",
+    "colorsText": "Toda extensão está disponível, sob consulta, em qualquer tom, comprimento e quantidade. Envie uma foto do seu cabelo com luz natural: seu tom é montado pessoalmente, e você recebe antes um preço fixo.",
+    "colorsWhatsapp": "Enviar foto pelo WhatsApp",
+    "colorsAsk": "Solicitar a cor desejada",
+    "wearDaily": "Durante o dia",
+    "wearPermanent": "Permanente",
+    "detailsTitle": "Detalhes",
+    "aboutTitle": "Sobre esta peça",
+    "faqTitle": "Perguntas frequentes",
+    "consultShort": "Na dúvida sobre cor ou quantidade?",
+    "consultShortHair": "Dúvidas sobre cor ou ajuste?",
+    "benefitsFull": "O que você ganha",
+    "specsTitle": "Características",
+    "rulerChin": "Queixo",
+    "rulerShoulder": "Ombro",
+    "rulerCollar": "Clavícula",
+    "rulerChest": "Peito",
+    "rulerWaist": "Cintura"
+  },
+  "cat": {
+    "toolsLabel": "Ajustar a visualização",
+    "photoLabel": "Visualização da foto",
+    "photoStudio": "Imagem de estúdio",
+    "photoOriginal": "Foto original do ateliê",
+    "lightLabel": "Prévia da iluminação",
+    "lightDay": "Luz natural",
+    "lightWarm": "Luz quente",
+    "lightOffice": "Luz de escritório",
+    "lightNote": "Aproximação: mostra como a cor pode mudar sob outra luz.",
+    "matchOpen": "Comparar com o seu cabelo · 100 % no seu aparelho",
+    "matchClear": "Desfazer a ordenação por cor",
+    "matchTitle": "Comparar a cor do seu cabelo",
+    "matchLead": "Escolha uma foto do seu cabelo com luz natural. Ela é analisada apenas no seu navegador e nunca é enviada.",
+    "matchFile": "Escolher foto",
+    "matchDemo": "Ou escolha uma cor de exemplo",
+    "demoDark": "Castanho-escuro",
+    "demoChestnut": "Castanho médio",
+    "demoGold": "Loiro dourado",
+    "matchError": "Não foi possível ler a foto. Por favor, tente outra.",
+    "matchNote": "Uma referência na tela, que não substitui o atendimento personalizado. Em seguida, as peças aparecem ordenadas pela proximidade de cor.",
+    "matchBadge": "{pct} % de proximidade de cor",
+    "compareBar": "Comparar {count} favoritos",
+    "compareTitle": "Minha comparação",
+    "compareA": "Primeira peça",
+    "compareB": "Segunda peça",
+    "rowLength": "Comprimento",
+    "rowBase": "Base",
+    "rowPrice": "Preço",
+    "compareView": "Ver esta peça",
+    "stageSpot": "Uma peça, vista com calma",
+    "stageDuel": "Duas peças, lado a lado",
+    "stageTrio": "Três peças em um só olhar",
+    "compassCount": "{count} no ateliê",
+    "compassCta": "Ver as peças indicadas",
+    "compassOne": "Ver a peça",
+    "compassZone": {
+      "topper": "Risca e alto da cabeça",
+      "peruecken": "Cabeça inteira e front lace",
+      "pony": "Testa e linha frontal do cabelo",
+      "maenner": "Alto da cabeça com micropele"
+    }
+  },
+  "ext": {
+    "metaTitle": "Extensões de cabelo humano: sete técnicas, cor à sua escolha",
+    "metaDescription": "Extensões de cabelo humano, feitas à mão pela Andréia em Iserlohn: Clip-in, tela extrafina, Genius Weft, Butterfly Weft, Invisible Tape, Tape-In e bondings de queratina. Em três perguntas, você chega à técnica ideal; qualquer cor sob consulta.",
+    "hero": {
+      "kicker": "Extensões · cabelo humano · feitas à mão em Iserlohn",
+      "title": "Seu cabelo. *Só que mais longo e mais volumoso.*",
+      "lead": "Mais comprimento, mais volume e a sensação de voltar a ser totalmente você. Cabelo humano da melhor qualidade, trabalhado à mão em sete técnicas. Em três perguntas, você encontra a técnica que combina com o seu cabelo e a sua rotina; todo o resto se define em um atendimento personalizado.",
+      "ctaFinder": "Encontrar a técnica ideal",
+      "ctaShop": "Pronta entrega",
+      "priceFrom": "a partir de {price} por pacote",
+      "proof": [
+        "100 % cabelo humano, especialmente fino",
+        "Comparação de cor por foto antes de você pagar",
+        "Pague quando quiser",
+        "Qualquer tom sob consulta"
+      ],
+      "filmLabel": "Vídeo do ateliê: tela extrafina, cacheado natural",
+      "tileLabel": "Ver {name}",
+      "filmKicker": "Vídeo do ateliê"
+    },
+    "nav": {
+      "label": "Técnicas",
+      "title": "Sete técnicas. *Uma combina com você.*",
+      "lead": "Cada técnica responde de um jeito diferente ao mesmo desejo: mais comprimento, mais volume, mais você. Toque em uma para ver como ela fica."
+    },
+    "finder": {
+      "kicker": "Guia de técnicas",
+      "title": "Em três perguntas, *a técnica ideal*",
+      "lead": "Uma orientação honesta em meio minuto. A recomendação final você recebe pessoalmente, antes de fazer o pedido.",
+      "step": "Pergunta {n} de 3",
+      "back": "Voltar",
+      "restart": "Recomeçar",
+      "q1": "Quem vai colocar as extensões?",
+      "q1a": "Eu mesma, quando quiser",
+      "q1b": "Minha cabeleireira, para o dia a dia",
+      "q2": "Como é o seu cabelo?",
+      "q2a": "Mais fino ou ralo",
+      "q2b": "De médio a encorpado",
+      "q2c": "Cacheado",
+      "q3": "O que é mais importante para você?",
+      "q3a": "Comprimento para ocasiões especiais",
+      "q3b": "Volume que dura",
+      "q3c": "Penteados livres, inclusive presos",
+      "q3d": "O mais rente possível à cabeça",
+      "resultTitle": "Isto combina com você",
+      "resultLead": "É o que resulta das suas respostas. Antes do pedido, a recomendação é confirmada pessoalmente, sem compromisso.",
+      "best": "A melhor opção",
+      "also": "Também é uma boa opção",
+      "toTechnique": "Ver a técnica",
+      "toPacks": "Ver pacotes",
+      "confirm": "Pedir a confirmação pessoal da recomendação",
+      "selfNote": "Os clip-ins você mesma coloca. Todas as outras técnicas são aplicadas por uma cabeleireira ou profissional de extensões."
+    },
+    "labels": {
+      "count": "{n} / 7",
+      "how": "Como funciona",
+      "who": "Aplicação",
+      "fix": "Fixação",
+      "wear": "Uso",
+      "heatGlue": "Calor e cola",
+      "best": "Ideal para",
+      "pros": "Suas vantagens",
+      "consider": "Bom saber",
+      "inShop": "Pronta entrega",
+      "onRequest": "Sob consulta, em qualquer tom, comprimento e quantidade. Você recebe um preço fixo antes.",
+      "requestCta": "Solicitar esta técnica",
+      "otherColors": "Também em outras cores, sob consulta",
+      "film": "Vídeo",
+      "diagram": "Ilustração: como {name} se fixa no próprio cabelo, com lupa sobre a fixação",
+      "onRequestBadge": "Sob consulta",
+      "legendOwn": "Seu cabelo",
+      "legendExt": "Extensão",
+      "legendFix": "Fixação",
+      "detailCaption": "Detalhe",
+      "pairRegion": "{name}: ilustração e detalhe, deslize para ver"
+    },
+    "methods": {
+      "clip": {
+        "name": "Clip-in",
+        "tagline": "Comprimento para hoje à noite. Amanhã, de novo só o seu cabelo.",
+        "how": "Telas com pequenas presilhas na borda superior. De manhã, você as coloca sob uma camada do seu próprio cabelo; à noite, tira de novo. Seu cabelo continua como está: nada é colado nem aquecido, e você não precisa marcar horário.",
+        "who": "Você mesma",
+        "fix": "Presilhas na tela",
+        "wear": "Durante o dia, retirado à noite",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Cabelo na altura dos ombros ou mais longo, ocasiões especiais e o primeiro passo para mais comprimento",
+        "pros": [
+          "Colocado por você mesma, sempre que quiser",
+          "Preserva o seu próprio cabelo: nada é colado nem aquecido",
+          "O jeito mais fácil de experimentar mais comprimento"
+        ],
+        "consider": [
+          "Retire à noite: assim o cabelo e o couro cabeludo descansam durante a noite",
+          "Com cabelo muito fino, faça pausas de alguns dias de vez em quando"
+        ]
+      },
+      "thin": {
+        "name": "Tela extrafina",
+        "tagline": "Tão fina que se ajusta à sua cabeça.",
+        "how": "Muito cabelo em uma tela extrafina e flexível. Uma cabeleireira ou profissional de extensões a fixa em uma fileira de microanéis no seu próprio cabelo, geralmente com costura. A tela acompanha a curvatura da sua cabeça, e o seu próprio cabelo cai por cima e a cobre.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fileira de microanéis, geralmente costurada",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Cabelo fino a médio, inclusive cacheado",
+        "pros": [
+          "Quase não marca e acompanha o formato da sua cabeça",
+          "Muito volume com uma única fileira plana",
+          "Reutilizável na manutenção: seu investimento continua valendo"
+        ],
+        "consider": [
+          "Aplicada por uma profissional, para uma fixação segura e rente",
+          "Quando o seu cabelo cresce, a fileira é reposicionada"
+        ]
+      },
+      "genius": {
+        "name": "Genius Weft",
+        "tagline": "Uma costura plana, cortada sob medida para o formato da sua cabeça.",
+        "how": "Uma tela costurada à máquina, sem fios de retorno na costura e, por isso, especialmente plana. Ela pode ser cortada em qualquer ponto sem desfiar e é fixada em uma fileira de microanéis no seu próprio cabelo, geralmente com costura.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fileira de microanéis, geralmente costurada",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Cabelo fino a médio que deve ganhar bastante densidade",
+        "pros": [
+          "Costura plana sem fios de retorno, fica rente à cabeça",
+          "Cortada na medida exata da largura da sua cabeça",
+          "Reutilizável na manutenção: seu investimento continua valendo"
+        ],
+        "consider": [
+          "Aplicada por uma profissional, para uma fixação segura e rente",
+          "Quando o seu cabelo cresce, a fileira é reposicionada"
+        ]
+      },
+      "butterfly": {
+        "name": "Butterfly Weft",
+        "tagline": "A tela esconde a própria fixação.",
+        "how": "A tela é fixada em uma fileira de microanéis e posicionada de modo que o cabelo da própria tela cubra os anéis. O seu próprio cabelo cai por cima. Fileira por fileira, o volume se forma em toda a parte de trás da cabeça.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fileira de microanéis, coberta pela tela",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Muito comprimento e volume que dura",
+        "pros": [
+          "Os microanéis desaparecem sob o cabelo da tela",
+          "Fileiras largas dão volume a toda a parte de trás da cabeça",
+          "Reutilizável na manutenção: seu investimento continua valendo"
+        ],
+        "consider": [
+          "Aplicada por uma profissional, para uma fixação segura e rente",
+          "Quando o seu cabelo cresce, a fileira é reposicionada"
+        ]
+      },
+      "invisible": {
+        "name": "Invisible Tape",
+        "tagline": "A fita adesiva mais fina. Para mudar a risca e fazer penteados presos.",
+        "how": "Cabelo em uma fita adesiva especialmente fina e plana, implantado até a borda. Assim, a transição para a raiz fica especialmente discreta. A profissional aplica as fitas perto da raiz, em mechas finas do seu próprio cabelo.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fita adesiva fina e plana",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, com fita adesiva",
+        "best": "Cabelo fino e quem gosta de usar o cabelo preso",
+        "pros": [
+          "Fica rente e leve na cabeça",
+          "Mudar a risca, pentear para trás, prender",
+          "Reutilizável na manutenção com fitas adesivas novas"
+        ],
+        "consider": [
+          "Não lave o cabelo nas primeiras 48 horas, para que as fitas fiquem bem aderidas",
+          "Óleo e condicionador só no comprimento, não nas fitas"
+        ]
+      },
+      "tape": {
+        "name": "Tape-In",
+        "tagline": "O clássico consagrado entre os métodos fixos.",
+        "how": "Fitas adesivas mais largas com cabelo, aplicadas perto da raiz em mechas finas do seu próprio cabelo, muitas vezes em sanduíche, com duas fitas. Quando o seu cabelo cresce, as fitas são retiradas e recolocadas com fitas adesivas novas.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fita adesiva, muitas vezes em sanduíche",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, com fita adesiva",
+        "best": "Quem procura um método permanente e consagrado",
+        "pros": [
+          "Muito volume em faixas largas e planas",
+          "Aplicado sem calor",
+          "Reutilizável na manutenção com fitas adesivas novas"
+        ],
+        "consider": [
+          "Óleo e condicionador só no comprimento, não nas fitas"
+        ]
+      },
+      "keratin": {
+        "name": "Bondings de queratina",
+        "tagline": "Mecha por mecha. Para penteados em todas as direções.",
+        "how": "Mechas individuais com um pequeno ponto de queratina, que a profissional fixa com calor em mechas finas do seu próprio cabelo. Como cada mecha fica separada, o cabelo pode ser penteado livremente, inclusive preso.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Ponto de queratina em cada mecha",
+        "wear": "Permanente, cresce junto com o cabelo",
+        "heatGlue": "Com calor, ponto de queratina",
+        "best": "Penteados livres e cabelo preso",
+        "pros": [
+          "Pontos pequenos, aplicados mecha por mecha",
+          "Penteados livres: solto, em trança ou preso"
+        ],
+        "consider": [
+          "A aplicação com calor exige um horário mais longo com a profissional",
+          "Depois que crescem, as mechas são retiradas"
+        ]
+      }
+    },
+    "compare": {
+      "kicker": "Comparação",
+      "title": "Todas as técnicas *num só olhar*",
+      "lead": "As principais diferenças lado a lado. O que decide é o que mais importa para você.",
+      "technique": "Técnica",
+      "who": "Quem aplica",
+      "fix": "Fixação",
+      "heat": "Calor",
+      "glue": "Cola",
+      "daily": "Retirar à noite",
+      "reuse": "Reutilizável na manutenção",
+      "best": "Ideal para",
+      "yes": "Sim",
+      "no": "Não",
+      "self": "Você mesma",
+      "pro": "Profissional",
+      "newTape": "Sim, com fitas novas",
+      "always": "Repetidas vezes",
+      "regrow": "Nova aplicação",
+      "tape": "Fita adesiva",
+      "keratin": "Queratina"
+    },
+    "color": {
+      "kicker": "Cor",
+      "title": "O seu tom. *Mesmo que não esteja na loja.*",
+      "lead": "Toda técnica está disponível sob consulta em qualquer tom, comprimento e quantidade, do loiro platinado ao preto, do liso ao cacheado. O seu tom é definido pessoalmente a partir de uma foto do seu cabelo, e não por uma cartela de cores na tela.",
+      "whatsapp": "Enviar foto pelo WhatsApp",
+      "ask": "Solicitar a cor desejada",
+      "note": "Devido às diferentes configurações de tela, as cores podem variar um pouco. Por isso, cada tom é comparado antes com uma foto do seu cabelo."
+    },
+    "shop": {
+      "title": "Pronta *entrega*",
+      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar."
+    },
+    "faq": {
+      "title": "Perguntas que quase toda cliente faz",
+      "items": [
+        {
+          "q": "Qual técnica combina com cabelo fino?",
+          "a": "Com cabelo fino, o que importa é que a fixação continue plana e leve. Já se mostraram boas escolhas a tela extrafina, a Genius Weft e a Invisible Tape. Envie uma foto do seu cabelo e receba uma recomendação honesta sobre o que ele suporta bem."
+        },
+        {
+          "q": "Dá para perceber que estou usando extensões?",
+          "a": "A fixação fica sob uma camada do seu próprio cabelo, que cai por cima. O decisivo são o tom certo e a quantidade adequada, e ambos são definidos com você antes. Por ser cabelo de verdade, ele se movimenta como o seu e pode ser cuidado da mesma forma."
+        },
+        {
+          "q": "As extensões danificam o meu cabelo?",
+          "a": "Resposta honesta: depende da técnica e da aplicação. Os clip-ins você usa só durante o dia, sem cola e sem calor. As telas distribuem o peso por uma fileira inteira. O importante é ter uma profissional experiente, a quantidade certa para o seu cabelo e fazer a manutenção no tempo certo. É exatamente sobre isso que você recebe orientação antes."
+        },
+        {
+          "q": "Posso colocar as extensões sozinha?",
+          "a": "Os clip-ins, sim: você os coloca de manhã e os tira à noite. Todas as outras técnicas ficam fixas no próprio cabelo e são aplicadas por uma cabeleireira ou profissional de extensões."
+        },
+        {
+          "q": "Quem aplica telas, fitas e bondings?",
+          "a": "A sua cabeleireira ou uma profissional de extensões. Antes, a técnica, o tom e a quantidade são definidos com você, para que você vá ao horário marcado com exatamente o cabelo certo."
+        },
+        {
+          "q": "O meu tom está disponível?",
+          "a": "Se não estiver na loja: sob consulta. Toda técnica está disponível em qualquer tom, comprimento e quantidade. Envie uma foto do seu cabelo à luz do dia, sem flash."
+        },
+        {
+          "q": "De quantos pacotes eu preciso?",
+          "a": "Depende do seu cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido; o mais fácil é pelo WhatsApp, com uma foto."
+        },
+        {
+          "q": "Por que o cabelo humano custa mais do que o sintético?",
+          "a": "O cabelo humano pode ser lavado, secado com secador e modelado como o seu, e também tem o mesmo toque. Cada pacote é de cabelo humano fino do Vietnã, trabalhado no ateliê em Iserlohn e conferido pessoalmente antes do envio. Telas e fitas podem ser reutilizadas na manutenção."
+        },
+        {
+          "q": "Quando eu pago?",
+          "a": "Quando você quiser: logo após o pedido, por QR Code no app do seu banco, ou só depois da confirmação pessoal. Nada é debitado automaticamente."
+        },
+        {
+          "q": "E se as extensões não servirem?",
+          "a": "Você tem 14 dias de direito de arrependimento a partir do recebimento da mercadoria. Todo o resto está nas informações sobre o direito de arrependimento."
+        }
+      ]
+    },
+    "note": "Fotos de produtos editadas com IA, cores comparadas com fotos sem edição do ateliê. Vídeos: gravações reais do ateliê. Tape-In e bondings de queratina: sob consulta, representados por ilustração.",
+    "mega": {
+      "title": "Extensões",
+      "text": "Sete técnicas em cabelo humano fino, feitas à mão em Iserlohn. Encontre a sua em três perguntas.",
+      "finder": "Abrir o guia de técnicas",
+      "all": "Ver todas as extensões",
+      "toggle": "Mostrar técnicas",
+      "headline": "Sete técnicas. *Uma combina com você.*"
+    }
+  }
+}
