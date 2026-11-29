@@ -2497,5 +2497,82 @@
       "poster": "/assets/video/433-film-poster.jpg",
       "src": "/assets/video/433-film.mp4"
     }
+  },
+  {
+    "id": 434,
+    "slug": "double-drawn-echthaar-45-cm-hellblond-ohne-chemische-faerbung-434",
+    "name": "Double Drawn Echthaar 45 cm",
+    "subtitle": "Hellblond, ohne chemische Färbung",
+    "category": "extensions",
+    "priceCents": 11500,
+    "sold": false,
+    "length": "45",
+    "base": "",
+    "color": "Hellblond",
+    "texture": "Glatt",
+    "description": "Double Drawn Echthaar in Hellblond, 45 cm lang und glatt, ohne chemische Färbung. Das Haar kommt lose als Bündel und wird von einer Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
+    "specs": [
+      "Echthaar",
+      "Loses Echthaar am Bündel",
+      "Haarlänge 45 cm",
+      "Farbe: Hellblond",
+      "Ohne chemische Färbung",
+      "Struktur: Glatt",
+      "Double Drawn: kürzere Haare aussortiert, dadurch volle Spitzen",
+      "100 g je Packung"
+    ],
+    "image": "/assets/products/434-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": null,
+    "netWeightGrams": 100,
+    "priceUnit": "pack",
+    "weightGrams": 100,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/434-2.webp",
+    "headline": "Hellblond ohne chemische Färbung – voll bis in die Spitzen",
+    "story": "Hellblondes Echthaar, 45 cm lang und glatt, ohne chemische Färbung. Double Drawn heißt: Kürzere Haare wurden aussortiert, deshalb bleibt das Haar bis in die Spitzen voll, statt nach unten dünn auszulaufen. Es kommt lose als Bündel, oben zusammengebunden, und wird von Ihrer Friseurin oder Extension-Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
+    "benefits": [
+      "Ohne chemische Färbung → Das Haar trägt seinen eigenen hellblonden Ton.",
+      "Double Drawn → Die Längen bleiben bis in die Spitzen voll und dicht.",
+      "Lose am Bündel → Ihre Friseurin verarbeitet das Haar so, wie es zu Ihnen passt, zum Beispiel zu Keratin-Bondings oder zu einer Tresse."
+    ],
+    "howItWorks": "Loses Echthaar am Bündel wird nicht direkt getragen. Eine Friseurin oder Extension-Fachfrau teilt es in Strähnen und verarbeitet es weiter, zum Beispiel zu Keratin-Bondings oder zu einer Tresse. Oben ist das Bündel zusammengebunden, damit alle Haare in derselben Richtung liegen bleiben.",
+    "goodFor": "Für alle, die hellblondes Echthaar ohne chemische Färbung von ihrer Friseurin oder Extension-Fachfrau einarbeiten lassen möchten, und für Fachfrauen, die daraus selbst Strähnen oder Tressen fertigen. Die Farbe passt zu hellem, natürlichem Blond.",
+    "care": [
+      "Bis zur Verarbeitung im Bündel lassen und die Bindung oben nicht öffnen.",
+      "Nach der Verarbeitung gelten die Pflegehinweise der jeweiligen Methode; Ihre Friseurin erklärt sie Ihnen."
+    ],
+    "faq": [
+      {
+        "q": "Was bedeutet Double Drawn?",
+        "a": "Beim Sortieren werden kürzere Haare aus dem Bündel genommen. Dadurch sind die meisten Haare annähernd gleich lang, und die Spitzen bleiben fast so voll wie der obere Teil."
+      },
+      {
+        "q": "Kann ich das Haar direkt tragen?",
+        "a": "Nein. Das Haar kommt lose als Bündel. Eine Friseurin oder Extension-Fachfrau verarbeitet es weiter, zum Beispiel zu Keratin-Bondings oder zu einer Tresse."
+      },
+      {
+        "q": "Was heißt „ohne chemische Färbung“?",
+        "a": "Das Haar wurde nicht chemisch gefärbt. Sein heller Blondton ist sein eigener."
+      },
+      {
+        "q": "Passt die Farbe zu meinem Haar?",
+        "a": "Senden Sie vor dem Bestellen ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob der Ton passt."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/434-3.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#8b6b3d",
+      "#b19161",
+      "#d2c1ab"
+    ]
   }
 ]

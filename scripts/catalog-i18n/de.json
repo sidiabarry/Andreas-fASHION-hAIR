@@ -20,7 +20,8 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Extra dünnes Tressenband {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
-    "butterfly": "Butterfly Weft {len} cm"
+    "butterfly": "Butterfly Weft {len} cm",
+    "doubleDrawn": "Double Drawn Echthaar {len} cm"
   },
   "subtitles": {
     "premium": "Premium-Echthaar",
@@ -34,7 +35,8 @@
     "clipInCopperCurly4": "Kupferbraun, lockig, 4 Teile",
     "tapeLightWave": "Dunkelbraun, leicht gewellt",
     "butterflyStraight": "Naturdunkelbraun, glatt",
-    "butterflyOmbreStraight": "Blond-Ombré, glatt"
+    "butterflyOmbreStraight": "Blond-Ombré, glatt",
+    "doubleDrawnBlond": "Hellblond, ohne chemische Färbung"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blond mit Reflexen und dunklem Goldblond",
@@ -64,7 +66,8 @@
     "Goldblond Ombré": "Goldblond Ombré",
     "Kaffeebraun mit Kupfer-Ombré": "Kaffeebraun mit Kupfer-Ombré",
     "Hellblond Ombré mit dunklem Ansatz": "Hellblond Ombré mit dunklem Ansatz",
-    "Blond-Ombré": "Blond-Ombré"
+    "Blond-Ombré": "Blond-Ombré",
+    "Hellblond": "Hellblond"
   },
   "textures": {
     "Glatt": "Glatt",
@@ -106,7 +109,8 @@
     "butterfly": "Butterfly Weft aus Echthaar in {color}, {len} cm lang. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
     "clipIn4": "Clip-in-Extensions aus Echthaar in {color}, {len} cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen {grams} g.",
     "butterflyNet": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
-    "butterflyNetPlain": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Eine Packung enthält {grams} g."
+    "butterflyNetPlain": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Eine Packung enthält {grams} g.",
+    "doubleDrawn": "Double Drawn Echthaar in {color}, {len} cm lang und glatt, ohne chemische Färbung. Das Haar kommt lose als Bündel und wird von einer Fachfrau weiterverarbeitet. Eine Packung enthält {grams} g."
   },
   "specs": {
     "premium": "100 % Premium-Echthaar",
@@ -152,6 +156,9 @@
     "tapesSealed": "{n} Tapes, gemeinsam versiegelt in einer Packung",
     "vietnam": "100 % Echthaar aus Vietnam, besonders fein",
     "netBand": "Schmales, flaches Netzband mit feinen, offenen Maschen",
-    "taperedEnds": "Natürlich auslaufende Spitzen"
+    "taperedEnds": "Natürlich auslaufende Spitzen",
+    "bulkBundle": "Loses Echthaar am Bündel",
+    "noChemColor": "Ohne chemische Färbung",
+    "doubleDrawn": "Double Drawn: kürzere Haare aussortiert, dadurch volle Spitzen"
   }
 }

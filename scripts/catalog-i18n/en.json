@@ -22,7 +22,8 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Extra-thin weft band {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
-    "butterfly": "Butterfly Weft {len} cm"
+    "butterfly": "Butterfly Weft {len} cm",
+    "doubleDrawn": "Double Drawn human hair {len} cm"
   },
   "subtitles": {
     "premium": "Premium human hair",
@@ -36,7 +37,8 @@
     "clipInCopperCurly4": "Copper brown, curly, 4 pieces",
     "tapeLightWave": "Dark brown, slightly wavy",
     "butterflyStraight": "Natural dark brown, straight",
-    "butterflyOmbreStraight": "Blonde ombré, straight"
+    "butterflyOmbreStraight": "Blonde ombré, straight",
+    "doubleDrawnBlond": "Light blonde, not chemically coloured"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blonde with highlights and dark golden blonde",
@@ -66,7 +68,8 @@
     "Goldblond Ombré": "Golden blonde ombré",
     "Kaffeebraun mit Kupfer-Ombré": "Coffee brown with copper ombré",
     "Hellblond Ombré mit dunklem Ansatz": "Light blonde ombré with dark root",
-    "Blond-Ombré": "Blonde ombré"
+    "Blond-Ombré": "Blonde ombré",
+    "Hellblond": "Light blonde"
   },
   "textures": {
     "Glatt": "Straight",
@@ -108,7 +111,8 @@
     "butterfly": "Butterfly Weft in human hair in {color}, {len} cm long. The weft is {width} cm wide per row. One pack contains {grams} g.",
     "clipIn4": "Clip-in extensions in human hair in {color}, {len} cm long. The set consists of four wefts with clips and weighs {grams} g in total.",
     "butterflyNet": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. The ends taper naturally. The weft is {width} cm wide per row. One pack contains {grams} g.",
-    "butterflyNetPlain": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. One pack contains {grams} g."
+    "butterflyNetPlain": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. One pack contains {grams} g.",
+    "doubleDrawn": "Double Drawn human hair in {color}, {len} cm long and straight, not chemically coloured. The hair comes loose as a bundle and is processed further by a specialist. One pack contains {grams} g."
   },
   "specs": {
     "premium": "100 % premium human hair",
@@ -154,6 +158,9 @@
     "tapesSealed": "{n} tapes, sealed together in one pack",
     "vietnam": "100 % Vietnamese human hair, extra fine",
     "netBand": "Narrow, flat mesh band with fine, open meshes",
-    "taperedEnds": "Naturally tapered ends"
+    "taperedEnds": "Naturally tapered ends",
+    "bulkBundle": "Loose human hair in a bundle",
+    "noChemColor": "Not chemically coloured",
+    "doubleDrawn": "Double drawn: shorter hairs sorted out, for full ends"
   }
 }

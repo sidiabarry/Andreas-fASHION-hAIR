@@ -22,7 +22,8 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Tela extrafina {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
-    "butterfly": "Butterfly Weft {len} cm"
+    "butterfly": "Butterfly Weft {len} cm",
+    "doubleDrawn": "Cabelo humano Double Drawn {len} cm"
   },
   "subtitles": {
     "premium": "Cabelo humano premium",
@@ -36,7 +37,8 @@
     "clipInCopperCurly4": "Castanho acobreado, cacheado, 4 peças",
     "tapeLightWave": "Castanho-escuro, levemente ondulado",
     "butterflyStraight": "Castanho-escuro natural, liso",
-    "butterflyOmbreStraight": "Loiro ombré, liso"
+    "butterflyOmbreStraight": "Loiro ombré, liso",
+    "doubleDrawnBlond": "Loiro-claro, sem coloração química"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Loiro com reflexos e loiro dourado escuro",
@@ -66,7 +68,8 @@
     "Goldblond Ombré": "Loiro dourado ombré",
     "Kaffeebraun mit Kupfer-Ombré": "Castanho café com ombré acobreado",
     "Hellblond Ombré mit dunklem Ansatz": "Loiro-claro ombré com raiz escura",
-    "Blond-Ombré": "Loiro ombré"
+    "Blond-Ombré": "Loiro ombré",
+    "Hellblond": "Loiro-claro"
   },
   "textures": {
     "Glatt": "Liso",
@@ -108,7 +111,8 @@
     "butterfly": "Butterfly Weft de cabelo humano {color}, com {len} cm de comprimento. A largura da tela é de {width} cm por fileira. Cada pacote contém {grams} g.",
     "clipIn4": "Extensões clip-in de cabelo humano {color}, com {len} cm de comprimento. O kit é composto por quatro telas com presilhas e pesa {grams} g no total.",
     "butterflyNet": "Butterfly Weft de cabelo humano {color}, com {len} cm de comprimento e liso, em uma faixa de rede estreita e plana, de malha fina e aberta. As pontas afinam naturalmente. A largura da tela é de {width} cm por fileira. Cada pacote contém {grams} g.",
-    "butterflyNetPlain": "Butterfly Weft de cabelo humano {color}, com {len} cm de comprimento e liso, em uma faixa de rede estreita e plana, de malha fina e aberta. Cada pacote contém {grams} g."
+    "butterflyNetPlain": "Butterfly Weft de cabelo humano {color}, com {len} cm de comprimento e liso, em uma faixa de rede estreita e plana, de malha fina e aberta. Cada pacote contém {grams} g.",
+    "doubleDrawn": "Cabelo humano Double Drawn {color}, com {len} cm de comprimento e liso, sem coloração química. O cabelo vem solto, em um feixe, e é processado depois por uma especialista. Cada pacote contém {grams} g."
   },
   "specs": {
     "premium": "100 % cabelo humano premium",
@@ -154,6 +158,9 @@
     "tapesSealed": "{n} fitas, seladas juntas em um único pacote",
     "vietnam": "100 % cabelo humano do Vietnã, especialmente fino",
     "netBand": "Faixa de rede estreita e plana, de malha fina e aberta",
-    "taperedEnds": "Pontas que afinam naturalmente"
+    "taperedEnds": "Pontas que afinam naturalmente",
+    "bulkBundle": "Cabelo humano solto em feixe",
+    "noChemColor": "Sem coloração química",
+    "doubleDrawn": "Double Drawn: fios mais curtos retirados, para pontas cheias"
   }
 }

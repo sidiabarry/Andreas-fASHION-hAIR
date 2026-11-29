@@ -22,7 +22,8 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Cortina extrafina {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
-    "butterfly": "Butterfly Weft {len} cm"
+    "butterfly": "Butterfly Weft {len} cm",
+    "doubleDrawn": "Cabello natural Double Drawn {len} cm"
   },
   "subtitles": {
     "premium": "Cabello natural premium",
@@ -36,7 +37,8 @@
     "clipInCopperCurly4": "Castaño cobrizo, rizado, 4 piezas",
     "tapeLightWave": "Castaño oscuro, ligeramente ondulado",
     "butterflyStraight": "Castaño oscuro natural, liso",
-    "butterflyOmbreStraight": "Rubio ombré, liso"
+    "butterflyOmbreStraight": "Rubio ombré, liso",
+    "doubleDrawnBlond": "Rubio claro, sin coloración química"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Rubio con reflejos y rubio dorado oscuro",
@@ -66,7 +68,8 @@
     "Goldblond Ombré": "Rubio dorado ombré",
     "Kaffeebraun mit Kupfer-Ombré": "Castaño café con ombré cobrizo",
     "Hellblond Ombré mit dunklem Ansatz": "Rubio claro ombré con raíz oscura",
-    "Blond-Ombré": "Rubio ombré"
+    "Blond-Ombré": "Rubio ombré",
+    "Hellblond": "Rubio claro"
   },
   "textures": {
     "Glatt": "Liso",
@@ -108,7 +111,8 @@
     "butterfly": "Butterfly Weft de cabello natural en {color}, {len} cm de largo. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g.",
     "clipIn4": "Extensiones clip-in de cabello natural en {color}, {len} cm de largo. El set consta de cuatro cortinas con clips y pesa {grams} g en total.",
     "butterflyNet": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Las puntas se afinan de forma natural. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g.",
-    "butterflyNetPlain": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Un paquete contiene {grams} g."
+    "butterflyNetPlain": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Un paquete contiene {grams} g.",
+    "doubleDrawn": "Cabello natural Double Drawn en {color}, {len} cm de largo y liso, sin coloración química. El cabello viene suelto en un manojo y una profesional lo procesa después. Un paquete contiene {grams} g."
   },
   "specs": {
     "premium": "100 % cabello natural premium",
@@ -154,6 +158,9 @@
     "tapesSealed": "{n} cintas, selladas juntas en un solo paquete",
     "vietnam": "100 % cabello natural de Vietnam, extrafino",
     "netBand": "Banda de red estrecha y plana, de malla fina y abierta",
-    "taperedEnds": "Puntas que se afinan de forma natural"
+    "taperedEnds": "Puntas que se afinan de forma natural",
+    "bulkBundle": "Cabello natural suelto en manojo",
+    "noChemColor": "Sin coloración química",
+    "doubleDrawn": "Double Drawn: se retiran los cabellos más cortos, para unas puntas llenas"
   }
 }
