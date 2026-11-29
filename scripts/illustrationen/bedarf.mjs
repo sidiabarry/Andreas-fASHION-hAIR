@@ -435,8 +435,21 @@ const SIR = {
   },
 };
 
+/** Abschluss der Rückenlinie: vier kurze Schraffurstriche innen an der Linie (45°, nach rechts fallend, Abstand ≈ 2.7) */
+function closing(line) {
+  const c = dense(line, 0.5);
+  const s = [0];
+  for (let i = 1; i < c.length; i++) s.push(s[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));
+  const total = s[s.length - 1];
+  return [0, 1, 2, 3].map((k) => {
+    const i = s.findIndex((v) => v >= total - 26 + k * 2.75);
+    const [x, y] = c[i];
+    return pen([[x + 2.5, y + 0.5], [x + 5.5, y + 3.5], [x + 8.5, y + 6.5]], 0.55, 0.15, 0.3);
+  });
+}
+
 /** Kopf: Profil in Tusche, Gesichtsseite kräftig (Schattenseite), Brauenbogen, Lid, Ohr, Hals, Abschluss der Büste */
-function face(F, { heavy = 2.6, ear = true, backFrom = 0, browFrom = 0, man = false } = {}) {
+function face(F, { heavy = 2.6, ear = true, back = null, browFrom = 0, man = false } = {}) {
   const out = [];
   out.push(pen(F.brow.filter(([, y]) => y >= browFrom), heavy, 0.1, 0.22));
   out.push(pen(F.lips, heavy * 0.86, 0.15, 0.3));
@@ -446,8 +459,9 @@ function face(F, { heavy = 2.6, ear = true, backFrom = 0, browFrom = 0, man = fa
   out.push(pen(F.lid, 1.1, 0.2, 0.3));
   out.push(pen(F.jaw, man ? 1.9 : 1.6, 0.25, 0.3));
   out.push(pen(F.neckFront, man ? 2.6 : 2.4, 0.08, 0.3));
-  const back = F.neckBack.filter(([, y]) => y >= backFrom);
-  if (back.length > 1) out.push(pen(back, 1.8, 0.1, 0.3));
+  // Rücken: beim Herrn der ganze Nacken; bei der Dame setzt die Linie unter den Haarspitzen an und läuft zur Schulter aus
+  out.push(pen(back ?? F.neckBack, 1.8, 0.1, 0.3));
+  if (back) out.push(...closing(back));
   if (ear) {
     out.push(pen(F.ear.helix, 1.1, 0.1, 0.25));
     out.push(pen(F.ear.inner, 0.95, 0.2, 0.3));
@@ -468,8 +482,21 @@ function face(F, { heavy = 2.6, ear = true, backFrom = 0, browFrom = 0, man = fa
   return out.join("");
 }
 
-/** Gepunktete Tuschelinie (Punkte Radius 0.8, Abstand 3.2) */
-const dots = (pts) => `<path d="${smooth(pts)}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 3.2"/>`;
+/** Gepunktete Tuschelinie (Punkte Radius 0.8, Abstand 3.2); Punkte, die unter dem Stück lägen, entfallen (`keep`) */
+function dots(pts, keep = () => true) {
+  const c = dense(pts, 0.4);
+  const out = [c[0]];
+  let acc = 0;
+  for (let i = 1; i < c.length; i++) {
+    acc += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+    if (acc >= 3.2) {
+      out.push(c[i]);
+      acc = 0;
+    }
+  }
+  const d = out.filter(keep).map(([x, y]) => `M${nums([num(x), num(y)])}h0`).join("");
+  return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
+}
 
 /** Hinweislinie in Gold von der Mitte des Stücks zum rechten Rand, Endpunkt bei x = 322 */
 function leader(from, toY) {
@@ -510,52 +537,97 @@ function family(guides) {
   };
 }
 
-/** Welle in den Längen: seitlicher Schwung, der erst unterhalb von `from` (Anteil der Länge) einsetzt */
-const wave = (pts, amp, phase, from = 0.4, turns = 1.4) =>
-  pts.map(([x, y], i) => {
-    const t = i / (pts.length - 1);
-    return [x + amp * smoothstep(from, from + 0.25, t) * Math.sin(phase + t * Math.PI * 2 * turns), y];
-  });
+/** Teil einer Strähne bis zum Anteil `f` ihrer Länge */
+function upto(pts, f) {
+  const c = dense(pts, 1.2);
+  const s = [0];
+  for (let i = 1; i < c.length; i++) s.push(s[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));
+  const end = f * s[s.length - 1];
+  return simplify(c.filter((_, i) => s[i] <= end), 0.15);
+}
 
-/** Längstes zusammenhängendes Stück einer Strähne, dessen Punkte `ok` erfüllen */
-function clip(pts, ok) {
-  const c = dense(pts, 1.4);
-  let best = [];
+/**
+ * Längen ordnen: Alle Strähnen einer Zeichnung bekommen dieselbe Verformung, damit sie nebeneinander fließen und
+ * sich nie kreuzen. (1) Locken: Zur Spitze hin läuft jede Strähne auf die Mittellinie ihrer Locke zu (Gewicht < 1,
+ * die Reihenfolge bleibt erhalten); außen kürzer, in der Mitte am längsten, so endet jede Locke in einer Spitze.
+ * (2) Ein ruhiger Schwung nach hinten, abhängig nur von der Höhe, also für alle Strähnen gleich.
+ * Gibt zu u die Punkte und den Anteil der Länge zurück, bei dem die Strähne endet.
+ */
+function locks(fam, centers, { bow = 3, from = 170, to = 300, pull = 0.45, taper = 0.18 } = {}) {
+  const spread = centers.map((c, i) => Math.min(c - (centers[i - 1] ?? c - 1.2), (centers[i + 1] ?? c + 1.2) - c) / 2);
+  const shift = ([x, y]) => [x - bow * Math.sin(Math.PI * smoothstep(from, to, y)), y];
+  const strand = (u) => {
+    const k = centers.reduce((best, c, i) => (Math.abs(c - u) < Math.abs(centers[best] - u) ? i : best), 0);
+    const own = fam(u);
+    const core = fam(centers[k]);
+    const pts = own.map((p, i) => {
+      const w = pull * smoothstep(0.5, 1, i / (own.length - 1));
+      return shift([lerp(p[0], core[i][0], w), lerp(p[1], core[i][1], w)]);
+    });
+    return { len: 1 - taper * Math.min(1, Math.abs(u - centers[k]) / spread[k]) ** 1.3, pts };
+  };
+  // Konturen (Außenkante, Kante hinter dem Ohr) schwingen mit, laufen aber nicht in eine Locke
+  strand.edge = (u) => ({ len: 1, pts: fam(u).map(shift) });
+  return strand;
+}
+
+/** Lichtlücke auf der Kuppel (links oben) */
+const lit = ([x, y]) => {
+  const dx = (x - C[0]) / (SK.rx + 6);
+  const dy = (C[1] - y) / (SK.ry + 6);
+  const r = Math.hypot(dx, dy);
+  const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+  return ang > 116 && ang < 146 && r > 0.62 && r < 0.86;
+};
+
+/**
+ * Strich in Läufe teilen: gezeichnet wird nur, wo `keep` gilt und keine Lichtlücke ist; jeder Lauf schwillt an und
+ * läuft spitz aus. Der Lauf oberhalb der Lichtlücke wird feiner.
+ */
+function runs(pts, keep, max, a = 0.08, b = 0.26) {
+  if (!pts || pts.length < 2) return "";
+  const parts = [];
   let run = [];
-  for (const p of c) {
-    if (ok(p)) run.push(p);
+  let litBreak = false;
+  for (const p of dense(pts, 1.2)) {
+    if (keep(p) && !lit(p)) run.push(p);
     else {
-      if (run.length > best.length) best = run;
+      if (run.length > 6) parts.push({ litBreak: lit(p), run });
       run = [];
+      litBreak ||= lit(p);
     }
   }
-  if (run.length > best.length) best = run;
-  return best.length > 4 ? simplify(best, 0.15) : null;
+  if (run.length > 6) parts.push({ litBreak: false, run });
+  return parts.map((r, i) => pen(simplify(r.run, 0.2), i === 0 && r.litBreak && parts.length > 1 ? max * 0.7 : max, a, b)).join("");
 }
-const draw = (pts, max, a, b) => (pts && pts.length > 1 ? pen(pts, max, a, b) : "");
 
-/** Lichtlücke auf der Kuppel (links oben): Strähne dort unterbrechen, der obere Rest wird feiner */
-function sheen(pts, max, a = 0.08, b = 0.26) {
-  if (!pts) return "";
-  const c = dense(pts, 1.2);
-  const inGap = ([x, y]) => {
-    const dx = (x - C[0]) / (SK.rx + 6);
-    const dy = (C[1] - y) / (SK.ry + 6);
-    const r = Math.hypot(dx, dy);
-    const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
-    return ang > 116 && ang < 146 && r > 0.62 && r < 0.86;
-  };
-  const runs = [];
-  let run = [];
-  for (const p of c) {
-    if (inGap(p)) {
-      if (run.length) runs.push(run);
-      run = [];
-    } else run.push(p);
+/**
+ * Aussparen: Abstandsprüfung zu Strichen, die obenauf liegen (Gold über Tusche, Ohr vor dem Haar).
+ * lines: [{ pts, r }], r höchstens 4. Gibt eine Prüfung zurück, die für freie Punkte wahr ist.
+ */
+function clear(lines) {
+  const cell = 4;
+  const grid = new Map();
+  for (const { pts, r } of lines) {
+    for (const p of dense(pts, 0.8)) {
+      const key = `${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)}`;
+      if (!grid.has(key)) grid.set(key, []);
+      grid.get(key).push([p[0], p[1], r]);
+    }
   }
-  if (run.length) runs.push(run);
-  const keep = runs.filter((r) => r.length > 6);
-  return keep.map((r, i) => pen(simplify(r, 0.2), keep.length > 1 && i === 0 ? max * 0.7 : max, a, b)).join("");
+  return ([x, y]) => {
+    const cx = Math.floor(x / cell);
+    const cy = Math.floor(y / cell);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [gx, gy, r] of grid.get(`${cx + i},${cy + j}`) ?? []) if (Math.hypot(x - gx, y - gy) < r) return false;
+    return true;
+  };
+}
+
+/** Das Ohr liegt vor dem Haar: Haar innerhalb der Ohrmuschel und dicht an ihrem Rand wird ausgespart */
+function earClear(F) {
+  const shell = [...F.ear.helix, [162.5, 194], [163, 152]];
+  const rim = clear([{ pts: F.ear.helix, r: 2.4 }]);
+  return (p) => !inside(p, shell) && rim(p);
 }
 
 /** Kurve als Funktion y(x) (für Basisränder) */
@@ -600,106 +672,103 @@ function longGuides(tip = 294, vol = 6) {
 
 /* ---------- Die vier Zeichnungen ---------- */
 
+/** Anfang einer Strähne, solange `ok` gilt */
+function prefix(pts, ok) {
+  const c = dense(pts, 1.2);
+  const i = c.findIndex((p) => !ok(p));
+  return simplify(i < 0 ? c : c.slice(0, i), 0.15);
+}
+/** Ende einer Strähne ab dem ersten Punkt, für den `ok` gilt */
+function suffix(pts, ok) {
+  const c = dense(pts, 1.2);
+  const i = c.findIndex(ok);
+  return i < 0 ? null : simplify(c.slice(i), 0.15);
+}
+const tipOf = ({ len, pts }) => upto(pts, len);
+
 /** Dame mit Topper: eigenes Haar schulterlang hinter dem Ohr, das Stück vom vorderen Oberkopf bis zum Wirbel */
 function topper(rand) {
   const ink = [];
   const gold = [];
-  const fam = family(longGuides());
+  const hair = locks(family(longGuides(300)), [0.45, 1.5, 2.55, 3.55], { taper: 0.12, to: 306 });
   const rimPts = [ell(44, -2), [190, 84], [165, 91], [138, 90], [116, 82], ell(132, -3)];
   const rimY = curveY(rimPts);
   const underPiece = ([x, y]) => x > 101 && x < 206 && y < (rimY(x) ?? -1);
+  const ear = earClear(LADY);
+
+  // Das Stück (Gold) liegt obenauf: Kontur über den Scheitel, 13 Strähnen fallen in die Längen bis Kinnhöhe
+  const lines = [{ max: 1.9, pts: [ell(48, 8.5), ell(68, 9.5), ell(90, 9.5), ell(110, 9), ell(127, 8)] }];
+  const pieceU = Array.from({ length: 13 }, (_, j) => lerp(1.32, 3.25, (j + 0.5) / 13));
+  const endY = pieceU.map(() => 238 + rand() * 12);
+  pieceU.forEach((u, j) => lines.push({ max: 1.25 + rand() * 0.6, pts: prefix(hair(u).pts, ([, y]) => y < endY[j]) }));
+  for (const l of lines) gold.push(pen(l.pts, l.max, 0.06, 0.28));
+  const free = clear(lines.map((l) => ({ pts: l.pts, r: l.max / 2 + 1.4 })));
+  const near = clear(lines.map((l) => ({ pts: l.pts, r: l.max / 2 + 0.85 })));
 
   // Konturen des eigenen Haars: Stirnansatz, Hinterkopf (Licht), hinter dem Ohr (Schatten)
-  ink.push(pen([[217.4, 87], [215, 77], [209.5, 68], [202, 61.5]], 2, 0.1, 0.3));
-  ink.push(pen([ell(126, 7), ell(144, 6.5), ell(158, 6), [70, 106], [68, 128], [67, 152], [68, 177], [70, 203], [73, 229], [78, 254], [84, 274], [92, 292]], 1.8, 0.06, 0.25));
-  ink.push(pen([[166, 139], [152, 141], [141, 150], [134, 168], [132.6, 196], [133.6, 228], [137, 258], [141, 282], [144, 294]], 2.4, 0.1, 0.25));
+  ink.push(runs([[217.4, 87], [215, 77], [209.5, 68], [202, 61.5]], free, 2, 0.1, 0.3));
+  ink.push(runs([ell(126, 7), ell(144, 6.5), ...hair.edge(4).pts], free, 1.8, 0.06, 0.25));
+  ink.push(runs(suffix(hair.edge(0).pts, ([, y]) => y > 152), ear, 2.4, 0.1, 0.25));
 
-  // eigene Strähnen (17): beginnen vor dem Stück oder unter seinem Rand, fallen hinter dem Ohr bis zur Schulter
-  const own = 17;
-  for (let i = 0; i < own; i++) {
-    const u = (4 * (i + 0.15 + rand() * 0.7)) / own;
-    const pts = wave(fam(u), 2 + rand() * 2.5, rand() * 6);
-    const part = clip(pts, (p) => !underPiece(p));
-    ink.push(sheen(part, 0.95 + 0.45 * (u / 4) + rand() * 0.1));
-  }
-  // drei bis vier feine eigene Linien auf dem Oberkopf, unter dem Stück
-  for (const u of [1.7, 2.25, 2.8, 3.2]) {
-    const part = clip(fam(u + (rand() - 0.5) * 0.1), underPiece);
-    ink.push(draw(part, 0.9, 0.12, 0.3));
+  // eigene Strähnen (17): vor dem Stück und dahinter ganz; unter dem Stück verdeckt, sie treten erst unter seinen
+  // Spitzen hervor und fallen bis zur Schulter (das Stück liegt obenauf, darunter wird ausgespart)
+  const front = [0.2, 0.5, 0.8, 1.1];
+  const behind = [3.35, 3.5, 3.65, 3.8];
+  for (const u of [...front, ...behind]) ink.push(runs(tipOf(hair(u)), (p) => !underPiece(p) && free(p) && ear(p), 0.95 + 0.45 * (u / 4) + rand() * 0.1));
+  for (let i = 0; i < 9; i++) {
+    const u = lerp(pieceU[0], pieceU[12], (i + 0.5) / 9);
+    const j = Math.min(11, pieceU.findIndex((v) => v > u) - 1);
+    const emerge = Math.min(endY[j], endY[j + 1]) - 16;
+    ink.push(runs(tipOf(hair(u)), (p) => p[1] > emerge && near(p), 0.95 + 0.4 * (u / 4) + rand() * 0.08));
   }
 
-  // Das Stück (Gold): Kontur über den Scheitel, 13 Strähnen fallen in die Längen bis Kinnhöhe
-  gold.push(pen([ell(48, 8.5), ell(68, 9.5), ell(90, 9.5), ell(110, 9), ell(127, 8)], 1.9, 0.06, 0.22));
-  const count = 13;
-  for (let i = 0; i < count; i++) {
-    const u = lerp(1.32, 3.25, (i + 0.25 + rand() * 0.5) / count);
-    const endY = 236 + rand() * 16;
-    const pts = wave(fam(u), 2 + rand() * 2, rand() * 6);
-    gold.push(draw(clip(pts, ([, y]) => y < endY), 1.25 + rand() * 0.6, 0.06, 0.28));
-  }
-  const rim = dots(rimPts);
-  return svg(`${group(INK, [face(LADY, { backFrom: 290 })])}${group(INK, ink)}${rim}${group(GOLD, gold)}${leader([158, 69], 54)}`);
+  const rim = dots(rimPts, free);
+  const bust = face(LADY, { back: [[100, 297], [89, 303], [77, 310.4], [65, 318.6], [55, 326.6], [49, 332]] });
+  return svg(`${group(INK, [bust])}${group(INK, ink)}${rim}${group(GOLD, gold)}${leader([158, 69], 54)}`);
 }
 
 /** Dame mit Perücke: kein eigenes Haar sichtbar, das Stück deckt den ganzen Kopf bis über die Schulter */
 function peruecken(rand) {
   const gold = [];
+  const squeeze = (pts) => pts.map(([x, y]) => [x, y > 232 ? 232 + (y - 232) * 0.87 : y]);
   const guides = [
     [[190, 128], [176, 134], [160, 138], [146, 146], [137, 162], [134, 190], [136, 225], [142, 260], [150, 292], [160, 318], [167, 332]],
     [[219, 84], [204, 88], [184, 98], [164, 110], [146, 124], [132, 144], [124, 175], [122, 210], [126, 250], [134, 285], [142, 312], [148, 330]],
     [ell(64, 10), [166, 51], [142, 60], [120, 80], [104, 108], [96, 144], [94, 185], [96, 225], [100, 262], [106, 296], [112, 324]],
     [ell(112, 11), [100, 53], [84, 71], [72, 98], [66, 130], [64, 165], [65, 205], [68, 245], [74, 282], [82, 310], [90, 330]],
     [ell(158, 11), [64, 106], [60, 128], [58, 155], [58, 185], [60, 220], [63, 255], [68, 288], [76, 314], [84, 332]],
-  ];
-  const fam = family(guides);
-  // hintere Außenkontur der Frisur in Gold 2.2, vorn hinter dem Ohr kräftig
-  gold.push(pen([[217, 85], [215, 72], [207, 60], ell(64, 11), ell(90, 12), ell(112, 12), ell(135, 12), ell(158, 11.5), [64, 106], [60, 128], [58, 155], [58, 185], [60, 220], [63, 255], [68, 288], [76, 314], [84, 332]], 2.2, 0.05, 0.22));
-  gold.push(pen([[168, 138], [152, 141], [141, 152], [135.5, 172], [134.6, 200], [136.6, 232], [142.6, 264], [150.6, 294], [159, 318], [165, 331]], 2.2, 0.1, 0.25));
-  // 25 Strähnen in fünf Gruppen: jede Gruppe läuft zur Spitze hin zu einer Locke zusammen und schwingt gemeinsam
-  const groups = [
-    { c: 0.4, k: 5 },
-    { c: 1.2, k: 5 },
-    { c: 2.0, k: 5 },
-    { c: 2.85, k: 5 },
-    { c: 3.65, k: 5 },
-  ];
-  for (const g of groups) {
-    const phase = rand() * 6;
-    const amp = 2.5 + rand() * 2;
-    const core = wave(fam(g.c), amp, phase, 0.38);
-    for (let j = 0; j < g.k; j++) {
-      const u = clamp(g.c + ((j - (g.k - 1) / 2) / g.k) * 0.78 + (rand() - 0.5) * 0.06, 0, 4);
-      const own = wave(fam(u), amp, phase + (rand() - 0.5) * 0.6, 0.38);
-      const pts = own.map((p, i) => {
-        const t = i / (own.length - 1);
-        const w = 0.5 * smoothstep(0.55, 1, t);
-        return [lerp(p[0], core[i][0], w), lerp(p[1], core[i][1], w) - (rand() * 6 + 2) * smoothstep(0.9, 1, t)];
-      });
-      gold.push(sheen(pts, 1.25 + rand() * 0.55 + (u > 2.5 ? 0.1 : 0), 0.06, 0.26));
+  ].map(squeeze);
+  const centers = [0.4, 1.2, 2.0, 2.85, 3.65];
+  const hair = locks(family(guides), centers, { bow: 3.5, to: 320 });
+  const ear = earClear(LADY);
+  // hintere Außenkontur der Frisur in Gold 2.2 (folgt der äußersten Strähne), vorn hinter dem Ohr ebenso
+  gold.push(runs([[217, 85], [215, 72], [207, 60], ell(64, 11), ell(90, 12), ell(112, 12), ell(135, 12), ...hair.edge(4).pts], () => true, 2.2, 0.05, 0.22));
+  gold.push(runs(suffix(hair.edge(0).pts, ([, y]) => y > 152), ear, 2.2, 0.1, 0.25));
+  // 25 Strähnen in fünf Locken, nebeneinander, jede Locke endet in einer Spitze
+  const lines = [];
+  for (const c of centers) {
+    for (let j = 0; j < 5; j++) {
+      const u = c + (j - 2) * 0.16;
+      const pts = tipOf(hair(u));
+      lines.push({ pts, r: 2.2 });
+      gold.push(runs(pts, ear, 1.25 + rand() * 0.55 + (u > 2.5 ? 0.1 : 0), 0.06, 0.26));
     }
   }
-  const hairline = dots([[218.6, 87], [212, 98], [205, 108], [198, 118], [191.5, 127]]);
-  const nape = dots([[146, 200], [137, 208], [128, 214], [120, 219]]);
-  return svg(`${group(INK, [face(LADY, { backFrom: 310 })])}${hairline}${nape}${group(GOLD, gold)}${leader([172, 64], 54)}`);
+  const free = clear(lines);
+  const hairline = dots([[218.6, 87], [212, 98], [205, 108], [198, 118], [191.5, 127]], free);
+  const nape = dots([[146, 200], [137, 208], [128, 214], [120, 219]], free);
+  const bust = face(LADY, { back: [[77, 305.6], [68, 312], [58, 319.4], [49, 326.4], [42, 332]] });
+  return svg(`${group(INK, [bust])}${hairline}${nape}${group(GOLD, gold)}${leader([172, 64], 54)}`);
 }
 
 /** Dame mit Pony: eigenes Haar lang nach hinten, das Stück als Pony vom kleinen Basisoval bis zur Braue */
 function pony(rand) {
   const ink = [];
   const gold = [];
-  const fam = family(longGuides(318, 7));
+  const hair = locks(family(longGuides(306, 7)), [0.45, 1.5, 2.55, 3.55], { to: 312 });
+  const ear = earClear(LADY);
   // wo der Pony vor Stirn und Schläfe hängt, ist eigenes Haar verdeckt
   const fringeZone = ([x, y]) => (x > 203 && y > 70 && y < 140) || (x > 190 && y > 96 && y < 168);
-  // eigene Konturen: Oberkopf und Hinterkopf (Licht), hinter dem Ohr (Schatten)
-  ink.push(pen([[190, 53], ell(78, 7.5), ell(96, 7.5), ell(118, 7), ell(140, 7), ell(158, 7), [70, 106], [68, 128], [67, 152], [68, 177], [70, 203], [73, 229], [78, 260], [86, 290], [96, 312], [104, 318]], 1.8, 0.05, 0.25));
-  ink.push(pen([[182, 130], [164, 137], [148, 144], [138, 157], [133.6, 182], [133.4, 214], [136.4, 252], [141, 285], [146, 304], [150, 317]], 2.4, 0.1, 0.25));
-  // 19 eigene Strähnen
-  const own = 19;
-  for (let i = 0; i < own; i++) {
-    const u = lerp(0.35, 4, (i + 0.15 + rand() * 0.7) / own);
-    const pts = wave(fam(u), 2 + rand() * 3, rand() * 6, 0.45);
-    ink.push(sheen(clip(pts, (p) => !fringeZone(p)), 0.95 + 0.45 * (u / 4) + rand() * 0.1));
-  }
   // Das Stück: Pony vom Basisoval nach vorn bis Brauenhöhe, seitlich als Vorhang bis zum Wangenknochen
   const fringe = family([
     [[200, 57], [215, 63], [227, 75], [233.6, 91], [236, 107], [235, 120], [231, 130]],
@@ -707,17 +776,26 @@ function pony(rand) {
     [[192, 65], [203, 74], [212, 89], [216.4, 106], [217.4, 121], [216, 135], [212.6, 149]],
     [[187, 69], [197, 80], [205, 97], [208.6, 116], [209.4, 134], [208, 151], [204.6, 165]],
   ]);
-  gold.push(pen([[197, 55.6], [214, 61.4], [228, 74], [236, 91], [238.6, 108], [237.4, 121], [233.4, 131]], 2, 0.06, 0.22));
-  const main = 10;
-  for (let i = 0; i < main; i++) {
-    const u = lerp(0.05, 3, (i + 0.2 + rand() * 0.6) / main);
-    const lift = rand() * 5;
-    const pts = wave(fringe(u), 0.8 + rand(), rand() * 6, 0.3, 0.8).map(([x, y], k, all) => [x, y - lift * smoothstep(0.6, 1, k / (all.length - 1))]);
-    gold.push(pen(pts, 1.4 + rand() * 0.45, 0.07, 0.3));
+  const lines = [{ max: 2, pts: [[197, 55.6], [214, 61.4], [228, 74], [236, 91], [238.6, 108], [237.4, 121], [233.4, 131]] }];
+  const mainU = Array.from({ length: 10 }, (_, i) => lerp(0.05, 3, (i + 0.5) / 10));
+  for (const u of mainU) lines.push({ max: 1.4 + rand() * 0.45, pts: upto(fringe(u), 0.93 + rand() * 0.07) });
+  // drei feine Linien genau zwischen den Hauptsträhnen
+  for (const i of [1, 4, 7]) lines.push({ max: 1.2, pts: fringe((mainU[i] + mainU[i + 1]) / 2).slice(3, -3) });
+  for (const l of lines) gold.push(pen(l.pts, l.max, 0.07, 0.3));
+  const free = clear(lines.map((l) => ({ pts: l.pts, r: l.max / 2 + 1.4 })));
+  const keep = (p) => !fringeZone(p) && free(p) && ear(p);
+
+  // eigene Konturen: Oberkopf und Hinterkopf (Licht), hinter dem Ohr (Schatten)
+  ink.push(runs([[190, 53], ell(78, 7.5), ell(96, 7.5), ell(118, 7), ell(140, 7), ...hair.edge(4).pts], free, 1.8, 0.05, 0.25));
+  ink.push(runs(suffix(hair.edge(0).pts, ([, y]) => y > 152), keep, 2.4, 0.1, 0.25));
+  // 19 eigene Strähnen, nebeneinander in vier Locken
+  for (let i = 0; i < 19; i++) {
+    const u = lerp(0.3, 3.86, (i + 0.5) / 19);
+    ink.push(runs(tipOf(hair(u)), keep, 0.95 + 0.45 * (u / 4) + rand() * 0.1));
   }
-  for (const u of [0.6, 1.5, 2.45]) gold.push(pen(fringe(u + (rand() - 0.5) * 0.2).slice(3, -3), 1.2, 0.12, 0.3));
-  const base = dots([ell(37, -3), [201, 80.6], [191, 79.4], [181.6, 73.6], ell(68, -3)]);
-  return svg(`${group(INK, [face(LADY, { backFrom: 312, browFrom: 127 })])}${group(INK, ink)}${base}${group(GOLD, gold)}${leader([216, 96], 96)}`);
+  const base = dots([ell(37, -3), [201, 80.6], [191, 79.4], [181.6, 73.6], ell(68, -3)], free);
+  const bust = face(LADY, { back: [[99, 304], [87, 310.6], [74, 318], [62, 325.6], [53, 332]], browFrom: 127 });
+  return svg(`${group(INK, [bust])}${group(INK, ink)}${base}${group(GOLD, gold)}${leader([216, 96], 96)}`);
 }
 
 /** Herr mit Haarsystem: kurzes eigenes Haar an Seiten und Hinterkopf, das Stück auf dem Oberkopf */
