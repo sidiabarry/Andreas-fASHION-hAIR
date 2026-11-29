@@ -25,6 +25,8 @@ Neue Fassung ⇒ neuer Dateiname (`-v2`, `-v3` …), sonst liefern Browser und V
 - **Auftakt und Schluss** auf derselben Elfenbein-Karte: Der Phönix (`public/assets/brand/phoenix.svg`) zeichnet sich als
   feine Goldlinie und füllt sich, darunter „Andréia's Fashion Hair“ und „HaarManufaktur“ mit Haarlinie. Am Schluss blendet
   das Material auf die Karte zurück, die Marke verblasst; erstes und letztes Bild sind gleich → Endlosschleife ohne Sprung.
+  Kurz gehalten: Auftakt 1,3 s (39 Bilder inkl. Überblendung), Schluss 0,9 s (27 Bilder) – zusammen 2,2 s je Schleife
+  (`INTRO`/`OUTRO_*` in `src/cuts.ts`, `INTRO` auch in `finish.py`).
 - **Material:** je Szene stabilisiert, weiche Überblendungen (14 Bilder), sehr langsame Kamerafahrt (±3 %, abwechselnd
   hinein/heraus). **Kein Farbfilter, keine Vignette, nichts über dem Bild** – die Haarfarbe bleibt 1:1.
 - **Einmaliger Lichtschimmer** gleitet kurz nach Beginn über die äußere Goldlinie (nicht über das Bild).
@@ -47,19 +49,19 @@ npm run studio                               # Vorschau im Browser
 1. `prepare.py` schneidet jede Szene, stabilisiert sie einzeln (ffmpeg vidstab, `smoothing=18:optzoom=1`), schärft leicht
    (`unsharp 0.45`) und legt sie mit crf 11 ab. Die Schriften sucht es im CSS von `.next/` (vorher `npm run build` im Shop).
 2. `finish.py` rendert je Film `film-<id>` mit Remotion (crf 12, bt709), kodiert die Web-Fassung (x264 veryslow, crf ab 21
-   aufwärts, bis die Datei höchstens 2,5 MB groß ist) und zieht das Standbild aus Bild 72 (Ende der Überblendung).
+   aufwärts, bis die Datei höchstens 2,5 MB groß ist) und zieht das Standbild aus Bild 39 (Ende der Überblendung).
 
-## Prüfung (Fassung v2, 29.11.2026)
+## Prüfung (Fassung v2 mit kurzer Markenkarte, 29.11.2026)
 
 | Film | Länge | Größe | crf | Schleife letztes→erstes (mittl. Abweichung) |
 | --- | --- | --- | --- | --- |
-| 422 | 28,1 s | 2,30 MB | 25 | 0,32 (normaler Bildwechsel: 3,05) |
-| 426 | 15,5 s | 2,42 MB | 23 | 0,25 (4,94) |
-| 429 | 10,2 s | 1,66 MB | 21 | 0,22 (3,42) |
-| 430 | 10,2 s | 1,94 MB | 21 | 0,23 (5,90) |
-| 431 | 8,1 s | 1,10 MB | 21 | 0,21 (3,16) |
-| 432 | 10,7 s | 1,94 MB | 21 | 0,22 (4,65) |
-| 433 | 12,2 s | 1,63 MB | 21 | 0,21 (2,84) |
+| 422 | 26,2 s | 2,29 MB | 25 | 0,32 (normaler Bildwechsel: 3,21) |
+| 426 | 13,5 s | 2,40 MB | 23 | 0,26 (5,94) |
+| 429 | 8,3 s | 1,64 MB | 21 | 0,22 (4,25) |
+| 430 | 8,2 s | 1,91 MB | 21 | 0,21 (6,79) |
+| 431 | 6,1 s | 1,08 MB | 21 | 0,23 (3,97) |
+| 432 | 8,8 s | 1,91 MB | 21 | 0,22 (5,87) |
+| 433 | 10,3 s | 1,61 MB | 21 | 0,22 (3,19) |
 
 Farbtreue (Mittelwert 400 × 400 px Haar, Film gegen stabilisierten Clip an derselben Stelle): je Kanal −0,6 bis −1,9 von
 255, gleichmäßig über alle Filme (Rundung RGB→YUV beim Kodieren), kein Farbstich, mit bloßem Auge nicht sichtbar.

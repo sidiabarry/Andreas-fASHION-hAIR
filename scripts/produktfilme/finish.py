@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 VIDEO = HERE.parents[1] / "public" / "assets" / "video"
 OUT = HERE / "out"
 LIMIT = 2_500_000
-INTRO = 72  # wie src/cuts.ts: erstes Bild, auf dem nur noch Material zu sehen ist
+INTRO = 39  # wie src/cuts.ts: erstes Bild, auf dem nur noch Material zu sehen ist
 COLOR = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
 

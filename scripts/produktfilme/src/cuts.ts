@@ -12,10 +12,10 @@ export type Plan = { id: string; scenes: Scene[] };
 
 export const FPS = 30;
 export const FADE = 14; // Überblendung (~0,47 s)
-export const INTRO = 72; // Karte bis Ende der Überblendung in Szene I
-export const OUTRO_HOLD = 16; // Karte mit Marke, nach der Überblendung
-export const OUTRO_FADE = 18; // Marke verblasst
-export const OUTRO_REST = 4; // leere Karte = erstes Bild
+export const INTRO = 39; // Karte bis Ende der Überblendung in Szene I (1,3 s)
+export const OUTRO_HOLD = 3; // Karte mit Marke, nach der Überblendung (Schluss gesamt 14 + 13 Bilder = 0,9 s)
+export const OUTRO_FADE = 9; // Marke verblasst
+export const OUTRO_REST = 1; // leere Karte = erstes Bild
 
 type Raw = { scenes: (string | number)[][] };
 
