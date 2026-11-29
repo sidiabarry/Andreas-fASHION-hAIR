@@ -1772,7 +1772,10 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [],
-    "atelierImages": [],
+    "atelierImages": [
+      "/assets/products/424-atelier-1.jpg",
+      "/assets/products/424-atelier-2.jpg"
+    ],
     "swatch": [
       "#190f0d",
       "#271f1d",
