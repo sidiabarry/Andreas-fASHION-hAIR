@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { FieldMount } from "@/components/fx/FieldMount";
 import { Dock } from "@/components/home/Dock";
+import type { CompassNeed } from "@/components/home/HairZoneCompass";
 import { HeroShowcase, type ShowcaseTexts } from "@/components/home/HeroShowcase";
 import type { SpotlightPiece } from "@/components/home/HeroSpotlight";
 import { PieceCard, type CardTexts } from "@/components/home/PieceCard";
@@ -33,21 +34,19 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 }
 
 /** Studioaufnahmen der neuen Stücke (Hauptbild `<id>.jpg`, Detail `<id>-2.jpg`). */
-/** Nahaufnahme: letztes Studiofoto des Stücks (bei den neuen Extensions die Detailaufnahme). */
-const detail = (id: number) => {
-  const p = getProductById(id);
-  return p?.extraImages?.at(-1) ?? p?.secondImage ?? p?.image ?? `/assets/products/${id}.jpg`;
-};
 const studio = (id: number) => getProductById(id)?.image ?? `/assets/products/${id}.jpg`;
 
 /** Kapitel I: Reihenfolge der Vitrine (hellstes Stück zuerst, Farben abwechselnd). */
 const EXT_IDS = [425, 423, 426, 427, 428, 424];
-/** „Kommen Sie näher“: Detailaufnahmen mit Bildausschnitt für die Kamerafahrt. */
+/**
+ * „Kommen Sie näher“: Detailaufnahmen mit Bildausschnitt für die Kamerafahrt. Die Bilder sind fest eingetragen,
+ * damit der Abschnitt gleich bleibt, wenn sich die Bildfolge im Katalog ändert (Vertrag 4, Designvorgaben 30.11.).
+ */
 const NEAR = [
-  { id: 423, focus: "50% 40%" },
-  { id: 425, focus: "50% 42%" },
-  { id: 427, focus: "50% 40%" },
-  { id: 428, focus: "50% 45%" },
+  { id: 423, focus: "50% 40%", src: "/assets/products/423-3.webp" },
+  { id: 425, focus: "50% 42%", src: "/assets/products/425-v2-5.webp" },
+  { id: 427, focus: "50% 40%", src: "/assets/products/427-3.webp" },
+  { id: 428, focus: "50% 45%", src: "/assets/products/428-v2-7.webp" },
 ];
 /** Farbfächer: Ausschnitt dort, wo das Haar am meisten zeigt (Längen, Ombré-Verlauf, Locken). */
 const SWATCHES = [
@@ -120,7 +119,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       alt: t("home.near.shotAlt", { color: text.subtitle, name: text.name }),
       focus: NEAR[i].focus,
       label: t(`home.near.shots.${i}.label`),
-      src: detail(p.id),
+      src: NEAR[i].src,
       text: t(`home.near.shots.${i}.text`),
     };
   });
@@ -150,10 +149,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       t={cardTexts}
     />
   ));
-  const needs = NEEDS.map((id) => {
+  // „Wonach suchen Sie?“: nur Bedarfe mit offenen Stücken; bei genau einem Stück führt der Link direkt dorthin
+  const needs: CompassNeed[] = NEEDS.flatMap((id) => {
     const open = byCategory(id).filter((p) => !p.sold && !sold.has(p.slug));
-    return { caption: t(`categories.${id}.caption`), count: open.length, id, label: t(`categories.${id}.label`), need: t(`categories.${id}.need`), slug: open[0]?.slug ?? null, zone: t(`cat.compassZone.${id}`) };
-  }).filter((n) => n.count > 0);
+    if (!open.length) return [];
+    const label = t(`categories.${id}.label`);
+    const zone = t(`home.need.zone.${id}`);
+    return [{ alt: t("home.need.plateAlt", { label, zone }), caption: t(`categories.${id}.caption`), id, label, need: t(`categories.${id}.need`), only: open.length === 1 ? open[0].slug : null, zone }];
+  });
 
   const concerns = items("home.concerns.items", ["q", "a"], v);
   const faqJson = {
@@ -221,13 +224,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         needs={needs}
         t={{
           chapter,
-          compassCount: t.raw("cat.compassCount") as string,
           compassCta: t("cat.compassCta"),
           compassOne: t("cat.compassOne"),
           consult: t("home.topper.consult"),
           cta: t("home.topper.cta"),
           kicker: t("home.topper.kicker"),
           lead: t("home.topper.lead"),
+          legendOwn: t("home.need.legendOwn"),
+          legendPiece: t("home.need.legendPiece"),
           needsLabel: t("home.topper.needsLabel"),
           title: t("home.topper.title"),
         }}
