@@ -1276,7 +1276,15 @@
       "legendExt": "Extensión",
       "legendFix": "Fijación",
       "detailCaption": "Primer plano",
-      "pairRegion": "{name}: lámina y primer plano, deslice para ver ambos"
+      "pairRegion": "{name}: pieza, lámina y primer plano, deslice para ver los tres",
+      "pieceCaption": "La pieza",
+      "plateCaption": "La lámina",
+      "toOverview": "Volver al resumen",
+      "next": "Siguiente: {name}",
+      "moreInfo": "Ventajas y notas",
+      "colorRegion": "Ejemplos de color del taller, deslice para ver todos",
+      "compareRegion": "Tabla comparativa, deslice para ver todo",
+      "motionPause": "Pausar películas y movimiento"
     },
     "methods": {
       "clip": {

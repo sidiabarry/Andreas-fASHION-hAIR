@@ -1276,7 +1276,15 @@
       "legendExt": "Extension",
       "legendFix": "Attachment",
       "detailCaption": "Close-up",
-      "pairRegion": "{name}: plate and close-up, swipe to see both"
+      "pairRegion": "{name}: piece, plate and close-up, swipe to see all three",
+      "pieceCaption": "The piece",
+      "plateCaption": "The plate",
+      "toOverview": "Back to overview",
+      "next": "Next: {name}",
+      "moreInfo": "Benefits and notes",
+      "colorRegion": "Colour examples from the atelier, swipe to see all",
+      "compareRegion": "Comparison table, swipe to see all",
+      "motionPause": "Pause films and motion"
     },
     "methods": {
       "clip": {

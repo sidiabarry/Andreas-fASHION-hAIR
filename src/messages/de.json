@@ -1276,7 +1276,15 @@
       "legendExt": "Extension",
       "legendFix": "Befestigung",
       "detailCaption": "Nahaufnahme",
-      "pairRegion": "{name}: Tafel und Nahaufnahme, zum Wischen"
+      "pairRegion": "{name}: Stück, Tafel und Nahaufnahme, zum Wischen",
+      "pieceCaption": "Das Stück",
+      "plateCaption": "Die Tafel",
+      "toOverview": "Zur Übersicht",
+      "next": "Weiter: {name}",
+      "moreInfo": "Vorteile und Hinweise",
+      "colorRegion": "Farbbeispiele aus dem Atelier, zum Wischen",
+      "compareRegion": "Vergleichstabelle, zum Wischen",
+      "motionPause": "Filme und Bewegung pausieren"
     },
     "methods": {
       "clip": {
@@ -1421,7 +1429,7 @@
       "heat": "Wärme",
       "glue": "Kleber",
       "daily": "Abends abnehmen",
-      "reuse": "Beim Nachsetzen wiederverwendbar",
+      "reuse": "Beim Nachsetzen erneut verwendbar",
       "best": "Ideal für",
       "yes": "Ja",
       "no": "Nein",
