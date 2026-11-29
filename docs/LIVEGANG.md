@@ -15,7 +15,7 @@ Stand: 22.11.2026. Ergänzt `docs/CHECKLISTE-LAUNCH.md` (was rechtlich und inhal
 | 5 | Variablen in Vercel setzen | Auftraggeber | 7 Variablen im Bereich *Production* |
 | 6 | PR #5 mergen, Production-Deploy | Auftraggeber, dann Claude | Production-URL läuft |
 | 7 | Testbestellung auf der Production-URL | Claude + Auftraggeber | Mails, GiroCode, Datenbankzeile geprüft |
-| 8 | Domain umstellen | Auftraggeber | `andreasfashionhair.de` zeigt auf die neue Seite |
+| 8 | Domain umstellen | erledigt 30.11.2026 | `andreasfashionhair.com` zeigt auf die neue Seite |
 
 Schritt 7 kommt bewusst **vor** 8: Die echte Kasse wird getestet, bevor Kundinnen sie sehen.
 
@@ -57,11 +57,11 @@ Hinweis zum Tarif: Nach meinem Wissensstand kann Supabase auf dem kostenlosen Ta
 
 ## 4. E-Mail (Resend)
 
-1. resend.com → Konto → **Domains → Add Domain** mit `andreasfashionhair.de` (Region EU wählen, falls angeboten).
+1. resend.com → Konto → **Domains → Add Domain** mit `andreasfashionhair.com` (Region EU wählen, falls angeboten).
 2. Die angezeigten DNS-Einträge (SPF/DKIM) genau so beim Domain-Anbieter eintragen, dann in Resend **Verify**. Das dauert von Minuten bis zu Stunden und betrifft nur den Mailversand, nicht die Website.
 3. **API Keys → Create API Key** mit Berechtigung *Sending access* → wird `RESEND_API_KEY` (wird nur einmal angezeigt).
 4. Zwei Adressen festlegen:
-   - `MAIL_FROM`: Absender an der verifizierten Domain, z. B. `Andrea's Fashion Hair <bestellung@andreasfashionhair.de>` (Beispiel; die Domain muss die verifizierte sein)
+   - `MAIL_FROM`: Absender an der verifizierten Domain, z. B. `Andrea's Fashion Hair <bestellung@andreasfashionhair.com>` (Beispiel; die Domain muss die verifizierte sein)
    - `MAIL_TO_OWNER`: das Postfach, in dem Andrea die Bestellungen erhält (naheliegend: die Adresse aus dem Impressum)
 5. AVV mit Resend abschließen. Aktuelle Grenzen des kostenlosen Tarifs auf resend.com/pricing nachsehen.
 
@@ -71,7 +71,7 @@ Vercel → Projekt → **Settings → Environment Variables**. Je Variable nur *
 
 | Name | Wert | Sensitive |
 | --- | --- | --- |
-| `SITE_URL` | `https://www.andreasfashionhair.de` (muss zur Hauptadresse aus Schritt 8 passen: Canonical, Sitemap, Links in Mails) | nein |
+| `SITE_URL` | `https://andreasfashionhair.com` (muss zur Hauptadresse aus Schritt 8 passen: Canonical, Sitemap, Links in Mails) | nein |
 | `SUPABASE_URL` | Project URL aus Schritt 3 | nein |
 | `SUPABASE_SERVICE_ROLE_KEY` | geheimer Schlüssel aus Schritt 3 | ja |
 | `RESEND_API_KEY` | aus Schritt 4 | ja |
@@ -107,7 +107,7 @@ Vercel → Projekt → **Settings → Environment Variables**. Je Variable nur *
 ## 8. Domain umstellen
 
 1. Einen Tag vorher beim DNS-Anbieter die TTL der bisherigen Einträge senken und die alten Werte notieren (Rückweg).
-2. Vercel → Settings → **Domains**: `www.andreasfashionhair.de` (Hauptadresse) und `andreasfashionhair.de` (Weiterleitung auf www) hinzufügen; DNS genau so setzen, wie Vercel es anzeigt. Soll stattdessen die Adresse ohne www die Hauptadresse sein, muss `SITE_URL` dazu passen.
+2. **Erledigt am 30.11.2026:** `andreasfashionhair.com` (über Vercel gekauft, DNS bei Vercel) ist die Hauptadresse des Projekts, `www.andreasfashionhair.com` leitet mit 308 dorthin, `SITE_URL` = `https://andreasfashionhair.com`. Die Vercel-Adresse `andreas-fashion-hair.vercel.app` leitet dauerhaft auf die Domain (`domainRedirects()` in `next.config.ts`). Die alte Seite unter `andreasfashionhair.de` ist davon unberührt; soll sie später hierher zeigen, greifen die Weiterleitungen aus `src/lib/legacy-redirects.ts`.
 3. Warten, bis Vercel die Konfiguration und das Zertifikat als gültig zeigt; die Seite über die Domain öffnen.
 4. Stichprobe: eine alte Produkt-URL leitet mit 308 auf die neue Adresse (siehe `CHECKLISTE-LAUNCH.md`).
 5. Google Search Console: `/sitemap.xml` einreichen.

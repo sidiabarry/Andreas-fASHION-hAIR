@@ -134,7 +134,8 @@ export const company: Company = {
   // Wird beim Livegang gesetzt.
   // Stand der Rechtstexte (vom Auftraggeber festgelegt, 21.11.2026).
   legalEffectiveDate: "21. November 2026",
-  siteUrl: "https://www.andreasfashionhair.de",
+  // Hauptadresse seit 30.11.2026 (Domain über Vercel gekauft); die Umgebungsvariable SITE_URL hat Vorrang.
+  siteUrl: "https://andreasfashionhair.com",
 };
 
 /** Hinweis zur Umsatzsteuer neben Preisen. `null`, solange der Status unbekannt ist. */

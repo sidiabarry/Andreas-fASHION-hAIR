@@ -3,6 +3,12 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 30.11.2026 (Eigene Domain, Vercel Pro)
+
+- **Hauptadresse: https://andreasfashionhair.com** (Domain über Vercel gekauft, DNS und Zertifikat bei Vercel). `www.` leitet mit 308 auf die Adresse ohne www, die bisherige `andreas-fashion-hair.vercel.app` ebenfalls (`domainRedirects()` in `next.config.ts`, nur wenn `SITE_URL` eine eigene Domain ist). `SITE_URL` in Vercel und `company.siteUrl` umgestellt: Canonical, hreflang, Sitemap, robots und strukturierte Daten zeigen auf die Domain.
+- **Serverregion Dublin (`dub1`, `vercel.json`)** statt Washington: die Datenbank (Supabase) liegt in Irland, Bestelldaten bleiben damit auf dem Weg zwischen Server und Datenbank in der EU.
+- **Noch offen für die Kasse:** Absender-Domain in Resend verifizieren (DNS-Einträge kann Claude bei Vercel setzen, sobald Resend sie anzeigt), `MAIL_FROM` und `MAIL_TO_OWNER` in Vercel setzen (der Resend-Schlüssel liegt schon dort).
+
 ## Stand 29.11.2026, nachmittags (Neue Extensions, Butterfly Weft überarbeitet)
 
 - **Neu (Extensions, je ein Stück, Angaben laut Auftraggeberin):** 429 Clip-in 27 cm Dunkelbraun wellig, 3 Teile (Teilezahl aus dem Bild), 109 g, 255 €; 430 Clip-in 29 cm Dunkelbraun leicht gewellt, 4 Teile, 85 g, 255 €; 431 Clip-in 55 cm Kupferbraun lockig, 4 Teile, 122 g, 390 €; 432 Invisible Tape 44 cm Dunkelbraun leicht gewellt, 25 g je Packung, 54 € (Tape-Anzahl unbekannt, nicht genannt). Bilder 3:4 ohne Eingriff ins Haar (`to34b.py`: Hintergrund ergänzen oder zuschneiden), Produktfilme ohne Ton als Endlosschleife (429–432). Texte in de/en/es/pt.

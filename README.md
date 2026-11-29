@@ -44,13 +44,13 @@ Siehe `.env.example`:
 1. Projekt aus dem GitHub-Repository importieren (Framework: Next.js, Node ≥ 22.18).
 2. Umgebungsvariablen setzen (Production und Preview getrennt).
 3. **Production-Sperre:** `npm run build` ruft `scripts/check-launch.ts --ci` auf. In Vorschau und lokal warnt das nur; bei `VERCEL_ENV=production` bricht der Build ab, solange Pflichtangaben fehlen (Firmendaten in `src/config/company.ts`, Rechtstexte, Sicherheitsangaben für das C-22-Lösungsmittel, Mail-Schlüssel). So kann keine Seite mit fehlenden oder erfundenen Pflichtangaben live gehen.
-4. Domain `andreasfashionhair.de` erst nach Abnahme umziehen; die alten URLs (`/products`, `/product/…`, `/about` …) werden per 308 auf `/de/…` weitergeleitet (`src/lib/legacy-redirects.ts`).
+4. Hauptadresse ist `andreasfashionhair.com` (seit 30.11.2026 am Vercel-Projekt). Zeigt später auch die alte `.de`-Domain hierher: die alten URLs (`/products`, `/product/…`, `/about` …) werden per 308 auf `/de/…` weitergeleitet (`src/lib/legacy-redirects.ts`).
 
 ## Resend einrichten
 
-1. Konto bei resend.com, Domain `andreasfashionhair.de` verifizieren (SPF/DKIM-Einträge beim DNS-Anbieter).
+1. Konto bei resend.com, Domain `andreasfashionhair.com` verifizieren (SPF/DKIM-Einträge beim DNS-Anbieter).
 2. API-Schlüssel mit Sendeberechtigung erzeugen → `RESEND_API_KEY`.
-3. `MAIL_FROM` z. B. `Andrea's Fashion Hair <bestellung@andreasfashionhair.de>`, `MAIL_TO_OWNER` = Postfach der Inhaberin.
+3. `MAIL_FROM` z. B. `Andrea's Fashion Hair <bestellung@andreasfashionhair.com>`, `MAIL_TO_OWNER` = Postfach der Inhaberin.
 4. Auftragsverarbeitungsvertrag mit Resend abschließen (die Datenschutzerklärung nennt den Dienst).
 
 ## Supabase (später)

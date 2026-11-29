@@ -44,7 +44,7 @@ Diese Aussagen standen im Export bzw. auf der Live-Seite. Sie werden nur verwend
 ## Domain-Umzug
 
 1. Neue Seite auf Vercel unter Vorschau-Adresse abnehmen.
-2. Domain `andreasfashionhair.de` (und `www`) in Vercel hinzufügen, DNS umstellen.
+2. Domain `andreasfashionhair.com` (und `www`) in Vercel hinzufügen: erledigt am 30.11.2026 (DNS bei Vercel).
 3. Die alten Adressen werden automatisch mit 308 weitergeleitet (alle 50 Produkt-URLs, Kategorien, `/about`, `/contact`, `/shipping-returns`, `/privacy`, `/terms`, `/products`, `/categories`, `/my-account`, `/wishlist`). Geprüft in `tests/e2e/run.mjs`.
 4. In der Google Search Console die neue Sitemap `/sitemap.xml` einreichen.
 

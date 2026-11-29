@@ -21,6 +21,23 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/**
+ * Eigene Domain als Hauptadresse (SITE_URL): Die Vercel-Adresse des Projekts leitet dauerhaft dorthin,
+ * damit es jede Seite nur unter einer Adresse gibt. Ohne eigene Domain (Vorschau, lokal) passiert nichts.
+ */
+function domainRedirects() {
+  const site = process.env.SITE_URL?.replace(/\/$/, "");
+  if (!site || !/^https:\/\//.test(site) || site.endsWith(".vercel.app")) return [];
+  return [
+    {
+      source: "/:path*",
+      has: [{ type: "host" as const, value: "andreas-fashion-hair.vercel.app" }],
+      destination: `${site}/:path*`,
+      permanent: true,
+    },
+  ];
+}
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -40,7 +57,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return legacyRedirects();
+    return [...domainRedirects(), ...legacyRedirects()];
   },
 };
 
