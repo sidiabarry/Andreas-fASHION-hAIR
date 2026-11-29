@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { detectLocale, isLocale, LOCALE_COOKIE } from "./i18n/locales";
+import { detectLocale, isLocale, LOCALE_COOKIE, REMOVED_LOCALES } from "./i18n/locales";
 
 /**
  * Läuft vor jeder Seitenanfrage:
@@ -23,7 +23,9 @@ export function proxy(request: NextRequest) {
       country: request.headers.get("x-vercel-ip-country"),
     });
     const url = request.nextUrl.clone();
-    url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+    // Entfernte Sprache (z. B. /fr/kollektion): Präfix weglassen, gleiche Seite in der erkannten Sprache
+    const rest = (REMOVED_LOCALES as readonly string[]).includes(first) ? pathname.slice(first.length + 1) : pathname;
+    url.pathname = `/${locale}${rest === "/" ? "" : rest}`;
     url.search = search;
     const response = NextResponse.redirect(url, 307);
     response.headers.set("Vary", "Accept-Language, Cookie");

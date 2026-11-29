@@ -130,7 +130,7 @@ for (const { product, parsed: structure } of parsed) {
 }
 
 const langs = process.argv.filter((arg) => /^[a-z]{2}$/.test(arg));
-const targets = langs.length ? langs : ["en", "fr", "es", "pt", "it", "nl", "pl", "tr"].filter((lang) => existsSync(join(here, `${lang}.json`)));
+const targets = langs.length ? langs : ["en", "es", "pt", "it", "nl", "pl", "tr"].filter((lang) => existsSync(join(here, `${lang}.json`)));
 let stale = false;
 for (const code of targets) {
   const lang = dict(code);

@@ -17,7 +17,7 @@ Für die Weiterarbeit in einem neuen Chat. Zuerst lesen: `CLAUDE.md` (Regeln, Ag
 - **Farbzonen nach Farbpsychologie** (`docs/arbeitsnotizen/farbpsychologie.md`): dunkle Bühnen (Marke, Galerie, Header/Footer), warm-helle Zonen `.af-zone-light` (Produktraster, Kaufspalte, Warenkorb, Kasse, Rechtstexte).
 - **Glas-Designsystem** `af-glass` (Rauch-/Elfenbein-Glas, Lichtbrechung in Chromium) für Knöpfe, Kopfzeile, Plaketten, Filter, Kaufleiste, Schublade.
 - **Recht:** Rücksendekosten Kundin, kein Handelsregister, keine Schlichtung, Zahlung PayPal + Vorkasse (Zahlungsdaten kommen mit der Auftragsbestätigung), Stand Rechtstexte 21.11.2026, Andrea Herstellerin aller Haarprodukte (GPSR), amtliche Gewährleistungsgrafik eingebunden. Walker-Tape-Pflegeprodukte ausgeblendet (`hidden: true`).
-- **Übersetzungen:** de, en, fr, es vollständig.
+- **Übersetzungen:** de, en, es, pt vollständig (Französisch am 29.11.2026 entfernt, Portugiesisch brasilianisch).
 
 ## Grundsätze des Auftraggebers
 
@@ -31,7 +31,7 @@ Für die Weiterarbeit in einem neuen Chat. Zuerst lesen: `CLAUDE.md` (Regeln, Ag
 1. **Hauptknopf auf der Startseite** („Extensions entdecken“) ist als Rauchglas zu leise – Vorschlag: goldgetöntes Glas mit leuchtender Kante.
 2. **Glas-Vorlage aus ChatGPT:** Der Auftraggeber hat dort eine Glas-Fassung; Screenshots/Code fehlen noch, dann angleichen.
 3. Wirkung dunkler Produktfotos im hellen Raster auf echtem Handy prüfen; Lighthouse Mobile messen.
-4. Vor dem Livegang: Mail-Zugangsdaten (Resend) in Vercel, `SITE_URL`, `IP_HASH_SECRET`, Vercel-Projekt anlegen, Domain umziehen. Optional: übrige 44 Altprodukte mit „Premium-Echthaar“ (unbelegt) bereinigen; Gewährleistungsgrafik auch in en/fr/es.
+4. Vor dem Livegang: Mail-Zugangsdaten (Resend) in Vercel, `SITE_URL`, `IP_HASH_SECRET`, Vercel-Projekt anlegen, Domain umziehen. Optional: übrige 44 Altprodukte mit „Premium-Echthaar“ (unbelegt) bereinigen; Gewährleistungsgrafik auch in en/es/pt.
 5. Startseiten-Hinweis von QA: `docs/arbeitsnotizen/qa-overhaul.md`.
 
 ## Arbeitsweise

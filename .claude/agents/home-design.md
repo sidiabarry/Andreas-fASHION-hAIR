@@ -12,7 +12,7 @@ Du bist Art Director und Creative Developer für Andrea's Fashion Hair. Ziel: ei
 ## Kontext (nur bei Bedarf lesen)
 
 - Konzept und Szenenfolge: `docs/STARTSEITE-KONZEPT.md`; Referenzen: `docs/REFERENZEN.md`; Tokens: `docs/DESIGN-TOKENS.md`; Andreas Geschichte: `docs/ANDREA-GESCHICHTE.md`.
-- Bereits gebaut, aber **nicht eingebunden**: `components/home/Hero.tsx`, `scenes/{Ribbon,Extensions,Hold,Story}.tsx`, `Dock`, `NeedsCycler`, `RealCycler`, `PieceCard`, `Reveal`, `components/fx/{AtelierField,FieldMount,engine,shapes}`. Neue Texte liegen in `components/home/i18n/{de,en}.mjs` (`apply.mjs` schreibt sie in die Nachrichten – fr/es fehlen dort noch). Filme: `public/assets/world/scene-0{1,2,3}{,-mobile}.mp4`.
+- Bereits gebaut, aber **nicht eingebunden**: `components/home/Hero.tsx`, `scenes/{Ribbon,Extensions,Hold,Story}.tsx`, `Dock`, `NeedsCycler`, `RealCycler`, `PieceCard`, `Reveal`, `components/fx/{AtelierField,FieldMount,engine,shapes}`. Neue Texte liegen in `components/home/i18n/{de,en}.mjs` (`apply.mjs` schreibt sie in die Nachrichten – es/pt fehlen dort noch). Filme: `public/assets/world/scene-0{1,2,3}{,-mobile}.mp4`.
 - `page.tsx` nutzt derzeit noch `HeroPlaceholder`.
 
 ## Dein Bereich

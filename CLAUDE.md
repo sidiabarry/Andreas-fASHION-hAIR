@@ -32,7 +32,7 @@ Gemeinsam genutzt (nur ergänzen, nie umbenennen): Tokens in `globals.css` (`doc
 2. Keine Heilversprechen, keine Krankenkassen-Aussagen, keine Countdowns, Streichpreise, Fake-Knappheit (echt ist nur: jedes Stück gibt es einmal).
 3. Kein Drittanbieter im Browser (keine CDNs, Fonts, Analytics, Embeds) – sonst wird ein Cookie-Banner nötig. CSP mit Nonce: keine Inline-Skripte.
 4. Server Components als Standard; `"use client"` nur wo Interaktion nötig ist. Preise nur serverseitig aus dem Katalog.
-5. Jede sichtbare Zeichenkette über `src/messages/<lang>.json` (de, en, fr, es freigeschaltet). Neue Schlüssel immer in **allen** freigeschalteten Sprachen anlegen.
+5. Jede sichtbare Zeichenkette über `src/messages/<lang>.json` (de, en, es, pt freigeschaltet; Portugiesisch = pt-BR, Glossar `docs/arbeitsnotizen/i18n-pt-glossar.md`). Neue Schlüssel immer in **allen** freigeschalteten Sprachen anlegen.
 6. Bewegung: transform/opacity, `prefers-reduced-motion` und Pause-Schalter respektieren, Zielgröße ≥ 44 px, Kontrast laut Tokens.
 7. Commit-Nachrichten auf Deutsch, kurz, im Stil der bisherigen Historie.
 

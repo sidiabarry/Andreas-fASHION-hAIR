@@ -4,10 +4,12 @@
  * Deutsch ist Standard und rechtlich maßgeblich.
  */
 
-export const ALL_LOCALES = ["de", "en", "fr", "es", "pt", "it", "nl", "pl", "tr"] as const;
+export const ALL_LOCALES = ["de", "en", "es", "pt", "it", "nl", "pl", "tr"] as const;
 export type AnyLocale = (typeof ALL_LOCALES)[number];
 /** Freigeschaltete Sprachen (jede braucht vollständige Übersetzungen in src/messages). */
-export const LOCALES = ["de", "en", "fr", "es"] as const satisfies readonly AnyLocale[];
+export const LOCALES = ["de", "en", "es", "pt"] as const satisfies readonly AnyLocale[];
+/** Entfernte Sprachen: alte Adressen (/fr/…) werden ohne Präfix neu zugeordnet (src/proxy.ts). */
+export const REMOVED_LOCALES = ["fr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "de";
 /** Fallback, wenn weder Browser-Sprache noch Land passen. */
@@ -18,7 +20,6 @@ export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const LOCALE_NAMES: Record<AnyLocale, string> = {
   de: "Deutsch",
   en: "English",
-  fr: "Français",
   es: "Español",
   pt: "Português",
   it: "Italiano",
@@ -31,9 +32,8 @@ export const LOCALE_NAMES: Record<AnyLocale, string> = {
 export const LOCALE_TAGS: Record<AnyLocale, string> = {
   de: "de-DE",
   en: "en-GB",
-  fr: "fr-FR",
   es: "es-ES",
-  pt: "pt-PT",
+  pt: "pt-BR",
   it: "it-IT",
   nl: "nl-NL",
   pl: "pl-PL",
@@ -50,7 +50,6 @@ const assign = (locale: AnyLocale, countries: string[]) => {
 };
 assign("de", ["DE", "AT", "CH", "LI", "LU"]);
 assign("en", ["GB", "US", "IE", "AU", "CA", "NZ", "ZA", "IN", "SG", "MT", "NG", "GH", "KE", "PH"]);
-assign("fr", ["FR", "BE", "MC", "SN", "CI", "CM", "MA", "TN", "DZ"]);
 assign("es", ["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR"]);
 assign("pt", ["PT", "BR", "AO", "MZ", "CV", "GW", "ST", "TL"]);
 assign("it", ["IT", "SM", "VA"]);
