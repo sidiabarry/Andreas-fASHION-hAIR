@@ -342,5 +342,41 @@
         "a": "Depende de quão denso é o seu próprio cabelo e de quanto volume você deseja. Envie antes uma foto do seu cabelo; você recebe uma avaliação honesta sobre se 25 g são suficientes para o que você tem em mente."
       }
     ]
+  },
+  "433": {
+    "headline": "Da raiz castanha ao loiro-claro – em uma faixa de rede que fica rente",
+    "story": "O cabelo começa na faixa de rede em um castanho quente e passa a loiro-claro ao longo do comprimento: um ombré que suaviza a transição para a sua própria raiz, mais escura. Ele é usado como Butterfly Weft: o cabelo cai dos dois lados de uma faixa de rede estreita e plana, de malha fina e aberta. A sua cabeleireira prende a tela em uma fileira de pequenos anéis no seu próprio cabelo; o cabelo da tela fica por cima e cobre a fixação. 55 cm de cabelo humano liso, 50 g.",
+    "benefits": [
+      "Raiz castanha em ombré → A transição para a sua própria raiz, mais escura, fica mais suave, e o seu loiro pode crescer naturalmente.",
+      "Faixa de rede estreita e plana → A fileira fica rente à cabeça e quase não faz volume sob o seu cabelo.",
+      "Cabelo dos dois lados da faixa → Ele fica por cima dos anéis e cobre a fixação.",
+      "Cabelo humano → Você pode usar secador, chapinha e modelador de cachos como no seu próprio cabelo, com protetor térmico."
+    ],
+    "howItWorks": "Uma cabeleireira ou especialista em extensões coloca uma fileira de pequenos anéis no seu próprio cabelo, geralmente de orelha a orelha, e prende a tela neles, sem cola e sem calor. O seu próprio cabelo cobre a fileira por cima. Quando ele cresce, a tela é reposicionada; a mesma tela pode ser usada de novo.",
+    "goodFor": "Para cabelos loiros com raiz mais escura que devem ganhar comprimento e volume de forma duradoura, com um horário marcado com uma especialista. O Butterfly Weft costuma ser escolhido para cabelos finos a médios.",
+    "care": [
+      "Lavar com xampu sem sulfato ao longo da tela, sem esfregar os anéis.",
+      "Condicionador e máscara só a partir do meio do comprimento.",
+      "Depois de lavar, secar completamente a fileira antes de dormir.",
+      "Escovar com uma escova de cerdas em loop, das pontas para cima, apoiando a fileira com a outra mão."
+    ],
+    "faq": [
+      {
+        "q": "Dá para ver a fileira?",
+        "a": "A faixa de rede é estreita e plana, o cabelo da tela fica por cima dos anéis e, por cima de tudo, cai o seu próprio cabelo. A sua cabeleireira planeja a posição junto com você."
+      },
+      {
+        "q": "Fica bem firme?",
+        "a": "A fixação vem da aplicação em uma fileira de pequenos anéis no seu próprio cabelo. O Butterfly Weft é um método fixo para o dia a dia. Quando o seu cabelo cresce, a sua cabeleireira reposiciona a fileira."
+      },
+      {
+        "q": "Por que o loiro parece mais claro no vídeo do que nas fotos?",
+        "a": "A luz muda a forma como o loiro aparece: contra a luz, perto de uma janela, ele parece mais frio e mais claro; sob luz quente de ambiente interno, mais dourado. Envie antes uma foto do seu cabelo com luz natural; você recebe uma avaliação honesta sobre se o tom combina com você."
+      },
+      {
+        "q": "Qual é a diferença em relação ao Genius Weft?",
+        "a": "Os dois são telas planas presas a uma fileira de anéis. No Butterfly Weft, a tela fica sobre a fixação de modo que o cabelo dela cubra os anéis; o Genius Weft geralmente é costurado e pode ser cortado em qualquer ponto. Qual método combina com o seu cabelo, você descobre no atendimento personalizado."
+      }
+    ]
   }
 }

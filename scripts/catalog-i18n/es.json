@@ -35,7 +35,8 @@
     "clipInLightWave4": "Castaño oscuro, ligeramente ondulado, 4 piezas",
     "clipInCopperCurly4": "Castaño cobrizo, rizado, 4 piezas",
     "tapeLightWave": "Castaño oscuro, ligeramente ondulado",
-    "butterflyStraight": "Castaño oscuro natural, liso"
+    "butterflyStraight": "Castaño oscuro natural, liso",
+    "butterflyOmbreStraight": "Rubio ombré, liso"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Rubio con reflejos y rubio dorado oscuro",
@@ -64,7 +65,8 @@
     "Naturdunkelbraun": "Castaño oscuro natural",
     "Goldblond Ombré": "Rubio dorado ombré",
     "Kaffeebraun mit Kupfer-Ombré": "Castaño café con ombré cobrizo",
-    "Hellblond Ombré mit dunklem Ansatz": "Rubio claro ombré con raíz oscura"
+    "Hellblond Ombré mit dunklem Ansatz": "Rubio claro ombré con raíz oscura",
+    "Blond-Ombré": "Rubio ombré"
   },
   "textures": {
     "Glatt": "Liso",
@@ -105,7 +107,8 @@
     "invisibleTape": "Extensiones Invisible Tape de cabello natural en {color}, {len} cm de largo. Bien colocadas por una profesional, las cintas se integran de forma discreta en su propio cabello. Un paquete contiene {grams} g.",
     "butterfly": "Butterfly Weft de cabello natural en {color}, {len} cm de largo. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g.",
     "clipIn4": "Extensiones clip-in de cabello natural en {color}, {len} cm de largo. El set consta de cuatro cortinas con clips y pesa {grams} g en total.",
-    "butterflyNet": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Las puntas se afinan de forma natural. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g."
+    "butterflyNet": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Las puntas se afinan de forma natural. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g.",
+    "butterflyNetPlain": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Un paquete contiene {grams} g."
   },
   "specs": {
     "premium": "100 % cabello natural premium",

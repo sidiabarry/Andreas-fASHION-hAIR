@@ -33,7 +33,8 @@
     "clipInLightWave4": "Dunkelbraun, leicht gewellt, 4 Teile",
     "clipInCopperCurly4": "Kupferbraun, lockig, 4 Teile",
     "tapeLightWave": "Dunkelbraun, leicht gewellt",
-    "butterflyStraight": "Naturdunkelbraun, glatt"
+    "butterflyStraight": "Naturdunkelbraun, glatt",
+    "butterflyOmbreStraight": "Blond-Ombré, glatt"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blond mit Reflexen und dunklem Goldblond",
@@ -62,7 +63,8 @@
     "Naturdunkelbraun": "Naturdunkelbraun",
     "Goldblond Ombré": "Goldblond Ombré",
     "Kaffeebraun mit Kupfer-Ombré": "Kaffeebraun mit Kupfer-Ombré",
-    "Hellblond Ombré mit dunklem Ansatz": "Hellblond Ombré mit dunklem Ansatz"
+    "Hellblond Ombré mit dunklem Ansatz": "Hellblond Ombré mit dunklem Ansatz",
+    "Blond-Ombré": "Blond-Ombré"
   },
   "textures": {
     "Glatt": "Glatt",
@@ -103,7 +105,8 @@
     "invisibleTape": "Invisible-Tape-Extensions aus Echthaar in {color}, {len} cm lang. Die Tapes fügen sich bei fachgerechter Einarbeitung unauffällig ins eigene Haar ein. Eine Packung enthält {grams} g.",
     "butterfly": "Butterfly Weft aus Echthaar in {color}, {len} cm lang. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
     "clipIn4": "Clip-in-Extensions aus Echthaar in {color}, {len} cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen {grams} g.",
-    "butterflyNet": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g."
+    "butterflyNet": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
+    "butterflyNetPlain": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Eine Packung enthält {grams} g."
   },
   "specs": {
     "premium": "100 % Premium-Echthaar",

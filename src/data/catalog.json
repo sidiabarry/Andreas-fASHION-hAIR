@@ -2413,5 +2413,89 @@
       "poster": "/assets/video/432-film-poster.jpg",
       "src": "/assets/video/432-film.mp4"
     }
+  },
+  {
+    "id": 433,
+    "slug": "butterfly-weft-55-cm-blond-ombre-glatt-433",
+    "name": "Butterfly Weft 55 cm",
+    "subtitle": "Blond-Ombré, glatt",
+    "category": "extensions",
+    "priceCents": 13500,
+    "sold": false,
+    "length": "55",
+    "base": "",
+    "color": "Blond-Ombré",
+    "texture": "Glatt",
+    "description": "Butterfly Weft aus Echthaar in Blond-Ombré, 55 cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Eine Packung enthält 50 g.",
+    "specs": [
+      "100 % Echthaar aus Vietnam, besonders fein",
+      "Echthaar",
+      "Haarlänge 55 cm",
+      "Farbe: Blond-Ombré",
+      "Struktur: Glatt",
+      "Schmales, flaches Netzband mit feinen, offenen Maschen",
+      "50 g je Packung"
+    ],
+    "image": "/assets/products/433-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": "Vietnam",
+    "netWeightGrams": 50,
+    "priceUnit": "pack",
+    "weightGrams": 50,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/433-2.webp",
+    "headline": "Vom braunen Ansatz in helles Blond – an einem Netzband, das flach anliegt",
+    "story": "Das Haar beginnt am Netzband in warmem Braun und geht über die Längen in helles Blond über: ein Ombré, das den Übergang zu Ihrem eigenen, dunkleren Ansatz weicher macht. Getragen wird es als Butterfly Weft: Das Haar fällt zu beiden Seiten eines schmalen, flachen Netzbands mit feinen, offenen Maschen. Ihre Friseurin befestigt die Tresse an einer Reihe kleiner Ringe in Ihrem eigenen Haar; das Haar der Tresse legt sich darüber und deckt die Befestigung ab. 55 cm glattes Echthaar, 50 g.",
+    "benefits": [
+      "Brauner Ansatz im Ombré → Der Übergang zu Ihrem eigenen, dunkleren Ansatz wird weicher, und Ihr Blond darf natürlich nachwachsen.",
+      "Schmales, flaches Netzband → Die Reihe liegt flach am Kopf an und trägt unter Ihrem Haar kaum auf.",
+      "Haar zu beiden Seiten des Bandes → Es legt sich über die Ringe und deckt die Befestigung ab.",
+      "Echthaar → Sie föhnen, glätten und locken es wie Ihr eigenes Haar, mit Hitzeschutz."
+    ],
+    "howItWorks": "Eine Friseurin oder Extension-Fachfrau setzt eine Reihe kleiner Ringe in Ihr eigenes Haar, meist von Ohr zu Ohr, und befestigt die Tresse daran, ohne Kleber und ohne Wärme. Ihr eigenes Haar deckt die Reihe von oben ab. Wächst es nach, wird die Tresse nachgesetzt; dieselbe Tresse kann dabei wieder eingesetzt werden.",
+    "goodFor": "Für blondes Haar mit dunklerem Ansatz, das dauerhaft mehr Länge und Fülle bekommen soll, mit einem Termin bei einer Fachfrau. Butterfly Weft wird oft bei feinem bis mittelstarkem Haar gewählt.",
+    "care": [
+      "Sulfatfreies Shampoo an der Tresse entlang waschen, nicht an den Ringen reiben.",
+      "Spülung und Kur erst ab der Mitte der Längen.",
+      "Die Reihe nach dem Waschen vollständig trocknen, bevor Sie schlafen gehen.",
+      "Mit einer Schlaufenbürste von den Spitzen nach oben bürsten und die Reihe dabei mit der anderen Hand stützen."
+    ],
+    "faq": [
+      {
+        "q": "Sieht man die Reihe?",
+        "a": "Das Netzband ist schmal und flach, das Haar der Tresse liegt über den Ringen, und von oben fällt Ihr eigenes Haar darüber. Ihre Friseurin plant die Position gemeinsam mit Ihnen."
+      },
+      {
+        "q": "Hält das?",
+        "a": "Der Halt kommt aus der Einarbeitung an einer Reihe kleiner Ringe in Ihrem eigenen Haar. Butterfly Weft ist eine feste Methode für den Alltag. Wächst Ihr Haar nach, setzt Ihre Friseurin die Reihe nach."
+      },
+      {
+        "q": "Warum wirkt das Blond im Film heller als auf den Fotos?",
+        "a": "Licht verändert, wie Blond wirkt: Im Gegenlicht am Fenster erscheint es kühler und heller, bei warmem Raumlicht goldener. Senden Sie vorab ein Foto Ihres Haares bei Tageslicht; Sie erhalten eine ehrliche Einschätzung, ob der Ton zu Ihnen passt."
+      },
+      {
+        "q": "Was ist der Unterschied zu Genius Weft?",
+        "a": "Beide sind flache Tressen an einer Ringreihe. Bei Butterfly Weft liegt die Tresse so über der Befestigung, dass ihr Haar die Ringe abdeckt; Genius Weft wird meist eingenäht und lässt sich an jeder Stelle zuschneiden. Welche Methode zu Ihrem Haar passt, klären Sie in der persönlichen Beratung."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/433-3.webp",
+      "/assets/products/433-4.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#542f0e",
+      "#ba8b4a",
+      "#dcb981"
+    ],
+    "video": {
+      "poster": "/assets/video/433-film-poster.jpg",
+      "src": "/assets/video/433-film.mp4"
+    }
   }
 ]
