@@ -384,7 +384,7 @@
     "story": "Cabello natural rubio claro, 45 cm de largo y liso, sin coloración química. Double Drawn significa que se han retirado los cabellos más cortos; por eso el cabello se mantiene lleno hasta las puntas en lugar de afinarse. Viene suelto en un manojo, atado arriba, y su peluquera o especialista en extensiones lo procesa después. Un paquete contiene 100 g.",
     "benefits": [
       "Sin coloración química → el cabello conserva su propio tono rubio claro.",
-      "Double Drawn → los largos se mantienen llenos y densos hasta las puntas.",
+      "Double Drawn → más volumen en las puntas: casi todos los cabellos llegan a todo el largo.",
       "Suelto en manojo → su peluquera procesa el cabello como mejor le quede, por ejemplo en bondings de queratina o en una cortina."
     ],
     "howItWorks": "El cabello natural suelto en manojo no se lleva tal cual. Una peluquera o especialista en extensiones lo divide en mechones y lo procesa, por ejemplo en bondings de queratina o en una cortina. El manojo está atado arriba para que todos los cabellos sigan en la misma dirección.",
@@ -397,6 +397,14 @@
       {
         "q": "¿Qué significa Double Drawn?",
         "a": "Al clasificar el cabello, se retiran del manojo los cabellos más cortos. Así, la mayoría tiene casi la misma longitud y las puntas quedan casi tan llenas como la parte superior."
+      },
+      {
+        "q": "¿Qué diferencia hay con Single Drawn?",
+        "a": "En el cabello Single Drawn, los cabellos más cortos se quedan en el manojo y los largos se afinan hacia abajo. En el Double Drawn se retiran; por eso las puntas quedan casi tan llenas como la parte superior."
+      },
+      {
+        "q": "¿Por qué cuesta más el Double Drawn?",
+        "a": "Clasificar el cabello es un trabajo adicional, y para el mismo peso hace falta más cabello, porque se retiran los cabellos más cortos."
       },
       {
         "q": "¿Puedo llevar el cabello directamente?",

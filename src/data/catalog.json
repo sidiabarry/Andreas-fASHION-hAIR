@@ -2094,7 +2094,8 @@
       "#140e0a",
       "#271e19",
       "#726256"
-    ]
+    ],
+    "ends": "tapered"
   },
   {
     "id": 429,
@@ -2537,7 +2538,7 @@
     "story": "Hellblondes Echthaar, 45 cm lang und glatt, ohne chemische Färbung. Double Drawn heißt: Kürzere Haare wurden aussortiert, deshalb bleibt das Haar bis in die Spitzen voll, statt nach unten dünn auszulaufen. Es kommt lose als Bündel, oben zusammengebunden, und wird von Ihrer Friseurin oder Extension-Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
     "benefits": [
       "Ohne chemische Färbung → Das Haar trägt seinen eigenen hellblonden Ton.",
-      "Double Drawn → Die Längen bleiben bis in die Spitzen voll und dicht.",
+      "Double Drawn → Mehr Fülle in den Spitzen: Fast alle Haare reichen über die ganze Länge.",
       "Lose am Bündel → Ihre Friseurin verarbeitet das Haar so, wie es zu Ihnen passt, zum Beispiel zu Keratin-Bondings oder zu einer Tresse."
     ],
     "howItWorks": "Loses Echthaar am Bündel wird nicht direkt getragen. Eine Friseurin oder Extension-Fachfrau teilt es in Strähnen und verarbeitet es weiter, zum Beispiel zu Keratin-Bondings oder zu einer Tresse. Oben ist das Bündel zusammengebunden, damit alle Haare in derselben Richtung liegen bleiben.",
@@ -2550,6 +2551,14 @@
       {
         "q": "Was bedeutet Double Drawn?",
         "a": "Beim Sortieren werden kürzere Haare aus dem Bündel genommen. Dadurch sind die meisten Haare annähernd gleich lang, und die Spitzen bleiben fast so voll wie der obere Teil."
+      },
+      {
+        "q": "Was ist der Unterschied zu Single Drawn?",
+        "a": "Bei Single Drawn bleiben kürzere Haare im Bündel, und die Längen laufen nach unten dünner aus. Bei Double Drawn werden sie aussortiert; deshalb sind die Spitzen fast so voll wie der obere Teil."
+      },
+      {
+        "q": "Warum kostet Double Drawn mehr?",
+        "a": "Das Aussortieren ist zusätzliche Arbeit, und für dasselbe Gewicht wird mehr Haar gebraucht, weil die kürzeren Haare herausgenommen werden."
       },
       {
         "q": "Kann ich das Haar direkt tragen?",
@@ -2573,6 +2582,7 @@
       "#8b6b3d",
       "#b19161",
       "#d2c1ab"
-    ]
+    ],
+    "ends": "full"
   }
 ]

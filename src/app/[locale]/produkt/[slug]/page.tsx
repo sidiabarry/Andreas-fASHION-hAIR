@@ -12,6 +12,7 @@ import { Gallery, type GalleryShot } from "@/components/product/Gallery";
 import { AskWhatsApp } from "@/components/pdp/AskWhatsApp";
 import { Assurance, ColorRow, ColorsBand, PdpDetails, QuickBenefits, TechniqueSpotlight } from "@/components/pdp/PdpBlocks";
 import { METHOD_FACTS } from "@/data/methods";
+import { EndsCompare } from "@/components/pdp/EndsCompare";
 import { MicroHelpers } from "@/components/pdp/MicroHelpers";
 import { PartingCompass } from "@/components/pdp/PartingCompass";
 import { ReturnPreview } from "@/components/pdp/ReturnPreview";
@@ -308,6 +309,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           {isExtension && method ? <TechniqueSpotlight locale={locale} method={method} /> : null}
           {isExtension ? <ColorsBand images={otherPacks} locale={locale} product={`${text.name}, ${text.subtitle}`} /> : null}
           {hair && !isExtension ? <PartingCompass colors={product.swatch ?? null} extraAlt="" extraImage={null} /> : null}
+          {product.ends ? <EndsCompare ends={product.ends} locale={locale} /> : null}
           {product.netWeightGrams ? <WeightCompare grams={product.netWeightGrams} locale={locale} /> : null}
           {hair && !isExtension ? <CustomStrip product={`${text.name}, ${text.subtitle}`} /> : null}
           <RecentlyViewed exclude={product.slug} />

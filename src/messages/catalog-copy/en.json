@@ -384,7 +384,7 @@
     "story": "Light blonde human hair, 45 cm long and straight, not chemically coloured. Double drawn means that shorter hairs have been sorted out, so the hair stays full right to the ends instead of tapering thin. It comes loose as a bundle, tied at the top, and is processed further by your hairdresser or extension specialist. One pack contains 100 g.",
     "benefits": [
       "Not chemically coloured → the hair keeps its own light blonde shade.",
-      "Double drawn → the lengths stay full and dense right to the ends.",
+      "Double drawn → more fullness at the ends: almost all hairs run the full length.",
       "Loose in a bundle → your hairdresser processes the hair to suit you, for example into keratin bonds or a weft."
     ],
     "howItWorks": "Loose human hair in a bundle is not worn as it is. A hairdresser or extension specialist divides it into strands and processes it further, for example into keratin bonds or a weft. The bundle is tied at the top so that all the hairs stay lying in the same direction.",
@@ -397,6 +397,14 @@
       {
         "q": "What does double drawn mean?",
         "a": "When the hair is sorted, shorter hairs are taken out of the bundle. As a result most hairs are roughly the same length, and the ends stay almost as full as the top."
+      },
+      {
+        "q": "How is it different from single drawn?",
+        "a": "With single drawn hair, shorter hairs stay in the bundle and the lengths taper thinner towards the ends. With double drawn hair they are sorted out, so the ends are almost as full as the top."
+      },
+      {
+        "q": "Why does double drawn cost more?",
+        "a": "Sorting is additional work, and more hair is needed for the same weight because the shorter hairs are taken out."
       },
       {
         "q": "Can I wear the hair straight away?",

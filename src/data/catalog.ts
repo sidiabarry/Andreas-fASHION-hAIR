@@ -73,6 +73,8 @@ export type Product = ProductCopy & {
   hidden?: boolean;
   /** GPSR Art. 19: "atelier" = von Andréia selbst gefertigt (Angaben aus company.ts; vom Auftraggeber bestätigt 21.11.2026). */
   manufacturer?: "atelier" | null;
+  /** Spitzen laut Auftraggeberin: "full" = Double Drawn (voll bis unten), "tapered" = natürlich auslaufend. Fehlt = nicht bekannt. */
+  ends?: "full" | "tapered";
   originals: string[];
   madeToOrder: boolean;
   /** Bestand laut Abgleich mit der Inhaberin. "unknown" = noch nicht abgeglichen (Anzeige: Verfügbarkeit wird persönlich bestätigt). */
