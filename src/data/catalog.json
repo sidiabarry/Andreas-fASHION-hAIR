@@ -1803,7 +1803,7 @@
       "50 g je Packung",
       "1 Tresse je Packung"
     ],
-    "image": "/assets/products/425-1.webp",
+    "image": "/assets/products/425-v2-1.webp",
     "restyled": true,
     "originals": [],
     "madeToOrder": false,
@@ -1814,7 +1814,7 @@
     "priceUnit": "pack",
     "weightGrams": 50,
     "imageKind": "staged",
-    "secondImage": "/assets/products/425-2.webp",
+    "secondImage": "/assets/products/425-v2-2.webp",
     "headline": "Langes Goldblond mit Tiefe – gemacht zum Offentragen",
     "story": "Sie stehen am Fenster, drehen den Kopf, und das Licht wandert durch Ihr Haar, von einem Blond ins nächste. So wirkt ein Ombré: Die Farbe verläuft über die Länge, statt an einer Stelle zu wechseln. Dieses Genius Weft trägt Goldblond im Verlauf auf einer besonders flachen Naht, die dicht am Kopf liegt, damit Sie das Haar offen tragen können.",
     "benefits": [
@@ -1843,7 +1843,11 @@
       }
     ],
     "manufacturer": "atelier",
-    "extraImages": [],
+    "extraImages": [
+      "/assets/products/425-v2-3.webp",
+      "/assets/products/425-v2-4.webp",
+      "/assets/products/425-v2-5.webp"
+    ],
     "atelierImages": [
       "/assets/products/425-atelier-1.jpg",
       "/assets/products/425-atelier-2.jpg"
