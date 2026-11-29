@@ -1,0 +1,508 @@
+{
+  "about": {
+    "metaTitle": "Sobre a Andréia",
+    "metaDescription": "A Andréia trabalha com cabelo desde os 19 anos, começando no Rio de Janeiro. Hoje, ela conduz o próprio ateliê em Iserlohn: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
+    "kicker": "Sobre a Andréia",
+    "title": "Não é só cabelo. *É muito mais.*",
+    "lead": "A história de Andréia Pereira Da Costa: do Rio de Janeiro a um ateliê em Iserlohn.",
+    "chaptersLabel": "Sete capítulos",
+    "chapters": [
+      {
+        "label": "Rio de Janeiro",
+        "title": "Aos 19, *tudo começa.*",
+        "text": "No Rio de Janeiro, a Andréia começa a trabalhar com cabelo e segue nesse ofício por muitos anos. No Brasil, o cabelo tem um grande valor. As pessoas dão muita importância a ele, porque é mais do que beleza.",
+        "quote": "“O cabelo mostra quem você é por dentro, de dentro para fora.”"
+      },
+      {
+        "label": "Recomeço",
+        "title": "Um novo país. *Uma nova língua.*",
+        "text": "A Andréia se muda para a Alemanha. Como no início quase não fala alemão, trabalha por muitos anos na área de cuidados, com pessoas com deficiência. Lá, aprende a lidar com as pessoas com paciência e dignidade. Isso marca até hoje a forma como ela atende."
+      },
+      {
+        "label": "Vivência própria",
+        "title": "Ela sabe *como é.*",
+        "text": "A Andréia conhece a perda de cabelo por experiência própria. Ela mesma usa uma peça capilar, que ela mesma confeccionou. Quem a procura conversa com alguém que conhece o olhar no espelho.",
+        "quote": "“Sei muito bem o que o cabelo significa para uma pessoa, porque eu mesma vivi isso.”"
+      },
+      {
+        "label": "Tem que ser de verdade",
+        "title": "De verdade. *E para o dia a dia.*",
+        "text": "Certa vez, ela experimentou uma peça capilar feita de outro tipo de cabelo. No dia a dia, a peça a decepcionou, por exemplo na sauna. Desde então, para ela está decidido: tem que ser cabelo de verdade, e ele precisa dar conta da vida real, não só diante do espelho."
+      },
+      {
+        "label": "O ateliê",
+        "title": "De volta *ao cabelo.*",
+        "text": "Há cerca de três anos, a Andréia abre o próprio ateliê em Iserlohn e volta ao seu ofício: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
+        "quote": "“Sou mais feliz no meu ateliê, quando estou confeccionando as minhas peças.”"
+      },
+      {
+        "label": "A fênix",
+        "title": "Como se *nascesse de novo.*",
+        "text": "O símbolo dela é a fênix. Ela representa o antes e o depois. Quem perdeu cabelo, por alopecia ou simplesmente com o passar dos anos, e volta a se reconhecer no espelho com uma peça capilar adequada, muitas vezes se sente como se tivesse nascido de novo.",
+        "quote": "“Quando o cabelo está de volta, a gente se torna outra pessoa. É como nascer de novo.”"
+      },
+      {
+        "label": "O que a move",
+        "title": "Para *todas e todos.*",
+        "text": "A Andréia quer ajudar pessoas que se sentem como ela mesma já se sentiu um dia. Para toda cor de cabelo, toda textura, toda origem: loiro, castanho, ruivo, preto, liso, ondulado, cacheado, crespo. Ninguém deve pensar: isso não é para mim.",
+        "quote": "“Para mim, o importante é ajudar as pessoas. Assim fico com a consciência tranquila.”"
+      }
+    ],
+    "quoteBy": "Andréia",
+    "colorsLabel": "Cabelo em muitos tons, direto do ateliê",
+    "trustTitle": "Com o que você *pode contar.*",
+    "trust": [
+      {
+        "title": "Cabelo humano, cuidadosamente selecionado",
+        "text": "Selecionado por uma mulher que trabalha com cabelo desde os 19 anos."
+      },
+      {
+        "title": "Confirmado pessoalmente",
+        "text": "Você paga na hora por QR Code ou só depois que a Andréia verificar e confirmar o seu pedido."
+      },
+      {
+        "title": "Sob medida, quando necessário",
+        "text": "O que não existe pronto, a Andréia confecciona no ateliê. Prazo de entrega: {custom} dias úteis."
+      },
+      {
+        "title": "Envio com {carrier}",
+        "text": "Dentro da Alemanha, para a UE e, sob consulta, para o mundo todo."
+      }
+    ],
+    "visitTitle": "Visite *o ateliê.*",
+    "visitLead": "Ou escreva para a Andréia pelo WhatsApp, de preferência com uma foto do seu cabelo à luz do dia. Ela responde pessoalmente.",
+    "visitCta": "Agendar horário pelo WhatsApp",
+    "visitForm": "Solicitação pelo formulário",
+    "hoursLabel": "Horário de funcionamento",
+    "closed": "fechado",
+    "nextTitle": "Chegou a hora *da sua peça?*",
+    "nextExtensions": "Conhecer as extensões",
+    "nextCustom": "Solicitar peça sob medida",
+    "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas sobre fundo escuro",
+    "craftAlt": "Mãos que, com uma agulha fina, implantam fios de cabelo um a um em uma base delicada",
+    "mirrorAlt": "Uma mulher diante de um espelho de moldura dourada, sorrindo e tocando o cabelo"
+  },
+  "extensions": {
+    "title": "Extensões",
+    "lead": "Mais comprimento, mais volume, mais você. Os pacotes abaixo você encomenda diretamente. Outros métodos, comprimentos e quantidades são montados pessoalmente para você, com preço fixo informado antes.",
+    "methodsTitle": "Seis métodos",
+    "butterfly": "Butterfly Weft",
+    "butterflyText": "Uma tela (weft) especialmente fina e flexível, que fica rente à cabeça.",
+    "genius": "Genius Weft",
+    "geniusText": "Uma tela fina que pode ser cortada na largura desejada.",
+    "invisible": "Invisible Tape",
+    "invisibleText": "Extensões de fita adesiva com uma fita especialmente fina e discreta.",
+    "tape": "Tape-In",
+    "tapeText": "Mechas com fita adesiva, aplicadas entre os fios do seu próprio cabelo.",
+    "keratin": "Bondings de queratina",
+    "keratinText": "Mechas individuais fixadas ao seu próprio cabelo com um ponto de queratina.",
+    "clip": "Clip-in",
+    "clipText": "Peças prontas para prender por conta própria, sem ir ao salão. Por exemplo, para ganhar comprimento quando o seu cabelo está na altura dos ombros.",
+    "formTitle": "Solicitar extensões",
+    "salonTitle": "Para salões e cabeleireiras",
+    "salonText": "Você quer adquirir extensões de cabelo humano em quantidade para o seu salão? Você recebe uma proposta individual.",
+    "salonCta": "Solicitar como salão",
+    "otherTitle": "Outro método, comprimento ou quantidade?",
+    "otherText": "O que você não encontra aqui é montado para você sob consulta. Salões e cabeleireiras também recebem uma proposta personalizada.",
+    "metaTitle": "Extensões de cabelo humano: métodos, cor, atendimento",
+    "heroTitle": "Mais comprimento, mais volume, mais você.",
+    "heroLead": "Extensões de cabelo humano, feitas à mão em Iserlohn. Os pacotes você encomenda diretamente; todo o resto é montado pessoalmente para você.",
+    "shopCta": "Ver pacotes",
+    "adviceCta": "Solicitar atendimento",
+    "methodsLead": "Em um atendimento personalizado, você descobre qual combina com o seu cabelo e a sua rotina.",
+    "inShop": "{count, plural, one {# pacote na loja} other {# pacotes na loja}}",
+    "onRequest": "Sob consulta",
+    "colorTitle": "Encontrar a cor certa",
+    "colorLead": "O seu cabelo é comparado pessoalmente com a peça.",
+    "colorSteps": {
+      "light": {
+        "title": "Use a luz do dia",
+        "text": "Fotografe o seu cabelo perto da janela, sem flash e sem filtro."
+      },
+      "photo": {
+        "title": "Envie uma foto",
+        "text": "O mais fácil é pelo WhatsApp; se preferir, por meio de uma solicitação."
+      },
+      "answer": {
+        "title": "Recomendação honesta",
+        "text": "Você fica sabendo qual tom combina com o seu cabelo, mesmo que ele não esteja na loja."
+      }
+    },
+    "packKicker": "Atendimento",
+    "packTitle": "De quantos pacotes eu preciso?",
+    "packText": "A quantidade de cabelo de que você precisa depende do seu próprio cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido.",
+    "packWhatsapp": "Perguntar pelo WhatsApp",
+    "packAsk": "Ou enviar como solicitação",
+    "productsTitle": "Extensões na loja",
+    "allPacks": "Todas as extensões da coleção",
+    "thin": "Tela extrafina",
+    "thinText": "Muito cabelo em uma tela extrafina e flexível, que se ajusta ao formato da cabeça."
+  },
+  "custom": {
+    "metaTitle": "Solicitar peça sob medida",
+    "kicker": "Sob medida",
+    "title": "Uma peça criada só para você.",
+    "lead": "Comprimento, cor, textura e quantidade são ajustados a você. Em seis passos curtos, você descreve o que deseja e recebe uma resposta pessoal.",
+    "timing": "Prazo de entrega dentro da Alemanha: {mFrom} a {mTo} dias úteis, assim que todas as informações e – no caso de pagamento antecipado ou PayPal – o seu pagamento forem recebidos. Peças sob medida não estão sujeitas ao direito de arrependimento, porque são feitas só para você.",
+    "stepOf": "Passo {step} de {total}",
+    "next": "Continuar",
+    "back": "Voltar",
+    "optional": "opcional",
+    "sending": "Enviando",
+    "strip": {
+      "kicker": "Sob medida",
+      "title": "Não encontrou a sua cor ou o seu comprimento?",
+      "text": "Feito sob medida no ateliê: tipo de peça, comprimento, cor, textura e quantidade, do jeito que você deseja.",
+      "cta": "Solicitar peça sob medida"
+    },
+    "steps": {
+      "system": {
+        "title": "Que tipo de peça?",
+        "hint": "Escolha o que deve ser confeccionado. Se estiver em dúvida, escolha a última opção."
+      },
+      "length": {
+        "title": "Qual comprimento?",
+        "hint": "Por exemplo, 55 cm. Em peças capilares, vale o comprimento do cabelo.",
+        "label": "Comprimento desejado"
+      },
+      "color": {
+        "title": "Qual cor?",
+        "hint": "Descreva o tom com as suas próprias palavras. Depois da solicitação, envie uma foto do seu cabelo à luz do dia pelo WhatsApp ou em resposta ao e-mail.",
+        "label": "Cor do cabelo"
+      },
+      "structure": {
+        "title": "Qual textura?",
+        "hint": "Liso, ondulado ou cacheado."
+      },
+      "amount": {
+        "title": "Qual quantidade?",
+        "hint": "Por exemplo, o número de pacotes ou os gramas. Se não souber, deixe o campo em branco; você receberá um atendimento personalizado.",
+        "label": "Quantidade"
+      },
+      "contact": {
+        "title": "Para onde enviamos a resposta?",
+        "hint": "Com esta solicitação, você ainda não está comprando nada. Você recebe uma proposta com preço fixo."
+      }
+    },
+    "systems": {
+      "topper": "Topper",
+      "peruecke": "Peruca",
+      "pony": "Franja",
+      "haarsystem": "Prótese capilar masculina",
+      "unsure": "Ainda não sei"
+    },
+    "methods": {
+      "butterfly": "Butterfly Weft",
+      "genius": "Genius Weft",
+      "invisible": "Invisible Tape",
+      "tape": "Tape-In",
+      "keratin": "Bondings de queratina",
+      "clip": "Clip-in",
+      "thin": "Tela extrafina"
+    },
+    "structures": {
+      "glatt": "Liso",
+      "wellig": "Ondulado",
+      "lockig": "Cacheado",
+      "unsure": "Ainda não sei"
+    }
+  },
+  "ext": {
+    "metaTitle": "Extensões de cabelo humano: sete técnicas, cor à sua escolha",
+    "metaDescription": "Extensões de cabelo humano, feitas à mão pela Andréia em Iserlohn: Clip-in, tela extrafina, Genius Weft, Butterfly Weft, Invisible Tape, Tape-In e bondings de queratina. Em três perguntas, você chega à técnica ideal; qualquer cor sob consulta.",
+    "hero": {
+      "kicker": "Extensões · cabelo humano · feitas à mão em Iserlohn",
+      "title": "Seu cabelo. *Só que mais longo e mais volumoso.*",
+      "lead": "Mais comprimento, mais volume e a sensação de voltar a ser totalmente você. Cabelo humano da melhor qualidade, trabalhado à mão em sete técnicas. Em três perguntas, você encontra a técnica que combina com o seu cabelo e a sua rotina; todo o resto se define em um atendimento personalizado.",
+      "ctaFinder": "Encontrar a técnica ideal",
+      "ctaShop": "Pronta entrega",
+      "priceFrom": "a partir de {price} por pacote",
+      "proof": [
+        "100 % cabelo humano, especialmente fino",
+        "Comparação de cor por foto antes de você pagar",
+        "Pague quando quiser",
+        "Qualquer tom sob consulta"
+      ],
+      "filmLabel": "Vídeo do ateliê: tela extrafina, cacheado natural",
+      "tileLabel": "Ver {name}",
+      "filmKicker": "Vídeo do ateliê"
+    },
+    "nav": {
+      "label": "Técnicas",
+      "title": "Sete técnicas. *Uma combina com você.*",
+      "lead": "Cada técnica responde de um jeito diferente ao mesmo desejo: mais comprimento, mais volume, mais você. Toque em uma para ver como ela fica."
+    },
+    "finder": {
+      "kicker": "Guia de técnicas",
+      "title": "Em três perguntas, *a técnica ideal*",
+      "lead": "Uma orientação honesta em meio minuto. A recomendação final você recebe pessoalmente, antes de fazer o pedido.",
+      "step": "Pergunta {n} de 3",
+      "back": "Voltar",
+      "restart": "Recomeçar",
+      "q1": "Quem vai colocar as extensões?",
+      "q1a": "Eu mesma, quando quiser",
+      "q1b": "Minha cabeleireira, para o dia a dia",
+      "q2": "Como é o seu cabelo?",
+      "q2a": "Mais fino ou ralo",
+      "q2b": "De médio a encorpado",
+      "q2c": "Cacheado",
+      "q3": "O que é mais importante para você?",
+      "q3a": "Comprimento para ocasiões especiais",
+      "q3b": "Volume que dura",
+      "q3c": "Penteados livres, inclusive presos",
+      "q3d": "O mais rente possível à cabeça",
+      "resultTitle": "Isto combina com você",
+      "resultLead": "É o que resulta das suas respostas. Antes do pedido, a recomendação é confirmada pessoalmente, sem compromisso.",
+      "best": "A melhor opção",
+      "also": "Também é uma boa opção",
+      "toTechnique": "Ver a técnica",
+      "toPacks": "Ver pacotes",
+      "confirm": "Pedir a confirmação pessoal da recomendação",
+      "selfNote": "Os clip-ins você mesma coloca. Todas as outras técnicas são aplicadas por uma cabeleireira ou profissional de extensões."
+    },
+    "labels": {
+      "count": "{n} / 7",
+      "how": "Como funciona",
+      "who": "Aplicação",
+      "fix": "Fixação",
+      "wear": "Uso",
+      "heatGlue": "Calor e cola",
+      "best": "Ideal para",
+      "pros": "Suas vantagens",
+      "consider": "Bom saber",
+      "inShop": "Pronta entrega",
+      "onRequest": "Sob consulta, em qualquer tom, comprimento e quantidade. Você recebe um preço fixo antes.",
+      "requestCta": "Solicitar esta técnica",
+      "otherColors": "Também em outras cores, sob consulta",
+      "film": "Vídeo",
+      "diagram": "Ilustração: como {name} se fixa no próprio cabelo, com lupa sobre a fixação",
+      "onRequestBadge": "Sob consulta",
+      "legendOwn": "Seu cabelo",
+      "legendExt": "Extensão",
+      "legendFix": "Fixação",
+      "detailCaption": "Detalhe",
+      "pairRegion": "{name}: ilustração e detalhe, deslize para ver"
+    },
+    "methods": {
+      "clip": {
+        "name": "Clip-in",
+        "tagline": "Comprimento para hoje à noite. Amanhã, de novo só o seu cabelo.",
+        "how": "Telas com pequenas presilhas na borda superior. De manhã, você as coloca sob uma camada do seu próprio cabelo; à noite, tira de novo. Seu cabelo continua como está: nada é colado nem aquecido, e você não precisa marcar horário.",
+        "who": "Você mesma",
+        "fix": "Presilhas na tela",
+        "wear": "Durante o dia, retirado à noite",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Cabelo na altura dos ombros ou mais longo, ocasiões especiais e o primeiro passo para mais comprimento",
+        "pros": [
+          "Colocado por você mesma, sempre que quiser",
+          "Preserva o seu próprio cabelo: nada é colado nem aquecido",
+          "O jeito mais fácil de experimentar mais comprimento"
+        ],
+        "consider": [
+          "Retire à noite: assim o cabelo e o couro cabeludo descansam durante a noite",
+          "Com cabelo muito fino, faça pausas de alguns dias de vez em quando"
+        ]
+      },
+      "thin": {
+        "name": "Tela extrafina",
+        "tagline": "Tão fina que se ajusta à sua cabeça.",
+        "how": "Muito cabelo em uma tela extrafina e flexível. Uma cabeleireira ou profissional de extensões a fixa em uma fileira de microanéis no seu próprio cabelo, geralmente com costura. A tela acompanha a curvatura da sua cabeça, e o seu próprio cabelo cai por cima e a cobre.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fileira de microanéis, geralmente costurada",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Cabelo fino a médio, inclusive cacheado",
+        "pros": [
+          "Quase não marca e acompanha o formato da sua cabeça",
+          "Muito volume com uma única fileira plana",
+          "Reutilizável na manutenção: seu investimento continua valendo"
+        ],
+        "consider": [
+          "Aplicada por uma profissional, para uma fixação segura e rente",
+          "Quando o seu cabelo cresce, a fileira é reposicionada"
+        ]
+      },
+      "genius": {
+        "name": "Genius Weft",
+        "tagline": "Uma costura plana, cortada sob medida para o formato da sua cabeça.",
+        "how": "Uma tela costurada à máquina, sem fios de retorno na costura e, por isso, especialmente plana. Ela pode ser cortada em qualquer ponto sem desfiar e é fixada em uma fileira de microanéis no seu próprio cabelo, geralmente com costura.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fileira de microanéis, geralmente costurada",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Cabelo fino a médio que deve ganhar bastante densidade",
+        "pros": [
+          "Costura plana sem fios de retorno, fica rente à cabeça",
+          "Cortada na medida exata da largura da sua cabeça",
+          "Reutilizável na manutenção: seu investimento continua valendo"
+        ],
+        "consider": [
+          "Aplicada por uma profissional, para uma fixação segura e rente",
+          "Quando o seu cabelo cresce, a fileira é reposicionada"
+        ]
+      },
+      "butterfly": {
+        "name": "Butterfly Weft",
+        "tagline": "A tela esconde a própria fixação.",
+        "how": "A tela é fixada em uma fileira de microanéis e posicionada de modo que o cabelo da própria tela cubra os anéis. O seu próprio cabelo cai por cima. Fileira por fileira, o volume se forma em toda a parte de trás da cabeça.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fileira de microanéis, coberta pela tela",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, sem cola",
+        "best": "Muito comprimento e volume que dura",
+        "pros": [
+          "Os microanéis desaparecem sob o cabelo da tela",
+          "Fileiras largas dão volume a toda a parte de trás da cabeça",
+          "Reutilizável na manutenção: seu investimento continua valendo"
+        ],
+        "consider": [
+          "Aplicada por uma profissional, para uma fixação segura e rente",
+          "Quando o seu cabelo cresce, a fileira é reposicionada"
+        ]
+      },
+      "invisible": {
+        "name": "Invisible Tape",
+        "tagline": "A fita adesiva mais fina. Para mudar a risca e fazer penteados presos.",
+        "how": "Cabelo em uma fita adesiva especialmente fina e plana, implantado até a borda. Assim, a transição para a raiz fica especialmente discreta. A profissional aplica as fitas perto da raiz, em mechas finas do seu próprio cabelo.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fita adesiva fina e plana",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, com fita adesiva",
+        "best": "Cabelo fino e quem gosta de usar o cabelo preso",
+        "pros": [
+          "Fica rente e leve na cabeça",
+          "Mudar a risca, pentear para trás, prender",
+          "Reutilizável na manutenção com fitas adesivas novas"
+        ],
+        "consider": [
+          "Não lave o cabelo nas primeiras 48 horas, para que as fitas fiquem bem aderidas",
+          "Óleo e condicionador só no comprimento, não nas fitas"
+        ]
+      },
+      "tape": {
+        "name": "Tape-In",
+        "tagline": "O clássico consagrado entre os métodos fixos.",
+        "how": "Fitas adesivas mais largas com cabelo, aplicadas perto da raiz em mechas finas do seu próprio cabelo, muitas vezes em sanduíche, com duas fitas. Quando o seu cabelo cresce, as fitas são retiradas e recolocadas com fitas adesivas novas.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Fita adesiva, muitas vezes em sanduíche",
+        "wear": "Permanente, com manutenção",
+        "heatGlue": "Sem calor, com fita adesiva",
+        "best": "Quem procura um método permanente e consagrado",
+        "pros": [
+          "Muito volume em faixas largas e planas",
+          "Aplicado sem calor",
+          "Reutilizável na manutenção com fitas adesivas novas"
+        ],
+        "consider": [
+          "Óleo e condicionador só no comprimento, não nas fitas"
+        ]
+      },
+      "keratin": {
+        "name": "Bondings de queratina",
+        "tagline": "Mecha por mecha. Para penteados em todas as direções.",
+        "how": "Mechas individuais com um pequeno ponto de queratina, que a profissional fixa com calor em mechas finas do seu próprio cabelo. Como cada mecha fica separada, o cabelo pode ser penteado livremente, inclusive preso.",
+        "who": "Cabeleireira ou profissional de extensões",
+        "fix": "Ponto de queratina em cada mecha",
+        "wear": "Permanente, cresce junto com o cabelo",
+        "heatGlue": "Com calor, ponto de queratina",
+        "best": "Penteados livres e cabelo preso",
+        "pros": [
+          "Pontos pequenos, aplicados mecha por mecha",
+          "Penteados livres: solto, em trança ou preso"
+        ],
+        "consider": [
+          "A aplicação com calor exige um horário mais longo com a profissional",
+          "Depois que crescem, as mechas são retiradas"
+        ]
+      }
+    },
+    "compare": {
+      "kicker": "Comparação",
+      "title": "Todas as técnicas *num só olhar*",
+      "lead": "As principais diferenças lado a lado. O que decide é o que mais importa para você.",
+      "technique": "Técnica",
+      "who": "Quem aplica",
+      "fix": "Fixação",
+      "heat": "Calor",
+      "glue": "Cola",
+      "daily": "Retirar à noite",
+      "reuse": "Reutilizável na manutenção",
+      "best": "Ideal para",
+      "yes": "Sim",
+      "no": "Não",
+      "self": "Você mesma",
+      "pro": "Profissional",
+      "newTape": "Sim, com fitas novas",
+      "always": "Repetidas vezes",
+      "regrow": "Nova aplicação",
+      "tape": "Fita adesiva",
+      "keratin": "Queratina"
+    },
+    "color": {
+      "kicker": "Cor",
+      "title": "O seu tom. *Mesmo que não esteja na loja.*",
+      "lead": "Toda técnica está disponível sob consulta em qualquer tom, comprimento e quantidade, do loiro platinado ao preto, do liso ao cacheado. O seu tom é definido pessoalmente a partir de uma foto do seu cabelo, e não por uma cartela de cores na tela.",
+      "whatsapp": "Enviar foto pelo WhatsApp",
+      "ask": "Solicitar a cor desejada",
+      "note": "Devido às diferentes configurações de tela, as cores podem variar um pouco. Por isso, cada tom é comparado antes com uma foto do seu cabelo."
+    },
+    "shop": {
+      "title": "Pronta *entrega*",
+      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar."
+    },
+    "faq": {
+      "title": "Perguntas que quase toda cliente faz",
+      "items": [
+        {
+          "q": "Qual técnica combina com cabelo fino?",
+          "a": "Com cabelo fino, o que importa é que a fixação continue plana e leve. Já se mostraram boas escolhas a tela extrafina, a Genius Weft e a Invisible Tape. Envie uma foto do seu cabelo e receba uma recomendação honesta sobre o que ele suporta bem."
+        },
+        {
+          "q": "Dá para perceber que estou usando extensões?",
+          "a": "A fixação fica sob uma camada do seu próprio cabelo, que cai por cima. O decisivo são o tom certo e a quantidade adequada, e ambos são definidos com você antes. Por ser cabelo de verdade, ele se movimenta como o seu e pode ser cuidado da mesma forma."
+        },
+        {
+          "q": "As extensões danificam o meu cabelo?",
+          "a": "Resposta honesta: depende da técnica e da aplicação. Os clip-ins você usa só durante o dia, sem cola e sem calor. As telas distribuem o peso por uma fileira inteira. O importante é ter uma profissional experiente, a quantidade certa para o seu cabelo e fazer a manutenção no tempo certo. É exatamente sobre isso que você recebe orientação antes."
+        },
+        {
+          "q": "Posso colocar as extensões sozinha?",
+          "a": "Os clip-ins, sim: você os coloca de manhã e os tira à noite. Todas as outras técnicas ficam fixas no próprio cabelo e são aplicadas por uma cabeleireira ou profissional de extensões."
+        },
+        {
+          "q": "Quem aplica telas, fitas e bondings?",
+          "a": "A sua cabeleireira ou uma profissional de extensões. Antes, a técnica, o tom e a quantidade são definidos com você, para que você vá ao horário marcado com exatamente o cabelo certo."
+        },
+        {
+          "q": "O meu tom está disponível?",
+          "a": "Se não estiver na loja: sob consulta. Toda técnica está disponível em qualquer tom, comprimento e quantidade. Envie uma foto do seu cabelo à luz do dia, sem flash."
+        },
+        {
+          "q": "De quantos pacotes eu preciso?",
+          "a": "Depende do seu cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido; o mais fácil é pelo WhatsApp, com uma foto."
+        },
+        {
+          "q": "Por que o cabelo humano custa mais do que o sintético?",
+          "a": "O cabelo humano pode ser lavado, secado com secador e modelado como o seu, e também tem o mesmo toque. Cada pacote é de cabelo humano fino do Vietnã, trabalhado no ateliê em Iserlohn e conferido pessoalmente antes do envio. Telas e fitas podem ser reutilizadas na manutenção."
+        },
+        {
+          "q": "Quando eu pago?",
+          "a": "Quando você quiser: logo após o pedido, por QR Code no app do seu banco, ou só depois da confirmação pessoal. Nada é debitado automaticamente."
+        },
+        {
+          "q": "E se as extensões não servirem?",
+          "a": "Você tem 14 dias de direito de arrependimento a partir do recebimento da mercadoria. Todo o resto está nas informações sobre o direito de arrependimento."
+        }
+      ]
+    },
+    "note": "Fotos de produtos editadas com IA, cores comparadas com fotos sem edição do ateliê. Vídeos: gravações reais do ateliê. Tape-In e bondings de queratina: sob consulta, representados por ilustração.",
+    "mega": {
+      "title": "Extensões",
+      "text": "Sete técnicas em cabelo humano fino, feitas à mão em Iserlohn. Encontre a sua em três perguntas.",
+      "finder": "Abrir o guia de técnicas",
+      "all": "Ver todas as extensões",
+      "toggle": "Mostrar técnicas",
+      "headline": "Sete técnicas. *Uma combina com você.*"
+    }
+  }
+}
