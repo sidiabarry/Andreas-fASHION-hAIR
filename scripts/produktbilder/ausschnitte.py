@@ -28,10 +28,14 @@ CATALOG = ROOT / "src" / "data" / "catalog.json"
 AUSSCHNITTE = [
     ("423-technik-1.webp", "423-3.webp", 34, 0, 768, 1024, "ein Clip ganz, mit Tressenkante"),
     ("429-technik-1.webp", "429-1.webp", 267, 280, 720, 960, "die drei Tressenkanten"),
-    ("435-technik-1.webp", "435-1.webp", 332, 442, 720, 960, "die vollen Spitzen"),
+    # 435-technik-1: ab y = 456, damit Kartenecke und ihr Schatten (bis y ≈ 455) nicht im Bild sind;
+    # die Quelle ist nur 1402 px hoch, deshalb 708 × 944 statt 720 × 960 (freigegeben 29.11.2026).
+    ("435-technik-1.webp", "435-1.webp", 338, 456, 708, 944, "die vollen Spitzen"),
     ("435-technik-2.webp", "435-1.webp", 0, 0, 720, 960, "Karte und Bindung am Bündel"),
 ]
 MIN_BREITE, MIN_HOEHE = 720, 960
+# Freigegebene Ausnahmen vom Mindestmaß (sauberer Rand wichtiger als 12 px Breite)
+AUSNAHMEN_MINDESTMASS = {"435-technik-1.webp": (708, 944)}
 BILDFELDER = ("image", "secondImage", "extraImages", "atelierImages")
 
 
@@ -85,8 +89,9 @@ def main() -> None:
     nur_pruefen = "--pruefen" in sys.argv[1:]
     fehler: list[str] = []
     for ziel_name, quelle_name, x, y, b, h, _inhalt in AUSSCHNITTE:
-        if b < MIN_BREITE or h < MIN_HOEHE or b * 4 != h * 3:
-            fehler.append(f"{ziel_name}: {b}x{h} ist nicht 3:4 oder kleiner als {MIN_BREITE}x{MIN_HOEHE}")
+        min_b, min_h = AUSNAHMEN_MINDESTMASS.get(ziel_name, (MIN_BREITE, MIN_HOEHE))
+        if b < min_b or h < min_h or b * 4 != h * 3:
+            fehler.append(f"{ziel_name}: {b}x{h} ist nicht 3:4 oder kleiner als {min_b}x{min_h}")
             continue
         ziel = PRODUCTS / ziel_name
         soll = ausschnitt(PRODUCTS / quelle_name, x, y, b, h)
