@@ -9,7 +9,8 @@
  * Tafel (360 × 360): Hinterkopf mit Wirbel, Strähnen in sechs Gruppen; im Fenster an der Reihe sitzt die Befestigung
  * jeder Technik; darunter reicht die Extension in Gold sichtbar tiefer. Medaillon rechts zeigt die Befestigung
  * vergrößert mit einem Merkzeichen je Technik. Ziffern: I eigenes Haar, II Befestigung, III Extension (Legende in der
- * Seite, übersetzt). Siegel (140 × 140, technik-<id>-detail.svg): eigene, vereinfachte Zeichnung für 44–160 px.
+ * Seite, übersetzt). Siegel (140 × 140, technik-<id>-detail.svg): eigene, vereinfachte Zeichnung für 44–160 px,
+ * Goldring ohne inneren Tuschering, kein Strich unter 2.2.
  *
  * Was jede Technik zeigt, folgt den Methodentexten (src/messages/de.json, ext.methods.*): Clips an der Tresse;
  * Tresse an einer Ringreihe (extra dünnes Band, Genius als flache Naht, Butterfly mit Haar über der Reihe);
@@ -443,7 +444,7 @@ function inSheen(x, y) {
 }
 
 /**
- * Eigenes Haar: 28 Strähnen in sechs Gruppen. Jede Gruppe läuft unten zu einer Spitze zusammen (Locke) und
+ * Eigenes Haar: 26 Strähnen in sechs Gruppen. Jede Gruppe läuft unten zu einer Spitze zusammen (Locke) und
  * schwingt leicht; die mittlere Strähne einer Gruppe ist die längste. Liefert die Pfade und die vollen
  * Mittellinien (für die Verdeckung der Extension).
  */
@@ -456,6 +457,7 @@ function ownHair(rand, occ) {
   });
   const paths = [];
   const lines = [];
+  const tips = GROUPS.map(() => []);
   for (const s of strands) {
     const crown = crownPath(Math.round(phiFor(s.xd) * 4) / 4).pts;
     const start = Math.round(9 + ((s.k * 3 + s.g * 2) % 5) * 3.4 + rand() * 2);
@@ -474,6 +476,7 @@ function ownHair(rand, occ) {
     const fall = sample([top[Math.max(0, top.length - 7)], top[top.length - 1], ...ys.map((y) => [fx(y), y]), [fx(yt), yt]], 10).slice(10);
     const cl = densify([...top, ...fall], 1);
     lines.push(cl);
+    tips[s.g].push(cl[cl.length - 1][0]);
     // Schattenseite: rechte Kante jeder Locke kräftiger, Innenstriche leichter; rechts der Mitte insgesamt kräftiger
     const side = clamp((s.xd - (CX - 78)) / 156);
     const edge = s.k === GROUPS[s.g] - 1 ? 0.32 : s.k === 0 ? 0.12 : 0;
@@ -491,7 +494,8 @@ function ownHair(rand, occ) {
     }
     paths.push(...engrave(densify(sample(pts, 3), 0.8), (t) => 1.1 * swell(t, 0.3, 0.45), { res: 5 }));
   }
-  return { lines, paths };
+  const lockTips = tips.map((xs) => xs.reduce((a, v) => a + v, 0) / xs.length);
+  return { lines, notches: lockTips.slice(1).map((x, g) => (x + lockTips[g]) / 2), paths };
 }
 
 /** Wo eigenes Haar liegt: Punkt (x, y) liegt höchstens r neben einer Strähne gleicher Höhe */
@@ -544,8 +548,44 @@ function extRoots(id, rand) {
   return Array.from({ length: count }, (_, i) => CX - 52 + (104 * (i + 0.25 + rand() * 0.5)) / count);
 }
 
-function extHair(id, rand, covered, occBelow) {
+/**
+ * Extension als Strähnen: 22 Goldlinien in fünf Locken zu 4–5 Linien. Die Locken liegen in den Kerben zwischen den
+ * Locken des eigenen Haars, setzen deren Schwung fort (oben leicht nach links, unten zurück), laufen zu Spitzen
+ * zusammen und sind verschieden lang; so entsteht unten eine weiche, unregelmäßige Kante.
+ * Liefert die Mittellinien mit Breite; gestochen wird erst in der Tafel (Verdeckung, Hinweislinie III).
+ */
+const EXT_LOCKS = [4, 5, 4, 5, 4];
+function extLines(id, rand, notches) {
   const roots = extRoots(id, rand).sort((a, b) => a - b);
+  const bottom = FIX_BOTTOM[id];
+  const lines = [];
+  let i = 0;
+  EXT_LOCKS.forEach((count, L) => {
+    const c = notches[L];
+    const tipL = extHemY(c) - 2 - rand() * 6;
+    const sway = 2 + rand() * 1.2;
+    const hw0 = 12.5 + rand() * 1.5;
+    const lockX = (y) => {
+      const v = clamp((y - 190) / (tipL - 190));
+      return c - sway * (Math.sin(Math.PI * v) + 0.4 * Math.sin(2 * Math.PI * v));
+    };
+    for (let k = 0; k < count; k++, i++) {
+      const r = (k / (count - 1)) * 2 - 1;
+      const x0 = roots[i];
+      const y0 = rowY(x0) + bottom - 0.5;
+      const tip = tipL - 13 * Math.abs(r) ** 1.3 - rand() * 4;
+      const x = (y) => lockX(y) + r * hw0 * (1 - 0.58 * smoothstep(196, tip, y));
+      const ys = [190, 222, 252, 280].filter((y) => y < tip - 8);
+      const cl = curve([[x0, y0], [lerp(x0, x(190), 0.12), y0 + 18], ...ys.map((y) => [x(y), y]), [x(tip), tip]]);
+      const side = clamp((c - (CX - 60)) / 120);
+      const w = Math.min(1.9, 1.15 + 0.35 * side + (k === count - 1 ? 0.3 : k === 0 ? 0.1 : 0) + rand() * 0.1);
+      lines.push({ cl, w });
+    }
+  });
+  return lines;
+}
+
+function extHair(id, lines, covered, occBelow) {
   const bottom = FIX_BOTTOM[id];
   const stub = Math.max(WIN.down + 3, bottom + 6);
   // Unter dem eigenen Haar verdeckt; sichtbar im Fenster, in den Kerben zwischen den Lockenspitzen und darunter
@@ -555,25 +595,7 @@ function extHair(id, rand, covered, occBelow) {
     { hit: (x, y) => y >= 200 && covered(x, y), taper: 12 },
     ...occBelow,
   ];
-  const paths = [];
-  roots.forEach((x0, i) => {
-    const f = (i + 0.5) / roots.length;
-    const u = f * 2 - 1;
-    const y0 = rowY(x0) + bottom - 0.5;
-    const xt = CX + u * 70 + (rand() - 0.5) * 2;
-    const yt = extHemY(xt) - rand() * 7;
-    const sw = 3.2 * Math.sin(u * 2.2 + 0.7) + (rand() - 0.5) * 0.8;
-    const cl = curve([
-      [x0, y0],
-      [lerp(x0, xt, 0.08), y0 + 22],
-      [lerp(x0, xt, 0.5) + sw, lerp(y0, yt, 0.5)],
-      [lerp(x0, xt, 0.8) - sw * 0.5, lerp(y0, yt, 0.8)],
-      [xt, yt],
-    ]);
-    const w = 1.15 + 0.5 * clamp((u + 1) / 2) + rand() * 0.24;
-    paths.push(...engrave(cl, (t, p, s) => w * smoothstep(0, 3, s) * smoothstep(1, 0.7, t), { occ: cover, res: 30 }));
-  });
-  return paths;
+  return lines.flatMap(({ cl, w }) => engrave(cl, (t, p, s) => w * smoothstep(0, 3, s) * smoothstep(0, 24, (t > 0 ? s / t : 0) - s), { occ: cover, res: 30 }));
 }
 
 /* ---------- Büste: Schulterkontur, rechts im Schatten, vier Schraffurstriche ---------- */
@@ -587,9 +609,10 @@ function bust(occ) {
   ];
   const left = right.map(([x, y]) => [2 * CX - x, y]);
   const out = [];
-  // rechts liegt das Medaillon auf der Schulter: die Kontur tritt erst unter ihm hervor
-  out.push(...engrave(curve(right), (t) => 2.4 * swell(t, 0.16, 0.3), { occ: [{ hit: (x, y) => y < 280, taper: 4 }, ...occ], res: 12 }));
-  out.push(...engrave(curve(left), (t) => 1.6 * swell(t, 0.16, 0.3), { occ, res: 12 }));
+  // rechts liegt das Medaillon auf der Schulter: die Kontur läuft dahinter durch und endet hart unter dem Goldring
+  const behindMedal = { hit: (x, y) => Math.hypot(x - MED.x, y - MED.y) < MED.r + 0.6, taper: 0 };
+  out.push(...engrave(curve(right), (t) => 2.4 * swell(t, 0.07, 0.3), { occ: [behindMedal, ...occ], res: 12 }));
+  out.push(...engrave(curve(left), (t) => 1.6 * swell(t, 0.07, 0.3), { occ, res: 12 }));
   // Schraffur im Schatten: 45° nach rechts fallend, Abstand 2.8, endet kurz vor der Kontur
   let d = "";
   for (let k = 0; k < 4; k++) {
@@ -816,16 +839,27 @@ function plate(id) {
     { hit: nearSeg(markA, markB, 2.6), taper: 1.6 },
     { hit: (x, y) => Math.hypot(x - mark[0], y - mark[1]) < MARK.r + 2.4, taper: 2 },
     { hit: nearSeg(NUMS.I.from, NUMS.I.to, 2.6), taper: 1.6 },
-    { hit: nearSeg(NUMS.III.from, NUMS.III.to, 2.6), taper: 1.6 },
   ];
   const windowOcc = { hit: (x, y) => Math.abs(x - CX) <= WIN.half && y > rowY(x) - WIN.up && y < rowY(x) + WIN.down, taper: 5 };
   const sheenOcc = { hit: inSheen, taper: 7 };
-  const occHair = [windowOcc, sheenOcc, medOcc, ...leaders];
 
-  const b = bust([medOcc, ...leaders]);
-  const own = ownHair(hairRand, occHair);
+  const own = ownHair(hairRand, [windowOcc, sheenOcc, medOcc, ...leaders]);
   const covered = coverage(own.lines, 4.2);
-  const ext = extHair(id, rand, (x, y) => covered(x, y + 6), [medOcc, ...leaders]);
+  const goldLines = extLines(id, rand, own.notches);
+  // Hinweislinie III endet auf einer Goldsträhne nahe (CX − 48, 296); die Strähne läuft unter dem Punkt durch
+  let iii = NUMS.III.to;
+  let best = Infinity;
+  for (const { cl } of goldLines)
+    for (const p of cl) {
+      const dist = Math.hypot(p[0] - NUMS.III.to[0], (p[1] - NUMS.III.to[1]) * 3);
+      if (dist < best) [best, iii] = [dist, p];
+    }
+  const iiiLen = Math.hypot(iii[0] - NUMS.III.from[0], iii[1] - NUMS.III.from[1]);
+  const iiiStop = [lerp(NUMS.III.from[0], iii[0], 1 - 3.6 / iiiLen), lerp(NUMS.III.from[1], iii[1], 1 - 3.6 / iiiLen)];
+  leaders.push({ hit: nearSeg(NUMS.III.from, iiiStop, 2.6), taper: 1.6 });
+
+  const b = bust(leaders);
+  const ext = extHair(id, goldLines, (x, y) => covered(x, y + 6), [medOcc, ...leaders]);
   const contour = hairContour([medOcc, ...leaders]);
   const med = MED_FIX[id](rand);
   const nI = numeral(1, ...NUMS.I.at);
@@ -847,7 +881,7 @@ function plate(id) {
       `<path d="${nI.stems}${nII.stems}${nIII.stems}" stroke="${NUM}" stroke-width="1.8"/><path d="${nI.serifs}${nII.serifs}${nIII.serifs}" stroke="${NUM}" stroke-width="1"/>` +
       leader(NUMS.I.from, NUMS.I.to) +
       leader([iiX, iiTo[1] - 10.5], iiTo) +
-      leader(NUMS.III.from, NUMS.III.to),
+      leader(NUMS.III.from, iii),
     tail: `</svg>`,
   };
   if (process.env.TAFEL_DEBUG) console.log(id, Object.entries(parts).map(([k, v]) => `${k} ${v.length}`).join(" · "));
@@ -918,8 +952,8 @@ function detail(id) {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="280" height="280">`,
     `<defs><clipPath id="m"><circle cx="0" cy="0" r="58"/></clipPath></defs>`,
     `<circle cx="${m.x}" cy="${m.y}" r="64" fill="${PAPER}"/>`,
+    // kein innerer Tuschering: bei 2.2 (Mindeststärke im Siegel) wirkt der Rand zu schwer; Papierrand statt Linie
     `<g transform="translate(${m.x} ${m.y})"><g clip-path="url(#m)">${scalp}${fix.back}${fix.front}</g></g>`,
-    `<circle cx="${m.x}" cy="${m.y}" r="58" fill="none" stroke="${INK}" stroke-width="1.2"/>`,
     `<circle cx="${m.x}" cy="${m.y}" r="64" fill="none" stroke="${GOLD}" stroke-width="3.2"/>`,
     `</svg>`,
   ].join("");
