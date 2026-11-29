@@ -49,15 +49,19 @@ function aboutImage(product: Product, t: T): { src: string; caption: string } | 
   return null;
 }
 
-/** 3.2 Über dieses Stück: großes Bild im Fotorahmen, daneben Geschichte und zwei ruhige Zeilen. */
+/**
+ * 3.2 Über dieses Stück: großes Bild im Fotorahmen, daneben Geschichte und zwei ruhige Zeilen.
+ * Ohne eigene Geschichte steht die Beschreibung schon im Kaufbereich und wird hier nicht wiederholt; bleibt nichts
+ * zu zeigen (kein Bild, keine Zeilen), entfällt der Abschnitt samt Überschrift.
+ */
 function About({ product, text, copy, t }: { product: Product; text: ProductText; copy: ProductCopy | null; t: T }) {
-  const story = copy?.story || text.description;
-  if (!story) return null;
+  const story = copy?.story;
   const image = aboutImage(product, t);
   const rows = [
     { body: copy?.howItWorks, title: t("product.copy.how") },
     { body: copy?.goodFor, title: t("product.copy.good") },
   ].filter((row): row is { body: string; title: string } => Boolean(row.body));
+  if (!story && !image && !rows.length) return null;
   return (
     <section aria-labelledby="pd-about-title" className={`pd-chapter pd-grid pd-about${image ? "" : " pd-about--solo"}`}>
       {image ? (
@@ -72,7 +76,7 @@ function About({ product, text, copy, t }: { product: Product; text: ProductText
         <h3 className="pd-h3" id="pd-about-title">
           {t("pdp.aboutTitle")}
         </h3>
-        <p className="pd-text-l">{story}</p>
+        {story ? <p className="pd-text-l">{story}</p> : null}
         {rows.length ? (
           <div className="pd-rows">
             {rows.map((row) => (
@@ -232,7 +236,8 @@ function Colors({ product, swatches, t }: { product: string; swatches: string[][
         </div>
         <div className="pd-colors__cta">
           {whatsapp ? (
-            <a className="af-cta-gold af-glass af-glass--gold" href={whatsapp} rel="noopener noreferrer" target="_blank">
+            // Ruhiges Elfenbein-Glas: der einzige Goldknopf am Bildschirm bleibt der Kaufknopf (Leitlinie)
+            <a className="af-cta-gold af-glass" href={whatsapp} rel="noopener noreferrer" target="_blank">
               {t("pdp.colorsWhatsapp")}
             </a>
           ) : null}
