@@ -1,10 +1,10 @@
 import raw from "./catalog.json";
 import catalogEn from "../messages/catalog/en.json";
 import catalogEs from "../messages/catalog/es.json";
-import catalogFr from "../messages/catalog/fr.json";
+import catalogPt from "../messages/catalog/pt.json";
 import copyEn from "../messages/catalog-copy/en.json";
 import copyEs from "../messages/catalog-copy/es.json";
-import copyFr from "../messages/catalog-copy/fr.json";
+import copyPt from "../messages/catalog-copy/pt.json";
 import type { Locale } from "../i18n/locales";
 
 /** Reihenfolge = Reihenfolge in Menü und Filtern. Extensions zuerst (Wunsch der Inhaberin). */
@@ -154,13 +154,13 @@ export function unitInfo(product: Product): UnitInfo | null {
 const translations: Partial<Record<Locale, Record<string, ProductText>>> = {
   en: catalogEn as Record<string, ProductText>,
   es: catalogEs as Record<string, ProductText>,
-  fr: catalogFr as Record<string, ProductText>,
+  pt: catalogPt as Record<string, ProductText>,
 };
 
 const copyTranslations: Partial<Record<Locale, Record<string, ProductCopy>>> = {
   en: copyEn as Record<string, ProductCopy>,
   es: copyEs as Record<string, ProductCopy>,
-  fr: copyFr as Record<string, ProductCopy>,
+  pt: copyPt as Record<string, ProductCopy>,
 };
 
 /** Verkaufstexte in der Sprache: je Feld die Übersetzung, sonst der deutsche Text; null, wenn nichts hinterlegt ist. */

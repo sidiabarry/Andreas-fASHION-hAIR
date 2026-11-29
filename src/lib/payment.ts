@@ -37,7 +37,7 @@ export function epcPayload({ name, iban, cents, reference }: { name: string; iba
  * unserer Seite): Empfängerin, Betrag in Euro und Bestellnummer sind vorausgefüllt. Erst der Klick führt zu paypal.com.
  */
 export function paypalCheckoutUrl({ email, cents, reference, itemName, locale }: { email: string; cents: number; reference: string; itemName: string; locale: string }): string {
-  const lc: Record<string, string> = { de: "DE", en: "GB", es: "ES", fr: "FR" };
+  const lc: Record<string, string> = { de: "DE", en: "GB", es: "ES", pt: "BR" };
   const params = new URLSearchParams({
     amount: epcAmount(cents).replace("EUR", ""),
     business: email,

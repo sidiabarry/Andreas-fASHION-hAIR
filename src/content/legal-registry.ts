@@ -20,13 +20,6 @@ import enImpressum from "./legal/en/impressum";
 import enVersand from "./legal/en/versand-zahlung";
 import enWiderruf from "./legal/en/widerruf";
 import * as enFormular from "./legal/en/widerrufsformular";
-import * as frCheckout from "./legal/fr/checkout-texts";
-import frAgb from "./legal/fr/agb";
-import frDatenschutz from "./legal/fr/datenschutz";
-import frImpressum from "./legal/fr/impressum";
-import frVersand from "./legal/fr/versand-zahlung";
-import frWiderruf from "./legal/fr/widerruf";
-import * as frFormular from "./legal/fr/widerrufsformular";
 import * as esCheckout from "./legal/es/checkout-texts";
 import esAgb from "./legal/es/agb";
 import esDatenschutz from "./legal/es/datenschutz";
@@ -91,11 +84,6 @@ const bundles: Record<string, Bundle> = {
     checkoutTextsFor: enCheckout.checkoutTextsFor,
     fillWiderrufsformular: enFormular.fillWiderrufsformular,
     pages: { agb: enAgb, datenschutz: enDatenschutz, impressum: enImpressum, "versand-zahlung": enVersand, widerruf: enWiderruf },
-  },
-  fr: {
-    checkoutTextsFor: frCheckout.checkoutTextsFor,
-    fillWiderrufsformular: frFormular.fillWiderrufsformular,
-    pages: { agb: frAgb, datenschutz: frDatenschutz, impressum: frImpressum, "versand-zahlung": frVersand, widerruf: frWiderruf },
   },
   es: {
     checkoutTextsFor: esCheckout.checkoutTextsFor,

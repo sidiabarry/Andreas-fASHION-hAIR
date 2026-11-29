@@ -3,6 +3,12 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 29.11.2026 (Portugiesisch statt Französisch)
+
+- **Sprachen:** de, en, es, **pt** (brasilianisches Portugiesisch, Anrede „você“; Glossar und Stil: `docs/arbeitsnotizen/i18n-pt-glossar.md`). Französisch komplett entfernt (Oberfläche, Produkttexte, Rechtstexte, Wörterbuch). Alte Adressen `/fr/…` leitet `src/proxy.ts` ohne Präfix in die erkannte Sprache weiter (französische Browser landen auf Englisch).
+- **Portugiesisch vollständig:** `src/messages/pt.json`, Produkttexte (`scripts/catalog-i18n/pt.json` → `src/messages/catalog/pt.json`), Extensions-Texte (`catalog-copy/pt.json`), Rechtstexte `src/content/legal/pt/` auf den deutschen Stand vom 28.11. gebracht und auf pt-BR umgestellt. Zahlen/Preise im Format `pt-BR`, PayPal-Sprache Brasilien.
+- **Fotos:** WA0015/WA0017 als Atelierfotos beim Genius Weft 424 (laut Auftraggeber die dunkelbraunen Genius Weft). WA0034–38 zeigen ein lockiges Clip-in-Set, das es im Katalog nicht gibt (nicht verwendet).
+
 ## Stand 28.11.2026, nachts (Rechtliche Prüfung, Barrierefreiheit, Ladezeit)
 
 - Grundpreis geprüft (Pflicht bei den Extensions-Packungen) und gut lesbar; Werbeaussagen in 38 Produkten entschärft; KI-Hinweis klar lesbar an Bild, Kollektion und Startseiten-Schaufenster; AGB-Satz zu Originalfotos berichtigt; Verfügbarkeit in den strukturierten Daten ehrlich. Details: `docs/COMPLIANCE.md` Abschnitt 4d.
