@@ -1,36 +1,43 @@
 /**
- * Schnittliste der Produktfilme. Zeiten in Sekunden der stabilisierten Quellen (public/*.mp4, 30 fps).
- * Reihenfolge erzählt: Schönheit → Aufbau → Anwendung → Ergebnis. Überblendung zwischen allen Szenen,
- * am Ende eine Überblendung zurück in die erste Szene, damit die Endlosschleife keinen Sprung hat.
+ * Zeitplan der Produktfilme („königliches Atelier“). Schnittliste: films.json (auch von prepare.py gelesen).
+ *
+ * Ablauf je Film: Elfenbein-Karte, der Phönix zeichnet sich als feine Goldlinie, Namenszug erscheint →
+ * weiche Überblendung (14 Bilder) ins Material → Szenen mit Überblendungen → zurück auf die Karte, der Namenszug
+ * verblasst. Erstes und letztes Bild sind dieselbe leere Karte: Die Endlosschleife läuft ohne Sprung.
  */
-export type Cut = { src: string; from: number; to: number };
+import films from "./films.json";
+
+export type Scene = { clip: string; frames: number; focus: number };
+export type Plan = { id: string; scenes: Scene[] };
 
 export const FPS = 30;
-export const FADE = 14; // Frames Überblendung (~0,47 s)
+export const FADE = 14; // Überblendung (~0,47 s)
+export const INTRO = 72; // Karte bis Ende der Überblendung in Szene I
+export const OUTRO_HOLD = 16; // Karte mit Marke, nach der Überblendung
+export const OUTRO_FADE = 18; // Marke verblasst
+export const OUTRO_REST = 4; // leere Karte = erstes Bild
 
-export const FILMS: Record<string, Cut[]> = {
-  // 422 V-Toupet: Fall des Haars, Basis mit Clips, Aufsetzen, Clip, Scheitel, fertiger Look
-  toupet: [
-    { src: "WA0047.mp4", from: 0.6, to: 4.6 },
-    { src: "WA0047.mp4", from: 8.6, to: 12.9 },
-    { src: "WA0047.mp4", from: 16.8, to: 19.6 },
-    { src: "WA0048.mp4", from: 0.0, to: 3.4 },
-    { src: "WA0048.mp4", from: 25.2, to: 28.4 },
-    { src: "WA0048.mp4", from: 8.8, to: 15.6 },
-    { src: "WA0048.mp4", from: 21.6, to: 24.8 },
-  ],
-  // 426 Tressenband lockig: Locken in Bewegung, Drehung zeigt das dünne Band, ruhige Gesamtansicht
-  locken: [
-    { src: "WA0046.mp4", from: 0.6, to: 4.5 },
-    { src: "WA0046.mp4", from: 7.1, to: 9.9 },
-    { src: "WA0046.mp4", from: 10.3, to: 16.8 },
-  ],
-};
+type Raw = { scenes: (string | number)[][] };
 
-export const framesOf = (cut: Cut) => Math.round((cut.to - cut.from) * FPS);
+export const PLANS: Plan[] = Object.entries((films as { films: Record<string, Raw> }).films).map(([id, film]) => ({
+  id,
+  scenes: film.scenes.map((s, i) => ({
+    clip: `clips/${id}-${i + 1}.mp4`,
+    frames: Math.round((Number(s[2]) - Number(s[1])) * FPS), // jeder stabilisierte Clip hat mindestens so viele Bilder
+    focus: s[3] === undefined ? 0.5 : Number(s[3]),
+  })),
+}));
 
-/** Gesamtlänge: Summe der Szenen minus Überlappungen, plus die Rückblende in Szene 1. */
-export function totalFrames(cuts: Cut[]): number {
-  const sum = cuts.reduce((acc, cut) => acc + framesOf(cut), 0);
-  return sum - FADE * (cuts.length - 1);
+export type Timing = { starts: number[]; end: number; total: number };
+
+/** Szene I beginnt mit der Überblendung aus der Karte; jede weitere überlappt die vorige um FADE Bilder. */
+export function timing(plan: Plan): Timing {
+  const starts: number[] = [];
+  let at = INTRO - FADE;
+  for (const scene of plan.scenes) {
+    starts.push(at);
+    at += scene.frames - FADE;
+  }
+  const end = at + FADE; // Ende der letzten Szene (dort ist die Karte wieder ganz da)
+  return { end, starts, total: end + OUTRO_HOLD + OUTRO_FADE + OUTRO_REST };
 }

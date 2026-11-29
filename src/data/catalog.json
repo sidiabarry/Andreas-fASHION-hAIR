@@ -1630,8 +1630,8 @@
       "/assets/products/422-atelier-2.jpg"
     ],
     "video": {
-      "src": "/assets/video/422-film.mp4",
-      "poster": "/assets/video/422-film-poster.jpg"
+      "src": "/assets/video/422-film-v2.mp4",
+      "poster": "/assets/video/422-film-v2-poster.jpg"
     },
     "swatch": [
       "#705732",
@@ -1930,8 +1930,8 @@
       "/assets/products/426-atelier-1.jpg"
     ],
     "video": {
-      "src": "/assets/video/426-film.mp4",
-      "poster": "/assets/video/426-film-poster.jpg"
+      "src": "/assets/video/426-film-v2.mp4",
+      "poster": "/assets/video/426-film-v2-poster.jpg"
     },
     "swatch": [
       "#3f271c",
@@ -2171,8 +2171,8 @@
       "#49413c"
     ],
     "video": {
-      "poster": "/assets/video/429-film-poster.jpg",
-      "src": "/assets/video/429-film.mp4"
+      "poster": "/assets/video/429-film-v2-poster.jpg",
+      "src": "/assets/video/429-film-v2.mp4"
     }
   },
   {
@@ -2250,8 +2250,8 @@
       "#3b342f"
     ],
     "video": {
-      "poster": "/assets/video/430-film-poster.jpg",
-      "src": "/assets/video/430-film.mp4"
+      "poster": "/assets/video/430-film-v2-poster.jpg",
+      "src": "/assets/video/430-film-v2.mp4"
     }
   },
   {
@@ -2330,8 +2330,8 @@
       "#8b5e3e"
     ],
     "video": {
-      "poster": "/assets/video/431-film-poster.jpg",
-      "src": "/assets/video/431-film.mp4"
+      "poster": "/assets/video/431-film-v2-poster.jpg",
+      "src": "/assets/video/431-film-v2.mp4"
     }
   },
   {
@@ -2410,8 +2410,8 @@
       "#766a61"
     ],
     "video": {
-      "poster": "/assets/video/432-film-poster.jpg",
-      "src": "/assets/video/432-film.mp4"
+      "poster": "/assets/video/432-film-v2-poster.jpg",
+      "src": "/assets/video/432-film-v2.mp4"
     }
   },
   {
@@ -2494,8 +2494,8 @@
       "#dcb981"
     ],
     "video": {
-      "poster": "/assets/video/433-film-poster.jpg",
-      "src": "/assets/video/433-film.mp4"
+      "poster": "/assets/video/433-film-v2-poster.jpg",
+      "src": "/assets/video/433-film-v2.mp4"
     }
   },
   {

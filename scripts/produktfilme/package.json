@@ -4,7 +4,8 @@
   "description": "Schnitt der Produktfilme aus dem Atelier (Remotion). Nicht Teil des Shop-Builds.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts toupet out/toupet-master.mp4 --codec=h264 --crf=16 && remotion render src/index.ts locken out/locken-master.mp4 --codec=h264 --crf=16"
+    "clips": "python3 -I prepare.py",
+    "render": "python3 -I finish.py"
   },
   "dependencies": {
     "@remotion/cli": "4.0.542",
