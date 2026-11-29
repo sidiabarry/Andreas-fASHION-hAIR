@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
   const counters = { atelier: 0, original: 0, studio: 0 };
   const shots: GalleryShot[] = gallery.map((item, index) => {
     const label = t("product.showImage", { index: index + 1, total: gallery.length });
-    if (item.kind === "video") return { alt: t("product.filmAlt", name), caption: t("product.captionFilm"), label, src: item.src, video: { poster: item.poster ?? product.image } };
+    if (item.kind === "video") return { alt: t("product.filmAlt", name), caption: t("product.captionFilm"), label: `${t("pdp.film")}: ${label}`, src: item.src, video: { poster: item.poster ?? product.image } };
     if (item.kind === "atelier") return { alt: t("product.atelierAlt", { ...name, index: ++counters.atelier }), caption: t("product.captionAtelier"), label, src: item.src };
     if (item.kind === "original") return { alt: t("product.originalAlt", { ...name, index: ++counters.original }), label, src: item.src };
     return {
@@ -216,9 +216,13 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
               {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
             </div>
 
-            <div className="af-pdp__price">
-              {price}
-              <PriceNote locale={locale} unit={unitInfo(product)} />
+            {/* Preiskarte unter Glas: Preis, Einzelstück-Siegel, darunter Verkaufseinheit und Grundpreis, Steuer und Versand */}
+            <div className="af-pdp__price pdp-plate">
+              <p className="pdp-plate__top">
+                <span className="pdp-plate__price">{price}</span>
+                {!isSold && unique ? <span className="pdp-seal">{t("product.uniqueSeal")}</span> : null}
+              </p>
+              <PriceNote locale={locale} split unit={unitInfo(product)} />
             </div>
             {showDaily ? <p className="af-note af-daily">{t("pdp.daily", { perDay, price })}</p> : null}
 
@@ -228,8 +232,6 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
 
             {isSold ? (
               <p className="af-msg">{t("product.soldMsg")}</p>
-            ) : unique ? (
-              <p className="af-only">{t("product.uniqueMsg")}</p>
             ) : product.madeToOrder ? (
               <p className="af-only">{t("product.customMsg", delivery)}</p>
             ) : null}

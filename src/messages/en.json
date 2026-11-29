@@ -346,6 +346,7 @@
     "showImage": "Show image {index} of {total}",
     "soldMsg": "This piece has already found its home.",
     "uniqueMsg": "One of a kind. Available only this once.",
+    "uniqueSeal": "One of a kind",
     "customMsg": "Made to your measurements, within {mFrom} to {mTo} working days.",
     "similar": "Enquire about a similar piece",
     "inCart": "In your bag. Go to bag",

@@ -10,19 +10,29 @@ import { formatPrice } from "@/lib/money";
  * Pflichtangaben neben dem Preis (PAngV): Umsatzsteuer-Hinweis und Versandkosten.
  * Mit `unit` (aus `unitInfo`) zusätzlich Verkaufseinheit und Grundpreis je 1 kg.
  */
-export async function PriceNote({ locale, unit }: { locale: Locale; unit?: UnitInfo | null }) {
+export async function PriceNote({ locale, unit, split = false }: { locale: Locale; unit?: UnitInfo | null; split?: boolean }) {
   const t = await getTranslations({ locale, namespace: "price" });
   const tp = await getTranslations({ locale, namespace: "product" });
   const key = vatNoteKey(company);
-  const unitLine = unit
-    ? [unit.kind === "set" ? tp("setSize", { grams: unit.grams, pieces: unit.parts }) : tp("packSize", { grams: unit.grams }), unit.baseCents ? tp("unitPrice", { amount: formatPrice(unit.baseCents, locale) }) : null]
-        .filter(Boolean)
-        .join(" · ")
-    : null;
+  const unitParts = unit
+    ? [unit.kind === "set" ? tp("setSize", { grams: unit.grams, pieces: unit.parts }) : tp("packSize", { grams: unit.grams }), unit.baseCents ? tp("unitPrice", { amount: formatPrice(unit.baseCents, locale) }) : null].filter((part): part is string => Boolean(part))
+    : [];
+  const unitLine = unitParts.length ? unitParts.join(" · ") : null;
   return (
     <small>
-      {unitLine ? <span style={{ display: "block" }}>{unitLine}</span> : null}
-      {t(key ?? "unknownVat")} {t.rich("plusShipping", { link: (chunks) => <Link className="af-link" href="/versand-und-zahlung">{chunks}</Link> })}
+      {/* Kaufkarte der Produktseite: Verkaufseinheit links, Grundpreis rechts (beide in unmittelbarer Nähe des Preises, PAngV) */}
+      {unitLine && split ? (
+        <span className="af-unitrow">
+          {unitParts.map((part) => (
+            <span key={part}>{part}</span>
+          ))}
+        </span>
+      ) : unitLine ? (
+        <span style={{ display: "block" }}>{unitLine}</span>
+      ) : null}
+      <span className="af-vatnote">
+        {t(key ?? "unknownVat")} {t.rich("plusShipping", { link: (chunks) => <Link className="af-link" href="/versand-und-zahlung">{chunks}</Link> })}
+      </span>
     </small>
   );
 }

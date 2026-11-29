@@ -346,6 +346,7 @@
     "showImage": "Mostrar imagen {index} de {total}",
     "soldMsg": "Esta pieza ya ha encontrado su hogar.",
     "uniqueMsg": "Pieza única. Disponible solo esta vez.",
+    "uniqueSeal": "Pieza única",
     "customMsg": "Se elabora a su medida en {mFrom} a {mTo} días laborables.",
     "similar": "Consultar una pieza similar",
     "inCart": "En su cesta. Ir a la cesta",

@@ -36,7 +36,7 @@ export async function SpecChips({ product, locale, extra = [], hideMethod = fals
   return (
     <ul aria-label={t("title")} className="af-chips">
       {items.map((item) => (
-        <li key={item.key}>
+        <li data-key={item.key} key={item.key}>
           <span>{item.label}</span>
           <b>{item.value}</b>
         </li>

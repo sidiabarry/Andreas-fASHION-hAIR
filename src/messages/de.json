@@ -346,6 +346,7 @@
     "showImage": "Bild {index} von {total} zeigen",
     "soldMsg": "Dieses Stück hat bereits sein Zuhause gefunden.",
     "uniqueMsg": "Einzelstück. Nur dieses eine Mal verfügbar.",
+    "uniqueSeal": "Einzelstück",
     "customMsg": "Wird nach Ihren Maßen gefertigt, in {mFrom} bis {mTo} Werktagen.",
     "similar": "Ein ähnliches Stück anfragen",
     "inCart": "Liegt im Warenkorb. Zum Warenkorb",
