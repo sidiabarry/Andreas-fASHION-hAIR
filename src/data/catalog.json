@@ -1672,7 +1672,7 @@
     "weightGrams": 194,
     "setParts": 3,
     "imageKind": "staged",
-    "secondImage": "/assets/products/423-2.webp",
+    "secondImage": "/assets/products/423-technik-1.webp",
     "headline": "Lange Haare für heute Abend – und morgen Ihre eigenen",
     "story": "Sie öffnen das Haar, schütteln den Kopf, und es fällt Ihnen lang und schwer über den Rücken. Am nächsten Morgen ist es wieder schulterlang, so wie Sie es kennen. Clip-ins machen beides möglich: drei Tressen aus Echthaar in Naturdunkelbraun, die Sie selbst einsetzen und abends wieder herausnehmen. Ohne Termin, ohne Kleber.",
     "benefits": [
@@ -1698,7 +1698,7 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [
-      "/assets/products/423-3.webp"
+      "/assets/products/423-2.webp"
     ],
     "atelierImages": [
       "/assets/products/423-atelier-1.jpg",
@@ -1773,8 +1773,8 @@
     "manufacturer": "atelier",
     "extraImages": [],
     "atelierImages": [
-      "/assets/products/424-atelier-1.jpg",
-      "/assets/products/424-atelier-2.jpg"
+      "/assets/products/424-atelier-2.jpg",
+      "/assets/products/424-atelier-1.jpg"
     ],
     "swatch": [
       "#190f0d",
@@ -1814,7 +1814,7 @@
     "priceUnit": "pack",
     "weightGrams": 50,
     "imageKind": "staged",
-    "secondImage": "/assets/products/425-v2-2.webp",
+    "secondImage": "/assets/products/425-v2-4.webp",
     "headline": "Langes Goldblond mit Tiefe – gemacht zum Offentragen",
     "story": "Sie stehen am Fenster, drehen den Kopf, und das Licht wandert durch Ihr Haar, von einem Blond ins nächste. So wirkt ein Ombré: Die Farbe verläuft über die Länge, statt an einer Stelle zu wechseln. Dieses Genius Weft trägt Goldblond im Verlauf auf einer besonders flachen Naht, die dicht am Kopf liegt, damit Sie das Haar offen tragen können.",
     "benefits": [
@@ -1845,7 +1845,7 @@
     "manufacturer": "atelier",
     "extraImages": [
       "/assets/products/425-v2-3.webp",
-      "/assets/products/425-v2-4.webp",
+      "/assets/products/425-v2-2.webp",
       "/assets/products/425-v2-5.webp"
     ],
     "atelierImages": [
@@ -1979,7 +1979,7 @@
     "priceUnit": "pack",
     "weightGrams": 25,
     "imageKind": "staged",
-    "secondImage": "/assets/products/427-2.webp",
+    "secondImage": "/assets/products/427-3.webp",
     "headline": "Blond und lang – und Ihr dunkler Ansatz darf bleiben",
     "story": "Sie streichen das Haar zurück, und am Ansatz zeigt sich, was immer schon da war: ein dunkleres Blond, das ins Helle übergeht. Genau mit diesem Übergang spielen diese Extensions: hellblond im Ombré, oben mit dunklem Ansatz. Getragen wird das Haar auf Invisible Tapes, dünnen, flachen Klebestreifen, die dicht am Kopf liegen.",
     "benefits": [
@@ -2009,7 +2009,7 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [
-      "/assets/products/427-3.webp"
+      "/assets/products/427-2.webp"
     ],
     "atelierImages": [],
     "swatch": [
@@ -2053,7 +2053,7 @@
     "priceUnit": "pack",
     "weightGrams": 50,
     "imageKind": "staged",
-    "secondImage": "/assets/products/428-v2-2.webp",
+    "secondImage": "/assets/products/428-v2-5.webp",
     "headline": "Glatte Längen, natürlich auslaufend – an einem Netzband, das flach anliegt",
     "story": "Der Name Butterfly kommt vom Aufbau der Tresse: Das Haar fällt zu beiden Seiten eines schmalen, flachen Netzbands mit feinen, offenen Maschen, wie Flügel. Ihre Friseurin befestigt die Tresse an einer Reihe kleiner Ringe in Ihrem eigenen Haar; das Haar der Tresse legt sich darüber und deckt die Befestigung ab. 50 cm glattes Echthaar in Naturdunkelbraun, mit Spitzen, die natürlich auslaufen wie bei gewachsenem Haar.",
     "benefits": [
@@ -2094,10 +2094,9 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [
+      "/assets/products/428-v2-2.webp",
       "/assets/products/428-v2-3.webp",
       "/assets/products/428-v2-4.webp",
-      "/assets/products/428-v2-5.webp",
-      "/assets/products/428-v2-6.webp",
       "/assets/products/428-v2-7.webp"
     ],
     "atelierImages": [],
@@ -2142,7 +2141,7 @@
     "weightGrams": 109,
     "setParts": 3,
     "imageKind": "staged",
-    "secondImage": "/assets/products/429-2.webp",
+    "secondImage": "/assets/products/429-technik-1.webp",
     "headline": "Weiche Wellen und mehr Fülle, wann immer Sie möchten",
     "story": "Drei Tressen, und Ihr Haar wirkt sofort voller. Die Wellen bringt das Haar schon mit: Clips schließen, die Längen mit den Fingern verteilen, fertig. Am Abend nehmen Sie die Tressen wieder heraus, und Ihr eigenes Haar hat Ruhe. 109 g Echthaar in Dunkelbraun, 27 cm lang.",
     "benefits": [
@@ -2174,6 +2173,7 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [
+      "/assets/products/429-2.webp",
       "/assets/products/429-3.webp"
     ],
     "atelierImages": [],
@@ -2300,7 +2300,7 @@
     "weightGrams": 122,
     "setParts": 4,
     "imageKind": "staged",
-    "secondImage": "/assets/products/431-2.webp",
+    "secondImage": "/assets/products/431-3.webp",
     "headline": "Lange Locken in Kupferbraun, für die Tage, an denen Sie sie tragen möchten",
     "story": "Vier Tressen mit Locken, vom dunkleren Ansatz zu warmen Kupferspitzen, 55 cm lang. Morgens schließen Sie die Clips, und Ihr Haar fällt lang und lockig über die Schultern. Am Abend nehmen Sie die Tressen wieder heraus. 122 g Echthaar, das sich wie Ihr eigenes pflegen und stylen lässt.",
     "benefits": [
@@ -2332,7 +2332,7 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [
-      "/assets/products/431-3.webp",
+      "/assets/products/431-2.webp",
       "/assets/products/431-4.webp"
     ],
     "atelierImages": [],
@@ -2544,7 +2544,7 @@
     "priceUnit": "pack",
     "weightGrams": 100,
     "imageKind": "staged",
-    "secondImage": "/assets/products/434-2.webp",
+    "secondImage": "/assets/products/434-3.webp",
     "headline": "Hellblond ohne chemische Färbung – voll bis in die Spitzen",
     "story": "Hellblondes Echthaar, 45 cm lang und glatt, ohne chemische Färbung. Double Drawn heißt: Kürzere Haare wurden aussortiert, deshalb bleibt das Haar bis in die Spitzen voll, statt nach unten dünn auszulaufen. Es kommt lose als Bündel, oben zusammengebunden, und wird von Ihrer Friseurin oder Extension-Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
     "benefits": [
@@ -2586,7 +2586,7 @@
     ],
     "manufacturer": "atelier",
     "extraImages": [
-      "/assets/products/434-3.webp"
+      "/assets/products/434-2.webp"
     ],
     "atelierImages": [],
     "swatch": [
@@ -2629,7 +2629,7 @@
     "priceUnit": "pack",
     "weightGrams": 100,
     "imageKind": "staged",
-    "secondImage": null,
+    "secondImage": "/assets/products/435-technik-1.webp",
     "headline": "Dunkelbraun und voll bis in die Spitzen",
     "story": "Dunkelbraunes Echthaar, 45 cm lang und glatt. Double Drawn heißt: Kürzere Haare wurden aussortiert, deshalb bleibt das Haar bis in die Spitzen voll, statt nach unten dünn auszulaufen. Es kommt lose als Bündel, oben zusammengebunden, und wird von Ihrer Friseurin oder Extension-Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
     "benefits": [
@@ -2665,7 +2665,9 @@
       }
     ],
     "manufacturer": "atelier",
-    "extraImages": [],
+    "extraImages": [
+      "/assets/products/435-technik-2.webp"
+    ],
     "atelierImages": [],
     "swatch": [
       "#1a1411",
