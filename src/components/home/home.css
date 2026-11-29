@@ -445,3 +445,69 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 }
 /* Fächer „Farbe und Menge“: Streifen dürfen nicht in die Nachbarabschnitte ragen */
 .cf { overflow: clip; }
+
+/* ---------- Kapitel II: „Wonach suchen Sie?“ (HairZoneCompass, Designvorgaben 30.11., Strang E) ----------
+ * Zeilen links, Tafel mit Federzeichnung rechts (gespiegelt zu „Kommen Sie näher.“), frei auf dem Grund.
+ * Zwei Flächen: die weiße Karte der gewählten Zeile und die Tafel (.xe-plate aus shop.css). Am Handy: Tafel, Zeilen, Text.
+ * Wechsel nur über opacity/transform: neu 360 ms, alt 180 ms; bei reduzierter Bewegung und Pause ohne Übergang. */
+.nd { margin-top: clamp(56px, 7vw, 96px); }
+.nd__title { margin-bottom: 28px; text-wrap: balance; hyphens: manual; }
+
+.nd__plate { width: min(100%, 420px); justify-self: center; scroll-margin-top: 88px; }
+.nd__art { position: relative; display: grid; }
+.nd__img { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; transform: translateY(6px); transition: opacity 180ms var(--af-ease), transform 180ms var(--af-ease); }
+.nd__img[data-on] { opacity: 1; transform: none; transition-duration: 360ms; }
+.nd__counter { position: absolute; top: 2px; right: 4px; font-family: var(--af-mono); font-size: 0.72rem; letter-spacing: 0.18em; color: var(--af-muted); }
+.nd__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; padding-top: 4px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
+.nd__key { display: inline-flex; align-items: center; gap: 10px; }
+.nd__key::before { content: ""; flex: none; width: 16px; border-top: 2px solid #2b2119; }
+.nd__key--piece::before { border-top-color: #94701f; }
+
+.nd__list { display: grid; gap: 6px; }
+.nd__tab { position: relative; isolation: isolate; display: grid; gap: 12px; width: 100%; padding: 18px 22px 20px; border: 0; border-radius: 20px; background: none; color: var(--af-muted); font: inherit; text-align: left; cursor: pointer; }
+.nd__tab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--af-raise); border: 1px solid var(--af-line); box-shadow: var(--af-shadow-s); opacity: 0; transition: opacity 360ms var(--af-ease); }
+.nd__tab[aria-selected="true"]::before { opacity: 1; }
+.nd__tab:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 2px; }
+.nd__need { font-family: var(--af-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.005em; hyphens: manual; text-wrap: balance; }
+.nd__rule { display: block; height: 1px; background: color-mix(in srgb, var(--af-ink) 16%, transparent); }
+.nd__caption { font-size: 0.93rem; line-height: 1.55; text-wrap: pretty; }
+.nd__tab[aria-selected="true"] { color: var(--af-ink); }
+.nd__tab[aria-selected="true"] .nd__rule { background: var(--af-gold); }
+
+.nd__answer { display: grid; }
+.nd__text { grid-area: 1 / 1; display: grid; gap: 10px; align-content: start; justify-items: start; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 180ms var(--af-ease), transform 180ms var(--af-ease), visibility 0s linear 180ms; }
+.nd__text[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity 360ms var(--af-ease), transform 360ms var(--af-ease), visibility 0s; }
+.nd__label { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.45rem; line-height: 1.2; hyphens: manual; }
+.nd__zone { font-family: var(--af-mono); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); white-space: nowrap; }
+.nd__more { margin: 0; max-width: 52ch; font-size: 0.93rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
+
+/* Desktop: links die Frage (Überschrift und Zeilen), rechts die Antwort (Tafel und Text), beide senkrecht mittig */
+@media (min-width: 901px) {
+  .nd { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(400px, 0.8fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .nd__show { display: grid; gap: 20px; justify-items: end; }
+  .nd__plate, .nd__answer { width: min(100%, 460px); }
+  .nd__more { display: none; }
+}
+/* Handy und Tablett: Überschrift, Tafel, Zeilen, Antworttext (die beiden Gruppen lösen sich auf, nur die Anordnung ändert sich) */
+@media (max-width: 900px) {
+  .nd { display: flex; flex-direction: column; gap: 16px; }
+  .nd__ask, .nd__show { display: contents; }
+  .nd__title { order: 1; margin-bottom: 12px; }
+  .nd__plate { order: 2; }
+  .nd__list { order: 3; gap: 8px; }
+  .nd__answer { order: 4; }
+  .nd__tab { min-height: 56px; align-content: center; padding: 12px 18px; border-radius: 16px; }
+  .nd__tab:not([aria-selected="true"]) { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--af-ink) 12%, transparent); border-radius: 0; }
+  .nd__tab::before { border-color: var(--af-gold); }
+  .nd__need { font-size: 1.15rem; }
+  .nd__rule, .nd__caption { display: none; }
+  .nd__answer { padding: 8px 4px 0; }
+  .nd__label { font-size: 1.15rem; }
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  .nd__tab[aria-selected="true"]::before { border-color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd__img, .nd__text, .nd__tab::before { transition: none; }
+}
+html[data-motion="paused"] .nd__img, html[data-motion="paused"] .nd__text, html[data-motion="paused"] .nd__tab::before { transition: none; }
