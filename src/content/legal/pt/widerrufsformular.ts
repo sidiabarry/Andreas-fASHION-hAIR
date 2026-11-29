@@ -1,26 +1,30 @@
 import type { Company } from "../company-type";
 
 /**
- * Modelo de formulário de livre resolução – versão portuguesa segundo o anexo I, parte B, da
- * Diretiva 2011/83/UE. Apenas o formulário alemão (Anlage 2 EGBGB) é vinculativo.
+ * Modelo de formulário de arrependimento (português do Brasil), tradução fiel do
+ * Muster-Widerrufsformular da Anlage 2 zu Art. 246a § 1 Abs. 2 Satz 1 Nr. 1 EGBGB
+ * (correspondente ao anexo I, parte B, da Diretiva 2011/83/UE). Apenas o formulário alemão é
+ * vinculante. `fillWiderrufsformular(company)` substitui a linha “Para …” pelo nome, endereço e
+ * e-mail da fornecedora, como exige o modelo.
  */
 export const widerrufsformular: { title: string; lines: string[] } = {
-  title: "Modelo de formulário de livre resolução",
+  title: "Modelo de formulário de arrependimento",
   lines: [
-    "(Só deve preencher e devolver o presente formulário se quiser resolver o contrato.)",
-    "– Para [inserir aqui o nome, o endereço e o endereço de correio eletrónico do profissional]:",
-    "– Pela presente comunico/comunicamos (*) que resolvo/resolvemos (*) do meu/nosso (*) contrato de venda do seguinte bem (*)/para a prestação do seguinte serviço (*)",
-    "– Solicitado em (*)/recebido em (*)",
+    "(Se você quiser desistir do contrato, preencha este formulário e devolva-o.)",
+    "– Para [aqui o fornecedor deve inserir o seu nome, o seu endereço e o seu endereço de e-mail]:",
+    "– Pela presente, eu/nós (*) desisto/desistimos (*) do contrato celebrado por mim/por nós (*) referente à compra das seguintes mercadorias (*)/à prestação do seguinte serviço (*)",
+    "– Pedido em (*)/recebido em (*)",
     "– Nome do(s) consumidor(es)",
     "– Endereço do(s) consumidor(es)",
-    "– Assinatura do(s) consumidor(es) (só no caso de o presente formulário ser notificado em papel)",
+    "– Assinatura do(s) consumidor(es) (somente em caso de comunicação em papel)",
     "– Data",
-    "(*) Riscar o que não interessa.",
+    "(*) Riscar o que não se aplica.",
   ],
 };
 
+/** Formulário com os dados da fornecedora. Sem `ownerFullName` → marcação no texto. */
 export function fillWiderrufsformular(c: Company): { title: string; lines: string[] } {
-  const owner = `${c.ownerFullName ?? "[Dado em falta: nome da titular]"}, ${c.brandName}`;
+  const owner = `${c.ownerFullName ?? "[Informação pendente: nome da titular]"}, ${c.brandName}`;
   const to = `– Para ${owner}, ${c.street}, ${c.zip} ${c.city}, ${c.country}, e-mail: ${c.withdrawalEmail}:`;
   return { title: widerrufsformular.title, lines: widerrufsformular.lines.map((l, i) => (i === 1 ? to : l)) };
 }
