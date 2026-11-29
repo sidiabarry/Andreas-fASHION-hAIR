@@ -51,7 +51,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     ],
 
     confirmationNotice:
-      "Agradecemos, {name}! Recebemos o seu pedido {orderNo}. Ao enviá-lo, você fez uma oferta de compra vinculante. Agora vamos verificar pessoalmente se a sua peça está disponível e entraremos em contato por e-mail em até três dias úteis. O contrato de compra é celebrado assim que aceitarmos o seu pedido com a nossa confirmação de aceitação. Você pode pagar aqui mesmo, agora, ou após a confirmação de aceitação; se, contra o esperado, a sua peça não estiver disponível, reembolsaremos sem demora os valores já pagos. Acabamos de enviar a você uma confirmação de recebimento por e-mail.",
+      "Agradecemos, {name}! Recebemos o seu pedido {orderNo}. Ao enviá-lo, você fez uma oferta de compra vinculante. Agora vamos verificar pessoalmente se a sua peça está disponível e entraremos em contato por e-mail em até três dias úteis. O contrato de compra é celebrado assim que aceitarmos o seu pedido com a nossa confirmação de aceitação. Você pode pagar aqui mesmo, agora, ou após a confirmação de aceitação; se, contra o esperado, a sua peça não estiver disponível, reembolsaremos sem demora os valores já pagos.",
 
     /** § 356a Abs. 1 BGB */
     withdrawalButtonLabel: "Desistir do contrato",

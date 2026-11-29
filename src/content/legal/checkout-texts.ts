@@ -62,7 +62,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     ],
 
     confirmationNotice:
-      "Vielen Dank, {name}! Ihre Bestellung {orderNo} ist bei uns eingegangen. Mit dem Absenden haben Sie ein verbindliches Kaufangebot abgegeben. Wir prüfen jetzt persönlich, ob Ihr Stück verfügbar ist, und melden uns innerhalb von drei Werktagen per E-Mail. Der Kaufvertrag kommt zustande, sobald wir Ihre Bestellung mit unserer Auftragsbestätigung annehmen. Sie können gleich hier bezahlen oder nach der Auftragsbestätigung; ist Ihr Stück wider Erwarten nicht verfügbar, erstatten wir bereits gezahlte Beträge unverzüglich. Eine Eingangsbestätigung haben wir Ihnen soeben per E-Mail geschickt.",
+      "Vielen Dank, {name}! Ihre Bestellung {orderNo} ist bei uns eingegangen. Mit dem Absenden haben Sie ein verbindliches Kaufangebot abgegeben. Wir prüfen jetzt persönlich, ob Ihr Stück verfügbar ist, und melden uns innerhalb von drei Werktagen per E-Mail. Der Kaufvertrag kommt zustande, sobald wir Ihre Bestellung mit unserer Auftragsbestätigung annehmen. Sie können gleich hier bezahlen oder nach der Auftragsbestätigung; ist Ihr Stück wider Erwarten nicht verfügbar, erstatten wir bereits gezahlte Beträge unverzüglich.",
 
     /** § 356a Abs. 1 BGB */
     withdrawalButtonLabel: "Vertrag widerrufen",

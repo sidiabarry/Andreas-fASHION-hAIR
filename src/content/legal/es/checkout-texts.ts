@@ -34,7 +34,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
       "Las piezas fabricadas a medida están excluidas del derecho de desistimiento.",
     ],
     confirmationNotice:
-      "¡Gracias, {name}! Hemos recibido su pedido {orderNo}. Al enviarlo ha realizado una oferta de compra vinculante. Ahora comprobamos personalmente si su pieza está disponible y le responderemos por correo electrónico en un plazo de tres días hábiles. El contrato de compraventa se celebra en cuanto aceptamos su pedido con nuestra confirmación del pedido. Puede pagar aquí mismo o tras la confirmación; si su pieza no está disponible, le reembolsamos sin demora cualquier pago ya realizado. Le acabamos de enviar un acuse de recibo por correo electrónico.",
+      "¡Gracias, {name}! Hemos recibido su pedido {orderNo}. Al enviarlo ha realizado una oferta de compra vinculante. Ahora comprobamos personalmente si su pieza está disponible y le responderemos por correo electrónico en un plazo de tres días hábiles. El contrato de compraventa se celebra en cuanto aceptamos su pedido con nuestra confirmación del pedido. Puede pagar aquí mismo o tras la confirmación; si su pieza no está disponible, le reembolsamos sin demora cualquier pago ya realizado.",
     withdrawalButtonLabel: "Desistir del contrato",
     withdrawalConfirmLabel: "Confirmar desistimiento",
     withdrawalFormIntro:

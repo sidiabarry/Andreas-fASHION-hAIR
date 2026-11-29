@@ -37,7 +37,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
       "Custom-made pieces are excluded from the right of withdrawal.",
     ],
     confirmationNotice:
-      "Thank you, {name}! We have received your order {orderNo}. By submitting it you have made a binding offer to buy. We are now personally checking whether your piece is available and will get back to you by email within three working days. The contract of sale is concluded as soon as we accept your order with our order confirmation. You can pay right here or after the order confirmation; if your piece is unexpectedly not available, we refund any payment without delay. We have just sent you an acknowledgement of receipt by email.",
+      "Thank you, {name}! We have received your order {orderNo}. By submitting it you have made a binding offer to buy. We are now personally checking whether your piece is available and will get back to you by email within three working days. The contract of sale is concluded as soon as we accept your order with our order confirmation. You can pay right here or after the order confirmation; if your piece is unexpectedly not available, we refund any payment without delay.",
     withdrawalButtonLabel: "Withdraw from contract",
     withdrawalConfirmLabel: "Confirm withdrawal",
     withdrawalFormIntro:
