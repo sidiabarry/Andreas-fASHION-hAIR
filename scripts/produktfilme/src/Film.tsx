@@ -99,16 +99,16 @@ function Shot({ scene, index }: { scene: Scene; index: number }) {
 
 function Card({ frame, end, phoenix }: { frame: number; end: number; phoenix: { body: string[]; marks: string[] } }) {
   // Auftakt: Linie zeichnet sich, dann füllt sich der Phönix, Haarlinie wächst, Namenszug erscheint
-  const draw = ramp(frame, 4, 44, Easing.bezier(0.4, 0, 0.2, 1));
-  const fill = ramp(frame, 30, 54);
-  const line = ramp(frame, 24, 52, soft);
-  const name = ramp(frame, 32, 54);
-  const claim = ramp(frame, 40, 60);
+  const draw = ramp(frame, 1, 19, Easing.bezier(0.4, 0, 0.2, 1));
+  const fill = ramp(frame, 10, 22);
+  const line = ramp(frame, 8, 22, soft);
+  const name = ramp(frame, 12, 22);
+  const claim = ramp(frame, 15, 24);
   // Schluss: alles verblasst gemeinsam zur leeren Karte (= erstes Bild)
   const out = frame > INTRO ? 1 - ramp(frame, end + OUTRO_HOLD, end + OUTRO_HOLD + OUTRO_FADE) : 1;
   const intro = frame <= INTRO;
   const k = (v: number) => (intro ? v : 1) * out;
-  const strokeOpacity = intro ? 1 - ramp(frame, 46, 62) : 0;
+  const strokeOpacity = intro ? 1 - ramp(frame, 18, 26) : 0;
 
   const size = 176;
   const top = 350;
