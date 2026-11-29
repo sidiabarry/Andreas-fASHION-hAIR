@@ -1852,7 +1852,11 @@
       "#3a2717",
       "#987139",
       "#cda868"
-    ]
+    ],
+    "video": {
+      "poster": "/assets/video/425-film-v2-poster.jpg",
+      "src": "/assets/video/425-film-v2.mp4"
+    }
   },
   {
     "id": 426,
