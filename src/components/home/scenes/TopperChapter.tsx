@@ -8,11 +8,11 @@ import type { CompassNeed } from "../HairZoneCompass";
 import { Chapter } from "../Chapter";
 import { Words } from "../Words";
 
-type TopperTexts = { chapter: string; kicker: string; title: string; lead: string; needsLabel: string; cta: string; consult: string; compassCta: string; compassOne: string; compassCount: string };
+type TopperTexts = { chapter: string; kicker: string; title: string; lead: string; needsLabel: string; cta: string; consult: string; compassCta: string; compassOne: string; legendOwn: string; legendPiece: string };
 
 /**
  * Kapitel II – Topper und Perücken. Zentrierter Auftakt, darunter eine Reihe echter Einzelstücke
- * (das erste groß), dann die Situationen als ruhige Wegweiser in die Kollektion. Ein Hauptknopf.
+ * (das erste groß), dann „Wonach suchen Sie?“ mit Federzeichnung je Bedarf als Wegweiser in die Kollektion. Ein Hauptknopf.
  */
 export function TopperChapter({ t, cards, needs }: { t: TopperTexts; cards: ReactNode[]; needs: CompassNeed[] }) {
   return (
@@ -27,7 +27,7 @@ export function TopperChapter({ t, cards, needs }: { t: TopperTexts; cards: Reac
           <p className="h-lead h-in">{t.lead}</p>
         </header>
         <div className="tc__row">{cards}</div>
-        <HairZoneCompass cta={t.compassCta} countLabel={t.compassCount} ctaOne={t.compassOne} label={t.needsLabel} needs={needs} />
+        <HairZoneCompass cta={t.compassCta} ctaOne={t.compassOne} legendOwn={t.legendOwn} legendPiece={t.legendPiece} needs={needs} title={t.needsLabel} />
         <div className="tc__cta h-in">
           <Link className="h-btn h-btn--gold af-glass af-glass--gold" data-magnetic="" href={{ pathname: "/kollektion", query: { kategorie: "topper" } }}>
             <span>{t.cta}</span> <Arrow />

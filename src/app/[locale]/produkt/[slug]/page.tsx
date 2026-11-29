@@ -10,14 +10,13 @@ import { CustomStrip } from "@/components/product/CustomStrip";
 import { SpecChips } from "@/components/product/SpecChips";
 import { Gallery, type GalleryShot } from "@/components/product/Gallery";
 import { AskWhatsApp } from "@/components/pdp/AskWhatsApp";
-import { Assurance, ColorRow, ColorsBand, PdpDetails, QuickBenefits, TechniqueSpotlight } from "@/components/pdp/PdpBlocks";
+import { Assurance, ColorRow, PdpDetails, QuickBenefits } from "@/components/pdp/PdpBlocks";
+import "@/components/pdp/details.css";
 import { METHOD_FACTS } from "@/data/methods";
-import { EndsCompare } from "@/components/pdp/EndsCompare";
 import { MicroHelpers } from "@/components/pdp/MicroHelpers";
 import { PartingCompass } from "@/components/pdp/PartingCompass";
 import { ReturnPreview } from "@/components/pdp/ReturnPreview";
 import { ShareButton } from "@/components/pdp/ShareButton";
-import { WeightCompare } from "@/components/pdp/WeightCompare";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { TrustFacts } from "@/components/product/TrustFacts";
@@ -125,8 +124,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       ]
     : [];
   const quick = method ? (t.raw(`ext.methods.${method}.pros`) as string[]) : (copy?.benefits ?? []).map((line) => line.split("→")[0].trim());
-  // Detailaufnahme der Packung für „Die Technik dahinter“
-  const otherPacks = isExtension ? byCategory("extensions").filter((item) => item.slug !== product.slug && available(item)).map((item) => item.image) : [];
+  // Farbscheiben der übrigen lieferbaren Packungen für „Ihre Farbe ist nicht dabei?“ (nur gemessene Echtfarben)
+  const swatches = isExtension ? byCategory("extensions").flatMap((item) => (item.slug !== product.slug && available(item) && item.swatch?.length ? [item.swatch] : [])) : [];
 
   const productJson = {
     "@context": "https://schema.org",
@@ -294,7 +293,10 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           copy={copy}
           faq={objections}
           locale={locale}
-          specs={text.specs}
+          method={method}
+          product={product}
+          swatches={swatches}
+          text={text}
           trust={
             <>
               <TrustFacts compact locale={locale} />
@@ -306,16 +308,12 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       </div>
       <div className="af-zone-light af-zone-fade-top af-zone-band af-pdp__after">
         <div className="af-wrap">
-          {isExtension && method ? <TechniqueSpotlight locale={locale} method={method} /> : null}
-          {isExtension ? <ColorsBand images={otherPacks} locale={locale} product={`${text.name}, ${text.subtitle}`} /> : null}
           {hair && !isExtension ? <PartingCompass colors={product.swatch ?? null} extraAlt="" extraImage={null} /> : null}
-          {product.ends ? <EndsCompare ends={product.ends} locale={locale} /> : null}
-          {product.netWeightGrams ? <WeightCompare grams={product.netWeightGrams} locale={locale} /> : null}
           {hair && !isExtension ? <CustomStrip product={`${text.name}, ${text.subtitle}`} /> : null}
           <RecentlyViewed exclude={product.slug} />
           {more.length > 0 ? (
-            <section aria-labelledby="more-title" className="af-section af-section--tight" style={{ paddingBottom: 0 }}>
-              <h2 className="af-h2" id="more-title">
+            <section aria-labelledby="more-title" className="pd-more">
+              <h2 className="pd-title pd-title--m" id="more-title">
                 {t(isExtension ? "product.moreExtensions" : "product.more")}
               </h2>
               <div className="af-grid">
@@ -326,8 +324,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
             </section>
           ) : null}
           {accessories.length > 0 ? (
-            <section aria-labelledby="acc-title" className="af-section af-section--tight" style={{ paddingBottom: 0 }}>
-              <h2 className="af-h2" id="acc-title">
+            <section aria-labelledby="acc-title" className="pd-more">
+              <h2 className="pd-title pd-title--m" id="acc-title">
                 {t("product.accessories")}
               </h2>
               <p className="af-note" style={{ marginTop: 12 }}>

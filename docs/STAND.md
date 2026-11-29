@@ -3,6 +3,16 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 30.11.2026, nachts (Neugestaltung in Strängen A–E)
+
+Vorgaben der Design-Leitung: `docs/arbeitsnotizen/design-2026-11-30/` (Leitlinie und je eine Datei A–E). Maßstab ist der Abschnitt „Kommen Sie näher." der Startseite; er bleibt unverändert.
+
+- **A Produktseite, „Das Stück im Detail"** (`src/components/pdp/**`): feste Kapitel statt Fließspalten – großes Bild der Technik-Nahaufnahme mit „Über dieses Stück", Vorteile mit römischen Ziffern, Technik-Tafel mit Fakten, Merkblatt (Eigenschaften und Pflege auf einer Tafel), Fragen mit Versand/Rückgabe/Bezahlung, Farben-Band. Smartphone-Gewichtsbalken und Farb-Pillen entfallen. Kaufbereich und Galerie unverändert.
+- **C Technik-Tafeln** (`scripts/illustrationen/technik.mjs`): sieben Tafeln neu gezeichnet (Wirbel, Strähnen, Fenster mit der echten Befestigung, Extension in Goldsträhnen) plus je ein vereinfachtes Siegel für 44–160 px. Anzahl und Lage von Ringen, Clips, Tapes und Bondings sind schematisch.
+- **D Bildfolge der Extensions** (423–435): Erstbild zeigt das ganze Stück, an zweiter Stelle steht die Technik aus der Nähe; vier verlustfreie Ausschnitte (`scripts/produktbilder/ausschnitte.py`). Offene Fotowünsche in `D-erstbilder.md`.
+- **E Startseite „Wonach suchen Sie?"** (`HairZoneCompass`, `scripts/illustrationen/bedarf.mjs`): vier Federzeichnungen im Profil auf einer gerahmten Tafel, ruhige Zeilen; die Stückzahlen „… im Atelier" entfallen (Wunsch der Auftraggeberin).
+- Noch offen: **B** Extensions-Seite (fertig im Worktree, wird nach Abgleich mit D zusammengeführt), **F** Goldfeld auf der Extensions-Seite, **G** Filterleiste der Kollektion, **H** SEO/AEO.
+
 ## Stand 30.11.2026 (Eigene Domain, Vercel Pro)
 
 - **Hauptadresse: https://andreasfashionhair.com** (Domain über Vercel gekauft, DNS und Zertifikat bei Vercel). `www.` leitet mit 308 auf die Adresse ohne www, die bisherige `andreas-fashion-hair.vercel.app` ebenfalls (`domainRedirects()` in `next.config.ts`, nur wenn `SITE_URL` eine eigene Domain ist). `SITE_URL` in Vercel und `company.siteUrl` umgestellt: Canonical, hreflang, Sitemap, robots und strukturierte Daten zeigen auf die Domain.

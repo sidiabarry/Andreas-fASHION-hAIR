@@ -303,6 +303,17 @@
       "title": "Wie neu *geboren.*",
       "lead": "Mehr Länge, mehr Fülle, mehr Sie selbst. Ihr Stück liegt vielleicht schon bereit. Und wenn nicht, entsteht es im Atelier für Sie.",
       "imageAlt": "Phönixflügel aus goldenen Haarsträhnen, die aus Glut aufsteigen"
+    },
+    "need": {
+      "zone": {
+        "topper": "Scheitel und Oberkopf",
+        "peruecken": "Der ganze Kopf",
+        "pony": "Stirn und vorderer Ansatz",
+        "maenner": "Der Oberkopf"
+      },
+      "legendOwn": "Eigenes Haar",
+      "legendPiece": "Das Stück",
+      "plateAlt": "Zeichnung: {label}, {zone}"
     }
   },
   "categories": {
@@ -1157,7 +1168,9 @@
     "rulerShoulder": "Schulter",
     "rulerCollar": "Schlüsselbein",
     "rulerChest": "Brust",
-    "rulerWaist": "Taille"
+    "rulerWaist": "Taille",
+    "chapterTitle": "Das Stück *im Detail.*",
+    "aboutImageAlt": "{name}, {subtitle}: Nahaufnahme"
   },
   "cat": {
     "toolsLabel": "Ansicht anpassen",
@@ -1192,7 +1205,6 @@
     "stageSpot": "Ein Stück, ganz in Ruhe angesehen",
     "stageDuel": "Zwei Stücke, direkt nebeneinander",
     "stageTrio": "Drei Stücke im Überblick",
-    "compassCount": "{count} im Atelier",
     "compassCta": "Passende Stücke ansehen",
     "compassOne": "Zum Stück",
     "compassZone": {

@@ -303,6 +303,17 @@
       "title": "Como *renascer.*",
       "lead": "Mais comprimento, mais volume, mais você. Talvez a sua peça já esteja pronta, à sua espera. E, se não estiver, ela nasce no ateliê para você.",
       "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas, que se erguem das brasas"
+    },
+    "need": {
+      "zone": {
+        "topper": "Risca e alto da cabeça",
+        "peruecken": "A cabeça inteira",
+        "pony": "Testa e linha frontal do cabelo",
+        "maenner": "O alto da cabeça"
+      },
+      "legendOwn": "Cabelo próprio",
+      "legendPiece": "A peça",
+      "plateAlt": "Desenho: {label}, {zone}"
     }
   },
   "categories": {
@@ -1157,7 +1168,9 @@
     "rulerShoulder": "Ombro",
     "rulerCollar": "Clavícula",
     "rulerChest": "Peito",
-    "rulerWaist": "Cintura"
+    "rulerWaist": "Cintura",
+    "chapterTitle": "A peça *em detalhe.*",
+    "aboutImageAlt": "{name}, {subtitle}: detalhe"
   },
   "cat": {
     "toolsLabel": "Ajustar a visualização",
@@ -1192,7 +1205,6 @@
     "stageSpot": "Uma peça, vista com calma",
     "stageDuel": "Duas peças, lado a lado",
     "stageTrio": "Três peças em um só olhar",
-    "compassCount": "{count} no ateliê",
     "compassCta": "Ver as peças indicadas",
     "compassOne": "Ver a peça",
     "compassZone": {

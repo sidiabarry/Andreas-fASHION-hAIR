@@ -303,6 +303,17 @@
       "title": "Como *volver a nacer.*",
       "lead": "Más largo, más volumen, más usted. Puede que su pieza ya esté esperando. Y si no, nace para usted en el taller.",
       "imageAlt": "Alas de fénix hechas de mechones dorados que se elevan desde una brasa"
+    },
+    "need": {
+      "zone": {
+        "topper": "Raya y coronilla",
+        "peruecken": "Toda la cabeza",
+        "pony": "Frente y línea frontal del cabello",
+        "maenner": "La parte superior de la cabeza"
+      },
+      "legendOwn": "Cabello propio",
+      "legendPiece": "La pieza",
+      "plateAlt": "Dibujo: {label}, {zone}"
     }
   },
   "categories": {
@@ -1157,7 +1168,9 @@
     "rulerShoulder": "Hombro",
     "rulerCollar": "Clavícula",
     "rulerChest": "Pecho",
-    "rulerWaist": "Cintura"
+    "rulerWaist": "Cintura",
+    "chapterTitle": "La pieza *en detalle.*",
+    "aboutImageAlt": "{name}, {subtitle}: primer plano"
   },
   "cat": {
     "toolsLabel": "Ajustar la vista",
@@ -1192,7 +1205,6 @@
     "stageSpot": "Una pieza, para verla con calma",
     "stageDuel": "Dos piezas, una junto a la otra",
     "stageTrio": "Tres piezas de un vistazo",
-    "compassCount": "{count} en el atelier",
     "compassCta": "Ver las piezas adecuadas",
     "compassOne": "Ver la pieza",
     "compassZone": {

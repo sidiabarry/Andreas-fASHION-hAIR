@@ -303,6 +303,17 @@
       "title": "As if *reborn.*",
       "lead": "More length, more fullness, more you. Your piece may already be waiting. And if not, it is made for you in the atelier.",
       "imageAlt": "Phoenix wings of golden strands of hair rising from embers"
+    },
+    "need": {
+      "zone": {
+        "topper": "Parting and crown",
+        "peruecken": "The whole head",
+        "pony": "Forehead and front hairline",
+        "maenner": "The top of the head"
+      },
+      "legendOwn": "Own hair",
+      "legendPiece": "The piece",
+      "plateAlt": "Drawing: {label}, {zone}"
     }
   },
   "categories": {
@@ -1157,7 +1168,9 @@
     "rulerShoulder": "Shoulder",
     "rulerCollar": "Collarbone",
     "rulerChest": "Chest",
-    "rulerWaist": "Waist"
+    "rulerWaist": "Waist",
+    "chapterTitle": "The piece *in detail.*",
+    "aboutImageAlt": "{name}, {subtitle}: close-up"
   },
   "cat": {
     "toolsLabel": "Adjust the view",
@@ -1192,7 +1205,6 @@
     "stageSpot": "One piece, viewed in peace",
     "stageDuel": "Two pieces, side by side",
     "stageTrio": "Three pieces at a glance",
-    "compassCount": "{count} in the atelier",
     "compassCta": "View matching pieces",
     "compassOne": "Go to the piece",
     "compassZone": {

@@ -75,7 +75,7 @@ export function PrefsMenu() {
 
   return (
     <details className="af-prefs" ref={ref}>
-      <summary aria-label={t("prefs")}>
+      <summary aria-label={`${locale.toUpperCase()} · ${unit}, ${t("prefs")}`}>
         <svg aria-hidden="true" fill="none" height="15" viewBox="0 0 24 24" width="15">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.4" />
           <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" strokeWidth="1.4" />
