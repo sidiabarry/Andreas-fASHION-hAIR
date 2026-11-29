@@ -1168,7 +1168,9 @@
     "rulerShoulder": "Schulter",
     "rulerCollar": "Schlüsselbein",
     "rulerChest": "Brust",
-    "rulerWaist": "Taille"
+    "rulerWaist": "Taille",
+    "chapterTitle": "Das Stück *im Detail.*",
+    "aboutImageAlt": "{name}, {subtitle}: Nahaufnahme"
   },
   "cat": {
     "toolsLabel": "Ansicht anpassen",

@@ -128,6 +128,42 @@ export function penStroke(pts: Pt[], width: (t: number) => number, per = 3): str
 }
 
 /**
+ * Federstrich nach den Federregeln (docs/arbeitsnotizen/design-2026-11-30/00-leitlinie.md): schwillt auf den
+ * ersten `rise` der Länge an, läuft auf den letzten `fall` spitz aus; `max` ist die Strichstärke in der Mitte.
+ */
+export function penLine(pts: Pt[], max: number, rise = 0.1, fall = 0.25, per = 3): string {
+  return penStroke(pts, (t) => max * swell(t, rise, fall) + 0.04, per);
+}
+
+/** Punkte auf einer quadratischen Kurve (Start, Kontrollpunkt, Ende), gleichmäßig im Parameter */
+export function quadPoints(from: Pt, control: Pt, to: Pt, count = 6): Pt[] {
+  return Array.from({ length: count }, (_, k) => {
+    const t = k / (count - 1);
+    const u = 1 - t;
+    return [u * u * from[0] + 2 * u * t * control[0] + t * t * to[0], u * u * from[1] + 2 * u * t * control[1] + t * t * to[1]] as Pt;
+  });
+}
+
+/**
+ * Schraffur nach den Federregeln: parallele Federstriche, 45° nach rechts fallend, in einem Rechteck.
+ * `gap` ist der senkrechte Abstand der Linien (2.4–3.0), `width` die Strichstärke (0.45–0.6).
+ */
+export function hatch(x0: number, y0: number, x1: number, y1: number, gap = 2.7, width = 0.55): string[] {
+  const out: string[] = [];
+  const h = y1 - y0;
+  // Linien y = x + c (fallend nach rechts im SVG-Koordinatensystem), Abstand entlang x: gap·√2
+  const step = gap * Math.SQRT2;
+  for (let c = y0 - x1 + step / 2; c < y1 - x0; c += step) {
+    // Schnitt der Linie mit dem Rechteck
+    const xs = Math.max(x0, y0 - c);
+    const xe = Math.min(x1, y1 - c);
+    if (xe - xs < h * 0.25) continue;
+    out.push(penLine([[xs, xs + c], [(xs + xe) / 2, (xs + xe) / 2 + c], [xe, xe + c]], width, 0.12, 0.3, 2));
+  }
+  return out;
+}
+
+/**
  * Strähnenbahn als Federzeichnung: Fläche (für Papiergrund und Farbhauch), Außenkontur und Fließlinien als
  * Federstriche, die an der Spitze zusammenlaufen.
  */

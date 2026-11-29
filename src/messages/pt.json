@@ -1168,7 +1168,9 @@
     "rulerShoulder": "Ombro",
     "rulerCollar": "Clavícula",
     "rulerChest": "Peito",
-    "rulerWaist": "Cintura"
+    "rulerWaist": "Cintura",
+    "chapterTitle": "A peça *em detalhe.*",
+    "aboutImageAlt": "{name}, {subtitle}: detalhe"
   },
   "cat": {
     "toolsLabel": "Ajustar a visualização",

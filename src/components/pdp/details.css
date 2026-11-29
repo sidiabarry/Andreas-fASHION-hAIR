@@ -1,0 +1,249 @@
+/* ======================================================================
+ * Produktseite, Bereich „Details“ (Strang A, Leitlinie 30.11.2026)
+ * Ein Kapitel unter dem Kaufbereich, Vorbild „Kommen Sie näher.“: ein großes Bild je Gedanke, Text als ruhige
+ * Zeilen mit Haarlinien statt Kästen, Serifen-Titel mit kursivem Goldwort, viel Luft.
+ * Raster: ab 1081 px 12 Spalten (24 px), 761–1080 px 8 Spalten (20 px), darunter eine Spalte.
+ * Flächen: Fotorahmen (28 px, Handy 22 px), Tafel (.xe-plate aus shop.css), Glas nur am Goldknopf.
+ * Bewegung nur transform/opacity, aus bei reduzierter Bewegung und beim Pause-Schalter. Alle Klassen mit Präfix pd-.
+ * ====================================================================== */
+.pd {
+  --pd-chapter: clamp(88px, 10vw, 152px);
+  --pd-head: clamp(32px, 4vw, 56px);
+  margin-top: var(--pd-chapter);
+  color: var(--af-ink);
+  hyphens: manual;
+}
+.pd-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.pd-grid > * { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 761px) { .pd-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 20px; } }
+@media (min-width: 1081px) { .pd-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; } }
+.pd-chapter { margin-top: var(--pd-chapter); }
+.pd-head + .pd-chapter { margin-top: var(--pd-head); }
+
+/* ---------- Schrift (Werte der Leitlinie) ---------- */
+.pd-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--af-mono); font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
+.pd-eyebrow::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--af-gold-fill); box-shadow: 0 0 0 4px rgba(232, 174, 35, 0.22); }
+.pd-title { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.022em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.pd-title em { font-style: italic; color: var(--af-gold); }
+.pd-title--m { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.04; }
+.pd-h3 { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: clamp(1.4rem, 1.9vw, 1.75rem); line-height: 1.1; letter-spacing: -0.005em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.pd-row { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.pd-lead { margin: 0; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.25; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.pd-text-l { margin: 0; max-width: 52ch; font-family: var(--af-sans); font-size: clamp(1.06rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; hyphens: auto; }
+.pd-text { margin: 0; max-width: 62ch; font-family: var(--af-sans); font-size: 1rem; line-height: 1.6; color: var(--af-muted); text-wrap: pretty; hyphens: auto; }
+.pd-micro { margin: 0; font-family: var(--af-mono); font-size: 0.7rem; line-height: 1.55; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
+.pd-num { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: 1.6rem; line-height: 1; color: var(--af-gold); }
+@media (max-width: 760px) { .pd-row { font-size: 1.15rem; } }
+
+/* Unterstrich-Link, 44 px hoch */
+.pd-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; justify-self: start; font-size: 1rem; color: var(--af-ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--af-gold) 70%, transparent); text-underline-offset: 6px; }
+.pd-link:hover { color: var(--af-gold); text-decoration-color: currentColor; }
+
+/* ---------- 3.1 Kopf ---------- */
+.pd-head { row-gap: 18px; padding-bottom: clamp(24px, 3vw, 32px); border-bottom: 1px solid var(--af-line); }
+@media (min-width: 761px) { .pd .pd-head > * { grid-column: 1 / span 6; } }
+@media (min-width: 1081px) { .pd .pd-head > * { grid-column: 1 / span 8; } }
+
+/* ---------- Zeilen, die am Handy zuklappen (details) ---------- */
+.pd-fold { border-top: 1px solid var(--af-line); }
+.pd-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding-block: 10px; list-style: none; cursor: pointer; }
+.pd-fold > summary::-webkit-details-marker { display: none; }
+.pd-fold__body { padding-bottom: 22px; }
+.pd-plus { position: relative; flex: none; width: 44px; height: 44px; margin-right: -14px; }
+.pd-plus::before, .pd-plus::after { content: ""; position: absolute; left: 15px; top: 21.25px; width: 14px; height: 1.5px; border-radius: 1px; background: var(--af-gold); }
+.pd-plus::after { transform: rotate(90deg); }
+.pd details[open] > summary .pd-plus::after { transform: rotate(0deg); }
+.pd summary:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; border-radius: 2px; }
+
+/* Am Desktop offen und ruhig: keine Bedienzeichen, wo nichts zu bedienen ist (OpenDetailsOnWide keepOpen) */
+@media (min-width: 901px) {
+  .pd [data-wide-open] > summary { cursor: default; pointer-events: none; }
+  .pd [data-wide-open] > summary .pd-plus { display: none; }
+  /* Sofort sichtbar, auch bevor das Skript die Bereiche öffnet (kein Sprung beim Zurückkehren auf die Seite) */
+  @supports selector(::details-content) { .pd [data-wide-open]::details-content { content-visibility: visible; } }
+}
+
+/* ---------- Fotorahmen ---------- */
+.pd-frame { margin: 0; display: grid; gap: 14px; }
+.pd-frame__img { position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: var(--af-surface); box-shadow: var(--af-shadow-l); isolation: isolate; }
+.pd-frame__img img { object-fit: cover; object-position: 50% 50%; }
+.pd-frame figcaption { max-width: 52ch; }
+@media (max-width: 760px) { .pd-frame__img { border-radius: 22px; } }
+
+/* ---------- 3.2 Über dieses Stück ---------- */
+.pd-about { row-gap: 32px; align-items: start; }
+.pd-about__copy { display: grid; gap: 22px; align-content: start; }
+.pd-rows { border-bottom: 1px solid var(--af-line); }
+@media (min-width: 761px) {
+  .pd .pd-about__media { position: sticky; top: calc(var(--af-nav-h) + 24px); grid-column: 1 / span 4; }
+  .pd .pd-about__copy { grid-column: 5 / span 4; padding-left: 12px; }
+  .pd .pd-about--solo .pd-about__copy { grid-column: 1 / span 6; padding-left: 0; }
+}
+@media (min-width: 901px) {
+  .pd-rows { margin-top: 10px; }
+  .pd-rows .pd-fold > summary { min-height: 0; padding-block: 20px 8px; }
+}
+@media (min-width: 1081px) {
+  .pd .pd-about__media { grid-column: 1 / span 5; }
+  .pd .pd-about__copy { grid-column: 7 / span 6; padding-left: 0; }
+  .pd .pd-about--solo .pd-about__copy { grid-column: 1 / span 8; }
+}
+
+/* ---------- 3.3 Was Sie davon haben ---------- */
+.pd-gains .pd-fold { border-bottom: 1px solid var(--af-line); }
+.pd-gains__list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0 0 8px; list-style: none; }
+.pd-gains__list > li { display: grid; gap: 10px; align-content: start; padding-block: 20px; border-top: 1px solid var(--af-line); }
+/* Der Nutzen steht als eigener Satz unter dem Merkmal („… → das Haar bringt …“) */
+.pd-gains__list .pd-text::first-letter { text-transform: uppercase; }
+@media (min-width: 761px) {
+  .pd-gains__list { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 20px; }
+  .pd-gains__list > li { grid-column: span 4; }
+  .pd-gains__list[data-count="1"] > li { grid-column: span 6; }
+}
+@media (min-width: 901px) {
+  .pd-gains .pd-fold { border: 0; }
+  .pd-gains .pd-fold > summary { min-height: 0; padding: 0; }
+  .pd-gains__list { row-gap: 40px; margin-top: var(--pd-head); padding: 0; }
+  .pd-gains__list > li { padding-block: 24px 0; }
+}
+@media (min-width: 1081px) {
+  .pd-gains__list { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .pd-gains__list > li { grid-column: span 4; }
+  .pd-gains__list[data-count="1"] > li { grid-column: span 8; }
+  .pd-gains__list[data-count="2"] > li { grid-column: span 6; }
+  .pd-gains__list[data-count="4"] > li { grid-column: span 3; }
+  .pd-gains__list[data-count="5"] > li:nth-child(n + 4) { grid-column: span 6; }
+}
+
+/* ---------- 3.4 Die Technik dahinter ---------- */
+.pd-tech { row-gap: 36px; align-items: center; }
+.pd .pd-tech__plate { width: 100%; max-width: 420px; justify-self: center; }
+.pd-tech .xd-legend { font-size: 0.7rem; }
+.pd-tech__copy { display: grid; gap: 20px; align-content: center; }
+.pd-facts { margin: 8px 0 0; padding: 0; border-bottom: 1px solid var(--af-line); }
+.pd-facts > div { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--af-line); }
+.pd-facts dd { margin: 0; font-family: var(--af-sans); font-size: 1rem; font-weight: 550; line-height: 1.45; color: var(--af-ink); hyphens: manual; }
+@media (min-width: 761px) {
+  .pd .pd-tech__plate { grid-column: 1 / span 4; justify-self: start; max-width: 480px; }
+  .pd .pd-tech__copy { grid-column: 5 / span 4; padding-left: 12px; }
+}
+@media (min-width: 1081px) {
+  .pd .pd-tech__plate { grid-column: 1 / span 5; }
+  .pd .pd-tech__copy { grid-column: 7 / span 6; padding-left: 0; }
+  .pd-facts > div { grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr); align-items: baseline; gap: 24px; }
+}
+
+/* ---------- 3.5 Merkblatt ---------- */
+.pd .pd-sheet__plate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: clamp(24px, 4vw, 48px); }
+.pd-sheet__plate > section { display: grid; gap: 16px; align-content: start; }
+.pd-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--af-line); }
+.pd-list li { padding-block: 12px; border-top: 1px solid var(--af-line); font-family: var(--af-sans); font-size: 1rem; line-height: 1.5; color: var(--af-ink); text-wrap: pretty; hyphens: manual; }
+@media (min-width: 761px) {
+  .pd .pd-sheet__plate[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); }
+  .pd .pd-sheet__plate[data-cols="1"] { grid-column: 1 / span 6; }
+}
+@media (min-width: 1081px) { .pd .pd-sheet__plate[data-cols="1"] { grid-column: 1 / span 8; } }
+
+/* ---------- 3.6 Wie die Spitzen fallen ---------- */
+.pd-ends { row-gap: 32px; align-items: start; }
+.pd-ends__copy { display: grid; gap: 16px; align-content: start; }
+.pd-ends__plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 14px; }
+.pd .pd-ends__plate { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 12px; align-content: start; padding: 14px 14px 20px; }
+.pd .pd-ends__plate[data-this] { outline: 1px solid var(--af-gold); outline-offset: 4px; }
+.pd-ends__seal { display: flex; align-items: flex-start; }
+.pd .pdp-seal { font-size: 0.7rem; }
+.pd-ends__art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.pd-ends__plate figcaption { display: grid; gap: 8px; align-content: start; }
+/* Schmale Tafeln: keine Silbentrennung, lieber ein Wort mehr in der nächsten Zeile */
+.pd-ends__plate .pd-text { hyphens: manual; }
+@media (max-width: 760px) { .pd-ends__plate .pd-text { font-size: 0.95rem; } }
+@media (max-width: 359px) {
+  .pd-ends__plates { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 20px; }
+  .pd .pd-ends__plate { grid-row: auto; grid-template-rows: none; }
+}
+@media (min-width: 761px) {
+  .pd .pd-ends__copy { grid-column: 1 / span 6; }
+  .pd .pd-ends__plates { grid-column: 1 / span 6; column-gap: 20px; }
+}
+@media (min-width: 1081px) {
+  .pd .pd-ends__copy { grid-column: 1 / span 4; }
+  .pd .pd-ends__plates { grid-column: 6 / span 7; column-gap: 24px; }
+  .pd .pd-ends__plate { padding: 18px 18px 24px; }
+}
+
+/* ---------- 3.7 Häufige Fragen ---------- */
+.pd-faq { row-gap: 24px; align-items: start; }
+.pd-faq__list { border-bottom: 1px solid var(--af-line); }
+.pd-faq__item > summary { min-height: 64px; padding-block: 16px; }
+.pd-faq__q { font-family: var(--af-display); font-weight: 500; font-size: 1.15rem; line-height: 1.2; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.pd-faq .pd-fold__body { padding-bottom: 26px; }
+.pd-faq__trust .pd-fold__body { display: grid; gap: 16px; justify-items: start; }
+.pd-faq__trust .pd-fold__body > p { margin: 0; max-width: 62ch; font-size: 1rem; line-height: 1.6; color: var(--af-muted); }
+.pd-faq .af-trust { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.pd-faq .af-trust > h2 { display: none; }
+.pd-faq .af-trust ul { gap: 10px; }
+.pd-faq .af-trust li { font-size: 1rem; line-height: 1.55; color: var(--af-muted); }
+.pd-faq .af-trust li::before { top: 0.62em; }
+.pd-faq__trust .af-cta-line { min-height: 44px; padding-inline: 0; font-size: 1rem; }
+@media (min-width: 761px) {
+  .pd .pd-faq__title { grid-column: 1 / span 3; padding-top: 18px; }
+  .pd .pd-faq__list { grid-column: 4 / span 5; }
+  .pd-faq__q { font-size: 1.3rem; }
+}
+@media (min-width: 1081px) {
+  .pd .pd-faq__title { grid-column: 1 / span 4; }
+  .pd .pd-faq__list { grid-column: 6 / span 7; }
+}
+
+/* ---------- 3.8 Ihre Farbe ist nicht dabei? ---------- */
+.pd-colors { padding-block: clamp(40px, 5vw, 64px); border-block: 1px solid var(--af-line); }
+.pd-colors__in { row-gap: 28px; align-items: center; }
+.pd-colors__copy { display: grid; gap: 16px; align-content: start; }
+.pd-colors__cta { display: grid; gap: 10px; justify-items: stretch; }
+.pd-colors__cta .af-cta-gold { justify-content: center; width: 100%; }
+.pd-swatches { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; padding: 0 3px; list-style: none; }
+.pd-swatches li { flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px var(--af-bg), 0 0 0 3px var(--af-gold); }
+@media (min-width: 761px) {
+  .pd .pd-colors__copy { grid-column: 1 / span 6; }
+  .pd .pd-colors__cta { grid-column: 1 / span 4; justify-items: start; }
+}
+@media (min-width: 1081px) {
+  .pd .pd-colors__copy { grid-column: 1 / span 7; }
+  .pd .pd-colors__cta { grid-column: 9 / span 4; }
+}
+
+/* ---------- 3.9 Darunter: Überschriften in der Titel-Schrift, Abstand wie zwischen Kapiteln ---------- */
+.pd-more { padding-top: clamp(88px, 10vw, 152px); }
+@media (min-width: 901px) { .af-pdp__after > .af-wrap > .pd-more:first-child { padding-top: 0; } }
+
+/* ---------- Bewegung ---------- */
+@keyframes pd-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="paused"]) .pd-plus::after { transition: transform 360ms var(--af-ease); }
+  html:not([data-motion="paused"]) .pd-link svg { transition: transform 360ms var(--af-ease); }
+  html:not([data-motion="paused"]) .pd-link:hover svg { transform: translateX(4px); }
+  @media (hover: hover) {
+    html:not([data-motion="paused"]) .pd-frame__img img { transition: transform 1.2s var(--af-ease); }
+    html:not([data-motion="paused"]) .pd-frame:hover .pd-frame__img img { transform: scale(1.03); }
+  }
+  /* Jeder Abschnitt erscheint einmal beim Hineinscrollen; ohne Unterstützung sofort sichtbar */
+  @supports (animation-timeline: view()) {
+    html:not([data-motion="paused"]) :is(.pd-head, .pd-chapter) { animation: pd-rise 600ms var(--af-ease) both; animation-timeline: view(); animation-range: entry 0% entry 240px; }
+  }
+}
+
+/* ---------- Ohne Transparenz, mehr Kontrast, erzwungene Farben: Tafeln und Linien mit deutlichem Rahmen ---------- */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .pd .xe-plate { border-color: CanvasText; box-shadow: none; }
+  .pd :is(.pd-head, .pd-fold, .pd-rows, .pd-gains__list > li, .pd-facts, .pd-facts > div, .pd-list, .pd-list li, .pd-faq__list, .pd-colors) { border-color: CanvasText; }
+  .pd .pd-frame__img { box-shadow: none; outline: 1px solid CanvasText; }
+}
+@media (forced-colors: active) {
+  .pd .pd-plus::before, .pd .pd-plus::after { background: CanvasText; }
+  .pd .pd-ends__plate[data-this] { outline: 3px solid CanvasText; }
+  .pd .pd-swatches li { border: 1px solid CanvasText; }
+  .pd-eyebrow::before { background: CanvasText; }
+}
