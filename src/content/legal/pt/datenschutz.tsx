@@ -1,7 +1,7 @@
 import { type Company, GOOGLE_IRELAND, LDI_NRW, META_IRELAND, PAYPAL_EUROPE, WHATSAPP_IRELAND, addressLine } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
-  <mark data-missing={field}>[Dado em falta: {label}]</mark>
+  <mark data-missing={field}>[Informação pendente: {label}]</mark>
 );
 
 export default function Page({ company: c }: { company: Company }) {
@@ -10,22 +10,25 @@ export default function Page({ company: c }: { company: Company }) {
   return (
     <>
       <p>
-        <strong>Nota:</strong> Apenas a versão alemã é juridicamente vinculativa; esta tradução
+        <strong>Aviso:</strong> Somente a versão em alemão é juridicamente vinculante; esta tradução
         serve apenas para facilitar a compreensão.
       </p>
       <section>
-        <h2 id="ueberblick">1. Em resumo</h2>
+        <h2 id="ueberblick">1. O essencial em poucas palavras</h2>
         <ul>
-          <li>Este sítio não utiliza cookies, ferramentas de análise nem rastreadores publicitários.</li>
-          <li>As fontes e os vídeos estão alojados no nosso próprio servidor. A visita ao sítio não transmite dados à Google, ao YouTube, à Meta ou a fornecedores semelhantes.</li>
-          <li>Tratamos os seus dados apenas para processar a sua encomenda ou pedido, cumprir obrigações legais e – apenas com o seu consentimento – enviar-lhe a nossa newsletter.</li>
-          <li>Pedimos-lhe que não nos envie dados de saúde (ver ponto 8).</li>
+          <li>Este site não utiliza cookies, ferramentas de análise nem rastreadores de publicidade.</li>
+          <li>As fontes e os vídeos ficam hospedados em nosso próprio servidor. Ao acessar o site, nenhum dado é transmitido ao Google, ao YouTube, à Meta ou a empresas semelhantes.</li>
+          <li>Tratamos seus dados somente para processar seu pedido ou sua solicitação, para cumprir obrigações legais e – apenas com o seu consentimento – para enviar nossa newsletter.</li>
+          <li>Por favor, não nos envie dados de saúde (detalhes no item 8).</li>
         </ul>
       </section>
 
       <section>
-        <h2 id="verantwortliche">2. Responsável pelo tratamento</h2>
-        <p>A responsável pelo tratamento na aceção do Regulamento Geral sobre a Proteção de Dados (RGPD) é:</p>
+        <h2 id="verantwortliche">2. Controladora</h2>
+        <p>
+          A controladora (responsável pelo tratamento de dados) deste site, nos termos do Regulamento
+          Geral sobre a Proteção de Dados (RGPD; em alemão, DSGVO), é:
+        </p>
         <p>
           {c.ownerFullName ?? <Missing field="ownerFullName" label="nome completo da titular" />} ({c.brandName})
           <br />
@@ -35,152 +38,314 @@ export default function Page({ company: c }: { company: Company }) {
           <br />
           E-mail: {c.email}
         </p>
-        <p>Não estamos legalmente obrigados a designar um encarregado da proteção de dados. Para qualquer questão, contacte-nos através dos dados acima.</p>
+        <p>
+          Não somos legalmente obrigados a designar um encarregado de proteção de dados. Para
+          qualquer questão sobre proteção de dados, você pode entrar em contato conosco pelos dados
+          indicados acima.
+        </p>
       </section>
 
       <section>
-        <h2 id="hosting">3. Alojamento e ficheiros de registo</h2>
-        <p>O nosso sítio é alojado por {c.hostingProvider.name}, {c.hostingProvider.address}. Em cada visita, o servidor trata os dados tecnicamente necessários que o seu navegador envia automaticamente: endereço IP, data e hora, página solicitada, volume de dados transferido, código de estado, URL de origem e dados do navegador e do sistema operativo.</p>
-        <p>Precisamos destes dados para apresentar o sítio, garantir a sua segurança e repelir ataques. O fundamento jurídico é o artigo 6.º, n.º 1, alínea f), do RGPD; o nosso interesse legítimo é um sítio seguro e funcional. Não analisamos os registos para fins estatísticos ou de marketing nem os combinamos com outros dados. O fornecedor conserva os registos apenas durante um curto período tecnicamente necessário e elimina-os depois automaticamente.</p>
-        <p>Celebrámos com o fornecedor um contrato de subcontratação nos termos do artigo 28.º do RGPD. Sobre transferências para os EUA, ver o ponto 13.</p>
+        <h2 id="hosting">3. Hospedagem e arquivos de log do servidor</h2>
+        <p>
+          Nosso site é hospedado por {c.hostingProvider.name}, {c.hostingProvider.address}. A cada
+          acesso, o servidor trata os dados tecnicamente necessários que o seu navegador transmite
+          automaticamente: endereço IP, data e hora, página acessada, volume de dados transferido,
+          código de status, URL de referência (referrer) e informações sobre o navegador e o sistema
+          operacional.
+        </p>
+        <p>
+          Precisamos desses dados para disponibilizar o site, garantir sua segurança e repelir
+          ataques. A base legal é o art. 6º, parágrafo 1, alínea f, do RGPD; nosso interesse legítimo
+          consiste em um site seguro e em bom funcionamento. Não analisamos os arquivos de log para
+          fins estatísticos ou de marketing nem os combinamos com outros dados. A empresa de
+          hospedagem armazena os arquivos de log apenas por um período curto, tecnicamente
+          necessário, e depois os exclui automaticamente.
+        </p>
+        <p>
+          Firmamos com a empresa de hospedagem um contrato de tratamento de dados em nosso nome
+          (contrato com operador) nos termos do art. 28 do RGPD. Sobre a transferência para os EUA,
+          veja o item 13.
+        </p>
       </section>
 
       <section>
         <h2 id="endgeraet">4. Armazenamento no seu navegador (sem cookies, sem rastreamento)</h2>
-        <p>Para manter o seu carrinho enquanto navega, guardamos os artigos selecionados no armazenamento local do navegador (localStorage). Estas informações ficam no seu dispositivo e só nos são enviadas quando submete uma encomenda. Pode apagá-las a qualquer momento esvaziando o carrinho ou eliminando os dados do sítio no navegador.</p>
-        <p>Este armazenamento é estritamente necessário para disponibilizar o carrinho que pediu expressamente. Por isso não é necessário consentimento nos termos do artigo 25.º, n.º 2, ponto 2, da lei alemã TDDDG. Se estiverem em causa dados pessoais, o fundamento jurídico é o artigo 6.º, n.º 1, alínea b), do RGPD (diligências pré-contratuais).</p>
+        <p>
+          Para que sua sacola seja mantida enquanto você continua navegando, salvamos os itens
+          escolhidos no armazenamento local do seu navegador (localStorage). Essas informações
+          permanecem no seu dispositivo e só são transmitidas a nós quando você envia um pedido. Você
+          pode apagá-las a qualquer momento esvaziando a sacola ou removendo os dados do site no seu
+          navegador.
+        </p>
+        <p>
+          Esse armazenamento é estritamente necessário para oferecer a sacola que você solicitou
+          expressamente. Por isso, não é necessário consentimento, conforme o § 25 Abs. 2 Nr. 2 da Lei
+          alemã de Proteção de Dados em Telecomunicações e Serviços Digitais
+          (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz – TDDDG). Na medida em que dados
+          pessoais forem tratados nesse contexto, a base legal é o art. 6º, parágrafo 1, alínea b, do
+          RGPD (procedimentos preliminares à celebração de um contrato).
+        </p>
       </section>
 
       <section>
         <h2 id="inhalte">5. Fontes, imagens e vídeos</h2>
-        <p>Todas as fontes, fotografias e vídeos são fornecidos a partir do nosso próprio alojamento. Não são carregados conteúdos de terceiros (por exemplo, Google Fonts, YouTube ou Vimeo).</p>
+        <p>
+          Todas as fontes, fotos e vídeos deste site são fornecidos a partir da nossa própria
+          hospedagem. Nenhum conteúdo de terceiros (por exemplo, Google Fonts, YouTube ou Vimeo) é
+          carregado.
+        </p>
       </section>
 
       <section>
-        <h2 id="anfragen">6. Contacto, aconselhamento e pedidos</h2>
-        <p>Quando nos contacta por formulário, e-mail ou telefone – por exemplo para aconselhamento, uma peça por medida ou um pedido de salão – tratamos os dados que nos fornece (normalmente nome, e-mail, eventualmente telefone e a sua mensagem).</p>
-        <p>A finalidade é responder ao seu pedido. O fundamento jurídico é o artigo 6.º, n.º 1, alínea b), do RGPD se o pedido disser respeito a um contrato e, nos restantes casos, a alínea f) (o nosso interesse legítimo em responder). Eliminamos os pedidos depois de resolvidos se não resultar um contrato, o mais tardar 12 meses após o último contacto. Se for celebrado um contrato, aplicam-se os prazos do ponto 15.</p>
-        <p>Guardamos os dados dos formulários na nossa base de dados e utilizamos um serviço de envio de e-mail para notificações (ver ponto 12).</p>
+        <h2 id="anfragen">6. Contato, atendimento e solicitações</h2>
+        <p>
+          Quando você entra em contato conosco por formulário, e-mail ou telefone – por exemplo, para
+          um atendimento, uma peça sob medida ou uma solicitação de salão –, tratamos as informações
+          que você nos fornece (em geral, nome, endereço de e-mail, eventualmente número de telefone e
+          sua mensagem).
+        </p>
+        <p>
+          A finalidade é responder à sua solicitação. A base legal é o art. 6º, parágrafo 1, alínea b,
+          do RGPD, quando a sua solicitação visa a um contrato; nos demais casos, o art. 6º,
+          parágrafo 1, alínea f, do RGPD (nosso interesse legítimo em responder a solicitações).
+          Excluímos as solicitações assim que forem concluídas, caso não resulte delas um contrato, e
+          no máximo 12 meses após o último contato. Se for celebrado um contrato, aplicam-se os prazos
+          do item 15.
+        </p>
+        <p>
+          Os dados dos formulários são armazenados em nosso banco de dados (veja o item 12). Para as
+          notificações por e-mail, utilizamos um serviço de envio de e-mails (veja o item 12).
+        </p>
         {gmail ? (
-          <p>A nossa caixa de correio é disponibilizada por {GOOGLE_IRELAND} (Gmail). Os e-mails que nos envia e as nossas respostas são, por isso, armazenados em servidores da Google; podem ser transferidos dados para os EUA (ver ponto 13).</p>
-        ) : null}
-      </section>
-
-      <section>
-        <h2 id="whatsapp">7. Contacto por WhatsApp</h2>
-        {c.social?.whatsapp ? (
-          <>
-            <p>Se o desejar, pode também escrever-nos pelo WhatsApp. O fornecedor é {WHATSAPP_IRELAND}. O WhatsApp pertence ao grupo Meta; podem ser transferidos dados para os EUA. O WhatsApp trata sob a sua própria responsabilidade o seu número de telefone, o seu perfil, os metadados da comunicação (por exemplo, a hora) e – consoante as suas definições – a sua lista de contactos. Para mais pormenores, consulte a política de privacidade do WhatsApp.</p>
-            <p>Utilizamos as mensagens apenas para responder ao seu pedido (artigo 6.º, n.º 1, alíneas b) ou f), do RGPD) e eliminamos as conversas depois de resolvidas, o mais tardar após 12 meses. Pode sempre contactar-nos por e-mail ou telefone. Não nos envie dados de saúde pelo WhatsApp.</p>
-          </>
-        ) : (
-          <p>De momento não oferecemos contacto através de serviços de mensagens.</p>
-        )}
-      </section>
-
-      <section>
-        <h2 id="gesundheitsdaten">8. Por favor, sem dados de saúde</h2>
-        <p>Muitas das nossas clientes e muitos dos nossos clientes usam próteses capilares por motivos de saúde. Não precisamos de conhecer esses motivos para o aconselhamento, a encomenda ou a peça por medida. Os nossos formulários não pedem dados de saúde e pedimos-lhe que não nos comunique informações sobre doenças, tratamentos ou diagnósticos. Para uma peça por medida bastam o perímetro da cabeça, a cor, o comprimento e o penteado pretendido.</p>
-        <p>Se, ainda assim, nos comunicar dados de saúde, trata-se de categorias especiais de dados nos termos do artigo 9.º do RGPD. Não os utilizamos e eliminamo-los assim que os detetarmos, salvo se excecionalmente precisarmos deles para responder ao seu pedido. Nesse caso, pedimos-lhe antes o seu consentimento explícito (artigo 9.º, n.º 2, alínea a), do RGPD), que pode retirar a qualquer momento.</p>
-      </section>
-
-      <section>
-        <h2 id="bestellung">9. Encomenda e execução do contrato</h2>
-        <p>Para a sua encomenda tratamos o nome, as moradas de entrega e de faturação, o e-mail, eventualmente o telefone, os artigos encomendados, os preços, as informações de pagamento e envio e a sua mensagem. Os campos obrigatórios estão assinalados; sem eles não podemos celebrar nem executar o contrato.</p>
-        <p>Os fundamentos jurídicos são o artigo 6.º, n.º 1, alínea b), do RGPD (diligências pré-contratuais e execução do contrato) e, para a conservação de faturas e documentos contabilísticos, a alínea c) em conjugação com as obrigações fiscais e comerciais (ver ponto 15).</p>
-        <p>Para a entrega, comunicamos o seu nome e morada de entrega à transportadora {carrier}. Só comunicamos o seu e-mail ou telefone à transportadora se o tiver consentido expressamente na encomenda, para que esta o possa informar sobre a entrega (artigo 6.º, n.º 1, alínea a), do RGPD). Pode retirar este consentimento a qualquer momento com efeitos para o futuro.</p>
-      </section>
-
-      <section>
-        <h2 id="zahlung">10. Pagamento</h2>
-        {c.payments.prepayment || c.payments.bankTransfer ? (
-          <p>No pagamento por transferência, tratamos os dados que recebemos com a transferência (nome, dados bancários, montante, descritivo) para a associar à sua encomenda (artigo 6.º, n.º 1, alíneas b) e c), do RGPD). O seu banco e o nosso tratam os dados sob a sua própria responsabilidade.</p>
-        ) : null}
-        {c.payments.paypal ? (
-          <p>Se pagar com PayPal, transmitimos os dados necessários ao pagamento (nome, e-mail, montante, número de encomenda e, eventualmente, morada de entrega) a {PAYPAL_EUROPE}. A PayPal trata estes dados como responsável independente, nomeadamente para prevenção de fraude e, eventualmente, verificação de solvabilidade; podem ocorrer transferências para países terceiros. O fundamento jurídico da nossa transmissão é o artigo 6.º, n.º 1, alínea b), do RGPD. Os seus direitos perante a PayPal constam da declaração de privacidade da PayPal: https://www.paypal.com/pt/legalhub/privacy-full.</p>
-        ) : null}
-        {!c.payments.prepayment && !c.payments.bankTransfer && !c.payments.paypal ? (
           <p>
-            <Missing field="payments" label="meio de pagamento a definir" />
+            Nossa caixa de e-mail é fornecida por {GOOGLE_IRELAND} (Gmail). Por isso, os e-mails que
+            você nos envia e as nossas respostas ficam armazenados em servidores do Google; nesse
+            processo, dados também podem ser transferidos para os EUA (veja o item 13).
           </p>
         ) : null}
       </section>
 
       <section>
-        <h2 id="widerruf">11. Livre resolução através do nosso sítio</h2>
-        <p>Se resolver um contrato através da nossa função de livre resolução («Resolver o contrato»), tratamos o seu nome, os dados da encomenda, o seu e-mail e a data e hora de receção. Enviamos-lhe um aviso de receção por e-mail e processamos a resolução. O fundamento jurídico é o artigo 6.º, n.º 1, alínea c), do RGPD em conjugação com o § 356a do Código Civil alemão (BGB), bem como a alínea b).</p>
+        <h2 id="whatsapp">7. Contato por WhatsApp</h2>
+        {c.social?.whatsapp ? (
+          <>
+            <p>
+              Se quiser, você também pode nos escrever pelo WhatsApp. O fornecedor é {WHATSAPP_IRELAND}.
+              O WhatsApp é um serviço do grupo Meta; nesse processo, dados também podem ser
+              transferidos para os EUA. O WhatsApp trata, sob sua própria responsabilidade, o seu número
+              de telefone, o seu perfil, os metadados da comunicação (por exemplo, o horário) e –
+              dependendo das suas configurações – a sua agenda de contatos. Os detalhes constam da
+              política de privacidade do WhatsApp.
+            </p>
+            <p>
+              Usamos as mensagens apenas para responder à sua solicitação (art. 6º, parágrafo 1,
+              alínea b ou alínea f, do RGPD) e excluímos as conversas após a conclusão, no máximo após
+              12 meses. Se não quiser usar o WhatsApp, você pode nos contatar a qualquer momento por
+              e-mail ou telefone. Por favor, não nos envie dados de saúde pelo WhatsApp.
+            </p>
+          </>
+        ) : (
+          <p>No momento, não oferecemos contato por aplicativos de mensagens.</p>
+        )}
       </section>
 
       <section>
-        <h2 id="dienstleister">12. Prestadores de serviços (subcontratantes)</h2>
-        <p>Recorremos a prestadores cuidadosamente selecionados que só tratam os dados segundo as nossas instruções. Com eles celebrámos contratos nos termos do artigo 28.º do RGPD.</p>
+        <h2 id="gesundheitsdaten">8. Por favor, sem dados de saúde</h2>
+        <p>
+          Muitas de nossas clientes e muitos de nossos clientes usam peças capilares por motivos de
+          saúde. Para o atendimento, o pedido e a peça sob medida, não precisamos conhecer esses
+          motivos. Por isso, nossos formulários não pedem dados de saúde, e pedimos que você não nos
+          informe nada sobre doenças, tratamentos ou diagnósticos. Para uma peça sob medida, bastam as
+          medidas da cabeça, a cor, o comprimento do cabelo e o penteado desejado.
+        </p>
+        <p>
+          Se, ainda assim, você nos informar dados de saúde, trata-se de categorias especiais de dados
+          pessoais nos termos do art. 9º do RGPD. Nesse caso, não utilizamos essas informações e as
+          excluímos assim que as percebermos, a menos que, excepcionalmente, precisemos delas para
+          responder à sua solicitação. Nessa hipótese, pedimos antes o seu consentimento explícito
+          (art. 9º, parágrafo 2, alínea a, do RGPD), que você pode revogar a qualquer momento.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="bestellung">9. Pedido e execução do contrato</h2>
+        <p>
+          Para o seu pedido, tratamos nome, endereço de entrega e de cobrança, endereço de e-mail,
+          eventualmente número de telefone, os itens pedidos, os preços, as informações de pagamento e
+          de envio, bem como a sua mensagem para nós. Os campos obrigatórios estão identificados; sem
+          essas informações, não podemos celebrar nem cumprir o contrato.
+        </p>
+        <p>
+          As bases legais são o art. 6º, parágrafo 1, alínea b, do RGPD (procedimentos preliminares e
+          execução do contrato) e, para a guarda de faturas e comprovantes contábeis, o art. 6º,
+          parágrafo 1, alínea c, do RGPD, em conjunto com as obrigações da legislação tributária e
+          comercial (veja o item 15).
+        </p>
+        <p>
+          Para a entrega, repassamos nome e endereço de entrega à transportadora {carrier}. Só
+          repassamos seu endereço de e-mail ou número de telefone à transportadora se você tiver
+          consentido expressamente no processo de pedido, para que ela possa informar você sobre a
+          entrega (art. 6º, parágrafo 1, alínea a, do RGPD). Você pode revogar esse consentimento a
+          qualquer momento, com efeitos para o futuro.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="zahlung">10. Pagamento</h2>
+        {c.payments.prepayment || c.payments.bankTransfer ? (
+          <p>
+            No pagamento por transferência bancária, tratamos as informações que recebemos com a sua
+            transferência (nome, dados bancários, valor, descrição do pagamento) para vinculá-la ao seu
+            pedido (art. 6º, parágrafo 1, alíneas b e c, do RGPD). O seu banco e o nosso banco tratam
+            os dados sob sua própria responsabilidade.
+          </p>
+        ) : null}
+        {c.payments.paypal ? (
+          <p>
+            Se você pagar com PayPal, transmitimos os dados necessários para o pagamento (nome,
+            endereço de e-mail, valor, número do pedido e, eventualmente, endereço de entrega) a{" "}
+            {PAYPAL_EUROPE}. O PayPal trata esses dados como controlador independente, entre outras
+            finalidades para a prevenção de fraudes e, eventualmente, para a análise de crédito; nesse
+            processo, podem ocorrer transferências para países terceiros. A base legal para a nossa
+            transmissão é o art. 6º, parágrafo 1, alínea b, do RGPD. Seus direitos perante o PayPal e
+            outras informações constam da declaração de privacidade do PayPal em
+            https://www.paypal.com/de/legalhub/privacy-full.
+          </p>
+        ) : null}
+        {!c.payments.prepayment && !c.payments.bankTransfer && !c.payments.paypal ? (
+          <p>
+            <Missing field="payments" label="forma de pagamento ainda a definir" />
+          </p>
+        ) : null}
+      </section>
+
+      <section>
+        <h2 id="widerruf">11. Arrependimento pelo nosso site</h2>
+        <p>
+          Quando você exerce o direito de arrependimento de um contrato pela nossa função de
+          arrependimento (“Desistir do contrato”), tratamos seu nome, as informações do pedido, seu
+          endereço de e-mail e a data e a hora do recebimento. Enviamos a você uma confirmação de
+          recebimento por e-mail e processamos o arrependimento. A base legal é o art. 6º,
+          parágrafo 1, alínea c, do RGPD, em conjunto com o § 356a do Código Civil alemão (Bürgerliches
+          Gesetzbuch – BGB), bem como o art. 6º, parágrafo 1, alínea b, do RGPD.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="dienstleister">12. Prestadores de serviços (operadores)</h2>
+        <p>
+          Utilizamos prestadores de serviços cuidadosamente selecionados, que tratam dados somente
+          conforme as nossas instruções (operadores; no texto do RGPD, “subcontratantes”). Com eles,
+          firmamos contratos de tratamento de dados em nosso nome nos termos do art. 28 do RGPD.
+        </p>
         <ul>
           <li>
-            {c.hostingProvider.name}, {c.hostingProvider.address} – alojamento do sítio
+            {c.hostingProvider.name}, {c.hostingProvider.address} – hospedagem do site
           </li>
-          {gmail ? <li>{GOOGLE_IRELAND} – caixa de correio (Gmail)</li> : null}
+          {gmail ? <li>{GOOGLE_IRELAND} – caixa de e-mail (Gmail)</li> : null}
           {c.processors.map((p) => (
             <li key={p.name}>
-              {p.name} – {p.purpose}; local do tratamento: {p.country}; fundamento da transferência: {p.basis}
+              {p.name} – {p.purpose}; sede ou local do tratamento: {p.country}; base da
+              transferência: {p.basis}
             </li>
           ))}
         </ul>
       </section>
 
       <section>
-        <h2 id="drittland">13. Transferências para países terceiros</h2>
-        <p>Alguns prestadores têm sede nos EUA ou podem tratar dados nesse país. Para os EUA, a Comissão Europeia adotou em 10 de julho de 2023 uma decisão de adequação (Quadro de Privacidade de Dados UE-EUA). As transferências para empresas certificadas baseiam-se no artigo 45.º do RGPD. Complementarmente, ou para destinatários não certificados, acordámos as cláusulas contratuais-tipo da Comissão Europeia (artigo 46.º, n.º 2, alínea c), do RGPD). Pode pedir-nos uma cópia. O fundamento aplicável consta da lista do ponto 12.</p>
+        <h2 id="drittland">13. Transferência para países terceiros</h2>
+        <p>
+          Alguns prestadores de serviços têm sede nos EUA ou podem tratar dados nesse país. Para os
+          EUA, a Comissão Europeia adotou, em 10 de julho de 2023, uma decisão de adequação (EU-US
+          Data Privacy Framework – Quadro de Privacidade de Dados UE-EUA). As transferências para
+          empresas certificadas nesse quadro baseiam-se no art. 45 do RGPD. Adicionalmente, ou para
+          destinatários não certificados, celebramos as cláusulas contratuais-padrão da Comissão
+          Europeia (art. 46, parágrafo 2, alínea c, do RGPD). Você pode nos solicitar uma cópia. A base
+          aplicável em cada caso consta da lista do item 12.
+        </p>
       </section>
 
       <section>
         <h2 id="newsletter">14. Newsletter</h2>
-        <p>Só recebe a nossa newsletter se a subscrever expressamente. Após a subscrição enviamos-lhe um e-mail com uma ligação de confirmação (dupla confirmação). Só depois de clicar nessa ligação o incluímos na lista. As subscrições não confirmadas são eliminadas após 30 dias.</p>
-        <p>Guardamos o seu e-mail e os momentos de subscrição e confirmação para podermos comprovar o seu consentimento. O fundamento jurídico é o seu consentimento (artigo 6.º, n.º 1, alínea a), do RGPD; § 7, n.º 2, ponto 2, da lei alemã contra a concorrência desleal – UWG); conservamos a prova com base no artigo 6.º, n.º 1, alínea c), em conjugação com o artigo 7.º, n.º 1, do RGPD. Não medimos aberturas nem cliques.</p>
-        <p>Pode cancelar a subscrição a qualquer momento através da ligação em cada envio ou escrevendo para {c.email}. Eliminamos então o seu endereço da lista; conservamos a prova do consentimento até três anos após o fim do ano do cancelamento, para nos podermos defender de eventuais reclamações.</p>
+        <p>
+          Você só recebe nossa newsletter se a assinar expressamente. Após a inscrição, enviamos a
+          você um e-mail com um link de confirmação (confirmação dupla, double opt-in). Somente
+          depois que você clicar nesse link incluímos você na lista de envio. Excluímos as inscrições
+          não confirmadas após 30 dias.
+        </p>
+        <p>
+          Armazenamos seu endereço de e-mail e a data e a hora da inscrição e da confirmação, para
+          podermos comprovar o seu consentimento. A base legal é o seu consentimento (art. 6º,
+          parágrafo 1, alínea a, do RGPD; § 7 Abs. 2 Nr. 2 da Lei alemã contra a Concorrência Desleal –
+          Gesetz gegen den unlauteren Wettbewerb, UWG); guardamos a comprovação com base no art. 6º,
+          parágrafo 1, alínea c, em conjunto com o art. 7º, parágrafo 1, do RGPD. Não analisamos
+          aberturas nem cliques.
+        </p>
+        <p>
+          Você pode cancelar a assinatura da newsletter a qualquer momento – pelo link presente em
+          cada edição ou por mensagem para {c.email}. Em seguida, removemos seu endereço da lista de
+          envio; guardamos a comprovação do consentimento por até três anos após o fim do ano em que
+          você cancelou a assinatura, para podermos nos defender de eventuais pretensões.
+        </p>
       </section>
 
       <section>
-        <h2 id="speicherdauer">15. Prazos de conservação</h2>
+        <h2 id="speicherdauer">15. Prazo de armazenamento</h2>
         <ul>
-          <li>Conservamos os dados contratuais até à execução integral do contrato e ao termo do prazo legal de garantia de dois anos.</li>
-          <li>Conservamos faturas e documentos contabilísticos durante oito anos (§ 147, n.os 1 e 3, do Código Tributário alemão, AO).</li>
-          <li>Conservamos a correspondência comercial, por exemplo confirmações de encomenda, durante seis anos (§ 147, n.os 1 e 3, AO).</li>
-          <li>Os prazos contam a partir do fim do ano civil em que o documento foi criado. Durante esse período limitamos o tratamento à conservação.</li>
-          <li>Eliminamos todos os outros dados logo que deixem de ser necessários; os prazos constam de cada ponto.</li>
+          <li>Armazenamos os dados do contrato até que ele esteja totalmente executado e o prazo de garantia legal de dois anos tenha terminado.</li>
+          <li>Guardamos faturas e comprovantes contábeis por oito anos (§ 147 Abs. 1 e Abs. 3 do Código Tributário alemão – Abgabenordnung, AO).</li>
+          <li>Guardamos a correspondência comercial, por exemplo confirmações de pedido e confirmações de aceitação, por seis anos (§ 147 Abs. 1 e Abs. 3 do Código Tributário alemão – Abgabenordnung, AO).</li>
+          <li>Os prazos começam a contar no fim do ano civil em que o documento foi gerado. Durante esse período, limitamos o tratamento à guarda.</li>
+          <li>Excluímos todos os demais dados assim que deixarem de ser necessários para a finalidade – os prazos constam de cada item.</li>
         </ul>
       </section>
 
       <section>
-        <h2 id="links">16. Ligações externas e redes sociais</h2>
-        <p>Remetemos para os nossos perfis no Instagram e no Facebook e para o WhatsApp. Trata-se de simples ligações, não de plug-ins integrados: a simples visita ao nosso sítio não transmite dados a estes fornecedores.</p>
-        <p>Só ao clicar numa ligação se abre a página do fornecedor, que trata então os seus dados sob a sua própria responsabilidade. O fornecedor do Instagram e do Facebook é {META_IRELAND}; o do WhatsApp é {WHATSAPP_IRELAND}. Podem ser transferidos dados para os EUA. Consulte as políticas de privacidade dos fornecedores.</p>
+        <h2 id="links">16. Links externos e redes sociais</h2>
+        <p>
+          Em nosso site, incluímos links para os nossos perfis no Instagram e no Facebook, bem como
+          para o WhatsApp. São links simples, não plug-ins integrados: o simples acesso ao nosso site
+          não transmite dados a essas empresas.
+        </p>
+        <p>
+          Somente quando você clica em um link, a página da empresa é aberta, e ela passa a tratar
+          seus dados sob sua própria responsabilidade. O fornecedor do Instagram e do Facebook é{" "}
+          {META_IRELAND}; o fornecedor do WhatsApp é {WHATSAPP_IRELAND}. Nesse processo, dados podem
+          ser transferidos para os EUA. Os detalhes constam das políticas de privacidade dessas
+          empresas.
+        </p>
       </section>
 
       <section>
-        <h2 id="rechte">17. Os seus direitos</h2>
-        <p>Tem os seguintes direitos relativamente aos seus dados:</p>
+        <h2 id="rechte">17. Seus direitos</h2>
+        <p>Em relação aos seus dados, você tem perante nós os seguintes direitos:</p>
         <ul>
-          <li>Acesso (artigo 15.º do RGPD)</li>
-          <li>Retificação (artigo 16.º do RGPD)</li>
-          <li>Apagamento (artigo 17.º do RGPD)</li>
-          <li>Limitação do tratamento (artigo 18.º do RGPD)</li>
-          <li>Portabilidade (artigo 20.º do RGPD)</li>
-          <li>Retirada do consentimento com efeitos para o futuro (artigo 7.º, n.º 3, do RGPD); o tratamento efetuado até então mantém-se lícito</li>
+          <li>Acesso (art. 15 do RGPD)</li>
+          <li>Retificação (art. 16 do RGPD)</li>
+          <li>Apagamento (art. 17 do RGPD)</li>
+          <li>Limitação do tratamento (art. 18 do RGPD)</li>
+          <li>Portabilidade dos dados (art. 20 do RGPD)</li>
+          <li>Revogação de um consentimento com efeitos para o futuro (art. 7º, parágrafo 3, do RGPD); o tratamento realizado até então continua lícito</li>
         </ul>
         <p>
-          <strong>Direito de oposição (artigo 21.º do RGPD):</strong> Quando tratamos dados com base
-          no artigo 6.º, n.º 1, alínea f), do RGPD, pode opor-se a qualquer momento por motivos
-          relacionados com a sua situação particular. Deixamos então de tratar os dados, salvo se
-          apresentarmos razões imperiosas e legítimas ou se o tratamento se destinar à declaração,
-          exercício ou defesa de um direito num processo judicial. Após uma oposição, nunca mais lhe
-          enviaremos publicidade.
+          <strong>Direito de oposição (art. 21 do RGPD):</strong> Na medida em que tratamos dados com
+          base no art. 6º, parágrafo 1, alínea f, do RGPD, você pode se opor a qualquer momento, por
+          motivos relacionados à sua situação particular. Nesse caso, deixamos de tratar os dados, a
+          menos que comprovemos motivos legítimos imperiosos ou que o tratamento sirva para a
+          constituição, o exercício ou a defesa de pretensões jurídicas. Após uma oposição, não
+          enviaremos mais publicidade a você em nenhuma hipótese.
         </p>
-        <p>Para qualquer pedido basta uma mensagem informal para {c.email}.</p>
+        <p>Para qualquer pedido, basta uma mensagem informal para {c.email}.</p>
       </section>
 
       <section>
         <h2 id="beschwerde">18. Direito de reclamação</h2>
-        <p>Pode apresentar reclamação a uma autoridade de controlo (artigo 77.º do RGPD), por exemplo no seu local de residência. A autoridade competente para nós é:</p>
+        <p>
+          Você pode apresentar uma reclamação a uma autoridade de controle de proteção de dados
+          (art. 77 do RGPD), por exemplo no seu local de residência. A autoridade competente para nós
+          é:
+        </p>
         <p>
           {LDI_NRW.name}
           <br />
@@ -192,9 +357,14 @@ export default function Page({ company: c }: { company: Company }) {
 
       <section>
         <h2 id="sonstiges">19. Segurança, decisões automatizadas, alterações</h2>
-        <p>A ligação ao nosso sítio é cifrada por TLS (reconhecível por «https://»). Não tomamos decisões automatizadas nem fazemos definição de perfis na aceção do artigo 22.º do RGPD. Atualizamos esta política quando o sítio ou a lei mudam.</p>
         <p>
-          Última atualização: {c.effectiveDate ?? <Missing field="effectiveDate" label="data de entrada em vigor" />}
+          A conexão com o nosso site é criptografada por TLS (o que se reconhece por “https://”). Não
+          tomamos decisões automatizadas nem realizamos criação de perfis (profiling) nos termos do
+          art. 22 do RGPD. Atualizamos esta Política de Privacidade quando o nosso site ou a
+          legislação mudam.
+        </p>
+        <p>
+          Versão de: {c.effectiveDate ?? <Missing field="effectiveDate" label="data a partir da qual a Política de Privacidade é válida" />}
         </p>
       </section>
     </>

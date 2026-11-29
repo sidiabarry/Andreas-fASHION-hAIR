@@ -1,100 +1,112 @@
 import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
-  <mark data-missing={field}>[Dado em falta: {label}]</mark>
+  <mark data-missing={field}>[Informação pendente: {label}]</mark>
 );
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
-  const eur = (n: number) => euro(n, "pt-PT");
+  const eur = (n: number) => euro(n, "pt-BR");
   const carrier = c.carrier ?? <Missing field="carrier" label="transportadora" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
   return (
     <>
       <p>
-        <strong>Nota:</strong> Apenas a versão alemã é juridicamente vinculativa; esta tradução
+        <strong>Aviso:</strong> Somente a versão em alemão é juridicamente vinculante; esta tradução
         serve apenas para facilitar a compreensão.
       </p>
       <section>
-        <h2 id="versandkosten">1. Portes de envio</h2>
+        <h2 id="versandkosten">1. Custos de envio</h2>
         <dl>
           <dt>Alemanha</dt>
           <dd>
-            {eur(ship.domesticCents)} por encomenda
-            {ship.freeFromCents !== null ? <>; grátis a partir de {eur(ship.freeFromCents)}</> : null}
+            {eur(ship.domesticCents)} por pedido
+            {ship.freeFromCents !== null ? <>; frete grátis para mercadorias a partir de {eur(ship.freeFromCents)}</> : null}
           </dd>
           {ship.euCents !== null ? (
             <>
               <dt>Países da União Europeia</dt>
-              <dd>{eur(ship.euCents)} por encomenda{others.length === 0 ? <> (entrega mediante acordo)</> : null}</dd>
+              <dd>{eur(ship.euCents)} por pedido{others.length === 0 ? <> (entrega mediante combinação prévia)</> : null}</dd>
             </>
           ) : null}
           <dt>Outros países</dt>
-          <dd>a pedido – indicamos os portes antes da encomenda</dd>
+          <dd>sob consulta – informamos os custos de envio antes do pedido</dd>
         </dl>
         <p>
           {c.smallBusiness === true ? (
-            <>Enquanto pequena empresa nos termos do artigo 19.º da lei alemã do IVA (UStG), não cobramos IVA, nem sobre os portes.</>
+            <>Como microempresária (Kleinunternehmerin) nos termos do § 19 UStG, não cobramos IVA – nem sobre os custos de envio.</>
           ) : c.smallBusiness === false ? (
-            <>Todos os preços e portes incluem o IVA legal.</>
+            <>Todos os preços e custos de envio incluem o IVA legal.</>
           ) : (
-            <Missing field="smallBusiness" label="regime de IVA (pequena empresa sim/não)" />
+            <Missing field="smallBusiness" label="situação quanto ao IVA (microempresária: sim/não)" />
           )}{" "}
-          Em entregas fora da União Europeia podem ser devidos direitos aduaneiros, impostos de
-          importação e taxas, que paga às autoridades competentes.
+          Em entregas fora da União Europeia, podem incidir tarifas alfandegárias, impostos de
+          importação e taxas, que você paga aos órgãos competentes.
         </p>
       </section>
 
       <section>
-        <h2 id="lieferzeit">2. Entrega e prazos</h2>
+        <h2 id="lieferzeit">2. Entrega e prazo de entrega</h2>
         <ul>
           <li>
-            Enviamos pela {carrier}, em embalagem discreta e com seguimento. Países de entrega:
-            Alemanha{others.length > 0 ? <>, {countryNames(others, "pt")}</> : null}; outros países mediante acordo.
+            Enviamos com {carrier}, em embalagem discreta e com rastreamento. Países de entrega:
+            Alemanha{others.length > 0 ? <>, {countryNames(others, "pt-BR")}</> : null}; outros países
+            mediante combinação prévia.
           </li>
-          <li>As peças em stock chegam-lhe na Alemanha em {deliveryDaysOf(c)} dias úteis – com pagamento antecipado e PayPal a partir do dia seguinte à receção do pagamento; caso contrário, a partir do dia seguinte à celebração do contrato. O prazo para o estrangeiro é indicado antes da celebração do contrato.</li>
+          <li>As peças em estoque chegam até você, dentro da Alemanha, em {deliveryDaysOf(c)} dias úteis – no pagamento antecipado e no PayPal, a partir do dia seguinte ao recebimento do pagamento; nos demais casos, a partir do dia seguinte à celebração do contrato. O prazo de entrega para o exterior é informado antes da celebração do contrato.</li>
           <li>
-            As peças por medida chegam até si, na Alemanha, em {madeToOrderDaysOf(c)} dias úteis, a contar do dia seguinte à receção de todos os dados e – com pagamento antecipado ou PayPal – do pagamento.
+            As peças sob medida chegam até você, dentro da Alemanha, em {madeToOrderDaysOf(c)} dias úteis, contados a partir do dia seguinte ao recebimento de todas as informações e – no pagamento antecipado ou no PayPal – do pagamento.
           </li>
-          <li>Por razões de segurança, não podemos enviar alguns produtos de cuidado, adesivos e solventes para todos os países. Indicamo-lo na página do produto.</li>
+          <li>
+            Por razões de segurança, não podemos enviar alguns produtos de cuidado, adesivos e
+            solventes para todos os países. Indicamos isso na página do produto.
+          </li>
         </ul>
       </section>
 
       <section>
-        <h2 id="zahlungsarten">3. Meios de pagamento</h2>
-        <p>Após a sua encomenda, verificamos pessoalmente a disponibilidade e enviamos-lhe uma confirmação com os dados de pagamento. Só paga depois de aceitarmos a sua encomenda.</p>
+        <h2 id="zahlungsarten">3. Formas de pagamento</h2>
+        <p>
+          Após o seu pedido, verificamos pessoalmente a disponibilidade e enviamos a você uma
+          confirmação de aceitação do pedido. Você pode pagar logo após o pedido ou após a nossa
+          confirmação de aceitação. Se uma peça não estiver disponível, reembolsamos sem demora os
+          valores já pagos.
+        </p>
         {!anyPayment(c) ? (
           <p>
-            <Missing field="payments" label="meio de pagamento a definir" />
+            <Missing field="payments" label="forma de pagamento ainda a definir" />
           </p>
         ) : (
           <ul>
             {c.payments.prepayment ? (
               <li>
-                <strong>Pagamento antecipado por transferência</strong> – no prazo de 7 dias após a
-                confirmação; envio após a receção do pagamento.
+                <strong>Pagamento antecipado por transferência bancária</strong> – pagável logo após o pedido e, no máximo, 7 dias após a
+                confirmação de aceitação; envio após o recebimento do pagamento.
                 {c.bank ? (
                   <>
                     {" "}Titular da conta: {c.bank.holder}, IBAN: {c.bank.iban}
-                    {c.bank.bic ? <>, BIC: {c.bank.bic}</> : null}. Indique o número da encomenda no descritivo.
+                    {c.bank.bic ? <>, BIC: {c.bank.bic}</> : null}. Por favor, informe o número do
+                    pedido na descrição do pagamento.
                   </>
                 ) : (
-                  <>{" "}Receberá os dados bancários com a confirmação da encomenda.</>
+                  <>{" "}Você receberá os dados bancários com a confirmação de aceitação.</>
                 )}
               </li>
             ) : null}
             {c.payments.paypal ? (
               <li>
-                <strong>PayPal</strong> – após a confirmação recebe um pedido de pagamento através da PayPal
-                {c.paypalEmail ? <> de {c.paypalEmail}</> : null}
-                ; a pagar no prazo de 7 dias. Envio após a receção do pagamento.
+                <strong>PayPal</strong> – logo após o pedido, pelo botão do PayPal na confirmação do
+                pedido, ou após a confirmação de aceitação, por meio de uma solicitação de pagamento
+                {c.paypalEmail ? <> (pagamento para {c.paypalEmail})</> : null}
+                ; pagável no máximo 7 dias após a confirmação de aceitação. Envio após o recebimento do pagamento.
               </li>
             ) : null}
-            {c.payments.paypalInstallments ? <li><strong>Pagamento em prestações via PayPal</strong> – se a PayPal lho oferecer; o mutuante é a PayPal, sujeito à sua verificação de solvabilidade e condições. Nós não concedemos crédito.</li> : null}
+            {c.payments.paypalInstallments ? <li><strong>Pagamento parcelado pelo PayPal</strong> – desde que o PayPal ofereça essa opção a você; quem concede o crédito é o PayPal, conforme a análise de crédito e as condições dele. Nós mesmos não concedemos crédito.</li> : null}
             {c.payments.bankTransfer ? (
               <li>
-                <strong>Fatura</strong> – transferência no prazo de 14 dias após a receção da
-                mercadoria. Podemos recusar este meio em casos concretos e propor-lhe outro meio disponível.
+                <strong>Fatura</strong> – transferência bancária em até 14 dias após o recebimento da
+                mercadoria. Podemos recusar essa forma de pagamento em casos específicos e propor a
+                você outra forma de pagamento oferecida.
                 {c.bank ? null : <> <Missing field="bank" label="dados bancários" /></>}
               </li>
             ) : null}
