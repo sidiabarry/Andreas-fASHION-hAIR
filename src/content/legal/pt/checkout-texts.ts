@@ -1,136 +1,163 @@
 import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
 
-/** Tradução portuguesa de ../checkout-texts.ts (mesmas chaves e marcadores). Apenas a versão alemã é vinculativa. */
+/**
+ * Tradução para o português do Brasil de ../checkout-texts.ts (mesmas chaves e os mesmos
+ * marcadores entre chaves). Apenas a versão alemã é vinculante.
+ *
+ * Termos fixos: Auftragsbestätigung = “confirmação de aceitação”; Eingangsbestätigung =
+ * “confirmação de recebimento”; Bestellbestätigung (página após o envio) = “página de
+ * confirmação do pedido”; Widerruf = “direito de arrependimento” / “desistir do contrato”.
+ */
 function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
-  const eur = (n: number) => euro(n, "pt-PT");
+  const eur = (n: number) => euro(n, "pt-BR");
   const vatNote =
     smallBusiness === true
-      ? "IVA não cobrado nos termos do artigo 19.º da lei alemã do IVA (UStG). Todos os preços são preços finais."
+      ? "Nos termos do § 19 UStG (Lei alemã do IVA), não é cobrado IVA. Todos os preços são preços finais."
       : smallBusiness === false
-        ? "Todos os preços são preços finais com IVA incluído."
-        : "[Dado em falta: regime de IVA]";
+        ? "Todos os preços são preços finais e incluem o IVA legal."
+        : "[Informação pendente: situação perante o IVA]";
   const shipNote =
-    `Envio na Alemanha ${eur(domesticCents)}` +
-    (freeFromCents !== null ? `, grátis a partir de ${eur(freeFromCents)}` : "") +
+    `Envio dentro da Alemanha ${eur(domesticCents)}` +
+    (freeFromCents !== null ? `, envio gratuito a partir de ${eur(freeFromCents)} em mercadorias` : "") +
     (euCents !== null ? `; para a UE ${eur(euCents)}` : "") +
-    ". Os portes estão incluídos no total.";
+    ". Os custos de envio estão incluídos no valor total.";
 
   return {
-    buyButton: "Encomenda com obrigação de pagamento",
+    /** § 312j Abs. 3 BGB: o botão deve indicar claramente a obrigação de pagamento. */
+    buyButton: "Finalizar pedido com obrigação de pagamento",
+
+    /** Ver ../checkout-texts.ts: desde 21/11/2026 sem caixa de seleção obrigatória. */
     consents: {
-      agb: "Li os {agb} e aceito a sua aplicação.",
-      widerruf: "As informações sobre o seu direito de livre resolução e as exceções (por exemplo, para peças por medida) encontram-se nas {widerruf}.",
-      datenschutz: "Saiba como tratamos os seus dados na nossa {datenschutz}.",
+      agb: "Li os {agb} e concordo com a sua aplicação.",
+      widerruf: "As informações sobre o seu direito de arrependimento e as exceções (por exemplo, para peças sob medida) estão nas {widerruf}.",
+      datenschutz: "Saiba como tratamos os seus dados em nossa {datenschutz}.",
     },
+
+    /** Consentimentos voluntários (caixa de seleção, não marcada previamente, não obrigatória). */
     optionalConsents: {
-      carrierEmail: "Sim, podem comunicar o meu e-mail à transportadora para que me informe sobre a entrega. Posso retirar este consentimento a qualquer momento.",
-      newsletter: "Sim, quero receber por e-mail a newsletter de {brand} com novidades e ofertas. Posso cancelar a qualquer momento. Mais informações na {datenschutz}.",
+      carrierEmail:
+        "Sim, vocês podem repassar o meu endereço de e-mail à transportadora para que ela me informe sobre a entrega. Posso revogar este consentimento a qualquer momento.",
+      newsletter:
+        "Sim, quero receber por e-mail a newsletter de {brand} com novidades e ofertas. Posso cancelar a inscrição a qualquer momento. Mais informações na {datenschutz}.",
     },
+
+    /** Exibir imediatamente antes do botão de pedido (§ 312j Abs. 2 BGB). */
     summaryNotes: [
       vatNote,
       shipNote,
-      `Prazo de entrega: peças em stock na Alemanha ${delivery} dias úteis (pagamento antecipado/PayPal: a partir da receção do pagamento); estrangeiro: indicado antes da celebração do contrato. Peças por medida: ver página do produto.`,
-      "Muitas peças são únicas. Verificamos pessoalmente a disponibilidade; o contrato só é celebrado com a nossa confirmação da encomenda por e-mail. Só paga depois.",
-      "As peças feitas por medida estão excluídas do direito de livre resolução.",
+      `Prazo de entrega: peças em estoque dentro da Alemanha ${delivery} dias úteis (com pagamento antecipado/PayPal, a partir do recebimento do pagamento); exterior: informado antes da celebração do contrato. Peças sob medida: veja a página do produto.`,
+      "Muitas peças são únicas. Verificamos a disponibilidade pessoalmente; o contrato só é celebrado com a nossa confirmação de aceitação por e-mail. Você pode pagar logo após o envio do pedido ou após a confirmação de aceitação.",
+      "Peças sob medida estão excluídas do direito de arrependimento.",
     ],
+
     confirmationNotice:
-      "Obrigado, {name}! Recebemos a sua encomenda {orderNo}. Ao enviá-la, fez uma proposta de compra vinculativa. Vamos agora verificar pessoalmente se a sua peça está disponível e responderemos por e-mail no prazo de três dias úteis. O contrato de compra e venda é celebrado quando aceitarmos a sua encomenda com essa confirmação, que inclui também os dados de pagamento. Pague só depois. Acabámos de lhe enviar um aviso de receção por e-mail.",
-    withdrawalButtonLabel: "Resolver o contrato",
-    withdrawalConfirmLabel: "Confirmar a resolução",
+      "Agradecemos, {name}! Recebemos o seu pedido {orderNo}. Ao enviá-lo, você fez uma oferta de compra vinculante. Agora vamos verificar pessoalmente se a sua peça está disponível e entraremos em contato por e-mail em até três dias úteis. O contrato de compra é celebrado assim que aceitarmos o seu pedido com a nossa confirmação de aceitação. Você pode pagar aqui mesmo, agora, ou após a confirmação de aceitação; se, contra o esperado, a sua peça não estiver disponível, reembolsaremos sem demora os valores já pagos. Acabamos de enviar a você uma confirmação de recebimento por e-mail.",
+
+    /** § 356a Abs. 1 BGB */
+    withdrawalButtonLabel: "Desistir do contrato",
+    /** § 356a Abs. 3 BGB */
+    withdrawalConfirmLabel: "Confirmar a desistência",
+    /** Texto curto na página da função de arrependimento (etapa 2) */
     withdrawalFormIntro:
-      "Indique o seu nome, o número da encomenda (ou outros dados, por exemplo data e artigos) e o e-mail para o aviso de receção. Pode resolver a encomenda inteira ou apenas alguns artigos. Verifique os dados e clique em «Confirmar a resolução».",
-    warrantyLabelAlt: "Garantia legal: mínimo de 2 anos – aviso harmonizado da União Europeia",
+      "Informe o seu nome, o número do pedido (ou outros dados do pedido, por exemplo a data do pedido e os itens) e o endereço de e-mail para a confirmação de recebimento. Você pode desistir do pedido inteiro ou de apenas alguns itens. Confira os dados e clique em “Confirmar a desistência”.",
+
+    /** Texto alternativo da imagem do aviso harmonizado de garantia (atributo alt). */
+    warrantyLabelAlt: "Garantia legal: no mínimo 2 anos – aviso harmonizado da União Europeia",
+
     mail: {
       orderReceived: {
-        subject: "Aviso de receção da sua encomenda {orderNo}",
+        subject: "Confirmação de recebimento do seu pedido {orderNo}",
         body: [
-          "Olá {name},",
+          "Olá, {name},",
           "",
-          "Obrigado pela sua encomenda. Este e-mail apenas confirma que a recebemos. Ainda não constitui aceitação da sua proposta.",
+          "Agradecemos o seu pedido. Este e-mail apenas confirma que o seu pedido chegou até nós. Ele ainda não constitui a aceitação da sua oferta.",
           "",
-          "A sua encomenda {orderNo}:",
+          "Seu pedido {orderNo}:",
           "{items}",
-          "Total: {total}",
-          "Morada de entrega: {shippingAddress}",
+          "Valor total: {total}",
+          "Endereço de entrega: {shippingAddress}",
           "",
-          "Verificamos pessoalmente se a sua peça está disponível e respondemos no prazo de três dias úteis. O contrato é celebrado com a nossa confirmação da encomenda, que inclui também os dados de pagamento. Pague só depois.",
+          "Verificamos pessoalmente se a sua peça está disponível e entraremos em contato em até três dias úteis. O contrato de compra é celebrado com a nossa confirmação de aceitação. Você já pode pagar agora por transferência bancária (dados de pagamento e QR code na página de confirmação do pedido) ou após a nossa confirmação de aceitação. Se, contra o esperado, a sua peça não estiver disponível, reembolsaremos sem demora os valores já pagos.",
           "",
-          "Com os melhores cumprimentos",
+          "Atenciosamente,",
           "{brand}",
           "{address} · {phone} · {email}",
         ].join("\n"),
       },
+      /** Aceitação = confirmação do contrato em suporte duradouro (§ 312f Abs. 2 BGB). */
       orderAccepted: {
-        subject: "Confirmação da sua encomenda {orderNo}",
+        subject: "Confirmação de aceitação do seu pedido {orderNo}",
         body: [
-          "Olá {name},",
+          "Olá, {name},",
           "",
-          "Boas notícias: a sua peça está disponível. Pela presente aceitamos a sua encomenda {orderNo} – o contrato de compra e venda fica celebrado.",
+          "Boa notícia: a sua peça está disponível. Por meio deste e-mail, aceitamos o seu pedido {orderNo} – com isso, o contrato de compra está celebrado.",
           "",
           "{items}",
-          "Total: {total}",
-          "Morada de entrega: {shippingAddress}",
+          "Valor total: {total}",
+          "Endereço de entrega: {shippingAddress}",
           "",
           "Pagamento: {paymentInstructions}",
           "",
-          "Em anexo encontra os nossos TCG, as informações sobre a livre resolução com o modelo de formulário e o aviso sobre a sua garantia legal. Durante o prazo de livre resolução pode também resolver o contrato online através de «Resolver o contrato» no nosso sítio: {link}",
+          "Em anexo, você encontra os nossos Termos e Condições, as informações sobre o direito de arrependimento com o modelo de formulário de arrependimento e o aviso sobre o seu direito legal de garantia. Durante o prazo de arrependimento, você também pode desistir do seu contrato on-line, pelo botão “Desistir do contrato” em nosso site: {link}",
           "",
-          "Com os melhores cumprimentos",
+          "Atenciosamente,",
           "{brand}",
           "{address} · {phone} · {email}",
         ].join("\n"),
       },
       orderDeclined: {
-        subject: "A sua encomenda {orderNo}: peça já não disponível",
+        subject: "Seu pedido {orderNo}: a peça não está mais disponível",
         body: [
-          "Olá {name},",
+          "Olá, {name},",
           "",
-          "Infelizmente, a peça da sua encomenda {orderNo} já não está disponível. Por isso não podemos aceitar a encomenda; não foi celebrado qualquer contrato. Se já pagou, reembolsamos o montante sem demora pelo mesmo meio de pagamento.",
+          "Infelizmente, a peça do seu pedido {orderNo} não está mais disponível. Por isso, não podemos aceitar o seu pedido; nenhum contrato foi celebrado. Caso você já tenha pago, reembolsaremos o valor sem demora pelo mesmo meio de pagamento.",
           "",
-          "Teremos todo o gosto em mostrar-lhe peças semelhantes ou fazer uma à sua medida – basta responder a este e-mail.",
+          "Teremos prazer em mostrar a você peças semelhantes ou em confeccionar uma conforme os seus desejos – basta responder a este e-mail.",
           "",
-          "Com os melhores cumprimentos",
+          "Atenciosamente,",
           "{brand}",
         ].join("\n"),
       },
+      /** § 356a Abs. 4 BGB: sem demora, com o conteúdo da declaração, data e hora do recebimento. */
       withdrawalReceived: {
-        subject: "Aviso de receção da sua livre resolução",
+        subject: "Confirmação de recebimento da sua desistência",
         body: [
-          "Olá {name},",
+          "Olá, {name},",
           "",
-          "Confirmamos a receção da sua declaração de livre resolução em {receivedDate}, às {receivedTime}.",
+          "Confirmamos o recebimento da sua declaração de arrependimento em {receivedDate}, às {receivedTime}.",
           "",
           "Conteúdo da sua declaração:",
           "{withdrawalContent}",
           "",
-          "Este e-mail confirma a receção da sua declaração. Envie a mercadoria para: {brand}, {address}. Assim que recebermos a mercadoria ou a prova do seu envio, reembolsamos de acordo com as nossas informações sobre a livre resolução. Se a algum artigo se aplicar uma exceção legal ao direito de livre resolução, informá-lo-emos separadamente.",
+          "Este e-mail confirma o recebimento da sua declaração. Envie a mercadoria para: {brand}, {address}. Assim que a mercadoria chegar até nós ou você comprovar a devolução, reembolsaremos o seu pagamento de acordo com as regras das nossas informações sobre o direito de arrependimento. Se houver uma exceção legal ao direito de arrependimento para algum item, informaremos você separadamente.",
           "",
-          "Com os melhores cumprimentos",
+          "Atenciosamente,",
           "{brand}",
           "{address} · {phone} · {email}",
         ].join("\n"),
       },
       newsletterOptIn: {
-        subject: "Confirme a sua subscrição da newsletter",
+        subject: "Confirme a sua inscrição na newsletter",
         body: [
           "Olá,",
           "",
-          "Alguém – esperamos que tenha sido você – subscreveu a newsletter de {brand} com este e-mail. Confirme a subscrição clicando nesta ligação:",
+          "Alguém – esperamos que tenha sido você – inscreveu este endereço de e-mail na newsletter de {brand}. Confirme a inscrição clicando neste link:",
           "{link}",
           "",
-          "Se não se subscreveu, ignore este e-mail. Sem confirmação não receberá a newsletter e eliminaremos o seu endereço após 30 dias.",
+          "Se você não se inscreveu, simplesmente ignore este e-mail. Sem confirmação, você não receberá a newsletter, e excluiremos o seu endereço após 30 dias.",
           "",
-          "Pode cancelar a subscrição a qualquer momento através da ligação em cada envio ou por e-mail para {email}.",
+          "Você pode cancelar a newsletter a qualquer momento pelo link em cada edição ou por e-mail para {email}.",
           "",
-          "Com os melhores cumprimentos",
+          "Atenciosamente,",
           "{brand}",
         ].join("\n"),
       },
     },
-    /** Hinweis für Salons/Unternehmer (B2B): Shop richtet sich an Verbraucher. */
-    b2bNotice: "Encomenda como salão, cabeleireiro ou outra empresa? A nossa loja destina-se a consumidores. Envie-nos um pedido – receberá uma proposta individual.",
+
+    /** Aviso para salões/empresas (B2B): a loja se destina a consumidores. */
+    b2bNotice: "Você está fazendo o pedido como salão, cabeleireiro ou outra empresa? A nossa loja on-line se destina a consumidores. Envie uma solicitação – você receberá uma proposta individual.",
     healthDataNotice:
-      "Por favor, não indique aqui dados sobre a sua saúde (por exemplo, doenças ou tratamentos). Não precisamos deles para o aconselhamento nem para o fabrico.",
+      "Por favor, não informe aqui dados sobre a sua saúde (por exemplo, doenças ou tratamentos). Não precisamos deles para o atendimento nem para a confecção.",
   };
 }
 
