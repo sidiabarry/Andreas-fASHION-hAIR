@@ -65,9 +65,11 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const packsHref = (id: MethodId) => `/${locale}/kollektion?kategorie=extensions&methode=${id}`;
 
   // Hero: Atelierfilm (echte Aufnahme) im Rundbogen, darunter das Stück aus dem Film
-  const heroShow = showcases.find((s) => s.film) ?? null;
-  const heroFilm = heroShow?.film ?? null;
-  const heroProduct = heroShow ? (heroShow.products.find((p) => p.video) ?? heroShow.products[0] ?? null) : null;
+  // Bevorzugt das lockige Kupferbraun (431): ruhigstes, schärfstes Standbild. Ist es verkauft, der erste Film der Techniken.
+  const heroPiece = packs.find((p) => p.id === 431 && p.video) ?? null;
+  const heroShow = (heroPiece ? showcases.find((s) => s.products.some((p) => p.id === heroPiece.id)) : null) ?? showcases.find((s) => s.film) ?? null;
+  const heroFilm = heroPiece?.video ?? heroShow?.film ?? null;
+  const heroProduct = heroPiece ?? (heroShow ? (heroShow.products.find((p) => p.video) ?? heroShow.products[0] ?? null) : null);
 
   const finderMethods: FinderMethod[] = showcases.map((s) => ({
     best: m(s.id, "best"),
