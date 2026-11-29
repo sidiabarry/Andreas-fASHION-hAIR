@@ -419,5 +419,41 @@
         "a": "Antes de fazer o pedido, envie uma foto do seu cabelo à luz do dia. Você recebe uma avaliação sincera sobre se o tom combina."
       }
     ]
+  },
+  "435": {
+    "headline": "Castanho-escuro e cheio até as pontas",
+    "story": "Cabelo humano castanho-escuro, 45 cm de comprimento e liso. Double Drawn significa que os fios mais curtos foram retirados; por isso o cabelo continua cheio até as pontas, em vez de ir afinando. Ele vem solto, em um feixe amarrado em cima, e é processado depois pela sua cabeleireira ou especialista em extensões. Um pacote contém 100 g.",
+    "benefits": [
+      "Double Drawn → Mais volume nas pontas: quase todos os fios têm o comprimento inteiro.",
+      "Solto em feixe → A sua cabeleireira processa o cabelo do jeito que combina com você, por exemplo em bondings de queratina ou em uma tela."
+    ],
+    "howItWorks": "Cabelo humano solto em feixe não é usado do jeito que vem. Uma cabeleireira ou especialista em extensões divide o feixe em mechas e o processa, por exemplo em bondings de queratina ou em uma tela. O feixe é amarrado em cima para que todos os fios continuem na mesma direção.",
+    "goodFor": "Para quem deseja que a sua cabeleireira ou especialista em extensões aplique cabelo humano castanho-escuro, e para profissionais que fazem com ele as suas próprias mechas ou telas. A cor combina com cabelo castanho-escuro.",
+    "care": [
+      "Manter no feixe até o processamento e não abrir a amarração de cima.",
+      "Depois do processamento, valem as orientações de cuidado do método escolhido; a sua cabeleireira explica para você."
+    ],
+    "faq": [
+      {
+        "q": "O que significa Double Drawn?",
+        "a": "Na seleção, os fios mais curtos são retirados do feixe. Assim, a maioria dos fios tem quase o mesmo comprimento, e as pontas ficam quase tão cheias quanto a parte de cima."
+      },
+      {
+        "q": "Qual é a diferença em relação ao Single Drawn?",
+        "a": "No cabelo Single Drawn, os fios mais curtos ficam no feixe e o comprimento vai afinando em direção às pontas. No Double Drawn eles são retirados; por isso as pontas ficam quase tão cheias quanto a parte de cima."
+      },
+      {
+        "q": "Por que o Double Drawn custa mais?",
+        "a": "A seleção é um trabalho a mais, e para o mesmo peso é preciso mais cabelo, porque os fios mais curtos são retirados."
+      },
+      {
+        "q": "Posso usar o cabelo diretamente?",
+        "a": "Não. O cabelo vem solto, em um feixe. Uma cabeleireira ou especialista em extensões o processa, por exemplo em bondings de queratina ou em uma tela."
+      },
+      {
+        "q": "A cor combina com o meu cabelo?",
+        "a": "Antes de fazer o pedido, envie uma foto do seu cabelo à luz do dia. Você recebe uma avaliação sincera sobre se o tom combina."
+      }
+    ]
   }
 }

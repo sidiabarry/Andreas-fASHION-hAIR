@@ -36,7 +36,8 @@
     "tapeLightWave": "Dunkelbraun, leicht gewellt",
     "butterflyStraight": "Naturdunkelbraun, glatt",
     "butterflyOmbreStraight": "Blond-Ombré, glatt",
-    "doubleDrawnBlond": "Hellblond, ohne chemische Färbung"
+    "doubleDrawnBlond": "Hellblond, ohne chemische Färbung",
+    "darkBrownStraight": "Dunkelbraun, glatt"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blond mit Reflexen und dunklem Goldblond",
@@ -110,7 +111,8 @@
     "clipIn4": "Clip-in-Extensions aus Echthaar in {color}, {len} cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen {grams} g.",
     "butterflyNet": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
     "butterflyNetPlain": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Eine Packung enthält {grams} g.",
-    "doubleDrawn": "Double Drawn Echthaar in {color}, {len} cm lang und glatt, ohne chemische Färbung. Das Haar kommt lose als Bündel und wird von einer Fachfrau weiterverarbeitet. Eine Packung enthält {grams} g."
+    "doubleDrawn": "Double Drawn Echthaar in {color}, {len} cm lang und glatt, ohne chemische Färbung. Das Haar kommt lose als Bündel und wird von einer Fachfrau weiterverarbeitet. Eine Packung enthält {grams} g.",
+    "doubleDrawnPlain": "Double Drawn Echthaar in {color}, {len} cm lang und glatt. Das Haar kommt lose als Bündel und wird von einer Fachfrau weiterverarbeitet. Eine Packung enthält {grams} g."
   },
   "specs": {
     "premium": "100 % Premium-Echthaar",

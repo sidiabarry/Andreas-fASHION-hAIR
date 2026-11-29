@@ -769,5 +769,19 @@
       "100 g per pack"
     ],
     "subtitle": "Light blonde, not chemically coloured"
+  },
+  "435": {
+    "description": "Double Drawn human hair in dark brown, 45 cm long and straight. The hair comes loose as a bundle and is processed further by a specialist. One pack contains 100 g.",
+    "name": "Double Drawn human hair 45 cm",
+    "specs": [
+      "Human hair",
+      "Loose human hair in a bundle",
+      "Hair length 45 cm",
+      "Colour: Dark brown",
+      "Texture: Straight",
+      "Double drawn: shorter hairs sorted out, for full ends",
+      "100 g per pack"
+    ],
+    "subtitle": "Dark brown, straight"
   }
 }

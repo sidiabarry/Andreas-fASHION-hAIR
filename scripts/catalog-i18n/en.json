@@ -38,7 +38,8 @@
     "tapeLightWave": "Dark brown, slightly wavy",
     "butterflyStraight": "Natural dark brown, straight",
     "butterflyOmbreStraight": "Blonde ombré, straight",
-    "doubleDrawnBlond": "Light blonde, not chemically coloured"
+    "doubleDrawnBlond": "Light blonde, not chemically coloured",
+    "darkBrownStraight": "Dark brown, straight"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blonde with highlights and dark golden blonde",
@@ -112,7 +113,8 @@
     "clipIn4": "Clip-in extensions in human hair in {color}, {len} cm long. The set consists of four wefts with clips and weighs {grams} g in total.",
     "butterflyNet": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. The ends taper naturally. The weft is {width} cm wide per row. One pack contains {grams} g.",
     "butterflyNetPlain": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. One pack contains {grams} g.",
-    "doubleDrawn": "Double Drawn human hair in {color}, {len} cm long and straight, not chemically coloured. The hair comes loose as a bundle and is processed further by a specialist. One pack contains {grams} g."
+    "doubleDrawn": "Double Drawn human hair in {color}, {len} cm long and straight, not chemically coloured. The hair comes loose as a bundle and is processed further by a specialist. One pack contains {grams} g.",
+    "doubleDrawnPlain": "Double Drawn human hair in {color}, {len} cm long and straight. The hair comes loose as a bundle and is processed further by a specialist. One pack contains {grams} g."
   },
   "specs": {
     "premium": "100 % premium human hair",

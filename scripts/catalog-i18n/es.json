@@ -38,7 +38,8 @@
     "tapeLightWave": "Castaño oscuro, ligeramente ondulado",
     "butterflyStraight": "Castaño oscuro natural, liso",
     "butterflyOmbreStraight": "Rubio ombré, liso",
-    "doubleDrawnBlond": "Rubio claro, sin coloración química"
+    "doubleDrawnBlond": "Rubio claro, sin coloración química",
+    "darkBrownStraight": "Castaño oscuro, liso"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Rubio con reflejos y rubio dorado oscuro",
@@ -112,7 +113,8 @@
     "clipIn4": "Extensiones clip-in de cabello natural en {color}, {len} cm de largo. El set consta de cuatro cortinas con clips y pesa {grams} g en total.",
     "butterflyNet": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Las puntas se afinan de forma natural. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g.",
     "butterflyNetPlain": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Un paquete contiene {grams} g.",
-    "doubleDrawn": "Cabello natural Double Drawn en {color}, {len} cm de largo y liso, sin coloración química. El cabello viene suelto en un manojo y una profesional lo procesa después. Un paquete contiene {grams} g."
+    "doubleDrawn": "Cabello natural Double Drawn en {color}, {len} cm de largo y liso, sin coloración química. El cabello viene suelto en un manojo y una profesional lo procesa después. Un paquete contiene {grams} g.",
+    "doubleDrawnPlain": "Cabello natural Double Drawn en {color}, {len} cm de largo y liso. El cabello viene suelto en un manojo y una profesional lo procesa después. Un paquete contiene {grams} g."
   },
   "specs": {
     "premium": "100 % cabello natural premium",

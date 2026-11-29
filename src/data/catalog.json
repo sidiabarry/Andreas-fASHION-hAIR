@@ -2588,5 +2588,83 @@
       "#d2c1ab"
     ],
     "ends": "full"
+  },
+  {
+    "id": 435,
+    "slug": "double-drawn-echthaar-45-cm-dunkelbraun-435",
+    "name": "Double Drawn Echthaar 45 cm",
+    "subtitle": "Dunkelbraun, glatt",
+    "category": "extensions",
+    "priceCents": 14500,
+    "sold": false,
+    "length": "45",
+    "base": "",
+    "color": "Dunkelbraun",
+    "texture": "Glatt",
+    "description": "Double Drawn Echthaar in Dunkelbraun, 45 cm lang und glatt. Das Haar kommt lose als Bündel und wird von einer Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
+    "specs": [
+      "Echthaar",
+      "Loses Echthaar am Bündel",
+      "Haarlänge 45 cm",
+      "Farbe: Dunkelbraun",
+      "Struktur: Glatt",
+      "Double Drawn: kürzere Haare aussortiert, dadurch volle Spitzen",
+      "100 g je Packung"
+    ],
+    "image": "/assets/products/435-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": null,
+    "netWeightGrams": 100,
+    "priceUnit": "pack",
+    "weightGrams": 100,
+    "imageKind": "staged",
+    "secondImage": null,
+    "headline": "Dunkelbraun und voll bis in die Spitzen",
+    "story": "Dunkelbraunes Echthaar, 45 cm lang und glatt. Double Drawn heißt: Kürzere Haare wurden aussortiert, deshalb bleibt das Haar bis in die Spitzen voll, statt nach unten dünn auszulaufen. Es kommt lose als Bündel, oben zusammengebunden, und wird von Ihrer Friseurin oder Extension-Fachfrau weiterverarbeitet. Eine Packung enthält 100 g.",
+    "benefits": [
+      "Double Drawn → Mehr Fülle in den Spitzen: Fast alle Haare reichen über die ganze Länge.",
+      "Lose am Bündel → Ihre Friseurin verarbeitet das Haar so, wie es zu Ihnen passt, zum Beispiel zu Keratin-Bondings oder zu einer Tresse."
+    ],
+    "howItWorks": "Loses Echthaar am Bündel wird nicht direkt getragen. Eine Friseurin oder Extension-Fachfrau teilt es in Strähnen und verarbeitet es weiter, zum Beispiel zu Keratin-Bondings oder zu einer Tresse. Oben ist das Bündel zusammengebunden, damit alle Haare in derselben Richtung liegen bleiben.",
+    "goodFor": "Für alle, die dunkelbraunes Echthaar von ihrer Friseurin oder Extension-Fachfrau einarbeiten lassen möchten, und für Fachfrauen, die daraus selbst Strähnen oder Tressen fertigen. Die Farbe passt zu dunkelbraunem Haar.",
+    "care": [
+      "Bis zur Verarbeitung im Bündel lassen und die Bindung oben nicht öffnen.",
+      "Nach der Verarbeitung gelten die Pflegehinweise der jeweiligen Methode; Ihre Friseurin erklärt sie Ihnen."
+    ],
+    "faq": [
+      {
+        "q": "Was bedeutet Double Drawn?",
+        "a": "Beim Sortieren werden kürzere Haare aus dem Bündel genommen. Dadurch sind die meisten Haare annähernd gleich lang, und die Spitzen bleiben fast so voll wie der obere Teil."
+      },
+      {
+        "q": "Was ist der Unterschied zu Single Drawn?",
+        "a": "Bei Single Drawn bleiben kürzere Haare im Bündel, und die Längen laufen nach unten dünner aus. Bei Double Drawn werden sie aussortiert; deshalb sind die Spitzen fast so voll wie der obere Teil."
+      },
+      {
+        "q": "Warum kostet Double Drawn mehr?",
+        "a": "Das Aussortieren ist zusätzliche Arbeit, und für dasselbe Gewicht wird mehr Haar gebraucht, weil die kürzeren Haare herausgenommen werden."
+      },
+      {
+        "q": "Kann ich das Haar direkt tragen?",
+        "a": "Nein. Das Haar kommt lose als Bündel. Eine Friseurin oder Extension-Fachfrau verarbeitet es weiter, zum Beispiel zu Keratin-Bondings oder zu einer Tresse."
+      },
+      {
+        "q": "Passt die Farbe zu meinem Haar?",
+        "a": "Senden Sie vor dem Bestellen ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob der Ton passt."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [],
+    "atelierImages": [],
+    "swatch": [
+      "#1a1411",
+      "#2b221d",
+      "#4a3d35"
+    ],
+    "ends": "full"
   }
 ]

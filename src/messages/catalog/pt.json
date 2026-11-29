@@ -769,5 +769,19 @@
       "100 g por pacote"
     ],
     "subtitle": "Loiro-claro, sem coloração química"
+  },
+  "435": {
+    "description": "Cabelo humano Double Drawn castanho-escuro, com 45 cm de comprimento e liso. O cabelo vem solto, em um feixe, e é processado depois por uma especialista. Cada pacote contém 100 g.",
+    "name": "Cabelo humano Double Drawn 45 cm",
+    "specs": [
+      "Cabelo humano",
+      "Cabelo humano solto em feixe",
+      "Comprimento dos fios 45 cm",
+      "Cor: Castanho-escuro",
+      "Textura: Liso",
+      "Double Drawn: fios mais curtos retirados, para pontas cheias",
+      "100 g por pacote"
+    ],
+    "subtitle": "Castanho-escuro, liso"
   }
 }

@@ -419,5 +419,41 @@
         "a": "Envíe una foto de su cabello con luz natural antes de pedir. Recibirá una valoración sincera de si el tono encaja."
       }
     ]
+  },
+  "435": {
+    "headline": "Castaño oscuro y lleno hasta las puntas",
+    "story": "Cabello natural castaño oscuro, 45 cm de largo y liso. Double Drawn significa que se han retirado los cabellos más cortos; por eso el cabello se mantiene lleno hasta las puntas en lugar de afinarse. Viene suelto en un manojo, atado arriba, y su peluquera o especialista en extensiones lo procesa después. Un paquete contiene 100 g.",
+    "benefits": [
+      "Double Drawn → más volumen en las puntas: casi todos los cabellos llegan a todo el largo.",
+      "Suelto en manojo → su peluquera procesa el cabello como mejor le quede, por ejemplo en bondings de queratina o en una cortina."
+    ],
+    "howItWorks": "El cabello natural suelto en manojo no se lleva tal cual. Una peluquera o especialista en extensiones lo divide en mechones y lo procesa, por ejemplo en bondings de queratina o en una cortina. El manojo está atado arriba para que todos los cabellos sigan en la misma dirección.",
+    "goodFor": "Para quienes desean que su peluquera o especialista en extensiones les coloque cabello natural castaño oscuro, y para profesionales que fabrican con él sus propios mechones o cortinas. El color encaja con cabello castaño oscuro.",
+    "care": [
+      "Mantenerlo en el manojo hasta procesarlo y no abrir la atadura de arriba.",
+      "Una vez procesado, se aplican las indicaciones de cuidado del método elegido; su peluquera se las explicará."
+    ],
+    "faq": [
+      {
+        "q": "¿Qué significa Double Drawn?",
+        "a": "Al clasificar el cabello, se retiran del manojo los cabellos más cortos. Así, la mayoría tiene casi la misma longitud y las puntas quedan casi tan llenas como la parte superior."
+      },
+      {
+        "q": "¿Qué diferencia hay con Single Drawn?",
+        "a": "En el cabello Single Drawn, los cabellos más cortos se quedan en el manojo y los largos se afinan hacia abajo. En el Double Drawn se retiran; por eso las puntas quedan casi tan llenas como la parte superior."
+      },
+      {
+        "q": "¿Por qué cuesta más el Double Drawn?",
+        "a": "Clasificar el cabello es un trabajo adicional, y para el mismo peso hace falta más cabello, porque se retiran los cabellos más cortos."
+      },
+      {
+        "q": "¿Puedo llevar el cabello directamente?",
+        "a": "No. El cabello viene suelto en un manojo. Una peluquera o especialista en extensiones lo procesa, por ejemplo en bondings de queratina o en una cortina."
+      },
+      {
+        "q": "¿El color combina con mi cabello?",
+        "a": "Envíe una foto de su cabello con luz natural antes de pedir. Recibirá una valoración sincera de si el tono encaja."
+      }
+    ]
   }
 }
