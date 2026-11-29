@@ -397,6 +397,7 @@
       "textures": {
         "glatt": "Liso",
         "leichtGewellt": "Ligeramente ondulado",
+        "wellig": "Ondulado",
         "lockig": "Rizado"
       }
     },

@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { Arrow } from "@/components/Arrow";
 import { JsonLd } from "@/components/JsonLd";
@@ -26,7 +27,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { company } from "@/config/company";
 import { deliveryParams } from "@/config/shipping";
 import { unitText } from "@/components/cart/unitText";
-import { byCategory, galleryImages, getProduct, imageKindOf, isUnique, productCopy, productText, unitInfo } from "@/data/catalog";
+import { byCategory, galleryImages, getProduct, imageKindOf, isUnique, movedProduct, productCopy, productText, unitInfo } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -55,7 +56,11 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
   const locale = raw as Locale;
   setRequestLocale(locale);
   const product = getProduct(slug);
-  if (!product) notFound();
+  if (!product) {
+    const moved = movedProduct(slug);
+    if (moved) permanentRedirect(`/${locale}/produkt/${moved.slug}`);
+    notFound();
+  }
   const t = await getTranslations({ locale });
   const text = productText(product, locale);
   const sold = await soldSlugs();
@@ -194,7 +199,16 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 {product.manufacturer === "atelier" ? t("product.handmade", { city: company.address.city }) : t(`categories.${product.category}.label`)}
               </p>
               <h1 className="af-h2" style={{ marginTop: 14 }}>
-                {text.name}
+                {/* Umbruch nur zwischen Wörtern (Desktop), Zahl und Einheit bleiben zusammen: „Clip-in-Extensions / 55 cm“ */}
+                {text.name
+                  .replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")
+                  .split(" ")
+                  .map((word, i, all) => (
+                    <Fragment key={`${i}-${word}`}>
+                      <span className="pdp-word">{word}</span>
+                      {i < all.length - 1 ? " " : null}
+                    </Fragment>
+                  ))}
               </h1>
               <p className="af-lead" style={{ marginTop: 10 }}>
                 {text.subtitle}

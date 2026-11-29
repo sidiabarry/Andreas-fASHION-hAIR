@@ -30,7 +30,12 @@
     "care": "Fixing and care",
     "clipInSet": "Natural dark brown, 3 pieces",
     "geniusCurly": "Coffee brown with copper ombré, naturally curly",
-    "vietnam": "Fine Vietnamese human hair"
+    "vietnam": "Fine Vietnamese human hair",
+    "clipInWavy3": "Dark brown, wavy, 3 pieces",
+    "clipInLightWave4": "Dark brown, slightly wavy, 4 pieces",
+    "clipInCopperCurly4": "Copper brown, curly, 4 pieces",
+    "tapeLightWave": "Dark brown, slightly wavy",
+    "butterflyStraight": "Natural dark brown, straight"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blonde with highlights and dark golden blonde",
@@ -65,7 +70,8 @@
     "Glatt": "Straight",
     "Leicht gewellt": "Slightly wavy",
     "Lockig": "Curly",
-    "Naturlockig": "Naturally curly"
+    "Naturlockig": "Naturally curly",
+    "Wellig": "Wavy"
   },
   "textureHair": {
     "Glatt": "Straight human hair",
@@ -97,7 +103,9 @@
     "genius": "Genius Weft in human hair in {color}, {len} cm long. One pack contains {grams} g.",
     "thinWeftCurly": "Extra-thin weft band in human hair in {color}, {len} cm long, naturally curly. One pack contains {grams} g.",
     "invisibleTape": "Invisible Tape extensions in human hair in {color}, {len} cm long. When professionally applied, the tapes blend discreetly into your own hair. One pack contains {grams} g.",
-    "butterfly": "Butterfly Weft in human hair in {color}, {len} cm long. The weft is {width} cm wide per row. One pack contains {grams} g."
+    "butterfly": "Butterfly Weft in human hair in {color}, {len} cm long. The weft is {width} cm wide per row. One pack contains {grams} g.",
+    "clipIn4": "Clip-in extensions in human hair in {color}, {len} cm long. The set consists of four wefts with clips and weighs {grams} g in total.",
+    "butterflyNet": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. The ends taper naturally. The weft is {width} cm wide per row. One pack contains {grams} g."
   },
   "specs": {
     "premium": "100 % premium human hair",
@@ -141,6 +149,8 @@
     "weftWidth": "Weft width {width} cm per row",
     "humanPlain": "Human hair",
     "tapesSealed": "{n} tapes, sealed together in one pack",
-    "vietnam": "100 % Vietnamese human hair, extra fine"
+    "vietnam": "100 % Vietnamese human hair, extra fine",
+    "netBand": "Narrow, flat mesh band with fine, open meshes",
+    "taperedEnds": "Naturally tapered ends"
   }
 }

@@ -28,7 +28,12 @@
     "care": "Befestigung und Pflege",
     "clipInSet": "Naturdunkelbraun, 3 Teile",
     "geniusCurly": "Kaffeebraun mit Kupfer-Ombré, naturlockig",
-    "vietnam": "Feines Echthaar aus Vietnam"
+    "vietnam": "Feines Echthaar aus Vietnam",
+    "clipInWavy3": "Dunkelbraun, wellig, 3 Teile",
+    "clipInLightWave4": "Dunkelbraun, leicht gewellt, 4 Teile",
+    "clipInCopperCurly4": "Kupferbraun, lockig, 4 Teile",
+    "tapeLightWave": "Dunkelbraun, leicht gewellt",
+    "butterflyStraight": "Naturdunkelbraun, glatt"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Blond mit Reflexen und dunklem Goldblond",
@@ -63,7 +68,8 @@
     "Glatt": "Glatt",
     "Leicht gewellt": "Leicht gewellt",
     "Lockig": "Lockig",
-    "Naturlockig": "Naturlockig"
+    "Naturlockig": "Naturlockig",
+    "Wellig": "Wellig"
   },
   "textureHair": {
     "Glatt": "Glattes Echthaar",
@@ -95,7 +101,9 @@
     "genius": "Genius Weft aus Echthaar in {color}, {len} cm lang. Eine Packung enthält {grams} g.",
     "thinWeftCurly": "Extra dünnes Tressenband aus Echthaar in {color}, {len} cm lang, naturlockig. Eine Packung enthält {grams} g.",
     "invisibleTape": "Invisible-Tape-Extensions aus Echthaar in {color}, {len} cm lang. Die Tapes fügen sich bei fachgerechter Einarbeitung unauffällig ins eigene Haar ein. Eine Packung enthält {grams} g.",
-    "butterfly": "Butterfly Weft aus Echthaar in {color}, {len} cm lang. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g."
+    "butterfly": "Butterfly Weft aus Echthaar in {color}, {len} cm lang. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
+    "clipIn4": "Clip-in-Extensions aus Echthaar in {color}, {len} cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen {grams} g.",
+    "butterflyNet": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g."
   },
   "specs": {
     "premium": "100 % Premium-Echthaar",
@@ -139,6 +147,8 @@
     "weftWidth": "Tressenbreite {width} cm je Reihe",
     "humanPlain": "Echthaar",
     "tapesSealed": "{n} Tapes, gemeinsam versiegelt in einer Packung",
-    "vietnam": "100 % Echthaar aus Vietnam, besonders fein"
+    "vietnam": "100 % Echthaar aus Vietnam, besonders fein",
+    "netBand": "Schmales, flaches Netzband mit feinen, offenen Maschen",
+    "taperedEnds": "Natürlich auslaufende Spitzen"
   }
 }

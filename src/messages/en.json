@@ -397,6 +397,7 @@
       "textures": {
         "glatt": "Straight",
         "leichtGewellt": "Slightly wavy",
+        "wellig": "Wavy",
         "lockig": "Curly"
       }
     },

@@ -671,16 +671,74 @@
     "subtitle": "Rubio claro ombré con raíz oscura"
   },
   "428": {
-    "description": "Butterfly Weft de cabello natural en castaño oscuro natural, 55 cm de largo. El ancho de la cortina es de 30 cm por fila. Un paquete contiene 50 g.",
-    "name": "Butterfly Weft 55 cm",
+    "description": "Butterfly Weft de cabello natural en castaño oscuro natural, 50 cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Las puntas se afinan de forma natural. El ancho de la cortina es de 30 cm por fila. Un paquete contiene 50 g.",
+    "name": "Butterfly Weft 50 cm",
+    "specs": [
+      "100 % cabello natural de Vietnam, extrafino",
+      "Cabello natural",
+      "Largo del cabello 50 cm",
+      "Color: Castaño oscuro natural",
+      "Textura: Liso",
+      "Banda de red estrecha y plana, de malla fina y abierta",
+      "Puntas que se afinan de forma natural",
+      "Ancho de cortina 30 cm por fila",
+      "50 g por paquete"
+    ],
+    "subtitle": "Castaño oscuro natural, liso"
+  },
+  "429": {
+    "description": "Extensiones clip-in de cabello natural en castaño oscuro, 27 cm de largo. El set consta de tres cortinas con clips y pesa 109 g en total.",
+    "name": "Extensiones clip-in 27 cm",
+    "specs": [
+      "100 % cabello natural de Vietnam, extrafino",
+      "Cabello natural",
+      "Largo del cabello 27 cm",
+      "Color: Castaño oscuro",
+      "Textura: Ondulado",
+      "Set de 3 cortinas con clips",
+      "Peso 109 g (set)"
+    ],
+    "subtitle": "Castaño oscuro, ondulado, 3 piezas"
+  },
+  "430": {
+    "description": "Extensiones clip-in de cabello natural en castaño oscuro, 29 cm de largo. El set consta de cuatro cortinas con clips y pesa 85 g en total.",
+    "name": "Extensiones clip-in 29 cm",
+    "specs": [
+      "100 % cabello natural de Vietnam, extrafino",
+      "Cabello natural",
+      "Largo del cabello 29 cm",
+      "Color: Castaño oscuro",
+      "Textura: Ligeramente ondulado",
+      "Set de 4 cortinas con clips",
+      "Peso 85 g (set)"
+    ],
+    "subtitle": "Castaño oscuro, ligeramente ondulado, 4 piezas"
+  },
+  "431": {
+    "description": "Extensiones clip-in de cabello natural en castaño cobrizo, 55 cm de largo. El set consta de cuatro cortinas con clips y pesa 122 g en total.",
+    "name": "Extensiones clip-in 55 cm",
     "specs": [
       "100 % cabello natural de Vietnam, extrafino",
       "Cabello natural",
       "Largo del cabello 55 cm",
-      "Color: Castaño oscuro natural",
-      "Ancho de cortina 30 cm por fila",
-      "50 g por paquete"
+      "Color: Castaño cobrizo",
+      "Textura: Rizado",
+      "Set de 4 cortinas con clips",
+      "Peso 122 g (set)"
     ],
-    "subtitle": "Castaño oscuro natural"
+    "subtitle": "Castaño cobrizo, rizado, 4 piezas"
+  },
+  "432": {
+    "description": "Extensiones Invisible Tape de cabello natural en castaño oscuro, 44 cm de largo. Bien colocadas por una profesional, las cintas se integran de forma discreta en su propio cabello. Un paquete contiene 25 g.",
+    "name": "Invisible Tape 44 cm",
+    "specs": [
+      "100 % cabello natural de Vietnam, extrafino",
+      "Cabello natural",
+      "Largo del cabello 44 cm",
+      "Color: Castaño oscuro",
+      "Textura: Ligeramente ondulado",
+      "25 g por paquete"
+    ],
+    "subtitle": "Castaño oscuro, ligeramente ondulado"
   }
 }

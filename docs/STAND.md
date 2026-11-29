@@ -3,6 +3,12 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 29.11.2026, nachmittags (Neue Extensions, Butterfly Weft überarbeitet)
+
+- **Neu (Extensions, je ein Stück, Angaben laut Auftraggeberin):** 429 Clip-in 27 cm Dunkelbraun wellig, 3 Teile (Teilezahl aus dem Bild), 109 g, 255 €; 430 Clip-in 29 cm Dunkelbraun leicht gewellt, 4 Teile, 85 g, 255 €; 431 Clip-in 55 cm Kupferbraun lockig, 4 Teile, 122 g, 390 €; 432 Invisible Tape 44 cm Dunkelbraun leicht gewellt, 25 g je Packung, 54 € (Tape-Anzahl unbekannt, nicht genannt). Bilder 3:4 ohne Eingriff ins Haar (`to34b.py`: Hintergrund ergänzen oder zuschneiden), Produktfilme ohne Ton als Endlosschleife (429–432). Texte in de/en/es/pt.
+- **Butterfly Weft 428 überarbeitet:** laut Auftraggeberin 50 cm (vorher 55 cm), glatt, schmales, flaches Netzband mit feinen, offenen Maschen, natürlich auslaufende Spitzen; vier echte Produktbilder (`428-v2-*.webp`, neue Dateinamen wegen Bild-Cache). Methodentexte nur, wo Bestand und Recherche übereinstimmen (Ringreihe ohne Kleber und Wärme, Haar der Tresse deckt die Befestigung ab, Tresse wiederverwendbar, oft bei feinem bis mittelstarkem Haar). Preis 130 €, Farbe und Tressenbreite 30 cm aus dem Bestand. Neue Adresse; die alte (`…-55-cm-…-428`) leitet dauerhaft weiter (`movedProduct()` in `src/data/catalog.ts`, gilt für jedes umbenannte Stück).
+- **Produktseite (Desktop):** Kaufknopf direkt unter Preis und Grundpreis, bei 1024–1440 px ohne Scrollen sichtbar; Name bricht nur zwischen Wörtern, Zahl und Einheit bleiben zusammen.
+
 ## Stand 29.11.2026 (Portugiesisch statt Französisch)
 
 - **Sprachen:** de, en, es, **pt** (brasilianisches Portugiesisch, Anrede „você“; Glossar und Stil: `docs/arbeitsnotizen/i18n-pt-glossar.md`). Französisch komplett entfernt (Oberfläche, Produkttexte, Rechtstexte, Wörterbuch). Alte Adressen `/fr/…` leitet `src/proxy.ts` ohne Präfix in die erkannte Sprache weiter (französische Browser landen auf Englisch).

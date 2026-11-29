@@ -671,16 +671,74 @@
     "subtitle": "Light blonde ombré with dark root"
   },
   "428": {
-    "description": "Butterfly Weft in human hair in natural dark brown, 55 cm long. The weft is 30 cm wide per row. One pack contains 50 g.",
-    "name": "Butterfly Weft 55 cm",
+    "description": "Butterfly Weft in human hair in natural dark brown, 50 cm long and straight, on a narrow, flat mesh band with fine, open meshes. The ends taper naturally. The weft is 30 cm wide per row. One pack contains 50 g.",
+    "name": "Butterfly Weft 50 cm",
+    "specs": [
+      "100 % Vietnamese human hair, extra fine",
+      "Human hair",
+      "Hair length 50 cm",
+      "Colour: Natural dark brown",
+      "Texture: Straight",
+      "Narrow, flat mesh band with fine, open meshes",
+      "Naturally tapered ends",
+      "Weft width 30 cm per row",
+      "50 g per pack"
+    ],
+    "subtitle": "Natural dark brown, straight"
+  },
+  "429": {
+    "description": "Clip-in extensions in human hair in dark brown, 27 cm long. The set consists of three wefts with clips and weighs 109 g in total.",
+    "name": "Clip-in extensions 27 cm",
+    "specs": [
+      "100 % Vietnamese human hair, extra fine",
+      "Human hair",
+      "Hair length 27 cm",
+      "Colour: Dark brown",
+      "Texture: Wavy",
+      "Set of 3 wefts with clips",
+      "Weight 109 g (set)"
+    ],
+    "subtitle": "Dark brown, wavy, 3 pieces"
+  },
+  "430": {
+    "description": "Clip-in extensions in human hair in dark brown, 29 cm long. The set consists of four wefts with clips and weighs 85 g in total.",
+    "name": "Clip-in extensions 29 cm",
+    "specs": [
+      "100 % Vietnamese human hair, extra fine",
+      "Human hair",
+      "Hair length 29 cm",
+      "Colour: Dark brown",
+      "Texture: Slightly wavy",
+      "Set of 4 wefts with clips",
+      "Weight 85 g (set)"
+    ],
+    "subtitle": "Dark brown, slightly wavy, 4 pieces"
+  },
+  "431": {
+    "description": "Clip-in extensions in human hair in copper brown, 55 cm long. The set consists of four wefts with clips and weighs 122 g in total.",
+    "name": "Clip-in extensions 55 cm",
     "specs": [
       "100 % Vietnamese human hair, extra fine",
       "Human hair",
       "Hair length 55 cm",
-      "Colour: Natural dark brown",
-      "Weft width 30 cm per row",
-      "50 g per pack"
+      "Colour: Copper brown",
+      "Texture: Curly",
+      "Set of 4 wefts with clips",
+      "Weight 122 g (set)"
     ],
-    "subtitle": "Natural dark brown"
+    "subtitle": "Copper brown, curly, 4 pieces"
+  },
+  "432": {
+    "description": "Invisible Tape extensions in human hair in dark brown, 44 cm long. When professionally applied, the tapes blend discreetly into your own hair. One pack contains 25 g.",
+    "name": "Invisible Tape 44 cm",
+    "specs": [
+      "100 % Vietnamese human hair, extra fine",
+      "Human hair",
+      "Hair length 44 cm",
+      "Colour: Dark brown",
+      "Texture: Slightly wavy",
+      "25 g per pack"
+    ],
+    "subtitle": "Dark brown, slightly wavy"
   }
 }

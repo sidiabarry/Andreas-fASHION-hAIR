@@ -430,3 +430,14 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
 /* KI-Hinweis (KI-Verordnung Art. 50 Abs. 4 und 5: klar, unterscheidbar, barrierefrei, beim ersten Zeigen) – ruhig, aber voll lesbar */
 .af-body .af-imgnote, .af-body .xc__fine p { color: var(--af-muted); font-size: 0.75rem !important; opacity: 1; }
 .af-hx__spotnote { margin: 8px 2px 0; font-size: 0.72rem; line-height: 1.4; color: var(--af-muted); }
+
+/* Produktseite Desktop: Kaufknopf direkt unter Preis und Grundpreis (im ersten Bildschirm, Baymard); Merkmale, Farbe und
+ * Vorteile folgen. Name höchstens zwei Zeilen. Handy unverändert (dort trägt die feste Kaufleiste). */
+@media (min-width: 901px) {
+  .af-pdp__info > * { order: 2; }
+  .af-pdp__info > :first-child, .af-pdp__info > .af-pdp__price, .af-pdp__info > .af-daily, .af-pdp__info > .af-only, .af-pdp__info > .af-msg { order: 0; }
+  .af-pdp__info > .af-buyrow, .af-pdp__info > .af-cta-band { order: 1; }
+  .af-pdp__info .af-h2 { font-size: clamp(2rem, 2.9vw, 2.9rem); }
+}
+.af-headline { hyphens: manual; text-wrap: balance; }
+@media (min-width: 901px) { .pdp-word { white-space: nowrap; } }

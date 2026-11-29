@@ -30,7 +30,12 @@
     "care": "Sujeción y cuidado",
     "clipInSet": "Castaño oscuro natural, 3 piezas",
     "geniusCurly": "Castaño café con ombré cobrizo, rizado natural",
-    "vietnam": "Cabello natural fino de Vietnam"
+    "vietnam": "Cabello natural fino de Vietnam",
+    "clipInWavy3": "Castaño oscuro, ondulado, 3 piezas",
+    "clipInLightWave4": "Castaño oscuro, ligeramente ondulado, 4 piezas",
+    "clipInCopperCurly4": "Castaño cobrizo, rizado, 4 piezas",
+    "tapeLightWave": "Castaño oscuro, ligeramente ondulado",
+    "butterflyStraight": "Castaño oscuro natural, liso"
   },
   "colors": {
     "Blond mit Reflexen und dunklem Goldblond": "Rubio con reflejos y rubio dorado oscuro",
@@ -65,7 +70,8 @@
     "Glatt": "Liso",
     "Leicht gewellt": "Ligeramente ondulado",
     "Lockig": "Rizado",
-    "Naturlockig": "Rizado natural"
+    "Naturlockig": "Rizado natural",
+    "Wellig": "Ondulado"
   },
   "textureHair": {
     "Glatt": "Cabello natural liso",
@@ -97,7 +103,9 @@
     "genius": "Genius Weft de cabello natural en {color}, {len} cm de largo. Un paquete contiene {grams} g.",
     "thinWeftCurly": "Cortina extrafina de cabello natural en {color}, {len} cm de largo, rizado natural. Un paquete contiene {grams} g.",
     "invisibleTape": "Extensiones Invisible Tape de cabello natural en {color}, {len} cm de largo. Bien colocadas por una profesional, las cintas se integran de forma discreta en su propio cabello. Un paquete contiene {grams} g.",
-    "butterfly": "Butterfly Weft de cabello natural en {color}, {len} cm de largo. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g."
+    "butterfly": "Butterfly Weft de cabello natural en {color}, {len} cm de largo. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g.",
+    "clipIn4": "Extensiones clip-in de cabello natural en {color}, {len} cm de largo. El set consta de cuatro cortinas con clips y pesa {grams} g en total.",
+    "butterflyNet": "Butterfly Weft de cabello natural en {color}, {len} cm de largo y liso, sobre una banda de red estrecha y plana, de malla fina y abierta. Las puntas se afinan de forma natural. El ancho de la cortina es de {width} cm por fila. Un paquete contiene {grams} g."
   },
   "specs": {
     "premium": "100 % cabello natural premium",
@@ -141,6 +149,8 @@
     "weftWidth": "Ancho de cortina {width} cm por fila",
     "humanPlain": "Cabello natural",
     "tapesSealed": "{n} cintas, selladas juntas en un solo paquete",
-    "vietnam": "100 % cabello natural de Vietnam, extrafino"
+    "vietnam": "100 % cabello natural de Vietnam, extrafino",
+    "netBand": "Banda de red estrecha y plana, de malla fina y abierta",
+    "taperedEnds": "Puntas que se afinan de forma natural"
   }
 }

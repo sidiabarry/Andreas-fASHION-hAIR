@@ -2012,73 +2012,406 @@
   },
   {
     "id": 428,
-    "slug": "butterfly-weft-55-cm-dunkelbraun-naturfarben-428",
-    "name": "Butterfly Weft 55 cm",
-    "subtitle": "Naturdunkelbraun",
+    "slug": "butterfly-weft-50-cm-naturdunkelbraun-glatt-428",
+    "name": "Butterfly Weft 50 cm",
+    "subtitle": "Naturdunkelbraun, glatt",
     "category": "extensions",
     "priceCents": 13000,
     "sold": false,
-    "length": "55",
+    "length": "50",
     "base": "",
     "color": "Naturdunkelbraun",
-    "texture": "",
-    "description": "Butterfly Weft aus Echthaar in Naturdunkelbraun, 55 cm lang. Die Tressenbreite beträgt 30 cm je Reihe. Eine Packung enthält 50 g.",
+    "texture": "Glatt",
+    "description": "Butterfly Weft aus Echthaar in Naturdunkelbraun, 50 cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt 30 cm je Reihe. Eine Packung enthält 50 g.",
     "specs": [
       "100 % Echthaar aus Vietnam, besonders fein",
       "Echthaar",
-      "Haarlänge 55 cm",
+      "Haarlänge 50 cm",
       "Farbe: Naturdunkelbraun",
+      "Struktur: Glatt",
+      "Schmales, flaches Netzband mit feinen, offenen Maschen",
+      "Natürlich auslaufende Spitzen",
       "Tressenbreite 30 cm je Reihe",
       "50 g je Packung"
     ],
-    "image": "/assets/products/428-1.webp",
+    "image": "/assets/products/428-v2-1.webp",
     "restyled": true,
     "originals": [],
     "madeToOrder": false,
     "safety": null,
-    "availability": "unknown",
+    "availability": "in_stock",
     "origin": "Vietnam",
     "netWeightGrams": 50,
     "priceUnit": "pack",
     "weightGrams": 50,
     "imageKind": "staged",
-    "secondImage": "/assets/products/428-2.webp",
-    "headline": "Lange, volle Haare – Reihe für Reihe aufgebaut",
-    "story": "Sie greifen ins Haar, und es liegt lang und schwer in Ihrer Hand, bis weit über die Schultern. Dafür arbeitet Butterfly Weft in Reihen: Die flache Tresse wird an kleinen Ringen befestigt und liegt so darüber, dass ihr Haar die Befestigung abdeckt. Jede Reihe bringt Echthaar in Naturdunkelbraun, mit 30 cm Tressenbreite.",
+    "secondImage": "/assets/products/428-v2-2.webp",
+    "headline": "Glatte Längen, natürlich auslaufend – an einem Netzband, das flach anliegt",
+    "story": "Der Name Butterfly kommt vom Aufbau der Tresse: Das Haar fällt zu beiden Seiten eines schmalen, flachen Netzbands mit feinen, offenen Maschen, wie Flügel. Ihre Friseurin befestigt die Tresse an einer Reihe kleiner Ringe in Ihrem eigenen Haar; das Haar der Tresse legt sich darüber und deckt die Befestigung ab. 50 cm glattes Echthaar in Naturdunkelbraun, mit Spitzen, die natürlich auslaufen wie bei gewachsenem Haar.",
     "benefits": [
-      "Tresse liegt über der Befestigung → Die Ringe liegen unter dem Haar der Tresse; obenauf ist Haar.",
-      "30 cm Tressenbreite je Reihe → Die Fülle verteilt sich über die Breite des Hinterkopfs statt in einzelnen Strähnen.",
+      "Schmales, flaches Netzband → Die Reihe liegt flach am Kopf an und trägt unter Ihrem Haar kaum auf.",
+      "Haar zu beiden Seiten des Bandes → Es legt sich über die Ringe und deckt die Befestigung ab.",
+      "Natürlich auslaufende Spitzen → Die Längen werden nach unten feiner und enden ohne harte Kante, wie gewachsenes Haar.",
       "Echthaar → Sie föhnen, glätten und locken es wie Ihr eigenes Haar, mit Hitzeschutz."
     ],
-    "howItWorks": "Eine Friseurin oder Extension-Fachfrau setzt eine Reihe kleiner Ringe in Ihr eigenes Haar, meist von Ohr zu Ohr, und befestigt die Tresse daran. Ihr eigenes Haar deckt die Reihe von oben ab. Wächst es nach, wird die Tresse nachgesetzt.",
-    "goodFor": "Für alle, die dauerhaft mehr Länge und Fülle möchten und dafür einen Termin bei einer Fachfrau einplanen. Die Farbe passt zu natürlich dunkelbraunem Haar.",
+    "howItWorks": "Eine Friseurin oder Extension-Fachfrau setzt eine Reihe kleiner Ringe in Ihr eigenes Haar, meist von Ohr zu Ohr, und befestigt die Tresse daran, ohne Kleber und ohne Wärme. Ihr eigenes Haar deckt die Reihe von oben ab. Wächst es nach, wird die Tresse nachgesetzt; dieselbe Tresse kann dabei wieder eingesetzt werden.",
+    "goodFor": "Für alle, die dauerhaft mehr Länge und Fülle möchten und dafür einen Termin bei einer Fachfrau einplanen. Butterfly Weft wird oft bei feinem bis mittelstarkem Haar gewählt. Die Farbe passt zu natürlich dunkelbraunem Haar.",
     "care": [
       "Sulfatfreies Shampoo an der Tresse entlang waschen, nicht an den Ringen reiben.",
-      "Spülung und Kur erst ab der Mitte der Längen."
+      "Spülung und Kur erst ab der Mitte der Längen.",
+      "Die Reihe nach dem Waschen vollständig trocknen, bevor Sie schlafen gehen.",
+      "Mit einer Schlaufenbürste von den Spitzen nach oben bürsten und die Reihe dabei mit der anderen Hand stützen."
     ],
     "faq": [
       {
         "q": "Sieht man die Reihe?",
-        "a": "Die Tresse liegt über den Ringen, und von oben fällt Ihr eigenes Haar darüber. Ihre Friseurin plant die Position gemeinsam mit Ihnen."
+        "a": "Das Netzband ist schmal und flach, das Haar der Tresse liegt über den Ringen, und von oben fällt Ihr eigenes Haar darüber. Ihre Friseurin plant die Position gemeinsam mit Ihnen."
       },
       {
         "q": "Hält das?",
         "a": "Der Halt kommt aus der Einarbeitung an einer Reihe kleiner Ringe in Ihrem eigenen Haar. Butterfly Weft ist eine feste Methode für den Alltag. Wächst Ihr Haar nach, setzt Ihre Friseurin die Reihe nach."
       },
       {
+        "q": "Was bedeutet „natürlich auslaufende Spitzen“?",
+        "a": "Die Haare der Tresse sind unterschiedlich lang, so wie bei gewachsenem Haar. Dadurch werden die Längen nach unten feiner und enden weich, ohne harte Kante."
+      },
+      {
         "q": "Was ist der Unterschied zu Genius Weft?",
         "a": "Beide sind flache Tressen an einer Ringreihe. Bei Butterfly Weft liegt die Tresse so über der Befestigung, dass ihr Haar die Ringe abdeckt; Genius Weft wird meist eingenäht und lässt sich an jeder Stelle zuschneiden. Welche Methode zu Ihrem Haar passt, klären Sie in der persönlichen Beratung."
+      },
+      {
+        "q": "Passt die Farbe zu meinem Haar?",
+        "a": "Senden Sie vor dem Bestellen ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob der Ton passt."
       }
     ],
     "manufacturer": "atelier",
     "extraImages": [
-      "/assets/products/428-3.webp"
+      "/assets/products/428-v2-3.webp",
+      "/assets/products/428-v2-4.webp"
     ],
     "atelierImages": [],
     "swatch": [
-      "#1d1818",
-      "#312e2f",
-      "#464344"
+      "#140e0a",
+      "#271e19",
+      "#726256"
     ]
+  },
+  {
+    "id": 429,
+    "slug": "clip-in-extensions-27-cm-dunkelbraun-wellig-3-teile-429",
+    "name": "Clip-in-Extensions 27 cm",
+    "subtitle": "Dunkelbraun, wellig, 3 Teile",
+    "category": "extensions",
+    "priceCents": 25500,
+    "sold": false,
+    "length": "27",
+    "base": "",
+    "color": "Dunkelbraun",
+    "texture": "Wellig",
+    "description": "Clip-in-Extensions aus Echthaar in Dunkelbraun, 27 cm lang. Das Set besteht aus drei Tressen mit Clips und wiegt zusammen 109 g.",
+    "specs": [
+      "100 % Echthaar aus Vietnam, besonders fein",
+      "Echthaar",
+      "Haarlänge 27 cm",
+      "Farbe: Dunkelbraun",
+      "Struktur: Wellig",
+      "Set aus 3 Tressen mit Clips",
+      "Gewicht 109 g (Set)"
+    ],
+    "image": "/assets/products/429-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": "Vietnam",
+    "netWeightGrams": 109,
+    "priceUnit": "set",
+    "weightGrams": 109,
+    "setParts": 3,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/429-2.webp",
+    "headline": "Weiche Wellen und mehr Fülle, wann immer Sie möchten",
+    "story": "Drei Tressen, und Ihr Haar wirkt sofort voller. Die Wellen bringt das Haar schon mit: Clips schließen, die Längen mit den Fingern verteilen, fertig. Am Abend nehmen Sie die Tressen wieder heraus, und Ihr eigenes Haar hat Ruhe. 109 g Echthaar in Dunkelbraun, 27 cm lang.",
+    "benefits": [
+      "Wellig → das Haar fällt locker und voll, ohne dass Sie morgens erst locken müssen.",
+      "Drei Tressen mit Clips → Sie setzen das Set selbst ein und verteilen die Fülle auf mehrere Reihen.",
+      "27 cm Länge → passend, wenn Sie vor allem Fülle möchten und Ihr eigenes Haar kürzer bis schulterlang ist.",
+      "Echthaar → Sie stylen es wie Ihr eigenes: föhnen, glätten, locken, mit Hitzeschutz."
+    ],
+    "howItWorks": "Clip-in-Tressen sind Haarbahnen mit kleinen Clips an der Oberkante. Sie ziehen am Hinterkopf einen waagerechten Scheitel, stecken das Haar darüber hoch, toupieren den Ansatz darunter leicht und schließen die Clips nah am Ansatz, den mittleren zuerst. Ihr eigenes Haar fällt darüber und deckt die Tresse ab. Abends öffnen Sie alle Clips und nehmen die Tressen heraus.",
+    "goodFor": "Für Frauen mit kürzerem bis schulterlangem Haar, die mehr Fülle und weiche Wellen möchten, ohne sich auf eine dauerhafte Methode festzulegen. Die Farbe passt zu dunkelbraunem Haar.",
+    "care": [
+      "Vor dem Schlafen und vor dem Duschen herausnehmen.",
+      "Die Wellen mit den Fingern oder einem grobzinkigen Kamm entwirren, von den Spitzen nach oben.",
+      "Die Tressen separat waschen: mildes, sulfatfreies Shampoo, lauwarmes Wasser, an der Luft trocknen lassen."
+    ],
+    "faq": [
+      {
+        "q": "Sieht man die Clips?",
+        "a": "Die Clips sitzen nah am Ansatz unter einer Lage Ihres eigenen Haares, das sie abdeckt. Senden Sie vorher ein Foto Ihres Haares bei Tageslicht, damit die Farbe stimmt."
+      },
+      {
+        "q": "Schaffe ich das allein?",
+        "a": "Clip-ins sind zum Selbst-Einsetzen gemacht. Die ersten Male dauern etwas länger; am Hinterkopf hilft anfangs ein Handspiegel oder ein zweites Paar Augen."
+      },
+      {
+        "q": "Passen Farbe und Welle zu meinem Haar?",
+        "a": "Senden Sie vorab ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob Farbton und Welle zu Ihnen passen."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/429-3.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#201a15",
+      "#312923",
+      "#49413c"
+    ],
+    "video": {
+      "poster": "/assets/video/429-film-poster.jpg",
+      "src": "/assets/video/429-film.mp4"
+    }
+  },
+  {
+    "id": 430,
+    "slug": "clip-in-extensions-29-cm-dunkelbraun-leicht-gewellt-4-teile-430",
+    "name": "Clip-in-Extensions 29 cm",
+    "subtitle": "Dunkelbraun, leicht gewellt, 4 Teile",
+    "category": "extensions",
+    "priceCents": 25500,
+    "sold": false,
+    "length": "29",
+    "base": "",
+    "color": "Dunkelbraun",
+    "texture": "Leicht gewellt",
+    "description": "Clip-in-Extensions aus Echthaar in Dunkelbraun, 29 cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen 85 g.",
+    "specs": [
+      "100 % Echthaar aus Vietnam, besonders fein",
+      "Echthaar",
+      "Haarlänge 29 cm",
+      "Farbe: Dunkelbraun",
+      "Struktur: Leicht gewellt",
+      "Set aus 4 Tressen mit Clips",
+      "Gewicht 85 g (Set)"
+    ],
+    "image": "/assets/products/430-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": "Vietnam",
+    "netWeightGrams": 85,
+    "priceUnit": "set",
+    "weightGrams": 85,
+    "setParts": 4,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/430-2.webp",
+    "headline": "Sanft gewellt, natürlich voll – verteilt auf vier Tressen",
+    "story": "Vier Tressen in Dunkelbraun, leicht gewellt und 29 cm lang. Mit vier Teilen setzen Sie die Fülle genau dorthin, wo Sie sie möchten: breitere Tressen am Hinterkopf, schmalere weiter oben oder an den Seiten. Morgens eingesetzt, abends wieder herausgenommen. 85 g Echthaar, das sich bewegt wie Ihr eigenes.",
+    "benefits": [
+      "Vier Tressen in verschiedenen Breiten → Sie verteilen die Fülle fein auf mehrere Reihen, auch an den Seiten.",
+      "Leicht gewellt → wirkt natürlich bewegt, ohne dass Sie morgens erst locken müssen.",
+      "85 g auf 29 cm → dezent mehr Fülle bei leichtem Tragegefühl.",
+      "Echthaar → Sie stylen es wie Ihr eigenes: föhnen, glätten, locken, mit Hitzeschutz."
+    ],
+    "howItWorks": "Clip-in-Tressen sind Haarbahnen mit kleinen Clips an der Oberkante. Sie ziehen am Hinterkopf einen waagerechten Scheitel, stecken das Haar darüber hoch, toupieren den Ansatz darunter leicht und schließen die Clips nah am Ansatz, den mittleren zuerst. Ihr eigenes Haar fällt darüber und deckt die Tresse ab. Abends öffnen Sie alle Clips und nehmen die Tressen heraus.",
+    "goodFor": "Für Frauen mit kürzerem bis schulterlangem Haar, die dezent mehr Fülle möchten und ihre Extensions selbst einsetzen. Die Farbe passt zu dunkelbraunem Haar.",
+    "care": [
+      "Vor dem Schlafen und vor dem Duschen herausnehmen.",
+      "Die Wellen mit den Fingern oder einem grobzinkigen Kamm entwirren, von den Spitzen nach oben.",
+      "Die Tressen separat waschen: mildes, sulfatfreies Shampoo, lauwarmes Wasser, an der Luft trocknen lassen."
+    ],
+    "faq": [
+      {
+        "q": "Sieht man die Clips?",
+        "a": "Die Clips sitzen nah am Ansatz unter einer Lage Ihres eigenen Haares, das sie abdeckt. Senden Sie vorher ein Foto Ihres Haares bei Tageslicht, damit die Farbe stimmt."
+      },
+      {
+        "q": "Schaffe ich das allein?",
+        "a": "Clip-ins sind zum Selbst-Einsetzen gemacht. Die ersten Male dauern etwas länger; am Hinterkopf hilft anfangs ein Handspiegel oder ein zweites Paar Augen."
+      },
+      {
+        "q": "Passen Farbe und Welle zu meinem Haar?",
+        "a": "Senden Sie vorab ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob Farbton und Welle zu Ihnen passen."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/430-3.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#19130e",
+      "#251f1a",
+      "#3b342f"
+    ],
+    "video": {
+      "poster": "/assets/video/430-film-poster.jpg",
+      "src": "/assets/video/430-film.mp4"
+    }
+  },
+  {
+    "id": 431,
+    "slug": "clip-in-extensions-55-cm-kupferbraun-lockig-4-teile-431",
+    "name": "Clip-in-Extensions 55 cm",
+    "subtitle": "Kupferbraun, lockig, 4 Teile",
+    "category": "extensions",
+    "priceCents": 39000,
+    "sold": false,
+    "length": "55",
+    "base": "",
+    "color": "Kupferbraun",
+    "texture": "Lockig",
+    "description": "Clip-in-Extensions aus Echthaar in Kupferbraun, 55 cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen 122 g.",
+    "specs": [
+      "100 % Echthaar aus Vietnam, besonders fein",
+      "Echthaar",
+      "Haarlänge 55 cm",
+      "Farbe: Kupferbraun",
+      "Struktur: Lockig",
+      "Set aus 4 Tressen mit Clips",
+      "Gewicht 122 g (Set)"
+    ],
+    "image": "/assets/products/431-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": "Vietnam",
+    "netWeightGrams": 122,
+    "priceUnit": "set",
+    "weightGrams": 122,
+    "setParts": 4,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/431-2.webp",
+    "headline": "Lange Locken in Kupferbraun, für die Tage, an denen Sie sie tragen möchten",
+    "story": "Vier Tressen mit Locken, vom dunkleren Ansatz zu warmen Kupferspitzen, 55 cm lang. Morgens schließen Sie die Clips, und Ihr Haar fällt lang und lockig über die Schultern. Am Abend nehmen Sie die Tressen wieder heraus. 122 g Echthaar, das sich wie Ihr eigenes pflegen und stylen lässt.",
+    "benefits": [
+      "Lockig → das Haar bringt seine Locken mit; mit den Fingern auflockern genügt.",
+      "Vier Tressen mit Clips → Sie verteilen Länge und Fülle auf mehrere Reihen, rundum.",
+      "55 cm Länge → lange Locken weit über die Schultern.",
+      "Echthaar → Sie pflegen und stylen es wie Ihr eigenes Haar, mit Hitzeschutz."
+    ],
+    "howItWorks": "Clip-in-Tressen sind Haarbahnen mit kleinen Clips an der Oberkante. Sie ziehen am Hinterkopf einen waagerechten Scheitel, stecken das Haar darüber hoch, toupieren den Ansatz darunter leicht und schließen die Clips nah am Ansatz, den mittleren zuerst. Ihr eigenes Haar fällt darüber und deckt die Tresse ab. Abends öffnen Sie alle Clips und nehmen die Tressen heraus.",
+    "goodFor": "Für Frauen mit etwa schulterlangem oder längerem Haar, die lange Locken und mehr Fülle möchten, ohne sich auf eine dauerhafte Methode festzulegen. Die Farbe passt zu braunem Haar mit warmem Ton.",
+    "care": [
+      "Vor dem Schlafen und vor dem Duschen herausnehmen.",
+      "Locken nicht trocken bürsten: mit den Fingern oder einem grobzinkigen Kamm entwirren, von den Spitzen nach oben.",
+      "Die Tressen separat waschen: mildes, sulfatfreies Shampoo, lauwarmes Wasser, an der Luft trocknen lassen."
+    ],
+    "faq": [
+      {
+        "q": "Sieht man die Clips?",
+        "a": "Die Clips sitzen nah am Ansatz unter einer Lage Ihres eigenen Haares, das sie abdeckt. Senden Sie vorher ein Foto Ihres Haares bei Tageslicht, damit die Farbe stimmt."
+      },
+      {
+        "q": "Schaffe ich das allein?",
+        "a": "Clip-ins sind zum Selbst-Einsetzen gemacht. Die ersten Male dauern etwas länger; am Hinterkopf hilft anfangs ein Handspiegel oder ein zweites Paar Augen."
+      },
+      {
+        "q": "Passen Farbe und Locken zu meinem Haar?",
+        "a": "Senden Sie vorab ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob Farbton und Locken zu Ihnen passen."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/431-3.webp",
+      "/assets/products/431-4.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#321d12",
+      "#513221",
+      "#8b5e3e"
+    ],
+    "video": {
+      "poster": "/assets/video/431-film-poster.jpg",
+      "src": "/assets/video/431-film.mp4"
+    }
+  },
+  {
+    "id": 432,
+    "slug": "invisible-tape-44-cm-dunkelbraun-leicht-gewellt-432",
+    "name": "Invisible Tape 44 cm",
+    "subtitle": "Dunkelbraun, leicht gewellt",
+    "category": "extensions",
+    "priceCents": 5400,
+    "sold": false,
+    "length": "44",
+    "base": "",
+    "color": "Dunkelbraun",
+    "texture": "Leicht gewellt",
+    "description": "Invisible-Tape-Extensions aus Echthaar in Dunkelbraun, 44 cm lang. Die Tapes fügen sich bei fachgerechter Einarbeitung unauffällig ins eigene Haar ein. Eine Packung enthält 25 g.",
+    "specs": [
+      "100 % Echthaar aus Vietnam, besonders fein",
+      "Echthaar",
+      "Haarlänge 44 cm",
+      "Farbe: Dunkelbraun",
+      "Struktur: Leicht gewellt",
+      "25 g je Packung"
+    ],
+    "image": "/assets/products/432-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": "Vietnam",
+    "netWeightGrams": 25,
+    "priceUnit": "pack",
+    "weightGrams": 25,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/432-2.webp",
+    "headline": "Mehr Dichte in Dunkelbraun, mit einer Welle, die von selbst fällt",
+    "story": "Dunkelbraun, 44 cm lang, mit einer leichten Welle. Das Haar sitzt auf Invisible Tapes, dünnen, flachen Klebestreifen, die dicht am Kopf liegen. Ihre Friseurin setzt sie an feinen Strähnen Ihres eigenen Haares ein, und Ihr Haar wirkt dichter, mit natürlicher Bewegung in den Längen. Eine Packung enthält 25 g feines Echthaar aus Vietnam.",
+    "benefits": [
+      "Leicht gewellt → Die Längen fallen natürlich bewegt, ohne dass Sie morgens erst locken müssen.",
+      "Dünner, flacher Klebestreifen → Die Tapes liegen dicht am Kopf, auch wenn Sie den Scheitel wechseln oder das Haar zurückstreichen.",
+      "Echthaar → Sie föhnen, glätten und locken es wie Ihr eigenes Haar, in den Längen und mit Hitzeschutz."
+    ],
+    "howItWorks": "Invisible Tape ist eine Variante der Tape-In-Methode. Das Haar sitzt auf einem Klebestreifen, der nah am Ansatz an feinen Strähnen Ihres eigenen Haares befestigt wird. Bei Invisible Tape ist dieser Streifen dünner und flacher als beim klassischen Tape, und das Haar ist bis an seine Kante eingesetzt. Einarbeiten, Nachsetzen und Entfernen übernimmt eine Friseurin oder Extension-Fachfrau.",
+    "goodFor": "Für dunkelbraunes Haar, das mehr Dichte oder etwas mehr Länge bekommen soll. Invisible Tape wird oft bei feinem Haar gewählt und dann, wenn der Scheitel gewechselt oder das Haar gern hochgesteckt wird.",
+    "care": [
+      "Die ersten 48 Stunden nach dem Einsetzen nicht waschen.",
+      "Sulfatfreies Shampoo verwenden; keine Spülung und kein Öl an die Tapes geben.",
+      "Die Wellen mit den Fingern oder einem grobzinkigen Kamm entwirren, von den Spitzen nach oben."
+    ],
+    "faq": [
+      {
+        "q": "Sieht man die Tapes?",
+        "a": "Die Tapes sind dünn und flach und liegen dicht am Kopf. Bei fachgerechter Einarbeitung fügen sie sich unauffällig in Ihr eigenes Haar ein."
+      },
+      {
+        "q": "Passen Farbe und Welle zu meinem Haar?",
+        "a": "Senden Sie vorab ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob Farbton und Welle zu Ihnen passen."
+      },
+      {
+        "q": "Hält das?",
+        "a": "Die Tapes werden nah am Ansatz an feinen Strähnen Ihres eigenen Haares befestigt. Für guten Halt kommt es auf die Pflege an: die ersten 48 Stunden nicht waschen, keine Spülung und kein Öl an die Tapes. Wächst Ihr Haar nach, setzt Ihre Friseurin die Tapes nach."
+      },
+      {
+        "q": "Reichen 25 g für mich?",
+        "a": "Das hängt davon ab, wie dicht Ihr eigenes Haar ist und wie viel Fülle Sie sich wünschen. Senden Sie vorab ein Foto Ihres Haares; Sie erhalten eine ehrliche Einschätzung, ob 25 g für Ihren Wunsch reichen."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/432-3.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#0c0705",
+      "#1c1512",
+      "#766a61"
+    ],
+    "video": {
+      "poster": "/assets/video/432-film-poster.jpg",
+      "src": "/assets/video/432-film.mp4"
+    }
   }
 ]

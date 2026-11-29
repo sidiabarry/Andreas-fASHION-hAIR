@@ -5,7 +5,7 @@ import type { Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { methodOf } from "@/lib/collection";
 
-const TEXTURES: Record<string, "glatt" | "leichtGewellt" | "lockig"> = { glatt: "glatt", "leicht gewellt": "leichtGewellt", lockig: "lockig" };
+const TEXTURES: Record<string, "glatt" | "leichtGewellt" | "wellig" | "lockig"> = { glatt: "glatt", "leicht gewellt": "leichtGewellt", lockig: "lockig", wellig: "wellig" };
 
 /** Eigenschaften auf einen Blick: Methode, Länge, Gewicht, Struktur, Basis. Nur, was der Katalog wirklich kennt. */
 export async function SpecChips({ product, locale, extra = [], hideMethod = false }: { product: Product; locale: Locale; extra?: { key: string; label: string; value: string }[]; hideMethod?: boolean }) {

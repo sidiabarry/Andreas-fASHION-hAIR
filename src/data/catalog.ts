@@ -186,6 +186,13 @@ export function getProductById(id: number): Product | undefined {
   return products.find((product) => product.id === id);
 }
 
+/** Alte Adresse eines umbenannten Stücks: Die Nummer am Ende der Adresse bleibt gleich. */
+export function movedProduct(slug: string): Product | undefined {
+  const id = /-(\d+)$/.exec(slug)?.[1];
+  const product = id === undefined ? undefined : getProductById(Number(id));
+  return product && product.slug !== slug ? product : undefined;
+}
+
 export function byCategory(id: CategoryId): Product[] {
   return products.filter((product) => product.category === id);
 }

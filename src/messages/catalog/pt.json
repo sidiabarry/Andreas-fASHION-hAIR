@@ -671,16 +671,74 @@
     "subtitle": "Loiro-claro ombré com raiz escura"
   },
   "428": {
-    "description": "Butterfly Weft de cabelo humano castanho-escuro natural, com 55 cm de comprimento. A largura da tela é de 30 cm por fileira. Cada pacote contém 50 g.",
-    "name": "Butterfly Weft 55 cm",
+    "description": "Butterfly Weft de cabelo humano castanho-escuro natural, com 50 cm de comprimento e liso, em uma faixa de rede estreita e plana, de malha fina e aberta. As pontas afinam naturalmente. A largura da tela é de 30 cm por fileira. Cada pacote contém 50 g.",
+    "name": "Butterfly Weft 50 cm",
+    "specs": [
+      "100 % cabelo humano do Vietnã, especialmente fino",
+      "Cabelo humano",
+      "Comprimento dos fios 50 cm",
+      "Cor: Castanho-escuro natural",
+      "Textura: Liso",
+      "Faixa de rede estreita e plana, de malha fina e aberta",
+      "Pontas que afinam naturalmente",
+      "Largura da tela 30 cm por fileira",
+      "50 g por pacote"
+    ],
+    "subtitle": "Castanho-escuro natural, liso"
+  },
+  "429": {
+    "description": "Extensões clip-in de cabelo humano castanho-escuro, com 27 cm de comprimento. O kit é composto por três telas com presilhas e pesa 109 g no total.",
+    "name": "Extensões clip-in 27 cm",
+    "specs": [
+      "100 % cabelo humano do Vietnã, especialmente fino",
+      "Cabelo humano",
+      "Comprimento dos fios 27 cm",
+      "Cor: Castanho-escuro",
+      "Textura: Ondulado",
+      "Kit de 3 telas com presilhas",
+      "Peso 109 g (kit)"
+    ],
+    "subtitle": "Castanho-escuro, ondulado, 3 peças"
+  },
+  "430": {
+    "description": "Extensões clip-in de cabelo humano castanho-escuro, com 29 cm de comprimento. O kit é composto por quatro telas com presilhas e pesa 85 g no total.",
+    "name": "Extensões clip-in 29 cm",
+    "specs": [
+      "100 % cabelo humano do Vietnã, especialmente fino",
+      "Cabelo humano",
+      "Comprimento dos fios 29 cm",
+      "Cor: Castanho-escuro",
+      "Textura: Levemente ondulado",
+      "Kit de 4 telas com presilhas",
+      "Peso 85 g (kit)"
+    ],
+    "subtitle": "Castanho-escuro, levemente ondulado, 4 peças"
+  },
+  "431": {
+    "description": "Extensões clip-in de cabelo humano castanho acobreado, com 55 cm de comprimento. O kit é composto por quatro telas com presilhas e pesa 122 g no total.",
+    "name": "Extensões clip-in 55 cm",
     "specs": [
       "100 % cabelo humano do Vietnã, especialmente fino",
       "Cabelo humano",
       "Comprimento dos fios 55 cm",
-      "Cor: Castanho-escuro natural",
-      "Largura da tela 30 cm por fileira",
-      "50 g por pacote"
+      "Cor: Castanho acobreado",
+      "Textura: Cacheado",
+      "Kit de 4 telas com presilhas",
+      "Peso 122 g (kit)"
     ],
-    "subtitle": "Castanho-escuro natural"
+    "subtitle": "Castanho acobreado, cacheado, 4 peças"
+  },
+  "432": {
+    "description": "Extensões Invisible Tape de cabelo humano castanho-escuro, com 44 cm de comprimento. Quando aplicadas por um profissional, as fitas se integram com discrição ao seu próprio cabelo. Cada pacote contém 25 g.",
+    "name": "Invisible Tape 44 cm",
+    "specs": [
+      "100 % cabelo humano do Vietnã, especialmente fino",
+      "Cabelo humano",
+      "Comprimento dos fios 44 cm",
+      "Cor: Castanho-escuro",
+      "Textura: Levemente ondulado",
+      "25 g por pacote"
+    ],
+    "subtitle": "Castanho-escuro, levemente ondulado"
   }
 }
