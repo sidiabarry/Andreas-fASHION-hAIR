@@ -95,7 +95,8 @@ export const company: Company = {
   social: {
     instagram: "https://www.instagram.com/andreasfashionhair/",
     facebook: "https://www.facebook.com/share/1AaTrmeRaS/?mibextid=wwXIfr",
-    whatsapp: "https://w.app/andreasfashionhair",
+    // Offizieller, kostenloser WhatsApp-Link auf die Geschäftsnummer (der frühere Kurzlink w.app war ein Bezahldienst und pausiert).
+    whatsapp: "https://wa.me/4917623681585",
   },
   openingHours: [
     { days: [1, 2, 3, 4, 5], opens: "10:00", closes: "19:00" },

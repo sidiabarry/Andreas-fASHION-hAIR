@@ -25,7 +25,7 @@ export function organizationJsonLd(locale: Locale) {
     openingHoursSpecification: company.openingHours
       .filter((h) => h.opens && h.closes)
       .map((h) => ({ "@type": "OpeningHoursSpecification", closes: h.closes, dayOfWeek: h.days.map((d) => `https://schema.org/${DAY[d]}`), opens: h.opens })),
-    sameAs: Object.values(company.social).filter((url): url is string => Boolean(url) && !String(url).includes("w.app")),
+    sameAs: Object.values(company.social).filter((url): url is string => Boolean(url) && !/w\.app|wa\.me/.test(String(url))),
     slogan: "HaarManufaktur",
     telephone: company.phone,
     url: `${base}/${locale}`,
