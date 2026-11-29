@@ -1,20 +1,21 @@
 import { Composition } from "remotion";
 
-import { FILMS, FPS, totalFrames } from "./cuts";
+import { FPS, PLANS, timing } from "./cuts";
 import { Film } from "./Film";
 
+/** Je Produkt eine Komposition „film-<id>“ (576 × 1024, 30 fps, ohne Ton). */
 export function RemotionRoot() {
   return (
     <>
-      {Object.entries(FILMS).map(([id, cuts]) => (
+      {PLANS.map((plan) => (
         <Composition
           component={Film}
-          defaultProps={{ cuts }}
-          durationInFrames={totalFrames(cuts)}
+          defaultProps={{ plan }}
+          durationInFrames={timing(plan).total}
           fps={FPS}
           height={1024}
-          id={id}
-          key={id}
+          id={`film-${plan.id}`}
+          key={plan.id}
           width={576}
         />
       ))}
