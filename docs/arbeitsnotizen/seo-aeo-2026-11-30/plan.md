@@ -569,3 +569,222 @@ Neuer Schlüssel `about.schemaJobTitle`: „Gründerin und Inhaberin“ (en „F
 **Risiken:** rund 60 Dateien, zusammen etwa 6 MB im Repo. Neue Stücke brauchen einen Lauf des Skripts; der Test erinnert daran. Hinweis „mit KI bearbeitet“ kann im Vorschaubild nicht stehen; er steht wie bisher auf der Seite.
 
 **Abnahme:** `file public/assets/og/431.jpg` → 1200 × 630; `curl -s localhost:PORT/de/produkt/…-431 | grep og:image` → `/assets/og/431.jpg`, Breite 1200, Höhe 630, `og:image:alt` gesetzt. Sichtprüfung: Link in WhatsApp an sich selbst schicken (Hauptsitzung nach dem Livegang).
+
+### Paket C: Inhalte
+
+#### M12 · Ratgeber: Glossar und eine Seite je Technik
+
+**Ziel:** Wer „Was ist ein Genius Weft?“ fragt (in der Suche oder bei einer Antwortmaschine), findet eine eigene Adresse, deren erster Satz die Antwort ist, dazu die Fakten als Liste und die passenden Stücke. Heute stehen die sieben Techniken nur als Kapitel einer 27 Bildschirme langen Seite; eine Seite kann nicht für sieben Begriffe der beste Treffer sein.
+
+**Belege:** Microsoft (Bing, Copilot) nennt als wirksam: Überschriften als Fragen, direkte Antwort in ein bis zwei Sätzen, die auch ohne Zusammenhang stimmen, Listen und Tabellen, Titel und H1 im Einklang. Google nennt eigene Inhalte aus erster Hand und klare Gliederung; ausdrücklich **nicht** nötig sind Zerstückeln oder Umschreiben „für KI“. Die Seiten entstehen deshalb für Leserinnen, nicht für Maschinen, und nur aus vorhandenem Material.
+
+**Woher die Inhalte kommen (nichts Neues behauptet):** `ext.methods.<id>.*` (Name, Funktionsweise, Einsetzen, Befestigung, Tragen, Wärme und Kleber, ideal für, Vorteile, gut zu wissen; in vier Sprachen vorhanden), `METHOD_FACTS` in `src/data/methods.ts`, `pdp.ends*` (Double Drawn), `categories.*.caption`, Produktbeschreibungen (Nano-Skin-Basis), `config/shipping.ts`. Neu ist nur der jeweils erste Satz, der den Begriff beim Namen nennt („Ein Genius Weft ist …“), gebildet aus dem vorhandenen Text.
+
+**Adressen** (in allen Sprachen dieselben Pfade, wie überall auf der Seite):
+
+| Adresse | Inhalt | Quelle |
+| --- | --- | --- |
+| `/ratgeber` | Übersicht: sieben Techniken mit Antwortsatz, Vergleichstabelle, Begriffe von A bis Z | alles unten |
+| `/ratgeber/clip-in-extensions` | Was sind Clip-in-Extensions? | `ext.methods.clip` |
+| `/ratgeber/tressenband` | Was ist ein extra dünnes Tressenband? | `ext.methods.thin` |
+| `/ratgeber/genius-weft` | Was ist ein Genius Weft? | `ext.methods.genius` |
+| `/ratgeber/butterfly-weft` | Was ist ein Butterfly Weft? | `ext.methods.butterfly` |
+| `/ratgeber/invisible-tape` | Was ist Invisible Tape? | `ext.methods.invisible` |
+| `/ratgeber/tape-in-extensions` | Was sind Tape-In-Extensions? | `ext.methods.tape` |
+| `/ratgeber/keratin-bondings` | Was sind Keratin-Bondings? | `ext.methods.keratin` |
+| `/ratgeber/double-drawn` | Was bedeutet Double Drawn? | `pdp.ends*` |
+
+**Dateien:**
+- `src/data/guide.ts`: `GUIDE_PUBLISHED`, `GUIDE_UPDATED` (ISO-Datum des Tages der Umsetzung, bei jeder inhaltlichen Änderung nachziehen) und `GUIDE_TOPICS` (`{ slug, method?: MethodId }`, Reihenfolge wie oben).
+- `src/app/[locale]/ratgeber/page.tsx`, `src/app/[locale]/ratgeber/[thema]/page.tsx` (unbekanntes Thema → `notFound()`), je mit `generateMetadata` über `pageMetadata`.
+- `src/components/ratgeber/GuideFacts.tsx`, `GuideTable.tsx`, `GuideAsk.tsx`, `ratgeber.css` (Klassen mit Präfix `rg-`, nur vorhandene Tokens aus `docs/DESIGN-TOKENS.md`). Server Components, kein `"use client"`.
+- Vorhandenes wiederverwenden: `ProductCard`, `Arrow`, `JsonLd`, `Link` aus `@/i18n/navigation`, die Technik-Tafeln `/assets/illustrations/technik-<id>.svg` mit dem vorhandenen Alt-Text `ext.labels.diagram`.
+
+**Aufbau einer Technik-Seite** (Handy zuerst; eine Hauptaktion je Bildschirm; Fließtext 17 px wie `.af-lead`/`.af-text`; kein Absatz über vier Zeilen am Handy):
+
+1. Brotkrume: Ratgeber › Name der Technik.
+2. `<h1>`: die Frage (`guide.topics.<slug>.question`).
+3. Antwort (`guide.topics.<slug>.answer`), größer gesetzt, ohne Vorrede. Der erste Satz ist die Definition und muss für sich allein stimmen.
+4. „Auf einen Blick“ als `<dl>` (sechs Zeilen): Einsetzen (`who`) · Befestigung (`fix`) · Tragen (`wear`) · Wärme und Kleber (`heatGlue`) · Ideal für (`best`) · Beim Nachsetzen wiederverwendbar (aus `METHOD_FACTS.reuse` mit den Wörtern aus `ext.compare`). Beschriftungen aus `ext.labels.*` und `ext.compare.reuse`.
+5. Technik-Tafel als `<figure>` (feste Breite und Höhe, `loading="lazy"`), darunter die Farbschlüssel `ext.labels.legendOwn`, `legendFix`, `legendExt` als Text.
+6. `<h2>` „Ihre Vorteile“ (`ext.labels.pros`) mit der Liste `pros`; `<h2>` „Gut zu wissen“ (`ext.labels.consider`) mit `consider`.
+7. `<h2>` „Sofort bestellbar“ (`ext.labels.inShop`): `ProductCard` je verfügbarem Stück dieser Technik (`methodOf`, nicht verkauft). Gibt es keins: der Satz `ext.labels.onRequest` und ein Knopf „Diese Technik anfragen“ (`ext.labels.requestCta`) zu `/anfrage?thema=extensions&produkt=<Name>`.
+8. `<h2>` `guide.othersTitle`: die sechs anderen Techniken als Linkliste (Name und `tagline`), darunter `guide.compareLink` zu `/extensions`.
+9. Beratung (`GuideAsk`): `guide.askTitle`, `guide.askText`, WhatsApp-Link (aus `company.social.whatsapp`, mit dem vorhandenen Hinweis „öffnet WhatsApp“) und Link „Anfrage senden“.
+10. Fußzeile: `guide.updated` mit dem Datum aus `GUIDE_UPDATED` (in der Sprache der Seite formatiert) und `guide.source`.
+
+Die Seite „Double Drawn“ nutzt denselben Aufbau ohne Punkt 4–6; an ihrer Stelle stehen zwei Kästen nebeneinander (am Handy untereinander): „Natürlich auslaufend“ (`pdp.endsTaperedLabel`, `pdp.endsTaperedText`) und „Double Drawn“ (`pdp.endsFullLabel`, `pdp.endsFullText`), davor `pdp.endsLead`. Unter „Sofort bestellbar“ stehen die Stücke mit `ends: "full"`.
+
+**Aufbau der Übersicht `/ratgeber`:**
+1. `<h1>` `guide.title`, darunter `guide.lead`.
+2. `<h2>` `guide.techniquesTitle`: sieben Einträge, je Name als Link und der vollständige Antwortsatz.
+3. `<h2>` `guide.tableTitle`: echte `<table>` mit `<caption>`, eine Zeile je Technik, Spalten: Technik · Wer setzt ein · Befestigung · Wärme · Kleber · Abends abnehmen (Werte aus `METHOD_FACTS` und `ext.compare`). In einem Rahmen mit `overflow-x: auto`, `role="region"`, `aria-label` und `tabindex="0"`; erste Spalte bleibt stehen. Keine Angabe nur über Farbe.
+4. `<h2>` `guide.termsTitle`: `<dl>` mit den zwölf Begriffen unten, jeder `<dt>` mit `id` (Sprungziel), wo sinnvoll ein Link zur Kategorie.
+5. Beratung (`GuideAsk`), Fußzeile mit Datum.
+
+**Strukturierte Daten** (`guideArticleJsonLd()` in `jsonld.ts`), Beispiel `/de/ratgeber/genius-weft`:
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://andreasfashionhair.com/de/ratgeber/genius-weft#article",
+  "mainEntityOfPage": "https://andreasfashionhair.com/de/ratgeber/genius-weft",
+  "headline": "Was ist ein Genius Weft?",
+  "description": "Ein Genius Weft ist eine maschinell genähte Echthaar-Tresse ohne Rückhaar an der Naht und dadurch besonders flach.",
+  "inLanguage": "de-DE",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "image": "https://andreasfashionhair.com/assets/illustrations/technik-genius.svg",
+  "author": { "@id": "https://andreasfashionhair.com/#business" },
+  "publisher": { "@id": "https://andreasfashionhair.com/#business" },
+  "isPartOf": { "@id": "https://andreasfashionhair.com/#website" },
+  "about": {
+    "@type": "DefinedTerm",
+    "@id": "https://andreasfashionhair.com/de/ratgeber/genius-weft#term",
+    "name": "Genius Weft",
+    "description": "Ein Genius Weft ist eine maschinell genähte Echthaar-Tresse ohne Rückhaar an der Naht und dadurch besonders flach. Sie lässt sich an jeder Stelle zuschneiden, ohne aufzugehen, und wird an einer Ringreihe im eigenen Haar befestigt, meist eingenäht.",
+    "inDefinedTermSet": "https://andreasfashionhair.com/de/ratgeber"
+  }
+}
+```
+Dazu `breadcrumbJsonLd` (Start → Ratgeber → Thema). Die Übersicht erhält ein `DefinedTermSet` mit `hasDefinedTerm` (Name, Beschreibung, `url` mit Sprungziel). Autor ist das Unternehmen; **keine** Person als Autorin oder Prüferin, solange Andréia die Texte nicht gelesen und freigegeben hat (Rückfrage 8). Das Datum in den Daten ist dasselbe wie das sichtbare.
+
+**Textschlüssel, Deutsch fertig** (Namensraum `guide`):
+
+| Schlüssel | Deutsch |
+| --- | --- |
+| `guide.metaTitle` | Ratgeber: Extensions und Haarteile kurz erklärt |
+| `guide.metaDescription` | Was ist ein Genius Weft, was bedeutet Double Drawn, was ist ein Topper? Kurze Antworten aus dem Atelier in Iserlohn und alle sieben Techniken im Vergleich. |
+| `guide.kicker` | Ratgeber |
+| `guide.title` | Extensions und Haarteile, kurz erklärt |
+| `guide.lead` | Jede Antwort beginnt mit dem Wichtigsten. Wer mehr wissen möchte, liest weiter oder fragt das Atelier. |
+| `guide.techniquesTitle` | Die sieben Extensions-Techniken |
+| `guide.tableTitle` | Alle Techniken im Vergleich |
+| `guide.tableCaption` | Wer die Extensions einsetzt, wie sie halten und ob sie abends herausgenommen werden |
+| `guide.termsTitle` | Begriffe von A bis Z |
+| `guide.factsTitle` | Auf einen Blick |
+| `guide.othersTitle` | Die anderen Techniken |
+| `guide.compareLink` | Alle sieben Techniken mit Film und Nahaufnahme ansehen |
+| `guide.askTitle` | Unsicher, was zu Ihrem Haar passt? |
+| `guide.askText` | Senden Sie ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Empfehlung, bevor Sie bestellen. |
+| `guide.askForm` | Anfrage senden |
+| `guide.updated` | Stand: {date} |
+| `guide.source` | Text und Angaben: Atelier Andréia's Fashion Hair, Iserlohn. |
+| `guide.crumb` | Ratgeber |
+| `footer.guide` | Ratgeber |
+
+Fragen und Antworten je Thema (`guide.topics.<slug>.question` / `.answer`):
+
+| Thema | Frage | Antwort |
+| --- | --- | --- |
+| `clip-in-extensions` | Was sind Clip-in-Extensions? | Clip-in-Extensions sind Echthaar-Tressen mit kleinen Clips an der Oberkante, die Sie selbst einsetzen: morgens unter eine Lage Ihres eigenen Haares, abends wieder heraus. Ihr Haar wird dabei weder geklebt noch erhitzt, und einen Termin brauchen Sie nicht. |
+| `tressenband` | Was ist ein extra dünnes Tressenband? | Ein extra dünnes Tressenband ist eine Echthaar-Tresse mit viel Haar an einem besonders dünnen, biegsamen Band. Eine Friseurin oder Extension-Fachfrau befestigt es an einer Reihe kleiner Ringe in Ihrem eigenen Haar, meist durch Einnähen; das Band folgt der Rundung des Kopfes, und Ihr eigenes Haar deckt es ab. |
+| `genius-weft` | Was ist ein Genius Weft? | Ein Genius Weft ist eine maschinell genähte Echthaar-Tresse ohne Rückhaar an der Naht und dadurch besonders flach. Sie lässt sich an jeder Stelle zuschneiden, ohne aufzugehen, und wird an einer Ringreihe im eigenen Haar befestigt, meist eingenäht. |
+| `butterfly-weft` | Was ist ein Butterfly Weft? | Ein Butterfly Weft ist eine Echthaar-Tresse, die an einer Ringreihe befestigt und so gelegt wird, dass das Haar der Tresse die Ringe abdeckt. Kleber und Wärme braucht es dafür nicht; Reihe für Reihe entsteht Fülle über den ganzen Hinterkopf. |
+| `invisible-tape` | Was ist Invisible Tape? | Invisible Tape sind Echthaar-Extensions auf einem besonders dünnen, flachen Klebestreifen, in den das Haar bis an die Kante eingesetzt ist. Dadurch bleibt der Übergang zum Ansatz besonders unauffällig; eine Fachfrau setzt die Tapes ohne Wärme nah am Ansatz an feine Strähnen Ihres eigenen Haares. |
+| `tape-in-extensions` | Was sind Tape-In-Extensions? | Tape-In-Extensions sind breitere Klebestreifen mit Echthaar, die nah am Ansatz an feine Strähnen des eigenen Haares gesetzt werden. Eine Fachfrau setzt sie ohne Wärme ein, oft als Sandwich aus zwei Tapes; ist das Haar gewachsen, werden sie gelöst und mit neuen Klebestreifen wieder eingesetzt. |
+| `keratin-bondings` | Was sind Keratin-Bondings? | Keratin-Bondings sind einzelne Echthaar-Strähnen mit einer kleinen Keratin-Verbindung, die mit Wärme am eigenen Haar befestigt wird. Eine Fachfrau setzt sie an feine Strähnen Ihres Haares; weil jede Strähne einzeln sitzt, lässt sich das Haar frei stylen, auch hochgesteckt. |
+| `double-drawn` | Was bedeutet Double Drawn? | Double Drawn heißt: Aus dem Haarbündel werden die kürzeren Haare in einem zweiten Durchgang aussortiert, sodass fast alle Haare bis unten reichen. Die Spitzen sind dadurch annähernd so voll wie der obere Teil; bei natürlich auslaufendem Haar bleiben die kürzeren Haare im Bündel, und die Längen enden weich. |
+
+Titel der Themenseiten = die Frage; Beschreibung = `clip(answer, 155)` (keine weiteren Schlüssel).
+
+Begriffe der Übersicht (`guide.terms.<id>.term` / `.text`):
+
+| Begriff | Text |
+| --- | --- |
+| Echthaar | Echthaar ist menschliches Haar. Es lässt sich wie das eigene waschen, föhnen und stylen. Alle Extensions und Haarteile des Ateliers sind aus Echthaar. |
+| Extensions | Extensions sind Strähnen oder Tressen aus Echthaar, die am eigenen Haar befestigt werden und Länge oder Fülle geben (Haarverlängerung und Haarverdichtung). |
+| Tresse (Weft) | Eine Tresse, englisch Weft, ist Haar an einem Band oder einer Naht, das als ganze Reihe eingesetzt wird und sein Gewicht auf diese Reihe verteilt. |
+| Nachsetzen | Nachsetzen heißt: Ist das eigene Haar gewachsen, wird die Befestigung gelöst und nah am Ansatz neu gesetzt. Tressen lassen sich dabei wiederverwenden, Tapes mit neuen Klebestreifen. |
+| Topper | Ein Topper ist ein Haarteil für Scheitel und Oberkopf: Er gibt dort Fülle, und das eigene Haar an den Seiten bleibt. |
+| Front-Lace-Perücke | Eine Front-Lace-Perücke bedeckt den ganzen Kopf. Haaransatz und Länge wählen Sie damit neu. |
+| Vorhangpony (Curtain Bangs) | Ein Vorhangpony ist ein Pony-Haarteil, das Stirn und Ansatz füllt, ohne dass eigenes Haar geschnitten wird. |
+| Haarsystem für Männer | Ein Haarsystem ist ein Haarteil aus Echthaar auf einer dünnen Basis (Mikrohaut), lagernd oder nach Maß gefertigt. |
+| Nano-Skin-Basis | Die Nano-Skin-Basis ist eine hauchdünne Basis, in die jedes Haar einzeln von Hand injiziert ist. Deshalb lässt sich der Scheitel in jede Richtung legen. |
+| Einzelstück | Einzelstück heißt: Jedes Haarteil gibt es genau einmal. Ist es vergeben, entsteht ein ähnliches Stück auf Wunsch nach Maß. |
+| Maßanfertigung | Bei einer Maßanfertigung werden System, Länge, Farbe, Struktur und Menge auf Sie abgestimmt. Die Fertigung dauert {mFrom} bis {mTo} Werktage. |
+| Grundpreis | Der Grundpreis ist der Preis je Kilogramm. Er steht bei Extensions-Packungen neben dem Preis, damit sich Packungen mit unterschiedlichem Gewicht vergleichen lassen. |
+
+**Hinweise für en, es, pt:** Die Antwortsätze übersetzen, nicht die vorhandenen `how`-Texte kopieren; der erste Satz nennt den Begriff. Fragen in üblicher Suchform:
+- **en:** „What are clip-in hair extensions?“, „What is a genius weft?“, „What are tape-in extensions?“, „What are keratin bonds?“, „What does double drawn mean?“.
+- **es:** „¿Qué son las extensiones de clip?“, „¿Qué son las extensiones adhesivas (tape-in)?“, „¿Qué son las extensiones de queratina?“, „¿Qué es un Genius Weft?“; Tresse = „cortina“.
+- **pt:** „O que são extensões clip-in (tic tac)?“, „O que é mega hair de fita adesiva (tape-in)?“, „O que são bondings de queratina (mega hair de queratina)?“, „O que é Genius Weft?“; im Begriff „Extensions“ einmal „mega hair“ nennen: „Extensões, no Brasil conhecidas como mega hair, são …“.
+
+**Verlinkung:** `Footer.tsx`, Spalte „Atelier“: neuer Eintrag `footer.guide` → `/ratgeber`. Sitemap (M10) und `llms.txt` (M3). Links aus den Kapiteln der Extensions-Seite und aus der Technik-Tafel der Produktseite gehören zu den Strängen B und A (Meldung an den Orchestrator, siehe Übergabe unten).
+
+**Risiken:**
+- **Dopplung mit der Extensions-Seite:** gleiche Fakten, andere Form (Frage, Antwortsatz, Faktenliste, passende Stücke). Kein Abschreiben der Kapiteltexte in voller Länge; `how` wird nicht zusätzlich abgedruckt.
+- **Keine Seiten auf Vorrat:** genau diese neun Adressen. Seiten je Stadt, je Farbe oder je Suchvariante wären „skalierte Inhalte“ nach Googles Spam-Regeln (Abschnitt 5).
+- **Impressum:** Mit redaktionellen Seiten sollte dort die inhaltlich Verantwortliche stehen (§ 18 Abs. 2 MStV). Das Feld `company.editorialResponsible` ist dafür vorbereitet und heute `null`. Nicht selbst setzen; an `legal-compliance` melden (Rückfrage 9).
+- `check:launch` nach dem Einfügen der Texte laufen lassen (gesperrte Wörter, siehe Abschnitt 0).
+
+**Abnahme:**
+- `curl -s localhost:PORT/de/ratgeber/genius-weft`: `<h1>` ist die Frage; der erste `<p>` nach der `<h1>` beginnt mit „Ein Genius Weft ist“; `<dl>` mit sechs Einträgen; mindestens ein Link auf `/de/produkt/`; `Article`-Daten mit `dateModified` = sichtbares Datum.
+- Alle neun Adressen in vier Sprachen: 200, eigener Titel, Canonical und hreflang (`seo-check.mjs`).
+- Handy 390 × 844 (Playwright, `deviceScaleFactor: 1`): Frage und Antwort stehen vollständig im ersten Bildschirm; kein Text unter 16 px außer Brotkrume und Fußzeile; alle Ziele mindestens 44 px; kein waagerechtes Scrollen der Seite (nur die Tabelle in ihrem Rahmen). axe ohne Verstöße.
+- LCP der Seite unter 2,5 s gedrosselt (kein Film, ein SVG).
+
+#### M13 · Fragen-Seite
+
+**Ziel:** Eine Adresse für alles, was vor dem Kauf gefragt wird (Bezahlung, Versand, Rückgabe, Farbe, Extensions), jede Antwort sichtbar und mit dem Wichtigsten zuerst. Heute verteilen sich 25 Fragen auf Startseite, Extensions-Seite und Produktseiten; der Fußzeilen-Link „Häufige Fragen“ springt auf die Startseite.
+
+**Umsetzung:** `src/app/[locale]/fragen/page.tsx`, Daten aus den **vorhandenen** Schlüsseln (kein Text doppelt gepflegt):
+
+| Gruppe (`faqPage.groups.<id>`) | Fragen (vorhandene Schlüssel) |
+| --- | --- |
+| `advice` „Beratung und Farbe“ | `home.concerns.items[0]` (Passt die Farbe zu mir?), `ext.faq.items[5]` (Gibt es meinen Farbton?), `ext.faq.items[6]` (Wie viele Packungen brauche ich?) |
+| `extensions` „Extensions“ | `ext.faq.items[0]` bis `[4]` und `[7]` (feines Haar, Sichtbarkeit, eigenes Haar, selbst einsetzen, wer setzt ein, Preis von Echthaar) |
+| `pieces` „Topper und Haarteile“ | `objections.visibleQ/A`, `objections.holdQ` + `holdClips`, `objections.fitQ` + `fitNoBase` |
+| `pay` „Bestellen und bezahlen“ | `objections.payQ/A` |
+| `shipping` „Versand und Lieferzeit“ | `home.concerns.items[4]` (Wie schnell ist es bei mir?), `home.concerns.items[7]` (Versenden Sie ins Ausland?) |
+| `returns` „Rückgabe“ | `home.concerns.items[6]` (Und wenn es nicht passt?) |
+
+Die Platzhalter der Startseiten-Antworten (Lieferzeit, Versandkosten, Versender) wie in `src/app/[locale]/page.tsx` füllen (`homeValues`). Aufbau: `<h1>`, Einleitung, Sprungleiste mit den sechs Gruppen (Ziele 44 px), je Gruppe `<h2>` und je Frage `<h3>` mit der Antwort als sichtbarem Absatz (nicht eingeklappt: die Antworten sind ein bis drei Sätze lang, und sichtbarer Text wird am sichersten gelesen). Am Ende `GuideAsk`. Daten: `faqJsonLd(alleFragen)` und `breadcrumbJsonLd`. `Footer.tsx`: Link „Häufige Fragen“ zeigt auf `/fragen` statt auf `/#fragen`.
+
+Neue Schlüssel: `faqPage.metaTitle` „Häufige Fragen zu Bestellung, Versand und Extensions“ · `faqPage.metaDescription` „Wann bezahle ich, wie schnell kommt die Lieferung, was, wenn es nicht passt? Kurze, ehrliche Antworten aus dem Atelier in Iserlohn.“ · `faqPage.kicker` „Häufige Fragen“ · `faqPage.title` „Ihre Fragen, kurz beantwortet“ · `faqPage.lead` „Jede Antwort beginnt mit dem Wichtigsten. Für alles Weitere erreichen Sie das Atelier persönlich.“ · `faqPage.jump` „Zu den Themen“ · die sechs Gruppennamen wie in der Tabelle.
+
+**Risiken:** Die Zuordnung über Listenplätze bricht, wenn jemand die Reihenfolge der Fragen ändert. Deshalb `tests/unit/faq.test.ts`: Jeder verwendete Platz existiert in allen vier Sprachen, und in `de.json` beginnt die Frage mit dem erwarteten Wortlaut (z. B. `home.concerns.items[7].q` beginnt mit „Versenden Sie“).
+
+**Abnahme:** `curl -s localhost:PORT/de/fragen`: 16 `<h3>`, jede Antwort im HTML; `FAQPage` mit 16 Fragen, deren Text wörtlich dem sichtbaren Text entspricht (`seo-check.mjs` vergleicht). Handy: wie M12.
+
+#### M14 · Alt-Texte der Startseite
+
+**Ziel:** Die Produktbilder der Startseite sind für die Bildersuche und für Antwortmaschinen beschrieben.
+
+**Umsetzung:** In `src/components/home/**` nur `alt`-Werte ändern: je Stück das **erste** Vorkommen seines Bildes (Vitrine, Topper-Karten) erhält den Alt-Text, den die Kollektion schon nutzt (`product.imageAltStaged` bzw. `product.imageAlt` mit Name, Untertitel, `index: 1`); Wiederholungen desselben Bildes und Schmuckbilder bleiben `alt=""`. Keine Struktur ändern.
+
+**Risiken:** Screenreader lesen Bild und Linktext nacheinander; deshalb nur ein Vorkommen je Stück. axe danach erneut laufen lassen. Arbeitet gerade ein anderer Strang an der Startseite, zurückstellen.
+
+**Abnahme:** `curl -s localhost:PORT/de`: mindestens zehn `<img>` mit nicht leerem `alt`, kein Alt-Text doppelt.
+
+### Paket D: Betrieb
+
+#### M15 · IndexNow für Bing, Copilot und Partner
+
+**Ziel:** Bing (und damit Copilot und die Suche von ChatGPT, soweit sie Bing nutzt) erfährt sofort von der neuen Domain und von Änderungen. Bing nennt IndexNow ausdrücklich als Weg, in KI-Antworten aktuell zu bleiben. Google nimmt nicht teil; dort zählt die Sitemap.
+
+**Umsetzung:**
+1. Schlüssel erzeugen (`openssl rand -hex 16`), als `public/<schlüssel>.txt` mit dem Schlüssel als Inhalt ablegen. Der Schlüssel ist öffentlich und kein Geheimnis.
+2. `scripts/indexnow.mjs`: liest `https://andreasfashionhair.com/sitemap.xml`, sendet alle Adressen in einem `POST` an `https://api.indexnow.org/indexnow` (`{ host, key, keyLocation, urlList }`, `Content-Type: application/json; charset=utf-8`), gibt den Statuscode aus (200 oder 202 = angenommen). `package.json`: `"indexnow": "node scripts/indexnow.mjs"`.
+3. Nutzung: nach jedem Livegang mit neuen oder geänderten Seiten einmal `npm run indexnow` (Orchestrator, von einem Rechner mit freiem Zugang zu `api.indexnow.org`). Nicht bei jedem Build automatisch (Bing wertet Dauerfeuer als Spam).
+
+**Risiken:** keine für die Seite. Aus dieser Sitzung ist der Zielserver möglicherweise nicht erreichbar; dann meldet das Skript den Fehler, und die Hauptsitzung führt es aus.
+
+**Abnahme:** `curl -s https://andreasfashionhair.com/<schlüssel>.txt` liefert den Schlüssel; Skript endet mit 200 oder 202; in den Bing Webmaster Tools unter „IndexNow“ erscheinen die Adressen (Abschnitt 4.3).
+
+#### M16 · Prüfskript und Tests
+
+**Ziel:** Jede Maßnahme ist lokal in einer Minute nachprüfbar, und spätere Stränge machen nichts unbemerkt kaputt.
+
+**Umsetzung:**
+1. `scripts/seo-check.mjs` (Node, ohne neue Abhängigkeiten; `BASE=http://localhost:PORT npm run seo:check`): liest `BASE/sitemap.xml`, ruft jede Adresse am lokalen Server ab und prüft:
+   - Status 200; genau ein `<title>`, je Sprache einmalig; Beschreibung vorhanden, 70–160 Zeichen (Rechtstexte ausgenommen);
+   - Canonical = eigene Adresse auf der Live-Domain; fünf hreflang-Einträge mit gleichem Pfad und gleichen Parametern; `x-default` → `/en…`;
+   - kein `noindex` auf Adressen der Sitemap; genau eine `<h1>` im rohen HTML;
+   - jeder JSON-LD-Block ist gültiges JSON; je Seitentyp die Pflichtfelder (Start: Unternehmen und `WebSite`; Produkt: `Product` mit `offers.price`, `priceCurrency`, `availability`, `shippingDetails` außer bei „verkauft“, `hasMerchantReturnPolicy`; Ratgeber: `Article` mit `dateModified`; Fragen: `FAQPage`, Text wörtlich im HTML);
+   - Sonderfälle: gefilterte und leere Kategorie → `noindex, follow`, kein Canonical; `/manifest.webmanifest`, `/favicon.ico`, `/robots.txt` (ohne `Host:`), `/llms.txt` (jeder Link 200, keine `.de`-Adresse); `/de/gibtsnicht` → 404.
+   - Ausgabe: eine Zeile je Fehler, Endstand, Exit-Code 1 bei Fehlern.
+2. Unit-Tests: `tests/unit/seo.test.ts` (M4, M6), `tests/unit/jsonld.test.ts` (M7–M9, M12), `tests/unit/llms.test.ts` (M3), `tests/unit/faq.test.ts` (M13), Erweiterung von `redirects.test.ts` (M5) und `catalog.test.ts` (M11).
+3. Übergabe: `docs/STAND.md` oben ein Eintrag „Strang H“; ausführlich nach `$COORD/findings/seo-umsetzung.md` (was umgesetzt wurde, Ausgabe von `seo:check`, offene Punkte für A, B, G und für die Inhaberin).
+
+**Abnahme des Ganzen:** `npm run verify` grün, `npm run check:launch` ohne neue Befunde, `npm run build` grün, `npm run seo:check` ohne Fehler; Ladezeit der drei gemessenen Seiten nicht schlechter als im Anhang A (LCP ≤ 2,7 s Startseite, ≤ 2,2 s Extensions und Produkt).
