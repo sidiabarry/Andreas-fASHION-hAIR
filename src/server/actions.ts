@@ -263,6 +263,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
     privacy: data.get("privacy") === "on",
     product: formValue(data, "product"),
     startedAt: formValue(data, "startedAt"),
+    telegram: data.get("telegram") === "on",
     topic: formValue(data, "topic"),
     website: formValue(data, "website"),
   });
@@ -295,7 +296,8 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
       createdAt: now.toISOString(),
       email: input.email,
       id: newOrderId("AN"),
-      message: input.message,
+      // Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO) ohne neue Datenbankspalte
+      message: input.telegram ? `${input.message}\n\n[Weiterleitung per Telegram: eingewilligt am ${now.toISOString()}]` : input.message,
       name: input.name,
       phone: input.phone,
       product: input.product,
@@ -322,6 +324,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
         `Name: ${input.name}`,
         `E-Mail: ${input.email}`,
         `Telefon/WhatsApp: ${input.phone || "–"}`,
+        `Weiterleitung per Telegram: ${input.telegram ? `eingewilligt am ${now.toISOString()}` : "nicht eingewilligt"}`,
         "",
         input.message,
       ]
@@ -329,17 +332,17 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
         .join("\n"),
       to: owner ?? "",
     };
-    // Telegram erhält nur eine Meldung ohne personenbezogene Daten (Datenschutzerklärung Abschnitt 12).
-    // Erfolgreich, sobald die Anfrage Andréia vollständig erreicht: per E-Mail oder gespeichert in der Datenbank mit Telegram-Hinweis.
+    // Telegram: mit Einwilligung der Kundin die ganze Anfrage, sonst nur eine Meldung ohne personenbezogene Daten
+    // (Datenschutzerklärung Abschnitt 12, „Benachrichtigung der Inhaberin per Telegram").
+    const telegramMessage: [string, string] = input.telegram
+      ? [inquiryMail.subject, `${inquiryMail.text}\n\nAntwort an: ${input.email}`]
+      : telegramNotice(`Neue Anfrage: ${input.topic}${mode.demo ? " (DEMO)" : ""}`, [selection.length ? `${selection.length} Stück aus dem Warenkorb` : ""]);
     const [mailStatus, telegramStatus] = await Promise.all([
       mode.mail && owner ? sendMail(inquiryMail) : Promise.resolve<MailStatus>("nicht_konfiguriert"),
-      sendTelegram(
-        ...telegramNotice(`Neue Anfrage: ${input.topic}${mode.demo ? " (DEMO)" : ""}`, [
-          selection.length ? `${selection.length} Stück aus dem Warenkorb` : "",
-        ]),
-      ),
+      sendTelegram(...telegramMessage),
     ]);
-    const reached = mailStatus === "gesendet" || (stored && telegramStatus === "gesendet");
+    // Zugestellt, wenn Andréia alle Angaben hat: per E-Mail, per Telegram mit Einwilligung, oder gespeichert plus Telegram-Hinweis.
+    const reached = mailStatus === "gesendet" || (telegramStatus === "gesendet" && (input.telegram || stored));
     if (!reached && !mode.demo) return { error: "failed", status: "error" };
   }
   return { demo: mode.demo, status: "ok" };

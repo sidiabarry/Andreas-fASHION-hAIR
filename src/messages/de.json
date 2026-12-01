@@ -595,6 +595,7 @@
     "message": "Ihre Nachricht",
     "healthNote": "Bitte keine Gesundheitsdaten angeben (zum Beispiel Diagnosen oder Behandlungen). Für die Auswahl genügen Haarfarbe, Länge und Wunsch.",
     "privacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen. Meine Angaben werden nur zur Beantwortung meiner Anfrage verwendet.",
+    "telegramConsent": "Optional: Meine Anfrage darf zusätzlich über den Messenger Telegram an Andréia weitergeleitet werden, damit sie schneller antworten kann. Telegram sitzt außerhalb der EU; meine Daten sind dort möglicherweise nicht gleichwertig geschützt (Einzelheiten in der <link>Datenschutzerklärung</link>). Ich kann diese Einwilligung jederzeit widerrufen.",
     "submit": "Anfrage senden",
     "doneKicker": "Anfrage gesendet",
     "doneTitle": "Danke. Sie erhalten eine persönliche Antwort.",

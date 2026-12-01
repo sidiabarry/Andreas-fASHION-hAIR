@@ -86,6 +86,13 @@ export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotic
         {t("errors.privacy")}
       </p>
     ) : null}
+    {/* Freiwillig, nicht vorausgewählt: ganze Anfrage zusätzlich per Telegram (Datenschutzerklärung, Abschnitt Telegram) */}
+    <div className="af-check">
+      <input className="af-ui-check" id="telegram-consent" name="telegram" type="checkbox" />
+      <label htmlFor="telegram-consent">
+        {t.rich("inquiry.telegramConsent", { link: (chunks) => <Link href="/datenschutz#telegram" target="_blank">{chunks}</Link> })}
+      </label>
+    </div>
     <button aria-busy={pending} className="af-cta-band" disabled={pending} type="submit">
       {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
       {pending ? t("common.sending") : t("inquiry.submit")}

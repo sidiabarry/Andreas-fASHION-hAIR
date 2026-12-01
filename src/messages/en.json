@@ -595,6 +595,7 @@
     "message": "Your message",
     "healthNote": "Please do not share any health information (for example diagnoses or treatments). Hair colour, length and your wishes are enough for choosing.",
     "privacy": "I have read the <link>privacy policy</link>. My details will only be used to answer my enquiry.",
+    "telegramConsent": "Optional: my enquiry may also be forwarded to Andréia via the Telegram messenger so that she can reply sooner. Telegram is based outside the EU; my data may not be protected to an equivalent standard there (details in the <link>privacy policy</link>). I can withdraw this consent at any time.",
     "submit": "Send enquiry",
     "doneKicker": "Enquiry sent",
     "doneTitle": "Thank you. You'll receive a personal reply.",

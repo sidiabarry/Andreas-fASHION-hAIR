@@ -595,6 +595,7 @@
     "message": "Sua mensagem",
     "healthNote": "Por favor, não informe dados de saúde (por exemplo, diagnósticos ou tratamentos). Para a escolha, bastam a cor do cabelo, o comprimento e o que você deseja.",
     "privacy": "Li a <link>Política de Privacidade</link>. Meus dados serão usados apenas para responder à minha solicitação.",
+    "telegramConsent": "Opcional: a minha consulta também pode ser encaminhada à Andréia pelo aplicativo de mensagens Telegram, para que ela possa responder mais rápido. O Telegram tem sede fora da UE; lá, os meus dados talvez não tenham uma proteção equivalente (detalhes na <link>Política de Privacidade</link>). Posso revogar este consentimento a qualquer momento.",
     "submit": "Enviar solicitação",
     "doneKicker": "Solicitação enviada",
     "doneTitle": "Obrigado. Você receberá uma resposta pessoal.",

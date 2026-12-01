@@ -595,6 +595,7 @@
     "message": "Su mensaje",
     "healthNote": "Por favor, no indique datos de salud (por ejemplo, diagnósticos o tratamientos). Para elegir bastan el color, el largo y sus deseos.",
     "privacy": "He leído la <link>política de privacidad</link>. Mis datos solo se usarán para responder a mi consulta.",
+    "telegramConsent": "Opcional: mi consulta puede reenviarse además a Andréia a través del servicio de mensajería Telegram, para que pueda responder antes. Telegram tiene su sede fuera de la UE; allí es posible que mis datos no tengan una protección equivalente (detalles en la <link>política de privacidad</link>). Puedo retirar este consentimiento en cualquier momento.",
     "submit": "Enviar consulta",
     "doneKicker": "Consulta enviada",
     "doneTitle": "Gracias. Recibirá una respuesta personal.",

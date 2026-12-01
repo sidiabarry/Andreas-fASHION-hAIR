@@ -103,7 +103,10 @@ export default function Page({ company: c }: { company: Company }) {
         </p>
         <p>
           Formulardaten speichern wir in unserer Datenbank (siehe Abschnitt 12). Für die
-          Benachrichtigung per E-Mail nutzen wir einen E-Mail-Versanddienst (siehe Abschnitt 12).
+          Benachrichtigung per E-Mail nutzen wir einen E-Mail-Versanddienst (siehe Abschnitt 12). Auf
+          Ihren Wunsch leiten wir Ihre Anfrage zusätzlich über Telegram weiter; sonst erhält die
+          Inhaberin dort nur eine Kurzmeldung ohne Ihre Angaben (Abschnitt 12, „Benachrichtigung der
+          Inhaberin per Telegram“).
         </p>
         {c.email.toLowerCase().endsWith("@gmail.com") ? (
           <p>
@@ -126,8 +129,12 @@ export default function Page({ company: c }: { company: Company }) {
               Verantwortung. Einzelheiten finden Sie in der Datenschutzrichtlinie von WhatsApp.
             </p>
             <p>
-              Wir nutzen die Nachrichten nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b
-              bzw. lit. f DSGVO) und löschen Chats nach Erledigung, spätestens nach 12 Monaten.
+              Wir nutzen die Nachrichten nur, um Ihre Anfrage zu beantworten und – wenn Sie über
+              WhatsApp bestellen – Ihre Bestellung abzuwickeln. Für eine Bestellung erfragen wir im
+              Chat die nötigen Angaben (Name, Lieferanschrift, gewünschte Stücke und Zahlungsweg); es
+              gilt dann Abschnitt 9. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Chats
+              löschen wir nach Erledigung, spätestens nach 12 Monaten; für Bestellungen gelten die
+              Aufbewahrungsfristen aus Abschnitt 15.
               Wenn Sie WhatsApp nicht nutzen möchten, erreichen Sie uns jederzeit per E-Mail oder
               Telefon. Bitte senden Sie uns über WhatsApp keine Gesundheitsdaten.
             </p>
@@ -236,18 +243,49 @@ export default function Page({ company: c }: { company: Company }) {
         </ul>
         <h3 id="telegram">Benachrichtigung der Inhaberin per Telegram</h3>
         <p>
-          Damit Bestellungen, Anfragen und Widerrufe schnell bearbeitet werden, erhält die
-          Inhaberin bei jedem Eingang zusätzlich zur E-Mail eine kurze Nachricht über den
-          Messenger-Dienst Telegram (über einen eigenen Telegram-Bot). Diese Nachricht enthält nur
-          die Art des Eingangs, die Bestell- oder Vorgangsnummer, bei Bestellungen die bestellten
-          Stücke und den Gesamtbetrag sowie bei Anfragen das gewählte Thema. Ihren Namen, Ihre
-          Anschrift, E-Mail-Adresse und Telefonnummer sowie Ihre Nachricht übermitteln wir nicht an
-          Telegram; diese Angaben erhält die Inhaberin ausschließlich per E-Mail und in unserer
-          Datenbank. Telegram kann die Nachricht daher keiner Person zuordnen. Telegram ist kein
-          Auftragsverarbeiter für uns; Anbieter des Dienstes ist Telegram (Datenschutzerklärung:{" "}
-          <a href="https://telegram.org/privacy">telegram.org/privacy</a>). Rechtsgrundlage ist Art. 6
-          Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der zügigen Bearbeitung Ihres
-          Anliegens.
+          Die Inhaberin bearbeitet Anfragen auch über den Messenger Telegram. Dafür nutzen wir einen
+          eigenen Telegram-Bot, der Nachrichten an ihr Telegram-Konto schickt. Telegram ist kein
+          Auftragsverarbeiter für uns; einen Vertrag zur Auftragsverarbeitung bietet Telegram nicht an.
+        </p>
+        <p>
+          <strong>Ohne Ihre Einwilligung</strong> – bei Bestellungen, Widerrufen und Anfragen, bei
+          denen Sie das Häkchen zu Telegram nicht setzen – erhält die Inhaberin über Telegram nur eine
+          Kurzmeldung: die Art des Eingangs, die Bestell- oder Vorgangsnummer, bei Bestellungen die
+          bestellten Stücke und den Gesamtbetrag, bei Anfragen das gewählte Thema. Ihren Namen, Ihre
+          Anschrift, E-Mail-Adresse und Telefonnummer sowie Ihre Nachricht senden wir dann nicht an
+          Telegram; Telegram kann die Kurzmeldung keiner Person zuordnen. Rechtsgrundlage ist Art. 6
+          Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der zügigen Bearbeitung.
+        </p>
+        <p>
+          <strong>Mit Ihrer Einwilligung</strong> – Häkchen im Anfrageformular – leiten wir Ihre ganze
+          Anfrage zusätzlich zur E-Mail über Telegram an die Inhaberin weiter: Name, E-Mail-Adresse,
+          gegebenenfalls Telefonnummer, Thema, Ihre Angaben im Formular und Ihre Nachricht.
+          Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), für die Übermittlung an
+          Telegram außerhalb der EU Ihre ausdrückliche Einwilligung nach Art. 49 Abs. 1 lit. a DSGVO.
+          Die Einwilligung ist freiwillig; ohne sie bearbeiten wir Ihre Anfrage genauso, per E-Mail.
+        </p>
+        <p>
+          Empfänger ist Telegram Messenger Inc. mit Sitz außerhalb des Europäischen
+          Wirtschaftsraums. Vertreter in der EU nach Art. 27 DSGVO ist die European Data Protection
+          Office (EDPO), Avenue Huart Hamoir 71, 1030 Brüssel, Belgien. Nach eigenen Angaben speichert
+          Telegram die Daten von Nutzern, die sich im Europäischen Wirtschaftsraum registriert haben,
+          in Rechenzentren in den Niederlanden und gibt Daten an Konzerngesellschaften auf den
+          Britischen Jungferninseln und in Dubai (Vereinigte Arabische Emirate) weiter. Für seine
+          eigene Verarbeitung ist Telegram selbst verantwortlich (Datenschutzerklärung:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Risiken: Für die Britischen Jungferninseln und die Vereinigten Arabischen Emirate gibt es
+          keinen Angemessenheitsbeschluss der EU-Kommission, und zwischen uns und Telegram bestehen
+          keine Standardvertragsklauseln oder anderen Garantien nach Art. 46 DSGVO. Ihre Daten sind
+          dort möglicherweise nicht gleichwertig geschützt, Behörden könnten auf sie zugreifen, und
+          Ihre Rechte lassen sich dort unter Umständen schwerer durchsetzen. Nachrichten eines Bots
+          sind bei Telegram keine Ende-zu-Ende-verschlüsselten geheimen Chats.
+        </p>
+        <p>
+          Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, zum Beispiel
+          per E-Mail an {c.email}. Die Inhaberin löscht die Telegram-Nachricht, sobald Ihre Anfrage
+          erledigt ist oder Sie widerrufen, spätestens nach 12 Monaten.
         </p>
       </section>
 
@@ -261,7 +299,7 @@ export default function Page({ company: c }: { company: Company }) {
           Empfänger haben wir Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO)
           vereinbart. Eine Kopie können Sie bei uns anfordern. Welche Grundlage im Einzelfall gilt,
           steht in der Liste in Abschnitt 12.
-          Für Telegram findet nach unserer Einschätzung keine Übermittlung Ihrer personenbezogenen Daten in ein Drittland statt, weil die Nachricht keine Angaben enthält, die Telegram Ihnen zuordnen kann (siehe Abschnitt 12).
+          Für die Kurzmeldungen an Telegram findet nach unserer Einschätzung keine Übermittlung Ihrer personenbezogenen Daten in ein Drittland statt, weil sie keine Angaben enthalten, die Telegram Ihnen zuordnen kann. Die vollständige Weiterleitung einer Anfrage über Telegram stützt sich auf Ihre ausdrückliche Einwilligung (Art. 49 Abs. 1 lit. a DSGVO; Einzelheiten und Risiken in Abschnitt 12).
         </p>
       </section>
 
