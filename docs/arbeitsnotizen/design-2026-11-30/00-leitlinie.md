@@ -74,6 +74,7 @@ Gedrehte, überlappende oder gefächerte Bilder; Balkendiagramme; Kasten im Kast
 | E Bedarf | `src/components/home/HairZoneCompass.tsx`, `src/components/home/scenes/TopperChapter.tsx`, `src/components/home/home.css` (neuer Abschnitt am Ende), Block „Kopf-Kompass“ in `globals.css` (nur `.af-compass*` löschen), `src/app/[locale]/page.tsx` (nur `NEAR`, `detail`, `shots`, `needs` und Aufruf `TopperChapter`), neu `scripts/illustrationen/bedarf.mjs`, `public/assets/illustrations/bedarf-*.svg` | `home.need.*` |
 
 | F Goldfeld (nach B) | fünf neue Dateien in `src/components/fx/` (`GoldSeamMount.tsx`, `GoldSeam.tsx`, `seamEngine.ts`, `seamShapes.ts`, `gold-seam.css`), in `src/app/[locale]/extensions/page.tsx` nur Einhängen und `data-gf…`-Attribute | keine |
+| G Kollektion | Rumpf von `CollectionPage` in `src/app/[locale]/kollektion/page.tsx` (nicht `generateMetadata`, nicht `JsonLd`), `src/components/catalog/**` (neu: `FilterBar.tsx`, `FilterEnhance.tsx`, `collection.css`), `src/components/product/SortSelect.tsx` | `collection.*` (nur neue Schlüssel) |
 
 Niemand ändert `shop.css`, übrige Teile von `globals.css`, `Header.tsx`, `src/data/catalog.ts`, bestehende Dateien in `src/components/fx/`. Texte: neue Schlüssel in de, en, es, pt (pt-BR, „você“) am Ende des eigenen Namensraums anhängen, Datei nicht umsortieren.
 
@@ -85,3 +86,4 @@ Niemand ändert `shop.css`, übrige Teile von `globals.css`, `Header.tsx`, `src/
 4. **„Kommen Sie näher.“ (E und D):** E schreibt die vier heutigen Bildpfade fest in `NEAR` (`423-3.webp`, `425-v2-5.webp`, `427-3.webp`, `428-v2-7.webp`). D löscht oder überschreibt diese vier Dateien nicht.
 5. **Reihenfolge beim Zusammenführen:** C, E, D, B, A. Nach jedem Schritt `npm run verify`. Strang F beginnt erst, wenn B zusammengeführt ist (beide ändern `extensions/page.tsx`).
 6. **Goldfeld (F):** eigene WebGL-Leinwand hinter dem Inhalt der Extensions-Seite. Es ist die einzige Ausnahme von „Bewegung nur über CSS `transform` und `opacity`“ und hält dieselben Rücksichten ein (reduzierte Bewegung, Pause-Schalter). B lässt das rechte Drittel des Kapitelkopfs (Spalten 9–12, außer dem Link unten) frei.
+7. **Kollektion (G) und SEO (H):** H gehören `src/lib/seo.ts`, `src/lib/jsonld.ts`, `sitemap.ts`, `robots.ts` und alle `generateMetadata`. G lässt die Adress-Parameter der Kollektion (`kategorie`, `methode`, `farbe`, `laenge`, `sortierung`) und ihre Werte unverändert.
