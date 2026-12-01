@@ -93,7 +93,7 @@ export default function Page({ company: c }: { company: Company }) {
           lugar a un contrato, a más tardar 12 meses después del último contacto. Si se celebra un
           contrato, se aplican los plazos del apartado 15.
         </p>
-        <p>Guardamos los datos de los formularios en nuestra base de datos y utilizamos un servicio de envío de correo para las notificaciones (véase el apartado 12).</p>
+        <p>Guardamos los datos de los formularios en nuestra base de datos y utilizamos un servicio de envío de correo para las notificaciones (véase el apartado 12). Si lo desea, reenviamos además su consulta por Telegram; en caso contrario, la titular solo recibe allí un aviso breve sin sus datos (apartado 12, «Aviso a la titular por Telegram»).</p>
         {gmail ? (
           <p>Nuestro buzón de correo lo presta {GOOGLE_IRELAND} (Gmail). Los correos que nos envía y nuestras respuestas se almacenan en servidores de Google; pueden transferirse datos a EE. UU. (véase el apartado 13).</p>
         ) : null}
@@ -111,9 +111,12 @@ export default function Page({ company: c }: { company: Company }) {
               más detalles en la política de privacidad de WhatsApp.
             </p>
             <p>
-              Utilizamos los mensajes únicamente para responder a su consulta (artículo 6, apartado
-              1, letras b) o f), del RGPD) y borramos los chats una vez resueltos, a más tardar a los
-              12 meses. Siempre puede contactarnos por correo electrónico o por teléfono. No nos
+              Utilizamos los mensajes únicamente para responder a su consulta y – si hace un pedido
+              por WhatsApp – para tramitar su pedido. Para un pedido le pedimos en el chat los datos
+              necesarios (nombre, dirección de entrega, las piezas deseadas y la forma de pago); se
+              aplica entonces el apartado 9. La base jurídica es el artículo 6, apartado 1, letras b)
+              o f), del RGPD. Borramos los chats una vez resueltos, a más tardar a los 12 meses; para
+              los pedidos se aplican los plazos de conservación del apartado 15. Siempre puede contactarnos por correo electrónico o por teléfono. No nos
               envíe datos de salud por WhatsApp.
             </p>
           </>
@@ -205,6 +208,54 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Aviso a la titular por Telegram</h3>
+        <p>
+          La titular también tramita consultas a través del servicio de mensajería Telegram. Para
+          ello utilizamos un bot de Telegram propio que envía mensajes a su cuenta de Telegram.
+          Telegram no actúa como encargado del tratamiento por cuenta nuestra; Telegram no ofrece un
+          contrato de encargo del tratamiento.
+        </p>
+        <p>
+          <strong>Sin su consentimiento</strong> – en pedidos, desistimientos y consultas en las que
+          no marque la casilla de Telegram – la titular solo recibe por Telegram un aviso breve: el
+          tipo de entrada, el número de pedido o de referencia, en los pedidos las piezas pedidas y el
+          importe total y, en las consultas, el tema elegido. En ese caso no enviamos a Telegram su
+          nombre, su dirección, su correo electrónico, su teléfono ni su mensaje; Telegram no puede
+          atribuir el aviso a ninguna persona. La base jurídica es el artículo 6, apartado 1, letra
+          f), del RGPD; nuestro interés legítimo consiste en tramitar las entradas con rapidez.
+        </p>
+        <p>
+          <strong>Con su consentimiento</strong> – la casilla del formulario de consulta – reenviamos
+          a la titular, además del correo electrónico, su consulta completa a través de Telegram:
+          nombre, correo electrónico, teléfono si lo indica, tema, los datos del formulario y su
+          mensaje. La base jurídica es su consentimiento (artículo 6, apartado 1, letra a), del RGPD)
+          y, para la transferencia a Telegram fuera de la UE, su consentimiento explícito conforme al
+          artículo 49, apartado 1, letra a), del RGPD. El consentimiento es voluntario; sin él
+          tramitamos su consulta exactamente igual, por correo electrónico.
+        </p>
+        <p>
+          El destinatario es Telegram Messenger Inc., con sede fuera del Espacio Económico Europeo.
+          Su representante en la UE conforme al artículo 27 del RGPD es European Data Protection
+          Office (EDPO), Avenue Huart Hamoir 71, 1030 Bruselas, Bélgica. Según Telegram, los datos de
+          los usuarios que se registraron en el Espacio Económico Europeo se almacenan en centros de
+          datos en los Países Bajos, y se comparten datos con sociedades del grupo en las Islas
+          Vírgenes Británicas y en Dubái (Emiratos Árabes Unidos). Telegram es responsable de su
+          propio tratamiento (política de privacidad:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Riesgos: no existe una decisión de adecuación de la Comisión Europea para las Islas
+          Vírgenes Británicas ni para los Emiratos Árabes Unidos, y entre nosotros y Telegram no hay
+          cláusulas contractuales tipo ni otras garantías conforme al artículo 46 del RGPD. Por ello,
+          es posible que sus datos no tengan allí una protección equivalente, que las autoridades
+          puedan acceder a ellos y que resulte más difícil hacer valer sus derechos. Los mensajes de
+          un bot no son chats secretos cifrados de extremo a extremo en Telegram.
+        </p>
+        <p>
+          Puede retirar su consentimiento en cualquier momento con efecto para el futuro, por
+          ejemplo por correo electrónico a {c.email}. La titular borra el mensaje de Telegram en
+          cuanto su consulta está resuelta o retira su consentimiento, a más tardar a los 12 meses.
+        </p>
       </section>
 
       <section>
@@ -217,6 +268,7 @@ export default function Page({ company: c }: { company: Company }) {
           acordado las cláusulas contractuales tipo de la Comisión Europea (artículo 46, apartado 2,
           letra c), del RGPD). Puede solicitarnos una copia. La base aplicable figura en la lista del
           apartado 12.
+          En nuestra valoración, los avisos breves a Telegram no transfieren sus datos personales a un tercer país, porque no contienen datos que Telegram pueda atribuirle. El reenvío de una consulta completa por Telegram se basa en su consentimiento explícito (artículo 49, apartado 1, letra a), del RGPD; detalles y riesgos en el apartado 12).
         </p>
       </section>
 
@@ -282,7 +334,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="sonstiges">19. Seguridad, decisiones automatizadas, cambios</h2>
         <p>La conexión con nuestro sitio está cifrada mediante TLS (se reconoce por «https://»). No adoptamos decisiones automatizadas ni elaboramos perfiles en el sentido del artículo 22 del RGPD. Actualizamos esta política cuando cambian nuestro sitio o la legislación.</p>
         <p>
-          Última actualización: {c.effectiveDate ?? <Missing field="effectiveDate" label="fecha de entrada en vigor" />}
+          Última actualización: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="fecha de entrada en vigor" />}
         </p>
       </section>
     </>

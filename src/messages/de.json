@@ -595,6 +595,7 @@
     "message": "Ihre Nachricht",
     "healthNote": "Bitte keine Gesundheitsdaten angeben (zum Beispiel Diagnosen oder Behandlungen). Für die Auswahl genügen Haarfarbe, Länge und Wunsch.",
     "privacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen. Meine Angaben werden nur zur Beantwortung meiner Anfrage verwendet.",
+    "telegramConsent": "Optional: Meine Anfrage darf zusätzlich über den Messenger Telegram an Andréia weitergeleitet werden, damit sie schneller antworten kann. Telegram sitzt außerhalb der EU; meine Daten sind dort möglicherweise nicht gleichwertig geschützt (Einzelheiten in der <link>Datenschutzerklärung</link>). Ich kann diese Einwilligung jederzeit widerrufen.",
     "submit": "Anfrage senden",
     "doneKicker": "Anfrage gesendet",
     "doneTitle": "Danke. Sie erhalten eine persönliche Antwort.",
@@ -1288,7 +1289,15 @@
       "legendExt": "Extension",
       "legendFix": "Befestigung",
       "detailCaption": "Nahaufnahme",
-      "pairRegion": "{name}: Tafel und Nahaufnahme, zum Wischen"
+      "pairRegion": "{name}: Stück, Tafel und Nahaufnahme, zum Wischen",
+      "pieceCaption": "Das Stück",
+      "plateCaption": "Die Tafel",
+      "toOverview": "Zur Übersicht",
+      "next": "Weiter: {name}",
+      "moreInfo": "Vorteile und Hinweise",
+      "colorRegion": "Farbbeispiele aus dem Atelier, zum Wischen",
+      "compareRegion": "Vergleichstabelle, zum Wischen",
+      "motionPause": "Filme und Bewegung pausieren"
     },
     "methods": {
       "clip": {
@@ -1433,7 +1442,7 @@
       "heat": "Wärme",
       "glue": "Kleber",
       "daily": "Abends abnehmen",
-      "reuse": "Beim Nachsetzen wiederverwendbar",
+      "reuse": "Beim Nachsetzen erneut verwendbar",
       "best": "Ideal für",
       "yes": "Ja",
       "no": "Nein",
@@ -1455,7 +1464,8 @@
     },
     "shop": {
       "title": "Sofort *bestellbar*",
-      "lead": "Diese Packungen liegen im Atelier bereit. Farbton und Menge werden persönlich bestätigt, bevor Sie bezahlen."
+      "lead": "Diese Packungen liegen im Atelier bereit. Farbton und Menge werden persönlich bestätigt, bevor Sie bezahlen.",
+      "more": "Weitere Packungen bei ihrer Technik"
     },
     "faq": {
       "title": "Fragen, die fast jede Kundin stellt",

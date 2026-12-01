@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { JsonLd } from "@/components/JsonLd";
+import { FilmSwitch } from "@/components/extensions/FilmSwitch";
 import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagram";
+import { SwipeRegion } from "@/components/extensions/SwipeRegion";
 import { TechniqueFinder, type FinderMethod } from "@/components/extensions/TechniqueFinder";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
 import { CustomStrip } from "@/components/product/CustomStrip";
@@ -17,7 +19,7 @@ import type { Product } from "@/data/catalog";
 import { METHOD_FACTS, methodShowcases } from "@/data/methods";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import type { MethodId } from "@/lib/collection";
+import { methodOf, type MethodId } from "@/lib/collection";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
 import { pageMetadata } from "@/lib/seo";
@@ -47,6 +49,12 @@ const PROOF_ICONS = [
   <path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14 7.5h.01M16.5 11h.01" key="palette" />,
 ];
 
+/** Goldziffern der Techniken (Reihenfolge wie METHOD_IDS) und der Farb-Schritte */
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
+
+/** Farbe: drei Vollaufnahmen lieferbarer Packungen (Goldblond-Ombré, Kupferbraun lockig, Naturdunkelbraun) */
+const COLOR_PICKS = [425, 431, 424];
+
 export default async function ExtensionsPage({ params }: PageProps<"/[locale]/extensions">) {
   const { locale: raw } = await params;
   const locale = raw as Locale;
@@ -57,6 +65,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const packs = byCategory("extensions").filter(available);
   const showcases = methodShowcases(available);
   const inShop = showcases.filter((s) => s.products.length > 0).map((s) => s.id);
+  const loosePacks = packs.filter((p) => !methodOf(p));
   const minPrice = packs.length ? Math.min(...packs.map((p) => p.priceCents)) : null;
   const whatsapp = company.social.whatsapp;
   const m = (id: MethodId, key: string) => t(`ext.methods.${id}.${key}`);
@@ -80,6 +89,17 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
     onRequest: s.onRequest,
     tagline: m(s.id, "tagline"),
   }));
+
+  // Farbe: feste Wunschauswahl; fehlt ein Stück, rückt die nächste lieferbare Packung mit einem anderen Farbton nach
+  const preferred = COLOR_PICKS.map((id) => packs.find((p) => p.id === id) ?? null);
+  const usedColors = new Set(preferred.flatMap((p) => (p ? [p.color] : [])));
+  const colorPicks: Product[] = [];
+  for (const pick of preferred) {
+    const next = pick ?? packs.find((p) => !preferred.includes(p) && !colorPicks.includes(p) && !usedColors.has(p.color));
+    if (!next) continue;
+    colorPicks.push(next);
+    usedColors.add(next.color);
+  }
 
   const faq = t.raw("ext.faq.items") as { q: string; a: string }[];
   const yes = t("ext.compare.yes");
@@ -177,49 +197,68 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
         </div>
       </section>
 
-      {/* 2 · Navigator */}
-      <section aria-labelledby="xe-nav-title" className="xe-section xe-navsec">
+      {/* 2 · Übersicht „Sieben Techniken“: Zeile unter Zeiger oder Fokus zeigt ihre Tafel (reines CSS, :has()) */}
+      <section aria-labelledby="xt-index-title" className="xt-sec xt-index" id="techniken">
         <div className="af-wrap">
-          <header className="xe-head">
-            <p className="af-mono xe-kicker">{t("ext.nav.label")}</p>
-            <h2 className="xe-h2" id="xe-nav-title">
-              {emph(t("ext.nav.title"))}
-            </h2>
-            <p className="af-lead">{t("ext.nav.lead")}</p>
+          <header className="xt-head">
+            <div>
+              <p className="xt-eyebrow">{t("ext.nav.label")}</p>
+              <h2 className="xt-title" id="xt-index-title">
+                {emph(t("ext.nav.title"))}
+              </h2>
+            </div>
+            <p className="xt-lead">{t("ext.nav.lead")}</p>
           </header>
-        </div>
-
-      </section>
-
-      <div className="xe-scope">
-          <nav aria-label={t("ext.nav.label")} className="xe-nav">
-            <ol className="af-wrap xe-nav__list">
+          <div className="xt-grid xt-index__body">
+            <div aria-hidden="true" className="xt-index__stage">
+              <figure className="xe-plate xt-index__plate">
+                <div className="xt-index__shots">
+                  {showcases.map((s, i) => (
+                    <div className="xt-index__shot" key={s.id}>
+                      <MethodDiagram id={s.id} loading={i === 0 ? "eager" : "lazy"} title="" />
+                    </div>
+                  ))}
+                </div>
+                <figcaption>{legend}</figcaption>
+                <p className="xt-micro xt-index__count">
+                  {showcases.map((s, i) => (
+                    <span key={s.id}>{t("ext.labels.count", { n: i + 1 })}</span>
+                  ))}
+                </p>
+              </figure>
+            </div>
+            <ol className="xt-index__list">
               {showcases.map((s, i) => (
                 <li key={s.id}>
-                  <a className="xe-nav__item" href={`#technik-${s.id}`}>
-                    <span aria-hidden="true" className="xe-nav__img" data-diagram={s.image ? undefined : ""}>
-                      {s.image ? <Image alt="" height={120} sizes="56px" src={s.image} width={90} /> : <MethodDiagram id={s.id} title="" variant="detail" />}
+                  <a className="xt-index__row" href={`#technik-${s.id}`}>
+                    <span aria-hidden="true" className="xt-index__medal">
+                      <MethodDiagram id={s.id} title="" variant="detail" />
                     </span>
-                    <span className="xe-nav__txt">
-                      <i>{String(i + 1).padStart(2, "0")}</i>
-                      {m(s.id, "name")}
-                      {s.onRequest ? <small className="xe-nav__req">{t("ext.labels.onRequestBadge")}</small> : null}
+                    <span aria-hidden="true" className="xt-num xt-index__num">
+                      {ROMAN[i]}
                     </span>
+                    <span className="xt-index__txt">
+                      <span className="xt-row">{m(s.id, "name")}</span>
+                      <span className="xt-index__tag">{m(s.id, "tagline")}</span>
+                    </span>
+                    {s.onRequest ? <span className="xt-pill">{t("ext.labels.onRequestBadge")}</span> : <Arrow />}
                   </a>
                 </li>
               ))}
             </ol>
-          </nav>
+          </div>
+        </div>
+      </section>
 
       {/* 3 · Finder */}
-      <section aria-labelledby="xe-finder-title" className="xe-section xe-findersec" id="finder">
-        <div className="af-wrap xe-finder">
-          <header className="xe-head xe-head--left">
-            <p className="af-mono xe-kicker">{t("ext.finder.kicker")}</p>
-            <h2 className="xe-h2" id="xe-finder-title">
+      <section aria-labelledby="xe-finder-title" className="xt-sec xt-findersec" id="finder">
+        <div className="af-wrap xt-grid xt-finder">
+          <header className="xt-finder__head">
+            <p className="xt-eyebrow">{t("ext.finder.kicker")}</p>
+            <h2 className="xt-title" id="xe-finder-title">
               {emph(t("ext.finder.title"))}
             </h2>
-            <p className="af-lead">{t("ext.finder.lead")}</p>
+            <p className="xt-lead">{t("ext.finder.lead")}</p>
           </header>
           <TechniqueFinder
             confirmExternal={Boolean(whatsapp)}
@@ -265,104 +304,163 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
         </div>
       </section>
 
-      {/* 4 · Techniken im Detail */}
-      <div className="xe-chapters">
+      {/* 4 · Sieben Kapitel, alle gleich aufgebaut: Kopf, Dreierbild (Stück, Tafel, Nahaufnahme), Textband, Packungen */}
+      <div className="xt-chapters">
         {showcases.map((s, i) => {
           const name = m(s.id, "name");
-          const products = s.products;
+          const next = showcases[i + 1];
+          const diagramTitle = t("ext.labels.diagram", { name });
+          const requestHref = { pathname: "/anfrage" as const, query: { produkt: name, thema: "extensions" } };
+          const plate = (
+            <div className="xe-plate xt-plate">
+              <MethodDiagram id={s.id} title={diagramTitle} />
+              {legend}
+            </div>
+          );
           return (
-            <section aria-labelledby={`technik-${s.id}-title`} className="xe-ch" data-flip={i % 2 ? "" : undefined} id={`technik-${s.id}`} key={s.id}>
-              <div className="af-wrap xe-ch__grid">
-                <div className="xe-ch__media">
-                  <figure className="xe-ch__main" data-diagram={s.image ? undefined : ""}>
-                    {s.image ? <Image alt={name} fill sizes="(max-width: 900px) 92vw, 46vw" src={s.image} /> : <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />}
-                    {s.film ? <AmbientVideo className="xe-ch__film" desktop={s.film.src} mobile={s.film.src} /> : null}
-                    {s.onRequest ? <figcaption className="xe-ch__symbol xe-ch__symbol--req">{t("ext.labels.onRequestBadge")}</figcaption> : null}
-                    {s.film ? <figcaption className="xe-ch__symbol">{t("ext.labels.film")}</figcaption> : null}
-                  </figure>
-                  {s.image ? (
-                    // Am Handy wischbar: als benannter Bereich mit der Tastatur erreichbar (WCAG 2.1.1)
-                    <div aria-label={s.detail ? t("ext.labels.pairRegion", { name }) : undefined} className="xe-ch__pair" role={s.detail ? "region" : undefined} tabIndex={s.detail ? 0 : undefined}>
-                      <figure className="xe-plate">
-                        <MethodDiagram id={s.id} title={t("ext.labels.diagram", { name })} />
-                        <figcaption>{legend}</figcaption>
-                      </figure>
-                      {s.detail ? (
-                        <figure className="xe-ch__detail">
-                          <span>
-                            <Image alt="" fill sizes="(max-width: 640px) 80vw, 280px" src={s.detail} />
-                          </span>
-                          <figcaption>{t("ext.labels.detailCaption")}</figcaption>
-                        </figure>
-                      ) : null}
-                    </div>
-                  ) : (
-                    <div className="xe-plate__legend">{legend}</div>
-                  )}
-                </div>
-
-                <div className="xe-ch__copy">
-                  <p className="xe-ch__count">
-                    {t("ext.labels.count", { n: i + 1 })}
-                    {s.onRequest ? <span className="xe-badge">{t("ext.labels.onRequestBadge")}</span> : null}
-                  </p>
-                  <h2 className="xe-ch__name" id={`technik-${s.id}-title`}>
-                    {name}
-                  </h2>
-                  <p className="xe-ch__tag">{m(s.id, "tagline")}</p>
-                  <div className="xe-ch__how">
-                    <h3 className="af-mono">{t("ext.labels.how")}</h3>
-                    <p>{m(s.id, "how")}</p>
+            <section aria-labelledby={`technik-${s.id}-title`} className="xt-ch" data-request={s.onRequest || undefined} id={`technik-${s.id}`} key={s.id}>
+              <div className="af-wrap xt-ch__in">
+                <header className="xt-ch__head">
+                  <div className="xt-ch__titles">
+                    <p className="xt-ch__meta">
+                      <span aria-hidden="true" className="xt-num xt-ch__num">
+                        {ROMAN[i]}
+                      </span>
+                      <span aria-hidden="true" className="xt-ch__rule" />
+                      <span className="xt-micro">{t("ext.labels.count", { n: i + 1 })}</span>
+                      {s.onRequest ? <span className="xt-pill">{t("ext.labels.onRequestBadge")}</span> : null}
+                    </p>
+                    <h2 className="xt-title xt-ch__name" id={`technik-${s.id}-title`}>
+                      {name}
+                    </h2>
+                    <p className="xt-tag">{m(s.id, "tagline")}</p>
                   </div>
-                  <dl className="xe-ch__facts">
-                    {(["who", "fix", "wear", "heatGlue", "best"] as const).map((key) => (
-                      <div key={key}>
-                        <dt>{t(`ext.labels.${key}`)}</dt>
-                        <dd>{m(s.id, key)}</dd>
+                  <div className="xt-ch__aside">
+                    {s.products.length ? (
+                      <a className="xt-link" href={`#technik-${s.id}-packungen`}>
+                        {t("ext.finder.toPacks")} <Arrow />
+                      </a>
+                    ) : (
+                      <Link className="xt-link" href={requestHref}>
+                        {t("ext.labels.requestCta")} <Arrow />
+                      </Link>
+                    )}
+                  </div>
+                </header>
+
+                {s.image ? (
+                  <SwipeRegion className="xt-trip" label={t("ext.labels.pairRegion", { name })}>
+                    <figure className="xt-frame">
+                      <div className="xt-frame__box xt-frame__box--photo" data-film={s.film ? "" : undefined}>
+                        {s.film ? (
+                          <>
+                            <Image alt="" fill sizes="(max-width: 760px) 78vw, (max-width: 1080px) 32vw, 400px" src={s.film.poster} />
+                            <AmbientVideo desktop={s.film.src} mobile={s.film.src} />
+                            <span className="xt-micro xt-frame__badge">{t("ext.labels.film")}</span>
+                            <FilmSwitch label={t("ext.labels.motionPause")} />
+                          </>
+                        ) : (
+                          <Image alt={name} fill sizes="(max-width: 760px) 78vw, (max-width: 1080px) 32vw, 400px" src={s.image} />
+                        )}
                       </div>
-                    ))}
-                  </dl>
-                  <div className="xe-ch__lists">
-                    <div>
-                      <h3 className="af-mono">{t("ext.labels.pros")}</h3>
-                      <ul className="xe-ticks">
-                        {list(s.id, "pros").map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
+                      <figcaption className="xt-micro">{s.film ? t("ext.hero.filmKicker") : t("ext.labels.pieceCaption")}</figcaption>
+                    </figure>
+                    <figure className="xt-frame">
+                      <div className="xt-frame__box xt-frame__box--plate">{plate}</div>
+                      <figcaption className="xt-micro">{t("ext.labels.plateCaption")}</figcaption>
+                    </figure>
+                    {s.detail ? (
+                      <figure className="xt-frame">
+                        <div className="xt-frame__box xt-frame__box--photo">
+                          <Image alt="" fill sizes="(max-width: 760px) 78vw, (max-width: 1080px) 32vw, 400px" src={s.detail} />
+                        </div>
+                        <figcaption className="xt-micro">{t("ext.labels.detailCaption")}</figcaption>
+                      </figure>
+                    ) : null}
+                  </SwipeRegion>
+                ) : (
+                  <figure className="xt-ch__plate">{plate}</figure>
+                )}
+
+                <div className="xt-ch__body">
+                  <div className="xt-band">
+                    <div className="xt-band__how">
+                      <h3 className="xt-micro">{t("ext.labels.how")}</h3>
+                      <p className="xt-text xt-text--ink">{m(s.id, "how")}</p>
                     </div>
-                    <div>
-                      <h3 className="af-mono">{t("ext.labels.consider")}</h3>
-                      <ul className="xe-notes">
-                        {list(s.id, "consider").map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
+                    <dl className="xt-facts">
+                      {(["who", "fix", "wear", "heatGlue", "best"] as const).map((key) => (
+                        <div key={key}>
+                          <dt className="xt-micro">{t(`ext.labels.${key}`)}</dt>
+                          <dd>{m(s.id, key)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {/* Am Handy zugeklappt; ab 761 px offen und ohne Schalter (siehe extensions.css, ::details-content) */}
+                    <details className="xt-more">
+                      <summary>
+                        <span>{t("ext.labels.moreInfo")}</span>
+                        <i aria-hidden="true" />
+                      </summary>
+                      <div className="xt-more__lists">
+                        <div>
+                          <h3 className="xt-micro">{t("ext.labels.pros")}</h3>
+                          <ul className="xt-ticks">
+                            {list(s.id, "pros").map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h3 className="xt-micro">{t("ext.labels.consider")}</h3>
+                          <ul className="xt-notes">
+                            {list(s.id, "consider").map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
                   </div>
 
-                  {products.length ? (
-                    <div className="xe-ch__shop">
-                      <h3 className="af-mono">{t("ext.labels.inShop")}</h3>
-                      <ul className="xe-minis">
-                        {products.map((p) => (
+                  {s.products.length ? (
+                    <div className="xt-packs" id={`technik-${s.id}-packungen`}>
+                      <h3 className="xt-micro">{t("ext.labels.inShop")}</h3>
+                      <ul className="xt-packs__list">
+                        {s.products.map((p) => (
                           <li key={p.slug}>
-                            <MiniCard locale={locale} product={p} />
+                            <PackRow locale={locale} product={p} />
                           </li>
                         ))}
                       </ul>
-                      <Link className="af-cta-line" href={{ pathname: "/anfrage", query: { produkt: `${name}, ${t("ext.labels.otherColors")}`, thema: "extensions" } }}>
-                        {t("ext.labels.otherColors")} <Arrow />
-                      </Link>
                     </div>
                   ) : (
-                    <div className="xe-ch__shop xe-ch__shop--request">
-                      <p>{t("ext.labels.onRequest")}</p>
-                      <Link className="af-cta-gold af-glass af-glass--gold" href={{ pathname: "/anfrage", query: { produkt: name, thema: "extensions" } }}>
+                    <div className="xt-packs xt-packs--request">
+                      <p className="xt-text">{t("ext.labels.onRequest")}</p>
+                      <Link className="af-cta-gold af-glass af-glass--gold" href={requestHref}>
                         {t("ext.labels.requestCta")} <Arrow />
                       </Link>
                     </div>
                   )}
+                </div>
+
+                {/* Eine Zeile zum Schluss: andere Farben (links), Übersicht und nächste Technik (rechts) */}
+                <div className="xt-ch__end">
+                  {s.products.length ? (
+                    <Link className="xt-link" href={{ pathname: "/anfrage", query: { produkt: `${name}, ${t("ext.labels.otherColors")}`, thema: "extensions" } }}>
+                      {t("ext.labels.otherColors")} <Arrow />
+                    </Link>
+                  ) : null}
+                  <div className="xt-ch__nav">
+                    <a className="xt-link" href="#techniken">
+                      {t("ext.labels.toOverview")}
+                    </a>
+                    {next ? (
+                      <a className="xt-link" href={`#technik-${next.id}`}>
+                        {t("ext.labels.next", { name: m(next.id, "name") })} <Arrow />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </section>
@@ -370,65 +468,68 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
         })}
       </div>
 
-      {/* 5 · Vergleich */}
-      <section aria-labelledby="xe-compare-title" className="xe-section">
+      {/* 5 · Vergleich: Tabelle auf einer Tafel, nur Haarlinien */}
+      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare">
         <div className="af-wrap">
-          <header className="xe-head">
-            <p className="af-mono xe-kicker">{t("ext.compare.kicker")}</p>
-            <h2 className="xe-h2" id="xe-compare-title">
+          <header className="xt-head xt-head--stack">
+            <p className="xt-eyebrow">{t("ext.compare.kicker")}</p>
+            <h2 className="xt-title" id="xe-compare-title">
               {emph(t("ext.compare.title"))}
             </h2>
-            <p className="af-lead">{t("ext.compare.lead")}</p>
+            <p className="xt-lead">{t("ext.compare.lead")}</p>
           </header>
-          <div aria-labelledby="xe-compare-title" className="xe-table" role="region" tabIndex={0}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <span className="af-sr">{t("ext.compare.technique")}</span>
-                  </th>
-                  {showcases.map((s) => (
-                    <th key={s.id} scope="col">
-                      <a href={`#technik-${s.id}`}>
-                        <span className="xe-table__img" data-diagram={s.image ? undefined : ""}>
-                          {s.image ? <Image alt="" height={96} sizes="48px" src={s.image} width={72} /> : <MethodDiagram id={s.id} title="" variant="detail" />}
-                        </span>
-                        {m(s.id, "name")}
-                        {s.onRequest ? <small className="xe-table__req">{t("ext.labels.onRequestBadge")}</small> : null}
-                      </a>
+          <div className="xe-plate xt-compare__plate">
+            <SwipeRegion className="xt-compare__scroll" label={t("ext.labels.compareRegion")}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span className="af-sr">{t("ext.compare.technique")}</span>
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {compareRows.map((row) => (
-                  <tr key={row.key}>
-                    <th scope="row">{row.label}</th>
                     {showcases.map((s) => (
-                      <td key={s.id}>{row.cell(s.id)}</td>
+                      <th key={s.id} scope="col">
+                        {/* Einwort-Namen mit Bindestrich (Clip-in, Tape-In, Keratin-Bondings) nicht am Bindestrich umbrechen */}
+                        <a className={m(s.id, "name").includes(" ") ? undefined : "xt-nowrap"} href={`#technik-${s.id}`}>
+                          {m(s.id, "name")}
+                        </a>
+                        {s.onRequest ? <small className="xt-micro">{t("ext.labels.onRequestBadge")}</small> : null}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {compareRows.map((row) => (
+                    <tr key={row.key}>
+                      <th className="xt-micro" scope="row">
+                        {row.label}
+                      </th>
+                      {showcases.map((s) => (
+                        <td key={s.id}>{row.cell(s.id)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </SwipeRegion>
           </div>
         </div>
       </section>
 
-      </div>
-
-      {/* 6 · Farbe */}
-      <section aria-labelledby="xe-color-title" className="xe-section xe-color">
-        <div className="af-wrap xe-color__grid">
+      {/* 6 · Farbe: drei gerade Fotorahmen statt gedrehter Pillen */}
+      <section aria-labelledby="xe-color-title" className="xt-sec xe-color">
+        <div className="af-wrap xt-grid xe-color__grid">
           <div className="xe-color__copy">
-            <p className="af-mono xe-kicker">{t("ext.color.kicker")}</p>
-            <h2 className="xe-h2" id="xe-color-title">
+            <p className="xt-eyebrow">{t("ext.color.kicker")}</p>
+            <h2 className="xt-title" id="xe-color-title">
               {emph(t("ext.color.title"))}
             </h2>
-            <p className="af-lead">{t("ext.color.lead")}</p>
+            <p className="xt-lead">{t("ext.color.lead")}</p>
             <ol className="xe-steps">
-              {(["light", "photo", "answer"] as const).map((step) => (
+              {(["light", "photo", "answer"] as const).map((step, i) => (
                 <li key={step}>
+                  <span aria-hidden="true" className="xt-num">
+                    {ROMAN[i]}
+                  </span>
                   <b>{t(`extensions.colorSteps.${step}.title`)}</b>
                   <span>{t(`extensions.colorSteps.${step}.text`)}</span>
                 </li>
@@ -440,36 +541,56 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                   {t("ext.color.whatsapp")} <span className="af-sr">{t("common.newTab")}</span>
                 </a>
               ) : null}
-              <Link className="af-cta-line" href={{ pathname: "/anfrage", query: { thema: "extensions" } }}>
-                {t("ext.color.ask")}
+              <Link className="xt-link" href={{ pathname: "/anfrage", query: { thema: "extensions" } }}>
+                {t("ext.color.ask")} <Arrow />
               </Link>
             </div>
             <p className="xe-fine">{t("ext.color.note")}</p>
           </div>
-          <ul aria-hidden="true" className="xe-strands">
-            {packs.map((p, i) => (
-              <li key={p.slug} style={{ "--i": i } as React.CSSProperties}>
-                <Image alt="" fill sizes="160px" src={p.image} />
-              </li>
-            ))}
-          </ul>
+          {colorPicks.length ? (
+            <SwipeRegion className="xe-color__row" label={t("ext.labels.colorRegion")}>
+              {colorPicks.map((p) => (
+                <div className="xt-frame__box xt-frame__box--photo" key={p.slug}>
+                  {/* Alternativtext: lokalisierter Farbname (Untertitel bis zum ersten Komma) */}
+                  <Image alt={productText(p, locale).subtitle.split(",")[0].trim()} fill sizes="(max-width: 760px) 60vw, 240px" src={p.image} />
+                </div>
+              ))}
+            </SwipeRegion>
+          ) : null}
         </div>
       </section>
 
       {/* 7 · Shop */}
-      <section aria-labelledby="xe-shop-title" className="xe-section" id="packungen">
+      <section aria-labelledby="xe-shop-title" className="xt-sec" id="packungen">
         <div className="af-wrap">
-          <header className="xe-head xe-head--left">
-            <h2 className="xe-h2" id="xe-shop-title">
+          <header className="xt-head xt-head--stack">
+            <h2 className="xt-title" id="xe-shop-title">
               {emph(t("ext.shop.title"))}
             </h2>
-            <p className="af-lead">{t("ext.shop.lead")}</p>
+            <p className="xt-lead">{t("ext.shop.lead")}</p>
           </header>
-          <div className="af-grid">
-            {packs.map((product, index) => (
-              <ProductCard key={product.slug} locale={locale} priority={index < 2} product={product} />
-            ))}
-          </div>
+          {/* Packungen mit Technik stehen schon als Zeilen in ihrem Kapitel; hier nur die übrigen (z. B. Double Drawn) */}
+          {inShop.length ? (
+            <div className="xt-shop__more">
+              <p className="xt-micro">{t("ext.shop.more")}</p>
+              <ul>
+                {inShop.map((id) => (
+                  <li key={id}>
+                    <a className="xt-link" href={`#technik-${id}-packungen`}>
+                      {m(id, "name")} <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {loosePacks.length ? (
+            <div className="af-grid">
+              {loosePacks.map((product, index) => (
+                <ProductCard key={product.slug} locale={locale} priority={index < 2} product={product} />
+              ))}
+            </div>
+          ) : null}
           <div className="af-consultcard xe-consult">
             <div className="af-stack">
               <p className="af-mono">{t("extensions.packKicker")}</p>
@@ -491,31 +612,33 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 8 · Fragen */}
-      <section aria-labelledby="xe-faq-title" className="xe-section">
-        <div className="af-wrap xe-faq">
-          <h2 className="xe-h2" id="xe-faq-title">
-            {t("ext.faq.title")}
-          </h2>
-          <div className="af-faq">
-            {faq.map((item) => (
-              <details key={item.q}>
-                <summary>
-                  <h3 className="af-faq__q">{item.q}</h3>
-                  <i aria-hidden="true" />
-                </summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
+      <section aria-labelledby="xe-faq-title" className="xt-sec">
+        <div className="af-wrap">
+          <div className="xe-faq">
+            <h2 className="xt-title" id="xe-faq-title">
+              {t("ext.faq.title")}
+            </h2>
+            <div className="af-faq">
+              {faq.map((item) => (
+                <details key={item.q}>
+                  <summary>
+                    <h3 className="af-faq__q">{item.q}</h3>
+                    <i aria-hidden="true" />
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* 9 · Anfrage, Salons, Maßanfertigung */}
       <div className="af-wrap">
-        <div className="xe-section">
+        <div className="xt-sec">
           <ExtensionsInquiry locale={locale} />
         </div>
-        <div className="xe-section xe-section--tight">
+        <div className="xt-sec xt-sec--tight">
           <CustomStrip />
         </div>
         <p className="xe-fine xe-fine--end">{t("ext.note")}</p>
@@ -536,22 +659,21 @@ function Mark({ on, text, good }: { on: boolean; text: string; good?: boolean })
   );
 }
 
-/** Kleine Produktkarte im Technik-Kapitel: Bild, Farbe, Preis je Einheit. */
-async function MiniCard({ product, locale }: { product: Product; locale: Locale }) {
+/** Packung im Technik-Kapitel als ruhige Zeile: ganzes Bild 3:4, Farbe, Länge und Menge, Preis. */
+async function PackRow({ product, locale }: { product: Product; locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "product" });
   const text = productText(product, locale);
   const unit = unitInfo(product);
+  const cm = Number.parseInt(product.length, 10);
+  const size = [cm > 0 ? t("spec.lengthValue", { cm }) : null, unit ? (unit.kind === "set" ? t("setSize", { grams: unit.grams, pieces: unit.parts }) : t("packSize", { grams: unit.grams })) : null].filter(Boolean).join(" · ");
   return (
-    <Link className="xe-mini" href={`/produkt/${product.slug}`}>
-      <span className="xe-mini__img">
-        <Image alt="" height={160} sizes="96px" src={product.image} width={120} />
+    <Link className="xt-pack" href={`/produkt/${product.slug}`}>
+      <span className="xt-pack__img">
+        <Image alt="" height={96} sizes="72px" src={product.image} width={72} />
       </span>
-      <span className="xe-mini__txt">
+      <span className="xt-pack__txt">
         <b>{text.subtitle}</b>
-        <span>
-          {Number.parseInt(product.length, 10) > 0 ? `${t("spec.lengthValue", { cm: Number.parseInt(product.length, 10) })} · ` : ""}
-          {unit ? (unit.kind === "set" ? t("setSize", { grams: unit.grams, pieces: unit.parts }) : t("packSize", { grams: unit.grams })) : null}
-        </span>
+        {size ? <span>{size}</span> : null}
         <i>{formatPrice(product.priceCents, locale)}</i>
       </span>
       <Arrow />

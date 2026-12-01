@@ -115,7 +115,9 @@ export default function Page({ company: c }: { company: Company }) {
         </p>
         <p>
           Os dados dos formulários são armazenados em nosso banco de dados (veja o item 12). Para as
-          notificações por e-mail, utilizamos um serviço de envio de e-mails (veja o item 12).
+          notificações por e-mail, utilizamos um serviço de envio de e-mails (veja o item 12). Se você
+          quiser, encaminhamos também a sua consulta pelo Telegram; caso contrário, a titular recebe lá
+          apenas um aviso curto sem os seus dados (item 12, “Aviso à titular pelo Telegram”).
         </p>
         {gmail ? (
           <p>
@@ -139,9 +141,12 @@ export default function Page({ company: c }: { company: Company }) {
               política de privacidade do WhatsApp.
             </p>
             <p>
-              Usamos as mensagens apenas para responder à sua solicitação (art. 6º, parágrafo 1,
-              alínea b ou alínea f, do RGPD) e excluímos as conversas após a conclusão, no máximo após
-              12 meses. Se não quiser usar o WhatsApp, você pode nos contatar a qualquer momento por
+              Usamos as mensagens apenas para responder à sua solicitação e – se você fizer um pedido
+              pelo WhatsApp – para processar o seu pedido. Para um pedido, pedimos no chat os dados
+              necessários (nome, endereço de entrega, as peças desejadas e a forma de pagamento);
+              aplica-se então o item 9. A base legal é o art. 6º, parágrafo 1, alínea b ou alínea f,
+              do RGPD. Excluímos as conversas após a conclusão, no máximo após 12 meses; para pedidos,
+              aplicam-se os prazos de guarda do item 15. Se não quiser usar o WhatsApp, você pode nos contatar a qualquer momento por
               e-mail ou telefone. Por favor, não nos envie dados de saúde pelo WhatsApp.
             </p>
           </>
@@ -251,6 +256,54 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Aviso à titular pelo Telegram</h3>
+        <p>
+          A titular também atende consultas pelo aplicativo de mensagens Telegram. Para isso,
+          usamos um bot próprio no Telegram, que envia mensagens para a conta de Telegram dela. O
+          Telegram não atua como operador em nosso nome; o Telegram não oferece contrato de
+          tratamento de dados.
+        </p>
+        <p>
+          <strong>Sem o seu consentimento</strong> – em pedidos, desistências e consultas em que você
+          não marcar a caixa do Telegram – a titular recebe pelo Telegram apenas um aviso curto: o
+          tipo de entrada, o número do pedido ou do protocolo, nos pedidos as peças pedidas e o valor
+          total e, nas consultas, o assunto escolhido. Nesse caso, não enviamos ao Telegram o seu
+          nome, endereço, e-mail, telefone nem a sua mensagem; o Telegram não consegue associar o
+          aviso a nenhuma pessoa. A base legal é o art. 6, parágrafo 1, alínea f, do RGPD; o nosso
+          interesse legítimo é tratar as entradas com rapidez.
+        </p>
+        <p>
+          <strong>Com o seu consentimento</strong> – a caixa no formulário de consulta – encaminhamos
+          à titular, além do e-mail, a sua consulta completa pelo Telegram: nome, e-mail, telefone se
+          informado, assunto, os dados do formulário e a sua mensagem. A base legal é o seu
+          consentimento (art. 6, parágrafo 1, alínea a, do RGPD) e, para a transferência ao Telegram
+          fora da UE, o seu consentimento explícito nos termos do art. 49, parágrafo 1, alínea a, do
+          RGPD. O consentimento é voluntário; sem ele, tratamos a sua consulta exatamente da mesma
+          forma, por e-mail.
+        </p>
+        <p>
+          O destinatário é a Telegram Messenger Inc., com sede fora do Espaço Econômico Europeu. O
+          seu representante na UE, nos termos do art. 27 do RGPD, é o European Data Protection Office
+          (EDPO), Avenue Huart Hamoir 71, 1030 Bruxelas, Bélgica. Segundo o Telegram, os dados de
+          usuários que se cadastraram no Espaço Econômico Europeu são armazenados em data centers nos
+          Países Baixos, e dados são compartilhados com empresas do grupo nas Ilhas Virgens
+          Britânicas e em Dubai (Emirados Árabes Unidos). O Telegram é responsável pelo seu próprio
+          tratamento (política de privacidade:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Riscos: não há decisão de adequação da Comissão Europeia para as Ilhas Virgens Britânicas
+          nem para os Emirados Árabes Unidos, e entre nós e o Telegram não existem cláusulas
+          contratuais-padrão nem outras garantias nos termos do art. 46 do RGPD. Por isso, os seus
+          dados talvez não tenham lá uma proteção equivalente, autoridades podem ter acesso a eles e
+          pode ser mais difícil fazer valer os seus direitos. Mensagens de um bot não são chats
+          secretos com criptografia de ponta a ponta no Telegram.
+        </p>
+        <p>
+          Você pode revogar o seu consentimento a qualquer momento, com efeito para o futuro, por
+          exemplo por e-mail para {c.email}. A titular exclui a mensagem do Telegram assim que a sua
+          consulta estiver concluída ou você revogar o consentimento, no máximo após 12 meses.
+        </p>
       </section>
 
       <section>
@@ -263,6 +316,7 @@ export default function Page({ company: c }: { company: Company }) {
           destinatários não certificados, celebramos as cláusulas contratuais-padrão da Comissão
           Europeia (art. 46, parágrafo 2, alínea c, do RGPD). Você pode nos solicitar uma cópia. A base
           aplicável em cada caso consta da lista do item 12.
+          Em nossa avaliação, os avisos curtos ao Telegram não transferem os seus dados pessoais para um país terceiro, porque não contêm dados que o Telegram possa associar a você. O encaminhamento de uma consulta completa pelo Telegram baseia-se no seu consentimento explícito (art. 49, parágrafo 1, alínea a, do RGPD; detalhes e riscos no item 12).
         </p>
       </section>
 
@@ -364,7 +418,7 @@ export default function Page({ company: c }: { company: Company }) {
           legislação mudam.
         </p>
         <p>
-          Versão de: {c.effectiveDate ?? <Missing field="effectiveDate" label="data a partir da qual a Política de Privacidade é válida" />}
+          Versão de: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="data a partir da qual a Política de Privacidade é válida" />}
         </p>
       </section>
     </>

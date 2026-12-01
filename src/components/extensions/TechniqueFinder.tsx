@@ -46,7 +46,7 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
       {done ? (
         <div aria-live="polite" className="xf__result">
           <div className="xf__head">
-            <h3 className="xf__title" tabIndex={-1}>
+            <h3 className="xf__title xt-h3" tabIndex={-1}>
               {labels.resultTitle}
             </h3>
             <p className="xf__lead">{labels.resultLead}</p>
@@ -57,12 +57,15 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
               if (!m) return null;
               return (
                 <li className="xf__pick" data-first={i === 0 || undefined} key={methodId}>
-                  <div className="xf__img" data-diagram={m.image ? undefined : ""}>
-                    {m.image ? <Image alt="" height={400} sizes="(max-width: 760px) 40vw, 220px" src={m.image} width={300} /> : <MethodDiagram id={m.id} title="" variant="detail" />}
-                    {m.onRequest ? <span className="xf__symbol">{labels.onRequest}</span> : null}
+                  {/* Foto im 3:4-Rahmen; Techniken ohne Packung zeigen ihre Tafel (Zeichnung), nicht das Medaillon */}
+                  <div className={m.image ? "xf__img" : "xf__img xe-plate xf__plate"}>
+                    {m.image ? <Image alt="" height={400} sizes="(max-width: 760px) 30vw, 140px" src={m.image} width={300} /> : <MethodDiagram id={m.id} title="" />}
                   </div>
                   <div className="xf__body">
-                    <p className="xf__badge">{i === 0 ? labels.best : labels.also}</p>
+                    <p className="xf__badge">
+                      {i === 0 ? labels.best : labels.also}
+                      {m.onRequest ? <span className="xt-pill">{labels.onRequest}</span> : null}
+                    </p>
                     <h4 className="xf__name">{m.name}</h4>
                     <p className="xf__tag">{m.tagline}</p>
                     <p className="xf__best">
@@ -112,7 +115,7 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
                 ))}
               </i>
             </span>
-            <span className="xf__title">{labels.questions[step].legend}</span>
+            <span className="xf__title xt-h3">{labels.questions[step].legend}</span>
           </legend>
           <div className="xf__opts">
             {labels.questions[step].options.map((option) => {

@@ -36,12 +36,6 @@ export const PROCESSORS = [
     name: "Supabase Inc. (Datenbank)",
     purpose: "Speicherung von Bestellungen, Anfragen und Widerrufen",
   },
-  {
-    basis: "Art. 6 Abs. 1 lit. b und f DSGVO",
-    country: "Vereinigte Arabische Emirate / weltweit",
-    name: "Telegram (Telegram Messenger Inc. / Telegram FZ-LLC)",
-    purpose: "Interne Benachrichtigung der Inhaberin über neue Bestellungen, Anfragen und Widerrufe",
-  },
 ];
 
 /** Angaben, die in übersetzten Rechtstexten in der Seitensprache stehen sollen (Deutsch bleibt Standard). */
@@ -63,13 +57,11 @@ const LOCALIZED: Record<string, Record<string, string>> = {
   USA: { es: "EE. UU.", pt: "EUA" },
   "Irland (EU)": { en: "Ireland (EU)", es: "Irlanda (UE)", pt: "Irlanda (UE)" },
   "Irland (EU), Server in Irland": { en: "Ireland (EU), servers in Ireland", es: "Irlanda (UE), servidores en Irlanda", pt: "Irlanda (UE), servidores na Irlanda" },
-  "Vereinigte Arabische Emirate / weltweit": { en: "United Arab Emirates / worldwide", es: "Emiratos Árabes Unidos / todo el mundo", pt: "Emirados Árabes Unidos / mundial" },
   "Art. 6 Abs. 1 lit. b DSGVO; Auftragsverarbeitung nach Art. 28 DSGVO": {
     en: "Art. 6(1)(b) GDPR; data processing on our behalf under Art. 28 GDPR",
     es: "art. 6, apdo. 1, letra b, del RGPD; encargo del tratamiento conforme al art. 28 del RGPD",
     pt: "art. 6º, parágrafo 1, alínea b, do RGPD; tratamento por operador nos termos do art. 28 do RGPD",
   },
-  "Art. 6 Abs. 1 lit. b und f DSGVO": { en: "Art. 6(1)(b) and (f) GDPR", es: "art. 6, apdo. 1, letras b y f, del RGPD", pt: "art. 6º, parágrafo 1, alíneas b e f, do RGPD" },
   "Versand von E-Mails (Bestell- und Eingangsbestätigungen, Antworten auf Anfragen)": {
     en: "Sending emails (order and receipt confirmations, replies to enquiries)",
     es: "Envío de correos electrónicos (confirmaciones de pedido y de recepción, respuestas a consultas)",
@@ -81,11 +73,6 @@ const LOCALIZED: Record<string, Record<string, string>> = {
     pt: "Envio de e-mails (confirmações de pedido e de recebimento, aviso à titular)",
   },
   "Speicherung von Bestellungen, Anfragen und Widerrufen": { en: "Storing orders, enquiries and withdrawals", es: "Almacenamiento de pedidos, consultas y desistimientos", pt: "Armazenamento de pedidos, solicitações e desistências" },
-  "Interne Benachrichtigung der Inhaberin über neue Bestellungen, Anfragen und Widerrufe": {
-    en: "Internal notification of the owner about new orders, enquiries and withdrawals",
-    es: "Aviso interno a la titular sobre nuevos pedidos, consultas y desistimientos",
-    pt: "Aviso interno à titular sobre novos pedidos, solicitações e desistências",
-  },
   "Supabase Inc. (Datenbank)": { en: "Supabase Inc. (database)", es: "Supabase Inc. (base de datos)", pt: "Supabase Inc. (banco de dados)" },
 };
 const localized = (value: string, locale: string) => LOCALIZED[value]?.[locale] ?? value;
@@ -111,6 +98,7 @@ export function toLegalCompany(c: Company = company, locale = "de"): LegalCompan
     country: localized(c.address.country, locale),
     disputeResolution: c.disputeResolution,
     effectiveDate: c.legalEffectiveDate,
+    privacyEffectiveDate: c.privacyEffectiveDate ?? c.legalEffectiveDate,
     email: c.email,
     hostingProvider: HOSTING,
     hours: hoursText(c, locale),

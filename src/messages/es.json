@@ -595,6 +595,7 @@
     "message": "Su mensaje",
     "healthNote": "Por favor, no indique datos de salud (por ejemplo, diagnósticos o tratamientos). Para elegir bastan el color, el largo y sus deseos.",
     "privacy": "He leído la <link>política de privacidad</link>. Mis datos solo se usarán para responder a mi consulta.",
+    "telegramConsent": "Opcional: mi consulta puede reenviarse además a Andréia a través del servicio de mensajería Telegram, para que pueda responder antes. Telegram tiene su sede fuera de la UE; allí es posible que mis datos no tengan una protección equivalente (detalles en la <link>política de privacidad</link>). Puedo retirar este consentimiento en cualquier momento.",
     "submit": "Enviar consulta",
     "doneKicker": "Consulta enviada",
     "doneTitle": "Gracias. Recibirá una respuesta personal.",
@@ -1288,7 +1289,15 @@
       "legendExt": "Extensión",
       "legendFix": "Fijación",
       "detailCaption": "Primer plano",
-      "pairRegion": "{name}: lámina y primer plano, deslice para ver ambos"
+      "pairRegion": "{name}: pieza, lámina y primer plano, deslice para ver los tres",
+      "pieceCaption": "La pieza",
+      "plateCaption": "La lámina",
+      "toOverview": "Volver al resumen",
+      "next": "Siguiente: {name}",
+      "moreInfo": "Ventajas y notas",
+      "colorRegion": "Ejemplos de color del taller, deslice para ver todos",
+      "compareRegion": "Tabla comparativa, deslice para ver todo",
+      "motionPause": "Pausar películas y movimiento"
     },
     "methods": {
       "clip": {
@@ -1455,7 +1464,8 @@
     },
     "shop": {
       "title": "Disponible *ya*",
-      "lead": "Estos paquetes están listos en el taller. Tono y cantidad se confirman en persona antes de que pague."
+      "lead": "Estos paquetes están listos en el taller. Tono y cantidad se confirman en persona antes de que pague.",
+      "more": "Más paquetes junto a su técnica"
     },
     "faq": {
       "title": "Las preguntas que casi todas nuestras clientas hacen",

@@ -203,6 +203,10 @@ export async function placeOrder(rawLocale: string, raw: unknown): Promise<Place
     const owner = ownerAddress();
     if (owner) {
       mailOwner = await sendOwner({
+        notice: telegramNotice(`Neue Bestellung ${order.id}${mode.demo ? " (DEMO)" : ""}`, [
+          ...order.lines.map((l) => `${l.quantity} × ${l.name}`),
+          `Gesamt: ${formatPrice(order.totalCents)}`,
+        ]),
         replyTo: order.customer.email,
         subject: `Neue Bestellung ${order.id}${mode.demo ? " (DEMO)" : ""}`,
         text: [
@@ -259,6 +263,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
     privacy: data.get("privacy") === "on",
     product: formValue(data, "product"),
     startedAt: formValue(data, "startedAt"),
+    telegram: data.get("telegram") === "on",
     topic: formValue(data, "topic"),
     website: formValue(data, "website"),
   });
@@ -285,12 +290,14 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
 
   const now = new Date();
   // Demo: im Speicher; Livebetrieb mit Datenbank: dauerhaft (Fehler dort blockieren den Mailversand nie)
-  if (mode.demo || getStore().kind === "supabase") {
+  const stored = mode.demo || getStore().kind === "supabase";
+  if (stored) {
     await getStore().saveInquiry({
       createdAt: now.toISOString(),
       email: input.email,
       id: newOrderId("AN"),
-      message: input.message,
+      // Nachweis der Einwilligung (Art. 7 Abs. 1 DSGVO) ohne neue Datenbankspalte
+      message: input.telegram ? `${input.message}\n\n[Weiterleitung per Telegram: eingewilligt am ${now.toISOString()}]` : input.message,
       name: input.name,
       phone: input.phone,
       product: input.product,
@@ -317,6 +324,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
         `Name: ${input.name}`,
         `E-Mail: ${input.email}`,
         `Telefon/WhatsApp: ${input.phone || "–"}`,
+        `Weiterleitung per Telegram: ${input.telegram ? `eingewilligt am ${now.toISOString()}` : "nicht eingewilligt"}`,
         "",
         input.message,
       ]
@@ -324,12 +332,18 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
         .join("\n"),
       to: owner ?? "",
     };
-    // Erfolgreich, sobald Andréia die Anfrage auf mindestens einem Weg erreicht (E-Mail oder Telegram).
+    // Telegram: mit Einwilligung der Kundin die ganze Anfrage, sonst nur eine Meldung ohne personenbezogene Daten
+    // (Datenschutzerklärung Abschnitt 12, „Benachrichtigung der Inhaberin per Telegram").
+    const telegramMessage: [string, string] = input.telegram
+      ? [inquiryMail.subject, `${inquiryMail.text}\n\nAntwort an: ${input.email}`]
+      : telegramNotice(`Neue Anfrage: ${input.topic}${mode.demo ? " (DEMO)" : ""}`, [selection.length ? `${selection.length} Stück aus dem Warenkorb` : ""]);
     const [mailStatus, telegramStatus] = await Promise.all([
       mode.mail && owner ? sendMail(inquiryMail) : Promise.resolve<MailStatus>("nicht_konfiguriert"),
-      sendTelegram(inquiryMail.subject, `${inquiryMail.text}\n\nAntwort an: ${input.email}`),
+      sendTelegram(...telegramMessage),
     ]);
-    if (mailStatus !== "gesendet" && telegramStatus !== "gesendet" && !mode.demo) return { error: "failed", status: "error" };
+    // Zugestellt, wenn Andréia alle Angaben hat: per E-Mail, per Telegram mit Einwilligung, oder gespeichert plus Telegram-Hinweis.
+    const reached = mailStatus === "gesendet" || (telegramStatus === "gesendet" && (input.telegram || stored));
+    if (!reached && !mode.demo) return { error: "failed", status: "error" };
   }
   return { demo: mode.demo, status: "ok" };
 }
@@ -415,6 +429,7 @@ export async function sendWithdrawal(_prev: FormState, data: FormData): Promise<
     const owner = ownerAddress();
     if (owner) {
       const ownerStatus = await sendOwner({
+        notice: telegramNotice(`Widerruf eingegangen: ${input.orderNumber}${mode.demo ? " (DEMO)" : ""}`, []),
         replyTo: input.email,
         subject: `Widerruf eingegangen: ${input.orderNumber}${mode.demo ? " (DEMO)" : ""}`,
         text: `Eingang: ${de.date}, ${de.time} Uhr\nSprache: ${locale}\n\n${content}`,
@@ -452,8 +467,18 @@ export async function subscribeNewsletter(_prev: FormState, data: FormData): Pro
   return { demo: true, status: "ok" };
 }
 
-/** Nachricht an Andréia: E-Mail und, falls eingerichtet, zusätzlich Telegram. Status = E-Mail-Status. */
-async function sendOwner(mail: { replyTo?: string; subject: string; text: string; to: string }): Promise<MailStatus> {
-  const [status] = await Promise.all([sendMail(mail), sendTelegram(mail.subject, `${mail.text}\n\nAntwort an: ${mail.replyTo ?? "–"}`)]);
+/**
+ * Kurzmeldung für Telegram, bewusst ohne personenbezogene Daten (kein Name, keine Anschrift, E-Mail, Telefonnummer
+ * oder Nachricht): Telegram sitzt außerhalb der EU, ein Vertrag zur Auftragsverarbeitung besteht nicht.
+ * Inhalt nur Art des Eingangs, Vorgangsnummer, Stücke und Betrag; die Einzelheiten stehen in E-Mail und Datenbank.
+ */
+function telegramNotice(subject: string, lines: string[]): [string, string] {
+  return [subject, [...lines.filter(Boolean), "Einzelheiten in der E-Mail und in der Datenbank."].join("\n")];
+}
+
+/** Nachricht an Andréia: E-Mail mit allen Angaben und, falls eingerichtet, zusätzlich eine Telegram-Kurzmeldung. Status = E-Mail-Status. */
+async function sendOwner(mail: { notice: [string, string]; replyTo?: string; subject: string; text: string; to: string }): Promise<MailStatus> {
+  const { notice, ...rest } = mail;
+  const [status] = await Promise.all([sendMail(rest), sendTelegram(...notice)]);
   return status;
 }

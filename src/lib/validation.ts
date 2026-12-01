@@ -76,6 +76,8 @@ export const inquirySchema = z.object({
   privacy: z.literal(true, "privacy"),
   product: optionalText(200),
   topic: z.enum(INQUIRY_TOPICS, "invalid"),
+  // Freiwillig: ganze Anfrage zusätzlich per Telegram an die Inhaberin (Art. 6 Abs. 1 lit. a, Art. 49 Abs. 1 lit. a DSGVO)
+  telegram: z.boolean().optional().default(false),
   // Extensions
   method: z.enum(["", "butterfly", "genius", "invisible", "tape", "keratin", "clip", "unsure"], "invalid").optional().default(""),
   length: optionalText(60),

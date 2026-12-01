@@ -102,7 +102,9 @@ export default function Page({ company: c }: { company: Company }) {
         </p>
         <p>
           We store form data in our database (see section 12). We use an email delivery service
-          for notifications (see section 12).
+          for notifications (see section 12). At your request we also forward your enquiry via
+          Telegram; otherwise the owner receives only a short notice there without your details
+          (section 12, “Notification of the owner via Telegram”).
         </p>
         {gmail ? (
           <p>
@@ -125,8 +127,11 @@ export default function Page({ company: c }: { company: Company }) {
               own responsibility. For details see WhatsApp's privacy policy.
             </p>
             <p>
-              We use the messages only to answer your enquiry (Art. 6(1)(b) or (f) GDPR) and delete
-              chats once settled, at the latest after 12 months. If you prefer not to use WhatsApp,
+              We use the messages only to answer your enquiry and – if you order via WhatsApp – to
+              process your order. For an order we ask in the chat for the details needed (name,
+              delivery address, the pieces you want and the payment method); section 9 then applies.
+              The legal basis is Art. 6(1)(b) or (f) GDPR. We delete chats once settled, at the latest
+              after 12 months; for orders the retention periods in section 15 apply. If you prefer not to use WhatsApp,
               you can always reach us by email or phone. Please do not send us health data via
               WhatsApp.
             </p>
@@ -229,6 +234,51 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Notification of the owner via Telegram</h3>
+        <p>
+          The owner also handles enquiries via the Telegram messenger. For this we use our own
+          Telegram bot, which sends messages to her Telegram account. Telegram is not a processor
+          acting for us; Telegram does not offer a data processing agreement.
+        </p>
+        <p>
+          <strong>Without your consent</strong> – for orders, withdrawals and enquiries where you do
+          not tick the Telegram box – the owner receives only a short notice via Telegram: the type
+          of submission, the order or reference number, for orders the pieces ordered and the total
+          amount, and for enquiries the topic chosen. In that case we do not send your name, address,
+          e-mail address, telephone number or your message to Telegram; Telegram cannot attribute the
+          notice to any person. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest lies in
+          handling submissions promptly.
+        </p>
+        <p>
+          <strong>With your consent</strong> – the box in the enquiry form – we forward your whole
+          enquiry to the owner via Telegram in addition to the e-mail: name, e-mail address,
+          telephone number if given, topic, the details you entered in the form and your message. The
+          legal basis is your consent (Art. 6(1)(a) GDPR) and, for the transfer to Telegram outside
+          the EU, your explicit consent under Art. 49(1)(a) GDPR. Consent is voluntary; without it we
+          handle your enquiry in exactly the same way, by e-mail.
+        </p>
+        <p>
+          The recipient is Telegram Messenger Inc., based outside the European Economic Area. Its EU
+          representative under Art. 27 GDPR is the European Data Protection Office (EDPO), Avenue
+          Huart Hamoir 71, 1030 Brussels, Belgium. According to Telegram, the data of users who signed
+          up in the European Economic Area is stored in data centres in the Netherlands, and data is
+          shared with group companies in the British Virgin Islands and in Dubai (United Arab
+          Emirates). Telegram is responsible for its own processing (privacy policy:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Risks: there is no adequacy decision of the European Commission for the British Virgin
+          Islands or the United Arab Emirates, and no standard contractual clauses or other
+          safeguards under Art. 46 GDPR are in place between us and Telegram. Your data may therefore
+          not be protected to an equivalent standard there, authorities could access it, and it may
+          be harder to enforce your rights. Messages from a bot are not end-to-end encrypted secret
+          chats on Telegram.
+        </p>
+        <p>
+          You can withdraw your consent at any time with effect for the future, for example by e-mail
+          to {c.email}. The owner deletes the Telegram message as soon as your enquiry has been dealt
+          with or you withdraw your consent, at the latest after 12 months.
+        </p>
       </section>
 
       <section>
@@ -240,6 +290,7 @@ export default function Page({ company: c }: { company: Company }) {
           GDPR. In addition, or for recipients that are not certified, we have agreed on the
           European Commission's standard contractual clauses (Art. 46(2)(c) GDPR). You may request a
           copy from us. The basis that applies in each case is stated in the list in section 12.
+          In our assessment, the short notices to Telegram do not transfer any personal data of yours to a third country, because they contain no details that Telegram can attribute to you. Forwarding a whole enquiry via Telegram is based on your explicit consent (Art. 49(1)(a) GDPR; details and risks in section 12).
         </p>
       </section>
 
@@ -334,7 +385,7 @@ export default function Page({ company: c }: { company: Company }) {
           update this privacy policy when our website or the law changes.
         </p>
         <p>
-          Last updated: {c.effectiveDate ?? <Missing field="effectiveDate" label="date from which this policy applies" />}
+          Last updated: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="date from which this policy applies" />}
         </p>
       </section>
     </>

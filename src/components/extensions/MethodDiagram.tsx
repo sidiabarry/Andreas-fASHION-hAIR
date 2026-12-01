@@ -8,9 +8,19 @@ import type { MethodId } from "@/lib/collection";
  * variant "detail" zeigt nur die Medaille, für kleine Kacheln (Menü, Technik-Leiste, Vergleichstabelle, Finder).
  * Als Datei statt Inline-SVG: wird gecacht und erst geladen, wenn sie in die Nähe des Bildschirms kommt.
  */
-export function MethodDiagram({ id, title, variant = "full" }: { id: MethodId; title: string; variant?: "full" | "detail" }) {
+export function MethodDiagram({ id, title, variant = "full", loading }: { id: MethodId; title: string; variant?: "full" | "detail"; loading?: "eager" | "lazy" }) {
   const detail = variant === "detail";
-  return <Image alt={title} className="xd" height={detail ? 280 : 720} src={`/assets/illustrations/technik-${id}${detail ? "-detail" : ""}.svg`} unoptimized width={detail ? 280 : 720} />;
+  return (
+    <Image
+      alt={title}
+      className="xd"
+      height={detail ? 280 : 720}
+      loading={loading}
+      src={`/assets/illustrations/technik-${id}${detail ? "-detail" : ""}.svg`}
+      unoptimized
+      width={detail ? 280 : 720}
+    />
+  );
 }
 
 /** Schlüssel unter den Tafeln: I eigenes Haar, II Befestigung, III Extension (wie die Ziffern in der Tafel) */

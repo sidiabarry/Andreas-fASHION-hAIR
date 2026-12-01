@@ -80,6 +80,8 @@ export type Company = {
   madeToOrderDays?: string;
   /** Datum, ab dem die Texte gelten (Stand-Angabe), z. B. "1. Dezember 2026". */
   effectiveDate?: string | null;
+  /** Stand der Datenschutzerklärung, wenn sie später als die übrigen Rechtstexte geändert wurde. */
+  privacyEffectiveDate?: string | null;
 };
 
 /* ---------- Gemeinsame Hilfen für alle Sprachfassungen (ohne JSX) ---------- */
