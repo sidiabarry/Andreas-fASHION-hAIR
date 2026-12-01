@@ -735,7 +735,7 @@ Begriffe der Übersicht (`guide.terms.<id>.term` / `.text`):
 | `advice` „Beratung und Farbe“ | `home.concerns.items[0]` (Passt die Farbe zu mir?), `ext.faq.items[5]` (Gibt es meinen Farbton?), `ext.faq.items[6]` (Wie viele Packungen brauche ich?) |
 | `extensions` „Extensions“ | `ext.faq.items[0]` bis `[4]` und `[7]` (feines Haar, Sichtbarkeit, eigenes Haar, selbst einsetzen, wer setzt ein, Preis von Echthaar) |
 | `pieces` „Topper und Haarteile“ | `objections.visibleQ/A`, `objections.holdQ` + `holdClips`, `objections.fitQ` + `fitNoBase` |
-| `pay` „Bestellen und bezahlen“ | `objections.payQ/A` |
+| `pay` „Bestellen und bezahlen“ | `objections.payQ/A`, dazu neu `faqPage.priceQ/A` (Preisfrage mit berechneten Zahlen, Wortlaut in Abschnitt 3.2) |
 | `shipping` „Versand und Lieferzeit“ | `home.concerns.items[4]` (Wie schnell ist es bei mir?), `home.concerns.items[7]` (Versenden Sie ins Ausland?) |
 | `returns` „Rückgabe“ | `home.concerns.items[6]` (Und wenn es nicht passt?) |
 
@@ -745,7 +745,7 @@ Neue Schlüssel: `faqPage.metaTitle` „Häufige Fragen zu Bestellung, Versand u
 
 **Risiken:** Die Zuordnung über Listenplätze bricht, wenn jemand die Reihenfolge der Fragen ändert. Deshalb `tests/unit/faq.test.ts`: Jeder verwendete Platz existiert in allen vier Sprachen, und in `de.json` beginnt die Frage mit dem erwarteten Wortlaut (z. B. `home.concerns.items[7].q` beginnt mit „Versenden Sie“).
 
-**Abnahme:** `curl -s localhost:PORT/de/fragen`: 16 `<h3>`, jede Antwort im HTML; `FAQPage` mit 16 Fragen, deren Text wörtlich dem sichtbaren Text entspricht (`seo-check.mjs` vergleicht). Handy: wie M12.
+**Abnahme:** `curl -s localhost:PORT/de/fragen`: 17 `<h3>`, jede Antwort im HTML; `FAQPage` mit 17 Fragen, deren Text wörtlich dem sichtbaren Text entspricht (`seo-check.mjs` vergleicht). Handy: wie M12.
 
 #### M14 · Alt-Texte der Startseite
 
@@ -788,3 +788,143 @@ Neue Schlüssel: `faqPage.metaTitle` „Häufige Fragen zu Bestellung, Versand u
 3. Übergabe: `docs/STAND.md` oben ein Eintrag „Strang H“; ausführlich nach `$COORD/findings/seo-umsetzung.md` (was umgesetzt wurde, Ausgabe von `seo:check`, offene Punkte für A, B, G und für die Inhaberin).
 
 **Abnahme des Ganzen:** `npm run verify` grün, `npm run check:launch` ohne neue Befunde, `npm run build` grün, `npm run seo:check` ohne Fehler; Ladezeit der drei gemessenen Seiten nicht schlechter als im Anhang A (LCP ≤ 2,7 s Startseite, ≤ 2,2 s Extensions und Produkt).
+
+## 3. Inhalte für Antwortmaschinen
+
+### 3.1 Wie Antwortmaschinen diese Seite lesen
+
+- **Sie lesen das HTML, meist ohne JavaScript.** Alles Wesentliche steht hier schon im Server-HTML; das ist der wichtigste Punkt und bereits erfüllt. Antworten in `<details>` zählen mit, weil ihr Text im HTML steht. Was nie passieren darf: Antworten erst per Klick nachladen.
+- **Google** (AI Overviews, KI-Modus) nutzt den normalen Suchindex: Wer dort mit Textausschnitt erscheinen darf, kann auch in KI-Antworten erscheinen. Keine Sonderdateien, kein Sonder-Markup. Seit 31.8.2026 gibt es in der Search Console die Einstellung „Generative KI in der Suche“; sie ist standardmäßig an und bleibt an.
+- **ChatGPT** zeigt in der Suche nur Seiten, die `OAI-SearchBot` lesen darf; **Claude** nutzt `Claude-SearchBot` und `Claude-User`; **Perplexity** `PerplexityBot`. Alle sind in `robots.txt` erlaubt und erhalten 200. Die Trainings-Crawler (`GPTBot`, `ClaudeBot`, `Google-Extended`) sind ebenfalls erlaubt; für ein kleines, noch unbekanntes Atelier ist es ein Vorteil, wenn Modelle den Namen kennen (Rückfrage 10, falls die Inhaberin das anders möchte).
+- **Bing/Copilot** nennt als wirksam: Fragen als Überschriften, Antwort in ein bis zwei Sätzen, die für sich allein stimmen, Listen und Tabellen, aktuelle Inhalte, IndexNow.
+- **Was Maschinen über das Atelier wissen müssen**, steht nach Paket B an einer festen Stelle: wer (Unternehmen, Inhaberin), wo (Iserlohn), was (Sortiment, Preise), wie (Versand, Rückgabe, Bezahlung).
+
+### 3.2 Die Fragen der Besucherinnen und wo die Antwort steht
+
+Abgeleitet aus den vorhandenen Fragen (`home.concerns`, `ext.faq`, `objections`), den Techniktexten und den Besuchergruppen aus `besucher.md`. Nichts davon ist neu erfunden; neu ist nur der Ort und die Form.
+
+| Wer fragt | Frage | Antwort steht heute | Zitierfähig durch |
+| --- | --- | --- | --- |
+| Alle | Wann bezahle ich? | Start, Extensions, Produkt (dreimal, leicht verschieden) | Fragen-Seite (M13), eine Fassung |
+| Alle | Wie schnell ist es bei mir? | Start (`home.concerns[4]`), Versandseite | M13; Versanddaten (M7, M8) |
+| Alle | Was, wenn es nicht passt? | Start, Extensions, Produkt | M13; Rückgabedaten (M7, M8) |
+| Alle | Versenden Sie ins Ausland? | Start (`home.concerns[7]`) | M13; Versanddaten |
+| Alle | Was kosten Extensions, Topper und Perücken? | nur am einzelnen Stück | neu in M13 (siehe unten), Preise in den Treffern (M4), Produktdaten (M8) |
+| Alle | Wer steckt hinter dem Atelier? Kann ich vorbeikommen? | Über Andréia, Kontakt | Personen- und Unternehmensdaten (M7, M9), Unternehmensprofil (4.4) |
+| Dünner werdendes Haar | Was ist ein Topper? | nirgends als Satz, nur als Unterzeile der Kategorie | Glossar (M12) |
+| Dünner werdendes Haar | Sieht man, dass ich ein Haarteil trage? | Produktseite (`objections.visibleQ`), nur bei Stücken ohne eigene Fragen | M13; Glossar „Nano-Skin-Basis“ |
+| Dünner werdendes Haar | Wie wird das Stück befestigt? Passt es zu meiner Kopfform? | Produktseite (`objections.hold*`, `fit*`) | M13 |
+| Dünner werdendes Haar | Passt die Farbe zu meinem Haar? | Start, Produkt | M13 |
+| Länge und Fülle | Was ist ein Genius Weft, ein Butterfly Weft, Invisible Tape, Tape-In, Keratin-Bonding, Clip-in? | Kapitel der Extensions-Seite, ohne Definitionssatz | je eine Ratgeberseite (M12) |
+| Länge und Fülle | Welche Technik passt zu feinem Haar? | Extensions (`ext.faq[0]`) | M13; Spalte „Ideal für“ im Ratgeber |
+| Länge und Fülle | Schaden Extensions meinem eigenen Haar? | Extensions (`ext.faq[2]`) | M13 |
+| Länge und Fülle | Kann ich Extensions selbst einsetzen? Wer setzt sie ein? | Extensions (`ext.faq[3]`, `[4]`) | M13; Ratgeber „Clip-in“, Vergleichstabelle |
+| Länge und Fülle | Was ist der Unterschied zwischen den Techniken? | Vergleichstabelle der Extensions-Seite | Tabelle im Ratgeber (eine Zeile je Technik) |
+| Länge und Fülle | Wie viele Packungen brauche ich? | Start, Extensions, Produkt | M13 (ehrlich: hängt vom Haar ab) |
+| Länge und Fülle | Was bedeutet Double Drawn? | Produktseite 434/428 („Wie die Spitzen fallen“) | Ratgeber „Double Drawn“ |
+| Fachfrauen | Gewicht je Packung, Tressenbreite, Grundpreis? | Produktseite | Produktdaten mit Gewicht und Grundpreis (M8) |
+| Männer | Was ist ein Haarsystem? Wie lange dauert eine Maßanfertigung? | Kategorie-Unterzeile, Versandseite | Glossar (M12), M13 |
+| Portugiesisch | O que é mega hair de fita adesiva / de queratina / tic tac? Vocês enviam para o Brasil? | sinngemäß vorhanden, aber ohne diese Wörter | M4 (Begriffe), Ratgeber auf Portugiesisch, M13 |
+| Spanisch | ¿Qué son las extensiones adhesivas / de clip / de queratina? ¿Hacen envíos a España? | sinngemäß vorhanden | wie oben |
+
+**Ergänzung zu M13 (Preisfrage, berechnet statt behauptet):** In der Gruppe „Bestellen und bezahlen“ steht zusätzlich eine neue Frage. Die Zahlen kommen bei jedem Aufruf aus dem Katalog (kleinster und größter Preis der nicht verkauften Stücke je Kategorie, `formatPrice`).
+- `faqPage.priceQ`: „Was kosten Extensions, Topper und Perücken?“
+- `faqPage.priceA`: „Extensions-Packungen kosten derzeit {extFrom} bis {extTo}, Topper {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG).“
+- Die Fragen-Seite hat damit 17 Fragen (so steht es in der Abnahme von M13). Hat eine der drei Kategorien kein freies Stück, entfällt die Frage ganz, und es sind 16.
+
+### 3.3 Regeln für jeden Antwortblock
+
+1. **Die Antwort ist der erste Satz.** Keine Einleitung, kein „Gute Frage“. Bei „hängt davon ab“ steht das ehrlich vorn, danach wovon.
+2. **Der Satz nennt, wovon er spricht.** „Ein Genius Weft ist …“, nicht „Sie ist …“. So stimmt er auch, wenn eine Maschine ihn allein zitiert.
+3. **Zahlen mit Einheit und Geltung:** „2 bis 5 Werktage innerhalb Deutschlands“, „6,00 €, ab 150,00 € Warenwert kostenlos“. Zahlen kommen aus `config/**` und dem Katalog, nie aus dem Text.
+4. **Frage als Überschrift, so wie man sie tippt oder spricht.** Titel, `<h1>` und Antwort gehören zusammen.
+5. **Listen und Tabellen für Vergleiche,** Fließtext für Gründe. Kein Absatz über vier Zeilen am Handy.
+6. **Würde:** keine beschämenden Wörter, keine Vorher-nachher-Sprache, kein Druck. „Dünner werdendes Haar“ statt Krankheitsbegriffen; nie Gesundheit abfragen.
+7. **Ehrlich begrenzt:** Was das Atelier nicht sicher weiß oder was vom Haar abhängt, wird so gesagt („erfahren Sie in der Beratung“). Keine Tragedauer in Wochen, keine Haltbarkeitsversprechen (die Quellen widersprechen sich; steht so in `src/data/methods.ts`).
+8. **Stand und Herkunft sichtbar:** Datum der letzten Änderung und „Atelier Andréia's Fashion Hair, Iserlohn“ unter jedem Ratgebertext.
+9. **Dieselbe Antwort überall.** Eine Frage hat eine Fassung (ein Schlüssel); Seiten verweisen aufeinander statt umzuformulieren.
+
+### 3.4 Suchbegriffe je Sprache
+
+Ohne Messwerte (kein Keyword-Werkzeug angebunden); gewählt nach Sprachgebrauch der Branche und geprüft gegen die vorhandenen Texte. Begriffe gehören in Titel, Beschreibung, `<h1>` oder den ersten Absatz, jeweils einmal und im natürlichen Satz.
+
+| Sprache | Extensions | Haarteile | Lokal |
+| --- | --- | --- | --- |
+| Deutsch | Echthaar-Extensions, **Haarverlängerung**, **Haarverdichtung**, Clip-in-Extensions, Tape-Extensions, Tressen/Weft, Bondings | **Haartopper**, Topper aus Echthaar, Haarteil für den Oberkopf, Echthaarperücke/Front-Lace-Perücke, Vorhangpony/Curtain Bangs, Haarsystem für Männer, Toupet | Iserlohn (steht 18-mal); keine Nachbarstädte, solange dort kein Angebot besteht |
+| Englisch | human hair extensions, clip-in, tape-in, weft, keratin bonds | hair topper for thinning hair, **lace front wig**, hair system for men | Iserlohn, Germany |
+| Spanisch | extensiones de cabello natural, **extensiones de clip**, **extensiones adhesivas**, extensiones de queratina, cortina | topper, peluca lace front, flequillo postizo, **prótesis capilar** | Iserlohn, Alemania |
+| Portugiesisch (Brasil) | **mega hair**, mega hair de fita adesiva, mega hair de queratina, **tic tac**, tela, cabelo humano | prótese capilar, peruca front lace/lace front, franja, topper | Iserlohn, Alemanha |
+
+Nicht verwendet werden „Haarausfall“ in Verbindung mit Wirkung, „Haarersatz“ und „Zweithaar“ in Titeln (klingen nach Kassenleistung; die Inhaberin will dazu keinerlei Aussage) sowie Wörter wie „unsichtbar“ oder „niemand sieht“.
+
+### 3.5 Was nur Andréia beantworten kann (und der stärkste Inhalt wäre)
+
+Google wertet Inhalte aus erster Hand am höchsten („eigene Sicht, eigene Erfahrung“ statt Allgemeinwissen). Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar; ihre Antworten auf die folgenden Fragen hat sonst niemand. Heute steht dazu nichts auf der Seite, und es wird auch nichts dazu geschrieben, bis sie geantwortet hat (Rückfrage 11):
+
+- Wie lange trägt man eine Reihe Tressen, Tapes oder Bondings bei ihr im Durchschnitt, bevor nachgesetzt wird?
+- Wie pflegt sie Echthaar-Extensions und Topper (Waschen, Bürsten, Schlafen, Sport, Schwimmbad, Sauna)?
+- Wie viele Packungen oder Gramm hat sie zuletzt für feines, mittleres und dichtes Haar gebraucht?
+- Woran erkennt sie gutes Echthaar? Warum „besonders fein“?
+- Was rät sie Kundinnen mit sehr feinem Haar, wovon rät sie ab?
+- Wie läuft ein Termin im Atelier ab? Setzt sie Extensions selbst ein oder liefert sie an Friseurinnen?
+- Wie lange hält ein Topper oder ein Haarsystem bei täglichem Tragen?
+- In welchen Sprachen berät sie (Portugiesisch ist für brasilianische Kundinnen ein starkes Vertrauenszeichen, steht aber nirgends)?
+
+Sobald Antworten vorliegen: je Antwort ein Abschnitt im passenden Ratgebertext mit „Aus dem Atelier:“ und Andréias Namen, und erst dann sie als Autorin in den Daten (M12).
+
+## 4. Was nur die Inhaberin tun kann
+
+Alle Schritte sind kostenlos. DNS-Einträge kann die Hauptsitzung bei Vercel setzen; die Inhaberin braucht nur ihr Google-Konto (und später ein Microsoft-Konto).
+
+### 4.1 Alte Adresse auf die neue umleiten (zuerst, größte Wirkung)
+
+1. Klären, wo `andreasfashionhair.de` verwaltet wird (Rechnung des Domain-Anbieters) und wer das alte Vercel-Projekt besitzt.
+2. Der Hauptsitzung Zugriff geben oder selbst im neuen Vercel-Projekt unter „Settings → Domains“ `andreasfashionhair.de` und `www.andreasfashionhair.de` hinzufügen; beim Domain-Anbieter die dort angezeigten DNS-Einträge setzen.
+3. Prüfen: `https://www.andreasfashionhair.de/products` im Browser öffnen. Die Adresszeile muss danach `https://andreasfashionhair.com/de/kollektion` zeigen.
+4. Den alten Shop erst danach abschalten. Vorher offene Bestellungen des alten Shops abschließen.
+5. Die neue Adresse eintragen: Instagram-Profil, Facebook-Seite, WhatsApp-Business-Profil, Visitenkarten, E-Mail-Signatur.
+6. Nach Schritt 4.2: in der Search Console für die alte Domain „Einstellungen → Adressänderung“ wählen und die neue Domain angeben. Die Weiterleitung mindestens ein Jahr bestehen lassen (Domain nicht kündigen).
+
+### 4.2 Google Search Console
+
+1. https://search.google.com/search-console öffnen, mit dem Google-Konto des Ateliers anmelden.
+2. „Property hinzufügen“ → Typ **Domain** → `andreasfashionhair.com` eingeben.
+3. Google zeigt einen TXT-Eintrag (`google-site-verification=…`). Diesen Text an die Hauptsitzung geben; sie trägt ihn bei Vercel ein. Danach „Bestätigen“ klicken (kann einige Minuten dauern).
+4. Dasselbe für `andreasfashionhair.de` (für die Adressänderung aus 4.1).
+5. Links „Sitemaps“ → `https://andreasfashionhair.com/sitemap.xml` eintragen → „Senden“.
+6. Oben in die Suchleiste nacheinander eingeben und jeweils „Indexierung beantragen“: die Startseite `/de`, `/de/extensions`, `/de/kollektion`, zwei Produktseiten.
+7. „Einstellungen → Generative KI in der Suche“: prüfen, dass die Website **eingeschlossen** ist (Standard).
+8. Nach zwei bis vier Wochen ansehen: „Seiten“ (Fehler bei der Indexierung), „Händlereinträge“ und „Produkt-Snippets“ (Fehler in den Produktdaten), „Leistung“ (Suchanfragen; dort stehen auch die Aufrufe aus KI-Antworten). Befunde an die Hauptsitzung geben.
+9. Einmalig drei Adressen im Test für Rich-Suchergebnisse prüfen (https://search.google.com/test/rich-results): eine Extensions-Packung, einen Topper, die Startseite.
+
+### 4.3 Bing Webmaster Tools (für Bing, Copilot und die Suche in ChatGPT)
+
+1. https://www.bing.com/webmasters öffnen, anmelden.
+2. „Aus Google Search Console importieren“ wählen (übernimmt Bestätigung und Sitemap).
+3. Unter „IndexNow“ prüfen, ob nach `npm run indexnow` (M15) Adressen ankommen.
+4. „AI Performance“ zeigt später, wie oft die Seite in Copilot-Antworten als Quelle erscheint.
+5. Optional: https://www.bingplaces.com → Eintrag für das Atelier anlegen (kann aus dem Google-Unternehmensprofil importiert werden).
+
+### 4.4 Google-Unternehmensprofil (lokale Suche und Karte)
+
+1. https://business.google.com öffnen → „Unternehmen hinzufügen“.
+2. Name genau wie auf der Website: **Andréia's Fashion Hair**. Keine Zusätze wie „Extensions Iserlohn“ (Google sperrt Profile mit Zusätzen im Namen).
+3. Kategorie: die treffendste aus Googles Liste wählen, so wenige wie möglich. Nach meinem Wissen gibt es dort Einträge für Perückengeschäfte, Haarverlängerung und Haarersatz; die genaue Bezeichnung in der Liste suchen. Welche passt, hängt davon ab, ob im Atelier auch eingesetzt wird (Rückfrage 12).
+4. Adresse: Flehmestr. 2, 58642 Iserlohn. Kommen Kundinnen nur nach Terminabsprache, das im Profil so angeben; Öffnungszeiten nur eintragen, wenn das Atelier dann wirklich besetzt ist.
+5. Telefon +49 176 23681585, Website `https://andreasfashionhair.com`.
+6. Bestätigung durchführen (Google verlangt meist ein kurzes Video von Eingang, Schild und Arbeitsplatz oder schickt eine Postkarte).
+7. Echte Fotos hochladen: Eingang, Arbeitsplatz, Andréia bei der Arbeit, fertige Stücke. Keine KI-bearbeiteten Bilder.
+8. Unter „Produkte“ fünf bis zehn Stücke mit Preis und Link eintragen; unter „Leistungen“ Maßanfertigung und Farbberatung.
+9. **Überall dieselben Angaben** (Name, Adresse, Telefon in genau dieser Schreibweise): Impressum, Kontaktseite, Unternehmensprofil, Instagram, Facebook, WhatsApp Business.
+10. Den Standort-Pin prüfen und der Hauptsitzung die Koordinaten geben (Rechtsklick auf den Pin in Google Maps); sie kommen dann in die Unternehmensdaten (M7).
+
+### 4.5 Echte Kundenstimmen einholen
+
+- **Wo:** im Google-Unternehmensprofil (dort helfen sie der lokalen Suche und sind für Kundinnen glaubwürdig). Im Profil unter „Rezensionen erhalten“ gibt es einen kurzen Link.
+- **Wann:** einige Tage nach der Lieferung, persönlich per WhatsApp. Vorschlag: „Liebe Frau …, ich hoffe, Ihr Stück sitzt, wie Sie es sich gewünscht haben. Wenn Sie mögen, schreiben Sie ein paar ehrliche Zeilen: [Link]. Das hilft anderen bei der Entscheidung. Herzlich, Andréia“.
+- **Regeln:** jede Kundin fragen, nicht nur die zufriedenen; kein Rabatt, kein Geschenk für eine Bewertung; nichts selbst schreiben oder ändern; auf jede Bewertung kurz und freundlich antworten.
+- **Auf der Website** erscheinen Stimmen erst, wenn die Kundin dem schriftlich zustimmt (Vorname genügt) und dabeisteht, wie geprüft wird, dass sie gekauft hat (§ 5b Abs. 3 UWG). Sterne in den Suchergebnissen gibt es für eigene Bewertungen auf der eigenen Seite nicht (Googles Regel); deshalb werden sie auch nicht als Daten ausgezeichnet (Abschnitt 5).
+
+### 4.6 Optional: Google Merchant Center
+
+Kostenlose Produkteinträge im Reiter „Shopping“. Konto unter https://merchants.google.com anlegen, Website bestätigen (gleicher DNS-Weg wie 4.2), Produkte „automatisch von der Website“ übernehmen lassen (liest die Produktdaten aus M8). Erst nach Paket B sinnvoll. Dort Versand und Rückgabe so eintragen wie auf der Seite; Einträge im Merchant Center haben Vorrang vor den Daten der Website.
