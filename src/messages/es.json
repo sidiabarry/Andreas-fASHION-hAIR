@@ -1463,7 +1463,8 @@
     },
     "shop": {
       "title": "Disponible *ya*",
-      "lead": "Estos paquetes están listos en el taller. Tono y cantidad se confirman en persona antes de que pague."
+      "lead": "Estos paquetes están listos en el taller. Tono y cantidad se confirman en persona antes de que pague.",
+      "more": "Más paquetes junto a su técnica"
     },
     "faq": {
       "title": "Las preguntas que casi todas nuestras clientas hacen",

@@ -250,11 +250,11 @@
 .xt-pack > svg { color: var(--af-gold); transition: transform var(--af-dur) var(--af-ease); }
 .xt-pack:is(:hover, :focus-visible) b { color: var(--af-gold); }
 .xt-pack:is(:hover, :focus-visible) > svg { transform: translateX(4px); }
-.xt-packs > .xt-link { margin-top: 4px; }
 .xt-packs--request { display: grid; justify-items: start; gap: 24px; }
 
 /* e) Abschluss */
-.xt-ch__end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 32px; }
+.xt-ch__end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: 16px; }
+.xt-ch__nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 32px; margin-left: auto; }
 
 /* Techniken ohne Packung (Tape-In, Keratin): Tafel links (1–5), Texte rechts (7–12) untereinander */
 .xt-ch__plate { margin: 0; }
@@ -303,6 +303,8 @@
 .xe-color__row { grid-column: 7 / 13; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
 /* ---------- 7, 8 Bestand, Fragen ---------- */
+.xt-shop__more { display: grid; gap: 4px; }
+.xt-shop__more ul { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 0; padding: 0; list-style: none; }
 .xe-consult { margin-top: clamp(48px, 6vw, 80px); }
 .xe-faq { max-width: 880px; }
 .xe-faq .af-faq { margin-top: var(--xt-head-gap); }
@@ -410,8 +412,9 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xt-ch[data-request] .xt-ch__body { margin-top: 32px; }
   .xt-ch[data-request] .xt-band { gap: 24px; }
   .xt-ch[data-request] .xt-more__lists { grid-template-columns: minmax(0, 1fr); }
-  .xt-ch__end { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; margin-top: 24px; }
-  .xt-ch__end > :last-child { justify-self: end; text-align: right; }
+  .xt-ch__end { display: grid; gap: 8px; margin-top: 16px; }
+  .xt-ch__nav { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 16px; margin: 0; }
+  .xt-ch__nav > :last-child:not(:first-child) { justify-self: end; text-align: right; }
 
   /* Vergleich: waagerecht wischbar, je Spalte einrastend, erste Spalte klebt */
   .xt-compare table { width: auto; min-width: 0; }

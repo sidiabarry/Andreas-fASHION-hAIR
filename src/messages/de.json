@@ -1463,7 +1463,8 @@
     },
     "shop": {
       "title": "Sofort *bestellbar*",
-      "lead": "Diese Packungen liegen im Atelier bereit. Farbton und Menge werden persönlich bestätigt, bevor Sie bezahlen."
+      "lead": "Diese Packungen liegen im Atelier bereit. Farbton und Menge werden persönlich bestätigt, bevor Sie bezahlen.",
+      "more": "Weitere Packungen bei ihrer Technik"
     },
     "faq": {
       "title": "Fragen, die fast jede Kundin stellt",

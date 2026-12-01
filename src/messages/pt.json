@@ -1463,7 +1463,8 @@
     },
     "shop": {
       "title": "Pronta *entrega*",
-      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar."
+      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar.",
+      "more": "Mais pacotes junto da técnica"
     },
     "faq": {
       "title": "Perguntas que quase toda cliente faz",

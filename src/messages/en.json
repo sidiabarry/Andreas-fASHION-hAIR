@@ -1463,7 +1463,8 @@
     },
     "shop": {
       "title": "Ready *to order*",
-      "lead": "These packs are ready in the atelier. Shade and quantity are confirmed personally before you pay."
+      "lead": "These packs are ready in the atelier. Shade and quantity are confirmed personally before you pay.",
+      "more": "More packs with their technique"
     },
     "faq": {
       "title": "Questions almost every customer asks",

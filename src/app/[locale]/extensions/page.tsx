@@ -19,7 +19,7 @@ import type { Product } from "@/data/catalog";
 import { METHOD_FACTS, methodShowcases } from "@/data/methods";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import type { MethodId } from "@/lib/collection";
+import { methodOf, type MethodId } from "@/lib/collection";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
 import { pageMetadata } from "@/lib/seo";
@@ -65,6 +65,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const packs = byCategory("extensions").filter(available);
   const showcases = methodShowcases(available);
   const inShop = showcases.filter((s) => s.products.length > 0).map((s) => s.id);
+  const loosePacks = packs.filter((p) => !methodOf(p));
   const minPrice = packs.length ? Math.min(...packs.map((p) => p.priceCents)) : null;
   const whatsapp = company.social.whatsapp;
   const m = (id: MethodId, key: string) => t(`ext.methods.${id}.${key}`);
@@ -432,9 +433,6 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                           </li>
                         ))}
                       </ul>
-                      <Link className="xt-link" href={{ pathname: "/anfrage", query: { produkt: `${name}, ${t("ext.labels.otherColors")}`, thema: "extensions" } }}>
-                        {t("ext.labels.otherColors")} <Arrow />
-                      </Link>
                     </div>
                   ) : (
                     <div className="xt-packs xt-packs--request">
@@ -446,15 +444,23 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                   )}
                 </div>
 
+                {/* Eine Zeile zum Schluss: andere Farben (links), Übersicht und nächste Technik (rechts) */}
                 <div className="xt-ch__end">
-                  <a className="xt-link" href="#techniken">
-                    {t("ext.labels.toOverview")}
-                  </a>
-                  {next ? (
-                    <a className="xt-link" href={`#technik-${next.id}`}>
-                      {t("ext.labels.next", { name: m(next.id, "name") })} <Arrow />
-                    </a>
+                  {s.products.length ? (
+                    <Link className="xt-link" href={{ pathname: "/anfrage", query: { produkt: `${name}, ${t("ext.labels.otherColors")}`, thema: "extensions" } }}>
+                      {t("ext.labels.otherColors")} <Arrow />
+                    </Link>
                   ) : null}
+                  <div className="xt-ch__nav">
+                    <a className="xt-link" href="#techniken">
+                      {t("ext.labels.toOverview")}
+                    </a>
+                    {next ? (
+                      <a className="xt-link" href={`#technik-${next.id}`}>
+                        {t("ext.labels.next", { name: m(next.id, "name") })} <Arrow />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </section>
@@ -545,7 +551,8 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             <SwipeRegion className="xe-color__row" label={t("ext.labels.colorRegion")}>
               {colorPicks.map((p) => (
                 <div className="xt-frame__box xt-frame__box--photo" key={p.slug}>
-                  <Image alt="" fill sizes="(max-width: 760px) 60vw, 240px" src={p.image} />
+                  {/* Alternativtext: lokalisierter Farbname (Untertitel bis zum ersten Komma) */}
+                  <Image alt={productText(p, locale).subtitle.split(",")[0].trim()} fill sizes="(max-width: 760px) 60vw, 240px" src={p.image} />
                 </div>
               ))}
             </SwipeRegion>
@@ -562,11 +569,28 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             </h2>
             <p className="xt-lead">{t("ext.shop.lead")}</p>
           </header>
-          <div className="af-grid">
-            {packs.map((product, index) => (
-              <ProductCard key={product.slug} locale={locale} priority={index < 2} product={product} />
-            ))}
-          </div>
+          {/* Packungen mit Technik stehen schon als Zeilen in ihrem Kapitel; hier nur die übrigen (z. B. Double Drawn) */}
+          {inShop.length ? (
+            <div className="xt-shop__more">
+              <p className="xt-micro">{t("ext.shop.more")}</p>
+              <ul>
+                {inShop.map((id) => (
+                  <li key={id}>
+                    <a className="xt-link" href={`#technik-${id}-packungen`}>
+                      {m(id, "name")} <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {loosePacks.length ? (
+            <div className="af-grid">
+              {loosePacks.map((product, index) => (
+                <ProductCard key={product.slug} locale={locale} priority={index < 2} product={product} />
+              ))}
+            </div>
+          ) : null}
           <div className="af-consultcard xe-consult">
             <div className="af-stack">
               <p className="af-mono">{t("extensions.packKicker")}</p>
