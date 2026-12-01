@@ -192,6 +192,7 @@
 .xt-ch__aside { grid-column: 10 / 13; justify-self: end; }
 .xt-ch__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; }
 .xt-ch__num { font-size: clamp(3rem, 4.6vw, 4.2rem); line-height: 0.82; }
+.xt-ch__meta .xt-micro { white-space: nowrap; }
 .xt-ch__rule { width: 56px; height: 1px; background: color-mix(in srgb, var(--af-gold) 60%, transparent); }
 .xt-ch__name + .xt-tag { margin-top: 12px; }
 
@@ -308,7 +309,7 @@
 .xe-consult { margin-top: clamp(48px, 6vw, 80px); }
 .xe-faq { max-width: 880px; }
 .xe-faq .af-faq { margin-top: var(--xt-head-gap); }
-.xe-faq .af-faq summary { min-height: 64px; padding: 12px 0; font-family: var(--af-display); font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+.xe-faq .af-faq summary { min-height: 56px; padding: 8px 0; font-family: var(--af-display); font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
 .xe-faq .af-faq summary i { width: 44px; height: 44px; }
 .xe-faq .af-faq summary i::before, .xe-faq .af-faq summary i::after { top: 21.5px; left: 15px; }
 .xe-faq .af-faq details p { max-width: 62ch; padding-bottom: 24px; font-size: 1rem; line-height: 1.6; }
@@ -377,7 +378,6 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xf__pick { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
   .xf__name { font-size: 1.15rem; }
   .xf { min-height: 0; }
-  .xe-faq .af-faq summary { min-height: 56px; padding: 8px 0; }
 
   /* Kopf: Link zur Packungsreihe rechts neben Ziffer und Zähler; bei Techniken ohne Packung folgt der Anfrage-Knopf im Kapitel */
   .xt-ch__head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-bottom: 24px; }
