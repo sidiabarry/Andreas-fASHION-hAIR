@@ -234,6 +234,21 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Benachrichtigung der Inhaberin per Telegram</h3>
+        <p>
+          Damit Bestellungen, Anfragen und Widerrufe schnell bearbeitet werden, erhält die
+          Inhaberin bei jedem Eingang zusätzlich zur E-Mail eine kurze Nachricht über den
+          Messenger-Dienst Telegram (über einen eigenen Telegram-Bot). Diese Nachricht enthält nur
+          die Art des Eingangs, die Bestell- oder Vorgangsnummer, bei Bestellungen die bestellten
+          Stücke und den Gesamtbetrag sowie bei Anfragen das gewählte Thema. Ihren Namen, Ihre
+          Anschrift, E-Mail-Adresse und Telefonnummer sowie Ihre Nachricht übermitteln wir nicht an
+          Telegram; diese Angaben erhält die Inhaberin ausschließlich per E-Mail und in unserer
+          Datenbank. Telegram kann die Nachricht daher keiner Person zuordnen. Telegram ist kein
+          Auftragsverarbeiter für uns; Anbieter des Dienstes ist Telegram (Datenschutzerklärung:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>). Rechtsgrundlage ist Art. 6
+          Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der zügigen Bearbeitung Ihres
+          Anliegens.
+        </p>
       </section>
 
       <section>
@@ -246,6 +261,7 @@ export default function Page({ company: c }: { company: Company }) {
           Empfänger haben wir Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO)
           vereinbart. Eine Kopie können Sie bei uns anfordern. Welche Grundlage im Einzelfall gilt,
           steht in der Liste in Abschnitt 12.
+          Für Telegram findet nach unserer Einschätzung keine Übermittlung Ihrer personenbezogenen Daten in ein Drittland statt, weil die Nachricht keine Angaben enthält, die Telegram Ihnen zuordnen kann (siehe Abschnitt 12).
         </p>
       </section>
 
@@ -344,7 +360,7 @@ export default function Page({ company: c }: { company: Company }) {
           Rechtslage ändert.
         </p>
         <p>
-          Stand: {c.effectiveDate ?? <Missing field="effectiveDate" label="Datum, ab dem die Datenschutzerklärung gilt" />}
+          Stand: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="Datum, ab dem die Datenschutzerklärung gilt" />}
         </p>
       </section>
     </>

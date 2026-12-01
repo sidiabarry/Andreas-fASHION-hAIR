@@ -70,6 +70,8 @@ export type Company = {
   disputeResolution: "not_willing" | "willing" | null;
   /** Datum, ab dem die Rechtstexte gelten (z. B. "1. Dezember 2026"); beim Livegang setzen */
   legalEffectiveDate: string | null;
+  /** Stand der Datenschutzerklärung, falls abweichend (sonst gilt legalEffectiveDate). */
+  privacyEffectiveDate?: string | null;
   /** Öffentliche Website (kanonische Domain nach dem Umzug). */
   siteUrl: string;
 };
@@ -135,6 +137,8 @@ export const company: Company = {
   // Wird beim Livegang gesetzt.
   // Stand der Rechtstexte (vom Auftraggeber festgelegt, 21.11.2026).
   legalEffectiveDate: "21. November 2026",
+  // Datenschutzerklärung zuletzt geändert: Telegram-Benachrichtigung ohne personenbezogene Daten (1.12.2026).
+  privacyEffectiveDate: "1. Dezember 2026",
   // Hauptadresse seit 30.11.2026 (Domain über Vercel gekauft); die Umgebungsvariable SITE_URL hat Vorrang.
   siteUrl: "https://andreasfashionhair.com",
 };
