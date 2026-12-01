@@ -22,20 +22,25 @@ const securityHeaders = [
 ];
 
 /**
- * Eigene Domain als Hauptadresse (SITE_URL): Die Vercel-Adresse des Projekts leitet dauerhaft dorthin,
+ * Frühere Adressen des Shops: die Vercel-Adresse des Projekts und die alte Domain. Sie greifen, sobald die Domain
+ * am Projekt hängt (die .de-Domain stellt die Inhaberin um); alte Pfade wie /products landen danach über
+ * legacyRedirects() auf der richtigen neuen Seite.
+ */
+const OLD_HOSTS = ["andreas-fashion-hair.vercel.app", "andreasfashionhair.de", "www.andreasfashionhair.de"];
+
+/**
+ * Eigene Domain als Hauptadresse (SITE_URL): Frühere Adressen leiten dauerhaft dorthin,
  * damit es jede Seite nur unter einer Adresse gibt. Ohne eigene Domain (Vorschau, lokal) passiert nichts.
  */
 function domainRedirects() {
   const site = process.env.SITE_URL?.replace(/\/$/, "");
   if (!site || !/^https:\/\//.test(site) || site.endsWith(".vercel.app")) return [];
-  return [
-    {
-      source: "/:path*",
-      has: [{ type: "host" as const, value: "andreas-fashion-hair.vercel.app" }],
-      destination: `${site}/:path*`,
-      permanent: true,
-    },
-  ];
+  return OLD_HOSTS.map((value) => ({
+    source: "/:path*",
+    has: [{ type: "host" as const, value }],
+    destination: `${site}/:path*`,
+    permanent: true,
+  }));
 }
 
 const nextConfig: NextConfig = {

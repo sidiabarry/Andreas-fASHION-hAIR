@@ -3,8 +3,8 @@
     "siteName": "Andréia's Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Echthaar-Topper, Perücken und Haarsysteme",
-    "defaultDescription": "Wie neu geboren. Extensions, Topper, Front-Lace-Perücken, Pony und Haarsysteme aus Echthaar, von der HaarManufaktur in Iserlohn. Jedes Haarteil ein Einzelstück.",
+    "defaultTitle": "Andréia's Fashion Hair | Echthaar-Extensions, Topper, Perücken",
+    "defaultDescription": "Echthaar-Extensions zur Haarverlängerung, Topper, Perücken und Haarsysteme aus dem Atelier in Iserlohn. Handgefertigt, persönlich beraten, Versand mit DHL.",
     "ogAlt": "Der goldene Phönix von Andréia's Fashion Hair auf dunklem Grund"
   },
   "common": {
@@ -320,32 +320,44 @@
     "topper": {
       "label": "Topper",
       "need": "Mehr Fülle am Oberkopf",
-      "caption": "Für mehr Fülle an Scheitel und Oberkopf – Ihr eigenes Haar an den Seiten bleibt."
+      "caption": "Für mehr Fülle an Scheitel und Oberkopf – Ihr eigenes Haar an den Seiten bleibt.",
+      "metaTitle": "Haartopper aus Echthaar",
+      "metaDescription": "Haartopper aus Echthaar für mehr Fülle an Scheitel und Oberkopf. Jedes Stück gibt es einmal, von Hand gefertigt in Iserlohn. Farbberatung per Foto."
     },
     "peruecken": {
       "label": "Perücken",
       "need": "Ein ganz neuer Ansatz",
-      "caption": "Front Lace für den ganzen Kopf, wenn Sie Haaransatz und Länge neu wählen möchten."
+      "caption": "Front Lace für den ganzen Kopf, wenn Sie Haaransatz und Länge neu wählen möchten.",
+      "metaTitle": "Front-Lace-Perücken aus Echthaar",
+      "metaDescription": "Front-Lace-Perücken aus Echthaar für den ganzen Kopf, von Hand gefertigt in Iserlohn. Jede Perücke gibt es einmal. Persönliche Beratung zu Farbe und Sitz."
     },
     "pony": {
       "label": "Pony",
       "need": "Nur die Stirnpartie",
-      "caption": "Vorhangpony (Curtain Bangs) und Topper Pony: Stirn und Ansatz gefüllt, ohne eigenes Haar zu schneiden."
+      "caption": "Vorhangpony (Curtain Bangs) und Topper Pony: Stirn und Ansatz gefüllt, ohne eigenes Haar zu schneiden.",
+      "metaTitle": "Pony-Haarteile aus Echthaar",
+      "metaDescription": "Vorhangpony (Curtain Bangs) und Topper Pony aus Echthaar: Stirn und Ansatz gefüllt, ohne eigenes Haar zu schneiden. Jedes Stück gibt es einmal."
     },
     "maenner": {
       "label": "Für Männer",
       "need": "Haarsystem für ihn",
-      "caption": "Haarsysteme und Haarprothesen auf Mikrohaut, lagernd oder nach Maß gefertigt."
+      "caption": "Haarsysteme und Haarprothesen auf Mikrohaut, lagernd oder nach Maß gefertigt.",
+      "metaTitle": "Haarsysteme für Männer aus Echthaar",
+      "metaDescription": "Haarsysteme und Haarprothesen für Männer aus Echthaar, lagernd oder nach Maß gefertigt. Persönliche Beratung zu Farbe, Dichte und Sitz."
     },
     "pflege": {
       "label": "Pflege",
       "need": "Halt und Pflege",
-      "caption": "Kleber, Tapes und Lösungsmittel, die wir im Atelier selbst verwenden."
+      "caption": "Kleber, Tapes und Lösungsmittel, die wir im Atelier selbst verwenden.",
+      "metaTitle": "Pflege und Befestigung",
+      "metaDescription": "Kleber, Tapes und Lösungsmittel, die wir im Atelier selbst verwenden."
     },
     "extensions": {
       "label": "Extensions",
       "need": "Mehr Länge und Fülle",
-      "caption": "Echthaar-Extensions in mehreren Methoden. Die gelisteten Packungen können Sie direkt bestellen, alles andere wird persönlich für Sie zusammengestellt."
+      "caption": "Echthaar-Extensions in mehreren Methoden. Die gelisteten Packungen können Sie direkt bestellen, alles andere wird persönlich für Sie zusammengestellt.",
+      "metaTitle": "Echthaar-Extensions kaufen",
+      "metaDescription": "Echthaar-Extensions zur Haarverlängerung und Haarverdichtung, direkt bestellbar: Clip-in, Tressen und Tapes ab {from}. Farbberatung per Foto, Versand mit DHL."
     }
   },
   "product": {
@@ -435,7 +447,11 @@
     "colorMatch": "Unsicher? Ihr Ton wird vorab mit einem Foto Ihres Haares abgeglichen.",
     "otherColors": "Auch in anderen Farben auf Anfrage",
     "otherColorsCta": "Wunschfarbe anfragen",
-    "otherColorsTopic": "{name}, in anderer Farbe"
+    "otherColorsTopic": "{name}, in anderer Farbe",
+    "metaOffer": "{price}. Versand mit {carrier}, gesetzliches Widerrufsrecht 14 Tage.",
+    "metaOfferCustom": "{price}. Maßanfertigung in {mFrom} bis {mTo} Werktagen.",
+    "metaSold": "Dieses Einzelstück ist vergeben. Ein ähnliches Stück entsteht auf Wunsch nach Maß.",
+    "titleNumbered": "{title} (Nr. {id})"
   },
   "price": {
     "smallBusiness": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
@@ -479,7 +495,9 @@
       "mittel": "31 bis 45 cm",
       "lang": "ab 46 cm"
     },
-    "imageNote": "Produktbilder mit KI bearbeitet."
+    "imageNote": "Produktbilder mit KI bearbeitet.",
+    "metaTitle": "Extensions, Topper und Perücken aus Echthaar",
+    "metaDescription": "Alle Stücke aus dem Atelier in Iserlohn: Echthaar-Extensions, Topper, Perücken, Pony und Haarsysteme. Jedes Haarteil gibt es einmal, Extensions in Packungen."
   },
   "cart": {
     "title": "Ihr Warenkorb",
@@ -618,8 +636,8 @@
     "countryHint": "Für Länder außerhalb der EU erhalten Sie die Versandkosten vor der Bestätigung."
   },
   "about": {
-    "metaTitle": "Über Andréia",
-    "metaDescription": "Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar, angefangen in Rio de Janeiro. Heute führt sie ihr Atelier in Iserlohn: Extensions, Topper, Perücken und Haarsysteme aus Echthaar, auch nach Maß.",
+    "metaTitle": "Über Andréia Pereira Da Costa",
+    "metaDescription": "Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar, zuerst in Rio de Janeiro. Heute fertigt sie in Iserlohn Extensions, Topper und Perücken aus Echthaar.",
     "kicker": "Über Andréia",
     "title": "Es ist nicht nur Haar. *Es ist viel mehr.*",
     "lead": "Die Geschichte von Andréia Pereira Da Costa: von Rio de Janeiro in ein Atelier in Iserlohn.",
@@ -1216,8 +1234,8 @@
     }
   },
   "ext": {
-    "metaTitle": "Echthaar-Extensions: sieben Techniken, Farbe nach Wunsch",
-    "metaDescription": "Echthaar-Extensions, handgefertigt von Andréia in Iserlohn: Clip-in, extra dünnes Tressenband, Genius Weft, Butterfly Weft, Invisible Tape, Tape-In und Keratin-Bondings. In drei Fragen zur passenden Technik, jede Farbe auf Anfrage.",
+    "metaTitle": "Echthaar-Extensions: Haarverlängerung und Haarverdichtung",
+    "metaDescription": "Echthaar-Extensions für mehr Länge und Fülle: Clip-in, Tressen, Tapes und Bondings. Packungen ab {from}, jeder Farbton auf Anfrage, Beratung per Foto.",
     "hero": {
       "kicker": "Extensions · Echthaar · handgefertigt in Iserlohn",
       "title": "Ihr Haar. *Nur länger und voller.*",

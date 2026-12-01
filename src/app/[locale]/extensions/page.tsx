@@ -22,7 +22,7 @@ import { Link } from "@/i18n/navigation";
 import { methodOf, type MethodId } from "@/lib/collection";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
-import { pageMetadata } from "@/lib/seo";
+import { clip, extensionsFromPrice, pageMetadata } from "@/lib/seo";
 import { soldSlugs } from "@/server/sold";
 
 import "@/components/extensions/extensions.css";
@@ -30,7 +30,8 @@ import "@/components/extensions/extensions.css";
 export async function generateMetadata({ params }: PageProps<"/[locale]/extensions">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ext" });
-  return pageMetadata({ description: t("metaDescription"), locale: locale as Locale, path: "/extensions", title: t("metaTitle") });
+  const from = extensionsFromPrice(await soldSlugs(), locale as Locale);
+  return pageMetadata({ description: from ? t("metaDescription", { from }) : clip(t("hero.lead")), locale: locale as Locale, path: "/extensions", title: t("metaTitle") });
 }
 
 /** „Text *betont*“ → Text mit <em> (kursive Display-Schrift als Akzent). */

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { products, VISIBLE_CATEGORY_IDS } from "@/data/catalog";
-import { LOCALES } from "@/i18n/locales";
+import { FALLBACK_LOCALE, LOCALES } from "@/i18n/locales";
 import { siteUrl } from "@/lib/seo";
 
 const STATIC = ["", "/extensions", "/massanfertigung", "/kollektion", "/anfrage", "/ueber-andrea", "/kontakt", "/versand-und-zahlung", "/impressum", "/datenschutz", "/agb", "/widerruf", "/widerruf/erklaeren"];
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => `/produkt/${p.slug}`),
   ];
   return paths.flatMap((path) => {
-    const languages = Object.fromEntries([...LOCALES.map((l) => [l, `${base}/${l}${path}`]), ["x-default", `${base}/de${path}`]]);
+    const languages = Object.fromEntries([...LOCALES.map((l) => [l, `${base}/${l}${path}`]), ["x-default", `${base}/${FALLBACK_LOCALE}${path}`]]);
     return LOCALES.map((locale) => ({
       alternates: { languages },
       changeFrequency: path.startsWith("/produkt") || path.startsWith("/kollektion") ? ("weekly" as const) : ("monthly" as const),

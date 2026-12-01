@@ -67,8 +67,9 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Alles außer Next-Interna, Medien und Dateien mit Endung (robots.txt, sitemap.xml, llms.txt …)
-      source: "/((?!_next/|assets/|api/|.*\\.[a-zA-Z0-9]{2,5}$).*)",
+      // Alles außer Next-Interna, Medien und Dateien mit Endung (robots.txt, sitemap.xml, llms.txt …);
+      // das Web-App-Manifest hat eine längere Endung und wird eigens ausgenommen
+      source: "/((?!_next/|assets/|api/|manifest\\.webmanifest$|.*\\.[a-zA-Z0-9]{2,5}$).*)",
     },
   ],
 };

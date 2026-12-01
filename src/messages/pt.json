@@ -3,8 +3,8 @@
     "siteName": "Andréia's Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Toppers, perucas e próteses capilares de cabelo humano",
-    "defaultDescription": "Como renascer. Extensões, toppers, perucas front lace, franjas e próteses capilares de cabelo humano, da HaarManufaktur em Iserlohn, Alemanha. Cada peça capilar é única.",
+    "defaultTitle": "Andréia's Fashion Hair | Mega hair, toppers e perucas",
+    "defaultDescription": "Extensões de cabelo humano (mega hair), toppers, perucas e próteses capilares do ateliê em Iserlohn, Alemanha. Feito à mão, atendimento pessoal, envio via DHL.",
     "ogAlt": "A fênix dourada da Andréia's Fashion Hair sobre fundo escuro"
   },
   "common": {
@@ -320,32 +320,44 @@
     "topper": {
       "label": "Toppers",
       "need": "Mais volume no topo da cabeça",
-      "caption": "Para mais volume na risca e no topo da cabeça – o seu próprio cabelo nas laterais é mantido."
+      "caption": "Para mais volume na risca e no topo da cabeça – o seu próprio cabelo nas laterais é mantido.",
+      "metaTitle": "Toppers de cabelo humano",
+      "metaDescription": "Toppers de cabelo humano para mais volume na risca e no topo da cabeça. Cada peça é única, feita à mão em Iserlohn. Consultoria de cor por foto."
     },
     "peruecken": {
       "label": "Perucas",
       "need": "Um visual totalmente novo",
-      "caption": "Front lace para a cabeça inteira, quando você quer escolher de novo a linha do cabelo e o comprimento."
+      "caption": "Front lace para a cabeça inteira, quando você quer escolher de novo a linha do cabelo e o comprimento.",
+      "metaTitle": "Perucas lace front de cabelo humano",
+      "metaDescription": "Perucas front lace de cabelo humano para a cabeça inteira, feitas à mão em Iserlohn. Cada peruca é única. Atendimento pessoal sobre cor e ajuste."
     },
     "pony": {
       "label": "Franjas",
       "need": "Só a região da testa",
-      "caption": "Franja cortina (curtain bangs) e topper franja: testa e raiz preenchidas, sem cortar o seu próprio cabelo."
+      "caption": "Franja cortina (curtain bangs) e topper franja: testa e raiz preenchidas, sem cortar o seu próprio cabelo.",
+      "metaTitle": "Franjas de cabelo humano",
+      "metaDescription": "Franja cortina (curtain bangs) e topper franja de cabelo humano: testa e raiz preenchidas, sem cortar o seu próprio cabelo. Cada peça é única."
     },
     "maenner": {
       "label": "Para homens",
       "need": "Prótese capilar para ele",
-      "caption": "Próteses capilares com base de micropele, em estoque ou feitas sob medida."
+      "caption": "Próteses capilares com base de micropele, em estoque ou feitas sob medida.",
+      "metaTitle": "Prótese capilar masculina de cabelo humano",
+      "metaDescription": "Próteses capilares masculinas de cabelo humano, em estoque ou feitas sob medida. Atendimento pessoal sobre cor, densidade e ajuste."
     },
     "pflege": {
       "label": "Cuidados",
       "need": "Fixação e cuidados",
-      "caption": "Colas, fitas adesivas (tapes) e removedores que usamos no nosso próprio ateliê."
+      "caption": "Colas, fitas adesivas (tapes) e removedores que usamos no nosso próprio ateliê.",
+      "metaTitle": "Cuidados e fixação",
+      "metaDescription": "Colas, fitas adesivas (tapes) e removedores que usamos no nosso próprio ateliê."
     },
     "extensions": {
       "label": "Extensões",
       "need": "Mais comprimento e volume",
-      "caption": "Extensões de cabelo humano em vários métodos. Os pacotes listados podem ser pedidos diretamente; todo o resto é montado pessoalmente para você."
+      "caption": "Extensões de cabelo humano em vários métodos. Os pacotes listados podem ser pedidos diretamente; todo o resto é montado pessoalmente para você.",
+      "metaTitle": "Mega hair de cabelo humano: extensões para comprar",
+      "metaDescription": "Extensões de cabelo humano (mega hair) para mais comprimento e volume: tic tac, telas e fita adesiva a partir de {from}. Envio via DHL."
     }
   },
   "product": {
@@ -435,7 +447,11 @@
     "colorMatch": "Na dúvida? Seu tom é comparado previamente com uma foto do seu cabelo.",
     "otherColors": "Também em outras cores, sob consulta",
     "otherColorsCta": "Solicitar a cor desejada",
-    "otherColorsTopic": "{name}, em outra cor"
+    "otherColorsTopic": "{name}, em outra cor",
+    "metaOffer": "{price}. Envio via {carrier}, direito legal de arrependimento de 14 dias.",
+    "metaOfferCustom": "{price}. Feito sob medida em {mFrom} a {mTo} dias úteis.",
+    "metaSold": "Esta peça única já encontrou o seu lar. Sob consulta, fazemos uma peça parecida sob medida.",
+    "titleNumbered": "{title} (nº {id})"
   },
   "price": {
     "smallBusiness": "Conforme o § 19 da Lei alemã do IVA (UStG), não é cobrado IVA.",
@@ -479,7 +495,9 @@
       "mittel": "31 a 45 cm",
       "lang": "a partir de 46 cm"
     },
-    "imageNote": "Imagens dos produtos editadas com IA."
+    "imageNote": "Imagens dos produtos editadas com IA.",
+    "metaTitle": "Mega hair, toppers e perucas de cabelo humano",
+    "metaDescription": "Todas as peças do ateliê em Iserlohn: extensões de cabelo humano, toppers, perucas, franjas e próteses capilares. Cada peça capilar é única."
   },
   "cart": {
     "title": "Sua sacola",
@@ -618,8 +636,8 @@
     "countryHint": "Para países fora da UE, você recebe os custos de envio antes da confirmação."
   },
   "about": {
-    "metaTitle": "Sobre a Andréia",
-    "metaDescription": "A Andréia trabalha com cabelo desde os 19 anos, começando no Rio de Janeiro. Hoje, ela conduz o próprio ateliê em Iserlohn: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
+    "metaTitle": "Sobre a Andréia Pereira Da Costa",
+    "metaDescription": "A Andréia trabalha com cabelo desde os 19 anos, primeiro no Rio de Janeiro. Hoje ela faz em Iserlohn extensões, toppers e perucas de cabelo humano.",
     "kicker": "Sobre a Andréia",
     "title": "Não é só cabelo. *É muito mais.*",
     "lead": "A história de Andréia Pereira Da Costa: do Rio de Janeiro a um ateliê em Iserlohn.",
@@ -1216,8 +1234,8 @@
     }
   },
   "ext": {
-    "metaTitle": "Extensões de cabelo humano: sete técnicas, cor à sua escolha",
-    "metaDescription": "Extensões de cabelo humano, feitas à mão pela Andréia em Iserlohn: Clip-in, tela extrafina, Genius Weft, Butterfly Weft, Invisible Tape, Tape-In e bondings de queratina. Em três perguntas, você chega à técnica ideal; qualquer cor sob consulta.",
+    "metaTitle": "Extensões de cabelo humano (mega hair): sete técnicas",
+    "metaDescription": "Mega hair de cabelo humano para mais comprimento e volume: tic tac (clip-in), telas, fita adesiva e queratina. Pacotes a partir de {from}, qualquer cor.",
     "hero": {
       "kicker": "Extensões · cabelo humano · feitas à mão em Iserlohn",
       "title": "Seu cabelo. *Só que mais longo e mais volumoso.*",

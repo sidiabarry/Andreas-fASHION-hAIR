@@ -31,7 +31,7 @@ import {
 } from "@/lib/collection";
 import { hairColorHex } from "@/lib/hair-colors";
 import { formatPrice } from "@/lib/money";
-import { pageMetadata } from "@/lib/seo";
+import { extensionsFromPrice, pageMetadata } from "@/lib/seo";
 import { parseBaseCm, parseLengthCm } from "@/lib/units";
 import { soldSlugs } from "@/server/sold";
 
@@ -43,18 +43,23 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   const { kategorie, methode, farbe, laenge } = await searchParams;
   const t = await getTranslations({ locale });
   const category = isCategoryId(kategorie) ? kategorie : null;
+  // Kategorie-Ansichten sind eigene, indexierbare Seiten: Canonical, hreflang und og:url tragen denselben Parameter
+  const path = category ? `/kollektion?kategorie=${category}` : "/kollektion";
+  const sold = await soldSlugs();
+  const from = extensionsFromPrice(sold, locale as Locale);
   const meta = pageMetadata({
-    description: category ? t(`categories.${category}.caption`) : t("collection.lead"),
+    description:
+      category === "extensions" && !from ? t("categories.extensions.caption") : category ? t(`categories.${category}.metaDescription`, { from: from ?? "" }) : t("collection.metaDescription"),
     locale: locale as Locale,
-    path: "/kollektion",
-    title: category ? t(`categories.${category}.label`) : t("collection.title"),
+    path,
+    title: category ? t(`categories.${category}.metaTitle`) : t("collection.metaTitle"),
   });
-  if (category) {
-    // Kategorie-Ansichten sind eigene, indexierbare Seiten
-    meta.alternates = { ...meta.alternates, canonical: `/${locale}/kollektion?kategorie=${category}` };
+  // Leere Kategorie und gefilterte Ansichten: ein einziges Signal (nicht indexieren, Links folgen, kein Canonical)
+  const empty = category !== null && !products.some((p) => p.category === category);
+  if (empty || parseMethod(methode) || parseColorGroup(farbe) || parseLengthBand(laenge)) {
+    meta.robots = { follow: true, index: false };
+    meta.alternates = undefined;
   }
-  // Gefilterte Ansichten sind Dubletten der Kategorie: nicht indexieren
-  if (parseMethod(methode) || parseColorGroup(farbe) || parseLengthBand(laenge)) meta.robots = { follow: true, index: false };
   return meta;
 }
 

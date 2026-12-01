@@ -3,8 +3,8 @@
     "siteName": "Andréia's Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Toppers, pelucas y sistemas capilares de cabello natural",
-    "defaultDescription": "Como volver a nacer. Extensiones, toppers, pelucas front lace, flequillos y sistemas capilares de cabello natural, de la HaarManufaktur en Iserlohn, Alemania. Cada pieza capilar es única.",
+    "defaultTitle": "Andréia's Fashion Hair | Extensiones, toppers y pelucas",
+    "defaultDescription": "Extensiones de cabello natural, toppers, pelucas y sistemas capilares del taller en Iserlohn, Alemania. Hecho a mano, asesoría personal, envío con DHL.",
     "ogAlt": "El fénix dorado de Andréia's Fashion Hair sobre fondo oscuro"
   },
   "common": {
@@ -320,32 +320,44 @@
     "topper": {
       "label": "Toppers",
       "need": "Más volumen en la parte superior",
-      "caption": "Para más volumen en la raya y la coronilla – su propio cabello de los lados se mantiene."
+      "caption": "Para más volumen en la raya y la coronilla – su propio cabello de los lados se mantiene.",
+      "metaTitle": "Toppers de cabello natural",
+      "metaDescription": "Toppers de cabello natural para más volumen en la raya y la coronilla. Cada pieza es única, hecha a mano en Iserlohn. Asesoría de color por foto."
     },
     "peruecken": {
       "label": "Pelucas",
       "need": "Un nacimiento totalmente nuevo",
-      "caption": "Front lace para toda la cabeza, cuando quiere elegir de nuevo el nacimiento del cabello y el largo."
+      "caption": "Front lace para toda la cabeza, cuando quiere elegir de nuevo el nacimiento del cabello y el largo.",
+      "metaTitle": "Pelucas lace front de cabello natural",
+      "metaDescription": "Pelucas front lace de cabello natural para toda la cabeza, hechas a mano en Iserlohn. Cada peluca es única. Asesoría personal sobre color y ajuste."
     },
     "pony": {
       "label": "Flequillos",
       "need": "Solo la zona del flequillo",
-      "caption": "Flequillo cortina (curtain bangs) y topper flequillo: frente y nacimiento rellenos, sin cortar su propio cabello."
+      "caption": "Flequillo cortina (curtain bangs) y topper flequillo: frente y nacimiento rellenos, sin cortar su propio cabello.",
+      "metaTitle": "Flequillos postizos de cabello natural",
+      "metaDescription": "Flequillo cortina (curtain bangs) y topper flequillo de cabello natural: frente y nacimiento rellenos, sin cortar su propio cabello."
     },
     "maenner": {
       "label": "Para hombres",
       "need": "Sistema capilar para él",
-      "caption": "Sistemas capilares y prótesis capilares sobre micropiel, en stock o hechos a medida."
+      "caption": "Sistemas capilares y prótesis capilares sobre micropiel, en stock o hechos a medida.",
+      "metaTitle": "Prótesis capilar para hombres",
+      "metaDescription": "Prótesis capilares y sistemas capilares de cabello natural para hombres, en stock o a medida. Asesoría personal sobre color, densidad y ajuste."
     },
     "pflege": {
       "label": "Cuidado",
       "need": "Sujeción y cuidado",
-      "caption": "Adhesivos, cintas y disolventes que usamos nosotros mismos en el taller."
+      "caption": "Adhesivos, cintas y disolventes que usamos nosotros mismos en el taller.",
+      "metaTitle": "Cuidado y fijación",
+      "metaDescription": "Adhesivos, cintas y disolventes que usamos nosotros mismos en el taller."
     },
     "extensions": {
       "label": "Extensiones",
       "need": "Más largo y volumen",
-      "caption": "Extensiones de cabello natural en varios métodos. Los paquetes de la lista se piden directamente; todo lo demás se prepara para usted en persona."
+      "caption": "Extensiones de cabello natural en varios métodos. Los paquetes de la lista se piden directamente; todo lo demás se prepara para usted en persona.",
+      "metaTitle": "Comprar extensiones de cabello natural",
+      "metaDescription": "Extensiones de cabello natural para más largo y volumen, listas para pedir: de clip, cortinas y adhesivas desde {from}. Envío con DHL."
     }
   },
   "product": {
@@ -435,7 +447,11 @@
     "colorMatch": "¿Dudas? Su tono se compara antes con una foto de su cabello.",
     "otherColors": "También en otros colores bajo consulta",
     "otherColorsCta": "Consultar su color",
-    "otherColorsTopic": "{name}, en otro color"
+    "otherColorsTopic": "{name}, en otro color",
+    "metaOffer": "{price}. Envío con {carrier}, derecho legal de desistimiento de 14 días.",
+    "metaOfferCustom": "{price}. Hecho a medida en {mFrom} a {mTo} días laborables.",
+    "metaSold": "Esta pieza única ya ha encontrado su hogar. Bajo pedido se hace una pieza similar a medida.",
+    "titleNumbered": "{title} (n.º {id})"
   },
   "price": {
     "smallBusiness": "No se aplica IVA conforme al § 19 de la ley alemana del IVA (pequeña empresa).",
@@ -479,7 +495,9 @@
       "mittel": "de 31 a 45 cm",
       "lang": "desde 46 cm"
     },
-    "imageNote": "Imágenes de producto editadas con IA."
+    "imageNote": "Imágenes de producto editadas con IA.",
+    "metaTitle": "Extensiones, toppers y pelucas de cabello natural",
+    "metaDescription": "Todas las piezas del taller en Iserlohn: extensiones de cabello natural, toppers, pelucas, flequillos y sistemas capilares. Cada pieza capilar es única."
   },
   "cart": {
     "title": "Su cesta",
@@ -618,8 +636,8 @@
     "countryHint": "Para países fuera de la UE, recibe los gastos de envío antes de la confirmación."
   },
   "about": {
-    "metaTitle": "Sobre Andréia",
-    "metaDescription": "Andréia trabaja con cabello desde los 19 años, empezando en Río de Janeiro. Hoy dirige su taller en Iserlohn: extensiones, toppers, pelucas y sistemas capilares de cabello natural, también a medida.",
+    "metaTitle": "Sobre Andréia Pereira Da Costa",
+    "metaDescription": "Andréia trabaja con cabello desde los 19 años, primero en Río de Janeiro. Hoy hace en Iserlohn extensiones, toppers y pelucas de cabello natural.",
     "kicker": "Sobre Andréia",
     "title": "No es solo cabello. *Es mucho más.*",
     "lead": "La historia de Andréia Pereira Da Costa: de Río de Janeiro a un taller en Iserlohn.",
@@ -1216,8 +1234,8 @@
     }
   },
   "ext": {
-    "metaTitle": "Extensiones de cabello natural: siete técnicas, cualquier color",
-    "metaDescription": "Extensiones de cabello natural, hechas a mano por Andréia en Iserlohn: clip-in, cortina extrafina, Genius Weft, Butterfly Weft, Invisible Tape, Tape-In y bondings de queratina. La técnica adecuada en tres preguntas, cualquier color bajo consulta.",
+    "metaTitle": "Extensiones de cabello natural: clip, adhesivas, queratina",
+    "metaDescription": "Extensiones de cabello natural para más largo y volumen: de clip, adhesivas, cortina y queratina. Paquetes desde {from}, cualquier tono bajo consulta.",
     "hero": {
       "kicker": "Extensiones · cabello natural · hechas a mano en Iserlohn",
       "title": "Su cabello. *Solo más largo y con más volumen.*",

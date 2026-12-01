@@ -32,7 +32,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
-import { pageMetadata, siteUrl } from "@/lib/seo";
+import { pageMetadata, productDescription, productTitle, siteUrl } from "@/lib/seo";
 import { methodOf } from "@/lib/collection";
 import { parseBaseCm, parseLengthCm } from "@/lib/units";
 import { soldSlugs } from "@/server/sold";
@@ -41,13 +41,26 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/produkt/
   const { locale, slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  const text = productText(product, locale as Locale);
+  const lang = locale as Locale;
+  const t = await getTranslations({ locale });
+  const text = productText(product, lang);
+  const numbered = (value: string) => t("product.titleNumbered", { id: product.id, title: value });
+  const title = productTitle(product, text, numbered, (p) => productText(p, lang));
+  const twin = title !== `${text.name}, ${text.subtitle}`;
+  // Treffer in der Suche: kurzer Satz zum Stück, dann Preis und Lieferangabe (Preis nur serverseitig aus dem Katalog)
+  const isSold = product.sold || (await soldSlugs()).has(product.slug);
+  const price = formatPrice(product.priceCents, lang);
+  const offerLine = isSold
+    ? t("product.metaSold")
+    : product.madeToOrder
+      ? t("product.metaOfferCustom", { ...deliveryParams(), price })
+      : t("product.metaOffer", { carrier: company.shippingCarrier ?? "", price });
   return pageMetadata({
-    description: text.description,
+    description: productDescription(text.description, offerLine, twin ? numbered : undefined),
     image: product.image,
-    locale: locale as Locale,
+    locale: lang,
     path: `/produkt/${product.slug}`,
-    title: `${text.name}, ${text.subtitle}`,
+    title,
   });
 }
 

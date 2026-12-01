@@ -3,8 +3,8 @@
     "siteName": "Andréia's Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Human hair toppers, wigs and hair systems",
-    "defaultDescription": "Reborn. Extensions, toppers, front lace wigs, fringes and hair systems in human hair, from the HaarManufaktur in Iserlohn, Germany. Every hairpiece is one of a kind.",
+    "defaultTitle": "Andréia's Fashion Hair | Human hair extensions, toppers, wigs",
+    "defaultDescription": "Human hair extensions for length and volume, toppers, lace front wigs and hair systems from the atelier in Iserlohn. Handmade, personal advice, DHL shipping.",
     "ogAlt": "The golden phoenix of Andréia's Fashion Hair on a dark background"
   },
   "common": {
@@ -320,32 +320,44 @@
     "topper": {
       "label": "Toppers",
       "need": "More volume on top",
-      "caption": "For more fullness at the parting and crown – your own hair at the sides stays."
+      "caption": "For more fullness at the parting and crown – your own hair at the sides stays.",
+      "metaTitle": "Human hair toppers for thinning hair",
+      "metaDescription": "Human hair toppers for more volume at the parting and crown. Each piece exists once, handmade in Iserlohn. Colour advice from a photo."
     },
     "peruecken": {
       "label": "Wigs",
       "need": "A completely new hairline",
-      "caption": "Front lace for the whole head, when you want to choose your hairline and length anew."
+      "caption": "Front lace for the whole head, when you want to choose your hairline and length anew.",
+      "metaTitle": "Human hair lace front wigs",
+      "metaDescription": "Lace front wigs in human hair for the whole head, handmade in Iserlohn. Each wig exists once. Personal advice on colour and fit."
     },
     "pony": {
       "label": "Fringes",
       "need": "Just the fringe area",
-      "caption": "Curtain bangs and fringe toppers: forehead and hairline filled, without cutting your own hair."
+      "caption": "Curtain bangs and fringe toppers: forehead and hairline filled, without cutting your own hair.",
+      "metaTitle": "Human hair fringes and curtain bangs",
+      "metaDescription": "Curtain bangs and fringe toppers in human hair: forehead and hairline filled without cutting your own hair. Each piece exists once."
     },
     "maenner": {
       "label": "For men",
       "need": "Hair system for him",
-      "caption": "Hair systems and hair prostheses on micro skin, in stock or made to measure."
+      "caption": "Hair systems and hair prostheses on micro skin, in stock or made to measure.",
+      "metaTitle": "Human hair systems for men",
+      "metaDescription": "Hair systems and hair prostheses for men in human hair, in stock or made to measure. Personal advice on colour, density and fit."
     },
     "pflege": {
       "label": "Care",
       "need": "Hold and care",
-      "caption": "Adhesives, tapes and solvents that we use in the atelier ourselves."
+      "caption": "Adhesives, tapes and solvents that we use in the atelier ourselves.",
+      "metaTitle": "Care and attachment",
+      "metaDescription": "Adhesives, tapes and solvents that we use in the atelier ourselves."
     },
     "extensions": {
       "label": "Extensions",
       "need": "More length and volume",
-      "caption": "Human hair extensions in several methods. You can order the listed packs directly; everything else is put together for you personally."
+      "caption": "Human hair extensions in several methods. You can order the listed packs directly; everything else is put together for you personally.",
+      "metaTitle": "Buy human hair extensions",
+      "metaDescription": "Human hair extensions for length and volume, ready to order: clip-in, wefts and tape-in from {from}. Colour advice from a photo, shipped with DHL."
     }
   },
   "product": {
@@ -435,7 +447,11 @@
     "colorMatch": "Unsure? Your shade is matched in advance with a photo of your hair.",
     "otherColors": "Also in other colours on request",
     "otherColorsCta": "Request your colour",
-    "otherColorsTopic": "{name}, in another colour"
+    "otherColorsTopic": "{name}, in another colour",
+    "metaOffer": "{price}. Shipped with {carrier}, statutory 14-day right of withdrawal.",
+    "metaOfferCustom": "{price}. Made to measure in {mFrom} to {mTo} working days.",
+    "metaSold": "This one-of-a-kind piece has found its home. A similar piece can be made to measure on request.",
+    "titleNumbered": "{title} (no. {id})"
   },
   "price": {
     "smallBusiness": "No VAT is charged in accordance with § 19 of the German VAT Act (small business).",
@@ -479,7 +495,9 @@
       "mittel": "31 to 45 cm",
       "lang": "46 cm and longer"
     },
-    "imageNote": "Product images edited with AI."
+    "imageNote": "Product images edited with AI.",
+    "metaTitle": "Human hair extensions, toppers and wigs",
+    "metaDescription": "Every piece from the atelier in Iserlohn: human hair extensions, toppers, wigs, fringes and hair systems. Each hairpiece exists once, extensions come in packs."
   },
   "cart": {
     "title": "Your bag",
@@ -618,8 +636,8 @@
     "countryHint": "For countries outside the EU, you'll receive the shipping costs before confirmation."
   },
   "about": {
-    "metaTitle": "About Andréia",
-    "metaDescription": "Andréia has worked with hair since she was 19, starting in Rio de Janeiro. Today she runs her atelier in Iserlohn: extensions, toppers, wigs and hair systems in human hair, also made to measure.",
+    "metaTitle": "About Andréia Pereira Da Costa",
+    "metaDescription": "Andréia has worked with hair since she was 19, first in Rio de Janeiro. Today she makes human hair extensions, toppers and wigs in Iserlohn.",
     "kicker": "About Andréia",
     "title": "It's not just hair. *It's so much more.*",
     "lead": "The story of Andréia Pereira Da Costa: from Rio de Janeiro to an atelier in Iserlohn.",
@@ -1216,8 +1234,8 @@
     }
   },
   "ext": {
-    "metaTitle": "Human hair extensions: seven techniques, any colour",
-    "metaDescription": "Human hair extensions, handmade by Andréia in Iserlohn: clip-in, extra-thin weft band, Genius Weft, Butterfly Weft, Invisible Tape, tape-in and keratin bonds. Find your technique in three questions, any colour on request.",
+    "metaTitle": "Human hair extensions: clip-in, wefts, tape-in",
+    "metaDescription": "Human hair extensions for length and volume: clip-in, wefts, tape-in and keratin bonds. Packs from {from}, any shade on request, advice from a photo.",
     "hero": {
       "kicker": "Extensions · human hair · handmade in Iserlohn",
       "title": "Your hair. *Just longer and fuller.*",
