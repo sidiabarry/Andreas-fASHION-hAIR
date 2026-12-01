@@ -323,7 +323,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             <section aria-labelledby={`technik-${s.id}-title`} className="xt-ch" data-gf={`kante-${s.id}`} data-gf-a="0.8" data-gf-ma="0.65" data-request={s.onRequest || undefined} id={`technik-${s.id}`} key={s.id}>
               <div className="af-wrap xt-ch__in">
                 <header className="xt-ch__head">
-                  <div className="xt-ch__titles" data-gf-quiet>
+                  <div className="xt-ch__titles">
                     <p className="xt-ch__meta">
                       <span aria-hidden="true" className="xt-num xt-ch__num">
                         {ROMAN[i]}
@@ -332,10 +332,12 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                       <span className="xt-micro">{t("ext.labels.count", { n: i + 1 })}</span>
                       {s.onRequest ? <span className="xt-pill">{t("ext.labels.onRequestBadge")}</span> : null}
                     </p>
-                    <h2 className="xt-title xt-ch__name" id={`technik-${s.id}-title`}>
+                    <h2 className="xt-title xt-ch__name" data-gf-quiet id={`technik-${s.id}-title`}>
                       {name}
                     </h2>
-                    <p className="xt-tag">{m(s.id, "tagline")}</p>
+                    <p className="xt-tag" data-gf-quiet>
+                      {m(s.id, "tagline")}
+                    </p>
                   </div>
                   <div className="xt-ch__aside" data-gf-quiet>
                     {s.products.length ? (

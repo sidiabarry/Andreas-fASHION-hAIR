@@ -227,6 +227,8 @@ function startSeam(host: HTMLElement) {
   let tFill = 0;
   let tSum = 0;
   let prevDraw = 0;
+  /** Bildschirm mit mehr als 60 Hz erkannt (Mittel je unter 11 ms gesehen) */
+  let hiRefresh = false;
   let slowFor = 0;
   let fastFor = 0;
   let dyingFor = 0;
@@ -413,7 +415,10 @@ function startSeam(host: HTMLElement) {
     regulate(ts);
   }
 
-  /** Selbstregelung: Bildzeit über 60 Bilder; über 20 ms für 2 s eine Stufe hinab, unter 12 ms für 10 s höchstens eine hinauf. */
+  /**
+   * Selbstregelung: Bildzeit über 60 Bilder; über 20 ms für 2 s eine Stufe hinab, unter 12 ms (an 60 Hz: ohne verpasstes
+   * Bild) für 10 s höchstens eine Stufe hinauf; auf der untersten Stufe unter 30 Bildern/s für 3 s: Feld blendet aus.
+   */
   const regulate = (ts: number) => {
     if (prevDraw > 0) {
       const ft = ts - prevDraw;
@@ -424,8 +429,10 @@ function startSeam(host: HTMLElement) {
       const avg = tSum / tFill;
       info.frameMs = Math.round(avg * 10) / 10;
       if (tFill >= 30) {
+        if (avg < 11) hiRefresh = true;
         slowFor = avg > 20 ? slowFor + ft : 0;
-        fastFor = avg < 12 ? fastFor + ft : 0;
+        // „unter 12 ms“: An 60 Hz liegt der Bildabstand nie darunter; dort zählt „kein Bild verpasst“ (≤ 18,3 ms) als Luft.
+        fastFor = avg < (hiRefresh ? 12 : 18.3) ? fastFor + ft : 0;
         const lowest = tier === tiers.length - 1;
         dyingFor = lowest && avg > 1000 / 30 ? dyingFor + ft : 0;
         if (dyingFor > 3000) giveUp();
