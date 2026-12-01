@@ -928,3 +928,212 @@ Alle Schritte sind kostenlos. DNS-Einträge kann die Hauptsitzung bei Vercel set
 ### 4.6 Optional: Google Merchant Center
 
 Kostenlose Produkteinträge im Reiter „Shopping“. Konto unter https://merchants.google.com anlegen, Website bestätigen (gleicher DNS-Weg wie 4.2), Produkte „automatisch von der Website“ übernehmen lassen (liest die Produktdaten aus M8). Erst nach Paket B sinnvoll. Dort Versand und Rückgabe so eintragen wie auf der Seite; Einträge im Merchant Center haben Vorrang vor den Daten der Website.
+
+## 5. Was bewusst nicht gemacht wird und warum
+
+| Nicht | Warum |
+| --- | --- |
+| Bewertungssterne (`aggregateRating`, `review`) | Es gibt keine erhobenen Bewertungen; erfinden ist ausgeschlossen. Und selbst mit echten: Google zeigt für Bewertungen, die ein Unternehmen über sich selbst sammelt, keine Sterne. |
+| Jagd auf FAQ-Suchergebnisse | Google zeigt sie seit 7.5.2026 nicht mehr. Die vorhandenen `FAQPage`-Daten bleiben (sie stimmen mit dem Text überein und schaden nicht), mehr Aufwand fließt nicht hinein. |
+| `HowTo`-Daten, Suchfeld-Daten (`SearchAction`) | Beide Darstellungen hat Google abgeschafft (2023 bzw. 2024; aus Wissen, heute nicht erneut geprüft). |
+| `VideoObject` auf Produktseiten | Googles Video-Funktionen gelten nur für Seiten, deren Hauptzweck ein einzelnes Video ist; ein Produktfilm gilt als Beiwerk. |
+| `priceValidUntil` | Die Preise haben kein Enddatum. Ein erfundenes Datum wäre falsch, ein abgelaufenes blendet den Händlereintrag aus. |
+| `lastmod` für Produkte und Rechtstexte | Im Katalog gibt es kein Änderungsdatum. Google wertet das Feld nur, wenn es nachweislich stimmt. |
+| `geo`, Gründungsjahr, Facebook-Profil in den Daten | Nicht im Repo belegt (Rückfragen 3–5). |
+| `llms-full.txt`, Markdown-Kopien jeder Seite | Kein Anbieter bestätigt die Nutzung, Google ignoriert sie ausdrücklich; doppelte Pflege ohne belegten Nutzen. |
+| KI-Crawler aussperren oder bevorzugen | Aussperren kostet Sichtbarkeit in ChatGPT, Claude und Perplexity. Eigene Gruppen in `robots.txt` hätten keinen Vorteil und würden die Sperre von Warenkorb und Kasse für diese Crawler aufheben. |
+| Seiten je Stadt („Extensions Dortmund“), je Farbe oder je Suchvariante | Googles Spam-Regel gegen massenhaft erzeugte Seiten; außerdem unwahr, solange es dort kein Angebot gibt. |
+| Gefilterte Kollektionsadressen indexieren | Die Technik-Seiten des Ratgebers sind die besseren Einstiege; Filteransichten mit ein bis vier Stücken wären dünne Dubletten. |
+| Englische, spanische, portugiesische Pfade (`/en/product/…`) | Hunderte neue Adressen und Weiterleitungen für einen kleinen Effekt; die Wörter stehen in Titel, Überschrift und Text. |
+| hreflang nach Ländern (`pt-BR`, `es-MX`, `en-US`) | Es gibt je Sprache eine Fassung; Länder-Varianten ohne eigene Inhalte bringen nichts. |
+| Versteckter Text, Begriffslisten, Texte „für die Maschine“ | Verstößt gegen die Richtlinien und gegen den Ton des Ateliers. Google: „kein Umschreiben für KI nötig“. |
+| Automatisch erzeugte Ratgeberartikel in Menge | Allgemeinwissen ohne eigene Erfahrung ist genau das, was Google abwertet. Mehr Inhalte erst mit Andréias Antworten (3.5). |
+| Analyse-Skripte, Tag-Manager, Bewertungs-Widgets, eingebettete Karten | Kein Drittanbieter im Browser. Messung über Search Console und Bing Webmaster Tools (serverseitig bei Google und Microsoft, nichts im Browser der Kundin). |
+| Suchfeld auf der Seite | Bei 60 Stücken leisten Kategorien, Filter und Technik-Finder mehr; lohnt ab etwa 100 Stücken. Der Vorschlag steht für später in Abschnitt 6. |
+| Aussagen zu Krankenkasse, Wirkung gegen Haarausfall, Tragedauer in Wochen | Entscheidung der Inhaberin bzw. nicht belegt. |
+| `HairSalon` als Unternehmenstyp | Unklar, ob im Atelier eingesetzt wird (Rückfrage 12). |
+| Pushen, Live-Änderungen an DNS, Search Console | Nur Hauptsitzung und Inhaberin. |
+
+## 6. Erlebnis, das gern kaufen lässt
+
+Maßstab ist `besucher.md`: Wer kommt, ist vorsichtig, liest am Handy in kurzen Stücken, will sich wiedererkennen, den Preis sehen und fragen können, bevor sie sich festlegt. Vertrauen entscheidet, nicht Rabatt. Gemessen am 1.12.2026 mit 390 × 844 px (Anhang A.4).
+
+**Was schon stimmt:** Die Startseite beantwortet im ersten Bildschirm „Ist das für mich?“ und bietet eine Hauptaktion. Bezahlen nach persönlicher Bestätigung, Widerruf und Lieferzeit stehen direkt am Kaufknopf. Die Hinweise „mit KI bearbeitet“ und „Farbe kann abweichen“ sind ehrlich und sichtbar. Kein Countdown, kein Streichpreis. axe ohne Verstöße; kein waagerechtes Scrollen in vier Sprachen.
+
+Maßnahmen nach Wirkung. In Klammern, wer sie umsetzt; Strang H setzt nur die mit **H** markierten um und meldet die übrigen dem Orchestrator.
+
+| Nr. | Bereich | Befund (belegt) | Maßnahme | Wer |
+| --- | --- | --- | --- | --- |
+| E1 | Klarheit | Produktseite am Handy: Im ersten Bildschirm stehen nur Brotkrume und Bild. Name bei 850 px, Preis bei 1 026 px, Kaufknopf bei 1 770 px, WhatsApp bei 1 986 px (Bildschirmhöhe 844 px). Zwei der vier Fragen aus `besucher.md` („Was kostet es?“, „Wie frage ich nach?“) bleiben unbeantwortet. | Am Handy Name und Preis über das Bild stellen (eine `<h1>`, Reihenfolge per CSS, kein doppelter Text) oder die Bildhöhe auf etwa 56 % des Bildschirms begrenzen; die ruhige WhatsApp-Zeile direkt unter den Preis. | `shop-conversion` |
+| E2 | Vertrauen | Geteilte Produktlinks zeigen ein falsch deklariertes Hochformat-Bild. Die Kundinnen kommen aus WhatsApp und Instagram. | Vorschaubilder im Querformat (M11). | **H** |
+| E3 | Vertrauen | Keine einzige echte Stimme, kein echtes Foto von Andréia im Atelier (Symbolbilder). Bei hohem Preis und Scham ist das der größte fehlende Beleg. | Kundenstimmen über das Unternehmensprofil (4.5), echtes Porträt und Atelierfotos (Rückfrage 7), danach auf „Über Andréia“ und der Startseite zeigen. | Inhaberin, dann `home-design` |
+| E4 | Lesbarkeit | Kollektion: 94 % des Textes kleiner als 16 px, 54 % kleiner als 14 px (Kartenname 12,8 px, Preis 13,8 px, Filterbeschriftung 11,2 px). Für Leserinnen ab 60 zu klein. | Name und Preis der Karte mindestens 16 px, Nebenangaben mindestens 14 px, Filterbeschriftungen mindestens 13 px mit vollem Kontrast. | Strang G |
+| E5 | Geschwindigkeit | Jede Seite, auch Impressum und 404, trägt rund 110 KB Produktliste im HTML (`CartProvider` erhält alle 60 Stücke); 38–79 % des HTML sind eingebettete Daten. | Dem Warenkorb nur die Stücke geben, die im Warenkorb oder auf der Merkliste liegen (bei Bedarf nachladen). Erwartung: HTML der Textseiten um mehr als die Hälfte kleiner. | `platform` mit `shop-conversion` |
+| E6 | Geschwindigkeit | Startseite: Menü öffnen dauert bei gedrosselter CPU 488 ms, davon 307 ms Warten auf den Hauptfaden (Haarfeld); LCP 2,7 s (Ziel 2,5 s); der Film (1 072 KB) lädt sofort. | Haarfeld erst nach dem ersten Bild starten und während Eingaben anhalten; Film mit Standbild beginnen und erst bei Sichtbarkeit laden. | `home-design` (Strang F für `fx/**`) |
+| E7 | Klarheit | 25 Fragen über drei Seitentypen verteilt; „Was ist …?“ nirgends in einem Satz. | Fragen-Seite und Ratgeber (M12, M13), Antwort im ersten Satz. | **H** |
+| E8 | Klarheit | Der Treffer in der Suche nennt keinen Preis und ist bei 51 von 78 Seiten abgeschnitten. | Titel und Beschreibungen mit Preis und Lieferangabe (M4). | **H** |
+| E9 | Bedienung | Kontaktseite: Telefon, E-Mail und WhatsApp sind nur 22 px hoch (Ziel 44 px); Brotkrume der Produktseite 32 px; Lichtschalter der Kollektion 40 px. | Mindesthöhe 44 px über Innenabstand (nur CSS). | `shop-conversion` |
+| E10 | Sprache | Der vorbereitete WhatsApp-Text ist auf allen Sprachen deutsch („Hallo Andréia, ich interessiere mich …“), auch auf der portugiesischen Seite. | Auf Portugiesisch den Text portugiesisch, sonst wie von Andréia gewünscht (Rückfrage 6). | Strang A |
+| E11 | Lesbarkeit | Startseite: „45 Einzelstücke im Atelier“ in 9,9 px, „Extensions im Atelier“ in 9,6 px; Grundpreis der Vitrine 12,5 px. | Mindestens 12 px für Kennzeichnungen, 14 px für Preisangaben; Stückzahl ganz weglassen, wenn sie wie in „Wonach suchen Sie?“ nicht mehr gewünscht ist. | `home-design` |
+| E12 | Barrierefreiheit | Auf jeder Seite steht `<h2>Im Warenkorb` (Schublade) im HTML vor der `<h1>`; die 404-Seite hat im rohen HTML kein `lang`. | Überschrift der Schublade als `<p>` mit `aria-label` am Dialog oder Schublade nach dem Hauptinhalt ausgeben; 404 prüfen. | `shop-conversion`, `platform` |
+| E13 | Aufmerksamkeit | Seitenlängen am Handy: Extensions 27 Bildschirme, Startseite 19, Kollektion 17. | Kein Kürzen von Inhalt, aber Sprungmarken oben („Zu den Techniken“, „Zu den Fragen“) und die neuen kurzen Seiten als Abkürzung verlinken. | B, `home-design` |
+| E14 | Finden | Keine Suche. | Zurückgestellt (Abschnitt 5). Wenn später gewünscht: Suchfeld im Menü über die schon geladene Produktliste, Treffer nach Name, Farbe, Technik, Länge; ohne Drittanbieter. | später |
+
+**Reihenfolge der Empfehlung:** E1, E3, E4 (Kaufentscheidung am Handy), dann E2, E7, E8 (kommen mit Strang H), dann E5, E6 (Geschwindigkeit), dann E9–E13.
+
+**Barrierefreiheit rechtlich:** Das Barrierefreiheitsstärkungsgesetz gilt seit 28.6.2025 für Online-Shops; Kleinstunternehmen, die Dienstleistungen erbringen, sind nach meinem Wissen ausgenommen (heute nicht nachgeprüft, Einordnung durch `legal-compliance`). Unabhängig davon ist Lesbarkeit hier Kaufvoraussetzung.
+
+## 7. Recherche: Stand 1.12.2026
+
+Einordnung: **belegt** = steht so in der Originalquelle (Anhang B); **Praxis** = verbreitet und plausibel, aber ohne feste Zusage der Suchmaschine; **Spekulation** = wird behauptet, ist nicht belegt.
+
+| Thema | Stand | Einordnung |
+| --- | --- | --- |
+| Händlereinträge (`Product`/`Offer`) | Pflicht: `name`, `image`, `offers` mit Preis > 0 und Währung. Empfohlen: `availability`, `shippingDetails`, `hasMerchantReturnPolicy`, `itemCondition`, `priceValidUntil`, `sku`, `brand`, `color`, `material`. Nur Seiten, auf denen man kaufen kann. Grundpreis über `UnitPriceSpecification` mit `referenceQuantity` (ausdrücklich für die EU). | belegt [B1] |
+| Verfügbarkeit | Erlaubt: `BackOrder`, `Discontinued`, `InStock`, `InStoreOnly`, `LimitedAvailability`, `OnlineOnly`, `OutOfStock`, `PreOrder`, `PreSale`, `SoldOut`. `MadeToOrder` nicht. `PreOrder` nur für noch nicht erschienene Ware. | belegt [B1, B18] |
+| Rückgabe und Versand | Seit 2025 als Regel des Unternehmens möglich (`hasMerchantReturnPolicy`, `hasShippingService`), je auf einer Seite; am Angebot nur für Abweichungen; Angaben im Merchant Center haben Vorrang. Wertgrenzen („kostenlos ab …“) sind nur für die Unternehmensebene beschrieben. | belegt [B2, B3] |
+| Unternehmen | `OnlineStore` für Shops, genauester `LocalBusiness`-Typ für Geschäfte vor Ort; Daten auf Startseite oder „Über uns“, nicht auf jeder Seite; Logo mindestens 112 × 112 px. | belegt [B4, B5] |
+| Name der Website | `WebSite` mit `name`/`alternateName` auf der Startadresse; bei Weiterleitung zählt das Ziel; ein Name je Domain. | belegt [B6] |
+| Favicon | Formate BMP, GIF, ICO, PNG, JPEG, PPM, TIFF (seit 28.8.2026 ausdrücklich aufgelistet); SVG fehlt in der Liste. | belegt [B7] |
+| FAQ-Suchergebnisse | Seit 7.5.2026 nicht mehr angezeigt, Dokumentation am 15.6.2026 entfernt. | belegt [B8] |
+| Videos | Video-Funktionen nur für Seiten, deren Hauptzweck ein Video ist; Produktseite mit Film ausdrücklich nicht. | belegt [B9] |
+| Bewertungen | Sterne nicht für Bewertungen, die ein Unternehmen über sich selbst sammelt oder einbettet; Bewertungen müssen von Nutzern stammen und auf der Seite sichtbar sein. | belegt [B10] |
+| hreflang | Jede Fassung nennt sich selbst und alle anderen, gegenseitig, mit vollständigen Adressen; `x-default` für Nutzer ohne passende Sprache; HTML und Sitemap gleichwertig. | belegt [B11] |
+| Filteradressen | Empfehlung: gar nicht crawlen lassen (`robots.txt`) oder, wenn doch, leere Kombinationen mit 404; Canonical und `nofollow` gelten als schwächer. Zu `noindex` schweigt die Seite. | belegt [B12]; unsere Lösung `noindex, follow` ist Praxis |
+| Sitemap | `lastmod` nur, wenn nachweislich richtig; `priority` und `changefreq` werden ignoriert. | belegt [B13] |
+| Core Web Vitals | „Gut“: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1. | aus Wissen (web.dev), unverändert seit 2024 |
+| KI-Antworten bei Google | Keine zusätzlichen Anforderungen, kein Sonder-Markup, keine KI-Dateien. Voraussetzung: indexiert und mit Textausschnitt anzeigbar. Empfohlen: Text im HTML, Daten passend zum sichtbaren Text, interne Links, gute Seitenerfahrung, Merchant Center und Unternehmensprofil aktuell. „Mythen“ laut Google: `llms.txt`, Zerstückeln, Umschreiben für KI, gekaufte Erwähnungen, Überschätzen strukturierter Daten. Einstellung „Generative KI in der Suche“ seit 31.8.2026 für alle, Standard: eingeschlossen. | belegt [B14, B15, B16] |
+| KI-Antworten bei Microsoft | Fragen als Überschriften, Antwort in ein bis zwei für sich stimmenden Sätzen, Listen und Tabellen, Titel/H1/Beschreibung im Einklang, wichtige Antworten nicht in Reitern verstecken, IndexNow, aktuelle Inhalte. | belegt [B19, B20] (Empfehlung des Anbieters, keine Messung) |
+| Crawler der KI-Dienste | `OAI-SearchBot` entscheidet über die Suche in ChatGPT, `GPTBot` über Training, `ChatGPT-User` handelt im Auftrag eines Nutzers. Anthropic: `ClaudeBot` (Training), `Claude-SearchBot`, `Claude-User`; alle achten `robots.txt`. Perplexity: `PerplexityBot` (Suche, kein Training), `Perplexity-User`. | belegt [B21, B22, B23] |
+| `llms.txt` | Vorschlag von 2024, kein Standard; kein Anbieter bestätigt, die Datei beim Antworten zu lesen; Google ignoriert sie. | belegt [B15, B24]; Nutzen: Spekulation |
+| Was in KI-Antworten zitiert wird | Rund 38 % der in AI Overviews zitierten Seiten stehen auch unter den ersten zehn Treffern (Ahrefs, März 2026; andere Messungen nennen andere Werte). Zitate, Zahlen und Quellenangaben erhöhten in einem Versuch die Sichtbarkeit um „bis zu 40 %“ (GEO-Studie, 2024, Laborbedingungen). | Studien Dritter [B25, B26]; als Richtung brauchbar, nicht als Zusage |
+| IndexNow | Meldung per `POST` mit Schlüssel-Datei; Bing und Partner, Google nicht. | belegt [B27] |
+| Lokale Suche | Unternehmensprofil nur für Geschäfte mit Kundenkontakt vor Ort oder beim Kunden; Name wie im echten Leben, keine Zusätze; wenige Kategorien; bei Terminbetrieb keine festen Zeiten nötig. | belegt [B28] |
+| Begriffe pt-BR, es | „mega hair“, „fita adesiva“, „queratina“, „tic tac“ als Handelsbegriffe in Brasilien; „extensiones de clip/adhesivas/de queratina“, „cortina“ im Spanischen. | belegt durch Sprachgebrauch großer Marktplätze [B29, B30]; Suchvolumen nicht gemessen |
+| Titel- und Beschreibungslängen (60/155 Zeichen) | Google nennt keine feste Länge; längere Texte werden gekürzt. | Praxis |
+| Preis und Lieferangabe in der Beschreibung | Erhöht die Klickrate bei Kaufabsicht. | Praxis |
+
+## 8. Rückfragen an die Inhaberin
+
+1. **Alte Adresse:** Wer verwaltet `andreasfashionhair.de`, und ab wann darf sie auf die neue Seite weiterleiten? Gehen dort noch Bestellungen ein?
+2. **Bestand:** 52 von 60 Stücken sind nicht abgeglichen und stehen als „begrenzt verfügbar“ in den Daten. Welche sind sicher da?
+3. **Facebook:** Wie lautet die Adresse der Facebook-Seite (nicht der Teilen-Link)?
+4. **Gründung:** In welchem Jahr wurde das Atelier gegründet?
+5. **Standort:** Stimmt der Pin in Google Maps für Flehmestr. 2 (Koordinaten aus Schritt 4.4)?
+6. **Sprachen:** In welchen Sprachen berät Andréia (Deutsch, Portugiesisch; auch Spanisch oder Englisch)? In welcher Sprache soll die vorbereitete WhatsApp-Nachricht ankommen?
+7. **Fotos:** Gibt es ein echtes Porträt und echte Bilder aus dem Atelier, die gezeigt werden dürfen?
+8. **Freigabe:** Liest Andréia die Ratgebertexte und dürfen sie danach „Geprüft von Andréia Pereira Da Costa“ tragen?
+9. **Impressum:** Soll Andréia als inhaltlich Verantwortliche für den Ratgeber genannt werden (§ 18 Abs. 2 MStV)? Empfehlung: ja; Umsetzung durch `legal-compliance`.
+10. **KI-Training:** Dürfen KI-Anbieter die Texte der Seite auch zum Training nutzen (Standard heute: ja)? Die Sichtbarkeit in den KI-Suchen bleibt in beiden Fällen.
+11. **Erfahrung:** Antworten auf die Fragen in Abschnitt 3.5 (Tragedauer, Pflege, Mengen, Ablauf im Atelier).
+12. **Leistungen vor Ort:** Setzt Andréia Extensions selbst ein und passt sie Haarteile an der Kundin an? Davon hängen die Kategorie im Unternehmensprofil und der Unternehmenstyp in den Daten ab.
+13. **Kundenstimmen:** Gibt es schon schriftliche Rückmeldungen von Kundinnen, die mit Einwilligung gezeigt werden dürfen?
+
+## Anhang A: Belege der Bestandsaufnahme
+
+### A.1 Fehler
+
+| Nr. | Fehler | Beleg |
+| --- | --- | --- |
+| F1 | Alte Domain läuft parallel | `curl -I https://www.andreasfashionhair.de/` → 200, alter Shop (Nuxt), Titel „Home - Andrea's Fashion Hair“, eigene Sitemap mit `/products`, `/about` …; `/products` → 200. Keine Weiterleitung auf `.com`. |
+| F2 | `llms.txt` veraltet | `public/llms.txt`, live unter `/llms.txt`: Titel „Andrea's Fashion Hair“, alle Links `https://www.andreasfashionhair.de/…`, „auch auf Englisch“, Extensions fehlen. |
+| F3 | Kategorieseiten widersprüchlich | `/de/kollektion?kategorie=extensions`: Canonical mit Parameter; hreflang-Alternativen und `og:url` ohne (`generateMetadata` in `kollektion/page.tsx` überschreibt nur `canonical`). Die Sitemap nennt die Parameter-Adressen. |
+| F4 | Manifest nicht erreichbar | `/manifest.webmanifest` → 307 `/en/manifest.webmanifest` → 404. Matcher in `src/proxy.ts`: `.*\.[a-zA-Z0-9]{2,5}$`, `webmanifest` hat 11 Zeichen. Jede Seite verlinkt die Datei. `src/app/manifest.ts`: Beschreibung ohne Extensions. |
+| F5 | Kein `favicon.ico` | `/favicon.ico` → 404; vorhanden sind `icon.svg` und `apple-icon.png`. |
+| F6 | Leere Kategorie indexierbar | `/de/kollektion?kategorie=pflege` → 200, eigenes Canonical, Text „Kein Stück verfügbar … 0 Stücke in dieser Auswahl“. |
+| F7 | `og:image` der Produktseiten | Seite 431: `/assets/products/431-1.webp` (3:4, WebP, 290 KB), deklariert 1200 × 630 (`pageMetadata`). |
+| F8 | Startadresse gegen x-default | `/` → 307 `/en` für Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot (kein `Accept-Language`); `x-default` zeigt auf `/de`. |
+| F9 | Unternehmensdaten | `organizationJsonLd()`: `inLanguage` an `LocalBusiness` (dort nicht definiert); `sameAs` mit `facebook.com/share/1AaTrmeRaS/…` (Teilen-Link). |
+| F10 | Maßanfertigung als `PreOrder` | Seite 238: `availability: https://schema.org/PreOrder`; laut Google nur für noch nicht erschienene Ware. |
+
+### A.2 Lücken
+
+| Nr. | Lücke | Beleg |
+| --- | --- | --- |
+| L1 | Produktdaten ohne Versand und Rückgabe | Alle 60 Produktseiten: `Offer` ohne `shippingDetails`, `hasMerchantReturnPolicy`; keine Merkmale, kein Grundpreis. |
+| L2 | Kein `WebSite`-Datensatz | Startseite: nur `Store`+`LocalBusiness` und `FAQPage`. |
+| L3 | „Über Andréia“ ohne Daten | Kein JSON-LD auf `/de/ueber-andrea`. |
+| L4 | Kollektion ohne Liste | Nur `BreadcrumbList` (bewusst so belassen: Google empfiehlt Produktdaten nicht für Listen). |
+| L5 | Filme nicht ausgezeichnet | Acht Stücke mit Film (422, 425, 426, 429–433), kein `VideoObject` (bewusst so belassen, Abschnitt 5). |
+| L6 | Titel und Beschreibungen | 46 von 78 Titeln über 60 Zeichen (bis 101); 51 von 78 Beschreibungen über 160 Zeichen (bis 319). Doppelte Titel: 416/186, 200/17, 63/53. Doppelte Beschreibungen: 263/256, 63/53. |
+| L7 | Suchbegriffe | Vorkommen in allen Texten je Sprache: de „Haarverlängerung“ 0, „Haarverdichtung“ 0, „Haartopper“ 0, „Extensions“ 74, „Topper“ 138; pt „mega hair“ 0, „tic tac“ 0, „extensões“ 82; es „extensiones“ 83, „prótesis capilar“ 2; en „lace front“ 0, „front lace“ 12, „thinning“ 0. |
+| L8 | Kein Einstieg für „Was ist …?“ | Sieben Techniken nur als Kapitel von `/extensions`; kein Glossar, keine Fragen-Seite; Fußzeilen-Link „Häufige Fragen“ → `/#fragen`. |
+| L9 | Alt-Texte der Startseite | 53 von 58 `<img>` mit `alt=""`; davon 16 Menü-Zeichnungen (richtig), aber auch die Produktbilder der Vitrine und der Topper-Karten. Kollektion und Produktseite: Alt-Texte vorhanden. |
+| L10 | Sitemap | 312 Adressen, kein `<lastmod>`, keine Bild-Einträge. |
+| L11 | Keine Suche | Kein Suchfeld im Code. |
+| L12 | Konten | Kein Bestätigungs-Tag für Search Console oder Bing im HTML, kein Hinweis auf ein Unternehmensprofil im Repo. |
+
+Kleinigkeiten: `Host:`-Zeile in `robots.txt`; `<h2>Im Warenkorb` vor der `<h1>`; Pfade in allen Sprachen deutsch; `robots.txt` sperrt Warenkorb und Kasse, die zugleich `noindex` tragen (harmlos).
+
+### A.3 Ladezeit (Playwright, 412 × 823, CPU 4-fach gedrosselt, 1,6 Mbit/s, 150 ms RTT)
+
+| Seite | TTFB | LCP | CLS | TBT | Übertragen | davon JS | Schriften |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/de` | 0,98 s | 2,7 s (Logo) | 0,000 | 333 ms | 1 935 KB (Film 1 072 KB) | 197 KB | 6 Dateien, 176 KB |
+| `/de/extensions` | 0,58 s | 2,2 s (Einleitungstext) | 0,057 | 222 ms | 1 809 KB (Film 1 054 KB) | 267 KB | 6 Dateien, 176 KB |
+| `/de/produkt/…-431` | 0,58 s | 2,1 s (Hauptbild) | 0,000 | 153 ms | 737 KB | 194 KB | 6 Dateien, 176 KB |
+
+- Gemessen über den Proxy der Sitzung, daher eher zu langsam als zu schnell. Feldwerte echter Besucherinnen (Chrome UX Report) gibt es für die neue Domain noch nicht.
+- INP-Näherung (echte Tipps bei gedrosselter CPU): Menü öffnen auf der Startseite 488 ms (307 ms Wartezeit), auf der Kollektion 264 ms; „In den Warenkorb“ 256 ms; Frage aufklappen 144 ms.
+- HTML 144–426 KB unkomprimiert (48–56 KB übertragen), 38–79 % eingebettete React-Daten; die 404-Seite 113 KB.
+- Antwortzeit des Servers ohne Drosselung 0,27–0,60 s.
+
+### A.4 Erlebnis am Handy (Playwright, 390 × 844, reduzierte Bewegung)
+
+| Seite | Länge | Text unter 16 px | Text unter 14 px | Erster Bildschirm |
+| --- | --- | --- | --- | --- |
+| Startseite | 19,4 Bildschirme | 33 % | 18 % | Titel, Einleitung, Hauptknopf, „Wonach suchen Sie?“ |
+| Kollektion | 17,4 | 94 % | 54 % | Titel, Einleitung, Lichtschalter, Kategorien, Filter |
+| Extensions | 26,6 | 40 % | 15 % | Titel, Einleitung, „ab 54,00 € je Packung“ |
+| Produkt 431 | 10,7 | 25 % | 15 % | Brotkrume, Bild, Vorschaubilder; Name bei 850 px, Preis 1 026 px, Kaufknopf 1 770 px, WhatsApp 1 986 px |
+| Produkt 414 | 8,4 | 29 % | 15 % | wie 431; Name 760 px, Preis 868 px, Kaufknopf 1 798 px |
+| Über Andréia | 11,4 | 14 % | 14 % | Titel, Einleitung, Kapitelleiste |
+| Kontakt | 3,2 | 27 % | 11 % | Titel, Atelier, Telefon, E-Mail, WhatsApp (Links 22 px hoch) |
+
+Kein waagerechtes Scrollen, auch nicht auf Portugiesisch.
+
+### A.5 Was nicht geprüft werden konnte
+
+- Daten der Search Console und der Bing Webmaster Tools (kein Zugang): Indexierungsstand, Suchanfragen, Fehlerberichte, Verweise auf die alte Domain.
+- Suchvolumen je Begriff (kein Keyword-Werkzeug angebunden).
+- Ob es ein Google-Unternehmensprofil gibt und was darin steht.
+- Googles Test für Rich-Suchergebnisse (braucht einen angemeldeten Browser bei Google); geprüft wurde stattdessen gegen die Dokumentation.
+- Die echte Linkvorschau in WhatsApp, Instagram und iMessage.
+- Ob die Online-Kasse live offen ist (hängt an Umgebungsvariablen; der Warenkorb arbeitet im Browser).
+- Feldwerte der Core Web Vitals (neue Domain, noch keine Daten).
+- Verhalten von Vercels Bot-Schutz gegenüber echten Crawler-Adressen (getestet wurde nur der User-Agent).
+
+## Anhang B: Quellen (abgerufen am 1.12.2026)
+
+- [B1] Google, Händlereinträge: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- [B2] Google, Rückgaberegeln: https://developers.google.com/search/docs/appearance/structured-data/return-policy
+- [B3] Google, Versandregeln: https://developers.google.com/search/docs/appearance/structured-data/shipping-policy
+- [B4] Google, Organisation: https://developers.google.com/search/docs/appearance/structured-data/organization
+- [B5] Google, Lokales Unternehmen: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- [B6] Google, Name der Website: https://developers.google.com/search/docs/appearance/site-names
+- [B7] Google, Favicon: https://developers.google.com/search/docs/appearance/favicon-in-search
+- [B8] Google, Änderungen der Dokumentation (FAQ-Ende 8.5. und 15.6.2026, `llms.txt` 15.6.2026, Favicon 28.8.2026): https://developers.google.com/search/updates
+- [B9] Google, Videos: https://developers.google.com/search/docs/appearance/video
+- [B10] Google, Bewertungs-Snippets: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- [B11] Google, Sprachfassungen (hreflang): https://developers.google.com/search/docs/specialty/international/localized-versions
+- [B12] Google, Facetten und Filter: https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation
+- [B13] Google, Sitemaps: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- [B14] Google, KI-Funktionen und Ihre Website: https://developers.google.com/search/docs/appearance/ai-features
+- [B15] Google, Leitfaden zur Optimierung für generative KI (15.5.2026): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- [B16] Google, Einstellung „Generative KI in der Suche“: https://support.google.com/webmasters/answer/16908024
+- [B17] Google, Produkt-Snippets: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- [B18] Google Merchant Center, Verfügbarkeit: https://support.google.com/merchants/answer/6324448
+- [B19] Microsoft, Inhalte für KI-Antworten (8.10.2025): https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers
+- [B20] Bing, AI Performance in den Webmaster Tools (10.2.2026): https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- [B21] OpenAI, Crawler: https://developers.openai.com/api/docs/bots
+- [B22] Anthropic, Crawler: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+- [B23] Perplexity, Crawler: https://docs.perplexity.ai/guides/bots
+- [B24] `llms.txt`, Vorschlag: https://llmstxt.org/
+- [B25] Ahrefs, Zitate in AI Overviews (2.3.2026): https://ahrefs.com/blog/ai-overview-citations-top-10/
+- [B26] Aggarwal u. a., „GEO: Generative Engine Optimization“ (KDD 2024): https://arxiv.org/abs/2311.09735
+- [B27] IndexNow, Dokumentation: https://www.indexnow.org/documentation
+- [B28] Google, Richtlinien für Unternehmensprofile: https://support.google.com/business/answer/3038177
+- [B29] Mercado Livre, Begriffe zu mega hair: https://www.mercadolivre.com.br/blog/diferenca-entre-mega-hair-e-aplique
+- [B30] Treatwell España, Arten von Extensiones: https://www.treatwell.es/in-the-glow/extensiones-de-pelo/
+
+Messskripte dieser Bestandsaufnahme (curl-Auswertung, Sitemap-Crawl, Playwright-Messungen) liegen nicht im Repo; `scripts/seo-check.mjs` (M16) ersetzt sie dauerhaft.
