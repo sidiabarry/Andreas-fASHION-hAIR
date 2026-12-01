@@ -251,6 +251,20 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Aviso à titular pelo Telegram</h3>
+        <p>
+          Para que pedidos, consultas e desistências sejam tratados com rapidez, a titular recebe,
+          além do e-mail, uma mensagem curta pelo serviço de mensagens Telegram (por meio de um bot
+          próprio no Telegram). Essa mensagem contém apenas o tipo de entrada, o número do pedido ou
+          do protocolo, nos pedidos as peças pedidas e o valor total e, nas consultas, o assunto
+          escolhido. Não enviamos ao Telegram o seu nome, endereço, e-mail, telefone nem a sua
+          mensagem; a titular recebe esses dados somente por e-mail e no nosso banco de dados. Por
+          isso, o Telegram não consegue associar a mensagem a nenhuma pessoa. O Telegram não atua
+          como operador em nosso nome; o serviço é prestado pelo Telegram (política de privacidade:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>). A base legal é o art. 6,
+          parágrafo 1, alínea f, do RGPD; o nosso interesse legítimo é tratar a sua solicitação com
+          rapidez.
+        </p>
       </section>
 
       <section>
@@ -263,6 +277,7 @@ export default function Page({ company: c }: { company: Company }) {
           destinatários não certificados, celebramos as cláusulas contratuais-padrão da Comissão
           Europeia (art. 46, parágrafo 2, alínea c, do RGPD). Você pode nos solicitar uma cópia. A base
           aplicável em cada caso consta da lista do item 12.
+          Em nossa avaliação, no caso do Telegram não há transferência dos seus dados pessoais para um país terceiro, porque a mensagem não contém dados que o Telegram possa associar a você (veja o item 12).
         </p>
       </section>
 
@@ -364,7 +379,7 @@ export default function Page({ company: c }: { company: Company }) {
           legislação mudam.
         </p>
         <p>
-          Versão de: {c.effectiveDate ?? <Missing field="effectiveDate" label="data a partir da qual a Política de Privacidade é válida" />}
+          Versão de: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="data a partir da qual a Política de Privacidade é válida" />}
         </p>
       </section>
     </>

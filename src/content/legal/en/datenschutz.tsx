@@ -229,6 +229,19 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Notification of the owner via Telegram</h3>
+        <p>
+          So that orders, enquiries and withdrawals are handled quickly, the owner receives a short
+          message via the messenger service Telegram (through our own Telegram bot) in addition to
+          the e-mail for each one. This message contains only the type of submission, the order or
+          reference number, for orders the pieces ordered and the total amount, and for enquiries
+          the topic chosen. We do not send your name, address, e-mail address, telephone number or
+          your message to Telegram; the owner receives these details only by e-mail and in our
+          database. Telegram therefore cannot attribute the message to any person. Telegram is not a
+          processor acting for us; the service is provided by Telegram (privacy policy:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>). The legal basis is Art.
+          6(1)(f) GDPR; our legitimate interest lies in handling your request promptly.
+        </p>
       </section>
 
       <section>
@@ -240,6 +253,7 @@ export default function Page({ company: c }: { company: Company }) {
           GDPR. In addition, or for recipients that are not certified, we have agreed on the
           European Commission's standard contractual clauses (Art. 46(2)(c) GDPR). You may request a
           copy from us. The basis that applies in each case is stated in the list in section 12.
+          In our assessment, no personal data of yours is transferred to a third country in connection with Telegram, because the message contains no details that Telegram can attribute to you (see section 12).
         </p>
       </section>
 
@@ -334,7 +348,7 @@ export default function Page({ company: c }: { company: Company }) {
           update this privacy policy when our website or the law changes.
         </p>
         <p>
-          Last updated: {c.effectiveDate ?? <Missing field="effectiveDate" label="date from which this policy applies" />}
+          Last updated: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="date from which this policy applies" />}
         </p>
       </section>
     </>

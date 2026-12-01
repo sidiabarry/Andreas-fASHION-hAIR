@@ -205,6 +205,21 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Aviso a la titular por Telegram</h3>
+        <p>
+          Para tramitar con rapidez pedidos, consultas y desistimientos, la titular recibe, además
+          del correo electrónico, un breve mensaje a través del servicio de mensajería Telegram
+          (mediante un bot de Telegram propio). Este mensaje solo contiene el tipo de entrada, el
+          número de pedido o de referencia, en los pedidos las piezas pedidas y el importe total y,
+          en las consultas, el tema elegido. No enviamos a Telegram su nombre, su dirección, su
+          correo electrónico, su teléfono ni su mensaje; la titular recibe estos datos únicamente
+          por correo electrónico y en nuestra base de datos. Por ello, Telegram no puede atribuir el
+          mensaje a ninguna persona. Telegram no actúa como encargado del tratamiento por cuenta
+          nuestra; el servicio lo presta Telegram (política de privacidad:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>). La base jurídica es el
+          artículo 6, apartado 1, letra f), del RGPD; nuestro interés legítimo consiste en tramitar
+          su solicitud con rapidez.
+        </p>
       </section>
 
       <section>
@@ -217,6 +232,7 @@ export default function Page({ company: c }: { company: Company }) {
           acordado las cláusulas contractuales tipo de la Comisión Europea (artículo 46, apartado 2,
           letra c), del RGPD). Puede solicitarnos una copia. La base aplicable figura en la lista del
           apartado 12.
+          En nuestra valoración, en relación con Telegram no se transfieren sus datos personales a un tercer país, porque el mensaje no contiene datos que Telegram pueda atribuirle (véase el apartado 12).
         </p>
       </section>
 
@@ -282,7 +298,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="sonstiges">19. Seguridad, decisiones automatizadas, cambios</h2>
         <p>La conexión con nuestro sitio está cifrada mediante TLS (se reconoce por «https://»). No adoptamos decisiones automatizadas ni elaboramos perfiles en el sentido del artículo 22 del RGPD. Actualizamos esta política cuando cambian nuestro sitio o la legislación.</p>
         <p>
-          Última actualización: {c.effectiveDate ?? <Missing field="effectiveDate" label="fecha de entrada en vigor" />}
+          Última actualización: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="fecha de entrada en vigor" />}
         </p>
       </section>
     </>
