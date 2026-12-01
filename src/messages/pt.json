@@ -1289,7 +1289,15 @@
       "legendExt": "Extensão",
       "legendFix": "Fixação",
       "detailCaption": "Detalhe",
-      "pairRegion": "{name}: ilustração e detalhe, deslize para ver"
+      "pairRegion": "{name}: peça, prancha e detalhe, deslize para ver",
+      "pieceCaption": "A peça",
+      "plateCaption": "A prancha",
+      "toOverview": "Voltar à visão geral",
+      "next": "A seguir: {name}",
+      "moreInfo": "Vantagens e observações",
+      "colorRegion": "Exemplos de cor do ateliê, deslize para ver",
+      "compareRegion": "Tabela comparativa, deslize para ver",
+      "motionPause": "Pausar filmes e animação"
     },
     "methods": {
       "clip": {
@@ -1456,7 +1464,8 @@
     },
     "shop": {
       "title": "Pronta *entrega*",
-      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar."
+      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar.",
+      "more": "Mais pacotes junto da técnica"
     },
     "faq": {
       "title": "Perguntas que quase toda cliente faz",

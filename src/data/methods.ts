@@ -49,8 +49,8 @@ export function methodShowcases(isAvailable: (product: Product) => boolean): Met
     if (!lead) {
       return { detail: null, film: null, id, image: null, onRequest: true, products };
     }
-    const other = products.find((p) => p !== lead);
-    const detail = lead.extraImages?.at(-1) ?? other?.image ?? lead.secondImage ?? null;
+    // Bildfolge im Katalog: image = ganzes Stück, secondImage = beste Technik-Nahaufnahme, extraImages = weitere Technik
+    const detail = lead.secondImage ?? lead.extraImages?.[0] ?? null;
     return { detail, film: lead.video ?? null, id, image: lead.image, onRequest: false, products };
   });
 }
