@@ -10,6 +10,7 @@ import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagr
 import { SwipeRegion } from "@/components/extensions/SwipeRegion";
 import { TechniqueFinder, type FinderMethod } from "@/components/extensions/TechniqueFinder";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
+import { GoldSeamMount } from "@/components/fx/GoldSeamMount";
 import { CustomStrip } from "@/components/product/CustomStrip";
 import { ExtensionsInquiry } from "@/components/product/ExtensionsInquiry";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -131,6 +132,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
 
   return (
     <main className="af-page xe">
+      <GoldSeamMount />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: t("common.home"), path: `/${locale}` },
@@ -146,9 +148,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       />
 
       {/* 1 · Hero */}
-      <section aria-labelledby="xe-title" className="xe-hero">
+      <section aria-labelledby="xe-title" className="xe-hero" data-gf="strands" data-gf-a="0.6" data-gf-at=".xe-hero__film" data-gf-ma="0.45">
         <div className="af-wrap xe-hero__grid">
-          <div className="xe-hero__copy">
+          <div className="xe-hero__copy" data-gf-quiet>
             <p className="af-mono xe-kicker">{t("ext.hero.kicker")}</p>
             <h1 className="xe-display" id="xe-title">
               {emph(t("ext.hero.title"))}
@@ -182,7 +184,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
               </figure>
             ) : null}
             {heroFilm ? (
-              <p className="xe-hero__cap">
+              <p className="xe-hero__cap" data-gf-quiet>
                 <span>{t("ext.hero.filmKicker")}</span>
                 {heroShow && heroProduct ? (
                   <Link className="xe-hero__piece" href={`/produkt/${heroProduct.slug}`}>
@@ -198,9 +200,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 2 · Übersicht „Sieben Techniken“: Zeile unter Zeiger oder Fokus zeigt ihre Tafel (reines CSS, :has()) */}
-      <section aria-labelledby="xt-index-title" className="xt-sec xt-index" id="techniken">
+      <section aria-labelledby="xt-index-title" className="xt-sec xt-index" data-gf="thread" data-gf-a="0.7" id="techniken">
         <div className="af-wrap">
-          <header className="xt-head">
+          <header className="xt-head" data-gf-quiet>
             <div>
               <p className="xt-eyebrow">{t("ext.nav.label")}</p>
               <h2 className="xt-title" id="xt-index-title">
@@ -251,9 +253,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 3 · Finder */}
-      <section aria-labelledby="xe-finder-title" className="xt-sec xt-findersec" id="finder">
+      <section aria-labelledby="xe-finder-title" className="xt-sec xt-findersec" data-gf="thread" data-gf-a="0.5" data-gf-hush=".xf" id="finder">
         <div className="af-wrap xt-grid xt-finder">
-          <header className="xt-finder__head">
+          <header className="xt-finder__head" data-gf-quiet>
             <p className="xt-eyebrow">{t("ext.finder.kicker")}</p>
             <h2 className="xt-title" id="xe-finder-title">
               {emph(t("ext.finder.title"))}
@@ -318,10 +320,10 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             </div>
           );
           return (
-            <section aria-labelledby={`technik-${s.id}-title`} className="xt-ch" data-request={s.onRequest || undefined} id={`technik-${s.id}`} key={s.id}>
+            <section aria-labelledby={`technik-${s.id}-title`} className="xt-ch" data-gf={`kante-${s.id}`} data-gf-a="0.8" data-gf-ma="0.65" data-request={s.onRequest || undefined} id={`technik-${s.id}`} key={s.id}>
               <div className="af-wrap xt-ch__in">
                 <header className="xt-ch__head">
-                  <div className="xt-ch__titles">
+                  <div className="xt-ch__titles" data-gf-quiet>
                     <p className="xt-ch__meta">
                       <span aria-hidden="true" className="xt-num xt-ch__num">
                         {ROMAN[i]}
@@ -335,7 +337,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                     </h2>
                     <p className="xt-tag">{m(s.id, "tagline")}</p>
                   </div>
-                  <div className="xt-ch__aside">
+                  <div className="xt-ch__aside" data-gf-quiet>
                     {s.products.length ? (
                       <a className="xt-link" href={`#technik-${s.id}-packungen`}>
                         {t("ext.finder.toPacks")} <Arrow />
@@ -445,7 +447,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 </div>
 
                 {/* Eine Zeile zum Schluss: andere Farben (links), Übersicht und nächste Technik (rechts) */}
-                <div className="xt-ch__end">
+                <div className="xt-ch__end" data-gf-quiet>
                   {s.products.length ? (
                     <Link className="xt-link" href={{ pathname: "/anfrage", query: { produkt: `${name}, ${t("ext.labels.otherColors")}`, thema: "extensions" } }}>
                       {t("ext.labels.otherColors")} <Arrow />
@@ -469,9 +471,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </div>
 
       {/* 5 · Vergleich: Tabelle auf einer Tafel, nur Haarlinien */}
-      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare">
+      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare" data-gf="thread" data-gf-a="0.5" data-gf-hush=".xt-compare__plate">
         <div className="af-wrap">
-          <header className="xt-head xt-head--stack">
+          <header className="xt-head xt-head--stack" data-gf-quiet>
             <p className="xt-eyebrow">{t("ext.compare.kicker")}</p>
             <h2 className="xt-title" id="xe-compare-title">
               {emph(t("ext.compare.title"))}
@@ -516,9 +518,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 6 · Farbe: drei gerade Fotorahmen statt gedrehter Pillen */}
-      <section aria-labelledby="xe-color-title" className="xt-sec xe-color">
+      <section aria-labelledby="xe-color-title" className="xt-sec xe-color" data-gf="thread" data-gf-a="0.7" data-gf-heat="0.6">
         <div className="af-wrap xt-grid xe-color__grid">
-          <div className="xe-color__copy">
+          <div className="xe-color__copy" data-gf-quiet>
             <p className="xt-eyebrow">{t("ext.color.kicker")}</p>
             <h2 className="xt-title" id="xe-color-title">
               {emph(t("ext.color.title"))}
@@ -561,7 +563,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 7 · Shop */}
-      <section aria-labelledby="xe-shop-title" className="xt-sec" id="packungen">
+      <section aria-labelledby="xe-shop-title" className="xt-sec" data-gf="none" id="packungen">
         <div className="af-wrap">
           <header className="xt-head xt-head--stack">
             <h2 className="xt-title" id="xe-shop-title">
@@ -612,7 +614,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 8 · Fragen */}
-      <section aria-labelledby="xe-faq-title" className="xt-sec">
+      <section aria-labelledby="xe-faq-title" className="xt-sec" data-gf="none">
         <div className="af-wrap">
           <div className="xe-faq">
             <h2 className="xt-title" id="xe-faq-title">
@@ -635,7 +637,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
 
       {/* 9 · Anfrage, Salons, Maßanfertigung */}
       <div className="af-wrap">
-        <div className="xt-sec">
+        <div className="xt-sec" data-gf="phoenix" data-gf-a="0.6">
           <ExtensionsInquiry locale={locale} />
         </div>
         <div className="xt-sec xt-sec--tight">

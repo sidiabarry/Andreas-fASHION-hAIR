@@ -1,0 +1,34 @@
+/*
+ * Goldnaht (Strang F): Punktfeld hinter dem Inhalt der Extensions-Seite. Alle Regeln greifen erst, wenn das Skript
+ * das Feld eingehängt hat (gf-on: Leinwand vorhanden, gf-live: Feld läuft). Ohne Skript, ohne WebGL2 und bei
+ * „Bewegung reduzieren“ bleibt die Seite unverändert.
+ */
+.gf-canvas {
+  position: fixed;
+  left: 0;
+  top: 88px;
+  z-index: 0;
+  width: 100%;
+  height: calc(100vh - 88px);
+  height: calc(100lvh - 88px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms var(--af-ease);
+}
+.gf-canvas[data-on] { opacity: 1; }
+html[data-motion="paused"] .gf-canvas { opacity: 0; }
+
+/* Inhalt über die Leinwand: positioniert, aber ohne z-index. So entsteht kein neuer Stapelkontext (alles sieht aus wie
+   vorher); die Leinwand steht in derselben Ebene vorn in der Reihenfolge und wird zuerst gemalt. */
+html.gf-on .xe > :not(.gf-host) { position: relative; }
+
+/* Haarlinie nur dort ausblenden, wo gerade eine Figur steht (data-gf-here setzt das Skript), weich überblenden. */
+html.gf-on .xt-chapters::before { transition: border-top-color 600ms var(--af-ease); }
+html.gf-on .xt-ch__in { transition: border-bottom-color 600ms var(--af-ease); }
+html.gf-live .xt-chapters:has(> [data-gf-here]:first-child)::before { border-top-color: transparent; }
+html.gf-live .xt-ch:has(+ [data-gf-here]) > .xt-ch__in,
+html.gf-live .xt-chapters:has(+ [data-gf-here]) > .xt-ch:last-child > .xt-ch__in { border-bottom-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-canvas { display: none; }
+}
