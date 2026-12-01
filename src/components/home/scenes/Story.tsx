@@ -141,7 +141,7 @@ export function Steps({ t }: { t: { title: string; items: { title: string; text:
  */
 export function Close({ t, ctaExtensions, ctaCustom, symbolImage }: { t: { title: string; lead: string; imageAlt: string }; ctaExtensions: string; ctaCustom: string; symbolImage: string }) {
   return (
-    <section aria-labelledby="close-title" className="close" data-fx="embers" data-fx-a="0.45" data-fx-heat="1" data-fx-loose="0.6" data-fx-ma="0.3" data-fx-s="1.1" data-fx-x="0.3" data-fx-y="-0.75">
+    <section className="close" data-fx="embers" data-fx-a="0.45" data-fx-heat="1" data-fx-loose="0.6" data-fx-ma="0.3" data-fx-s="1.1" data-fx-x="0.3" data-fx-y="-0.75">
       <HairStage my={0.3} mscale={0.95} scale={0.7} x={0.7} y={0.56} />
       <div className="close__media">
         <Image alt={t.imageAlt} fill sizes="100vw" src="/assets/content/phoenix.jpg" />
