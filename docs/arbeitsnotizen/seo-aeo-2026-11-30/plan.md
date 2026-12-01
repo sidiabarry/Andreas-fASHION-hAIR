@@ -266,3 +266,306 @@ Auftrag der Auftraggeberin: „mache diese Website AEO und SEO stark nach den be
 **Risiken:** klein. `x-default` wirkt nur für Suchende ohne passende Sprache. Deutsch bleibt rechtlich maßgeblich (steht in den Rechtstexten, nicht im hreflang).
 
 **Abnahme:** `curl -s localhost:PORT/de | grep x-default` → `…/en`; Sitemap ebenso; `tests/unit/seo.test.ts`: `alternates("de", "/kontakt").languages["x-default"] === "/en/kontakt"`.
+
+### Paket B: Strukturierte Daten
+
+Grundsätze für alle Datensätze:
+
+- Alle Bausteine entstehen als **reine Funktionen in `src/lib/jsonld.ts`** (keine Übersetzungsaufrufe darin; sichtbare Texte kommen als Parameter aus der Seite). Die Seiten binden nur `<JsonLd data={…} />` ein. So sind die Funktionen in `tests/unit/jsonld.test.ts` prüfbar.
+- **Nur Werte aus dem Repo:** `src/config/company.ts`, `src/config/shipping.ts`, `src/data/catalog.json`, `src/messages/**`. Was dort `null` ist, fehlt im Datensatz (kein Platzhalter).
+- **Daten und sichtbarer Text stimmen überein** (Googles Bedingung für KI-Antworten und Händlereinträge). Jeder Wert unten steht schon sichtbar auf der Seite.
+- Feste Kennungen, über alle Sprachen gleich: `…/#business` (Unternehmen), `…/#website` (Website), `…/#andreia` (Inhaberin). Sprache der Seite als BCP-47 aus `LOCALE_TAGS` (`de-DE`, `en-GB`, `es-ES`, `pt-BR`).
+- **Keine** `aggregateRating`, **keine** `review`, kein `priceValidUntil`, kein `VideoObject` (Begründung in Abschnitt 5).
+
+#### M7 · Unternehmen, Website, Rückgabe und Versand als Daten
+
+**Ziel:** Google, Bing und Antwortmaschinen erkennen ein einziges Unternehmen mit Namen, Ort, Inhaberin, Öffnungszeiten, Rückgabe- und Versandregeln. Google empfiehlt dafür `OnlineStore` (Shop) und den genauesten Untertyp von `LocalBusiness` (Atelier vor Ort); die Regeln für Rückgabe und Versand gehören je auf **eine** Seite, die sie beschreibt.
+
+**Umsetzung in `src/lib/jsonld.ts`:**
+
+1. `organizationJsonLd(input: { description: string; slogan: string; priceRange: string | null; aboutUrl: string })` ersetzt die heutige Funktion (Aufrufe in `src/app/[locale]/page.tsx` und `kontakt/page.tsx` anpassen; `description` = `t("footer.claim")`, `slogan` = `t("meta.claim")`, `priceRange` = kleinster bis größter Preis der sichtbaren Stücke über `formatPrice`, `aboutUrl` = `${siteUrl()}/${locale}/ueber-andrea`). Änderungen gegenüber heute: Typ `["OnlineStore", "Store"]`; `url` ist die Startadresse ohne Sprache; `logo` ist `/icon-512.png` (PNG, 512 × 512); `inLanguage` entfällt (an diesem Typ ungültig); `sameAs` ohne WhatsApp und ohne `facebook.com/share/…`; neu `alternateName`, `description`, `priceRange`, `currenciesAccepted`, `founder`, `contactPoint`.
+
+   Vollständiges Beispiel (Deutsch, echte Werte):
+   ```json
+   {
+     "@context": "https://schema.org",
+     "@type": ["OnlineStore", "Store"],
+     "@id": "https://andreasfashionhair.com/#business",
+     "name": "Andréia's Fashion Hair",
+     "alternateName": "Andrea's Fashion Hair",
+     "url": "https://andreasfashionhair.com/",
+     "description": "Echthaar-Extensions, Perücken und Topper aus dem Atelier von Andréia in Iserlohn. Auf Wunsch nach Maß gefertigt.",
+     "slogan": "HaarManufaktur",
+     "logo": "https://andreasfashionhair.com/icon-512.png",
+     "image": "https://andreasfashionhair.com/og.png",
+     "email": "andreasfashionhair5@gmail.com",
+     "telephone": "+49 176 23681585",
+     "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "Flehmestr. 2",
+       "postalCode": "58642",
+       "addressLocality": "Iserlohn",
+       "addressCountry": "DE"
+     },
+     "openingHoursSpecification": [
+       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"], "opens": "10:00", "closes": "19:00" },
+       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Saturday"], "opens": "10:00", "closes": "14:00" }
+     ],
+     "priceRange": "54,00 €–943,00 €",
+     "currenciesAccepted": "EUR",
+     "founder": {
+       "@type": "Person",
+       "@id": "https://andreasfashionhair.com/#andreia",
+       "name": "Andréia Pereira Da Costa",
+       "url": "https://andreasfashionhair.com/de/ueber-andrea"
+     },
+     "contactPoint": {
+       "@type": "ContactPoint",
+       "contactType": "customer service",
+       "telephone": "+49 176 23681585",
+       "email": "andreasfashionhair5@gmail.com",
+       "availableLanguage": ["de", "pt"]
+     },
+     "sameAs": ["https://www.instagram.com/andreasfashionhair/"]
+   }
+   ```
+   Herkunft der Werte: `alternateName` ist die frühere Schreibweise der alten Seite (Titel „Home - Andrea's Fashion Hair“, live geprüft) und verbindet beide Namen zu einem Unternehmen. Der Name der Inhaberin mit Akzent steht so sichtbar in `about.lead`; als Konstante `FOUNDER_NAME` in `jsonld.ts` führen. `availableLanguage`: Deutsch und Portugiesisch laut `docs/ANDREA-GESCHICHTE.md` (Rückfrage 6 klärt weitere Sprachen). `priceRange` wird berechnet. **Bewusst nicht enthalten**, weil im Repo nicht belegt: `geo` (Koordinaten), `foundingDate`, `vatID`, `addressRegion`, Facebook-Profil (Rückfragen 3–5).
+2. `websiteJsonLd()`: nur auf den vier Startseiten (`src/app/[locale]/page.tsx`), überall identisch. Google liest den Namen der Website von der Startadresse; weil `/` weiterleitet, zählt das Ziel der Weiterleitung, also jede Sprach-Startseite.
+   ```json
+   {
+     "@context": "https://schema.org",
+     "@type": "WebSite",
+     "@id": "https://andreasfashionhair.com/#website",
+     "url": "https://andreasfashionhair.com/",
+     "name": "Andréia's Fashion Hair",
+     "alternateName": ["Andrea's Fashion Hair", "andreasfashionhair.com"],
+     "inLanguage": ["de-DE", "en-GB", "es-ES", "pt-BR"],
+     "publisher": { "@id": "https://andreasfashionhair.com/#business" }
+   }
+   ```
+   Kein `potentialAction`/`SearchAction`: Das Suchfeld in den Suchergebnissen hat Google 2024 abgeschafft, und die Seite hat keine Suche.
+3. `returnPolicyJsonLd(locale)` liefert den Knoten `MerchantReturnPolicy`; `returnPolicyPageJsonLd(locale)` hängt ihn an einen kurzen Unternehmensknoten. Einbindung nur in `src/app/[locale]/widerruf/page.tsx`:
+   ```json
+   {
+     "@context": "https://schema.org",
+     "@type": ["OnlineStore", "Store"],
+     "@id": "https://andreasfashionhair.com/#business",
+     "name": "Andréia's Fashion Hair",
+     "url": "https://andreasfashionhair.com/",
+     "hasMerchantReturnPolicy": {
+       "@type": "MerchantReturnPolicy",
+       "applicableCountry": ["DE", "AT", "BE", "BG", "CY", "CZ", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
+       "returnPolicyCountry": "DE",
+       "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+       "merchantReturnDays": 14,
+       "returnMethod": "https://schema.org/ReturnByMail",
+       "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+       "merchantReturnLink": "https://andreasfashionhair.com/de/widerruf"
+     }
+   }
+   ```
+   Quellen der Werte: `applicableCountry` = `ORDER_COUNTRIES` aus `src/config/shipping.ts`; `returnPolicyCountry` = `company.address.countryCode`; 14 Tage = gesetzliche Widerrufsfrist laut Widerrufsbelehrung; `returnFees` aus `company.returnCosts` (`"customer"` → `ReturnFeesCustomerResponsibility`, `"merchant"` → `FreeReturn`, `null` → Eigenschaft weglassen). `returnShippingFeesAmount` darf bei dieser Angabe nicht gesetzt sein.
+4. `shippingServiceJsonLd(input: { name: string })` (`name` = `t("footer.shippedWith", { carrier })`), ebenfalls an einem kurzen Unternehmensknoten, nur in `src/app/[locale]/versand-und-zahlung/page.tsx`. Die Bedingungen werden aus `SHIPPING_ZONES`, `EU_COUNTRIES` und `DELIVERY_DAYS_IN_STOCK` gebaut:
+   ```json
+   {
+     "@context": "https://schema.org",
+     "@type": ["OnlineStore", "Store"],
+     "@id": "https://andreasfashionhair.com/#business",
+     "name": "Andréia's Fashion Hair",
+     "url": "https://andreasfashionhair.com/",
+     "hasShippingService": {
+       "@type": "ShippingService",
+       "name": "Versand mit DHL",
+       "fulfillmentType": "https://schema.org/FulfillmentTypeDelivery",
+       "shippingConditions": [
+         {
+           "@type": "ShippingConditions",
+           "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" },
+           "orderValue": { "@type": "MonetaryAmount", "minValue": 0, "maxValue": 149.99, "currency": "EUR" },
+           "shippingRate": { "@type": "MonetaryAmount", "value": 6.00, "currency": "EUR" },
+           "transitTime": { "@type": "ServicePeriod", "duration": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" } }
+         },
+         {
+           "@type": "ShippingConditions",
+           "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" },
+           "orderValue": { "@type": "MonetaryAmount", "minValue": 150, "currency": "EUR" },
+           "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "EUR" },
+           "transitTime": { "@type": "ServicePeriod", "duration": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" } }
+         },
+         {
+           "@type": "ShippingConditions",
+           "shippingDestination": [
+             { "@type": "DefinedRegion", "addressCountry": "AT" },
+             { "@type": "DefinedRegion", "addressCountry": "BE" }
+           ],
+           "shippingRate": { "@type": "MonetaryAmount", "value": 15.00, "currency": "EUR" }
+         }
+       ]
+     }
+   }
+   ```
+   (Im dritten Block stehen alle 26 Länder aus `EU_COUNTRIES`; das Beispiel kürzt.) **Lieferzeit:** Die Seite verspricht nur die Gesamtzeit „2 bis 5 Werktage“ innerhalb Deutschlands und nennt die Lieferzeit ins Ausland erst vor Vertragsschluss. Deshalb steht die Gesamtzeit vollständig in `transitTime`, `handlingTime` entfällt, und die EU-Bedingung hat keine Zeit. Das als Kommentar im Code festhalten. Länder außerhalb der EU (Versand auf Anfrage) stehen nicht im Datensatz.
+
+**Risiken:** `OnlineStore` zusammen mit `Store` ist gültig, der Test für Rich-Suchergebnisse zeigt bei Unternehmensdaten keine Vorschau (normal). Ändert sich der Versandpreis in `shipping.ts`, ändern sich die Daten mit (kein zweiter Ort zu pflegen).
+
+**Abnahme:** `tests/unit/jsonld.test.ts`: `JSON.parse(JSON.stringify(…))` gelingt; `@id` endet auf `/#business`; `sameAs` enthält weder `wa.me` noch `/share/`; Rückgabe: 27 Länder, 14 Tage; Versand: genau zwei Bedingungen für `DE` mit lückenlosen Wertgrenzen (0–149,99 und ab 150), EU-Block mit 26 Ländern und 15,00; kein Wert `null` oder `undefined`. `seo-check.mjs`: Startseite hat `WebSite` und Unternehmen, `/widerruf` hat `hasMerchantReturnPolicy`, `/versand-und-zahlung` hat `hasShippingService`. Nach dem Livegang: Rich-Results-Test und Schema-Validator (Abschnitt 4.2).
+
+#### M8 · Produktdaten vollständig
+
+**Ziel:** Jede Produktseite trägt alles, was Google für Händlereinträge empfiehlt, und ist für Antwortmaschinen für sich allein verständlich: was es ist, was es kostet, wie es geliefert wird, ob man es zurückgeben kann.
+
+**Umsetzung:**
+
+1. Neue Funktion in `src/lib/jsonld.ts`; der Block `productJson` in `src/app/[locale]/produkt/[slug]/page.tsx` wird durch den Aufruf ersetzt (nur die JSON-LD-Einbindung ändert sich):
+   ```ts
+   export function productJsonLd(input: {
+     product: Product; text: ProductText; locale: Locale; images: string[]; isSold: boolean;
+     labels: { category: string; hair: string; length: string; base: string; texture: string };
+   }): object
+   ```
+   `labels.category` = `t("categories.<id>.label")`, `labels.hair` = neuer Schlüssel `product.schemaHair`, `labels.length`/`base`/`texture` = die Beschriftungen, die `SpecChips` schon zeigt.
+2. **Lokalisierte Merkmale ohne neue Übersetzungen:** Hilfsfunktion `specValue(deSpecs, localSpecs, prefix)` liefert den Teil hinter „: “ der übersetzten Zeile, die an derselben Stelle steht wie die deutsche Zeile mit dem Präfix (`"Farbe: "`, `"Struktur: "`); bei abweichender Länge der Listen `undefined`. So stehen Farbe und Struktur in der Sprache der Seite.
+3. **Verfügbarkeit** wie heute, mit einer Korrektur: Maßanfertigung ist `BackOrder` statt `PreOrder` (Google: `PreOrder` nur für noch nicht erschienene Ware; einen eigenen Wert für Maßanfertigung kennt Google nicht). Verkauft → `SoldOut`; bestätigter Bestand → `InStock`; sonst `LimitedAvailability`.
+4. **Versand am Angebot** (`offerShippingJsonLd(product)`): nur Deutschland, Preis für genau dieses Stück über `shippingCents("DE", product.priceCents)` (ab 150,00 € also 0). Lagerware: `transitTime` 2–5 Tage (`DELIVERY_DAYS_IN_STOCK`). Maßanfertigung: stattdessen `handlingTime` 15–20 Tage (`MADE_TO_ORDER_DAYS`). Verkaufte Stücke: kein Versandblock.
+5. **Rückgabe am Angebot:** derselbe Knoten wie in M7 (`returnPolicyJsonLd(locale)`); bei `product.madeToOrder` stattdessen `{ "@type": "MerchantReturnPolicy", "applicableCountry": […], "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted" }` (Maßanfertigungen sind laut Widerrufsbelehrung ausgenommen).
+6. **Grundpreis** bei Packungen und Sets (`unitInfo(product)` vorhanden): zusätzlich `priceSpecification` als `UnitPriceSpecification` mit Füllmenge und Bezugsgröße 1 kg, wie die Seite ihn zeigt.
+
+   Vollständiges Beispiel, Stück 431 (Deutsch, echte Werte):
+   ```json
+   {
+     "@context": "https://schema.org",
+     "@type": "Product",
+     "@id": "https://andreasfashionhair.com/de/produkt/clip-in-extensions-55-cm-kupferbraun-lockig-4-teile-431#product",
+     "name": "Clip-in-Extensions 55 cm, Kupferbraun, lockig, 4 Teile",
+     "description": "Clip-in-Extensions aus Echthaar in Kupferbraun, 55 cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen 122 g.",
+     "sku": "431",
+     "category": "Extensions",
+     "brand": { "@type": "Brand", "name": "Andréia's Fashion Hair" },
+     "color": "Kupferbraun",
+     "material": "Echthaar",
+     "weight": { "@type": "QuantitativeValue", "value": 122, "unitCode": "GRM" },
+     "additionalProperty": [
+       { "@type": "PropertyValue", "name": "Länge", "value": 55, "unitCode": "CMT" },
+       { "@type": "PropertyValue", "name": "Struktur", "value": "Lockig" }
+     ],
+     "image": [
+       "https://andreasfashionhair.com/assets/products/431-1.webp",
+       "https://andreasfashionhair.com/assets/products/431-3.webp",
+       "https://andreasfashionhair.com/assets/products/431-2.webp",
+       "https://andreasfashionhair.com/assets/products/431-4.webp"
+     ],
+     "offers": {
+       "@type": "Offer",
+       "url": "https://andreasfashionhair.com/de/produkt/clip-in-extensions-55-cm-kupferbraun-lockig-4-teile-431",
+       "price": "390.00",
+       "priceCurrency": "EUR",
+       "priceSpecification": {
+         "@type": "UnitPriceSpecification",
+         "price": "390.00",
+         "priceCurrency": "EUR",
+         "referenceQuantity": {
+           "@type": "QuantitativeValue",
+           "value": 122,
+           "unitCode": "GRM",
+           "valueReference": { "@type": "QuantitativeValue", "value": 1, "unitCode": "KGM" }
+         }
+       },
+       "availability": "https://schema.org/InStock",
+       "itemCondition": "https://schema.org/NewCondition",
+       "seller": { "@type": "Organization", "@id": "https://andreasfashionhair.com/#business", "name": "Andréia's Fashion Hair" },
+       "shippingDetails": {
+         "@type": "OfferShippingDetails",
+         "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" },
+         "shippingRate": { "@type": "MonetaryAmount", "value": "0.00", "currency": "EUR" },
+         "deliveryTime": {
+           "@type": "ShippingDeliveryTime",
+           "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+         }
+       },
+       "hasMerchantReturnPolicy": {
+         "@type": "MerchantReturnPolicy",
+         "applicableCountry": ["DE", "AT", "BE", "BG", "CY", "CZ", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
+         "returnPolicyCountry": "DE",
+         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+         "merchantReturnDays": 14,
+         "returnMethod": "https://schema.org/ReturnByMail",
+         "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+         "merchantReturnLink": "https://andreasfashionhair.com/de/widerruf"
+       }
+     }
+   }
+   ```
+   Abweichungen bei anderen Stücken:
+   - **Einzelstück 414** (Topper, 590,00 €): kein `weight`, kein `priceSpecification` (kein Grundpreis); `additionalProperty` zusätzlich `{ "name": "Basis", "value": "9 x 11 cm" }`; `color` „Blond mit Reflexen und dunklem Goldblond“; `availability` `LimitedAvailability` (Bestand nicht abgeglichen).
+   - **Packung 432** (54,00 €): `shippingRate` `"6.00"` (unter 150,00 €).
+   - **Maßanfertigung 238** (307,00 €): `availability` `https://schema.org/BackOrder`; `deliveryTime` mit `"handlingTime": { "@type": "QuantitativeValue", "minValue": 15, "maxValue": 20, "unitCode": "DAY" }` statt `transitTime`; Rückgabe `MerchantReturnNotPermitted`; `color`, `weight`, Länge entfallen (leer im Katalog).
+   - **Verkauft:** `availability` `SoldOut`, kein `shippingDetails`.
+7. **Neuer Schlüssel:** `product.schemaHair` = „Echthaar“ (en „Human hair“, es „Cabello natural“, pt „Cabelo humano“). Wird als `material` gesetzt, wenn die Kategorie nicht `pflege` ist.
+8. **Brotkrumen:** unverändert (`breadcrumbJsonLd`).
+9. **Fragen der Produktseite:** `faqJsonLd(objections)` zusätzlich einbinden (die Liste `objections` gibt es in der Seite schon; sie steht sichtbar im HTML). Erwartung: Google zeigt dafür seit 7.5.2026 keine eigenen Suchergebnisse mehr; der Datensatz ist nur noch eine Lesehilfe für andere Maschinen und kostet eine Zeile.
+
+**Risiken:** Der Rich-Results-Test meldet `priceValidUntil` und `aggregateRating` als fehlende **empfohlene** Felder; das ist gewollt (Abschnitt 5). `LimitedAvailability` bei 52 von 60 Stücken bleibt ehrlich, bis die Inhaberin den Bestand bestätigt (Rückfrage 2). Händlereinträge setzen voraus, dass man auf der Seite kaufen kann (offene Kasse).
+
+**Abnahme:** `tests/unit/jsonld.test.ts` für 431, 432, 414, 238 und ein verkauftes Stück: Pflichtfelder `name`, `image` (mindestens ein Bild), `offers.price` > 0, `priceCurrency`; `shippingRate` 0.00 bzw. 6.00; Grundpreis nur mit `unitInfo`; 238 mit `BackOrder`, `handlingTime` und `MerchantReturnNotPermitted`; in en/es/pt ist `color` nicht der deutsche Wert; kein `undefined`. `seo-check.mjs`: jede Produktadresse der Sitemap hat genau ein `Product` mit diesen Feldern. Nach dem Livegang: Rich-Results-Test für drei Adressen (Abschnitt 4.2).
+
+#### M9 · „Über Andréia“: Person und Seite als Daten
+
+**Ziel:** Die Inhaberin ist als Person mit Bezug zum Unternehmen erkennbar (Erfahrung aus erster Hand ist das, was Google bei Inhalten am höchsten gewichtet und was dieses Atelier von Händlern unterscheidet).
+
+**Umsetzung:** `aboutPageJsonLd(input: { locale, url, name, description, jobTitle })` in `jsonld.ts`, Einbindung in `src/app/[locale]/ueber-andrea/page.tsx` (bisher ohne JSON-LD), dazu `breadcrumbJsonLd` (Start → Über Andréia).
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://andreasfashionhair.com/de/ueber-andrea#webpage",
+  "url": "https://andreasfashionhair.com/de/ueber-andrea",
+  "name": "Über Andréia Pereira Da Costa",
+  "description": "Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar, zuerst in Rio de Janeiro. Heute fertigt sie in Iserlohn Extensions, Topper und Perücken aus Echthaar.",
+  "inLanguage": "de-DE",
+  "isPartOf": { "@id": "https://andreasfashionhair.com/#website" },
+  "about": { "@id": "https://andreasfashionhair.com/#business" },
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://andreasfashionhair.com/#andreia",
+    "name": "Andréia Pereira Da Costa",
+    "alternateName": "Andreia Pereira Da Costa",
+    "jobTitle": "Gründerin und Inhaberin",
+    "worksFor": { "@id": "https://andreasfashionhair.com/#business" },
+    "knowsLanguage": ["pt-BR", "de"],
+    "url": "https://andreasfashionhair.com/de/ueber-andrea"
+  }
+}
+```
+Neuer Schlüssel `about.schemaJobTitle`: „Gründerin und Inhaberin“ (en „Founder and owner“, es „Fundadora y propietaria“, pt „Fundadora e proprietária“). `alternateName` = `company.ownerFullName` (Schreibweise ohne Akzent aus dem Impressum).
+
+**Bewusst nicht in den Daten:** dass Andréia selbst betroffen ist (steht mit ihrer Freigabe im Text der Seite, gehört aber als Angabe mit Gesundheitsbezug nicht in maschinenlesbare Felder), Geburtsort, Foto (es gibt kein echtes Porträt im Repo, Rückfrage 7).
+
+**Abnahme:** `seo-check.mjs`: `/ueber-andrea` hat `AboutPage` mit `mainEntity.@type === "Person"` und derselben `@id` wie `founder` der Startseite.
+
+#### M10 · Sitemap: Bilder und neue Seiten
+
+**Ziel:** Google findet die Produktbilder (Haar wird stark über die Bildersuche gesucht) und die neuen Seiten sofort.
+
+**Umsetzung** (`src/app/sitemap.ts`):
+1. Produkt-Einträge erhalten `images`: alle Galeriebilder ohne Film, absolut (`galleryImages(p).filter((g) => g.kind !== "video").map((g) => base + g.src)`). Next schreibt daraus `<image:image>`.
+2. Neue Pfade aufnehmen: `/ratgeber`, `/ratgeber/<slug>` (M12), `/fragen` (M13), mit `lastModified` aus den Datums-Konstanten dieser Seiten (echtes Datum der letzten inhaltlichen Änderung).
+3. `x-default` nach M6.
+4. `changeFrequency` und `priority` dürfen bleiben (Google ignoriert beide). **Kein** `lastModified` für Produkte und Rechtstexte, solange es kein gepflegtes Änderungsdatum gibt (Google wertet das Feld nur, wenn es nachweislich stimmt).
+
+**Abnahme:** `curl -s localhost:PORT/sitemap.xml`: enthält `<image:loc>` für 431; enthält `/de/ratgeber/genius-weft`; keine Adresse mit `methode=`, `farbe=`, `laenge=`; kein `kategorie=pflege`. `seo-check.mjs`: jede `<loc>` liefert 200 und hat ein Canonical auf sich selbst.
+
+#### M11 · Vorschaubilder für WhatsApp, Instagram und iMessage
+
+**Ziel:** Wer einen Produktlink teilt oder von Andréia geschickt bekommt, sieht ein sauberes Bild im Querformat mit dem ganzen Stück. Die meisten Kundinnen kommen laut `besucher.md` aus WhatsApp und Instagram; die Vorschau ist dort der erste Eindruck.
+
+**Befund:** Heute ist `og:image` das Hochformat-Produktbild als WebP (rund 290 KB), deklariert mit 1200 × 630. Dienste schneiden es beliebig zu oder zeigen es nicht.
+
+**Umsetzung:**
+1. Neues Skript `scripts/produktbilder/og.py` (Pillow, wie die übrigen Bildskripte): erzeugt je sichtbarem Stück `public/assets/og/<id>.jpg`, 1200 × 630, JPEG Qualität 82, unter 200 KB. Komposition ohne Eingriff ins Haar und ohne Schrift: Elfenbein-Grund `#fbf7f1`, das Hauptbild vollständig eingepasst (Höhe 590 px, mittig), feine Goldlinie als Rahmen (1 px, 20 px Abstand). Kein Text im Bild (Titel und Preis zeigt der Dienst aus `og:title` und `og:description`).
+2. `pageMetadata()`: neuer Parameter `imageAlt`; `image` ist immer 1200 × 630. Produktseite übergibt `/assets/og/${product.id}.jpg` und als `imageAlt` den Titel. Für alle anderen Seiten `og.png` mit `alt` = `t("meta.ogAlt")` (Schlüssel existiert).
+3. `tests/unit/catalog.test.ts` erweitern: Für jedes sichtbare Stück existiert die Datei (damit ein neues Stück nicht ohne Vorschau live geht).
+
+**Risiken:** rund 60 Dateien, zusammen etwa 6 MB im Repo. Neue Stücke brauchen einen Lauf des Skripts; der Test erinnert daran. Hinweis „mit KI bearbeitet“ kann im Vorschaubild nicht stehen; er steht wie bisher auf der Seite.
+
+**Abnahme:** `file public/assets/og/431.jpg` → 1200 × 630; `curl -s localhost:PORT/de/produkt/…-431 | grep og:image` → `/assets/og/431.jpg`, Breite 1200, Höhe 630, `og:image:alt` gesetzt. Sichtprüfung: Link in WhatsApp an sich selbst schicken (Hauptsitzung nach dem Livegang).
