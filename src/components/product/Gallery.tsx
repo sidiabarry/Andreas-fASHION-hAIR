@@ -39,6 +39,7 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
   const [scale, setScale] = useState(1);
   const [paused, setPaused] = useState(false);
   const track = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const videos = useRef<Map<number, HTMLVideoElement>>(new Map());
   const still = useMotionStill();
@@ -77,6 +78,16 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
       }
     });
   }, [index, still, paused]);
+
+  // Handy: Vorschaubilder stehen als scrollbare Spalte neben dem Bild; das aktive bleibt sichtbar (nur die Spalte scrollt, nie die Seite)
+  useEffect(() => {
+    const box = thumbs.current;
+    const active = box?.children[index] as HTMLElement | undefined;
+    if (!box || !active || box.scrollHeight <= box.clientHeight + 1) return;
+    const top = active.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    if (top < box.scrollTop) box.scrollTop = top;
+    else if (top + active.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + active.offsetHeight - box.clientHeight;
+  }, [index]);
 
   const go = useCallback(
     (i: number) => {
@@ -141,7 +152,7 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
                   }}
                 />
               ) : (
-                <Image alt={shot.alt} fetchPriority={i === 0 ? "high" : undefined} height={1600} priority={i === 0} sizes="(max-width: 900px) calc(100vw - 48px), 640px" src={shot.src} width={1200} />
+                <Image alt={shot.alt} fetchPriority={i === 0 ? "high" : undefined} height={1600} priority={i === 0} sizes="(max-width: 760px) calc(100vw - 120px), (max-width: 900px) calc(100vw - 48px), 640px" src={shot.src} width={1200} />
               )}
               {i === index && lens && !shot.video ? (
                 <span aria-hidden="true" className="af-loupe" style={{ left: lens.x - 80, top: lens.y - 80 }}>
@@ -247,7 +258,7 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
       ) : null}
 
       {shots.length > 1 ? (
-        <div className="af-pdp__thumbs">
+        <div className="af-pdp__thumbs" ref={thumbs}>
           {shots.map((shot, i) => (
             <button aria-label={shot.label} aria-pressed={i === index} className="af-thumb" data-video={shot.video ? "" : undefined} key={shot.src} onClick={() => go(i)} type="button">
               <Image alt="" height={108} sizes="84px" src={shot.video ? shot.video.poster : shot.src} width={84} />

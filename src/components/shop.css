@@ -216,6 +216,64 @@
   .af-sticky__name { display: none; }
 }
 
+/* ===== Produktseite am Handy: der erste Bildschirm entscheidet (1.12.2026) =====
+ * Ohne Scrollen (360×780 bis 430×932): Hauptbild, Name, Untertitel, Preiskarte mit Grundpreis, Kaufknopf.
+ * Das Bild bleibt 3:4 und unbeschnitten, wird über Breite und Bildschirmhöhe begrenzt; die übrigen Bilder stehen
+ * als Spalte daneben (wischen geht weiter). Danach WhatsApp, Überzeile mit Leitsatz, Merkmal-Tafel, Farbe, Vorteile.
+ * Nur die Darstellung wechselt die Reihenfolge, das DOM bleibt wie am Desktop. Desktop und Tablet unverändert. */
+.af-pdp__info .pdp-title { margin-top: 14px; }
+.af-pdp__info .pdp-sub { margin-top: 10px; }
+.pdp-ask { display: none; }
+@media (max-width: 760px) {
+  .af-page.af-page--pdp { padding-top: calc(var(--af-nav-h) + 12px); }
+  .pdp-top { display: flex; flex-direction: column; }
+  .pdp-top > .af-crumb--pdp { order: 1; margin: 18px 0 0; }
+  .pdp-top > .af-crumb--pdp :is(li, a) { min-height: var(--af-touch); }
+
+  /* Galerie: Bild (3:4) und Vorschaubilder-Spalte nebeneinander, KI-Hinweis darunter über die ganze Breite */
+  .af-pdp .af-pdp__gallery {
+    /* Bildhöhe höchstens Bildschirmhöhe minus Kopfzeile, Name, Preiskarte und Knopf (--pdp-rest); nie schmaler als 210 px */
+    --pdp-rest: 460px;
+    --pdp-thumb: 54px;
+    --pdp-fit: max(210px, calc((100svh - var(--pdp-rest)) * 0.75));
+    /* Mitte: Bild, 10 px Luft, Vorschaubilder; außen gleich breite Ränder; der KI-Hinweis nutzt die ganze Breite */
+    grid-template-columns: minmax(0, 1fr) min(calc(100% - var(--pdp-thumb) - 10px), var(--pdp-fit)) 10px var(--pdp-thumb) minmax(0, 1fr);
+    gap: 8px 0;
+  }
+  .af-pdp .af-pdp__gallery:not(:has(.af-pdp__thumbs)) { grid-template-columns: minmax(0, 1fr) min(100%, var(--pdp-fit)) minmax(0, 1fr); }
+  .af-pdp__gallery > .af-gal { grid-area: 1 / 2; border-radius: 20px; }
+  .af-pdp__gallery > .af-gal__caption { grid-column: 1 / -1; min-width: 0; margin: 0; letter-spacing: 0; }
+  .af-pdp__gallery > .af-pdp__thumbs { grid-area: 1 / 4; flex-direction: column; flex-wrap: nowrap; gap: 8px; contain: size; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; scroll-snap-type: y proximity; }
+  .af-pdp__gallery > .af-pdp__thumbs::-webkit-scrollbar { display: none; }
+  .af-pdp__thumbs .af-thumb { flex: none; width: var(--pdp-thumb); height: calc(var(--pdp-thumb) * 4 / 3); scroll-snap-align: start; }
+
+  /* Kaufbereich: Name, Preis und Knopf zuerst; Abstände knapper, Glas und Schrift wie bisher */
+  .af-wrap .af-pdp { gap: 8px; }
+  .af-body .af-pdp__info.af-zone-light { gap: 12px; padding-top: 12px; }
+  .af-pdp__info > *, .pdp-head > * { order: 5; }
+  .pdp-head { display: contents; }
+  .pdp-head > .pdp-title, .pdp-head > .pdp-sub { order: 1; }
+  .af-pdp__info .pdp-title { margin-top: 0; font-size: clamp(1.6rem, 7.2vw, 1.9rem); line-height: 1.08; }
+  .af-pdp__info .pdp-sub { margin-top: -6px; line-height: 1.38; }
+  .af-pdp__info > :is(.af-pdp__price, .af-only, .af-msg) { order: 2; }
+  .af-pdp__info > :is(.af-buyrow, .af-cta-band, .pdp-ask) { order: 3; }
+  .pdp-head > :first-child, .pdp-head > .af-headline, .af-pdp__info > .af-daily { order: 4; }
+  .pdp-head > :first-child { margin-top: 14px; }
+  .af-pdp__info .pdp-head > .af-headline { margin-top: -6px; }
+  .af-pdp__info .pdp-plate { gap: 9px; padding: 13px 16px 11px; }
+  .af-pdp__info .pdp-plate__price { font-size: 1.9rem; }
+  .af-pdp__info .pdp-plate small { padding-top: 9px; gap: 5px; }
+  .af-pdp__info .af-buyrow { gap: 12px; }
+  .af-pdp__info .af-cta-add { height: 56px; }
+
+  /* Ruhiger Nebenweg unter dem Kaufknopf; die Beratungszeile weiter unten behält Merkliste und Teilen */
+  .pdp-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 14px; border-top: 1px solid rgba(140, 94, 6, 0.18); }
+  .pdp-ask > p { margin: 0; font-size: 0.95rem; font-weight: 550; }
+  .pdp-consult > p, .pdp-consult__actions > :first-child { display: none; }
+}
+/* Schmale Handys: Name, Untertitel und Steuerhinweis brechen öfter um (besonders auf Portugiesisch und Spanisch) */
+@media (max-width: 380px) { .af-pdp .af-pdp__gallery { --pdp-rest: 492px; } }
+
 /* ===== Illustrationen der Produktseite: Länge, Scheitel, Gewicht ===== */
 .af-pdp__figure { width: min(100%, 400px); }
 .af-pdp__ruler { font-family: var(--af-mono); font-size: 10.5px; letter-spacing: 0.04em; fill: var(--af-muted); }
