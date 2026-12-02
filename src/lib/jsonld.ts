@@ -297,7 +297,7 @@ export function aboutPageJsonLd(input: { locale: Locale; url: string; name: stri
   };
 }
 
-/** Verfasser und Herausgeber der Ratgebertexte: das Unternehmen (keine Person, solange Andréia die Texte nicht freigegeben hat). */
+/** Herausgeber der Ratgebertexte: das Unternehmen. */
 function businessRef() {
   return { "@type": "Organization", "@id": ids.business(), name: company.brandName, url: `${siteUrl()}/` };
 }
@@ -332,7 +332,8 @@ export function guideArticleJsonLd(input: {
       name: input.term,
       url: input.url,
     },
-    author: businessRef(),
+    // Verfasserin: Andréia (Freigabe als Autorin am 2.12.2026); dieselbe Person wie auf „Über Andréia“ (@id)
+    author: { "@type": "Person", "@id": ids.founder(), name: FOUNDER_NAME, url: `${siteUrl()}/${input.locale}/ueber-andrea` },
     dateModified: input.modified,
     datePublished: input.published,
     description: first,

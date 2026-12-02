@@ -207,7 +207,15 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
             <time dateTime={GUIDE_UPDATED}>{guideDate(locale)}</time>
             {updatedAfter}
           </p>
-          <p>{t("guide.source")}</p>
+          <p>
+            {t.rich("guide.source", {
+              link: (chunks) => (
+                <Link className="af-link" href="/ueber-andrea">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
         </footer>
       </article>
     </main>

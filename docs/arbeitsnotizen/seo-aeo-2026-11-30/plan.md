@@ -647,7 +647,7 @@ Die Seite „Double Drawn“ nutzt denselben Aufbau ohne Punkt 4–6; an ihrer S
   }
 }
 ```
-Dazu `breadcrumbJsonLd` (Start → Ratgeber → Thema). Die Übersicht erhält ein `DefinedTermSet` mit `hasDefinedTerm` (Name, Beschreibung, `url` mit Sprungziel). Autor ist das Unternehmen; **keine** Person als Autorin oder Prüferin, solange Andréia die Texte nicht gelesen und freigegeben hat (Rückfrage 8). Das Datum in den Daten ist dasselbe wie das sichtbare.
+Dazu `breadcrumbJsonLd` (Start → Ratgeber → Thema). Die Übersicht erhält ein `DefinedTermSet` mit `hasDefinedTerm` (Name, Beschreibung, `url` mit Sprungziel). Autor ist das Unternehmen; **keine** Person als Autorin oder Prüferin, solange Andréia die Texte nicht gelesen und freigegeben hat (Rückfrage 8). **Erledigt 2.12.2026:** Die Inhaberin hat Andréia als Autorin freigegeben. `author` ist jetzt die Person (`ids.founder()`, Link „Über Andréia“), `publisher` bleibt das Unternehmen; sichtbare Zeile „Text: Andréia Pereira Da Costa …“. Das Datum in den Daten ist dasselbe wie das sichtbare.
 
 **Textschlüssel, Deutsch fertig** (Namensraum `guide`):
 

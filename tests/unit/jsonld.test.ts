@@ -164,7 +164,9 @@ test("Ratgeber: Artikel mit Datum wie sichtbar, Beschreibung = erster Satz, Begr
   assert.equal(data.description, "Ein Genius Weft ist eine flache Tresse.");
   assert.equal(data.about.description, answer);
   assert.equal(data.about.inDefinedTermSet, guideTermSetId("de"));
-  assert.equal(data.author["@id"], ids.business());
+  assert.equal(data.author["@id"], ids.founder());
+  assert.equal(data.author["@type"], "Person");
+  assert.equal(data.publisher["@id"], ids.business());
   assert.ok(!("image" in data), "ohne Tafel kein Bild");
   const set = roundtrip(guideTermSetJsonLd({ locale: "pt", name: "Guia", terms: [{ description: "Texto.", name: "Topper", url: "https://example.org/pt/ratgeber#topper" }] }));
   assertClean(set);
