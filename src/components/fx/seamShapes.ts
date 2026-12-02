@@ -383,7 +383,7 @@ export function buildFigure(fig: Figure, n: number, o: FigureOptions): Float32Ar
     const dust = new Uint8Array(n);
     for (let j = 0; j < n; j++) dust[j] = parts[j] === 2 ? 1 : 0;
     normalize(out, n, true, dust);
-    for (i = 0; i < n; i++) if (dust[i]) put(-2.6 + 5.2 * jr(), -1.35 + 2.7 * jr(), jr() * 2 - 1, -1);
+    for (i = 0; i < n; i++) if (dust[i]) put(-2.6 + 5.2 * jr(), -0.95 + 1.9 * jr(), jr() * 2 - 1, -1);
     return out;
   }
 

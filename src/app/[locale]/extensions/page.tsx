@@ -618,7 +618,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       {/* 8 · Fragen */}
       <section aria-labelledby="xe-faq-title" className="xt-sec" data-gf="none">
         <div className="af-wrap">
-          <div className="xe-faq">
+          <div className="xe-faq" data-gf-quiet>
             <h2 className="xt-title" id="xe-faq-title">
               {t("ext.faq.title")}
             </h2>
