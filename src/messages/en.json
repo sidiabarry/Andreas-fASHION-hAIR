@@ -3,8 +3,8 @@
     "siteName": "Andréia's Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Human hair toppers, wigs and hair systems",
-    "defaultDescription": "Reborn. Extensions, toppers, front lace wigs, fringes and hair systems in human hair, from the HaarManufaktur in Iserlohn, Germany. Every hairpiece is one of a kind.",
+    "defaultTitle": "Andréia's Fashion Hair | Human hair extensions, toppers, wigs",
+    "defaultDescription": "Human hair extensions for length and volume, toppers, lace front wigs and hair systems from the atelier in Iserlohn. Handmade, personal advice, DHL shipping.",
     "ogAlt": "The golden phoenix of Andréia's Fashion Hair on a dark background"
   },
   "common": {
@@ -320,32 +320,44 @@
     "topper": {
       "label": "Toppers",
       "need": "More volume on top",
-      "caption": "For more fullness at the parting and crown – your own hair at the sides stays."
+      "caption": "For more fullness at the parting and crown – your own hair at the sides stays.",
+      "metaTitle": "Human hair toppers for thinning hair",
+      "metaDescription": "Human hair toppers for more volume at the parting and crown. Each piece exists once, handmade in Iserlohn. Colour advice from a photo."
     },
     "peruecken": {
       "label": "Wigs",
       "need": "A completely new hairline",
-      "caption": "Front lace for the whole head, when you want to choose your hairline and length anew."
+      "caption": "Front lace for the whole head, when you want to choose your hairline and length anew.",
+      "metaTitle": "Human hair lace front wigs",
+      "metaDescription": "Lace front wigs in human hair for the whole head, handmade in Iserlohn. Each wig exists once. Personal advice on colour and fit."
     },
     "pony": {
       "label": "Fringes",
       "need": "Just the fringe area",
-      "caption": "Curtain bangs and fringe toppers: forehead and hairline filled, without cutting your own hair."
+      "caption": "Curtain bangs and fringe toppers: forehead and hairline filled, without cutting your own hair.",
+      "metaTitle": "Human hair fringes and curtain bangs",
+      "metaDescription": "Curtain bangs and fringe toppers in human hair: forehead and hairline filled without cutting your own hair. Each piece exists once."
     },
     "maenner": {
       "label": "For men",
       "need": "Hair system for him",
-      "caption": "Hair systems and hair prostheses on micro skin, in stock or made to measure."
+      "caption": "Hair systems and hair prostheses on micro skin, in stock or made to measure.",
+      "metaTitle": "Human hair systems for men",
+      "metaDescription": "Hair systems and hair prostheses for men in human hair, in stock or made to measure. Personal advice on colour, density and fit."
     },
     "pflege": {
       "label": "Care",
       "need": "Hold and care",
-      "caption": "Adhesives, tapes and solvents that we use in the atelier ourselves."
+      "caption": "Adhesives, tapes and solvents that we use in the atelier ourselves.",
+      "metaTitle": "Care and attachment",
+      "metaDescription": "Adhesives, tapes and solvents that we use in the atelier ourselves."
     },
     "extensions": {
       "label": "Extensions",
       "need": "More length and volume",
-      "caption": "Human hair extensions in several methods. You can order the listed packs directly; everything else is put together for you personally."
+      "caption": "Human hair extensions in several methods. You can order the listed packs directly; everything else is put together for you personally.",
+      "metaTitle": "Buy human hair extensions",
+      "metaDescription": "Human hair extensions for length and volume, ready to order: clip-in, wefts and tape-in from {from}. Colour advice from a photo, shipped with DHL."
     }
   },
   "product": {
@@ -381,9 +393,9 @@
     "askWhatsapp": "Questions about this piece? Message the atelier directly on WhatsApp",
     "askWhatsappShort": "Ask on WhatsApp",
     "stickyLabel": "Quick purchase",
-    "unitPrice": "{amount} / 1 kg",
-    "packSize": "per pack {grams} g",
-    "setSize": "set ({pieces} wefts) {grams} g",
+    "unitPrice": "{amount}\u00a0/\u00a01\u00a0kg",
+    "packSize": "per pack {grams}\u00a0g",
+    "setSize": "set ({pieces} wefts) {grams}\u00a0g",
     "imageAltStaged": "{name}, {subtitle}: AI-assisted staged studio image",
     "imageNoteRelit": "Lighting and background edited with AI.",
     "imageNoteStaged": "Edited with AI: shape, volume and arrangement staged.",
@@ -397,11 +409,11 @@
       "title": "Properties at a glance",
       "method": "Method",
       "length": "Length",
-      "lengthValue": "{cm} cm",
+      "lengthValue": "{cm}\u00a0cm",
       "pack": "Pack",
       "set": "Set",
-      "packValue": "{grams} g",
-      "setValue": "{pieces} wefts, {grams} g",
+      "packValue": "{grams}\u00a0g",
+      "setValue": "{pieces} wefts, {grams}\u00a0g",
       "color": "Colour",
       "texture": "Texture",
       "base": "Base",
@@ -435,7 +447,12 @@
     "colorMatch": "Unsure? Your shade is matched in advance with a photo of your hair.",
     "otherColors": "Also in other colours on request",
     "otherColorsCta": "Request your colour",
-    "otherColorsTopic": "{name}, in another colour"
+    "otherColorsTopic": "{name}, in another colour",
+    "metaOffer": "{price}. Shipped with {carrier}, statutory 14-day right of withdrawal.",
+    "metaOfferCustom": "{price}. Made to measure in {mFrom} to {mTo} working days.",
+    "metaSold": "This one-of-a-kind piece has found its home. A similar piece can be made to measure on request.",
+    "titleNumbered": "{title} (no. {id})",
+    "schemaHair": "Human hair"
   },
   "price": {
     "smallBusiness": "No VAT is charged in accordance with § 19 of the German VAT Act (small business).",
@@ -479,7 +496,14 @@
       "mittel": "31 to 45 cm",
       "lang": "46 cm and longer"
     },
-    "imageNote": "Product images edited with AI."
+    "imageNote": "Product images edited with AI.",
+    "refine": "Refine",
+    "filterButton": "Filters",
+    "remove": "Remove {label}",
+    "done": "Done",
+    "unavailableOption": "Not available in this selection",
+    "metaTitle": "Human hair extensions, toppers and wigs",
+    "metaDescription": "Every piece from the atelier in Iserlohn: human hair extensions, toppers, wigs, fringes and hair systems. Each hairpiece exists once, extensions come in packs."
   },
   "cart": {
     "title": "Your bag",
@@ -618,8 +642,8 @@
     "countryHint": "For countries outside the EU, you'll receive the shipping costs before confirmation."
   },
   "about": {
-    "metaTitle": "About Andréia",
-    "metaDescription": "Andréia has worked with hair since she was 19, starting in Rio de Janeiro. Today she runs her atelier in Iserlohn: extensions, toppers, wigs and hair systems in human hair, also made to measure.",
+    "metaTitle": "About Andréia Pereira Da Costa",
+    "metaDescription": "Andréia has worked with hair since she was 19, first in Rio de Janeiro. Today she makes human hair extensions, toppers and wigs in Iserlohn.",
     "kicker": "About Andréia",
     "title": "It's not just hair. *It's so much more.*",
     "lead": "The story of Andréia Pereira Da Costa: from Rio de Janeiro to an atelier in Iserlohn.",
@@ -698,7 +722,8 @@
     "nextCustom": "Request made-to-measure",
     "imageAlt": "Phoenix wings made of golden strands of hair against a dark background",
     "craftAlt": "Hands using a fine needle to work single hairs into a thin base",
-    "mirrorAlt": "A woman in front of a gold-framed mirror, smiling as she touches her hair"
+    "mirrorAlt": "A woman in front of a gold-framed mirror, smiling as she touches her hair",
+    "schemaJobTitle": "Founder and owner"
   },
   "consult": {
     "kicker": "Private consultation",
@@ -758,7 +783,8 @@
     "socialNote": "External links. Simply visiting this page does not transfer any data to these services.",
     "newsTitle": "See new pieces first",
     "newsNote": "Every hairpiece exists only once. The atelier shows new pieces first on Instagram.",
-    "extensionsHub": "Extensions: methods and advice"
+    "extensionsHub": "Extensions: methods and advice",
+    "guide": "Guide"
   },
   "newsletter": {
     "lead": "Every hairpiece exists once. We will write to you as soon as a new one is finished.",
@@ -1216,8 +1242,8 @@
     }
   },
   "ext": {
-    "metaTitle": "Human hair extensions: seven techniques, any colour",
-    "metaDescription": "Human hair extensions, handmade by Andréia in Iserlohn: clip-in, extra-thin weft band, Genius Weft, Butterfly Weft, Invisible Tape, tape-in and keratin bonds. Find your technique in three questions, any colour on request.",
+    "metaTitle": "Human hair extensions: clip-in, wefts, tape-in",
+    "metaDescription": "Human hair extensions for length and volume: clip-in, wefts, tape-in and keratin bonds. Packs from {from}, any shade on request, advice from a photo.",
     "hero": {
       "kicker": "Extensions · human hair · handmade in Iserlohn",
       "title": "Your hair. *Just longer and fuller.*",
@@ -1521,5 +1547,130 @@
       "toggle": "Show techniques",
       "headline": "Seven techniques. *One suits you.*"
     }
+  },
+  "guide": {
+    "metaTitle": "Guide: hair extensions and hairpieces explained",
+    "metaDescription": "What is a genius weft, what does double drawn mean, what is a hair topper? Short answers from the atelier in Iserlohn and all seven techniques compared.",
+    "kicker": "Guide",
+    "title": "Hair extensions and hairpieces, briefly explained",
+    "lead": "Every answer starts with what matters most. Read on for more, or ask the atelier.",
+    "techniquesTitle": "The seven extension techniques",
+    "tableTitle": "All techniques compared",
+    "tableCaption": "Who applies the extensions, how they are attached and whether they come out in the evening",
+    "termsTitle": "Terms from A to Z",
+    "moreTitle": "More answers",
+    "factsTitle": "At a glance",
+    "othersTitle": "The other techniques",
+    "compareLink": "See all seven techniques with film and close-up",
+    "askTitle": "Not sure what suits your hair?",
+    "askText": "Send a photo of your hair in daylight. You will receive an honest recommendation before you order.",
+    "askForm": "Send an enquiry",
+    "updated": "Last updated: {date}",
+    "source": "Text and details: Atelier Andréia's Fashion Hair, Iserlohn.",
+    "crumb": "Guide",
+    "topics": {
+      "clip-in-extensions": {
+        "question": "What are clip-in hair extensions?",
+        "answer": "Clip-in hair extensions are human hair wefts with small clips along the top edge that you put in yourself: in the morning under a layer of your own hair, out again in the evening. Your hair is neither glued nor heated, and you don't need an appointment."
+      },
+      "tressenband": {
+        "question": "What is an extra-thin weft band?",
+        "answer": "An extra-thin weft band is a human hair weft with plenty of hair on an especially thin, pliable band. A hairdresser or extension specialist attaches it to a row of small rings in your own hair, usually by sewing; the band follows the curve of the head, and your own hair covers it."
+      },
+      "genius-weft": {
+        "question": "What is a genius weft?",
+        "answer": "A genius weft is a machine-sewn human hair weft without return hair at the seam, which makes it especially flat. It can be cut at any point without unravelling and is attached to a row of rings in your own hair, usually sewn in."
+      },
+      "butterfly-weft": {
+        "question": "What is a butterfly weft?",
+        "answer": "A butterfly weft is a human hair weft that is attached to a row of rings and laid so that the weft's own hair covers the rings. It needs neither glue nor heat; row by row, fullness builds across the whole back of the head."
+      },
+      "invisible-tape": {
+        "question": "What are invisible tape extensions?",
+        "answer": "Invisible tape extensions are human hair on an especially thin, flat adhesive strip, with the hair set right up to its edge. This keeps the transition to the root particularly discreet; a specialist places the tapes without heat close to the root on fine sections of your own hair."
+      },
+      "tape-in-extensions": {
+        "question": "What are tape-in extensions?",
+        "answer": "Tape-in extensions are wider adhesive strips with human hair, placed close to the root on fine sections of your own hair. A specialist applies them without heat, often as a sandwich of two tapes; once the hair has grown, they are removed and reapplied with new tape."
+      },
+      "keratin-bondings": {
+        "question": "What are keratin bonds?",
+        "answer": "Keratin bonds are individual human hair strands with a small keratin tip that is attached to your own hair with heat. A specialist places them on fine sections of your hair; because each strand sits on its own, your hair can be styled freely, even in updos."
+      },
+      "double-drawn": {
+        "question": "What does double drawn mean?",
+        "answer": "Double drawn means that the shorter hairs are sorted out of the hair bundle in a second pass, so almost all hairs reach the bottom. The ends are therefore nearly as full as the top; with naturally tapered hair, the shorter hairs stay in the bundle and the lengths end softly."
+      }
+    },
+    "terms": {
+      "echthaar": {
+        "term": "Human hair",
+        "text": "Human hair is real hair that grew on a person. It can be washed, blow-dried and styled like your own. All extensions and hairpieces from the atelier are made of human hair."
+      },
+      "extensions": {
+        "term": "Hair extensions",
+        "text": "Hair extensions are human hair strands or wefts that are attached to your own hair and add length or fullness (hair lengthening and thickening)."
+      },
+      "tresse": {
+        "term": "Weft",
+        "text": "A weft is hair on a band or seam that is applied as a whole row and spreads its weight along that row."
+      },
+      "nachsetzen": {
+        "term": "Move-up",
+        "text": "A move-up means: once your own hair has grown, the attachment is released and set again close to the root. Wefts can be reused for this, tapes with new adhesive strips."
+      },
+      "topper": {
+        "term": "Hair topper",
+        "text": "A hair topper is a hairpiece for the parting and crown: it adds fullness there, and your own hair at the sides stays."
+      },
+      "frontlace": {
+        "term": "Lace front wig",
+        "text": "A lace front wig covers the whole head. With it, you choose your hairline and length anew."
+      },
+      "vorhangpony": {
+        "term": "Curtain bangs",
+        "text": "Curtain bangs are a fringe hairpiece that fills the forehead and hairline without cutting your own hair."
+      },
+      "haarsystem": {
+        "term": "Hair system for men",
+        "text": "A hair system is a human hair hairpiece on a thin base (micro skin), in stock or made to measure."
+      },
+      "nanoskin": {
+        "term": "Nano skin base",
+        "text": "A nano skin base is a wafer-thin base into which every hair is injected individually by hand. That is why the parting can be laid in any direction."
+      },
+      "einzelstueck": {
+        "term": "One of a kind",
+        "text": "One of a kind means: each hairpiece exists exactly once. Once it is sold, a similar piece can be made to measure on request."
+      },
+      "massanfertigung": {
+        "term": "Made to measure",
+        "text": "With a made-to-measure piece, the system, length, colour, texture and amount are matched to you. Making it takes {mFrom} to {mTo} working days."
+      },
+      "grundpreis": {
+        "term": "Unit price",
+        "text": "The unit price is the price per kilogram. It appears next to the price of extension packs so that packs of different weights can be compared."
+      }
+    }
+  },
+  "faqPage": {
+    "metaTitle": "Frequently asked questions on ordering, shipping and extensions",
+    "metaDescription": "When do I pay, how fast is delivery, what if it doesn't suit me? Short, honest answers from the atelier in Iserlohn, Germany.",
+    "kicker": "Frequently asked questions",
+    "title": "Your questions, briefly answered",
+    "lead": "Every answer starts with what matters most. For anything else, you can reach the atelier in person.",
+    "jump": "Jump to a topic",
+    "groups": {
+      "advice": "Advice and colour",
+      "extensions": "Extensions",
+      "pieces": "Toppers and hairpieces",
+      "pay": "Ordering and payment",
+      "shipping": "Shipping and delivery time",
+      "returns": "Returns"
+    },
+    "visibleQ": "Can people tell I'm wearing a hairpiece with a nano skin base?",
+    "holdQ": "How is a hairpiece with clips attached?",
+    "priceQ": "What do extensions, toppers and wigs cost?",
+    "priceA": "Extension packs currently cost {extFrom} to {extTo}, toppers {topperFrom} to {topperTo}, wigs {wigFrom} to {wigTo}. The price is shown on every piece; no VAT is charged (§ 19 UStG)."
   }
 }

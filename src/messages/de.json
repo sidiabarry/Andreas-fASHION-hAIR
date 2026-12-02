@@ -3,8 +3,8 @@
     "siteName": "Andréia's Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Echthaar-Topper, Perücken und Haarsysteme",
-    "defaultDescription": "Wie neu geboren. Extensions, Topper, Front-Lace-Perücken, Pony und Haarsysteme aus Echthaar, von der HaarManufaktur in Iserlohn. Jedes Haarteil ein Einzelstück.",
+    "defaultTitle": "Andréia's Fashion Hair | Echthaar-Extensions, Topper, Perücken",
+    "defaultDescription": "Echthaar-Extensions zur Haarverlängerung, Topper, Perücken und Haarsysteme aus dem Atelier in Iserlohn. Handgefertigt, persönlich beraten, Versand mit DHL.",
     "ogAlt": "Der goldene Phönix von Andréia's Fashion Hair auf dunklem Grund"
   },
   "common": {
@@ -320,32 +320,44 @@
     "topper": {
       "label": "Topper",
       "need": "Mehr Fülle am Oberkopf",
-      "caption": "Für mehr Fülle an Scheitel und Oberkopf – Ihr eigenes Haar an den Seiten bleibt."
+      "caption": "Für mehr Fülle an Scheitel und Oberkopf – Ihr eigenes Haar an den Seiten bleibt.",
+      "metaTitle": "Haartopper aus Echthaar",
+      "metaDescription": "Haartopper aus Echthaar für mehr Fülle an Scheitel und Oberkopf. Jedes Stück gibt es einmal, von Hand gefertigt in Iserlohn. Farbberatung per Foto."
     },
     "peruecken": {
       "label": "Perücken",
       "need": "Ein ganz neuer Ansatz",
-      "caption": "Front Lace für den ganzen Kopf, wenn Sie Haaransatz und Länge neu wählen möchten."
+      "caption": "Front Lace für den ganzen Kopf, wenn Sie Haaransatz und Länge neu wählen möchten.",
+      "metaTitle": "Front-Lace-Perücken aus Echthaar",
+      "metaDescription": "Front-Lace-Perücken aus Echthaar für den ganzen Kopf, von Hand gefertigt in Iserlohn. Jede Perücke gibt es einmal. Persönliche Beratung zu Farbe und Sitz."
     },
     "pony": {
       "label": "Pony",
       "need": "Nur die Stirnpartie",
-      "caption": "Vorhangpony (Curtain Bangs) und Topper Pony: Stirn und Ansatz gefüllt, ohne eigenes Haar zu schneiden."
+      "caption": "Vorhangpony (Curtain Bangs) und Topper Pony: Stirn und Ansatz gefüllt, ohne eigenes Haar zu schneiden.",
+      "metaTitle": "Pony-Haarteile aus Echthaar",
+      "metaDescription": "Vorhangpony (Curtain Bangs) und Topper Pony aus Echthaar: Stirn und Ansatz gefüllt, ohne eigenes Haar zu schneiden. Jedes Stück gibt es einmal."
     },
     "maenner": {
       "label": "Für Männer",
       "need": "Haarsystem für ihn",
-      "caption": "Haarsysteme und Haarprothesen auf Mikrohaut, lagernd oder nach Maß gefertigt."
+      "caption": "Haarsysteme und Haarprothesen auf Mikrohaut, lagernd oder nach Maß gefertigt.",
+      "metaTitle": "Haarsysteme für Männer aus Echthaar",
+      "metaDescription": "Haarsysteme und Haarprothesen für Männer aus Echthaar, lagernd oder nach Maß gefertigt. Persönliche Beratung zu Farbe, Dichte und Sitz."
     },
     "pflege": {
       "label": "Pflege",
       "need": "Halt und Pflege",
-      "caption": "Kleber, Tapes und Lösungsmittel, die wir im Atelier selbst verwenden."
+      "caption": "Kleber, Tapes und Lösungsmittel, die wir im Atelier selbst verwenden.",
+      "metaTitle": "Pflege und Befestigung",
+      "metaDescription": "Kleber, Tapes und Lösungsmittel, die wir im Atelier selbst verwenden."
     },
     "extensions": {
       "label": "Extensions",
       "need": "Mehr Länge und Fülle",
-      "caption": "Echthaar-Extensions in mehreren Methoden. Die gelisteten Packungen können Sie direkt bestellen, alles andere wird persönlich für Sie zusammengestellt."
+      "caption": "Echthaar-Extensions in mehreren Methoden. Die gelisteten Packungen können Sie direkt bestellen, alles andere wird persönlich für Sie zusammengestellt.",
+      "metaTitle": "Echthaar-Extensions kaufen",
+      "metaDescription": "Echthaar-Extensions zur Haarverlängerung und Haarverdichtung, direkt bestellbar: Clip-in, Tressen und Tapes ab {from}. Farbberatung per Foto, Versand mit DHL."
     }
   },
   "product": {
@@ -381,9 +393,9 @@
     "askWhatsapp": "Fragen zu diesem Stück? Direkt per WhatsApp ans Atelier",
     "askWhatsappShort": "Per WhatsApp fragen",
     "stickyLabel": "Schnellkauf",
-    "unitPrice": "{amount} / 1 kg",
-    "packSize": "je Packung {grams} g",
-    "setSize": "Set ({pieces} Tressen) {grams} g",
+    "unitPrice": "{amount}\u00a0/\u00a01\u00a0kg",
+    "packSize": "je Packung {grams}\u00a0g",
+    "setSize": "Set ({pieces} Tressen) {grams}\u00a0g",
     "imageAltStaged": "{name}, {subtitle}: KI-gestützt inszeniertes Studiobild",
     "imageNoteRelit": "Licht und Hintergrund mit KI bearbeitet.",
     "imageNoteStaged": "Mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
@@ -397,11 +409,11 @@
       "title": "Eigenschaften auf einen Blick",
       "method": "Methode",
       "length": "Länge",
-      "lengthValue": "{cm} cm",
+      "lengthValue": "{cm}\u00a0cm",
       "pack": "Packung",
       "set": "Set",
-      "packValue": "{grams} g",
-      "setValue": "{pieces} Tressen, {grams} g",
+      "packValue": "{grams}\u00a0g",
+      "setValue": "{pieces} Tressen, {grams}\u00a0g",
       "color": "Farbe",
       "texture": "Struktur",
       "base": "Basis",
@@ -435,7 +447,12 @@
     "colorMatch": "Unsicher? Ihr Ton wird vorab mit einem Foto Ihres Haares abgeglichen.",
     "otherColors": "Auch in anderen Farben auf Anfrage",
     "otherColorsCta": "Wunschfarbe anfragen",
-    "otherColorsTopic": "{name}, in anderer Farbe"
+    "otherColorsTopic": "{name}, in anderer Farbe",
+    "metaOffer": "{price}. Versand mit {carrier}, gesetzliches Widerrufsrecht 14 Tage.",
+    "metaOfferCustom": "{price}. Maßanfertigung in {mFrom} bis {mTo} Werktagen.",
+    "metaSold": "Dieses Einzelstück ist vergeben. Ein ähnliches Stück entsteht auf Wunsch nach Maß.",
+    "titleNumbered": "{title} (Nr. {id})",
+    "schemaHair": "Echthaar"
   },
   "price": {
     "smallBusiness": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
@@ -479,7 +496,14 @@
       "mittel": "31 bis 45 cm",
       "lang": "ab 46 cm"
     },
-    "imageNote": "Produktbilder mit KI bearbeitet."
+    "imageNote": "Produktbilder mit KI bearbeitet.",
+    "refine": "Verfeinern",
+    "filterButton": "Filter",
+    "remove": "{label} entfernen",
+    "done": "Fertig",
+    "unavailableOption": "In dieser Auswahl nicht vorhanden",
+    "metaTitle": "Extensions, Topper und Perücken aus Echthaar",
+    "metaDescription": "Alle Stücke aus dem Atelier in Iserlohn: Echthaar-Extensions, Topper, Perücken, Pony und Haarsysteme. Jedes Haarteil gibt es einmal, Extensions in Packungen."
   },
   "cart": {
     "title": "Ihr Warenkorb",
@@ -618,8 +642,8 @@
     "countryHint": "Für Länder außerhalb der EU erhalten Sie die Versandkosten vor der Bestätigung."
   },
   "about": {
-    "metaTitle": "Über Andréia",
-    "metaDescription": "Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar, angefangen in Rio de Janeiro. Heute führt sie ihr Atelier in Iserlohn: Extensions, Topper, Perücken und Haarsysteme aus Echthaar, auch nach Maß.",
+    "metaTitle": "Über Andréia Pereira Da Costa",
+    "metaDescription": "Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar, zuerst in Rio de Janeiro. Heute fertigt sie in Iserlohn Extensions, Topper und Perücken aus Echthaar.",
     "kicker": "Über Andréia",
     "title": "Es ist nicht nur Haar. *Es ist viel mehr.*",
     "lead": "Die Geschichte von Andréia Pereira Da Costa: von Rio de Janeiro in ein Atelier in Iserlohn.",
@@ -698,7 +722,8 @@
     "nextCustom": "Maßanfertigung anfragen",
     "imageAlt": "Phönixflügel aus goldenen Haarsträhnen vor dunklem Grund",
     "craftAlt": "Hände, die mit einer feinen Nadel einzelne Haare in eine dünne Basis einarbeiten",
-    "mirrorAlt": "Eine Frau vor einem goldgerahmten Spiegel, die lächelnd ihr Haar berührt"
+    "mirrorAlt": "Eine Frau vor einem goldgerahmten Spiegel, die lächelnd ihr Haar berührt",
+    "schemaJobTitle": "Gründerin und Inhaberin"
   },
   "consult": {
     "kicker": "Private Beratung",
@@ -758,7 +783,8 @@
     "socialNote": "Externe Links. Beim bloßen Aufruf dieser Seite werden keine Daten an diese Dienste übertragen.",
     "newsTitle": "Neue Stücke zuerst sehen",
     "newsNote": "Jedes Haarteil gibt es einmal. Neue Stücke zeigt das Atelier zuerst auf Instagram.",
-    "extensionsHub": "Extensions: Methoden und Beratung"
+    "extensionsHub": "Extensions: Methoden und Beratung",
+    "guide": "Ratgeber"
   },
   "newsletter": {
     "lead": "Jedes Haarteil gibt es einmal. Wir schreiben Ihnen, sobald ein neues fertig ist.",
@@ -1216,8 +1242,8 @@
     }
   },
   "ext": {
-    "metaTitle": "Echthaar-Extensions: sieben Techniken, Farbe nach Wunsch",
-    "metaDescription": "Echthaar-Extensions, handgefertigt von Andréia in Iserlohn: Clip-in, extra dünnes Tressenband, Genius Weft, Butterfly Weft, Invisible Tape, Tape-In und Keratin-Bondings. In drei Fragen zur passenden Technik, jede Farbe auf Anfrage.",
+    "metaTitle": "Echthaar-Extensions: Haarverlängerung und Haarverdichtung",
+    "metaDescription": "Echthaar-Extensions für mehr Länge und Fülle: Clip-in, Tressen, Tapes und Bondings. Packungen ab {from}, jeder Farbton auf Anfrage, Beratung per Foto.",
     "hero": {
       "kicker": "Extensions · Echthaar · handgefertigt in Iserlohn",
       "title": "Ihr Haar. *Nur länger und voller.*",
@@ -1521,5 +1547,130 @@
       "toggle": "Techniken anzeigen",
       "headline": "Sieben Techniken. *Eine passt zu Ihnen.*"
     }
+  },
+  "guide": {
+    "metaTitle": "Ratgeber: Extensions und Haarteile kurz erklärt",
+    "metaDescription": "Was ist ein Genius Weft, was bedeutet Double Drawn, was ist ein Topper? Kurze Antworten aus dem Atelier in Iserlohn und alle sieben Techniken im Vergleich.",
+    "kicker": "Ratgeber",
+    "title": "Extensions und Haarteile, kurz erklärt",
+    "lead": "Jede Antwort beginnt mit dem Wichtigsten. Wer mehr wissen möchte, liest weiter oder fragt das Atelier.",
+    "techniquesTitle": "Die sieben Extensions-Techniken",
+    "tableTitle": "Alle Techniken im Vergleich",
+    "tableCaption": "Wer die Extensions einsetzt, wie sie halten und ob sie abends herausgenommen werden",
+    "termsTitle": "Begriffe von A bis Z",
+    "moreTitle": "Weitere Antworten",
+    "factsTitle": "Auf einen Blick",
+    "othersTitle": "Die anderen Techniken",
+    "compareLink": "Alle sieben Techniken mit Film und Nahaufnahme ansehen",
+    "askTitle": "Unsicher, was zu Ihrem Haar passt?",
+    "askText": "Senden Sie ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Empfehlung, bevor Sie bestellen.",
+    "askForm": "Anfrage senden",
+    "updated": "Stand: {date}",
+    "source": "Text und Angaben: Atelier Andréia's Fashion Hair, Iserlohn.",
+    "crumb": "Ratgeber",
+    "topics": {
+      "clip-in-extensions": {
+        "question": "Was sind Clip-in-Extensions?",
+        "answer": "Clip-in-Extensions sind Echthaar-Tressen mit kleinen Clips an der Oberkante, die Sie selbst einsetzen: morgens unter eine Lage Ihres eigenen Haares, abends wieder heraus. Ihr Haar wird dabei weder geklebt noch erhitzt, und einen Termin brauchen Sie nicht."
+      },
+      "tressenband": {
+        "question": "Was ist ein extra dünnes Tressenband?",
+        "answer": "Ein extra dünnes Tressenband ist eine Echthaar-Tresse mit viel Haar an einem besonders dünnen, biegsamen Band. Eine Friseurin oder Extension-Fachfrau befestigt es an einer Reihe kleiner Ringe in Ihrem eigenen Haar, meist durch Einnähen; das Band folgt der Rundung des Kopfes, und Ihr eigenes Haar deckt es ab."
+      },
+      "genius-weft": {
+        "question": "Was ist ein Genius Weft?",
+        "answer": "Ein Genius Weft ist eine maschinell genähte Echthaar-Tresse ohne Rückhaar an der Naht und dadurch besonders flach. Sie lässt sich an jeder Stelle zuschneiden, ohne aufzugehen, und wird an einer Ringreihe im eigenen Haar befestigt, meist eingenäht."
+      },
+      "butterfly-weft": {
+        "question": "Was ist ein Butterfly Weft?",
+        "answer": "Ein Butterfly Weft ist eine Echthaar-Tresse, die an einer Ringreihe befestigt und so gelegt wird, dass das Haar der Tresse die Ringe abdeckt. Kleber und Wärme braucht es dafür nicht; Reihe für Reihe entsteht Fülle über den ganzen Hinterkopf."
+      },
+      "invisible-tape": {
+        "question": "Was ist Invisible Tape?",
+        "answer": "Invisible Tape sind Echthaar-Extensions auf einem besonders dünnen, flachen Klebestreifen, in den das Haar bis an die Kante eingesetzt ist. Dadurch bleibt der Übergang zum Ansatz besonders unauffällig; eine Fachfrau setzt die Tapes ohne Wärme nah am Ansatz an feine Strähnen Ihres eigenen Haares."
+      },
+      "tape-in-extensions": {
+        "question": "Was sind Tape-In-Extensions?",
+        "answer": "Tape-In-Extensions sind breitere Klebestreifen mit Echthaar, die nah am Ansatz an feine Strähnen des eigenen Haares gesetzt werden. Eine Fachfrau setzt sie ohne Wärme ein, oft als Sandwich aus zwei Tapes; ist das Haar gewachsen, werden sie gelöst und mit neuen Klebestreifen wieder eingesetzt."
+      },
+      "keratin-bondings": {
+        "question": "Was sind Keratin-Bondings?",
+        "answer": "Keratin-Bondings sind einzelne Echthaar-Strähnen mit einer kleinen Keratin-Verbindung, die mit Wärme am eigenen Haar befestigt wird. Eine Fachfrau setzt sie an feine Strähnen Ihres Haares; weil jede Strähne einzeln sitzt, lässt sich das Haar frei stylen, auch hochgesteckt."
+      },
+      "double-drawn": {
+        "question": "Was bedeutet Double Drawn?",
+        "answer": "Double Drawn heißt: Aus dem Haarbündel werden die kürzeren Haare in einem zweiten Durchgang aussortiert, sodass fast alle Haare bis unten reichen. Die Spitzen sind dadurch annähernd so voll wie der obere Teil; bei natürlich auslaufendem Haar bleiben die kürzeren Haare im Bündel, und die Längen enden weich."
+      }
+    },
+    "terms": {
+      "echthaar": {
+        "term": "Echthaar",
+        "text": "Echthaar ist menschliches Haar. Es lässt sich wie das eigene waschen, föhnen und stylen. Alle Extensions und Haarteile des Ateliers sind aus Echthaar."
+      },
+      "extensions": {
+        "term": "Extensions",
+        "text": "Extensions sind Strähnen oder Tressen aus Echthaar, die am eigenen Haar befestigt werden und Länge oder Fülle geben (Haarverlängerung und Haarverdichtung)."
+      },
+      "tresse": {
+        "term": "Tresse (Weft)",
+        "text": "Eine Tresse, englisch Weft, ist Haar an einem Band oder einer Naht, das als ganze Reihe eingesetzt wird und sein Gewicht auf diese Reihe verteilt."
+      },
+      "nachsetzen": {
+        "term": "Nachsetzen",
+        "text": "Nachsetzen heißt: Ist das eigene Haar gewachsen, wird die Befestigung gelöst und nah am Ansatz neu gesetzt. Tressen lassen sich dabei wiederverwenden, Tapes mit neuen Klebestreifen."
+      },
+      "topper": {
+        "term": "Topper",
+        "text": "Ein Topper ist ein Haarteil für Scheitel und Oberkopf: Er gibt dort Fülle, und das eigene Haar an den Seiten bleibt."
+      },
+      "frontlace": {
+        "term": "Front-Lace-Perücke",
+        "text": "Eine Front-Lace-Perücke bedeckt den ganzen Kopf. Haaransatz und Länge wählen Sie damit neu."
+      },
+      "vorhangpony": {
+        "term": "Vorhangpony (Curtain Bangs)",
+        "text": "Ein Vorhangpony ist ein Pony-Haarteil, das Stirn und Ansatz füllt, ohne dass eigenes Haar geschnitten wird."
+      },
+      "haarsystem": {
+        "term": "Haarsystem für Männer",
+        "text": "Ein Haarsystem ist ein Haarteil aus Echthaar auf einer dünnen Basis (Mikrohaut), lagernd oder nach Maß gefertigt."
+      },
+      "nanoskin": {
+        "term": "Nano-Skin-Basis",
+        "text": "Die Nano-Skin-Basis ist eine hauchdünne Basis, in die jedes Haar einzeln von Hand injiziert ist. Deshalb lässt sich der Scheitel in jede Richtung legen."
+      },
+      "einzelstueck": {
+        "term": "Einzelstück",
+        "text": "Einzelstück heißt: Jedes Haarteil gibt es genau einmal. Ist es vergeben, entsteht ein ähnliches Stück auf Wunsch nach Maß."
+      },
+      "massanfertigung": {
+        "term": "Maßanfertigung",
+        "text": "Bei einer Maßanfertigung werden System, Länge, Farbe, Struktur und Menge auf Sie abgestimmt. Die Fertigung dauert {mFrom} bis {mTo} Werktage."
+      },
+      "grundpreis": {
+        "term": "Grundpreis",
+        "text": "Der Grundpreis ist der Preis je Kilogramm. Er steht bei Extensions-Packungen neben dem Preis, damit sich Packungen mit unterschiedlichem Gewicht vergleichen lassen."
+      }
+    }
+  },
+  "faqPage": {
+    "metaTitle": "Häufige Fragen zu Bestellung, Versand und Extensions",
+    "metaDescription": "Wann bezahle ich, wie schnell kommt die Lieferung, was, wenn es nicht passt? Kurze, ehrliche Antworten aus dem Atelier in Iserlohn.",
+    "kicker": "Häufige Fragen",
+    "title": "Ihre Fragen, kurz beantwortet",
+    "lead": "Jede Antwort beginnt mit dem Wichtigsten. Für alles Weitere erreichen Sie das Atelier persönlich.",
+    "jump": "Zu den Themen",
+    "groups": {
+      "advice": "Beratung und Farbe",
+      "extensions": "Extensions",
+      "pieces": "Topper und Haarteile",
+      "pay": "Bestellen und bezahlen",
+      "shipping": "Versand und Lieferzeit",
+      "returns": "Rückgabe"
+    },
+    "visibleQ": "Sieht man ein Haarteil mit Nano-Skin-Basis?",
+    "holdQ": "Wie wird ein Haarteil mit Clips befestigt?",
+    "priceQ": "Was kosten Extensions, Topper und Perücken?",
+    "priceA": "Extensions-Packungen kosten derzeit {extFrom} bis {extTo}, Topper {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG)."
   }
 }

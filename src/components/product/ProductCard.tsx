@@ -36,9 +36,9 @@ export async function ProductCard({ product, locale, sold, priority }: { product
       <p className="af-card__sub">{text.subtitle}</p>
       {unit ? (
         <p className="af-card__sub">
-          {Number.parseInt(product.length, 10) > 0 ? `${t("spec.lengthValue", { cm: Number.parseInt(product.length, 10) })} · ` : ""}
+          {Number.parseInt(product.length, 10) > 0 ? `${t("spec.lengthValue", { cm: Number.parseInt(product.length, 10) })}\u00a0· ` : ""}
           {unit.kind === "set" ? t("setSize", { grams: unit.grams, pieces: unit.parts }) : t("packSize", { grams: unit.grams })}
-          {unit.baseCents ? <span className="af-base"> · {t("unitPrice", { amount: formatPrice(unit.baseCents, locale) })}</span> : null}
+          {unit.baseCents ? <span className="af-base">{"\u00a0· "}{t("unitPrice", { amount: formatPrice(unit.baseCents, locale) })}</span> : null}
         </p>
       ) : null}
     </Link>

@@ -20,9 +20,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { PriceNote } from "@/components/product/PriceNote";
 import { byCategory, getProductById, isUnique, productText, products, unitInfo, VISIBLE_CATEGORY_IDS, type CategoryId, type Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
-import { organizationJsonLd } from "@/lib/jsonld";
+import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
-import { pageMetadata } from "@/lib/seo";
+import { catalogPriceRange, pageMetadata, siteUrl } from "@/lib/seo";
 import { soldSlugs } from "@/server/sold";
 
 import "@/components/home/home.css";
@@ -159,17 +159,19 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   });
 
   const concerns = items("home.concerns.items", ["q", "a"], v);
-  const faqJson = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: concerns.map((c) => ({ "@type": "Question", acceptedAnswer: { "@type": "Answer", text: c.a }, name: c.q })),
-  };
   const chapter = t("home.chapterLabel");
+  const business = organizationJsonLd({
+    aboutUrl: `${siteUrl()}/${locale}/ueber-andrea`,
+    description: t("footer.claim"),
+    priceRange: catalogPriceRange(sold, locale),
+    slogan: t("meta.claim"),
+  });
 
   return (
     <main className="home">
-      <JsonLd data={organizationJsonLd(locale)} />
-      <JsonLd data={faqJson} />
+      <JsonLd data={business} />
+      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={faqJsonLd(concerns)} />
       <FieldMount />
       <Reveal />
 

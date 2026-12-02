@@ -85,7 +85,10 @@ export async function Footer({ demo }: { demo: boolean }) {
                 <Link href={{ hash: "geschichte", pathname: "/" }}>{t("footer.story")}</Link>
               </li>
               <li>
-                <Link href={{ hash: "fragen", pathname: "/" }}>{t("footer.faq")}</Link>
+                <Link href="/ratgeber">{t("footer.guide")}</Link>
+              </li>
+              <li>
+                <Link href="/fragen">{t("footer.faq")}</Link>
               </li>
               <li>
                 <Link href="/anfrage">{t("nav.consultation")}</Link>

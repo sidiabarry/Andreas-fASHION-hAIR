@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
@@ -14,10 +14,11 @@ import { Header } from "@/components/site/Header";
 import { Rise } from "@/components/site/Rise";
 import { ShopPreferences } from "@/components/site/ShopPreferences";
 import { company } from "@/config/company";
-import { products, toLite } from "@/data/catalog";
 import { methodShowcases } from "@/data/methods";
+import { clientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/seo";
+import { liteCatalogUrl } from "@/server/catalog-lite";
 import { siteMode } from "@/server/mode";
 
 import { fontVariables } from "../fonts";
@@ -59,9 +60,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <a className="af-skip" href="#inhalt">
           {t("skip")}
         </a>
-        <NextIntlClientProvider>
+        {/* Nur die Texte, die Client-Komponenten brauchen (src/i18n/client-messages.ts), nicht alle Sprachdaten */}
+        <NextIntlClientProvider messages={clientMessages(await getMessages())}>
           <ShopPreferences>
-          <CartProvider checkoutOpen={mode.checkoutOpen} products={products.map((product) => toLite(product, locale))}>
+          <CartProvider catalogUrl={liteCatalogUrl(locale)} checkoutOpen={mode.checkoutOpen}>
             <Header methods={methodShowcases(() => true).map((m) => ({ id: m.id, image: m.image, onRequest: m.onRequest }))} whatsapp={company.social.whatsapp ?? null} />
             <div id="inhalt" tabIndex={-1}>
               {children}

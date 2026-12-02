@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { basePricePerKgCents, getProductById, INQUIRY_ONLY_CATEGORIES, isUnique, products } from "@/data/catalog";
@@ -29,4 +31,9 @@ test("Extensions lassen sich mehrfach bestellen, Preis kommt aus dem Katalog", (
   const out = priceOrder([{ quantity: 3, slug }], "DE", new Set());
   assert.equal(out.ok, true);
   if (out.ok) assert.equal(out.order.subtotalCents, 34500);
+});
+
+test("Jedes sichtbare Stück hat ein Vorschaubild für geteilte Links (scripts/produktbilder/og.py)", () => {
+  const missing = products.filter((p) => !existsSync(join(process.cwd(), "public", "assets", "og", `${p.id}.jpg`))).map((p) => p.id);
+  assert.deepEqual(missing, [], "fehlende Vorschaubilder: python3 scripts/produktbilder/og.py");
 });

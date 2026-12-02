@@ -7,7 +7,8 @@ import { company } from "@/config/company";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { organizationJsonLd } from "@/lib/jsonld";
-import { pageMetadata } from "@/lib/seo";
+import { catalogPriceRange, pageMetadata, siteUrl } from "@/lib/seo";
+import { soldSlugs } from "@/server/sold";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/kontakt">): Promise<Metadata> {
   const { locale } = await params;
@@ -22,7 +23,14 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
   const day = (d: number) => t(`days.${d}` as "days.1");
   return (
     <main className="af-page af-zone-light" data-zone="light">
-      <JsonLd data={organizationJsonLd(locale as Locale)} />
+      <JsonLd
+        data={organizationJsonLd({
+          aboutUrl: `${siteUrl()}/${locale}/ueber-andrea`,
+          description: t("footer.claim"),
+          priceRange: catalogPriceRange(await soldSlugs(), locale as Locale),
+          slogan: t("meta.claim"),
+        })}
+      />
       <div className="af-wrap">
         <p className="af-mono">{t("contact.kicker")}</p>
         <h1 className="af-h1" style={{ marginTop: 18 }}>

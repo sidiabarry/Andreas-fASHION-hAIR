@@ -23,7 +23,8 @@ export function WishlistView({ soldSlugs }: { soldSlugs: string[] }) {
   const { items } = useLocalList(WISHLIST_KEY);
   const mounted = useSyncExternalStore(noop, () => true, () => false);
 
-  if (!mounted) return <p className="af-lead">{t("common.loading")}</p>;
+  // Ohne geladenen Katalog wäre die Liste scheinbar leer: bis dahin „lädt“ zeigen
+  if (!mounted || (items.length > 0 && !cart.catalogReady)) return <p className="af-lead">{t("common.loading")}</p>;
   const products = items.map((slug) => cart.lookup(slug)).filter((p) => p !== undefined);
   if (products.length === 0) {
     return (

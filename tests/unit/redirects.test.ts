@@ -3,7 +3,8 @@ import { test } from "node:test";
 
 import catalog from "@/data/catalog.json";
 import live from "@/data/live-products-2026-11.json";
-import { legacyProductMap, legacyRedirects } from "@/lib/legacy-redirects";
+import { products } from "@/data/catalog";
+import { legacyProductMap, legacyRedirects, retiredProductRedirects } from "@/lib/legacy-redirects";
 
 test("Jede alte Produkt-URL zeigt auf das Produkt mit gleicher ID und gleichem Preis", () => {
   const map = legacyProductMap();
@@ -19,8 +20,28 @@ test("Jede alte Produkt-URL zeigt auf das Produkt mit gleicher ID und gleichem P
   }
 });
 
+test("Ausgeblendete Stücke: genau eine dauerhafte Regel je Stück, kein sichtbares Stück betroffen", () => {
+  const rules = retiredProductRedirects();
+  const hidden = catalog.filter((p) => (p as { hidden?: boolean }).hidden);
+  assert.ok(hidden.length > 0);
+  assert.equal(rules.length, hidden.length);
+  for (const p of hidden) {
+    const own = rules.filter((r) => r.source.endsWith(`/produkt/${p.slug}`));
+    assert.equal(own.length, 1, p.slug);
+    assert.equal(own[0].permanent, true);
+    assert.ok(own[0].source.startsWith("/:locale(de|en|es|pt)/"), own[0].source);
+    const categoryOpen = products.some((v) => v.category === p.category);
+    assert.equal(own[0].destination, categoryOpen ? `/:locale/kollektion?kategorie=${p.category}` : "/:locale/kollektion");
+  }
+  for (const p of products) assert.ok(!rules.some((r) => r.source.endsWith(`/produkt/${p.slug}`)), p.slug);
+  // Teil der Liste, die next.config.ts lädt
+  const all = legacyRedirects();
+  for (const r of rules) assert.ok(all.some((x) => x.source === r.source));
+});
+
 test("Alle Seiten-Weiterleitungen enden auf /de/ und sind permanent", () => {
-  const list = legacyRedirects();
+  const retired = new Set(retiredProductRedirects().map((r) => r.source));
+  const list = legacyRedirects().filter((r) => !retired.has(r.source));
   for (const r of list) {
     assert.ok(r.destination.startsWith("/de/"), r.destination);
     assert.equal(r.permanent, true);

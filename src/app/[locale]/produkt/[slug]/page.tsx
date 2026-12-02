@@ -30,9 +30,9 @@ import { unitText } from "@/components/cart/unitText";
 import { byCategory, galleryImages, getProduct, imageKindOf, isUnique, movedProduct, productCopy, productText, unitInfo } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
-import { pageMetadata, siteUrl } from "@/lib/seo";
+import { pageMetadata, productDescription, productTitle, siteUrl } from "@/lib/seo";
 import { methodOf } from "@/lib/collection";
 import { parseBaseCm, parseLengthCm } from "@/lib/units";
 import { soldSlugs } from "@/server/sold";
@@ -41,13 +41,28 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/produkt/
   const { locale, slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  const text = productText(product, locale as Locale);
+  const lang = locale as Locale;
+  const t = await getTranslations({ locale });
+  const text = productText(product, lang);
+  const numbered = (value: string) => t("product.titleNumbered", { id: product.id, title: value });
+  const title = productTitle(product, text, numbered, (p) => productText(p, lang));
+  const twin = title !== `${text.name}, ${text.subtitle}`;
+  // Treffer in der Suche: kurzer Satz zum Stück, dann Preis und Lieferangabe (Preis nur serverseitig aus dem Katalog)
+  const isSold = product.sold || (await soldSlugs()).has(product.slug);
+  const price = formatPrice(product.priceCents, lang);
+  const offerLine = isSold
+    ? t("product.metaSold")
+    : product.madeToOrder
+      ? t("product.metaOfferCustom", { ...deliveryParams(), price })
+      : t("product.metaOffer", { carrier: company.shippingCarrier ?? "", price });
   return pageMetadata({
-    description: text.description,
-    image: product.image,
-    locale: locale as Locale,
+    description: productDescription(text.description, offerLine, twin ? numbered : undefined),
+    // Querformat-Vorschau je Stück (scripts/produktbilder/og.py), damit WhatsApp und Co. das Haar zeigen statt des Logos
+    image: `/assets/og/${product.id}.jpg`,
+    imageAlt: title,
+    locale: lang,
     path: `/produkt/${product.slug}`,
-    title: `${text.name}, ${text.subtitle}`,
+    title,
   });
 }
 
@@ -127,30 +142,25 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
   // Farbscheiben der übrigen lieferbaren Packungen für „Ihre Farbe ist nicht dabei?“ (nur gemessene Echtfarben)
   const swatches = isExtension ? byCategory("extensions").flatMap((item) => (item.slug !== product.slug && available(item) && item.swatch?.length ? [item.swatch] : [])) : [];
 
-  const productJson = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    brand: { "@type": "Brand", name: company.brandName },
-    category: t(`categories.${product.category}.label`),
-    description: text.description,
-    image: images.map((src) => `${base}${src}`),
-    name: `${text.name}, ${text.subtitle}`,
-    offers: {
-      "@type": "Offer",
-      // Nur bestätigter Bestand heißt „auf Lager“; ungeprüfte Einzelstücke sind „begrenzt verfügbar“ (nichts behaupten, was nicht abgeglichen ist)
-      availability: isSold ? "https://schema.org/SoldOut" : product.madeToOrder ? "https://schema.org/PreOrder" : product.availability === "in_stock" ? "https://schema.org/InStock" : "https://schema.org/LimitedAvailability",
-      itemCondition: "https://schema.org/NewCondition",
-      price: (product.priceCents / 100).toFixed(2),
-      priceCurrency: "EUR",
-      seller: { "@type": "Organization", name: company.brandName },
-      url: `${base}/${locale}/produkt/${product.slug}`,
+  const productJson = productJsonLd({
+    images,
+    isSold,
+    labels: {
+      base: t("product.spec.base"),
+      category: t(`categories.${product.category}.label`),
+      hair: t("product.schemaHair"),
+      length: t("product.spec.length"),
+      texture: t("product.spec.texture"),
     },
-    sku: String(product.id),
-  };
+    locale,
+    product,
+    text,
+  });
 
   return (
-    <main className="af-page af-page--zoned" data-zone="light">
+    <main className="af-page af-page--zoned af-page--pdp" data-zone="light">
       <JsonLd data={productJson} />
+      {objections.length ? <JsonLd data={faqJsonLd(objections)} /> : null}
       <JsonLd
         data={breadcrumbJsonLd([
           { name: t("common.home"), path: `/${locale}` },
@@ -161,98 +171,99 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       />
       <ViewTracker slug={product.slug} />
       <div className="af-wrap">
-        <nav aria-label={t("common.breadcrumb")} className="af-crumb af-crumb--pdp">
-          <ol>
-            <li>
-              <Link href="/kollektion">{t("collection.title")}</Link>
-            </li>
-            <li>
-              <Link href={{ pathname: "/kollektion", query: { kategorie: product.category } }}>{t(`categories.${product.category}.label`)}</Link>
-            </li>
-            <li aria-current="page">{text.name}</li>
-          </ol>
-        </nav>
+        {/* Handy: Brotkrume steht unter dem Kaufbereich (nur per CSS, im DOM bleibt sie vorn), damit Bild, Name, Preis und Kaufknopf in den ersten Bildschirm passen */}
+        <div className="pdp-top">
+          <nav aria-label={t("common.breadcrumb")} className="af-crumb af-crumb--pdp">
+            <ol>
+              <li>
+                <Link href="/kollektion">{t("collection.title")}</Link>
+              </li>
+              <li>
+                <Link href={{ pathname: "/kollektion", query: { kategorie: product.category } }}>{t(`categories.${product.category}.label`)}</Link>
+              </li>
+              <li aria-current="page">{text.name}</li>
+            </ol>
+          </nav>
 
-        <div className="af-pdp">
-          <div className="af-pdp__gallery">
-            <Gallery
-              labels={{
-                close: t("product.zoomClose"),
-                film: t("pdp.film"),
-                hint: t("product.zoomHint"),
-                loupe: hair ? t("pdp.loupe") : undefined,
-                loupeOff: t("pdp.loupeOff"),
-                next: t("pdp.next"),
-                pause: t("pdp.pause"),
-                play: t("pdp.play"),
-                prev: t("pdp.prev"),
-                zoom: t("product.zoom"),
-              }}
-              shots={shots}
-            />
-          </div>
-
-          <div className="af-pdp__info af-zone-light">
-            <div>
-              {/* Überzeile: Herkunft statt Kategorie (die steht schon in der Brotkrume, die Technik im Namen) */}
-              <p className={product.manufacturer === "atelier" ? "af-mono pdp-eyebrow" : "af-mono"}>
-                {product.manufacturer === "atelier" ? t("product.handmade", { city: company.address.city }) : t(`categories.${product.category}.label`)}
-              </p>
-              <h1 className="af-h2" style={{ marginTop: 14 }}>
-                {/* Umbruch nur zwischen Wörtern (Desktop), Zahl und Einheit bleiben zusammen: „Clip-in-Extensions / 55 cm“ */}
-                {text.name
-                  .replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")
-                  .split(" ")
-                  .map((word, i, all) => (
-                    <Fragment key={`${i}-${word}`}>
-                      <span className="pdp-word">{word}</span>
-                      {i < all.length - 1 ? " " : null}
-                    </Fragment>
-                  ))}
-              </h1>
-              <p className="af-lead" style={{ marginTop: 10 }}>
-                {text.subtitle}
-              </p>
-              {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
+          <div className="af-pdp">
+            <div className="af-pdp__gallery">
+              <Gallery
+                labels={{
+                  close: t("product.zoomClose"),
+                  film: t("pdp.film"),
+                  hint: t("product.zoomHint"),
+                  loupe: hair ? t("pdp.loupe") : undefined,
+                  loupeOff: t("pdp.loupeOff"),
+                  next: t("pdp.next"),
+                  pause: t("pdp.pause"),
+                  play: t("pdp.play"),
+                  prev: t("pdp.prev"),
+                  zoom: t("product.zoom"),
+                }}
+                shots={shots}
+              />
             </div>
 
-            {/* Preiskarte unter Glas: Preis, Einzelstück-Siegel, darunter Verkaufseinheit und Grundpreis, Steuer und Versand */}
-            <div className="af-pdp__price pdp-plate">
-              <p className="pdp-plate__top">
-                <span className="pdp-plate__price">{price}</span>
-                {!isSold && unique ? <span className="pdp-seal">{t("product.uniqueSeal")}</span> : null}
-              </p>
-              <PriceNote locale={locale} split unit={unitInfo(product)} />
-            </div>
-            {showDaily ? <p className="af-note af-daily">{t("pdp.daily", { perDay, price })}</p> : null}
-
-            <SpecChips extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />
-            {hair ? <ColorRow isExtension={isExtension} locale={locale} product={product} text={text} /> : null}
-            {hair && !isExtension ? <MicroHelpers base={baseCm} clips={hasClips} colors={product.swatch ?? null} lengthCm={lengthCm} /> : null}
-
-            {isSold ? (
-              <p className="af-msg">{t("product.soldMsg")}</p>
-            ) : product.madeToOrder ? (
-              <p className="af-only">{t("product.customMsg", delivery)}</p>
-            ) : null}
-
-            {copy?.story ? null : <p className="af-text">{text.description}</p>}
-            <QuickBenefits items={quick} locale={locale} />
-
-            {isSold ? (
-              <Link className="af-cta-band af-glass af-glass--gold" href={{ pathname: "/anfrage", query: { produkt: `${text.name}, ${text.subtitle}`, thema: "massanfertigung" } }}>
-                {t("product.similar")} <Arrow />
-              </Link>
-            ) : (
-              <div className="af-buyrow" id="buy-anchor">
-                <AddToCart price={price} slug={product.slug} unique={unique} />
-                <Assurance locale={locale} madeToOrder={product.madeToOrder} />
+            <div className="af-pdp__info af-zone-light">
+              {/* Am Handy löst sich dieser Block auf (display: contents): Name und Untertitel oben, Überzeile und Leitsatz nach dem Kaufknopf */}
+              <div className="pdp-head">
+                {/* Überzeile: Herkunft statt Kategorie (die steht schon in der Brotkrume, die Technik im Namen) */}
+                <p className={product.manufacturer === "atelier" ? "af-mono pdp-eyebrow" : "af-mono"}>
+                  {product.manufacturer === "atelier" ? t("product.handmade", { city: company.address.city }) : t(`categories.${product.category}.label`)}
+                </p>
+                <h1 className="af-h2 pdp-title">
+                  {/* Umbruch nur zwischen Wörtern (Desktop), Zahl und Einheit bleiben zusammen: „Clip-in-Extensions / 55 cm“ */}
+                  {text.name
+                    .replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")
+                    .split(" ")
+                    .map((word, i, all) => (
+                      <Fragment key={`${i}-${word}`}>
+                        <span className="pdp-word">{word}</span>
+                        {i < all.length - 1 ? " " : null}
+                      </Fragment>
+                    ))}
+                </h1>
+                <p className="af-lead pdp-sub">{text.subtitle}</p>
+                {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
               </div>
-            )}
 
-            <div className="pdp-consult">
-              <p>{t(isExtension ? "pdp.consultShort" : "pdp.consultShortHair")}</p>
-              <div className="pdp-consult__actions">
+              {/* Preiskarte unter Glas: Preis, Einzelstück-Siegel, darunter Verkaufseinheit und Grundpreis, Steuer und Versand */}
+              <div className="af-pdp__price pdp-plate">
+                <p className="pdp-plate__top">
+                  <span className="pdp-plate__price">{price}</span>
+                  {!isSold && unique ? <span className="pdp-seal">{t("product.uniqueSeal")}</span> : null}
+                </p>
+                <PriceNote locale={locale} split unit={unitInfo(product)} />
+              </div>
+              {showDaily ? <p className="af-note af-daily">{t("pdp.daily", { perDay, price })}</p> : null}
+
+              <SpecChips extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />
+              {hair ? <ColorRow isExtension={isExtension} locale={locale} product={product} text={text} /> : null}
+              {hair && !isExtension ? <MicroHelpers base={baseCm} clips={hasClips} colors={product.swatch ?? null} lengthCm={lengthCm} /> : null}
+
+              {isSold ? (
+                <p className="af-msg">{t("product.soldMsg")}</p>
+              ) : product.madeToOrder ? (
+                <p className="af-only">{t("product.customMsg", delivery)}</p>
+              ) : null}
+
+              {copy?.story ? null : <p className="af-text">{text.description}</p>}
+              <QuickBenefits items={quick} locale={locale} />
+
+              {isSold ? (
+                <Link className="af-cta-band af-glass af-glass--gold" href={{ pathname: "/anfrage", query: { produkt: `${text.name}, ${text.subtitle}`, thema: "massanfertigung" } }}>
+                  {t("product.similar")} <Arrow />
+                </Link>
+              ) : (
+                <div className="af-buyrow" id="buy-anchor">
+                  <AddToCart price={price} slug={product.slug} unique={unique} />
+                  <Assurance locale={locale} madeToOrder={product.madeToOrder} />
+                </div>
+              )}
+
+              {/* Nur am Handy: ruhiger Nebenweg direkt unter dem Kaufknopf (die Beratungszeile weiter unten zeigt dort nur noch Merkliste und Teilen) */}
+              <div className="pdp-ask">
+                <p>{t(isExtension ? "pdp.consultShort" : "pdp.consultShortHair")}</p>
                 {company.social.whatsapp ? (
                   <AskWhatsApp
                     ctx={{ base: product.base || null, length: product.length ? `${product.length} cm` : null, name: text.name, price, subtitle: text.subtitle, url: pageUrl }}
@@ -264,28 +275,45 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                     {t("product.ask")}
                   </Link>
                 )}
-                <WishlistButton slug={product.slug} />
-                <ShareButton name={text.name} url={pageUrl} />
               </div>
+
+              <div className="pdp-consult">
+                <p>{t(isExtension ? "pdp.consultShort" : "pdp.consultShortHair")}</p>
+                <div className="pdp-consult__actions">
+                  {company.social.whatsapp ? (
+                    <AskWhatsApp
+                      ctx={{ base: product.base || null, length: product.length ? `${product.length} cm` : null, name: text.name, price, subtitle: text.subtitle, url: pageUrl }}
+                      phoneHref={company.phoneHref}
+                      short
+                    />
+                  ) : (
+                    <Link className="af-chip" href={{ pathname: "/anfrage", query: { produkt: `${text.name}, ${text.subtitle}`, thema: "beratung" } }}>
+                      {t("product.ask")}
+                    </Link>
+                  )}
+                  <WishlistButton slug={product.slug} />
+                  <ShareButton name={text.name} url={pageUrl} />
+                </div>
+              </div>
+
+
+              {product.manufacturer === "atelier" ? (
+                <p className="af-note pdp-maker">
+                  {t("product.manufacturer", {
+                    address: `${company.address.street}, ${company.address.postalCode} ${company.address.city}`,
+                    email: company.email,
+                    name: company.ownerFullName ?? company.brandName,
+                  })}
+                </p>
+              ) : null}
+
+              {product.category === "pflege" ? (
+                <section aria-labelledby="safety-title" className="af-safety">
+                  <h2 id="safety-title">{t("product.safetyTitle")}</h2>
+                  <p className="af-note">{product.safety ?? t("product.safetyPending")}</p>
+                </section>
+              ) : null}
             </div>
-
-
-            {product.manufacturer === "atelier" ? (
-              <p className="af-note pdp-maker">
-                {t("product.manufacturer", {
-                  address: `${company.address.street}, ${company.address.postalCode} ${company.address.city}`,
-                  email: company.email,
-                  name: company.ownerFullName ?? company.brandName,
-                })}
-              </p>
-            ) : null}
-
-            {product.category === "pflege" ? (
-              <section aria-labelledby="safety-title" className="af-safety">
-                <h2 id="safety-title">{t("product.safetyTitle")}</h2>
-                <p className="af-note">{product.safety ?? t("product.safetyPending")}</p>
-              </section>
-            ) : null}
           </div>
         </div>
 
