@@ -1,0 +1,238 @@
+/* ======================================================================
+ * Kollektion (Strang G): Kategorie-Zeile, Leiste „Verfeinern und Ergebnis“, Blatt am Handy,
+ * Werkzeuge bei den Bildern. Präfix kf-. Rangfolge: Kategorie → Verfeinern und Ergebnis → Werkzeuge → Karten.
+ * Schriftwerte aus docs/arbeitsnotizen/design-2026-11-30/00-leitlinie.md. Glas nur an der klebenden Leiste,
+ * keine Pille mit Schatten. Bewegung nur transform/opacity, aus bei reduzierter Bewegung und Pause-Schalter.
+ * ====================================================================== */
+
+/* ---------- Schriftrollen ---------- */
+.kf-micro { margin: 0; font-family: var(--af-mono); font-size: 0.7rem; line-height: 1.55; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); white-space: nowrap; hyphens: manual; }
+.kf-row { font-family: var(--af-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; hyphens: manual; }
+.kf-text { font-family: var(--af-sans); font-size: 1rem; line-height: 1.6; color: var(--af-muted); }
+
+/* ---------- 3.1 Kategorie-Zeile ---------- */
+.kf-cats { position: relative; border-bottom: 1px solid var(--af-line); timeline-scope: --kf-cats; }
+.kf-cats__list { position: relative; display: flex; gap: 20px; margin: 0 -6px; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.kf-cats__list::-webkit-scrollbar { display: none; }
+.kf-cats__list > li { flex: none; scroll-snap-align: start; }
+/* 6 px Innenabstand seitlich (Liste −6 px): auch kurze Wörter wie „Pony“ sind mindestens 44 px breit */
+.kf-cat { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 6px; font-family: var(--af-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.005em; color: var(--af-muted); white-space: nowrap; hyphens: manual; transition: color var(--af-dur) var(--af-ease); }
+.kf-cat::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 1px; background: var(--af-ink); transform: scaleX(0); transform-origin: left center; transition: transform var(--af-dur) var(--af-ease); }
+.kf-cat:hover, .kf-cat:focus-visible, .kf-cat[aria-current="page"] { color: var(--af-ink); }
+.kf-cat:hover::after, .kf-cat:focus-visible::after { transform: scaleX(1); }
+.kf-cat[aria-current="page"]::after { height: 2px; background: var(--af-gold); transform: scaleX(1); }
+@starting-style { .kf-cat[aria-current="page"]::after { transform: scaleX(0); } }
+.kf-cat:focus-visible { outline-offset: -2px; border-radius: 4px; }
+
+/* Weicher Auslauf rechts, solange Inhalt folgt (nur wenn die Zeile überläuft) */
+.kf-cats::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 32px; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--af-bg) 0%, transparent), var(--af-bg) 88%); opacity: 0; }
+
+/* ---------- 3.2 Leiste „Verfeinern und Ergebnis“ ---------- */
+.kf-shop { position: relative; }
+.kf-bar { position: sticky; top: var(--af-nav-h); z-index: 30; }
+.kf-bar:has(.kf-sheet[open]) { z-index: 70; }
+/* Glas als eigene Ebene: backdrop-filter am Eltern-Element würde das feste Blatt an die Leiste binden */
+.kf-bar__skin { position: relative; }
+.kf-bar__skin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--af-bg) 92%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.kf-bar__in { display: flex; align-items: center; gap: 8px 16px; height: 64px; border-bottom: 1px solid var(--af-line); }
+
+.kf-refine { flex: 0 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kf-refine__label { margin-right: 8px; }
+
+/* Aufklapper: ruhige Marke, kein Glas, kein Schatten */
+.kf-drop { position: relative; flex: none; min-width: 0; display: inline-flex; align-items: center; border: 1px solid var(--af-field-line); border-radius: 999px; transition: border-color var(--af-dur) var(--af-ease); }
+.kf-drop:hover { border-color: var(--af-ink); }
+.kf-drop[data-on] { flex: 0 1 auto; border-color: var(--af-gold); }
+.kf-drop__d { display: block; min-width: 0; }
+.kf-drop__sum { display: flex; align-items: center; min-width: 0; gap: 8px; min-height: 44px; padding: 0 16px 0 18px; border-radius: 999px; list-style: none; cursor: pointer; font-size: 0.95rem; line-height: 1.2; color: var(--af-muted); white-space: nowrap; -webkit-user-select: none; user-select: none; transition: color var(--af-dur) var(--af-ease); }
+.kf-drop__sum::-webkit-details-marker { display: none; }
+.kf-drop__sum::marker { content: ""; }
+.kf-drop:hover .kf-drop__sum, .kf-drop__d[open] .kf-drop__sum, .kf-drop[data-on] .kf-drop__sum { color: var(--af-ink); }
+.kf-drop[data-on] .kf-drop__sum { padding-inline: 14px 2px; }
+/* „Farbe: Braun“ nur bei einer Wahl und ab 1281 px; sonst nur der Wert (Gruppe bleibt für Screenreader und im title).
+   Wird es trotzdem eng, kürzt sich der Wert mit Auslassungszeichen (voller Text im title und in der Tafel). */
+.kf-drop__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kf-bar:not([data-chosen="1"]) .kf-drop__key { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 1280px) {
+  .kf-bar .kf-drop__key { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.kf-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--af-gold); }
+.kf-chev { flex: none; color: var(--af-gold); transition: transform var(--af-dur) var(--af-ease); }
+.kf-drop__d[open] .kf-chev { transform: rotate(180deg); }
+.kf-drop__x { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: -2px; border-radius: 50%; color: var(--af-muted); transition: color var(--af-dur) var(--af-ease); }
+.kf-drop__x:hover { color: var(--af-ink); }
+.kf-drop__sum:focus-visible, .kf-drop__x:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+
+.kf-drop__panel { position: absolute; top: calc(100% + 8px); left: -1px; z-index: 5; min-width: 260px; padding: 8px; background: var(--af-raise); border: 1px solid var(--af-line); border-radius: 20px; box-shadow: var(--af-shadow); transition: opacity var(--af-dur-fast) var(--af-ease), transform var(--af-dur-fast) var(--af-ease); }
+@starting-style { .kf-drop__d[open] .kf-drop__panel { opacity: 0; transform: translateY(6px); } }
+
+/* Optionen (Tafel und Blatt) */
+.kf-opts { display: grid; margin: 0; padding: 0; list-style: none; }
+.kf-opt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 12px; font-size: 1rem; line-height: 1.25; color: var(--af-ink); white-space: nowrap; transition: background-color var(--af-dur-fast) var(--af-ease); }
+a.kf-opt:hover { background: var(--af-surface); }
+a.kf-opt:focus-visible { outline: 2px solid var(--af-focus); outline-offset: -2px; }
+.kf-opt[aria-current="true"] { font-weight: 600; }
+.kf-check { flex: none; color: var(--af-gold); visibility: hidden; }
+.kf-opt[aria-current="true"] .kf-check { visibility: visible; }
+/* Ohne Treffer in dieser Kombination: kein Link, gedämpft und durchgestrichen (nicht nur über Farbe) */
+.kf-opt[aria-disabled="true"] { color: var(--af-muted); cursor: default; }
+.kf-opt[aria-disabled="true"] > span { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--af-muted) 70%, transparent); }
+
+.kf-reset { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; font-size: 0.95rem; color: var(--af-ink); white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--af-gold) 70%, transparent); text-underline-offset: 4px; transition: color var(--af-dur) var(--af-ease); }
+.kf-reset:hover { color: var(--af-gold); }
+
+.kf-count { margin: 0; font-family: var(--af-sans); font-size: 0.95rem; line-height: 1.3; color: var(--af-ink); font-variant-numeric: tabular-nums; }
+.kf-count__dot { color: var(--af-muted); }
+.kf-count--bar { flex: none; margin-left: auto; text-align: right; white-space: nowrap; }
+
+/* Sortierung ohne Kasten */
+.kf-sortslot { flex: none; }
+.kf-sort { display: flex; align-items: center; gap: 12px; margin: 0; }
+.kf-sort__field { position: relative; display: inline-flex; align-items: center; }
+.af-body .kf-sort select.kf-sort__select { -webkit-appearance: none; appearance: none; width: auto; min-width: 0; height: 44px; min-height: 44px; padding: 0 24px 0 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; box-shadow: none; color: var(--af-ink); font: inherit; font-size: 0.95rem; cursor: pointer; field-sizing: content; }
+.af-body .kf-sort select.kf-sort__select:hover { border-bottom-color: var(--af-line); }
+.af-body .kf-sort select.kf-sort__select:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; border-bottom-color: var(--af-ink); }
+.kf-sort__field .kf-chev { position: absolute; right: 2px; pointer-events: none; }
+.kf-sort__icon { display: none; flex: none; color: var(--af-gold); }
+.kf-sort__apply { min-height: 44px; padding-inline: 16px; border: 1px solid var(--af-field-line); border-radius: 999px; background: transparent; color: var(--af-ink); font-size: 0.95rem; }
+
+/* Blatt (nur schmal) */
+.kf-sheet { display: none; }
+.kf-sheet__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; border: 1px solid var(--af-field-line); border-radius: 999px; list-style: none; cursor: pointer; font-size: 1rem; color: var(--af-ink); -webkit-user-select: none; user-select: none; }
+.kf-sheet__btn::-webkit-details-marker { display: none; }
+.kf-sheet__btn::marker { content: ""; }
+.kf-sheet__btn:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+.kf-ficon { flex: none; color: var(--af-gold); }
+.kf-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding-inline: 6px; border-radius: 999px; background: var(--af-gold-fill); color: var(--af-on-gold); font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kf-sheet__scrim { position: fixed; inset: 0; z-index: 1; background: rgba(30, 24, 19, 0.42); transition: opacity var(--af-dur) var(--af-ease); }
+.kf-sheet__panel { position: fixed; inset: auto 0 0 0; z-index: 2; max-height: 82svh; overflow: auto; overscroll-behavior: contain; padding: 22px 24px 0; background: var(--af-raise); color: var(--af-ink); border-radius: 28px 28px 0 0; box-shadow: 0 -24px 60px -30px rgba(30, 24, 19, 0.5); transition: transform var(--af-dur) var(--af-ease); }
+@starting-style {
+  .kf-sheet[open] .kf-sheet__panel { transform: translateY(100%); }
+  .kf-sheet[open] .kf-sheet__scrim { opacity: 0; }
+}
+.kf-sheet__title { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.015em; hyphens: manual; }
+.kf-sheet__title:focus { outline: none; }
+.kf-sheet__title:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+.kf-sheet__group { margin-top: 20px; }
+.kf-sheet__h { margin: 0 0 4px; font-family: var(--af-display); font-weight: 500; font-size: 1.4rem; line-height: 1.1; hyphens: manual; }
+.kf-opts--sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+.kf-opts--sheet .kf-opt { min-height: 48px; padding: 6px 4px; border-radius: 0; border-bottom: 1px solid var(--af-line); font-size: 1.0625rem; white-space: normal; hyphens: manual; text-wrap: balance; }
+.kf-opts--sheet a.kf-opt:hover { background: none; }
+.kf-sheet__foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--af-raise); border-top: 1px solid var(--af-line); }
+.kf-done { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 32px; border-radius: 999px; background: var(--af-ink); color: var(--af-bg); font-size: 1rem; font-weight: 600; }
+.kf-done:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+html[data-kf-lock], html[data-kf-lock] body { overflow: hidden; }
+
+/* Zweite Zeile am Handy: Stückzahl und gewählte Filter als lösbare Marken (feste Höhe) */
+.kf-chips { display: none; }
+.kf-chips__in { display: flex; align-items: center; gap: 8px; height: 56px; margin-block: -4px; padding-block: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.kf-chips__in::-webkit-scrollbar { display: none; }
+.kf-chips .kf-count { flex: none; margin-right: 8px; font-size: 1rem; line-height: 1.25; white-space: nowrap; }
+.kf-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 16px; border: 1px solid var(--af-gold); border-radius: 999px; font-size: 1rem; color: var(--af-ink); white-space: nowrap; }
+.kf-chip .kf-cross { color: var(--af-gold); }
+.kf-chip:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+
+/* ---------- 3.3 Werkzeuge bei den Bildern ---------- */
+.kf-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 44px; margin-top: 16px; }
+.kf-tools__note { margin: 0; font-size: 0.95rem; line-height: 1.4; color: var(--af-muted); }
+.kf-tools__right { display: flex; align-items: center; gap: 0 24px; min-width: 0; }
+.kf-light { display: flex; align-items: center; gap: 0 2px; }
+.kf-light .kf-micro { margin-right: 6px; }
+.kf-light__btn { position: relative; flex: none; min-height: 44px; padding: 0 10px; border: 0; background: none; font-family: var(--af-sans); font-size: 0.93rem; color: var(--af-muted); white-space: nowrap; transition: color var(--af-dur) var(--af-ease); }
+.kf-light__btn::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 7px; height: 2px; background: var(--af-gold); transform: scaleX(0); transform-origin: left center; transition: transform var(--af-dur) var(--af-ease); }
+.kf-light__btn:hover, .kf-light__btn[aria-pressed="true"] { color: var(--af-ink); }
+.kf-light__btn[aria-pressed="true"]::after { transform: scaleX(1); }
+.kf-light__btn:focus-visible { outline: 2px solid var(--af-focus); outline-offset: -2px; border-radius: 6px; }
+.kf-matcher { flex: none; min-height: 44px; padding: 0; border: 0; background: none; font-size: 0.93rem; color: var(--af-ink); white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--af-gold) 70%, transparent); text-underline-offset: 4px; transition: color var(--af-dur) var(--af-ease); }
+.kf-matcher:hover { color: var(--af-gold); }
+
+/* Karten in der Kollektion: lesbar auch mit 60 (besucher.md, Punkt 5). Name und Preis mindestens 16 px,
+   Nebenangaben (Untertitel, Länge, Grundpreis) mindestens 14 px. Nur hier, ProductCard bleibt unverändert. */
+.kf-shop .af-card__name { font-size: 1.0625rem; line-height: 1.3; }
+.kf-shop .af-card__price { font-size: 1rem; }
+.kf-shop .af-card .af-card__sub { font-size: 0.9375rem; line-height: 1.45; }
+.af-body .kf-shop .af-card .af-card__sub:last-child { font-size: 0.875rem; }
+/* „Einzelstück“ ist eine echte, wichtige Angabe: ruhige Grotesk in 14 px statt Mono-Versalien in 10 px */
+.af-body .kf-shop .af-card__flag { padding: 5px 10px; font-family: var(--af-sans); font-size: 0.875rem; font-weight: 600; letter-spacing: 0; text-transform: none; line-height: 1.2; }
+
+.kf-shop .af-grid { margin-top: 24px; }
+.kf-shop .af-stagenote { margin-top: 16px; }
+.kf-sold { margin: 48px 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.6; color: var(--af-muted); text-wrap: pretty; }
+.kf-strip { margin-top: 24px; }
+
+/* ---------- Breiten ---------- */
+@media (max-width: 1180px) {
+  .kf-refine__label { display: none; }
+  .kf-count--bar { flex: 0 1 auto; min-width: 7em; max-width: 13em; white-space: normal; text-wrap: balance; }
+}
+/* Mit Farbabgleich bleibt die Werkzeugzeile einzeilig: Beschriftung der Lichtvorschau nur noch als title/aria-label */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .kf-tools:has(.kf-matcher) .kf-light .kf-micro { display: none; }
+}
+.kf-bar[data-chosen="3"] .kf-refine__label { display: none; }
+/* Bis 1080 px (Tablett, schmale Laptops): Knopf „Filter“ mit Blatt, Stückzahl und gewählte Filter in der zweiten Zeile.
+   Drei Aufklapper mit Werten, Zurücksetzen, Stückzahl und Sortierung passen erst ab 1081 px lesbar in eine Zeile (es, pt). */
+@media (max-width: 1080px) {
+  .kf-refine, .kf-count--bar { display: none; }
+  .kf-sheet { display: block; flex: none; }
+  .kf-bar__in { justify-content: space-between; height: 56px; }
+  .kf-chips { display: block; }
+  .kf-shop .af-grid { margin-top: 16px; }
+  .kf-tools { margin-top: 4px; }
+}
+/* Seitliches Blatt auf breiten Tabletts und Laptops */
+@media (min-width: 901px) and (max-width: 1080px) {
+  .kf-sheet__panel { display: flex; flex-direction: column; inset: 0 0 0 auto; width: min(440px, 100%); max-height: none; padding-top: 32px; border-radius: 28px 0 0 28px; }
+  @starting-style { .kf-sheet[open] .kf-sheet__panel { transform: translateX(100%); } }
+  .kf-sheet__foot { margin-top: auto; }
+}
+@media (max-width: 900px) {
+  .kf-chips__in { width: 100%; padding-inline: 24px; scroll-padding-inline: 24px; }
+  .kf-tools { display: grid; gap: 2px; margin-top: 8px; }
+  .kf-tools__note { font-size: 1rem; }
+  .kf-tools__right { margin-inline: -24px; margin-block: -6px; padding: 6px 24px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .kf-tools__right::-webkit-scrollbar { display: none; }
+  .kf-light__btn { font-size: 1rem; }
+  .kf-matcher { font-size: 1rem; }
+}
+/* Schmales Handy: Sortieren als Zeichen statt Wort (Beschriftung bleibt für Screenreader), Wert darf sich kürzen.
+   Die Stückzahl darf in der festen Zeile zweizeilig werden: ohne Marken läuft nichts über (keine wischbare Fläche ohne Ziel). */
+@media (max-width: 560px) {
+  .kf-chips .kf-count { flex: 0 1 auto; min-width: 10.5em; max-width: 17em; white-space: normal; text-wrap: balance; }
+  .kf-sortslot { flex: 0 1 auto; min-width: 0; }
+  .kf-sort { gap: 6px; min-width: 0; }
+  .kf-sort__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .kf-sort__icon { display: block; }
+  .kf-sort__field { min-width: 0; }
+  .af-body .kf-sort select.kf-sort__select { max-width: 100%; text-overflow: ellipsis; }
+}
+@media (max-width: 760px) {
+  .kf-shop .af-card__name { font-size: 1rem; line-height: 1.3; }
+  .kf-shop .af-card .af-card__sub, .af-body .kf-shop .af-card .af-card__sub:last-child { font-size: 0.875rem; line-height: 1.4; }
+  .kf-cats__list { gap: 12px; margin-inline: -24px; padding-inline: 18px; scroll-padding-inline: 18px; }
+  .kf-cat { font-size: 1.25rem; }
+  .kf-cats::after { right: -24px; opacity: 1; }
+}
+/* Mit Unterstützung zeigt sich der Auslauf nur, solange rechts noch etwas folgt */
+@supports (animation-timeline: scroll()) {
+  .kf-cats__list { scroll-timeline: --kf-cats x; }
+  .kf-cats::after { opacity: 0; animation: kf-tail linear both; animation-timeline: --kf-cats; }
+}
+@keyframes kf-tail {
+  0%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Zugänglichkeit ---------- */
+@media (forced-colors: active) {
+  .kf-cat[aria-current="page"]::after, .kf-light__btn[aria-pressed="true"]::after, .kf-dot { forced-color-adjust: none; background: CanvasText; }
+  .kf-drop[data-on], .kf-chip { border-color: CanvasText; border-width: 2px; }
+  .kf-opt[aria-current="true"] { outline: 1px solid CanvasText; }
+  .kf-sheet__scrim { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-cat, .kf-cat::after, .kf-drop, .kf-drop__sum, .kf-drop__panel, .kf-drop__x, .kf-chev, .kf-opt, .kf-sheet__panel, .kf-sheet__scrim, .kf-light__btn, .kf-light__btn::after, .kf-reset, .kf-matcher { transition: none; }
+}
+html[data-motion="paused"] :is(.kf-cat, .kf-drop, .kf-drop__sum, .kf-drop__panel, .kf-drop__x, .kf-chev, .kf-opt, .kf-sheet__panel, .kf-sheet__scrim, .kf-light__btn, .kf-reset, .kf-matcher),
+html[data-motion="paused"] .kf-cat::after,
+html[data-motion="paused"] .kf-light__btn::after { transition: none; }

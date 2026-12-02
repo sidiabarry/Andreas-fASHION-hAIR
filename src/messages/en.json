@@ -479,7 +479,12 @@
       "mittel": "31 to 45 cm",
       "lang": "46 cm and longer"
     },
-    "imageNote": "Product images edited with AI."
+    "imageNote": "Product images edited with AI.",
+    "refine": "Refine",
+    "filterButton": "Filters",
+    "remove": "Remove {label}",
+    "done": "Done",
+    "unavailableOption": "Not available in this selection"
   },
   "cart": {
     "title": "Your bag",

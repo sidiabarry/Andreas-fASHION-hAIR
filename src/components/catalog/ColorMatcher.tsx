@@ -61,11 +61,11 @@ export function ColorMatcher({ swatches }: { swatches: { slug: string; hex: stri
   return (
     <>
       {match ? (
-        <button className="af-seg-btn" onClick={() => setMatch(null)} type="button">
+        <button className="kf-matcher" onClick={() => setMatch(null)} type="button">
           {t("matchClear")}
         </button>
       ) : (
-        <button className="af-seg-btn" onClick={() => dialog.current?.showModal()} type="button">
+        <button className="kf-matcher" onClick={() => dialog.current?.showModal()} type="button">
           {t("matchOpen")}
         </button>
       )}
