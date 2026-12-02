@@ -63,7 +63,7 @@ export function HeroSpotlight({
             tabIndex={i === index ? 0 : -1}
           >
             <span className="af-hx__pieceimg">
-              <Image alt="" fill priority={i === 0} sizes="(max-width: 759px) 46vw, (max-width: 1099px) 38vw, 300px" src={piece.image} />
+              <Image alt={`${piece.name}, ${piece.subtitle}`} fill priority={i === 0} sizes="(max-width: 759px) 46vw, (max-width: 1099px) 38vw, 300px" src={piece.image} />
               {piece.flag ? <span className="af-card__flag af-glass af-glass--badge">{piece.flag}</span> : null}
             </span>
             <span className="af-hx__piecebody">

@@ -297,6 +297,69 @@ export function aboutPageJsonLd(input: { locale: Locale; url: string; name: stri
   };
 }
 
+/** Verfasser und Herausgeber der Ratgebertexte: das Unternehmen (keine Person, solange Andréia die Texte nicht freigegeben hat). */
+function businessRef() {
+  return { "@type": "Organization", "@id": ids.business(), name: company.brandName, url: `${siteUrl()}/` };
+}
+
+/** Sprungziel der Begriffsliste auf der Ratgeber-Übersicht (DefinedTermSet). */
+export const guideTermSetId = (locale: Locale) => `${siteUrl()}/${locale}/ratgeber#begriffe`;
+
+/**
+ * Ratgeber-Thema: Artikel über genau einen Begriff. `description` ist der erste Satz der Antwort, der Begriff trägt die
+ * ganze Antwort. Datum = sichtbares Datum unter dem Text (src/data/guide.ts).
+ */
+export function guideArticleJsonLd(input: {
+  locale: Locale;
+  url: string;
+  headline: string;
+  answer: string;
+  term: string;
+  published: string;
+  modified: string;
+  image?: string;
+}) {
+  const first = input.answer.split(/(?<=[.!?])\s+/)[0];
+  return {
+    "@context": SCHEMA,
+    "@type": "Article",
+    "@id": `${input.url}#article`,
+    about: {
+      "@type": "DefinedTerm",
+      "@id": `${input.url}#term`,
+      description: input.answer,
+      inDefinedTermSet: guideTermSetId(input.locale),
+      name: input.term,
+      url: input.url,
+    },
+    author: businessRef(),
+    dateModified: input.modified,
+    datePublished: input.published,
+    description: first,
+    headline: input.headline,
+    ...(input.image ? { image: `${siteUrl()}${input.image}` } : {}),
+    inLanguage: LOCALE_TAGS[input.locale],
+    isPartOf: { "@id": ids.website() },
+    mainEntityOfPage: input.url,
+    publisher: businessRef(),
+  };
+}
+
+/** Ratgeber-Übersicht: alle Begriffe (Techniken mit eigener Seite und das Glossar) als eine Begriffsmenge. */
+export function guideTermSetJsonLd(input: { locale: Locale; name: string; terms: { name: string; description: string; url: string }[] }) {
+  const id = guideTermSetId(input.locale);
+  return {
+    "@context": SCHEMA,
+    "@type": "DefinedTermSet",
+    "@id": id,
+    hasDefinedTerm: input.terms.map((term) => ({ "@type": "DefinedTerm", description: term.description, inDefinedTermSet: id, name: term.name, url: term.url })),
+    inLanguage: LOCALE_TAGS[input.locale],
+    name: input.name,
+    publisher: businessRef(),
+    url: id.replace(/#.*$/, ""),
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   const base = siteUrl();
   return {

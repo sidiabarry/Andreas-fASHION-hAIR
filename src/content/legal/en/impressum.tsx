@@ -96,6 +96,11 @@ export default function Page({ company: c }: { company: Company }) {
           their responsibility. Photos and texts on this website are protected by copyright; please
           ask us before using them.
         </p>
+        <p>
+          Responsible for the content under § 18 (2) MStV (German Interstate Media Treaty):
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="owner's full name" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );

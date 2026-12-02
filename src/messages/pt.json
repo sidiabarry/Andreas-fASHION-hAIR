@@ -778,7 +778,8 @@
     "socialNote": "Links externos. Ao simplesmente abrir esta página, nenhum dado é transmitido a esses serviços.",
     "newsTitle": "Veja as novas peças em primeira mão",
     "newsNote": "Cada peça capilar existe uma só vez. O ateliê mostra as novas peças primeiro no Instagram.",
-    "extensionsHub": "Extensões: métodos e atendimento"
+    "extensionsHub": "Extensões: métodos e atendimento",
+    "guide": "Guia"
   },
   "newsletter": {
     "lead": "Cada peça capilar existe uma só vez. Escrevemos para você assim que uma nova ficar pronta.",
@@ -1541,5 +1542,130 @@
       "toggle": "Mostrar técnicas",
       "headline": "Sete técnicas. *Uma combina com você.*"
     }
+  },
+  "guide": {
+    "metaTitle": "Guia: mega hair, extensões e peças capilares",
+    "metaDescription": "O que é Genius Weft, o que significa Double Drawn, o que é um topper? Respostas curtas do ateliê em Iserlohn e as sete técnicas de mega hair comparadas.",
+    "kicker": "Guia",
+    "title": "Extensões e peças capilares, explicadas em poucas palavras",
+    "lead": "Cada resposta começa pelo mais importante. Quer saber mais? Continue lendo ou pergunte ao ateliê.",
+    "techniquesTitle": "As sete técnicas de extensões",
+    "tableTitle": "Todas as técnicas comparadas",
+    "tableCaption": "Quem aplica as extensões, como elas são fixadas e se são retiradas à noite",
+    "termsTitle": "Termos de A a Z",
+    "moreTitle": "Mais respostas",
+    "factsTitle": "Em resumo",
+    "othersTitle": "As outras técnicas",
+    "compareLink": "Ver as sete técnicas com vídeo e detalhe em close",
+    "askTitle": "Em dúvida sobre o que combina com o seu cabelo?",
+    "askText": "Envie uma foto do seu cabelo com luz do dia. Você recebe uma recomendação sincera antes de fazer o pedido.",
+    "askForm": "Enviar solicitação",
+    "updated": "Atualizado em: {date}",
+    "source": "Texto e informações: ateliê Andréia's Fashion Hair, Iserlohn.",
+    "crumb": "Guia",
+    "topics": {
+      "clip-in-extensions": {
+        "question": "O que são extensões clip-in (tic tac)?",
+        "answer": "Extensões clip-in (tic tac) são telas de cabelo humano com pequenas presilhas na borda superior, que você mesma coloca: de manhã, sob uma camada do seu próprio cabelo; à noite, tira de novo. Seu cabelo não é colado nem aquecido, e você não precisa marcar horário."
+      },
+      "tressenband": {
+        "question": "O que é a tela extrafina?",
+        "answer": "A tela extrafina é uma tela de cabelo humano com muito cabelo em uma faixa especialmente fina e flexível. Uma cabeleireira ou profissional de extensões a fixa em uma fileira de microanéis no seu próprio cabelo, geralmente com costura; a faixa acompanha a curvatura da cabeça, e o seu próprio cabelo a cobre."
+      },
+      "genius-weft": {
+        "question": "O que é Genius Weft?",
+        "answer": "Genius Weft é uma tela de cabelo humano costurada à máquina, sem fios de retorno na costura e, por isso, especialmente plana. Ela pode ser cortada em qualquer ponto sem desfiar e é fixada em uma fileira de microanéis no seu próprio cabelo, geralmente com costura."
+      },
+      "butterfly-weft": {
+        "question": "O que é Butterfly Weft?",
+        "answer": "Butterfly Weft é uma tela de cabelo humano fixada em uma fileira de microanéis e posicionada de modo que o cabelo da própria tela cubra os anéis. Não precisa de cola nem de calor; fileira por fileira, o volume se forma em toda a parte de trás da cabeça."
+      },
+      "invisible-tape": {
+        "question": "O que é Invisible Tape?",
+        "answer": "Invisible Tape é mega hair de fita adesiva especialmente fina e plana, com o cabelo humano implantado até a borda. Assim, a transição para a raiz fica especialmente discreta; uma profissional aplica as fitas sem calor, perto da raiz, em mechas finas do seu próprio cabelo."
+      },
+      "tape-in-extensions": {
+        "question": "O que é mega hair de fita adesiva (tape-in)?",
+        "answer": "Mega hair de fita adesiva (tape-in) são fitas adesivas mais largas com cabelo humano, aplicadas perto da raiz em mechas finas do seu próprio cabelo. Uma profissional as aplica sem calor, muitas vezes em sanduíche, com duas fitas; quando o cabelo cresce, elas são retiradas e recolocadas com fitas adesivas novas."
+      },
+      "keratin-bondings": {
+        "question": "O que são bondings de queratina (mega hair de queratina)?",
+        "answer": "Bondings de queratina (mega hair de queratina) são mechas individuais de cabelo humano com um pequeno ponto de queratina, fixado com calor no seu próprio cabelo. Uma profissional as aplica em mechas finas do seu cabelo; como cada mecha fica separada, o cabelo pode ser penteado livremente, inclusive preso."
+      },
+      "double-drawn": {
+        "question": "O que significa Double Drawn?",
+        "answer": "Double Drawn significa que, em uma segunda seleção, os fios mais curtos são retirados do feixe de cabelo, para que quase todos os fios cheguem até embaixo. Por isso, as pontas ficam quase tão cheias quanto a parte de cima; no cabelo com pontas naturais, os fios mais curtos ficam no feixe e o comprimento termina de forma suave."
+      }
+    },
+    "terms": {
+      "echthaar": {
+        "term": "Cabelo humano",
+        "text": "Cabelo humano é cabelo de verdade, de uma pessoa. Ele pode ser lavado, secado e modelado como o seu. Todas as extensões e peças capilares do ateliê são de cabelo humano."
+      },
+      "extensions": {
+        "term": "Extensões (mega hair)",
+        "text": "Extensões, no Brasil conhecidas como mega hair, são mechas ou telas de cabelo humano fixadas no seu próprio cabelo para dar comprimento ou volume (alongamento e preenchimento)."
+      },
+      "tresse": {
+        "term": "Tela (weft)",
+        "text": "Uma tela, em inglês weft, é cabelo preso em uma faixa ou costura, aplicado como uma fileira inteira, que distribui o peso ao longo dessa fileira."
+      },
+      "nachsetzen": {
+        "term": "Manutenção",
+        "text": "Manutenção significa: quando o seu cabelo cresce, a fixação é solta e recolocada perto da raiz. As telas podem ser reutilizadas; as fitas, com fitas adesivas novas."
+      },
+      "topper": {
+        "term": "Topper",
+        "text": "Um topper é uma peça capilar para a risca e o topo da cabeça: ele dá volume ali, e o seu próprio cabelo nas laterais é mantido."
+      },
+      "frontlace": {
+        "term": "Peruca front lace",
+        "text": "Uma peruca front lace cobre a cabeça inteira. Com ela, você escolhe de novo a linha do cabelo e o comprimento."
+      },
+      "vorhangpony": {
+        "term": "Franja cortina (curtain bangs)",
+        "text": "A franja cortina é uma peça capilar de franja que preenche a testa e a raiz sem cortar o seu próprio cabelo."
+      },
+      "haarsystem": {
+        "term": "Prótese capilar masculina",
+        "text": "Uma prótese capilar é uma peça de cabelo humano sobre uma base fina (micropele), em estoque ou feita sob medida."
+      },
+      "nanoskin": {
+        "term": "Base nano-skin",
+        "text": "A base nano-skin é uma base finíssima em que cada fio é injetado à mão, um a um. Por isso, a risca pode ser feita em qualquer direção."
+      },
+      "einzelstueck": {
+        "term": "Peça única",
+        "text": "Peça única significa: cada peça capilar existe uma única vez. Se ela já foi vendida, uma peça parecida pode ser feita sob medida, se você quiser."
+      },
+      "massanfertigung": {
+        "term": "Sob medida",
+        "text": "Em uma peça sob medida, o sistema, o comprimento, a cor, a textura e a quantidade são ajustados a você. A produção leva de {mFrom} a {mTo} dias úteis."
+      },
+      "grundpreis": {
+        "term": "Preço por unidade de medida",
+        "text": "O preço por unidade de medida é o preço por quilo. Ele aparece ao lado do preço dos pacotes de extensões, para que pacotes com pesos diferentes possam ser comparados."
+      }
+    }
+  },
+  "faqPage": {
+    "metaTitle": "Perguntas frequentes sobre pedido, envio e mega hair",
+    "metaDescription": "Quando eu pago, quanto tempo leva a entrega, e se não ficar bem? Respostas curtas e sinceras do ateliê em Iserlohn, Alemanha.",
+    "kicker": "Perguntas frequentes",
+    "title": "Suas perguntas, respondidas em poucas palavras",
+    "lead": "Cada resposta começa pelo mais importante. Para todo o resto, você pode falar pessoalmente com o ateliê.",
+    "jump": "Ir para um tema",
+    "groups": {
+      "advice": "Atendimento e cor",
+      "extensions": "Extensões",
+      "pieces": "Toppers e peças capilares",
+      "pay": "Pedido e pagamento",
+      "shipping": "Envio e prazo de entrega",
+      "returns": "Devolução"
+    },
+    "visibleQ": "Dá para perceber uma peça capilar com base nano-skin?",
+    "holdQ": "Como é fixada uma peça capilar com presilhas?",
+    "priceQ": "Quanto custam extensões, toppers e perucas?",
+    "priceA": "Os pacotes de extensões custam atualmente de {extFrom} a {extTo}; os toppers, de {topperFrom} a {topperTo}; as perucas, de {wigFrom} a {wigTo}. O preço aparece em cada peça; não é cobrado IVA (§ 19 UStG)."
   }
 }

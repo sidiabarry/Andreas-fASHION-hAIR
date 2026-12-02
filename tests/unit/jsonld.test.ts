@@ -4,8 +4,21 @@ import { test } from "node:test";
 import { company } from "@/config/company";
 import { EU_COUNTRIES, ORDER_COUNTRIES } from "@/config/shipping";
 import { getProductById, productText, unitInfo } from "@/data/catalog";
+import { GUIDE_PUBLISHED, GUIDE_UPDATED } from "@/data/guide";
 import type { Locale } from "@/i18n/locales";
-import { faqJsonLd, ids, organizationJsonLd, productJsonLd, returnPolicyPageJsonLd, shippingServiceJsonLd, specValue, websiteJsonLd } from "@/lib/jsonld";
+import {
+  faqJsonLd,
+  guideArticleJsonLd,
+  guideTermSetId,
+  guideTermSetJsonLd,
+  ids,
+  organizationJsonLd,
+  productJsonLd,
+  returnPolicyPageJsonLd,
+  shippingServiceJsonLd,
+  specValue,
+  websiteJsonLd,
+} from "@/lib/jsonld";
 
 // Ausgabe wie im Browser gelesen: beliebig tief verschachteltes JSON
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -139,4 +152,22 @@ test("FAQ: Fragen und Antworten unverändert übernommen", () => {
   const data = faqJsonLd([{ a: "Antwort.", q: "Frage?" }]);
   assert.equal(data.mainEntity[0].name, "Frage?");
   assert.equal(data.mainEntity[0].acceptedAnswer.text, "Antwort.");
+});
+
+test("Ratgeber: Artikel mit Datum wie sichtbar, Beschreibung = erster Satz, Begriff in der Begriffsmenge", () => {
+  const answer = "Ein Genius Weft ist eine flache Tresse. Zweiter Satz.";
+  const data = roundtrip(
+    guideArticleJsonLd({ answer, headline: "Was ist ein Genius Weft?", locale: "de", modified: GUIDE_UPDATED, published: GUIDE_PUBLISHED, term: "Genius Weft", url: "https://example.org/de/ratgeber/genius-weft" }),
+  );
+  assertClean(data);
+  assert.equal(data.dateModified, GUIDE_UPDATED);
+  assert.equal(data.description, "Ein Genius Weft ist eine flache Tresse.");
+  assert.equal(data.about.description, answer);
+  assert.equal(data.about.inDefinedTermSet, guideTermSetId("de"));
+  assert.equal(data.author["@id"], ids.business());
+  assert.ok(!("image" in data), "ohne Tafel kein Bild");
+  const set = roundtrip(guideTermSetJsonLd({ locale: "pt", name: "Guia", terms: [{ description: "Texto.", name: "Topper", url: "https://example.org/pt/ratgeber#topper" }] }));
+  assertClean(set);
+  assert.equal(set["@id"], guideTermSetId("pt"));
+  assert.equal(set.hasDefinedTerm[0].inDefinedTermSet, set["@id"]);
 });

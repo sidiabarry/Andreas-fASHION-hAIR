@@ -99,6 +99,11 @@ export default function Page({ company: c }: { company: Company }) {
           liegen in deren Verantwortung. Fotos und Texte dieser Website sind urheberrechtlich
           geschützt; bitte fragen Sie uns, bevor Sie sie verwenden.
         </p>
+        <p>
+          Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="vollständiger Vor- und Nachname der Inhaberin" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );

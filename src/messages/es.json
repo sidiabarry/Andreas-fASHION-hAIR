@@ -778,7 +778,8 @@
     "socialNote": "Enlaces externos. La simple visita a esta página no transmite ningún dato a estos servicios.",
     "newsTitle": "Ver primero las piezas nuevas",
     "newsNote": "Cada pieza existe una sola vez. El taller muestra las piezas nuevas primero en Instagram.",
-    "extensionsHub": "Extensiones: métodos y asesoramiento"
+    "extensionsHub": "Extensiones: métodos y asesoramiento",
+    "guide": "Guía"
   },
   "newsletter": {
     "lead": "Cada pieza capilar existe una sola vez. Le escribimos en cuanto haya una nueva terminada.",
@@ -1541,5 +1542,130 @@
       "toggle": "Mostrar técnicas",
       "headline": "Siete técnicas. *Una va con usted.*"
     }
+  },
+  "guide": {
+    "metaTitle": "Guía: extensiones y postizos, explicados",
+    "metaDescription": "¿Qué es un Genius Weft, qué significa Double Drawn, qué es un topper? Respuestas breves del taller en Iserlohn y las siete técnicas comparadas.",
+    "kicker": "Guía",
+    "title": "Extensiones y postizos, explicados en breve",
+    "lead": "Cada respuesta empieza por lo más importante. Si quiere saber más, siga leyendo o pregunte al taller.",
+    "techniquesTitle": "Las siete técnicas de extensiones",
+    "tableTitle": "Todas las técnicas comparadas",
+    "tableCaption": "Quién coloca las extensiones, cómo se sujetan y si se quitan por la noche",
+    "termsTitle": "Términos de la A a la Z",
+    "moreTitle": "Más respuestas",
+    "factsTitle": "De un vistazo",
+    "othersTitle": "Las otras técnicas",
+    "compareLink": "Ver las siete técnicas con vídeo y primer plano",
+    "askTitle": "¿No está segura de qué le va a su cabello?",
+    "askText": "Envíe una foto de su cabello con luz de día. Recibirá una recomendación honesta antes de hacer su pedido.",
+    "askForm": "Enviar una consulta",
+    "updated": "Actualizado: {date}",
+    "source": "Texto y datos: taller Andréia's Fashion Hair, Iserlohn.",
+    "crumb": "Guía",
+    "topics": {
+      "clip-in-extensions": {
+        "question": "¿Qué son las extensiones de clip?",
+        "answer": "Las extensiones de clip son cortinas de cabello natural con pequeños clips en el borde superior que usted misma se coloca: por la mañana bajo una capa de su propio cabello, por la noche se las quita. Su cabello no se pega ni se calienta, y no necesita cita."
+      },
+      "tressenband": {
+        "question": "¿Qué es una cortina extrafina?",
+        "answer": "Una cortina extrafina es una cortina de cabello natural con mucho cabello en una banda especialmente fina y flexible. Una peluquera o especialista en extensiones la fija a una fila de pequeñas anillas en su propio cabello, normalmente cosiéndola; la banda sigue la curva de la cabeza, y su propio cabello la cubre."
+      },
+      "genius-weft": {
+        "question": "¿Qué es un Genius Weft?",
+        "answer": "Un Genius Weft es una cortina de cabello natural cosida a máquina, sin pelo de retorno en la costura y, por eso, especialmente plana. Se puede cortar en cualquier punto sin deshacerse y se fija a una fila de anillas en su propio cabello, normalmente cosida."
+      },
+      "butterfly-weft": {
+        "question": "¿Qué es un Butterfly Weft?",
+        "answer": "Un Butterfly Weft es una cortina de cabello natural que se fija a una fila de anillas y se coloca de modo que el cabello de la cortina cubre las anillas. No necesita adhesivo ni calor; fila a fila, el volumen se reparte por toda la parte posterior de la cabeza."
+      },
+      "invisible-tape": {
+        "question": "¿Qué es Invisible Tape?",
+        "answer": "Invisible Tape son extensiones de cabello natural sobre una cinta adhesiva especialmente fina y plana, con el cabello colocado hasta su borde. Así la transición a la raíz resulta especialmente discreta; una especialista coloca las cintas sin calor cerca de la raíz, en mechones finos de su propio cabello."
+      },
+      "tape-in-extensions": {
+        "question": "¿Qué son las extensiones adhesivas (tape-in)?",
+        "answer": "Las extensiones adhesivas (tape-in) son cintas adhesivas más anchas con cabello natural que se colocan cerca de la raíz en mechones finos de su propio cabello. Una especialista las coloca sin calor, a menudo como sándwich de dos cintas; cuando el cabello ha crecido, se retiran y se vuelven a colocar con cinta nueva."
+      },
+      "keratin-bondings": {
+        "question": "¿Qué son las extensiones de queratina?",
+        "answer": "Las extensiones de queratina (bondings) son mechones individuales de cabello natural con una pequeña unión de queratina que se fija con calor al propio cabello. Una especialista las coloca en mechones finos de su cabello; como cada mechón va por separado, el cabello se peina con total libertad, también recogido."
+      },
+      "double-drawn": {
+        "question": "¿Qué significa Double Drawn?",
+        "answer": "Double Drawn significa que de cada manojo de cabello se retiran los cabellos más cortos en una segunda pasada, de modo que casi todos llegan hasta abajo. Por eso las puntas quedan casi tan llenas como la parte superior; en el cabello de caída natural, los cabellos más cortos se quedan en el manojo y los largos terminan suaves."
+      }
+    },
+    "terms": {
+      "echthaar": {
+        "term": "Cabello natural",
+        "text": "El cabello natural es cabello humano. Se lava, se seca y se peina como el propio. Todas las extensiones y los postizos del taller son de cabello natural."
+      },
+      "extensions": {
+        "term": "Extensiones",
+        "text": "Las extensiones son mechones o cortinas de cabello natural que se fijan al propio cabello y aportan largo o volumen (alargamiento y densificación)."
+      },
+      "tresse": {
+        "term": "Cortina (weft)",
+        "text": "Una cortina, en inglés weft, es cabello en una banda o costura que se coloca como una fila completa y reparte su peso a lo largo de esa fila."
+      },
+      "nachsetzen": {
+        "term": "Reajuste",
+        "text": "Reajustar significa: cuando el propio cabello ha crecido, la fijación se suelta y se vuelve a colocar cerca de la raíz. Las cortinas se pueden reutilizar; las cintas, con adhesivo nuevo."
+      },
+      "topper": {
+        "term": "Topper",
+        "text": "Un topper es un postizo para la raya y la coronilla: aporta volumen ahí, y su propio cabello de los lados se mantiene."
+      },
+      "frontlace": {
+        "term": "Peluca lace front",
+        "text": "Una peluca lace front cubre toda la cabeza. Con ella elige de nuevo el nacimiento del cabello y el largo."
+      },
+      "vorhangpony": {
+        "term": "Flequillo cortina (curtain bangs)",
+        "text": "Un flequillo cortina es un postizo de flequillo que rellena la frente y el nacimiento del cabello sin cortar su propio cabello."
+      },
+      "haarsystem": {
+        "term": "Prótesis capilar para hombres",
+        "text": "Una prótesis capilar es un postizo de cabello natural sobre una base fina (micropiel), en stock o hecho a medida."
+      },
+      "nanoskin": {
+        "term": "Base nano skin",
+        "text": "La base nano skin es una base finísima en la que cada cabello está inyectado a mano, uno a uno. Por eso la raya se puede peinar en cualquier dirección."
+      },
+      "einzelstueck": {
+        "term": "Pieza única",
+        "text": "Pieza única significa: cada postizo existe una sola vez. Si ya está vendido, se puede hacer una pieza parecida a medida, si lo desea."
+      },
+      "massanfertigung": {
+        "term": "Hecho a medida",
+        "text": "En una pieza hecha a medida, el sistema, el largo, el color, la textura y la cantidad se ajustan a usted. La fabricación tarda de {mFrom} a {mTo} días laborables."
+      },
+      "grundpreis": {
+        "term": "Precio por unidad",
+        "text": "El precio por unidad es el precio por kilogramo. Aparece junto al precio de los paquetes de extensiones para poder comparar paquetes de distinto peso."
+      }
+    }
+  },
+  "faqPage": {
+    "metaTitle": "Preguntas frecuentes sobre pedido, envío y extensiones",
+    "metaDescription": "¿Cuándo pago, cuánto tarda el envío, qué pasa si no me queda bien? Respuestas breves y honestas del taller en Iserlohn, Alemania.",
+    "kicker": "Preguntas frecuentes",
+    "title": "Sus preguntas, respondidas en breve",
+    "lead": "Cada respuesta empieza por lo más importante. Para todo lo demás, puede contactar con el taller personalmente.",
+    "jump": "Ir a un tema",
+    "groups": {
+      "advice": "Asesoría y color",
+      "extensions": "Extensiones",
+      "pieces": "Toppers y postizos",
+      "pay": "Pedido y pago",
+      "shipping": "Envío y plazo de entrega",
+      "returns": "Devolución"
+    },
+    "visibleQ": "¿Se nota un postizo con base nano skin?",
+    "holdQ": "¿Cómo se sujeta un postizo con clips?",
+    "priceQ": "¿Cuánto cuestan las extensiones, los toppers y las pelucas?",
+    "priceA": "Los paquetes de extensiones cuestan actualmente de {extFrom} a {extTo}; los toppers, de {topperFrom} a {topperTo}; las pelucas, de {wigFrom} a {wigTo}. El precio figura en cada pieza; no se cobra IVA (§ 19 UStG)."
   }
 }

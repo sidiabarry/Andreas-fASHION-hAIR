@@ -173,8 +173,10 @@ function checkData(where, type, nodes, html) {
     const faq = nodes.find((n) => isA(n, "FAQPage"));
     if (!faq) return fail(where, "kein FAQPage");
     for (const q of faq.mainEntity ?? []) {
-      if (!visible.includes(q.name)) fail(where, `Frage nicht wörtlich sichtbar: „${q.name}“`);
-      if (!visible.includes(q.acceptedAnswer?.text ?? "∅")) fail(where, `Antwort nicht wörtlich sichtbar: „${q.name}“`);
+      // Leerraum wie im sichtbaren Text vereinheitlichen (Preise enthalten ein geschütztes Leerzeichen)
+      const same = (s) => (s ?? "∅").replace(/\s+/g, " ").trim();
+      if (!visible.includes(same(q.name))) fail(where, `Frage nicht wörtlich sichtbar: „${q.name}“`);
+      if (!visible.includes(same(q.acceptedAnswer?.text))) fail(where, `Antwort nicht wörtlich sichtbar: „${q.name}“`);
     }
   }
 }
@@ -227,6 +229,40 @@ async function checkSpecial() {
   {
     const { status } = await get(`${BASE}/de/gibtsnicht`);
     if (status !== 404) fail("/de/gibtsnicht", `Status ${status} statt 404`);
+  }
+  {
+    const { status } = await get(`${BASE}/de/ratgeber/gibtsnicht`);
+    if (status !== 404) fail("/de/ratgeber/gibtsnicht", `Status ${status} statt 404`);
+  }
+  {
+    // M12: Frage als <h1>, Antwort als erster Absatz, sechs Angaben, mindestens ein Stück aus dem Shop
+    const where = "/de/ratgeber/genius-weft";
+    const { body } = await get(`${BASE}${where}`);
+    const main = /<main[\s\S]*<\/main>/.exec(body)?.[0] ?? "";
+    const h1 = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? "");
+    if (h1 !== "Was ist ein Genius Weft?") fail(where, `<h1> „${h1}“`);
+    const first = text(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/.exec(main)?.[1] ?? "");
+    if (!first.startsWith("Ein Genius Weft ist")) fail(where, `erster Absatz „${first.slice(0, 40)}…“`);
+    const rows = (/<dl[\s\S]*?<\/dl>/.exec(main)?.[0].match(/<dt/g) ?? []).length;
+    if (rows !== 6) fail(where, `${rows} statt 6 Angaben auf einen Blick`);
+    if (!main.includes('href="/de/produkt/')) fail(where, "kein Link auf ein Stück");
+  }
+  {
+    // M13: 17 Fragen als <h3> (16, wenn eine Kategorie kein freies Stück hat)
+    const { body } = await get(`${BASE}/de/fragen`);
+    const main = /<main[\s\S]*<\/main>/.exec(body)?.[0] ?? "";
+    const count = (main.match(/<h3/g) ?? []).length;
+    if (count !== 17 && count !== 16) fail("/de/fragen", `${count} Fragen statt 17`);
+  }
+  {
+    // M14: Produktbilder der Startseite beschrieben, kein Alt-Text doppelt
+    const { body } = await get(`${BASE}/de`);
+    const alts = tags(body, /<img[^>]*>/g)
+      .map((tag) => attr(tag, "alt"))
+      .filter(Boolean);
+    if (alts.length < 10) fail("/de", `nur ${alts.length} Bilder mit Alt-Text`);
+    const twice = alts.filter((alt, i) => alts.indexOf(alt) !== i);
+    if (twice.length) fail("/de", `Alt-Text doppelt: „${twice[0]}“`);
   }
 }
 

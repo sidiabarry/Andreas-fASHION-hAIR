@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 
 import { galleryImages, products, VISIBLE_CATEGORY_IDS } from "@/data/catalog";
+import { GUIDE_TOPICS, GUIDE_UPDATED } from "@/data/guide";
 import { FALLBACK_LOCALE, LOCALES } from "@/i18n/locales";
 import { siteUrl } from "@/lib/seo";
 
-const STATIC = ["", "/extensions", "/massanfertigung", "/kollektion", "/anfrage", "/ueber-andrea", "/kontakt", "/versand-und-zahlung", "/impressum", "/datenschutz", "/agb", "/widerruf", "/widerruf/erklaeren"];
+const STATIC = ["", "/extensions", "/massanfertigung", "/kollektion", "/anfrage", "/ueber-andrea", "/kontakt", "/fragen", "/versand-und-zahlung", "/impressum", "/datenschutz", "/agb", "/widerruf", "/widerruf/erklaeren"];
 
 type Entry = { path: string; images?: string[]; lastModified?: string };
 
@@ -17,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   const entries: Entry[] = [
     ...STATIC.map((path) => ({ path })),
+    // Ratgeber mit dem sichtbaren Datum der letzten inhaltlichen Änderung (src/data/guide.ts)
+    { lastModified: GUIDE_UPDATED, path: "/ratgeber" },
+    ...GUIDE_TOPICS.map(({ slug }) => ({ lastModified: GUIDE_UPDATED, path: `/ratgeber/${slug}` })),
     ...VISIBLE_CATEGORY_IDS.map((id) => ({ path: `/kollektion?kategorie=${id}` })),
     ...products.map((p) => ({
       // wie die Galerie der Produktseite: Rohfotos nur, wo es keine Studiobilder gibt
