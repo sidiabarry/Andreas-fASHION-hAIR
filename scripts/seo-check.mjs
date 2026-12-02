@@ -231,6 +231,16 @@ async function checkSpecial() {
     if (status !== 404) fail("/de/gibtsnicht", `Status ${status} statt 404`);
   }
   {
+    // M15: IndexNow-Schlüssel öffentlich erreichbar, Inhalt = Dateiname
+    const { readdirSync } = await import("node:fs");
+    const keyFile = readdirSync(new URL("../public", import.meta.url)).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+    if (!keyFile) fail("/<schlüssel>.txt", "kein IndexNow-Schlüssel in public/");
+    else {
+      const { status, body } = await get(`${BASE}/${keyFile}`);
+      if (status !== 200 || body.trim() !== keyFile.replace(/\.txt$/, "")) fail(`/${keyFile}`, `Status ${status}`);
+    }
+  }
+  {
     const { status } = await get(`${BASE}/de/ratgeber/gibtsnicht`);
     if (status !== 404) fail("/de/ratgeber/gibtsnicht", `Status ${status} statt 404`);
   }
