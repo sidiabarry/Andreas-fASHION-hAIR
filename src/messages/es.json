@@ -451,7 +451,8 @@
     "metaOffer": "{price}. Envío con {carrier}, derecho legal de desistimiento de 14 días.",
     "metaOfferCustom": "{price}. Hecho a medida en {mFrom} a {mTo} días laborables.",
     "metaSold": "Esta pieza única ya ha encontrado su hogar. Bajo pedido se hace una pieza similar a medida.",
-    "titleNumbered": "{title} (n.º {id})"
+    "titleNumbered": "{title} (n.º {id})",
+    "schemaHair": "Cabello natural"
   },
   "price": {
     "smallBusiness": "No se aplica IVA conforme al § 19 de la ley alemana del IVA (pequeña empresa).",
@@ -716,7 +717,8 @@
     "nextCustom": "Solicitar una pieza a medida",
     "imageAlt": "Alas de fénix hechas de mechones dorados sobre un fondo oscuro",
     "craftAlt": "Manos que introducen cabellos uno a uno en una base fina con una aguja fina",
-    "mirrorAlt": "Una mujer ante un espejo con marco dorado, tocándose el cabello con una sonrisa"
+    "mirrorAlt": "Una mujer ante un espejo con marco dorado, tocándose el cabello con una sonrisa",
+    "schemaJobTitle": "Fundadora y propietaria"
   },
   "consult": {
     "kicker": "Asesoramiento privado",

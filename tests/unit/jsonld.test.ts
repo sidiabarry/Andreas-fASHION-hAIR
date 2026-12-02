@@ -1,0 +1,142 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { company } from "@/config/company";
+import { EU_COUNTRIES, ORDER_COUNTRIES } from "@/config/shipping";
+import { getProductById, productText, unitInfo } from "@/data/catalog";
+import type { Locale } from "@/i18n/locales";
+import { faqJsonLd, ids, organizationJsonLd, productJsonLd, returnPolicyPageJsonLd, shippingServiceJsonLd, specValue, websiteJsonLd } from "@/lib/jsonld";
+
+// Ausgabe wie im Browser gelesen: beliebig tief verschachteltes JSON
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Json = any;
+
+const LABELS = { base: "Basis", category: "Kategorie", hair: "Echthaar", length: "Haarlänge", texture: "Struktur" };
+
+function product(id: number, locale: Locale = "de", isSold = false): Json {
+  const p = getProductById(id)!;
+  return productJsonLd({ images: [p.image], isSold, labels: LABELS, locale, product: p, text: productText(p, locale) });
+}
+
+/** Kein Feld darf null, undefined oder leer sein: Google meldet sonst ungültige Werte. */
+function assertClean(value: unknown, path = "$") {
+  assert.notEqual(value, null, path);
+  assert.notEqual(value, undefined, path);
+  if (typeof value === "string") assert.ok(value.trim().length > 0, `${path} leer`);
+  if (Array.isArray(value)) value.forEach((v, i) => assertClean(v, `${path}[${i}]`));
+  else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) assertClean(v, `${path}.${k}`);
+}
+
+/** Wie im Browser: was JsonLd.tsx ausgibt, muss sich wieder einlesen lassen. */
+const roundtrip = <T,>(data: T): T => JSON.parse(JSON.stringify(data)) as T;
+
+test("Produkt: Pflichtfelder, Verkäufer verweist auf das Unternehmen, keine leeren Werte", () => {
+  assert.ok(ids.business().endsWith("/#business"));
+  for (const id of [431, 432, 414, 238, 206]) {
+    for (const locale of ["de", "en", "es", "pt"] as const) {
+      const data = roundtrip(product(id, locale, id === 206));
+      assertClean(data, `${id}/${locale}`);
+      assert.equal(data["@type"], "Product");
+      assert.ok(data.name && data.description && data.image.length, `${id}/${locale}`);
+      assert.match(data.image[0], /^https?:\/\//);
+      assert.equal(data.offers.priceCurrency, "EUR");
+      assert.match(data.offers.price, /^\d+\.\d{2}$/);
+      assert.equal(data.offers.seller["@id"], ids.business());
+      assert.equal(data.offers.url, data["@id"].replace(/#product$/, ""));
+      assert.ok(!("aggregateRating" in data) && !("review" in data), "keine Bewertungen");
+    }
+  }
+});
+
+test("Produkt: Verfügbarkeit, Versand und Rückgabe je Fall", () => {
+  const stock = product(431);
+  assert.equal(stock.offers.availability, "https://schema.org/InStock");
+  assert.equal(stock.offers.hasMerchantReturnPolicy.merchantReturnDays, 14);
+  assert.equal(stock.offers.shippingDetails?.deliveryTime.transitTime?.minValue, 2);
+
+  assert.equal(product(414).offers.availability, "https://schema.org/LimitedAvailability");
+
+  const custom = product(238);
+  assert.equal(custom.offers.availability, "https://schema.org/BackOrder");
+  assert.equal(custom.offers.hasMerchantReturnPolicy.returnPolicyCategory, "https://schema.org/MerchantReturnNotPermitted");
+  assert.ok(custom.offers.shippingDetails?.deliveryTime.handlingTime, "Maßanfertigung: Fertigungszeit");
+  assert.ok(!custom.offers.shippingDetails?.deliveryTime.transitTime);
+
+  const sold = product(206, "de", true);
+  assert.equal(sold.offers.availability, "https://schema.org/SoldOut");
+  assert.ok(!sold.offers.shippingDetails, "verkauft: kein Versandangebot");
+
+  // Versandpreis am Angebot: unter 150 € 6 €, ab 150 € frei (Deutschland)
+  assert.equal(product(432).offers.shippingDetails?.shippingRate.value, "6.00");
+  assert.equal(stock.offers.shippingDetails?.shippingRate.value, "0.00");
+});
+
+test("Produkt: Grundpreis nur bei Packungen mit Gewicht", () => {
+  for (const id of [431, 432, 414, 238]) {
+    const info = unitInfo(getProductById(id)!);
+    const spec = product(id).offers.priceSpecification;
+    if (info?.baseCents) {
+      assert.equal(spec?.["@type"], "UnitPriceSpecification", String(id));
+      assert.equal(spec?.referenceQuantity.value, info.grams);
+      assert.equal(spec?.referenceQuantity.valueReference.unitCode, "KGM");
+    } else assert.equal(spec, undefined, String(id));
+  }
+  assert.ok(product(431).offers.priceSpecification, "431 ist eine Packung mit Gewicht");
+  assert.equal(product(414).offers.priceSpecification, undefined);
+});
+
+test("Produkt: Farbe in der Sprache der Seite", () => {
+  const p = getProductById(414)!;
+  const de = product(414, "de").color;
+  assert.equal(de, "Blond mit Reflexen und dunklem Goldblond");
+  for (const locale of ["en", "es", "pt"] as const) {
+    const color = product(414, locale).color;
+    assert.equal(color, specValue(p.specs, productText(p, locale).specs, "Farbe: "), locale);
+    assert.notEqual(color, de, `${locale}: nicht deutsch`);
+  }
+  assert.equal(specValue(["Farbe: Blond"], ["Colour: Blonde", "zu viel"], "Farbe: "), undefined, "Listen ungleich lang");
+});
+
+test("Unternehmen und Website: feste @id, keine Chat-Links in sameAs", () => {
+  const org = roundtrip(organizationJsonLd({ aboutUrl: "https://example.org/de/ueber-andrea", description: "Text", priceRange: "54–590 €", slogan: "Claim" }));
+  assertClean(org);
+  assert.equal(org["@id"], ids.business());
+  assert.deepEqual(org["@type"], ["OnlineStore", "Store"]);
+  for (const url of (org.sameAs ?? []) as string[]) assert.doesNotMatch(url, /wa\.me|w\.app|\/share\//);
+  assert.ok(!("priceRange" in organizationJsonLd({ aboutUrl: "x", description: "Text", priceRange: null, slogan: "Claim" })));
+  const site = roundtrip(websiteJsonLd());
+  assertClean(site);
+  assert.equal(site["@id"], ids.website());
+});
+
+test("Rückgabe: 27 Länder, 14 Tage, Link auf die Widerrufsseite der Sprache", () => {
+  const data = roundtrip(returnPolicyPageJsonLd("pt"));
+  assertClean(data);
+  const policy = data.hasMerchantReturnPolicy;
+  assert.equal(policy.applicableCountry.length, 27);
+  assert.deepEqual([...policy.applicableCountry].sort(), [...ORDER_COUNTRIES].sort());
+  assert.equal(policy.merchantReturnDays, 14);
+  assert.match(policy.merchantReturnLink, /\/pt\/widerruf$/);
+  assert.equal(policy.returnPolicyCountry, company.address.countryCode);
+});
+
+test("Versand: Deutschland zwei Stufen (bis 149,99 € → 6 €, ab 150 € frei), EU 26 Länder zu 15 €", () => {
+  const data = roundtrip(shippingServiceJsonLd({ name: "Versand" }));
+  assertClean(data);
+  const conditions = data.hasShippingService.shippingConditions as Json[];
+  assert.equal(conditions.length, 3);
+  const [low, free, eu] = conditions;
+  assert.deepEqual([low.orderValue.minValue, low.orderValue.maxValue, low.shippingRate.value], [0, 149.99, 6]);
+  assert.deepEqual([free.orderValue.minValue, free.shippingRate.value], [150, 0]);
+  assert.equal(low.shippingDestination.addressCountry, "DE");
+  assert.equal(eu.shippingDestination.length, EU_COUNTRIES.length);
+  assert.equal(eu.shippingDestination.length, 26);
+  assert.equal(eu.shippingRate.value, 15);
+  assert.ok(!eu.transitTime, "EU: keine versprochene Zeit");
+});
+
+test("FAQ: Fragen und Antworten unverändert übernommen", () => {
+  const data = faqJsonLd([{ a: "Antwort.", q: "Frage?" }]);
+  assert.equal(data.mainEntity[0].name, "Frage?");
+  assert.equal(data.mainEntity[0].acceptedAnswer.text, "Antwort.");
+});

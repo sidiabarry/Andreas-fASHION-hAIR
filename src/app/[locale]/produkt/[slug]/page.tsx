@@ -30,7 +30,7 @@ import { unitText } from "@/components/cart/unitText";
 import { byCategory, galleryImages, getProduct, imageKindOf, isUnique, movedProduct, productCopy, productText, unitInfo } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
 import { pageMetadata, productDescription, productTitle, siteUrl } from "@/lib/seo";
 import { methodOf } from "@/lib/collection";
@@ -57,7 +57,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/produkt/
       : t("product.metaOffer", { carrier: company.shippingCarrier ?? "", price });
   return pageMetadata({
     description: productDescription(text.description, offerLine, twin ? numbered : undefined),
-    image: product.image,
+    // Querformat-Vorschau je Stück (scripts/produktbilder/og.py), damit WhatsApp und Co. das Haar zeigen statt des Logos
+    image: `/assets/og/${product.id}.jpg`,
+    imageAlt: title,
     locale: lang,
     path: `/produkt/${product.slug}`,
     title,
@@ -140,30 +142,25 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
   // Farbscheiben der übrigen lieferbaren Packungen für „Ihre Farbe ist nicht dabei?“ (nur gemessene Echtfarben)
   const swatches = isExtension ? byCategory("extensions").flatMap((item) => (item.slug !== product.slug && available(item) && item.swatch?.length ? [item.swatch] : [])) : [];
 
-  const productJson = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    brand: { "@type": "Brand", name: company.brandName },
-    category: t(`categories.${product.category}.label`),
-    description: text.description,
-    image: images.map((src) => `${base}${src}`),
-    name: `${text.name}, ${text.subtitle}`,
-    offers: {
-      "@type": "Offer",
-      // Nur bestätigter Bestand heißt „auf Lager“; ungeprüfte Einzelstücke sind „begrenzt verfügbar“ (nichts behaupten, was nicht abgeglichen ist)
-      availability: isSold ? "https://schema.org/SoldOut" : product.madeToOrder ? "https://schema.org/PreOrder" : product.availability === "in_stock" ? "https://schema.org/InStock" : "https://schema.org/LimitedAvailability",
-      itemCondition: "https://schema.org/NewCondition",
-      price: (product.priceCents / 100).toFixed(2),
-      priceCurrency: "EUR",
-      seller: { "@type": "Organization", name: company.brandName },
-      url: `${base}/${locale}/produkt/${product.slug}`,
+  const productJson = productJsonLd({
+    images,
+    isSold,
+    labels: {
+      base: t("product.spec.base"),
+      category: t(`categories.${product.category}.label`),
+      hair: t("product.schemaHair"),
+      length: t("product.spec.length"),
+      texture: t("product.spec.texture"),
     },
-    sku: String(product.id),
-  };
+    locale,
+    product,
+    text,
+  });
 
   return (
     <main className="af-page af-page--zoned" data-zone="light">
       <JsonLd data={productJson} />
+      {objections.length ? <JsonLd data={faqJsonLd(objections)} /> : null}
       <JsonLd
         data={breadcrumbJsonLd([
           { name: t("common.home"), path: `/${locale}` },

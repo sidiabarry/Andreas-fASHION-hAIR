@@ -451,7 +451,8 @@
     "metaOffer": "{price}. Versand mit {carrier}, gesetzliches Widerrufsrecht 14 Tage.",
     "metaOfferCustom": "{price}. Maßanfertigung in {mFrom} bis {mTo} Werktagen.",
     "metaSold": "Dieses Einzelstück ist vergeben. Ein ähnliches Stück entsteht auf Wunsch nach Maß.",
-    "titleNumbered": "{title} (Nr. {id})"
+    "titleNumbered": "{title} (Nr. {id})",
+    "schemaHair": "Echthaar"
   },
   "price": {
     "smallBusiness": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
@@ -716,7 +717,8 @@
     "nextCustom": "Maßanfertigung anfragen",
     "imageAlt": "Phönixflügel aus goldenen Haarsträhnen vor dunklem Grund",
     "craftAlt": "Hände, die mit einer feinen Nadel einzelne Haare in eine dünne Basis einarbeiten",
-    "mirrorAlt": "Eine Frau vor einem goldgerahmten Spiegel, die lächelnd ihr Haar berührt"
+    "mirrorAlt": "Eine Frau vor einem goldgerahmten Spiegel, die lächelnd ihr Haar berührt",
+    "schemaJobTitle": "Gründerin und Inhaberin"
   },
   "consult": {
     "kicker": "Private Beratung",

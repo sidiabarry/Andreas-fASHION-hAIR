@@ -5,7 +5,14 @@ import type { Product, ProductText } from "../data/catalog";
 import { products } from "../data/catalog";
 import { FALLBACK_LOCALE, LOCALE_TAGS, LOCALES } from "../i18n/locales";
 import type { Locale } from "../i18n/locales";
+import de from "../messages/de.json";
+import en from "../messages/en.json";
+import es from "../messages/es.json";
+import pt from "../messages/pt.json";
 import { formatPrice } from "./money";
+
+/** Alternativtext des Standard-Vorschaubilds /og.png je Sprache (geteilte Links, Bildersuche). */
+const OG_ALT: Record<Locale, string> = { de: de.meta.ogAlt, en: en.meta.ogAlt, es: es.meta.ogAlt, pt: pt.meta.ogAlt };
 
 export function siteUrl(): string {
   const fromEnv = process.env.SITE_URL;
@@ -39,7 +46,7 @@ export function pageMetadata(input: {
   title?: string;
   description?: string;
   noindex?: boolean;
-  /** Vorschaubild im Querformat 1200 × 630 (Standard: /og.png). */
+  /** Vorschaubild im Querformat 1200 × 630 (Standard: /og.png mit Alternativtext aus `meta.ogAlt`). */
   image?: string;
   imageAlt?: string;
 }): Metadata {
@@ -49,7 +56,7 @@ export function pageMetadata(input: {
     openGraph: {
       alternateLocale: LOCALES.filter((l) => l !== input.locale).map((l) => LOCALE_TAGS[l].replace("-", "_")),
       description: input.description,
-      images: [{ alt: input.imageAlt, height: 630, url: input.image ?? "/og.png", width: 1200 }],
+      images: [{ alt: input.imageAlt ?? (input.image ? undefined : OG_ALT[input.locale]), height: 630, url: input.image ?? "/og.png", width: 1200 }],
       locale: LOCALE_TAGS[input.locale].replace("-", "_"),
       siteName: company.brandName,
       title: input.title,
@@ -66,6 +73,13 @@ export function pageMetadata(input: {
 export function extensionsFromPrice(sold: ReadonlySet<string>, locale: Locale): string | null {
   const prices = products.filter((p) => p.category === "extensions" && !p.sold && !sold.has(p.slug)).map((p) => p.priceCents);
   return prices.length ? formatPrice(Math.min(...prices), locale) : null;
+}
+
+/** Kleinster bis größter Preis der nicht verkauften Stücke, z. B. „54,00 €–857,00 €“ (priceRange des Unternehmens). */
+export function catalogPriceRange(sold: ReadonlySet<string>, locale: Locale): string | null {
+  const prices = products.filter((p) => !p.sold && !sold.has(p.slug)).map((p) => p.priceCents);
+  if (!prices.length) return null;
+  return `${formatPrice(Math.min(...prices), locale)}–${formatPrice(Math.max(...prices), locale)}`;
 }
 
 /**

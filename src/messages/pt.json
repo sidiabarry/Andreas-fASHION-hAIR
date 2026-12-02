@@ -451,7 +451,8 @@
     "metaOffer": "{price}. Envio via {carrier}, direito legal de arrependimento de 14 dias.",
     "metaOfferCustom": "{price}. Feito sob medida em {mFrom} a {mTo} dias úteis.",
     "metaSold": "Esta peça única já encontrou o seu lar. Sob consulta, fazemos uma peça parecida sob medida.",
-    "titleNumbered": "{title} (nº {id})"
+    "titleNumbered": "{title} (nº {id})",
+    "schemaHair": "Cabelo humano"
   },
   "price": {
     "smallBusiness": "Conforme o § 19 da Lei alemã do IVA (UStG), não é cobrado IVA.",
@@ -716,7 +717,8 @@
     "nextCustom": "Solicitar peça sob medida",
     "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas sobre fundo escuro",
     "craftAlt": "Mãos que, com uma agulha fina, implantam fios de cabelo um a um em uma base delicada",
-    "mirrorAlt": "Uma mulher diante de um espelho de moldura dourada, sorrindo e tocando o cabelo"
+    "mirrorAlt": "Uma mulher diante de um espelho de moldura dourada, sorrindo e tocando o cabelo",
+    "schemaJobTitle": "Fundadora e proprietária"
   },
   "consult": {
     "kicker": "Atendimento privado",

@@ -451,7 +451,8 @@
     "metaOffer": "{price}. Shipped with {carrier}, statutory 14-day right of withdrawal.",
     "metaOfferCustom": "{price}. Made to measure in {mFrom} to {mTo} working days.",
     "metaSold": "This one-of-a-kind piece has found its home. A similar piece can be made to measure on request.",
-    "titleNumbered": "{title} (no. {id})"
+    "titleNumbered": "{title} (no. {id})",
+    "schemaHair": "Human hair"
   },
   "price": {
     "smallBusiness": "No VAT is charged in accordance with § 19 of the German VAT Act (small business).",
@@ -716,7 +717,8 @@
     "nextCustom": "Request made-to-measure",
     "imageAlt": "Phoenix wings made of golden strands of hair against a dark background",
     "craftAlt": "Hands using a fine needle to work single hairs into a thin base",
-    "mirrorAlt": "A woman in front of a gold-framed mirror, smiling as she touches her hair"
+    "mirrorAlt": "A woman in front of a gold-framed mirror, smiling as she touches her hair",
+    "schemaJobTitle": "Founder and owner"
   },
   "consult": {
     "kicker": "Private consultation",
