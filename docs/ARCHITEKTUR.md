@@ -13,7 +13,7 @@ Die Startseite gehört dem Design-Agenten: `src/app/[locale]/page.tsx`, `src/com
 
 | Baustein | Import | Hinweis |
 | --- | --- | --- |
-| Warenkorb (Client) | `useCart()` aus `@/components/cart/CartProvider` | `add(slug)`, `has(slug)`, `count`, `items`, `lookup(slug)`; `add` zeigt automatisch den Hinweis „liegt im Warenkorb“ |
+| Warenkorb (Client) | `useCart()` aus `@/components/cart/CartProvider` | `add(slug)`, `has(slug)`, `count`, `items`, `lookup(slug)`; `add` zeigt automatisch den Hinweis „liegt im Warenkorb“. Die Kurzfassung des Katalogs kommt bei Bedarf von `/api/katalog/<sprache>` (`catalogReady`); `lookup` liefert vorher `undefined` |
 | In-den-Warenkorb-Knopf (Client) | `AddToCart` aus `@/components/product/AddToCart` | Props `slug`, `unique`, `price` (formatiert) |
 | Katalog (Server) | `getProducts({ category, limit, includeSold, exclude })`, `getProduct(slug)`, `getProductById(id)`, `featured`, `CATEGORY_IDS` aus `@/data/catalog` | |
 | Produkttexte je Sprache | `productText(product, locale)` | Name, Untertitel, Beschreibung, Eigenschaften |
@@ -24,7 +24,7 @@ Die Startseite gehört dem Design-Agenten: `src/app/[locale]/page.tsx`, `src/com
 | Firmendaten | `company` aus `@/config/company` | Adresse, Telefon, E-Mail, Social, Träger (DHL), `madeInGermany` |
 | Versand | `SHIPPING_ZONES`, `shippingCents`, `HANDLING_DAYS` aus `@/config/shipping` | |
 | Links | `Link`, `useRouter`, `usePathname` aus `@/i18n/navigation` | sprachbewusst, `href="/kollektion"` ohne Präfix |
-| Texte | `useTranslations` (Client) / `getTranslations` (Server) aus `next-intl` | |
+| Texte | `useTranslations` (Client) / `getTranslations` (Server) aus `next-intl` | Im Browser stehen nur die Namensräume aus `src/i18n/client-messages.ts`; neuer Namensraum in einer Client-Komponente: dort ergänzen (`tests/unit/client-messages.test.ts` prüft es) |
 | Logo | `Logo` aus `@/components/Logo` | Varianten `mark`, `lockup`, `wordmark` |
 | JSON-LD | `JsonLd` + `organizationJsonLd(locale)` | |
 
