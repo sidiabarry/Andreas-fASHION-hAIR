@@ -479,7 +479,12 @@
       "mittel": "31 bis 45 cm",
       "lang": "ab 46 cm"
     },
-    "imageNote": "Produktbilder mit KI bearbeitet."
+    "imageNote": "Produktbilder mit KI bearbeitet.",
+    "refine": "Verfeinern",
+    "filterButton": "Filter",
+    "remove": "{label} entfernen",
+    "done": "Fertig",
+    "unavailableOption": "In dieser Auswahl nicht vorhanden"
   },
   "cart": {
     "title": "Ihr Warenkorb",

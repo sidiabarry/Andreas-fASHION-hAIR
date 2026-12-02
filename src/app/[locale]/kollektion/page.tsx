@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import "@/components/catalog/collection.css";
+
 import { CatalogGrid } from "@/components/catalog/CatalogGrid";
 import { CatalogTools } from "@/components/catalog/CatalogTools";
 import { ColorMatcher } from "@/components/catalog/ColorMatcher";
 import { CompareBar } from "@/components/catalog/CompareBar";
 import type { CompareItem } from "@/components/catalog/CompareBar";
+import { FilterBar } from "@/components/catalog/FilterBar";
+import type { FilterGroup } from "@/components/catalog/FilterBar";
+import { FilterEnhance } from "@/components/catalog/FilterEnhance";
+import { carryOver, facetOptions } from "@/components/catalog/facets";
+import type { Picks } from "@/components/catalog/facets";
 import { ViewToolbar } from "@/components/catalog/ViewToolbar";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SortSelect } from "@/components/product/SortSelect";
 import { CATEGORY_IDS, isCategoryId, productText, products, VISIBLE_CATEGORY_IDS } from "@/data/catalog";
 import { CustomStrip } from "@/components/product/CustomStrip";
-import type { Product } from "@/data/catalog";
+import type { CategoryId, Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import {
   COLOR_GROUP_IDS,
   colorGroupOf,
-  facetCounts,
   filterProducts,
   LENGTH_BAND_IDS,
   lengthBandOf,
@@ -117,7 +123,6 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   const color = parseColorGroup(query.farbe);
   const length = parseLengthBand(query.laenge);
   const sold = await soldSlugs();
-  const inCategory = category ? products.filter((p) => p.category === category) : products;
   const list = sortProducts(filterProducts(products, { category, color, length, method }), sort, sold);
   const open = list.filter((p) => !p.sold && !sold.has(p.slug)).length;
   const state = { farbe: color, kategorie: category, laenge: length, methode: method, sortierung: sort !== "empfehlung" ? sort : null };
@@ -130,14 +135,33 @@ export default async function CollectionPage({ params, searchParams }: PageProps
       query: compact(next),
     };
   };
+  const picks: Picks = { color, length, method };
+  const categoryHref = (id: CategoryId | null) => {
+    const keep = carryOver(products, id, picks);
+    return hrefFor({ farbe: keep.color, kategorie: id, laenge: keep.length, methode: keep.method });
+  };
   const hidden = compact({ farbe: color, kategorie: category, laenge: length, methode: method });
   const showMethod = !category || category === "extensions";
+  /** Eine Filtergruppe: Optionen, die es in der Kategorie gibt; als Link nur, was mit den übrigen gewählten Filtern Stücke ergibt. Keine Zahlen. */
+  const facet = <T extends string>(key: "methode" | "farbe" | "laenge", pick: keyof Picks, label: string, ids: readonly T[], of: (p: Product) => T | null, value: T | null, name: (id: T) => string): FilterGroup => ({
+    anyHref: hrefFor({ [key]: null }),
+    key,
+    label,
+    options: facetOptions(products, category, picks, pick, ids, of).map((o) => ({
+      href: o.reachable || value === o.id ? hrefFor({ [key]: o.id }) : null,
+      id: o.id,
+      label: name(o.id),
+      selected: value === o.id,
+    })),
+    selected: value ? name(value) : null,
+  });
   const groups = [
-    ...(showMethod ? [{ key: "methode" as const, label: t("collection.byMethod"), options: facetCounts(inCategory, METHOD_IDS, methodOf).map((o) => ({ ...o, label: t(`extensions.${o.id}`) })), value: method }] : []),
-    { key: "farbe" as const, label: t("collection.byColor"), options: facetCounts(inCategory, COLOR_GROUP_IDS, colorGroupOf).map((o) => ({ ...o, label: t(`collection.colors.${o.id}`) })), value: color },
-    { key: "laenge" as const, label: t("collection.byLength"), options: facetCounts(inCategory, LENGTH_BAND_IDS, lengthBandOf).map((o) => ({ ...o, label: t(`collection.lengths.${o.id}`) })), value: length },
-  ].filter((group) => group.options.length > 1 || group.value);
+    ...(showMethod ? [facet("methode", "method", t("collection.byMethod"), METHOD_IDS, methodOf, method, (id) => t(`extensions.${id}`))] : []),
+    facet("farbe", "color", t("collection.byColor"), COLOR_GROUP_IDS, colorGroupOf, color, (id) => t(`collection.colors.${id}`)),
+    facet("laenge", "length", t("collection.byLength"), LENGTH_BAND_IDS, lengthBandOf, length, (id) => t(`collection.lengths.${id}`)),
+  ].filter((group) => group.options.length > 1 || group.selected !== null);
   const filtered = Boolean(method || color || length);
+  const stateKey = [category, method, color, length, sort].join("|");
   // Bühne nach Anzahl (Modul 6): 1 Spotlight, 2 Duell, 3 Dreier, sonst Raster
   const stage = category && !filtered && sort === "empfehlung" ? ({ 1: "spot", 2: "duel", 3: "trio" } as const)[list.length as 1 | 2 | 3] ?? null : null;
   const swatches = products.flatMap((p) => {
@@ -159,10 +183,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         ])}
       />
       <div className="af-wrap">
-        <p className="af-mono">{t("collection.available", { count: open })}</p>
-        <h1 className="af-h1" style={{ marginTop: 18 }}>
-          {category ? t(`categories.${category}.label`) : t("collection.title")}
-        </h1>
+        <h1 className="af-h1">{category ? t(`categories.${category}.label`) : t("collection.title")}</h1>
         <p className="af-lead" style={{ marginTop: 22 }}>
           {category === "extensions" ? t("collection.leadExtensions") : category ? t(`categories.${category}.caption`) : t("collection.lead")}
         </p>
@@ -176,87 +197,78 @@ export default async function CollectionPage({ params, searchParams }: PageProps
       </div>
       <div className="af-zone-light af-zone-fade-top af-zone-band">
         <div className="af-wrap">
-          <CatalogTools>
-          <ViewToolbar>{!category || category === "extensions" || category === "pflege" ? null : <ColorMatcher swatches={swatches} />}</ViewToolbar>
-          <div className="af-toolbar">
-            <nav aria-label={t("collection.filterLabel")} className="af-filters">
-              <Link aria-current={category === null ? "page" : undefined} className="af-tab af-glass" href={hrefFor({ kategorie: null })}>
-                {t("collection.all")}
-              </Link>
-              {VISIBLE_CATEGORY_IDS.map((id) => (
-                <Link aria-current={category === id ? "page" : undefined} className="af-tab af-glass" href={hrefFor({ kategorie: id })} key={id}>
-                  {t(`categories.${id}.label`)}
-                </Link>
+          <nav aria-label={t("collection.filterLabel")} className="kf-cats">
+            <ul className="kf-cats__list">
+              {[null, ...VISIBLE_CATEGORY_IDS].map((id) => (
+                <li key={id ?? "all"}>
+                  <Link aria-current={category === id ? "page" : undefined} className="kf-cat" href={categoryHref(id)} scroll={false}>
+                    {id ? t(`categories.${id}.label`) : t("collection.all")}
+                  </Link>
+                </li>
               ))}
-            </nav>
-            <SortSelect
-              apply={t("collection.apply")}
-              hidden={hidden}
-              label={t("collection.sortLabel")}
-              options={[
-                { label: t("collection.sortFeatured"), value: "empfehlung" },
-                { label: t("collection.sortPriceAsc"), value: "preis-auf" },
-                { label: t("collection.sortPriceDesc"), value: "preis-ab" },
-                { label: t("collection.sortLength"), value: "laenge" },
-              ]}
-              value={sort}
-            />
-          </div>
-          {groups.length ? (
-            <div aria-label={t("collection.filterGroups")} className="af-facets" role="group">
-              {groups.map((group) => (
-                <div className="af-facet" key={group.key}>
-                  <span className="af-facet__label">{group.label}</span>
-                  <div className="af-facet__opts">
-                    <Link aria-current={group.value === null ? "true" : undefined} className="af-pill af-glass" href={hrefFor({ [group.key]: null })}>
-                      {t("collection.any")}
-                    </Link>
-                    {group.options.map((option) => (
-                      <Link aria-current={group.value === option.id ? "true" : undefined} className="af-pill af-glass" href={hrefFor({ [group.key]: option.id })} key={option.id}>
-                        {option.label} <i>{option.count}</i>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              {filtered ? (
-                <Link className="af-facet__reset" href={hrefFor({ farbe: null, laenge: null, methode: null })}>
-                  {t("collection.reset")}
-                </Link>
-              ) : null}
-            </div>
-          ) : null}
-          <p aria-live="polite" className="af-note" style={{ marginTop: 18 }}>
-            {t("collection.results", { count: list.length })}. {t("collection.soldHint")} {t("collection.imageNote")}
-          </p>
-          {list.length ? (
-            <>
-              {stage ? <p className="af-mono af-stagenote">{t(`cat.stage${stage === "spot" ? "Spot" : stage === "duel" ? "Duel" : "Trio"}`)}</p> : null}
-              <CatalogGrid
-                className={`af-grid${stage ? ` af-grid--${stage}` : ""}`}
-                items={list.map((product, index) => ({ node: <ProductCard locale={locale} priority={index < 2} product={product} sold={sold.has(product.slug)} />, slug: product.slug }))}
+            </ul>
+          </nav>
+        </div>
+        <div className="kf-shop">
+          <FilterBar
+            available={open !== list.length ? t("collection.available", { count: open }) : null}
+            currentHref={hrefFor({})}
+            groups={groups}
+            resetHref={filtered ? hrefFor({ farbe: null, laenge: null, methode: null }) : null}
+            results={t("collection.results", { count: list.length })}
+            sort={
+              <SortSelect
+                action={getPathname({ href: "/kollektion", locale })}
+                apply={t("collection.apply")}
+                hidden={hidden}
+                label={t("collection.sortLabel")}
+                options={[
+                  { label: t("collection.sortFeatured"), value: "empfehlung" },
+                  { label: t("collection.sortPriceAsc"), value: "preis-auf" },
+                  { label: t("collection.sortPriceDesc"), value: "preis-ab" },
+                  { label: t("collection.sortLength"), value: "laenge" },
+                ]}
+                value={sort}
               />
-            </>
-          ) : (
-            <div className="af-msg" data-kind="info" style={{ marginTop: 32 }}>
-              <p>{t("collection.empty")}</p>
-              <p>
-                <Link className="af-link" href={hrefFor({ farbe: null, laenge: null, methode: null })}>
-                  {t("collection.reset")}
-                </Link>{" "}
-                ·{" "}
-                <Link className="af-link" href="/massanfertigung">
-                  {t("custom.strip.cta")}
-                </Link>
-              </p>
-            </div>
-          )}
-          <CompareBar items={compareItems} />
-          </CatalogTools>
-          <div style={{ marginTop: 72 }}>
+            }
+            stateKey={stateKey}
+          />
+          <div className="af-wrap">
+            <CatalogTools>
+              <ViewToolbar note={t("collection.imageNote")}>{!category || category === "extensions" || category === "pflege" ? null : <ColorMatcher swatches={swatches} />}</ViewToolbar>
+              {list.length ? (
+                <>
+                  {stage ? <p className="af-mono af-stagenote">{t(`cat.stage${stage === "spot" ? "Spot" : stage === "duel" ? "Duel" : "Trio"}`)}</p> : null}
+                  <CatalogGrid
+                    className={`af-grid${stage ? ` af-grid--${stage}` : ""}`}
+                    items={list.map((product, index) => ({ node: <ProductCard locale={locale} priority={index < 2} product={product} sold={sold.has(product.slug)} />, slug: product.slug }))}
+                  />
+                </>
+              ) : (
+                <div className="af-msg" data-kind="info" style={{ marginTop: 32 }}>
+                  <p>{t("collection.empty")}</p>
+                  <p>
+                    <Link className="af-link" href={hrefFor({ farbe: null, laenge: null, methode: null })}>
+                      {t("collection.reset")}
+                    </Link>{" "}
+                    ·{" "}
+                    <Link className="af-link" href="/massanfertigung">
+                      {t("custom.strip.cta")}
+                    </Link>
+                  </p>
+                </div>
+              )}
+              <CompareBar items={compareItems} />
+            </CatalogTools>
+            <p className="kf-sold">{t("collection.soldHint")}</p>
+          </div>
+        </div>
+        <div className="af-wrap">
+          <div className="kf-strip">
             <CustomStrip />
           </div>
         </div>
+        <FilterEnhance stateKey={stateKey} />
       </div>
     </main>
   );

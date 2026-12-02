@@ -479,7 +479,12 @@
       "mittel": "de 31 a 45 cm",
       "lang": "desde 46 cm"
     },
-    "imageNote": "Imágenes de producto editadas con IA."
+    "imageNote": "Imágenes de producto editadas con IA.",
+    "refine": "Afinar",
+    "filterButton": "Filtros",
+    "remove": "Quitar {label}",
+    "done": "Listo",
+    "unavailableOption": "No disponible en esta selección"
   },
   "cart": {
     "title": "Su cesta",
