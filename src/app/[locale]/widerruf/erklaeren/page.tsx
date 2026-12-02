@@ -7,13 +7,13 @@ import { company } from "@/config/company";
 import { toLegalCompany } from "@/config/legal-company";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { pageMetadata } from "@/lib/seo";
+import { clip, pageMetadata } from "@/lib/seo";
 import { siteMode } from "@/server/mode";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/widerruf/erklaeren">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "withdrawal" });
-  return pageMetadata({ description: t("lead"), locale: locale as Locale, path: "/widerruf/erklaeren", title: t("metaTitle") });
+  return pageMetadata({ description: clip(t("lead"), 160), locale: locale as Locale, path: "/widerruf/erklaeren", title: t("metaTitle") });
 }
 
 export default async function WithdrawalFunctionPage({ params, searchParams }: PageProps<"/[locale]/widerruf/erklaeren">) {

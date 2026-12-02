@@ -68,6 +68,8 @@ Quelle ist immer **Deutsch**. Englisch/Spanisch nur zum Verständnis, nie als Vo
 | Handgefertigt | feito à mão |
 | KI-bearbeitet | editado com IA |
 
+Suchbegriff (Strang H, 1.12.2026): „mega hair“ als Zusatz in Titeln, Beschreibungen und im Ratgeber; „tic tac“ als Zusatz zu Clip-in. Navigation und Fließtext bleiben bei „extensões“.
+
 ## Rechtliches
 
 - Rechtlich maßgeblich ist die deutsche Fassung; Paragrafen (BGB, UStG, DDG, DSGVO = RGPD) bleiben deutsch zitiert, Erklärung auf Portugiesisch.

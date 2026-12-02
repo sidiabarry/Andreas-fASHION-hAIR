@@ -73,5 +73,25 @@ export function legacyRedirects(): Redirect[] {
   add("/shipping-returns", `${L}/versand-und-zahlung`);
   add("/privacy", `${L}/datenschutz`);
   add("/terms", `${L}/agb`);
+  out.push(...retiredProductRedirects());
   return out;
+}
+
+/** Sprachen der neuen Seite (wie src/i18n/locales.ts; hier ohne Import, weil next.config.ts diese Datei lädt). */
+const LOCALE_PATTERN = ":locale(de|en|es|pt)";
+
+/**
+ * Aus dem Shop genommene Stücke (`hidden: true`): Ihre Produktseite führt in jeder Sprache dauerhaft zur Kategorie,
+ * solange sie noch sichtbare Stücke hat, sonst zur ganzen Kollektion. So endet kein alter Link in einer Sackgasse.
+ */
+export function retiredProductRedirects(): Redirect[] {
+  const all = catalog as { slug: string; category: string; hidden?: boolean }[];
+  const visible = new Set(all.filter((p) => !p.hidden).map((p) => p.category));
+  return all
+    .filter((p) => p.hidden)
+    .map((p) => ({
+      destination: visible.has(p.category) ? `/:locale/kollektion?kategorie=${p.category}` : "/:locale/kollektion",
+      permanent: true as const,
+      source: `/${LOCALE_PATTERN}/produkt/${p.slug}`,
+    }));
 }

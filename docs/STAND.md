@@ -3,6 +3,17 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 2.12.2026 (Strang H: SEO und AEO)
+
+Plan: `docs/arbeitsnotizen/seo-aeo-2026-11-30/plan.md`. Umgesetzt M1–M4 und M6–M16, M5 nur im Code. Prüfen: `BASE=http://localhost:<PORT> npm run seo:check` (alle Adressen der Sitemap, zuletzt 352 ohne Fehler).
+
+- **Paket A:** Kategorie-Ansichten mit einheitlichem Canonical, hreflang und `og:url` (`?kategorie=…`); leere Kategorien und Filter `noindex, follow`. Manifest erreichbar, `favicon.ico`. `/llms.txt` wird aus dem Katalog erzeugt (`src/lib/llms.ts`). Titel (höchstens 60 Zeichen, sonst ohne Markenzusatz) und Beschreibungen (höchstens 155) je Sprache, Produkttitel aus Katalogdaten. `x-default` zeigt auf Englisch wie die Startadresse. **M5:** `andreasfashionhair.de` und `www.` stehen in `domainRedirects()`; sie greifen erst, wenn die Domain am Vercel-Projekt hängt. Ausgeblendete Stücke leiten mit 308 zur Kategorie.
+- **Paket B:** strukturierte Daten (`src/lib/jsonld.ts`): Unternehmen (`OnlineStore`), Website, Rückgabe und Versand als eigene Knoten, Produkt mit Versand, Rückgabe, Grundpreis und Verfügbarkeit, „Über Andréia“ als `AboutPage` mit Person. Vorschaubild 1200 × 630 je Stück (`public/assets/og/<id>.jpg`, `scripts/produktbilder/og.py`), Bilder in der Sitemap. Keine Bewertungen.
+- **Paket C:** **Ratgeber** `/ratgeber` (Glossar) und `/ratgeber/<technik>` für sieben Techniken und Double Drawn, nur aus vorhandenen Texten (`src/data/guide.ts`, `src/components/ratgeber/**`); **Fragen-Seite** `/fragen` mit 17 Antworten in sechs Gruppen (Preise aus dem Katalog). Links in der Fußzeile, Einträge in Sitemap und `llms.txt`. Alt-Texte der Startseite mit Namen und Untertitel des Stücks. Impressum (vier Sprachen): Zeile „Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV“ mit Name und Anschrift der Inhaberin.
+- **Paket D:** IndexNow-Schlüssel (`public/1c2d645185c2b2ae47a200f0685d0c19.txt`) und `npm run indexnow` (liest die Live-Sitemap, `--dry` zum Ansehen). **Noch nie ausgeführt**; erst nach dem Start einmal laufen lassen.
+- **Seiten schlanker:** Im Browser stehen nur die Texte der Client-Komponenten (`src/i18n/client-messages.ts`, Test `tests/unit/client-messages.test.ts`); die Kurzfassung des Katalogs für Warenkorb, Merkliste und „Zuletzt angesehen“ lädt bei Bedarf von `/api/katalog/<sprache>` (beim Build erzeugt). Jede Seite 49–54 KB kleiner (gzip 12–13 KB), z. B. Startseite 300 → 249 KB, Impressum 141 → 87 KB.
+- **Für die Inhaberin:** Search Console (TXT-Eintrag für `.com` und `.de`), Bing Webmaster (Import aus Google), `.de`-Domain ans Vercel-Projekt, danach `npm run indexnow`. Rückfragen 8–13 im Plan (Freigabe der Ratgebertexte, Erfahrung aus dem Atelier, Leistungen vor Ort). Details: Übergabenotiz `findings/seo-umsetzung.md` im Koordinationsordner des Strangs.
+
 ## Stand 30.11.2026, nachts (Neugestaltung in Strängen A–E)
 
 Vorgaben der Design-Leitung: `docs/arbeitsnotizen/design-2026-11-30/` (Leitlinie und je eine Datei A–E). Maßstab ist der Abschnitt „Kommen Sie näher." der Startseite; er bleibt unverändert.

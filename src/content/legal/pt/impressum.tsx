@@ -103,6 +103,11 @@ export default function Page({ company: c }: { company: Company }) {
           quais há links são de responsabilidade deles. As fotos e os textos deste site são protegidos
           por direitos autorais; por favor, consulte-nos antes de utilizá-los.
         </p>
+        <p>
+          Responsável pelo conteúdo nos termos do § 18, inciso 2 do MStV (Tratado Interestadual de Mídia alemão):
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="nome e sobrenome completos da titular" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );

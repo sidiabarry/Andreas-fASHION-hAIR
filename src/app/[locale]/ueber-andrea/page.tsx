@@ -7,6 +7,7 @@ import { Arrow } from "@/components/Arrow";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
 import { FieldMount } from "@/components/fx/FieldMount";
 import { HairStage } from "@/components/fx/HairStage";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/home/Reveal";
 import { homeValues, openingHours, whatsappHref } from "@/components/home/values";
 import { Words } from "@/components/home/Words";
@@ -15,7 +16,8 @@ import { company } from "@/config/company";
 import { getProductById, productText } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { pageMetadata } from "@/lib/seo";
+import { aboutPageJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 
 import "@/components/home/home.css";
 import "./about.css";
@@ -68,8 +70,21 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
       </figure>
     ) : null;
 
+  const tc = await getTranslations({ locale, namespace: "common" });
+  const tn = await getTranslations({ locale, namespace: "nav" });
+  const pageUrl = `${siteUrl()}/${locale}/ueber-andrea`;
+
   return (
     <main className="home about">
+      <JsonLd
+        data={aboutPageJsonLd({ description: t("metaDescription"), jobTitle: t("schemaJobTitle"), locale, name: t("metaTitle"), url: pageUrl })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: tc("home"), path: `/${locale}` },
+          { name: tn("about"), path: `/${locale}/ueber-andrea` },
+        ])}
+      />
       <FieldMount />
       <Reveal />
 
