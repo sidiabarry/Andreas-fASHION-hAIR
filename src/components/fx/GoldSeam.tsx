@@ -108,10 +108,15 @@ function startSeam(host: HTMLElement) {
   const quietPick: { i: number; d: number }[] = [];
   let footY = Infinity;
   let narrow = window.innerWidth < 760;
+  /** Fensterhöhe und Leinwandmaß zwischengespeichert: im Bildtakt kein Lesen, das Layout erzwingt */
+  let viewH = window.innerHeight;
+  let cssW = 0;
+  let cssH = 0;
 
   const measure = () => {
     const sy = window.scrollY;
     narrow = window.innerWidth < 760;
+    viewH = window.innerHeight;
     for (const s of scenes) {
       const r = s.el.getBoundingClientRect();
       const wrap = s.el.querySelector<HTMLElement>(".af-wrap") ?? s.el.closest<HTMLElement>(".af-wrap") ?? s.el;
@@ -245,7 +250,7 @@ function startSeam(host: HTMLElement) {
     const t = tiers[tier];
     engine.shadow = t.shadow;
     engine.count = Math.min(engine.max, t.count);
-    engine.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight - TOP, TOP, t.dpr);
+    engine.resize(cssW || window.innerWidth, cssH || window.innerHeight - TOP, TOP, t.dpr);
     info.tier = tier;
     info.count = engine.count;
     times.fill(0);
@@ -330,7 +335,7 @@ function startSeam(host: HTMLElement) {
       lastMeasure = now;
     }
     const sy = window.scrollY;
-    const vh = window.innerHeight;
+    const vh = viewH;
     const ds = sy - lastSy;
     lastSy = sy;
     // Über 2400 px/s Scrolltempo: 60 % der Strecke direkt mitnehmen
@@ -450,7 +455,37 @@ function startSeam(host: HTMLElement) {
   };
 
   // ---------- Aufbau, Abbau ----------
-  const ro = new ResizeObserver(() => applyTier());
+  const ro = new ResizeObserver((entries) => {
+    const r = entries[entries.length - 1].contentRect;
+    cssW = r.width;
+    cssH = r.height;
+    applyTier();
+  });
+
+  /**
+   * Vorrat in Leerlaufzeit: Phönix abtasten und alle Figuren der Seite vorab bauen (nächste zuerst, eine je Leerlauf),
+   * damit der Wechsel in ein neues Kapitel kein Bild verliert.
+   */
+  const idle = (cb: () => void) =>
+    typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 3000 }) : window.setTimeout(cb, 300);
+  const warm = () => {
+    const sy = window.scrollY;
+    const queue = scenes.filter((s) => s.fig && s.fig !== "phoenix").sort((a, b) => Math.abs(a.y - sy) - Math.abs(b.y - sy));
+    const next = () => {
+      if (!engine) return;
+      const s = queue.shift();
+      if (s) {
+        figureData(s);
+        idle(next);
+      } else if (!phoenix) {
+        samplePhoenix(PHOENIX_SRC).then((p) => {
+          phoenix = p;
+          if (engine && cur?.fig === "phoenix") engine.load(slotB, figureData(cur));
+        });
+      }
+    };
+    idle(next);
+  };
 
   const teardown = () => {
     stopLoop();
@@ -522,17 +557,13 @@ function startSeam(host: HTMLElement) {
           return;
         }
         engine = e;
-        measure();
+        // Erst die Klassen (Abschnitte bekommen position: relative), dann einmal messen: ein Layout statt zwei
         root.classList.add("gf-on", "gf-live");
+        measure();
         ro.observe(c);
         applyTier();
         c.setAttribute("data-on", "");
-        if (!phoenix) {
-          samplePhoenix(PHOENIX_SRC).then((s) => {
-            phoenix = s;
-            if (engine && cur?.fig === "phoenix") engine.load(slotB, figureData(cur));
-          });
-        }
+        warm();
         sync();
       })
       .catch((error: unknown) => {
@@ -631,9 +662,8 @@ function startSeam(host: HTMLElement) {
     if (document.hidden) stopLoop();
     else sync();
   };
+  // Erste Messung kommt mit dem ersten Rückruf des Beobachters (nach dem Layout, ohne es zu erzwingen)
   const bodyRo = new ResizeObserver(() => measure());
-
-  measure();
   bodyRo.observe(document.body);
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
