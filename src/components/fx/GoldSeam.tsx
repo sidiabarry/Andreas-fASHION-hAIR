@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect } from "react";
-
 import { isPaused, onMotionChange, prefersReducedMotion, restoreMotionChoice } from "./motion";
 import { SeamEngine } from "./seamEngine";
 import { buildFigure, isFigure, type Figure } from "./seamShapes";
@@ -75,7 +71,8 @@ function readScenes(): Scene[] {
   });
 }
 
-function startSeam(host: HTMLElement) {
+/** Startet das Feld im Träger `host`; Rückgabe räumt alles ab (Leinwand, Zuhörer, Klassen). */
+export function startSeam(host: HTMLElement): () => void {
   restoreMotionChoice();
   const root = document.documentElement;
   const info: SeamInfo = { count: 0, frameMs: 0, frames: 0, state: "aus", tier: 0 };
@@ -687,9 +684,4 @@ function startSeam(host: HTMLElement) {
     teardown();
     gaveUp = true;
   };
-}
-
-export default function GoldSeam({ host }: { host: HTMLElement }) {
-  useEffect(() => startSeam(host), [host]);
-  return null;
 }
