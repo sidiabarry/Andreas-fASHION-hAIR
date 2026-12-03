@@ -362,6 +362,8 @@ body.af-body {
 .af-line img { width: 92px; height: 118px; object-fit: cover; border-radius: 12px; background: var(--af-surface); }
 .af-line button { background: none; border: 0; padding: 0; color: var(--af-muted); font-size: 0.86rem; text-decoration: underline; text-underline-offset: 3px; }
 .af-line button:hover { color: var(--af-gold); }
+/* Name des Stücks: Trefferfläche 44 px, ohne das Zeilenbild zu verschieben */
+.af-line > div > a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 .af-sum { padding: 28px; border-radius: 20px; background: var(--af-surface); display: grid; gap: 18px; position: sticky; top: 100px; }
 .af-sum__row { display: flex; justify-content: space-between; gap: 16px; }
 .af-sum__total { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; padding-top: 16px; border-top: 1px solid var(--af-line); }
