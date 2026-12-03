@@ -30,11 +30,11 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
       vatNote,
       shipNote,
       `Teslimat süresi: stoktaki ürünler Almanya içinde ${delivery} iş günü (ön ödeme/PayPal: ödemenin alındığı günü izleyen günden itibaren, diğer durumlarda sözleşmenin kurulduğu günü izleyen günden itibaren); yurt dışı: sözleşme öncesinde bildirilir. Ölçüye göre ürünler: ürün sayfasına bakın.`,
-      "Ürünlerin birçoğu tektir. Stok durumunu kişisel olarak kontrol ederiz; sözleşme ancak e-posta ile göndereceğimiz sipariş onayıyla kurulur. Ödemeyi ondan sonra yaparsınız.",
+      "Ürünlerin birçoğu tektir. Stok durumunu kişisel olarak kontrol ederiz; sözleşme ancak e-posta ile göndereceğimiz sipariş onayıyla kurulur. Ödemeyi siparişi gönderdikten hemen sonra veya sipariş onayından sonra yapabilirsiniz.",
       "Ölçüye göre üretilen ürünlerde cayma hakkı yoktur.",
     ],
     confirmationNotice:
-      "Teşekkürler, {name}! {orderNo} numaralı siparişinizi aldık. Siparişi göndererek bağlayıcı bir satın alma teklifi verdiniz. Şimdi ürününüzün mevcut olup olmadığını kişisel olarak kontrol ediyoruz ve üç iş günü içinde e-posta ile size döneceğiz. Satış sözleşmesi, siparişinizi bu onayla kabul ettiğimiz anda kurulur; onay ödeme bilgilerini de içerir. Lütfen ödemeyi ancak bundan sonra yapın. Size az önce e-posta ile bir alındı onayı gönderdik.",
+      "Teşekkürler, {name}! {orderNo} numaralı siparişinizi aldık. Siparişi göndererek bağlayıcı bir satın alma teklifi verdiniz. Şimdi ürününüzün mevcut olup olmadığını kişisel olarak kontrol ediyoruz ve üç iş günü içinde e-posta ile size döneceğiz. Satış sözleşmesi, siparişinizi sipariş onayımızla kabul ettiğimiz anda kurulur. Ödemeyi hemen burada veya sipariş onayından sonra yapabilirsiniz; ürününüz beklenmedik şekilde mevcut değilse, ödenmiş tutarları gecikmeksizin iade ederiz.",
     withdrawalButtonLabel: "Sözleşmeden cay",
     withdrawalConfirmLabel: "Caymayı onayla",
     withdrawalFormIntro:
@@ -53,7 +53,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
           "Toplam: {total}",
           "Teslimat adresi: {shippingAddress}",
           "",
-          "Ürününüzün mevcut olup olmadığını kişisel olarak kontrol ediyor ve üç iş günü içinde size dönüyoruz. Satış sözleşmesi, ödeme bilgilerini de içeren sipariş onayımızla kurulur. Lütfen ödemeyi ancak ondan sonra yapın.",
+          "Ürününüzün mevcut olup olmadığını kişisel olarak kontrol ediyor ve üç iş günü içinde size dönüyoruz. Satış sözleşmesi sipariş onayımızla kurulur. Ödemeyi şimdiden havale ile (ödeme bilgileri ve QR kodu sipariş özeti sayfanızda) veya sipariş onayımızdan sonra yapabilirsiniz. Ürününüz beklenmedik şekilde mevcut değilse, ödenmiş tutarları gecikmeksizin iade ederiz.",
           "",
           "Saygılarımızla",
           "{brand}",

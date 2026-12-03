@@ -81,6 +81,11 @@ export default function Page({ company: c }: { company: Company }) {
       <section>
         <h2 id="hinweise">5. Bu web sitesi hakkında</h2>
         <p>Bu sitenin içeriğini özenle hazırlıyoruz. Bağlantı verilen diğer sağlayıcıların sayfalarından o sağlayıcılar sorumludur. Bu sitedeki fotoğraflar ve metinler telif hakkıyla korunmaktadır; kullanmadan önce lütfen bize sorun.</p>
+        <p>
+          § 18 (2) MStV (Almanya Eyaletlerarası Medya Antlaşması) uyarınca içerikten sorumlu:
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="işletme sahibinin tam adı" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );
