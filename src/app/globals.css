@@ -5,6 +5,12 @@
  * Dunkle Inseln nur, wo Text auf einem Foto steht (.af-ondark, .af-zone-dark). Kontraste: docs/DESIGN-TOKENS.md.
  * Design-Tokens (--af-*) sind in docs/DESIGN-TOKENS.md beschrieben: ergänzen ja, umbenennen nein.
  */
+/* Ersatzschrift für Cormorant Garamond, solange die Webschrift lädt (display: swap): Times New Roman, so skaliert, dass
+ * Zeilen gleich lang laufen und Titel beim Wechsel nicht umbrechen. Aufrecht mit den Werten von next/font; kursiv eigens
+ * gemessen (Cormorant Italic 500 ist 87,18 % so breit wie Times Italic, über alle kursiven Titelteile in vier Sprachen).
+ * ascent/descent kursiv = aufrechte Werte × 96,98 / 87,18, damit die Grundlinie gleich bleibt. */
+@font-face { font-family: "AF Serif Fallback"; font-style: normal; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+@font-face { font-family: "AF Serif Fallback"; font-style: italic; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic"); ascent-override: 105.98%; descent-override: 32.92%; line-gap-override: 0%; size-adjust: 87.18%; }
 :root {
   --af-bg: #fbf7f1;
   --af-surface: #f5ede3;
@@ -33,7 +39,7 @@
   --af-err: #b0392a;
   --af-sans: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --af-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --af-display: var(--font-serif), "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --af-display: var(--font-serif), "AF Serif Fallback", "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --af-script: var(--font-script), "Snell Roundhand", cursive;
   --af-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --af-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
