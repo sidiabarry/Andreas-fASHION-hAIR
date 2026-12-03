@@ -33,6 +33,8 @@ Gemessen an Bildschirmfotos des Stands von Strang H (1440×900 und 390×844, Deu
 | 8 | Überschrift „Sofort bestellbar“ über dem Satz „Auf Anfrage …“ | Tape-In, Keratin | Widerspruch. |
 | 9 | Legende der Tafel in 1rem Mono-Versalien | Themenseite | Wirkt grob neben der feinen Zeichnung. |
 | 10 | Kein Bild und kein Film auf Übersicht und Fragen | – | Für die Fragen-Seite gewollt (3.5), für die Übersicht zu wenig. |
+| 11 | Bei 320 px rollt die Seite 38 px seitwärts (`af-grid` mit `ProductCard`, Breite 358 px) | Themenseite | Entfällt mit den Stückzeilen aus 3.6. |
+| 12 | Autorinnenzeile und Datum als graue Kleinzeile ganz am Seitenende | Übersicht, Themenseite | Die freigegebene Autorin ist kaum zu sehen (3.8). |
 
 Seitenhöhen heute: Übersicht 5653 px (1440) und 7502 px (390), Themenseite 3837 und 5316, Fragen 4707 und 6508.
 
@@ -66,7 +68,7 @@ Präfix `rg-`, alles in `src/components/ratgeber/ratgeber.css` (Datei neu schrei
 - **Breite:** `.rg-wrap` nutzt die volle `--af-wrap` (die 820 px entfallen). Raster: 12 Spalten, 24 px (ab 1081); 8 Spalten, 20 px (761–1080); 1 Spalte (bis 760).
 - **Abstände:** zwischen Kapiteln `--rg-gap`, Kopf zu Inhalt `--rg-head-gap`, sonst nur 8, 16, 24, 32, 48 (`--af-space-2/4/5/6/7`). 12 px (`--af-space-3`) nur zwischen Rahmen und Bildunterschrift und als Lücke in Wischleisten.
 - **Flächen:** Fotorahmen (3:4, Radius `--rg-frame-r`, `--af-shadow-l`), Tafel (`.xe-plate`, global vorhanden), Glas (nur der Kaufbereich, 3.6). Sonst Haarlinien `--af-line`. Kein Kasten im Kasten. `.rg-plate`, `.rg-box`, die Tabellen- und die Sandkarte entfallen.
-- **Silbentrennung:** `hyphens: manual` in allen Titeln und ab 761 px auch im Text. Bis 760 px im Fließtext `hyphens: auto`, nie in Titeln, Zeilennamen, Knöpfen.
+- **Silbentrennung:** `hyphens: manual` in allen Titeln und ab 761 px auch im Text. Bis 760 px im Fließtext `hyphens: auto`, nie in Titeln, Zeilennamen, Knöpfen, Pillen und Mikrozeilen.
 
 **Schrift**
 
@@ -269,8 +271,9 @@ Bewusst nur Schrift: kein Bild, kein Film. Wer hier ist, sucht eine Antwort.
 </details>
 ```
 
-- `summary` mindestens 64 px hoch (Handy 56), Plus rechts in einem 44-px-Feld, dreht beim Öffnen 45° (`transform`). Haarlinie zwischen den Fragen.
-- Antwort in `rg-text`, Tinte, höchstens 62ch, 24 px Abstand nach unten.
+- `summary` mindestens 64 px hoch (Handy 56); die ganze Zeile ist das Ziel. Das Plus aus zwei Gold-Haarlinien bleibt, wie `.af-faq` es zeichnet (beim Öffnen dreht ein Strich per `transform`, aus Plus wird Minus). Haarlinie zwischen den Fragen.
+- Antwort in `rg-text`, Tinte statt Grau, höchstens 62ch, 24 px Abstand nach unten.
+- `.af-faq` bringt `margin-top: 44px` und `max-width: 860px` mit: unter `.rg-faq` beides aufheben (Abstand kommt vom Raster).
 - Kein `name`-Attribut: Es dürfen mehrere Antworten zugleich offen sein.
 - Die erste Frage der ersten Gruppe trägt `open` – so sieht man am Handy sofort, wie die Seite arbeitet.
 - **Ab 761 px sind alle Antworten offen** (lesen, vergleichen, suchen im Text): per CSS wie im Vergleich (`summary` ohne Plus und ohne Zeigerhand, `::details-content` sichtbar), dazu `<OpenDetailsOnWide selector=".rg-faq details" minWidth={761} keepOpen />`. Ohne JavaScript arbeitet das Akkordeon überall.
@@ -329,27 +332,67 @@ Andréia ist als Autorin freigegeben; der Satz `guide.source` nennt sie mit Link
 - Übersicht: nach den Begriffen, vor der Foto-Beratung, Spalten 1–7.
 - Fragen-Seite: keine Signatur. Strang H führt dort keine Autorin (offener Punkt 7.3).
 
+**Zwei Fassungen am Bildschirm verglichen** (1440, 390 und 320 px; de, en, es, pt):
+
+- A, Verfasserzeile: der Satz in einer Zeile, nur der Name in Display-Kursiv. Am Schreibtisch hübsch, am Handy drei ungleiche Zeilen („Written by Name, / Atelier Andréia's Fashion Hair, / Iserlohn.“).
+- **B, Signatur – gewählt:** derselbe Satz, in drei Stufen gesetzt. Ruhig bei jeder Breite, der Name trägt.
+
+```
+────                                         Gold-Haarlinie, 56 px
+[Phönix]  TEXT:                              rg-micro
+          Andréia Pereira Da Costa           Display kursiv, Link
+          Atelier Andréia's Fashion Hair, Iserlohn.     rg-small
+          STAND: 2. DEZEMBER 2026            rg-micro, <time>
+```
+
 **Aufbau**
 
 ```
 <footer class="rg-sign">
-  <span class="rg-sign__rule" aria-hidden="true"></span>          Gold-Haarlinie, 56 px
-  <Logo variant="mark" size={40} />                               Phönix, Alt leer
-  <p class="rg-sign__by">{t.rich("guide.source", { link })}</p>   Satz unverändert
-  <p class="rg-sign__date rg-micro"><time dateTime={GUIDE_UPDATED}>…</time></p>
+  <span class="rg-sign__rule" aria-hidden="true"></span>
+  <Logo variant="mark" size={40} />                       Phönix, Alt leer
+  <div>
+    <p class="rg-sign__by">{t.rich("guide.source", { label, link, place })}</p>
+    <p class="rg-sign__date rg-micro"><time dateTime={GUIDE_UPDATED}>…</time></p>
+  </div>
 </footer>
 ```
 
-- Raster: Haarlinie über die erste Zeile; darunter zwei Spalten – Phönix (40 px) | Text. Abstand 16 px. Die 56-px-Haarlinie ist dieselbe wie in der Kennzeile des Kopfes: Sie öffnet den Text und schließt ihn.
-- `rg-sign__by`: `rg-text`, Tinte. Der Satz aus `guide.source` bleibt wörtlich.
-- Der Name (der Link im Satz, Klasse `rg-sign__name` statt `af-link`): `--af-display` kursiv 500, `clamp(1.35rem, 1.8vw, 1.6rem)`, Tinte, Unterstreichung 1 px in `--af-gold` mit 0.2em Abstand, `white-space: nowrap`, `display: inline-block; padding-block: 8px` (Zielhöhe 44 px). Hover und Fokus: Name in `--af-gold`. So liest sich die Zeile wie die Verfasserzeile einer Zeitschrift: „Text: *Andréia Pereira Da Costa*, Atelier …“.
-- `rg-sign__date`: `guide.updated` mit dem `<time>` von heute, `rg-micro`. Das sichtbare Datum zieht aus dem Seitenfuß hierher; `dateTime` bleibt gleich `Article.dateModified`.
-- Bis 760 px: gleiche Ordnung; der Name darf als Ganzes in die zweite Zeile rutschen. Unter 360 px Breite: Name 1.2rem.
-- Keine Bewegung außer dem Farbwechsel des Namens.
+Es bleibt **ein Satz** im Dokument – für Vorleseprogramme, Suchmaschinen und beim Kopieren lautet er wie heute. Nur die Auszeichnung in `guide.source` wächst um zwei Marken, der Wortlaut bleibt:
 
-**Was die Signatur nicht ist:** kein Porträt (es gibt kein freigegebenes), kein Zitat, keine nachgemachte Handschrift und kein Schriftzug als Bild, keine Jahreszahlen, Titel oder Auszeichnungen, keine Sterne. Der Phönix ist das Zeichen des Hauses und läuft nur über `Logo`. Der Name ist echter Text und echter Link.
+| Sprache | `guide.source` |
+| --- | --- |
+| de | `<label>Text:</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andréia's Fashion Hair, Iserlohn.</place>` |
+| en | `<label>Written by</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andréia's Fashion Hair, Iserlohn.</place>` |
+| es | `<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>taller Andréia's Fashion Hair, Iserlohn.</place>` |
+| pt | `<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>ateliê Andréia's Fashion Hair, Iserlohn.</place>` |
 
-Keine neuen Texte nötig.
+`label` und `place` werden `span`, `link` bleibt der `Link` auf `/ueber-andrea` (Klasse `rg-sign__name` statt `af-link`).
+
+```css
+.rg-sign        { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+.rg-sign__rule  { grid-column: 1 / -1; width: 56px; height: 1px; background: var(--af-gold); }
+.rg-sign__by    { display: flex; flex-wrap: wrap; font-size: 0; line-height: 0; margin: 0; }  /* Komma und Leerzeichen zwischen den Stufen bleiben im Text, sind aber nicht zu sehen */
+.rg-sign__label { flex: 0 0 100%; }                       /* rg-micro */
+.rg-sign__name  { font: italic 500 clamp(1.35rem, 2.2vw, 2rem) / 1.2 var(--af-display); color: var(--af-ink);
+                  text-decoration: underline 1px var(--af-gold); text-underline-offset: 0.2em;
+                  white-space: nowrap; padding-block: 10px; }
+.rg-sign__place { flex: 0 0 100%; }                       /* rg-small */
+.rg-sign__place::first-letter { text-transform: uppercase; }  /* „taller“, „ateliê“ beginnen als eigene Zeile groß */
+@media (max-width: 359px) { .rg-sign__name { white-space: normal; } }
+```
+
+- Weil der Absatz `font-size: 0` trägt, stehen die Größen der drei Stufen in `rem` (nie `em`). Zeigt ein Browser mit erzwungener Mindestschrift das Komma doch, steht es hinter dem Namen – harmlos.
+- Die 56-px-Haarlinie ist dieselbe wie in der Kennzeile des Kopfes: Sie öffnet den Text und schließt ihn.
+- Phönix 40 px, oben bündig mit der ersten Zeile. Er ist das Zeichen des Hauses und läuft nur über `Logo`.
+- Gemessen am Probeaufbau: Name 291 px breit und als Ziel 58 px hoch bei 1440; 198 px breit und 46 px hoch bei 390 und 320 (dort sind 216 px Platz). Kein Querscrollen.
+- Hover und Fokus: Name in `--af-gold`. Sonst keine Bewegung.
+- `rg-sign__date`: `guide.updated` mit dem `<time>` von heute. Das sichtbare Datum zieht aus dem Seitenfuß hierher; `dateTime` bleibt gleich `Article.dateModified`.
+- Mikrozeilen (`rg-micro`) werden nie getrennt – im Probeaufbau brach sonst „DE-ZEMBRO“.
+
+**Was die Signatur nicht ist:** kein Porträt (es gibt kein freigegebenes), kein Zitat, keine nachgemachte Handschrift und kein Schriftzug als Bild, keine Jahreszahlen, Titel oder Auszeichnungen, keine Sterne. Der Name ist echter Text und echter Link.
+
+Rückfall: Soll `guide.source` unverändert bleiben, gilt Fassung A – `p.rg-sign__by` als `rg-text`, der Name darin wie oben, aber `clamp(1.35rem, 1.8vw, 1.6rem)` und `display: inline-block`. Beide Fassungen sind geprüft; B ist die bessere.
 
 ### 3.9 Zustände je Breite
 
@@ -441,7 +484,11 @@ Alle neuen Bauteile sind Server Components.
 | `guide.tableAll` | Ganze Tabelle zeigen | Show the full table | Ver la tabla completa | Ver a tabela completa |
 | `guide.onPage` | Auf dieser Seite | On this page | En esta página | Nesta página |
 
-Die beiden `…titleEm` wiederholen wörtlich `guide.title` und `faqPage.title`, nur mit Sternchen um die hervorgehobenen Wörter. Alles andere kommt aus vorhandenen Schlüsseln (`guide.*`, `faqPage.*`, `ext.labels.*`, `ext.compare.*`, `ext.nav.label`, `extensions.colorSteps.*`, `product.*`, `price.*`, `pdp.ends*`, `contact.*`, `nav.consultation`, `footer.*`, `categories.topper.label`, `common.*`).
+Die beiden `…titleEm` wiederholen wörtlich `guide.title` und `faqPage.title`, nur mit Sternchen um die hervorgehobenen Wörter.
+
+Dazu eine Änderung an einem vorhandenen Schlüssel: `guide.source` erhält in allen vier Sprachen die Marken `<label>` und `<place>` (Tabelle in 3.8). Kein Wort ändert sich. Beide Seiten, die den Schlüssel nutzen, gehören zu J und werden zusammen umgestellt.
+
+Alles andere kommt aus vorhandenen Schlüsseln (`guide.*`, `faqPage.*`, `ext.labels.*`, `ext.compare.*`, `ext.nav.label`, `extensions.colorSteps.*`, `product.*`, `price.*`, `pdp.ends*`, `contact.*`, `nav.consultation`, `footer.*`, `categories.topper.label`, `common.*`).
 
 ## 5 Erlaubte Dateien
 
@@ -449,13 +496,13 @@ Die beiden `…titleEm` wiederholen wörtlich `guide.title` und `faqPage.title`,
 
 - `src/app/[locale]/ratgeber/page.tsx`, `src/app/[locale]/ratgeber/[thema]/page.tsx`, `src/app/[locale]/fragen/page.tsx` – nur den Rumpf der Seite, nicht `generateMetadata`, nicht die JSON-LD-Aufrufe.
 - `src/components/ratgeber/**`.
-- `src/messages/{de,en,es,pt}.json` – nur die sieben neuen Schlüssel.
+- `src/messages/{de,en,es,pt}.json` – nur die sieben neuen Schlüssel und die zwei Marken in `guide.source`.
 
 Nicht ändern: `src/app/[locale]/extensions/page.tsx` (Strang F arbeitet darin), `src/components/extensions/**`, `src/components/shop.css`, `globals.css`, `src/data/guide.ts`, `src/data/methods.ts`, `src/lib/**`, `src/components/pdp/**`, `src/components/fx/**`, `src/components/Logo.tsx`, Katalog, `scripts/**`.
 
 ## 6 Abnahme
 
-- [ ] `npm run verify` und `scripts/seo-check.mjs` grün.
+- [ ] `npm run verify` grün; `npm run seo:check` grün (gegen den gebauten Server: `npm run build`, `AFH_DEMO=1 npx next start -p <PORT>`, dann `BASE=http://localhost:<PORT> npm run seo:check`).
 - [ ] Themenseite 1440×900: Frage, Antwort, Preis mit Grundpreis, Foto, Tafel und der Weg zur Beratung ohne Scrollen sichtbar (Probe: `tressenband`, `genius-weft`).
 - [ ] Themenseite 390×844: Frage, Antwort und Preiszeile im ersten Bildschirm, das Foto ragt hinein.
 - [ ] `tape-in-extensions` und `keratin-bondings`: nirgends „Sofort bestellbar“, kein Preis, Tafel allein im Kopf.
@@ -463,7 +510,7 @@ Nicht ändern: `src/app/[locale]/extensions/page.tsx` (Strang F arbeitet darin),
 - [ ] Bei 320, 390, 1024, 1440 px rollt keine Seite seitwärts (`scrollWidth === clientWidth` am `html`).
 - [ ] Vergleich am Handy: vier Blöcke in einem Bildschirm; die ganze Tabelle öffnet sich und rollt nur in ihrem Rahmen. In de, en, es, pt geprüft.
 - [ ] Fragen am Handy: geschlossen höchstens etwa 2600 px; 17 `h3`; ab 761 px alle Antworten offen, auch ohne JavaScript lesbar.
-- [ ] Signatur auf Übersicht und jeder Themenseite: Phönix, Satz mit Namen als Link auf `/ueber-andrea`, Datum als `<time>`; kein Porträt, kein Zitat.
+- [ ] Signatur auf Übersicht und jeder Themenseite: Phönix, drei Stufen, Name als Link auf `/ueber-andrea` (Ziel mindestens 44 px hoch), Datum als `<time>`; kein Porträt, kein Zitat. Der Text des Absatzes lautet in allen vier Sprachen wie vor der Umstellung (`textContent` vergleichen).
 - [ ] Kein getrenntes Wort in Titeln; ab 761 px auch nicht im Text.
 - [ ] Nur drei Flächen: Fotorahmen, Tafel, Glas (einmal je Themenseite). Kein Kasten im Kasten.
 - [ ] Genau ein Goldknopf je Seite (Foto-Beratung).
@@ -484,7 +531,7 @@ Nicht ändern: `src/app/[locale]/extensions/page.tsx` (Strang F arbeitet darin),
 6. **`FilmSwitch` (Strang B):** Wunsch nach optionaler `className`, damit J nicht `.rg .xt-filmswitch` überschreiben muss.
 7. **`OpenDetailsOnWide` (Strang A)** liegt unter `pdp/`; J nutzt es als fremdes Bauteil. Ein Umzug nach `components/` wäre sauberer.
 8. **Nahaufnahme 426 (Tressenband):** zeigt dunkles Haar im Querformat neben blondem Leitstück; Auswahl liegt bei Strang D.
-9. **Übersetzungen (i18n):** sieben Schlüssel gegenlesen; die Frage als `h1` bleibt ohne Goldwort.
+9. **Übersetzungen (i18n, Strang H):** sieben Schlüssel gegenlesen; die zwei Marken in `guide.source` abnicken (sonst Fassung A, siehe 3.8); die Frage als `h1` bleibt ohne Goldwort.
 10. **Kopfmenü:** verlinkt den Ratgeber nicht; nur der Fuß. Nicht Sache von J.
 11. **Leitlinie:** Zeile für Strang J in der Zuständigkeitstabelle von `00-leitlinie.md` trägt der Orchestrator nach.
 
