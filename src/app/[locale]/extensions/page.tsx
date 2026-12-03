@@ -552,6 +552,33 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 </tbody>
               </table>
             </SwipeRegion>
+            {/* Am Handy (bis 760 px) statt der wischbaren Tabelle: je Technik eine aufklappbare Liste mit denselben Angaben */}
+            <ul className="xt-cmp">
+              {showcases.map((s) => (
+                <li key={s.id}>
+                  <details>
+                    <summary>
+                      <span className="xt-cmp__name">
+                        {m(s.id, "name")}
+                        {s.onRequest ? <small className="xt-micro">{t("ext.labels.onRequestBadge")}</small> : null}
+                      </span>
+                      <i aria-hidden="true" />
+                    </summary>
+                    <dl>
+                      {compareRows.map((row) => (
+                        <div key={row.key}>
+                          <dt>{row.label}</dt>
+                          <dd>{row.cell(s.id)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <a className="xt-link" href={`#technik-${s.id}`}>
+                      {t("ext.compare.toChapter", { name: m(s.id, "name") })} <Arrow />
+                    </a>
+                  </details>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

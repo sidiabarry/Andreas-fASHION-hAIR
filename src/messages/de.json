@@ -1483,7 +1483,8 @@
       "always": "Immer wieder",
       "regrow": "Neu gesetzt",
       "tape": "Klebestreifen",
-      "keratin": "Keratin"
+      "keratin": "Keratin",
+      "toChapter": "Mehr zu {name}"
     },
     "color": {
       "kicker": "Farbe",
