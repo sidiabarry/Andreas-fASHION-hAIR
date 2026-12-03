@@ -1,7 +1,7 @@
 /*
- * Goldnaht (Strang F): Punktfeld hinter dem Inhalt der Extensions-Seite. Alle Regeln greifen erst, wenn das Skript
- * das Feld eingehängt hat (gf-on: Leinwand vorhanden, gf-live: Feld läuft). Ohne Skript, ohne WebGL2 und bei
- * „Bewegung reduzieren“ bleibt die Seite unverändert.
+ * Goldnaht (Strang F): Punktfeld hinter dem Inhalt der Extensions-Seite. Die Regeln für Haarlinien greifen erst, wenn
+ * das Skript das Feld eingehängt hat (gf-on: Leinwand vorhanden, gf-live: Feld läuft). Ohne Skript, ohne WebGL2 und
+ * bei „Bewegung reduzieren“ sieht die Seite aus wie ohne Feld.
  */
 .gf-canvas {
   position: fixed;
@@ -19,8 +19,10 @@
 html[data-motion="paused"] .gf-canvas { opacity: 0; }
 
 /* Inhalt über die Leinwand: positioniert, aber ohne z-index. So entsteht kein neuer Stapelkontext (alles sieht aus wie
-   vorher); die Leinwand steht in derselben Ebene vorn in der Reihenfolge und wird zuerst gemalt. */
-html.gf-on .xe > :not(.gf-host) { position: relative; }
+   vorher); die Leinwand steht in derselben Ebene vorn in der Reihenfolge und wird zuerst gemalt. Gilt von Anfang an
+   (nicht erst mit gf-on): sonst müsste der Browser beim Feldstart die ganze lange Seite neu setzen. Geprüft: kein
+   sichtbares Element verschiebt sich (nur das unsichtbare Honigtopf-Feld weit links außerhalb). */
+.xe > :not(.gf-host) { position: relative; }
 
 /* Haarlinie nur dort ausblenden, wo gerade eine Figur steht (data-gf-here setzt das Skript), weich überblenden. */
 html.gf-on .xt-chapters::before { transition: border-top-color 600ms var(--af-ease); }
