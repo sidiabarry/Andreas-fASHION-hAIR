@@ -326,10 +326,6 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
 .rg-jump--list a { display: flex; gap: var(--af-space-3); min-height: 48px; padding: 6px 0; border: 0; border-radius: 0; font-family: var(--af-sans); font-size: 1rem; letter-spacing: 0; text-transform: none; white-space: normal; color: var(--af-muted); }
 .rg-jump--list a:hover { color: var(--af-ink); }
 .rg-jump--list .rg-num { display: inline-block; flex: none; width: 32px; font-size: 1.2rem; }
-@supports (scroll-target-group: auto) {
-  .rg-jump--list ul { scroll-target-group: auto; }
-  .rg-jump--list a:target-current { color: var(--af-ink); box-shadow: inset 1px 0 0 var(--af-gold); padding-left: 12px; }
-}
 /* Ab 761 px sind alle Antworten offen (ohne Plus, ohne Schalter); ohne ::details-content öffnet OpenDetailsOnWide sie */
 @media (min-width: 761px) {
   @supports selector(::details-content) {
@@ -407,7 +403,6 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
   .rg-jump--list .rg-num { display: none; }
   .rg-jump--list ul, .rg-jump--pills ul { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: -6px -24px; padding: 6px 24px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
   .rg-jump ul::-webkit-scrollbar { display: none; }
-  .rg-jump--list a:target-current { box-shadow: none; padding-left: 16px; }
 }
 @media (min-width: 761px) and (max-width: 1080px) {
   .rg-jump--pills ul { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
