@@ -81,6 +81,11 @@ export default function Page({ company: c }: { company: Company }) {
       <section>
         <h2 id="hinweise">5. O tej stronie</h2>
         <p>Treści tej strony przygotowujemy starannie. Za strony innych dostawców, do których prowadzą linki, odpowiadają ich dostawcy. Zdjęcia i teksty na tej stronie są chronione prawem autorskim; prosimy o kontakt przed ich wykorzystaniem.</p>
+        <p>
+          Odpowiedzialna za treść zgodnie z § 18 ust. 2 MStV (niemiecki międzylandowy traktat o mediach):
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="imię i nazwisko właścicielki" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );

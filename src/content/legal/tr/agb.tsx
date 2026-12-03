@@ -77,13 +77,13 @@ export default function Page({ company: c }: { company: Company }) {
           </p>
         ) : (
           <>
-            <p>Aşağıdaki ödeme yöntemleriyle ödeme yapabilirsiniz. Ödeme bilgilerini sipariş onayıyla birlikte göndeririz.</p>
+            <p>Aşağıdaki ödeme yöntemleriyle ödeme yapabilirsiniz. Ödeme bilgilerini siparişinizden hemen sonra sipariş özeti sayfasında bulursunuz; ayrıca bunları sipariş onayıyla birlikte göndeririz.</p>
             <ul>
               {c.payments.prepayment ? (
-                <li><strong>Havale ile ön ödeme:</strong> lütfen toplam tutarı sipariş onayını aldıktan sonra 7 gün içinde havale edin. Ödeme alındıktan sonra gönderim yaparız. Hatırlatmaya rağmen ödeme yapılmazsa sözleşmeden dönebiliriz.</li>
+                <li><strong>Havale ile ön ödeme:</strong> toplam tutarı siparişinizden hemen sonra, en geç sipariş onayını aldıktan sonra 7 gün içinde havale edebilirsiniz. Ödeme alındıktan sonra gönderim yaparız. Hatırlatmaya rağmen ödeme yapılmazsa sözleşmeden dönebiliriz.</li>
               ) : null}
               {c.payments.paypal ? (
-                <li><strong>PayPal:</strong> sipariş onayından sonra PayPal üzerinden bir ödeme talebi alırsınız. Lütfen 7 gün içinde ödeyin. Ayrıca PayPal koşulları geçerlidir. Ödeme alındıktan sonra gönderim yapılır.</li>
+                <li><strong>PayPal:</strong> siparişten hemen sonra sipariş özeti sayfasındaki PayPal düğmesiyle ödeyebilir veya sipariş onayından sonra PayPal üzerinden bir ödeme talebi alırsınız. Lütfen en geç sipariş onayından 7 gün sonra ödeyin. Ayrıca PayPal koşulları geçerlidir. Ödeme alındıktan sonra gönderim yapılır.</li>
               ) : null}
               {c.payments.paypalInstallments ? <li><strong>PayPal ile taksitli ödeme:</strong> PayPal size bu seçeneği sunarsa, PayPal'ın kredi değerlendirmesinden sonra tutarı taksitle ödeyebilirsiniz. Kredi sözleşmesini doğrudan kredi veren PayPal ile yaparsınız; PayPal'ın koşulları ve sözleşme öncesi bilgileri geçerlidir. Biz kendimiz kredi vermiyoruz. Bizimle olan satış sözleşmeniz bundan etkilenmez.</li> : null}
               {c.payments.bankTransfer ? (
@@ -134,6 +134,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>Ayıp durumunda yasal haklar geçerlidir (BGB § 434 vd.). Ayıptan doğan talepler için süre, ürünün tesliminden itibaren iki yıldır.</li>
           <li>Bir ayıp durumunda bize ulaşın: {c.email}, telefon {c.phone} veya posta ile: {addressLine(c)}.</li>
           <li>Ek bir ticari garantiyi yalnızca bir üründe açıkça belirttiğimizde veririz.</li>
+          <li>Mağazadaki ürün görselleri yapay zekâ ile düzenlenmiştir, özellikle ışık ve arka plan; extension'larda biçim, hacim ve düzen sahnelenmiştir. Bu bilgi her görselin yanında yer alır. Atölyeden gerçek fotoğraf ve filmler bu şekilde işaretlenmiştir.</li>
         </ol>
       </section>
 

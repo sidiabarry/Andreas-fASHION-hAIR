@@ -60,7 +60,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="anfragen">6. Kontakt, doradztwo i zapytania</h2>
         <p>Gdy kontaktują się Państwo z nami przez formularz, e-mail lub telefon – np. w sprawie doradztwa, wykonania na wymiar lub zapytania salonu – przetwarzamy przekazane dane (zwykle imię i nazwisko, adres e-mail, ewentualnie numer telefonu i treść wiadomości).</p>
         <p>Celem jest obsługa zapytania. Podstawą prawną jest art. 6 ust. 1 lit. b RODO, jeżeli zapytanie dotyczy umowy, a w pozostałych przypadkach lit. f (nasz prawnie uzasadniony interes w udzieleniu odpowiedzi). Usuwamy zapytania po ich załatwieniu, jeżeli nie doszło do zawarcia umowy, najpóźniej 12 miesięcy po ostatnim kontakcie. W razie zawarcia umowy obowiązują terminy z pkt 15.</p>
-        <p>Dane z formularzy zapisujemy w naszej bazie danych, a do powiadomień używamy usługi wysyłki e-mail (zob. pkt 12).</p>
+        <p>Dane z formularzy zapisujemy w naszej bazie danych, a do powiadomień używamy usługi wysyłki e-mail (zob. pkt 12). Na Państwa życzenie przekazujemy zapytanie dodatkowo przez Telegram; w przeciwnym razie właścicielka otrzymuje tam jedynie krótkie powiadomienie bez Państwa danych (pkt 12, „Powiadomienie właścicielki przez Telegram”).</p>
         {gmail ? (
           <p>Naszą skrzynkę pocztową udostępnia {GOOGLE_IRELAND} (Gmail). E-maile od Państwa i nasze odpowiedzi są więc przechowywane na serwerach Google; dane mogą być przekazywane do USA (zob. pkt 13).</p>
         ) : null}
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
         {c.social?.whatsapp ? (
           <>
             <p>Mogą Państwo dobrowolnie pisać do nas także przez WhatsApp. Dostawcą jest {WHATSAPP_IRELAND}. WhatsApp należy do grupy Meta; dane mogą być przekazywane do USA. WhatsApp przetwarza na własną odpowiedzialność numer telefonu, profil, metadane komunikacji (np. godzinę) oraz – zależnie od ustawień – książkę adresową. Szczegóły zawiera polityka prywatności WhatsApp.</p>
-            <p>Wiadomości wykorzystujemy wyłącznie do odpowiedzi na zapytanie (art. 6 ust. 1 lit. b lub f RODO) i usuwamy czaty po załatwieniu sprawy, najpóźniej po 12 miesiącach. Zawsze mogą Państwo skontaktować się z nami e-mailem lub telefonicznie. Prosimy nie przesyłać przez WhatsApp danych o zdrowiu.</p>
+            <p>Wiadomości wykorzystujemy wyłącznie do odpowiedzi na zapytanie oraz – jeśli zamawiają Państwo przez WhatsApp – do realizacji zamówienia. W przypadku zamówienia prosimy na czacie o niezbędne dane (imię i nazwisko, adres dostawy, wybrane produkty i sposób płatności); obowiązuje wówczas pkt 9. Podstawą prawną jest art. 6 ust. 1 lit. b lub f RODO. Czaty usuwamy po załatwieniu sprawy, najpóźniej po 12 miesiącach; w przypadku zamówień obowiązują okresy przechowywania z pkt 15. Jeżeli nie chcą Państwo korzystać z WhatsApp, zawsze mogą Państwo skontaktować się z nami e-mailem lub telefonicznie. Prosimy nie przesyłać przez WhatsApp danych o zdrowiu.</p>
           </>
         ) : (
           <p>Obecnie nie oferujemy kontaktu przez komunikatory.</p>
@@ -125,11 +125,58 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Powiadomienie właścicielki przez Telegram</h3>
+        <p>
+          Właścicielka obsługuje zapytania również za pośrednictwem komunikatora Telegram. Używamy do
+          tego własnego bota Telegram, który wysyła wiadomości na jej konto Telegram. Telegram nie jest
+          naszym podmiotem przetwarzającym; Telegram nie oferuje umowy powierzenia przetwarzania danych.
+        </p>
+        <p>
+          <strong>Bez Państwa zgody</strong> – w przypadku zamówień, odstąpień i zapytań, w których nie
+          zaznaczą Państwo pola dotyczącego Telegramu – właścicielka otrzymuje przez Telegram jedynie
+          krótkie powiadomienie: rodzaj zgłoszenia, numer zamówienia lub sprawy, w przypadku zamówień
+          zamówione produkty i kwotę łączną, w przypadku zapytań wybrany temat. Państwa imienia i
+          nazwiska, adresu, adresu e-mail i numeru telefonu ani Państwa wiadomości nie przesyłamy
+          wówczas do Telegramu; Telegram nie może przypisać krótkiego powiadomienia żadnej osobie.
+          Podstawą prawną jest art. 6 ust. 1 lit. f RODO; naszym prawnie uzasadnionym interesem jest
+          szybkie załatwienie sprawy.
+        </p>
+        <p>
+          <strong>Za Państwa zgodą</strong> – pole w formularzu zapytania – przekazujemy właścicielce
+          przez Telegram, oprócz e-maila, całe zapytanie: imię i nazwisko, adres e-mail, ewentualnie
+          numer telefonu, temat, dane podane w formularzu oraz Państwa wiadomość. Podstawą prawną jest
+          Państwa zgoda (art. 6 ust. 1 lit. a RODO), a w przypadku przekazania do Telegramu poza UE –
+          Państwa wyraźna zgoda zgodnie z art. 49 ust. 1 lit. a RODO. Zgoda jest dobrowolna; bez niej
+          obsłużymy Państwa zapytanie tak samo, e-mailem.
+        </p>
+        <p>
+          Odbiorcą jest Telegram Messenger Inc. z siedzibą poza Europejskim Obszarem Gospodarczym.
+          Przedstawicielem w UE zgodnie z art. 27 RODO jest European Data Protection Office (EDPO),
+          Avenue Huart Hamoir 71, 1030 Bruksela, Belgia. Według własnych informacji Telegram
+          przechowuje dane użytkowników zarejestrowanych w Europejskim Obszarze Gospodarczym w
+          centrach danych w Holandii i przekazuje dane spółkom z grupy na Brytyjskich Wyspach
+          Dziewiczych oraz w Dubaju (Zjednoczone Emiraty Arabskie). Za własne przetwarzanie Telegram
+          odpowiada samodzielnie (polityka prywatności:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Ryzyka: dla Brytyjskich Wysp Dziewiczych i Zjednoczonych Emiratów Arabskich nie ma decyzji
+          Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony, a między nami a Telegramem
+          nie obowiązują standardowe klauzule umowne ani inne zabezpieczenia zgodnie z art. 46 RODO.
+          Państwa dane mogą tam nie być chronione w równoważnym stopniu, organy władzy mogłyby uzyskać
+          do nich dostęp, a dochodzenie Państwa praw może być tam utrudnione. Wiadomości od bota nie
+          są w Telegramie szyfrowanymi end-to-end czatami tajnymi.
+        </p>
+        <p>
+          Zgodę mogą Państwo w każdej chwili wycofać ze skutkiem na przyszłość, na przykład e-mailem na
+          adres {c.email}. Właścicielka usuwa wiadomość w Telegramie, gdy tylko zapytanie zostanie
+          załatwione lub wycofają Państwo zgodę, najpóźniej po 12 miesiącach.
+        </p>
       </section>
 
       <section>
         <h2 id="drittland">13. Przekazywanie danych do państw trzecich</h2>
-        <p>Niektórzy usługodawcy mają siedzibę w USA lub mogą tam przetwarzać dane. Dla USA Komisja Europejska przyjęła 10 lipca 2023 r. decyzję stwierdzającą odpowiedni stopień ochrony (Ramy ochrony danych UE–USA). Przekazywanie do certyfikowanych przedsiębiorstw opiera się na art. 45 RODO. Dodatkowo lub w przypadku odbiorców niecertyfikowanych uzgodniliśmy standardowe klauzule umowne Komisji Europejskiej (art. 46 ust. 2 lit. c RODO). Mogą Państwo poprosić o kopię. Właściwa podstawa jest wskazana na liście w pkt 12.</p>
+        <p>Niektórzy usługodawcy mają siedzibę w USA lub mogą tam przetwarzać dane. Dla USA Komisja Europejska przyjęła 10 lipca 2023 r. decyzję stwierdzającą odpowiedni stopień ochrony (Ramy ochrony danych UE–USA). Przekazywanie do certyfikowanych przedsiębiorstw opiera się na art. 45 RODO. Dodatkowo lub w przypadku odbiorców niecertyfikowanych uzgodniliśmy standardowe klauzule umowne Komisji Europejskiej (art. 46 ust. 2 lit. c RODO). Mogą Państwo poprosić o kopię. Właściwa podstawa jest wskazana na liście w pkt 12. W naszej ocenie krótkie powiadomienia do Telegramu nie stanowią przekazania Państwa danych osobowych do państwa trzeciego, ponieważ nie zawierają informacji, które Telegram mógłby Państwu przypisać. Pełne przekazanie zapytania przez Telegram opiera się na Państwa wyraźnej zgodzie (art. 49 ust. 1 lit. a RODO; szczegóły i ryzyka w pkt 12).</p>
       </section>
 
       <section>
@@ -193,7 +240,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="sonstiges">19. Bezpieczeństwo, zautomatyzowane decyzje, zmiany</h2>
         <p>Połączenie z naszą stroną jest szyfrowane za pomocą TLS (rozpoznawalne po „https://”). Nie podejmujemy zautomatyzowanych decyzji ani nie stosujemy profilowania w rozumieniu art. 22 RODO. Aktualizujemy niniejszą politykę, gdy zmienia się strona lub przepisy.</p>
         <p>
-          Ostatnia aktualizacja: {c.effectiveDate ?? <Missing field="effectiveDate" label="data wejścia w życie" />}
+          Ostatnia aktualizacja: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="data wejścia w życie" />}
         </p>
       </section>
     </>

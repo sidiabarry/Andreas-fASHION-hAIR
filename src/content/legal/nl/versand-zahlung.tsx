@@ -62,7 +62,7 @@ export default function Page({ company: c }: { company: Company }) {
 
       <section>
         <h2 id="zahlungsarten">3. Betaalwijzen</h2>
-        <p>Na uw bestelling controleren wij persoonlijk de beschikbaarheid en sturen wij u een orderbevestiging met de betaalgegevens. U betaalt pas nadat wij uw bestelling hebben aanvaard.</p>
+        <p>Na uw bestelling controleren wij persoonlijk de beschikbaarheid en sturen wij u een orderbevestiging. U kunt direct na de bestelling betalen of na onze orderbevestiging. Is een stuk niet beschikbaar, dan betalen wij reeds betaalde bedragen onverwijld terug.</p>
         {!anyPayment(c) ? (
           <p>
             <Missing field="payments" label="betaalwijze nog vast te stellen" />
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
           <ul>
             {c.payments.prepayment ? (
               <li>
-                <strong>Vooruitbetaling per overschrijving</strong> – binnen 7 dagen na de
+                <strong>Vooruitbetaling per overschrijving</strong> – te betalen direct na de bestelling, uiterlijk 7 dagen na de
                 orderbevestiging; verzending na ontvangst van de betaling.
                 {c.bank ? (
                   <>
@@ -85,9 +85,10 @@ export default function Page({ company: c }: { company: Company }) {
             ) : null}
             {c.payments.paypal ? (
               <li>
-                <strong>PayPal</strong> – na de orderbevestiging ontvangt u een betaalverzoek via PayPal
-                {c.paypalEmail ? <> van {c.paypalEmail}</> : null}
-                ; te betalen binnen 7 dagen. Verzending na ontvangst van de betaling.
+                <strong>PayPal</strong> – direct na de bestelling via de PayPal-knop op de overzichtspagina van de
+                bestelling, of na de orderbevestiging via een betaalverzoek
+                {c.paypalEmail ? <> (betaling aan {c.paypalEmail})</> : null}
+                ; te betalen uiterlijk 7 dagen na de orderbevestiging. Verzending na ontvangst van de betaling.
               </li>
             ) : null}
             {c.payments.paypalInstallments ? <li><strong>Betalen in termijnen via PayPal</strong> – als PayPal dit aanbiedt; kredietgever is PayPal, na diens kredietcontrole en volgens diens voorwaarden. Wij verlenen zelf geen krediet.</li> : null}

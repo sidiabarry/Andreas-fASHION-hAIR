@@ -77,13 +77,13 @@ export default function Page({ company: c }: { company: Company }) {
           </p>
         ) : (
           <>
-            <p>Można płacić następującymi metodami. Dane do płatności przesyłamy wraz z potwierdzeniem zamówienia.</p>
+            <p>Można płacić następującymi metodami. Dane do płatności znajdą Państwo bezpośrednio po złożeniu zamówienia na stronie podsumowania zamówienia; ponadto przesyłamy je wraz z potwierdzeniem zamówienia.</p>
             <ul>
               {c.payments.prepayment ? (
-                <li><strong>Przedpłata przelewem:</strong> prosimy przelać pełną kwotę w ciągu 7 dni od otrzymania potwierdzenia zamówienia. Wysyłamy po zaksięgowaniu płatności. Jeżeli mimo wezwania płatność nie wpłynie, możemy odstąpić od umowy.</li>
+                <li><strong>Przedpłata przelewem:</strong> pełną kwotę mogą Państwo przelać od razu po złożeniu zamówienia, najpóźniej w ciągu 7 dni od otrzymania potwierdzenia zamówienia. Wysyłamy po zaksięgowaniu płatności. Jeżeli mimo wezwania płatność nie wpłynie, możemy odstąpić od umowy.</li>
               ) : null}
               {c.payments.paypal ? (
-                <li><strong>PayPal:</strong> po potwierdzeniu zamówienia otrzymują Państwo żądanie zapłaty PayPal. Prosimy zapłacić w ciągu 7 dni. Dodatkowo obowiązują warunki PayPal. Wysyłka po otrzymaniu płatności.</li>
+                <li><strong>PayPal:</strong> mogą Państwo zapłacić od razu po złożeniu zamówienia przyciskiem PayPal na stronie podsumowania zamówienia albo po potwierdzeniu zamówienia otrzymają Państwo żądanie zapłaty PayPal. Prosimy zapłacić najpóźniej 7 dni po potwierdzeniu zamówienia. Dodatkowo obowiązują warunki PayPal. Wysyłka po otrzymaniu płatności.</li>
               ) : null}
               {c.payments.paypalInstallments ? <li><strong>Płatność w ratach przez PayPal:</strong> jeżeli PayPal zaoferuje Państwu tę opcję, mogą Państwo zapłacić w ratach po ocenie zdolności kredytowej przez PayPal. Umowę kredytu zawierają Państwo bezpośrednio z PayPal jako kredytodawcą; obowiązują jego warunki i informacje przedumowne. Sami nie udzielamy kredytu. Umowa sprzedaży z nami pozostaje nienaruszona.</li> : null}
               {c.payments.bankTransfer ? (
@@ -134,6 +134,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>Obowiązują ustawowe uprawnienia z tytułu wad (§§ 434 i nast. BGB). Termin dochodzenia roszczeń z tytułu wad wynosi dwa lata od wydania towaru.</li>
           <li>W razie wady prosimy o kontakt: {c.email}, telefon {c.phone}, lub pocztą: {addressLine(c)}.</li>
           <li>Dodatkowej gwarancji handlowej udzielamy tylko wtedy, gdy wyraźnie wskażemy ją przy produkcie.</li>
+          <li>Zdjęcia produktów w sklepie są obrobione przy użyciu AI, przede wszystkim światło i tło; w przypadku extensions forma, objętość i ułożenie są zaaranżowane. Informacja o tym znajduje się każdorazowo przy zdjęciu. Prawdziwe zdjęcia i filmy z pracowni są oznaczone jako takie.</li>
         </ol>
       </section>
 

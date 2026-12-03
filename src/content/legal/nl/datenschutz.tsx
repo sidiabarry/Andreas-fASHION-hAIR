@@ -60,7 +60,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="anfragen">6. Contact, advies en aanvragen</h2>
         <p>Als u contact met ons opneemt via een formulier, e-mail of telefoon – bijvoorbeeld voor advies, maatwerk of een salonaanvraag – verwerken wij de gegevens die u ons geeft (meestal naam, e-mailadres, eventueel telefoonnummer en uw bericht).</p>
         <p>Het doel is de afhandeling van uw vraag. De rechtsgrond is artikel 6, lid 1, onder b, AVG als uw vraag een overeenkomst betreft, anders onder f (ons gerechtvaardigd belang om vragen te beantwoorden). Wij verwijderen aanvragen zodra ze zijn afgehandeld en er geen overeenkomst uit is voortgekomen, uiterlijk 12 maanden na het laatste contact. Komt er een overeenkomst tot stand, dan gelden de termijnen van punt 15.</p>
-        <p>Formuliergegevens slaan wij op in onze database; voor meldingen gebruiken wij een e-mailverzenddienst (zie punt 12).</p>
+        <p>Formuliergegevens slaan wij op in onze database; voor meldingen gebruiken wij een e-mailverzenddienst (zie punt 12). Op uw verzoek sturen wij uw aanvraag daarnaast via Telegram door; anders ontvangt de eigenares daar alleen een korte melding zonder uw gegevens (punt 12, „Melding aan de eigenares via Telegram”).</p>
         {gmail ? (
           <p>Onze mailbox wordt geleverd door {GOOGLE_IRELAND} (Gmail). E-mails die u ons stuurt en onze antwoorden worden daarom opgeslagen op servers van Google; daarbij kunnen gegevens naar de VS worden doorgegeven (zie punt 13).</p>
         ) : null}
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
         {c.social?.whatsapp ? (
           <>
             <p>U kunt ons desgewenst ook via WhatsApp schrijven. Aanbieder is {WHATSAPP_IRELAND}. WhatsApp hoort bij de Meta-groep; gegevens kunnen naar de VS worden doorgegeven. WhatsApp verwerkt onder eigen verantwoordelijkheid uw telefoonnummer, uw profiel, metagegevens van de communicatie (bijvoorbeeld het tijdstip) en – afhankelijk van uw instellingen – uw adresboek. Zie voor details het privacybeleid van WhatsApp.</p>
-            <p>Wij gebruiken de berichten alleen om uw vraag te beantwoorden (artikel 6, lid 1, onder b of f, AVG) en verwijderen chats na afhandeling, uiterlijk na 12 maanden. U kunt ons altijd ook per e-mail of telefoon bereiken. Stuur ons via WhatsApp geen gezondheidsgegevens.</p>
+            <p>Wij gebruiken de berichten alleen om uw vraag te beantwoorden en – als u via WhatsApp bestelt – om uw bestelling af te handelen. Voor een bestelling vragen wij in de chat de nodige gegevens (naam, afleveradres, gewenste stukken en betaalwijze); dan geldt punt 9. De rechtsgrondslag is artikel 6, lid 1, onder b of f, AVG. Chats verwijderen wij na afhandeling, uiterlijk na 12 maanden; voor bestellingen gelden de bewaartermijnen uit punt 15. Als u WhatsApp niet wilt gebruiken, kunt u ons altijd ook per e-mail of telefoon bereiken. Stuur ons via WhatsApp geen gezondheidsgegevens.</p>
           </>
         ) : (
           <p>Wij bieden momenteel geen contact via berichtendiensten aan.</p>
@@ -125,11 +125,57 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Melding aan de eigenares via Telegram</h3>
+        <p>
+          De eigenares behandelt aanvragen ook via de messenger Telegram. Daarvoor gebruiken wij een
+          eigen Telegram-bot die berichten naar haar Telegram-account stuurt. Telegram is geen verwerker
+          voor ons; Telegram biedt geen verwerkersovereenkomst aan.
+        </p>
+        <p>
+          <strong>Zonder uw toestemming</strong> – bij bestellingen, herroepingen en aanvragen waarbij u
+          het vinkje voor Telegram niet zet – ontvangt de eigenares via Telegram alleen een korte
+          melding: het soort inzending, het bestel- of dossiernummer, bij bestellingen de bestelde
+          stukken en het totaalbedrag, bij aanvragen het gekozen onderwerp. Uw naam, adres,
+          e-mailadres en telefoonnummer en uw bericht sturen wij dan niet naar Telegram; Telegram kan
+          de korte melding aan geen enkele persoon koppelen. De rechtsgrondslag is artikel 6, lid 1,
+          onder f, AVG; ons gerechtvaardigd belang ligt in een snelle afhandeling.
+        </p>
+        <p>
+          <strong>Met uw toestemming</strong> – vinkje in het aanvraagformulier – sturen wij uw hele
+          aanvraag naast de e-mail ook via Telegram door aan de eigenares: naam, e-mailadres, eventueel
+          telefoonnummer, onderwerp, uw gegevens in het formulier en uw bericht. De rechtsgrondslag is
+          uw toestemming (artikel 6, lid 1, onder a, AVG) en, voor de doorgifte aan Telegram buiten de
+          EU, uw uitdrukkelijke toestemming volgens artikel 49, lid 1, onder a, AVG. De toestemming is
+          vrijwillig; zonder toestemming behandelen wij uw aanvraag op dezelfde manier, per e-mail.
+        </p>
+        <p>
+          Ontvanger is Telegram Messenger Inc., gevestigd buiten de Europese Economische Ruimte.
+          Vertegenwoordiger in de EU volgens artikel 27 AVG is het European Data Protection Office
+          (EDPO), Avenue Huart Hamoir 71, 1030 Brussel, België. Volgens eigen opgave slaat Telegram de
+          gegevens van gebruikers die zich in de Europese Economische Ruimte hebben geregistreerd op in
+          datacenters in Nederland en geeft het gegevens door aan groepsmaatschappijen op de Britse
+          Maagdeneilanden en in Dubai (Verenigde Arabische Emiraten). Voor zijn eigen verwerking is
+          Telegram zelf verantwoordelijk (privacybeleid:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Risico's: voor de Britse Maagdeneilanden en de Verenigde Arabische Emiraten bestaat geen
+          adequaatheidsbesluit van de Europese Commissie, en tussen ons en Telegram gelden geen
+          modelcontractbepalingen of andere waarborgen volgens artikel 46 AVG. Uw gegevens zijn daar
+          mogelijk niet gelijkwaardig beschermd, autoriteiten zouden er toegang toe kunnen krijgen en
+          uw rechten zijn daar mogelijk moeilijker af te dwingen. Berichten van een bot zijn bij
+          Telegram geen end-to-end versleutelde geheime chats.
+        </p>
+        <p>
+          U kunt uw toestemming te allen tijde met werking voor de toekomst intrekken, bijvoorbeeld per
+          e-mail aan {c.email}. De eigenares verwijdert het Telegram-bericht zodra uw aanvraag is
+          afgehandeld of u uw toestemming intrekt, uiterlijk na 12 maanden.
+        </p>
       </section>
 
       <section>
         <h2 id="drittland">13. Doorgifte naar derde landen</h2>
-        <p>Sommige dienstverleners zijn gevestigd in de VS of kunnen daar gegevens verwerken. Voor de VS heeft de Europese Commissie op 10 juli 2023 een adequaatheidsbesluit vastgesteld (EU-US Data Privacy Framework). Doorgifte aan gecertificeerde bedrijven berust op artikel 45 AVG. Daarnaast, of voor niet-gecertificeerde ontvangers, hebben wij de modelcontractbepalingen van de Europese Commissie overeengekomen (artikel 46, lid 2, onder c, AVG). U kunt een kopie bij ons opvragen. De toepasselijke grondslag staat in de lijst onder punt 12.</p>
+        <p>Sommige dienstverleners zijn gevestigd in de VS of kunnen daar gegevens verwerken. Voor de VS heeft de Europese Commissie op 10 juli 2023 een adequaatheidsbesluit vastgesteld (EU-US Data Privacy Framework). Doorgifte aan gecertificeerde bedrijven berust op artikel 45 AVG. Daarnaast, of voor niet-gecertificeerde ontvangers, hebben wij de modelcontractbepalingen van de Europese Commissie overeengekomen (artikel 46, lid 2, onder c, AVG). U kunt een kopie bij ons opvragen. De toepasselijke grondslag staat in de lijst onder punt 12. Bij de korte meldingen aan Telegram worden naar ons oordeel geen persoonsgegevens van u naar een derde land doorgegeven, omdat ze geen gegevens bevatten die Telegram aan u kan koppelen. Het volledig doorsturen van een aanvraag via Telegram berust op uw uitdrukkelijke toestemming (artikel 49, lid 1, onder a, AVG; details en risico's onder punt 12).</p>
       </section>
 
       <section>
@@ -193,7 +239,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="sonstiges">19. Beveiliging, geautomatiseerde besluiten, wijzigingen</h2>
         <p>De verbinding met onze website is versleuteld met TLS (herkenbaar aan „https://”). Wij nemen geen geautomatiseerde besluiten en doen niet aan profilering in de zin van artikel 22 AVG. Wij passen deze privacyverklaring aan als onze website of de wetgeving verandert.</p>
         <p>
-          Laatst bijgewerkt: {c.effectiveDate ?? <Missing field="effectiveDate" label="datum van inwerkingtreding" />}
+          Laatst bijgewerkt: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="datum van inwerkingtreding" />}
         </p>
       </section>
     </>

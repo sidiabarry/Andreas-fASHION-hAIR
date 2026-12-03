@@ -30,11 +30,11 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
       vatNote,
       shipNote,
       `Levertijd: stukken op voorraad binnen Duitsland ${delivery} werkdagen (vooruitbetaling/PayPal: vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst); buitenland: vermeld vóór het sluiten van de overeenkomst. Maatwerk: zie productpagina.`,
-      "Veel stukken zijn unica. Wij controleren de beschikbaarheid persoonlijk; de overeenkomst komt pas tot stand met onze orderbevestiging per e-mail. U betaalt pas daarna.",
+      "Veel stukken zijn unica. Wij controleren de beschikbaarheid persoonlijk; de overeenkomst komt pas tot stand met onze orderbevestiging per e-mail. U kunt direct na het verzenden of na de orderbevestiging betalen.",
       "Maatwerk is uitgesloten van het herroepingsrecht.",
     ],
     confirmationNotice:
-      "Dank u wel, {name}! Wij hebben uw bestelling {orderNo} ontvangen. Met het verzenden hebt u een bindend koopaanbod gedaan. Wij controleren nu persoonlijk of uw stuk beschikbaar is en laten binnen drie werkdagen per e-mail van ons horen. De koopovereenkomst komt tot stand zodra wij uw bestelling met die orderbevestiging aanvaarden; daarin staan ook de betaalgegevens. Betaal pas daarna. Wij hebben u zojuist een ontvangstbevestiging per e-mail gestuurd.",
+      "Dank u wel, {name}! Wij hebben uw bestelling {orderNo} ontvangen. Met het verzenden hebt u een bindend koopaanbod gedaan. Wij controleren nu persoonlijk of uw stuk beschikbaar is en laten binnen drie werkdagen per e-mail van ons horen. De koopovereenkomst komt tot stand zodra wij uw bestelling met onze orderbevestiging aanvaarden. U kunt hier direct betalen of na de orderbevestiging; is uw stuk tegen de verwachting in niet beschikbaar, dan betalen wij reeds betaalde bedragen onverwijld terug.",
     withdrawalButtonLabel: "Overeenkomst herroepen",
     withdrawalConfirmLabel: "Herroeping bevestigen",
     withdrawalFormIntro:
@@ -53,7 +53,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
           "Totaal: {total}",
           "Bezorgadres: {shippingAddress}",
           "",
-          "Wij controleren persoonlijk of uw stuk beschikbaar is en laten binnen drie werkdagen van ons horen. De koopovereenkomst komt tot stand met onze orderbevestiging, waarin ook de betaalgegevens staan. Betaal pas daarna.",
+          "Wij controleren persoonlijk of uw stuk beschikbaar is en laten binnen drie werkdagen van ons horen. De koopovereenkomst komt tot stand met onze orderbevestiging. U kunt nu al per overschrijving betalen (betaalgegevens en QR-code op de overzichtspagina van uw bestelling) of na onze orderbevestiging. Is uw stuk tegen de verwachting in niet beschikbaar, dan betalen wij reeds betaalde bedragen onverwijld terug.",
           "",
           "Met vriendelijke groet",
           "{brand}",

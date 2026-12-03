@@ -30,11 +30,11 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
       vatNote,
       shipNote,
       `Tempi di consegna: pezzi disponibili in Germania ${delivery} giorni lavorativi (pagamento anticipato/PayPal: dal giorno successivo al ricevimento del pagamento, altrimenti dal giorno successivo alla conclusione del contratto); estero: indicati prima della conclusione del contratto. Pezzi su misura: vedi pagina del prodotto.`,
-      "Molti pezzi sono unici. Verifichiamo personalmente la disponibilità; il contratto è concluso solo con la nostra conferma d'ordine via e-mail. Il pagamento avviene solo dopo.",
+      "Molti pezzi sono unici. Verifichiamo personalmente la disponibilità; il contratto è concluso solo con la nostra conferma d'ordine via e-mail. Può pagare subito dopo l'invio o dopo la conferma d'ordine.",
       "I pezzi realizzati su misura sono esclusi dal diritto di recesso.",
     ],
     confirmationNotice:
-      "Grazie, {name}! Abbiamo ricevuto il Suo ordine {orderNo}. Con l'invio ha presentato un'offerta di acquisto vincolante. Ora verifichiamo personalmente la disponibilità del Suo pezzo e Le risponderemo via e-mail entro tre giorni lavorativi. Il contratto di vendita è concluso non appena accettiamo il Suo ordine con tale conferma, che contiene anche i dati di pagamento. Paghi solo dopo. Le abbiamo appena inviato una conferma di ricezione via e-mail.",
+      "Grazie, {name}! Abbiamo ricevuto il Suo ordine {orderNo}. Con l'invio ha presentato un'offerta di acquisto vincolante. Ora verifichiamo personalmente la disponibilità del Suo pezzo e Le risponderemo via e-mail entro tre giorni lavorativi. Il contratto di vendita è concluso non appena accettiamo il Suo ordine con la nostra conferma d'ordine. Può pagare subito qui oppure dopo la conferma d'ordine; se, contrariamente alle attese, il Suo pezzo non fosse disponibile, Le rimborsiamo senza indugio quanto già pagato.",
     withdrawalButtonLabel: "Recedere dal contratto",
     withdrawalConfirmLabel: "Conferma recesso",
     withdrawalFormIntro:
@@ -53,7 +53,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
           "Totale: {total}",
           "Indirizzo di consegna: {shippingAddress}",
           "",
-          "Verifichiamo personalmente la disponibilità del Suo pezzo e Le risponderemo entro tre giorni lavorativi. Il contratto di vendita è concluso con la nostra conferma d'ordine, che contiene anche i dati di pagamento. Paghi solo dopo.",
+          "Verifichiamo personalmente la disponibilità del Suo pezzo e Le risponderemo entro tre giorni lavorativi. Il contratto di vendita è concluso con la nostra conferma d'ordine. Può pagare già ora con bonifico (dati di pagamento e codice QR nella pagina di riepilogo del Suo ordine) oppure dopo la nostra conferma d'ordine. Se, contrariamente alle attese, il Suo pezzo non fosse disponibile, Le rimborsiamo senza indugio quanto già pagato.",
           "",
           "Cordiali saluti",
           "{brand}",

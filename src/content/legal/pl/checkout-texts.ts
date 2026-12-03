@@ -30,11 +30,11 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
       vatNote,
       shipNote,
       `Czas dostawy: produkty z magazynu na terenie Niemiec ${delivery} dni roboczych (przedpłata/PayPal: od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy); zagranica: podawany przed zawarciem umowy. Produkty na wymiar: zob. strona produktu.`,
-      "Wiele produktów to egzemplarze unikatowe. Osobiście sprawdzamy dostępność; umowa zostaje zawarta dopiero z naszym potwierdzeniem zamówienia przesłanym e-mailem. Płacą Państwo dopiero potem.",
+      "Wiele produktów to egzemplarze unikatowe. Osobiście sprawdzamy dostępność; umowa zostaje zawarta dopiero z naszym potwierdzeniem zamówienia przesłanym e-mailem. Zapłacić mogą Państwo od razu po wysłaniu zamówienia lub po potwierdzeniu zamówienia.",
       "Produkty na wymiar są wyłączone z prawa odstąpienia od umowy.",
     ],
     confirmationNotice:
-      "Dziękujemy, {name}! Otrzymaliśmy Państwa zamówienie {orderNo}. Wysyłając je, złożyli Państwo wiążącą ofertę zakupu. Teraz osobiście sprawdzamy dostępność produktu i odpowiemy e-mailem w ciągu trzech dni roboczych. Umowa sprzedaży zostaje zawarta, gdy przyjmiemy zamówienie tym potwierdzeniem, które zawiera także dane do płatności. Prosimy płacić dopiero potem. Właśnie wysłaliśmy e-mailem potwierdzenie otrzymania.",
+      "Dziękujemy, {name}! Otrzymaliśmy Państwa zamówienie {orderNo}. Wysyłając je, złożyli Państwo wiążącą ofertę zakupu. Teraz osobiście sprawdzamy dostępność produktu i odpowiemy e-mailem w ciągu trzech dni roboczych. Umowa sprzedaży zostaje zawarta, gdy przyjmiemy zamówienie naszym potwierdzeniem zamówienia. Mogą Państwo zapłacić od razu tutaj lub po potwierdzeniu zamówienia; jeżeli wbrew oczekiwaniom produkt okaże się niedostępny, niezwłocznie zwrócimy już zapłacone kwoty.",
     withdrawalButtonLabel: "Odstąp od umowy",
     withdrawalConfirmLabel: "Potwierdź odstąpienie",
     withdrawalFormIntro:
@@ -53,7 +53,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
           "Razem: {total}",
           "Adres dostawy: {shippingAddress}",
           "",
-          "Osobiście sprawdzamy dostępność produktu i odpowiemy w ciągu trzech dni roboczych. Umowa sprzedaży zostaje zawarta z naszym potwierdzeniem zamówienia, które zawiera także dane do płatności. Prosimy płacić dopiero potem.",
+          "Osobiście sprawdzamy dostępność produktu i odpowiemy w ciągu trzech dni roboczych. Umowa sprzedaży zostaje zawarta z naszym potwierdzeniem zamówienia. Mogą Państwo zapłacić przelewem już teraz (dane do płatności i kod QR na stronie podsumowania zamówienia) lub po naszym potwierdzeniu zamówienia. Jeżeli wbrew oczekiwaniom produkt okaże się niedostępny, niezwłocznie zwrócimy już zapłacone kwoty.",
           "",
           "Z serdecznymi pozdrowieniami",
           "{brand}",

@@ -81,6 +81,11 @@ export default function Page({ company: c }: { company: Company }) {
       <section>
         <h2 id="hinweise">5. Informazioni su questo sito</h2>
         <p>Redigiamo i contenuti di questo sito con cura. Le pagine di altri fornitori a cui rimandiamo sono di loro responsabilità. Foto e testi di questo sito sono protetti dal diritto d'autore; chiedeteci prima di utilizzarli.</p>
+        <p>
+          Responsabile dei contenuti ai sensi del § 18, comma 2, MStV (Trattato interstatale tedesco sui media):
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="nome completo della titolare" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );

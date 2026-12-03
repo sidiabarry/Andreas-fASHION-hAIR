@@ -81,6 +81,11 @@ export default function Page({ company: c }: { company: Company }) {
       <section>
         <h2 id="hinweise">5. Over deze website</h2>
         <p>Wij stellen de inhoud van deze website zorgvuldig samen. Gelinkte pagina's van andere aanbieders vallen onder hun verantwoordelijkheid. Foto's en teksten op deze website zijn auteursrechtelijk beschermd; vraag het ons voordat u ze gebruikt.</p>
+        <p>
+          Verantwoordelijk voor de inhoud volgens § 18, lid 2, MStV (Duits interstatelijk mediaverdrag):
+          <br />
+          {c.ownerFullName ?? <Missing field="ownerFullName" label="volledige naam van de eigenaar" />}, {c.street}, {c.zip} {c.city}
+        </p>
       </section>
     </>
   );

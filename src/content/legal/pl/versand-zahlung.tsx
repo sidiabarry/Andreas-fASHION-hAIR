@@ -62,7 +62,7 @@ export default function Page({ company: c }: { company: Company }) {
 
       <section>
         <h2 id="zahlungsarten">3. Metody płatności</h2>
-        <p>Po złożeniu zamówienia osobiście sprawdzamy dostępność i wysyłamy potwierdzenie zamówienia z danymi do płatności. Płacą Państwo dopiero po przyjęciu zamówienia.</p>
+        <p>Po złożeniu zamówienia osobiście sprawdzamy dostępność i wysyłamy potwierdzenie zamówienia. Mogą Państwo zapłacić od razu po złożeniu zamówienia lub po naszym potwierdzeniu zamówienia. Jeżeli produkt jest niedostępny, niezwłocznie zwrócimy już zapłacone kwoty.</p>
         {!anyPayment(c) ? (
           <p>
             <Missing field="payments" label="metoda płatności do ustalenia" />
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
           <ul>
             {c.payments.prepayment ? (
               <li>
-                <strong>Przedpłata przelewem</strong> – w ciągu 7 dni od potwierdzenia zamówienia;
+                <strong>Przedpłata przelewem</strong> – płatna od razu po złożeniu zamówienia, najpóźniej 7 dni po potwierdzeniu zamówienia;
                 wysyłka po otrzymaniu płatności.
                 {c.bank ? (
                   <>
@@ -85,9 +85,10 @@ export default function Page({ company: c }: { company: Company }) {
             ) : null}
             {c.payments.paypal ? (
               <li>
-                <strong>PayPal</strong> – po potwierdzeniu zamówienia otrzymują Państwo żądanie zapłaty przez PayPal
-                {c.paypalEmail ? <> od {c.paypalEmail}</> : null}
-                ; płatne w ciągu 7 dni. Wysyłka po otrzymaniu płatności.
+                <strong>PayPal</strong> – od razu po złożeniu zamówienia przyciskiem PayPal na stronie podsumowania
+                zamówienia lub po potwierdzeniu zamówienia na podstawie żądania zapłaty
+                {c.paypalEmail ? <> (płatność na rzecz {c.paypalEmail})</> : null}
+                ; płatne najpóźniej 7 dni po potwierdzeniu zamówienia. Wysyłka po otrzymaniu płatności.
               </li>
             ) : null}
             {c.payments.paypalInstallments ? <li><strong>Płatność w ratach przez PayPal</strong> – jeżeli PayPal ją zaoferuje; kredytodawcą jest PayPal, po ocenie zdolności kredytowej i na jego warunkach. Sami nie udzielamy kredytu.</li> : null}

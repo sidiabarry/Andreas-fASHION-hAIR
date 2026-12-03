@@ -62,7 +62,7 @@ export default function Page({ company: c }: { company: Company }) {
 
       <section>
         <h2 id="zahlungsarten">3. Ödeme yöntemleri</h2>
-        <p>Siparişinizden sonra stok durumunu kişisel olarak kontrol eder ve size ödeme bilgilerini içeren bir sipariş onayı göndeririz. Ödemeyi ancak siparişinizi kabul ettikten sonra yaparsınız.</p>
+        <p>Siparişinizden sonra stok durumunu kişisel olarak kontrol eder ve size bir sipariş onayı göndeririz. Ödemeyi siparişten hemen sonra veya sipariş onayımızdan sonra yapabilirsiniz. Bir ürün mevcut değilse, ödenmiş tutarları gecikmeksizin iade ederiz.</p>
         {!anyPayment(c) ? (
           <p>
             <Missing field="payments" label="ödeme yöntemi henüz belirlenmedi" />
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
           <ul>
             {c.payments.prepayment ? (
               <li>
-                <strong>Havale ile ön ödeme</strong> – sipariş onayından itibaren 7 gün içinde; ödeme
+                <strong>Havale ile ön ödeme</strong> – siparişten hemen sonra, en geç sipariş onayından 7 gün sonra ödenir; ödeme
                 alındıktan sonra gönderim.
                 {c.bank ? (
                   <>
@@ -85,9 +85,10 @@ export default function Page({ company: c }: { company: Company }) {
             ) : null}
             {c.payments.paypal ? (
               <li>
-                <strong>PayPal</strong> – sipariş onayından sonra PayPal üzerinden bir ödeme talebi alırsınız
-                {c.paypalEmail ? <> (gönderen: {c.paypalEmail})</> : null}
-                ; 7 gün içinde ödenir. Ödeme alındıktan sonra gönderim.
+                <strong>PayPal</strong> – siparişten hemen sonra sipariş özeti sayfasındaki PayPal düğmesiyle veya
+                sipariş onayından sonra ödeme talebiyle
+                {c.paypalEmail ? <> (ödeme alıcısı: {c.paypalEmail})</> : null}
+                ; en geç sipariş onayından 7 gün sonra ödenir. Ödeme alındıktan sonra gönderim.
               </li>
             ) : null}
             {c.payments.paypalInstallments ? <li><strong>PayPal ile taksitli ödeme</strong> – PayPal size sunarsa; kredi veren, kendi kredi değerlendirmesi ve koşullarıyla PayPal'dır. Biz kendimiz kredi vermiyoruz.</li> : null}

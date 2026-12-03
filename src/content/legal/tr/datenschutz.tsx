@@ -60,7 +60,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="anfragen">6. İletişim, danışmanlık ve talepler</h2>
         <p>Bizimle form, e-posta veya telefon yoluyla iletişime geçtiğinizde – örneğin danışmanlık, ölçüye göre üretim veya salon talebi için – bize verdiğiniz bilgileri (genellikle ad, e-posta adresi, gerekirse telefon numarası ve mesajınız) işleriz.</p>
         <p>Amaç talebinizi yanıtlamaktır. Talebiniz bir sözleşmeyle ilgiliyse hukuki dayanak GDPR md. 6/1-b, aksi halde md. 6/1-f'dir (talepleri yanıtlamaya yönelik meşru menfaatimiz). Talepleri, bir sözleşme doğmadıysa sonuçlandıktan sonra, en geç son iletişimden 12 ay sonra sileriz. Sözleşme kurulursa madde 15'teki süreler geçerlidir.</p>
-        <p>Form verilerini veritabanımızda saklar, bildirimler için bir e-posta gönderim hizmeti kullanırız (bkz. madde 12).</p>
+        <p>Form verilerini veritabanımızda saklar, bildirimler için bir e-posta gönderim hizmeti kullanırız (bkz. madde 12). İsterseniz talebinizi ayrıca Telegram üzerinden iletiriz; aksi halde işletme sahibi orada yalnızca bilgileriniz olmadan kısa bir bildirim alır (madde 12, “İşletme sahibine Telegram üzerinden bildirim”).</p>
         {gmail ? (
           <p>E-posta kutumuz {GOOGLE_IRELAND} (Gmail) tarafından sağlanmaktadır. Bize gönderdiğiniz e-postalar ve yanıtlarımız bu nedenle Google sunucularında saklanır; veriler ABD'ye aktarılabilir (bkz. madde 13).</p>
         ) : null}
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
         {c.social?.whatsapp ? (
           <>
             <p>İsterseniz bize WhatsApp üzerinden de yazabilirsiniz. Sağlayıcı: {WHATSAPP_IRELAND}. WhatsApp, Meta grubuna aittir; veriler ABD'ye aktarılabilir. WhatsApp telefon numaranızı, profilinizi, iletişim üst verilerini (örneğin saat) ve – ayarlarınıza bağlı olarak – rehberinizi kendi sorumluluğunda işler. Ayrıntılar için WhatsApp gizlilik politikasına bakın.</p>
-            <p>Mesajları yalnızca talebinizi yanıtlamak için kullanırız (GDPR md. 6/1-b veya f) ve sohbetleri sonuçlandıktan sonra, en geç 12 ay içinde sileriz. Bize her zaman e-posta veya telefonla da ulaşabilirsiniz. Lütfen WhatsApp üzerinden sağlık verisi göndermeyin.</p>
+            <p>Mesajları yalnızca talebinizi yanıtlamak ve – WhatsApp üzerinden sipariş verirseniz – siparişinizi gerçekleştirmek için kullanırız. Sipariş için sohbette gerekli bilgileri (ad, teslimat adresi, istenen ürünler ve ödeme yolu) sorarız; bu durumda madde 9 geçerlidir. Hukuki dayanak GDPR md. 6/1-b veya f'dir. Sohbetleri sonuçlandıktan sonra, en geç 12 ay içinde sileriz; siparişler için madde 15'teki saklama süreleri geçerlidir. WhatsApp kullanmak istemezseniz bize her zaman e-posta veya telefonla da ulaşabilirsiniz. Lütfen WhatsApp üzerinden sağlık verisi göndermeyin.</p>
           </>
         ) : (
           <p>Şu anda mesajlaşma hizmetleri üzerinden iletişim sunmuyoruz.</p>
@@ -125,11 +125,54 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">İşletme sahibine Telegram üzerinden bildirim</h3>
+        <p>
+          İşletme sahibi talepleri Telegram mesajlaşma uygulaması üzerinden de işler. Bunun için onun
+          Telegram hesabına mesaj gönderen kendi Telegram botumuzu kullanırız. Telegram bizim adımıza
+          veri işleyen değildir; Telegram bir veri işleme sözleşmesi sunmamaktadır.
+        </p>
+        <p>
+          <strong>Onayınız olmadan</strong> – siparişlerde, caymalarda ve Telegram kutucuğunu
+          işaretlemediğiniz taleplerde – işletme sahibi Telegram üzerinden yalnızca kısa bir bildirim
+          alır: başvurunun türü, sipariş veya işlem numarası, siparişlerde sipariş edilen ürünler ve
+          toplam tutar, taleplerde seçilen konu. Bu durumda adınızı, adresinizi, e-posta adresinizi,
+          telefon numaranızı ve mesajınızı Telegram'a göndermeyiz; Telegram kısa bildirimi hiçbir
+          kişiyle ilişkilendiremez. Hukuki dayanak GDPR md. 6/1-f'dir; meşru menfaatimiz başvuruların
+          hızlı işlenmesidir.
+        </p>
+        <p>
+          <strong>Onayınızla</strong> – talep formundaki kutucuk – talebinizin tamamını e-postaya ek
+          olarak Telegram üzerinden işletme sahibine iletiriz: ad, e-posta adresi, varsa telefon
+          numarası, konu, formdaki bilgileriniz ve mesajınız. Hukuki dayanak onayınızdır (GDPR md.
+          6/1-a); AB dışındaki Telegram'a aktarım için GDPR md. 49/1-a uyarınca açık onayınızdır. Onay
+          isteğe bağlıdır; onay vermezseniz talebinizi aynı şekilde, e-posta ile işleriz.
+        </p>
+        <p>
+          Alıcı, Avrupa Ekonomik Alanı dışında yerleşik Telegram Messenger Inc.'dir. GDPR md. 27
+          uyarınca AB temsilcisi European Data Protection Office (EDPO), Avenue Huart Hamoir 71, 1030
+          Brüksel, Belçika'dır. Telegram'ın kendi açıklamasına göre, Avrupa Ekonomik Alanı'nda kayıt
+          olan kullanıcıların verileri Hollanda'daki veri merkezlerinde saklanır ve veriler Britanya
+          Virjin Adaları'ndaki ve Dubai'deki (Birleşik Arap Emirlikleri) grup şirketleriyle paylaşılır.
+          Telegram kendi işlemesinden kendisi sorumludur (gizlilik politikası:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Riskler: Britanya Virjin Adaları ve Birleşik Arap Emirlikleri için Avrupa Komisyonu'nun bir
+          yeterlilik kararı yoktur ve bizimle Telegram arasında standart sözleşme hükümleri veya GDPR
+          md. 46 kapsamında başka güvenceler bulunmamaktadır. Verileriniz orada eşdeğer düzeyde
+          korunmayabilir, makamlar verilere erişebilir ve haklarınızı orada kullanmanız daha zor
+          olabilir. Bir botun mesajları Telegram'da uçtan uca şifreli gizli sohbetler değildir.
+        </p>
+        <p>
+          Onayınızı istediğiniz zaman gelecekte geçerli olmak üzere geri alabilirsiniz, örneğin
+          {c.email} adresine e-posta göndererek. İşletme sahibi, talebiniz sonuçlandığında veya
+          onayınızı geri aldığınızda, en geç 12 ay sonra Telegram mesajını siler.
+        </p>
       </section>
 
       <section>
         <h2 id="drittland">13. Üçüncü ülkelere aktarım</h2>
-        <p>Bazı hizmet sağlayıcıların merkezi ABD'dedir veya verileri orada işleyebilir. Avrupa Komisyonu ABD için 10 Temmuz 2023'te bir yeterlilik kararı almıştır (AB-ABD Veri Gizliliği Çerçevesi). Sertifikalı şirketlere aktarımlar GDPR md. 45'e dayanır. Ek olarak veya sertifikasız alıcılar için Avrupa Komisyonu'nun standart sözleşme hükümlerini kararlaştırdık (GDPR md. 46/2-c). Bir kopyasını bizden isteyebilirsiniz. Geçerli dayanak madde 12'deki listede belirtilmiştir.</p>
+        <p>Bazı hizmet sağlayıcıların merkezi ABD'dedir veya verileri orada işleyebilir. Avrupa Komisyonu ABD için 10 Temmuz 2023'te bir yeterlilik kararı almıştır (AB-ABD Veri Gizliliği Çerçevesi). Sertifikalı şirketlere aktarımlar GDPR md. 45'e dayanır. Ek olarak veya sertifikasız alıcılar için Avrupa Komisyonu'nun standart sözleşme hükümlerini kararlaştırdık (GDPR md. 46/2-c). Bir kopyasını bizden isteyebilirsiniz. Geçerli dayanak madde 12'deki listede belirtilmiştir. Değerlendirmemize göre Telegram'a gönderilen kısa bildirimlerde kişisel verileriniz üçüncü bir ülkeye aktarılmaz, çünkü bunlar Telegram'ın sizinle ilişkilendirebileceği bilgiler içermez. Bir talebin tamamının Telegram üzerinden iletilmesi açık onayınıza dayanır (GDPR md. 49/1-a; ayrıntılar ve riskler madde 12'de).</p>
       </section>
 
       <section>
@@ -193,7 +236,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="sonstiges">19. Güvenlik, otomatik kararlar, değişiklikler</h2>
         <p>Web sitemize bağlantı TLS ile şifrelenir („https://” ile anlaşılır). GDPR md. 22 anlamında otomatik karar almayız ve profil oluşturmayız. Bu gizlilik politikasını, sitemiz veya mevzuat değiştiğinde güncelleriz.</p>
         <p>
-          Son güncelleme: {c.effectiveDate ?? <Missing field="effectiveDate" label="yürürlük tarihi" />}
+          Son güncelleme: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="yürürlük tarihi" />}
         </p>
       </section>
     </>

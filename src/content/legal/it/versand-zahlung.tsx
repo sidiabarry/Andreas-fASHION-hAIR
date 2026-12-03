@@ -62,7 +62,7 @@ export default function Page({ company: c }: { company: Company }) {
 
       <section>
         <h2 id="zahlungsarten">3. Metodi di pagamento</h2>
-        <p>Dopo l'ordine verifichiamo personalmente la disponibilità e Le inviamo una conferma d'ordine con i dati di pagamento. Paga solo dopo che abbiamo accettato il Suo ordine.</p>
+        <p>Dopo l'ordine verifichiamo personalmente la disponibilità e Le inviamo una conferma d'ordine. Può pagare subito dopo l'ordine oppure dopo la nostra conferma d'ordine. Se un pezzo non è disponibile, Le rimborsiamo senza indugio quanto già pagato.</p>
         {!anyPayment(c) ? (
           <p>
             <Missing field="payments" label="metodo di pagamento da definire" />
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
           <ul>
             {c.payments.prepayment ? (
               <li>
-                <strong>Pagamento anticipato con bonifico</strong> – entro 7 giorni dalla conferma
+                <strong>Pagamento anticipato con bonifico</strong> – da pagare subito dopo l'ordine, al più tardi 7 giorni dopo la conferma
                 d'ordine; spedizione dopo il ricevimento del pagamento.
                 {c.bank ? (
                   <>
@@ -79,16 +79,16 @@ export default function Page({ company: c }: { company: Company }) {
                     {c.bank.bic ? <>, BIC: {c.bank.bic}</> : null}. Indichi il numero d'ordine come causale.
                   </>
                 ) : (
-                  <>{" "}Riceverà le coordinate bancarie con la conferma dell'ordine.</>
+                  <>{" "}Riceverà le coordinate bancarie con la conferma d'ordine.</>
                 )}
               </li>
             ) : null}
             {c.payments.paypal ? (
               <li>
-                <strong>PayPal</strong> – dopo la conferma d'ordine riceve una richiesta di pagamento
-                tramite PayPal
-                {c.paypalEmail ? <> da {c.paypalEmail}</> : null}
-                ; da pagare entro 7 giorni. Spedizione dopo il ricevimento del pagamento.
+                <strong>PayPal</strong> – subito dopo l'ordine con il pulsante PayPal nella pagina di riepilogo
+                dell'ordine oppure, dopo la conferma d'ordine, tramite richiesta di pagamento
+                {c.paypalEmail ? <> (pagamento a {c.paypalEmail})</> : null}
+                ; da pagare al più tardi 7 giorni dopo la conferma d'ordine. Spedizione dopo il ricevimento del pagamento.
               </li>
             ) : null}
             {c.payments.paypalInstallments ? <li><strong>Pagamento rateale tramite PayPal</strong> – se PayPal Glielo offre; il finanziatore è PayPal, secondo la sua verifica del merito creditizio e le sue condizioni. Noi non concediamo credito.</li> : null}
