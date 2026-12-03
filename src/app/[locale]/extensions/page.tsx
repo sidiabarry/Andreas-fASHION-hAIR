@@ -88,6 +88,13 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const heroShow = (heroPiece ? showcases.find((s) => s.products.some((p) => p.id === heroPiece.id)) : null) ?? showcases.find((s) => s.film) ?? null;
   const heroFilm = heroPiece?.video ?? heroShow?.film ?? null;
   const heroProduct = heroPiece ?? (heroShow ? (heroShow.products.find((p) => p.video) ?? heroShow.products[0] ?? null) : null);
+  // Grundpreis am Preis im Film-Bogen (PAngV), gleiche Form wie bei den Packungszeilen
+  const heroUnit = heroProduct ? unitInfo(heroProduct) : null;
+  const heroBase = heroUnit
+    ? [heroUnit.kind === "set" ? t("product.setSize", { grams: heroUnit.grams, pieces: heroUnit.parts }) : t("product.packSize", { grams: heroUnit.grams }), heroUnit.baseCents ? t("product.unitPrice", { amount: formatPrice(heroUnit.baseCents, locale) }) : null]
+        .filter(Boolean)
+        .join("\u00a0· ")
+    : null;
 
   const finderMethods: FinderMethod[] = showcases.map((s) => ({
     best: m(s.id, "best"),
@@ -178,16 +185,19 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 ) : null}
               </a>
             </div>
-            <ul className="xe-proof">
-              {(t.raw("ext.hero.proof") as string[]).map((item, i) => (
-                <li key={item}>
-                  <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" viewBox="0 0 24 24" width="20">
-                    {PROOF_ICONS[i % PROOF_ICONS.length]}
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="xe-hero__ask">
+              {t("ext.hero.askLead")}{" "}
+              {whatsapp ? (
+                <a className="af-link" href={whatsapp} rel="noopener noreferrer" target="_blank">
+                  {t("ext.hero.askWhatsapp")}
+                  <span className="af-sr"> {t("common.newTab")}</span>
+                </a>
+              ) : (
+                <Link className="af-link" href={{ pathname: "/anfrage", query: { thema: "extensions" } }}>
+                  {t("ext.hero.askInquiry")}
+                </Link>
+              )}
+            </p>
           </div>
           <div className="xe-hero__stage">
             {heroFilm ? (
@@ -206,9 +216,20 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                     <Arrow />
                   </Link>
                 ) : null}
+                {heroShow && heroProduct && heroBase ? <small className="xe-hero__unit">{heroBase}</small> : null}
               </p>
             ) : null}
           </div>
+          <ul className="xe-proof" data-gf-quiet>
+            {(t.raw("ext.hero.proof") as string[]).map((item, i) => (
+              <li key={item}>
+                <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" viewBox="0 0 24 24" width="20">
+                  {PROOF_ICONS[i % PROOF_ICONS.length]}
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

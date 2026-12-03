@@ -1259,7 +1259,10 @@
       ],
       "filmLabel": "Vídeo del atelier: cortina extrafina, rizado natural",
       "tileLabel": "Ver {name}",
-      "filmKicker": "Película del taller"
+      "filmKicker": "Película del taller",
+      "askLead": "¿Prefiere preguntar primero?",
+      "askWhatsapp": "Escribir por WhatsApp",
+      "askInquiry": "Enviar una consulta"
     },
     "nav": {
       "label": "Técnicas",

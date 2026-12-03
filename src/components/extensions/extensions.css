@@ -17,8 +17,18 @@
 .xe-hero__grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(36px, 5vw, 92px); align-items: center; }
 .xe-hero__copy .af-lead { max-width: 52ch; }
 .xe-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 32px; }
-.xe-hero__from { margin-left: 10px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--af-muted); }
-.xe-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 26px; margin: 40px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--af-line); }
+/* „ab“-Preis mit Grundpreis: Pflichtangabe, deshalb gut lesbar in der Textschrift (keine Mono-Versalien) */
+.xe-hero__from { margin-left: 10px; font-family: var(--af-sans); font-size: 0.875rem; line-height: 1.45; letter-spacing: 0; text-transform: none; color: var(--af-muted); font-variant-numeric: tabular-nums; }
+/* Ruhiger Nebenweg: früh fragen statt erst nach den sieben Kapiteln */
+.xe-hero__ask { margin: 14px 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--af-muted); }
+.xe-hero__ask a { display: inline-flex; align-items: center; min-height: 44px; }
+.xe-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 26px; margin: 32px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--af-line); }
+/* Raster: Text und Belege links untereinander, Film rechts über beide; die leeren 1fr-Zeilen halten den Text mittig zum Film.
+   Bis 980 px eine Spalte: Text, Film, Belege (erster Bildschirm am Handy: Versprechen, Preis, Frageweg, dann Bild). */
+.xe-hero__grid { grid-template-areas: ". stage" "copy stage" "proof stage" ". stage"; grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+.xe-hero__copy { grid-area: copy; }
+.xe-hero__stage { grid-area: stage; }
+.xe-proof { grid-area: proof; align-self: start; }
 .xe-proof li { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; line-height: 1.35; }
 .xe-proof svg { flex: none; color: var(--af-gold); }
 
@@ -28,7 +38,8 @@
 .xe-hero__film figcaption { position: absolute; left: 14px; right: 14px; top: 14px; z-index: 2; padding: 9px 14px; border-radius: 999px; background: color-mix(in srgb, var(--af-bg) 78%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-family: var(--af-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--af-ink); text-align: center; }
 
 @media (max-width: 980px) {
-  .xe-hero__grid { grid-template-columns: 1fr; }
+  .xe-hero__grid { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "proof"; grid-template-rows: auto; row-gap: clamp(28px, 5vw, 48px); }
+  .xe-proof { margin-top: 0; }
   .xe-hero__stage { max-width: 560px; width: 100%; margin-inline: auto; }
 }
 @media (max-width: 640px) {
@@ -42,11 +53,13 @@
 .xe-hero__film { position: relative; inset: auto; width: min(100%, 420px); aspect-ratio: 5 / 7; margin: 0; overflow: hidden; border-radius: 50% 50% 10px 10px / 35.7% 35.7% 10px 10px; background: var(--af-surface); box-shadow: 0 40px 70px -44px rgba(74, 52, 28, 0.55); }
 .xe-hero__film::after { content: ""; position: absolute; inset: 12px; z-index: 2; border: 1px solid rgba(255, 250, 240, 0.72); border-radius: 50% 50% 4px 4px / 35% 35% 4px 4px; pointer-events: none; }
 .xe-hero__cap { display: grid; justify-items: center; gap: 4px; margin: 0; text-align: center; }
-.xe-hero__cap > span { font-family: var(--af-mono); font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--af-muted); }
+.xe-hero__cap > span { font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--af-muted); }
 .xe-hero__piece { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--af-ink); border-bottom: 1px solid color-mix(in srgb, var(--af-gold) 45%, transparent); transition: gap 0.4s var(--af-ease), border-color 0.4s var(--af-ease); }
 .xe-hero__piece:hover { gap: 16px; border-color: var(--af-gold); }
 .xe-hero__piece em { font-family: var(--af-display); font-size: 1.3rem; font-style: italic; }
-.xe-hero__piece i { font-family: var(--af-mono); font-size: 0.8rem; font-style: normal; color: var(--af-gold); }
+.xe-hero__piece i { font-family: var(--af-sans); font-size: 1rem; font-weight: 600; font-style: normal; color: var(--af-gold); font-variant-numeric: tabular-nums; }
+/* Grundpreis direkt am Preis des Stücks aus dem Film (PAngV) */
+.xe-hero__cap .xe-hero__unit { font-family: var(--af-sans); font-size: 0.875rem; line-height: 1.45; letter-spacing: 0; text-transform: none; color: var(--af-muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .xe-hero__film { width: min(84%, 340px); }
   .xe-hero__piece em { font-size: 1.08rem; white-space: nowrap; }

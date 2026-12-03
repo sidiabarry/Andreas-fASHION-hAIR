@@ -1259,7 +1259,10 @@
       ],
       "filmLabel": "Film aus dem Atelier: extra dünnes Tressenband, naturlockig",
       "tileLabel": "{name} ansehen",
-      "filmKicker": "Film aus dem Atelier"
+      "filmKicker": "Film aus dem Atelier",
+      "askLead": "Lieber erst fragen?",
+      "askWhatsapp": "Per WhatsApp schreiben",
+      "askInquiry": "Anfrage senden"
     },
     "nav": {
       "label": "Techniken",

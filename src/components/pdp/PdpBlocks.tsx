@@ -2,18 +2,15 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
+import { colorFromSpecs } from "@/components/pdp/listText";
 import { deliveryParams } from "@/config/shipping";
 import type { Product, ProductText } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 
-/** Farbe in der Sprache der Seite: aus der Spezifikation („Farbe: …“, „Colour: …“), sonst der deutsche Farbname. */
+/** Farbe in der Sprache der Seite: aus der Spezifikation („Farbe: …“, „Cor: …“), sonst der deutsche Farbname. */
 export function localizedColor(product: Product, text: ProductText): string {
-  for (const spec of text.specs) {
-    const match = /^(?:Farbe|Colour|Color|Couleur)\s*:\s*(.+)$/i.exec(spec);
-    if (match) return match[1];
-  }
-  return product.color;
+  return colorFromSpecs(text.specs) ?? product.color;
 }
 
 /**

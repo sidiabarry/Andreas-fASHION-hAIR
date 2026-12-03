@@ -1259,7 +1259,10 @@
       ],
       "filmLabel": "Vídeo do ateliê: tela extrafina, cacheado natural",
       "tileLabel": "Ver {name}",
-      "filmKicker": "Vídeo do ateliê"
+      "filmKicker": "Vídeo do ateliê",
+      "askLead": "Prefere perguntar antes?",
+      "askWhatsapp": "Escrever pelo WhatsApp",
+      "askInquiry": "Enviar solicitação"
     },
     "nav": {
       "label": "Técnicas",

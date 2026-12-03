@@ -1259,7 +1259,10 @@
       ],
       "filmLabel": "Film from the atelier: extra-thin weft band, naturally curly",
       "tileLabel": "View {name}",
-      "filmKicker": "Film from the atelier"
+      "filmKicker": "Film from the atelier",
+      "askLead": "Rather ask first?",
+      "askWhatsapp": "Message us on WhatsApp",
+      "askInquiry": "Send an enquiry"
     },
     "nav": {
       "label": "Techniques",

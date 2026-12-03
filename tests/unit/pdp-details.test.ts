@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { roman, splitBenefit, starParts, withoutContained } from "@/components/pdp/listText";
-import { getProduct, productCopy, productText } from "@/data/catalog";
+import { colorFromSpecs, roman, splitBenefit, starParts, withoutContained } from "@/components/pdp/listText";
+import { getProduct, productCopy, products, productText } from "@/data/catalog";
 
 test("Merkblatt: Eintrag entfällt, wenn er ganz in einem anderen steht", () => {
   assert.deepEqual(withoutContained(["100 % Echthaar aus Vietnam, besonders fein", "Echthaar", "Haarlänge 55 cm"]), ["100 % Echthaar aus Vietnam, besonders fein", "Haarlänge 55 cm"]);
@@ -36,4 +36,23 @@ test("Vorteile: Merkmal → Nutzen", () => {
 test("Ziffern und Titel mit Goldwort", () => {
   assert.deepEqual([1, 2, 3, 4, 5, 9].map(roman), ["I", "II", "III", "IV", "V", "IX"]);
   assert.deepEqual(starParts("Das Stück *im Detail.*"), ["Das Stück ", "im Detail.", ""]);
+});
+
+test("Farbe: Spezifikationszeile wird in allen Sprachen erkannt (de, en, es, pt)", () => {
+  assert.equal(colorFromSpecs(["Länge: 55 cm", "Farbe: Dunkelbraun"]), "Dunkelbraun");
+  assert.equal(colorFromSpecs(["Colour: Dark brown"]), "Dark brown");
+  assert.equal(colorFromSpecs(["Color: Castaño oscuro"]), "Castaño oscuro");
+  assert.equal(colorFromSpecs(["Cor: Castanho-escuro"]), "Castanho-escuro");
+  // „Cor“ nur als ganze Beschriftung, nicht als Wortanfang („Corte: …“)
+  assert.equal(colorFromSpecs(["Corte: reto"]), null);
+  assert.equal(colorFromSpecs([]), null);
+});
+
+test("Farbe: jedes Produkt mit deutscher Farbzeile hat sie auch in en, es und pt (kein deutscher Rückfall)", () => {
+  for (const product of products) {
+    if (!colorFromSpecs(productText(product, "de").specs)) continue;
+    for (const locale of ["en", "es", "pt"] as const) {
+      assert.ok(colorFromSpecs(productText(product, locale).specs), `${product.id} ${locale}: keine Farbzeile erkannt`);
+    }
+  }
 });
