@@ -458,7 +458,8 @@
     "smallBusiness": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
     "inclVat": "inkl. gesetzlicher MwSt.",
     "unknownVat": "Endpreis",
-    "plusShipping": "zzgl. <link>Versandkosten</link>"
+    "plusShipping": "zzgl. <link>Versandkosten</link>",
+    "plusShippingStart": "zzgl. <link>Versandkosten</link>"
   },
   "collection": {
     "title": "Die Kollektion",

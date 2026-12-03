@@ -458,7 +458,8 @@
     "smallBusiness": "Conforme o § 19 da Lei alemã do IVA (UStG), não é cobrado IVA.",
     "inclVat": "IVA legal incluído",
     "unknownVat": "Preço final",
-    "plusShipping": "mais <link>custos de envio</link>"
+    "plusShipping": "mais <link>custos de envio</link>",
+    "plusShippingStart": "Mais <link>custos de envio</link>"
   },
   "collection": {
     "title": "A coleção",

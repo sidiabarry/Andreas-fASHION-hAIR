@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
 
@@ -19,11 +20,14 @@ export function HeroSpotlight({
   prevLabel,
   nextLabel,
   note,
+  priceNote,
 }: {
   pieces: SpotlightPiece[];
   title: string;
   /** Hinweis zu KI-bearbeiteten Produktbildern (KI-Verordnung Art. 50: beim ersten Zeigen, gut lesbar) */
   note?: string;
+  /** Pflichtangaben am Preis (§ 19 UStG, Versandkosten), serverseitig gerendert */
+  priceNote?: ReactNode;
   /** z. B. „Stück {index} von {total} zeigen“ */
   showTemplate: string;
   prevLabel: string;
@@ -82,7 +86,12 @@ export function HeroSpotlight({
           </button>
         ))}
       </div>
-      {note ? <p className="af-hx__spotnote">{note}</p> : null}
+      {note || priceNote ? (
+        <div className="af-hx__spotnote">
+          {priceNote}
+          {note ? <p>{note}</p> : null}
+        </div>
+      ) : null}
     </div>
   );
 }

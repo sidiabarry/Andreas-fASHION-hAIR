@@ -458,7 +458,8 @@
     "smallBusiness": "No VAT is charged in accordance with § 19 of the German VAT Act (small business).",
     "inclVat": "incl. statutory VAT",
     "unknownVat": "Final price",
-    "plusShipping": "plus <link>shipping</link>"
+    "plusShipping": "plus <link>shipping</link>",
+    "plusShippingStart": "Plus <link>shipping</link>"
   },
   "collection": {
     "title": "The collection",

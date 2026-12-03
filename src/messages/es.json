@@ -458,7 +458,8 @@
     "smallBusiness": "No se aplica IVA conforme al § 19 de la ley alemana del IVA (pequeña empresa).",
     "inclVat": "IVA legal incluido",
     "unknownVat": "Precio final",
-    "plusShipping": "más <link>gastos de envío</link>"
+    "plusShipping": "más <link>gastos de envío</link>",
+    "plusShippingStart": "Más <link>gastos de envío</link>"
   },
   "collection": {
     "title": "La colección",

@@ -244,9 +244,9 @@ body.af-body {
 .af-card__media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--af-surface); }
 .af-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--af-ease); }
 .af-card:hover .af-card__media img { transform: scale(1.045); }
-.af-card__flag { position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--af-bg) 78%, transparent); backdrop-filter: blur(8px); color: var(--af-gold); }
+.af-card__flag { position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; background: color-mix(in srgb, var(--af-bg) 78%, transparent); backdrop-filter: blur(8px); color: var(--af-gold); }
 .af-card__flag[data-sold="true"] { color: var(--af-muted); }
-.af-card__ai { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; background: color-mix(in srgb, var(--af-bg) 78%, transparent); backdrop-filter: blur(8px); color: var(--af-ink); }
+.af-card__ai { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; background: color-mix(in srgb, var(--af-bg) 78%, transparent); backdrop-filter: blur(8px); color: var(--af-ink); }
 .af-card[data-sold="true"] .af-card__media img { filter: grayscale(0.85) brightness(0.7); }
 .af-card__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .af-card__name { font-weight: 550; letter-spacing: -0.015em; }
@@ -523,7 +523,7 @@ ol.af-steps { list-style: none; padding: 0; }
 .af-compare__img { object-fit: cover; }
 .af-compare__top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .af-compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--af-gold); pointer-events: none; }
-.af-compare__tag { position: absolute; top: 12px; padding: 6px 10px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; background: color-mix(in srgb, var(--af-bg) 78%, transparent); }
+.af-compare__tag { position: absolute; top: 12px; padding: 6px 10px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; background: color-mix(in srgb, var(--af-bg) 78%, transparent); }
 .af-compare__tag--l { left: 12px; }
 .af-compare__tag--r { right: 12px; }
 .af-compare__range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
@@ -960,7 +960,7 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round { background: var(--af-
 /* Gerade im Atelier: echte Stücke */
 .af-hx__spot { grid-area: spot; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--af-raise); border: 1px solid var(--af-line); box-shadow: var(--af-shadow); }
 .af-hx__spothead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 0 6px; }
-.af-hx__spothead .af-mono { display: inline-flex; align-items: center; gap: 8px; font-size: 0.66rem; color: var(--af-ink); }
+.af-hx__spothead .af-mono { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--af-ink); }
 .af-hx__arrows { display: flex; gap: 6px; }
 .af-hx__arrows button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--af-field-line); background: var(--af-raise); color: var(--af-ink); transition: background 0.3s var(--af-ease), color 0.3s var(--af-ease); }
 .af-hx__arrows button:hover { background: var(--af-ink); color: var(--af-bg); border-color: var(--af-ink); }
@@ -973,7 +973,7 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round { background: var(--af-
 .af-hx__piecebody { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 0 4px 0 6px; }
 .af-hx__piecename { font-weight: 600; letter-spacing: -0.015em; font-size: 0.98rem; line-height: 1.25; }
 .af-hx__piecesub { grid-column: 1; font-size: 0.84rem; color: var(--af-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.af-hx__pieceprice { grid-column: 2; grid-row: 1 / span 2; padding: 7px 11px; border-radius: 999px; background: var(--af-cream); font-family: var(--af-mono); font-size: 0.86rem; font-weight: 600; color: var(--af-gold); white-space: nowrap; }
+.af-hx__pieceprice { grid-column: 2; grid-row: 1 / span 2; padding: 7px 11px; border-radius: 999px; background: var(--af-cream); font-family: var(--af-sans); font-size: 0.95rem; font-weight: 600; color: var(--af-gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .af-hx__dots { display: flex; justify-content: center; }
 .af-hx__dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; }
 .af-hx__dots span { display: block; width: 6px; height: 6px; border-radius: 999px; background: var(--af-field-line); opacity: 0.5; transition: width 0.4s var(--af-ease), background 0.4s var(--af-ease), opacity 0.4s var(--af-ease); }
@@ -992,7 +992,7 @@ html[data-motion="paused"] .af-hx__dot { animation: none; }
 
 /* Tablet */
 @media (max-width: 1099px) {
-  .af-hx__grid { height: auto; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-rows: auto 380px 300px; grid-template-areas: "copy copy" "film spot" "film ext"; }
+  .af-hx__grid { height: auto; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-rows: auto 420px 300px; grid-template-areas: "copy copy" "film spot" "film ext"; }
   .af-hx__copy { gap: 32px; }
   .af-hx__title { font-size: clamp(3rem, 9vw, 5.6rem); }
 }
@@ -1000,7 +1000,7 @@ html[data-motion="paused"] .af-hx__dot { animation: none; }
 /* Telefon */
 @media (max-width: 759px) {
   .af-hx { --hx-gap: 10px; --hx-side: 12px; }
-  .af-hx__live { font-size: 0.62rem; letter-spacing: 0.08em; gap: 4px 7px; }
+  .af-hx__live { font-size: 0.7rem; letter-spacing: 0.08em; gap: 4px 7px; }
   .af-hx__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "copy" "film" "spot" "ext"; }
   .af-hx__grid > * { border-radius: 22px; }
   .af-hx__copy { gap: 24px; padding: 22px 18px 20px; }
@@ -1014,12 +1014,38 @@ html[data-motion="paused"] .af-hx__dot { animation: none; }
   .af-hx__stage { flex: none; height: calc((100vw - 44px) * 0.75 + 76px); }
   .af-hx__ext { aspect-ratio: 16 / 10; }
   .af-hx__spothead { padding: 4px 2px 0 4px; }
-  .af-hx__spothead .af-mono { font-size: 0.6rem; letter-spacing: 0.1em; }
+  .af-hx__spothead .af-mono { font-size: 0.7rem; letter-spacing: 0.1em; }
   .af-hx__arrows { display: none; }
   .af-hx__piecebody { padding: 2px 6px 4px; }
   .af-hx__pieceimg { flex: none; aspect-ratio: 4 / 3; border-radius: 14px; }
   .af-hx__extbody { padding: 18px 76px 18px 18px; }
   }
+
+/* Erster Bildschirm am Handy (besucher.md Regel 1 und 2): Versprechen mit Hauptknopf und ruhigem Frageweg, gleich darunter ein
+   echtes Stück mit Foto, Preis und Grundpreis; Bedarfe, Film und Maßanfertigung folgen. Desktop und Tablet unverändert:
+   dort ist .af-hx__intro display: contents und die Karte .af-hx__copy trägt alles. */
+.af-hx__intro { display: contents; }
+.af-hx__actions .af-hx__ask { display: none; }
+@media (max-width: 759px) {
+  .af-hx__grid { grid-template-areas: "copy" "spot" "needs" "film" "ext"; }
+  .af-hx__copy { display: contents; }
+  .af-hx__intro { grid-area: copy; position: relative; min-width: 0; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 20px; padding: 20px 18px 18px; border-radius: 22px; border: 1px solid var(--af-line); box-shadow: var(--af-shadow); background: radial-gradient(110% 80% at 100% 0%, rgba(244, 207, 114, 0.5), transparent 55%), radial-gradient(90% 70% at 0% 100%, var(--af-blush), transparent 62%), linear-gradient(165deg, #fffdf9 0%, var(--af-cream) 100%); }
+  .af-hx__needs { grid-area: needs; min-width: 0; padding: 18px 6px 8px; }
+  .af-hx__actions .af-hx__ask { display: inline-flex; }
+  .af-hx__actions [data-has-ask] { display: none; }
+  /* Stück als ruhige Zeile: ganzes Foto 3:4 links, Name, Farbe, Preis und Grundpreis rechts (alles im ersten Bildschirm) */
+  .af-hx__stage { height: calc((100vw - 44px) * 0.44 * 4 / 3); }
+  .af-hx__piece { flex-direction: row; align-items: center; gap: 14px; }
+  .af-hx__pieceimg { flex: 0 0 44%; align-self: stretch; aspect-ratio: auto; }
+  .af-hx__piecebody { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 4px; padding: 0 4px 0 0; }
+  .af-hx__piecename { font-size: 1.02rem; }
+  .af-hx__piecesub { white-space: normal; }
+  .af-hx__pieceprice { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+}
+/* Pflichtangaben und KI-Hinweis unter dem Stück: ruhig, gut lesbar */
+.af-hx__spotnote { display: grid; gap: 2px; }
+.af-hx__spotnote p { margin: 0; }
+.af-hx__spotnote small { font-size: inherit; }
 
 /* Knöpfe im Versprechen */
 .af-hx__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 4px; }
@@ -1038,10 +1064,10 @@ html[data-motion="paused"] .af-hx__dot { animation: none; }
 @keyframes af-hx-cap { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
 .af-hx__pause { bottom: auto; }
 /* Extensions im Wechsel: Grundpreis direkt unter dem Preis (PAngV) */
-.af-hx__pieceunit { grid-column: 1 / -1; font-size: 0.76rem; color: var(--af-muted); }
-.af-hx__piece .af-card__flag { position: absolute; left: 10px; top: 10px; padding: 6px 10px; font-family: var(--af-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.af-hx__pieceunit { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--af-muted); }
+.af-hx__piece .af-card__flag { position: absolute; left: 10px; top: 10px; padding: 6px 10px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; }
 /* Maßanfertigung: Bildkachel mit Hinweis „Symbolbild“ */
-.af-hx__symbol { position: absolute; right: 14px; top: 12px; z-index: 2; font-family: var(--af-mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(251, 247, 241, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+.af-hx__symbol { position: absolute; right: 14px; top: 12px; z-index: 2; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(251, 247, 241, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
 .af-hx__exttitle em { font-style: italic; color: #f4cf72; }
 .af-hx__title em { font-style: italic; }
 @media (max-width: 759px) {
@@ -1117,7 +1143,7 @@ html[data-motion="paused"] .af-hx__dot { animation: none; }
 .af-pay__amount { font-family: var(--af-mono); font-size: 1.25rem; font-weight: 600; color: var(--af-ink); letter-spacing: 0.02em; }
 .af-pay__fields { display: grid; gap: 10px; margin: 0; }
 .af-pay__field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 12px 12px 16px; border-radius: 14px; background: var(--af-raise); border: 1px solid var(--af-line); }
-.af-pay__field dt { font-family: var(--af-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--af-muted); }
+.af-pay__field dt { font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--af-muted); }
 .af-pay__field dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .af-pay__value { font-size: 1.02rem; font-weight: 550; letter-spacing: 0.01em; word-break: break-word; user-select: all; }
 .af-pay__copy { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--af-field-line); background: var(--af-raise); color: var(--af-ink); font-size: 0.84rem; font-weight: 550; transition: background 0.3s var(--af-ease), border-color 0.3s var(--af-ease), color 0.3s var(--af-ease), transform 0.3s var(--af-ease); }
@@ -1214,7 +1240,7 @@ html[data-motion="paused"] .af-hx__dot { animation: none; }
 .af-cat[data-light="office"] .af-card__media img { filter: url(#af-light-office); }
 .af-card__media img { transition: filter 0.5s var(--af-ease), transform 1.1s var(--af-ease); }
 .af-gridcell { min-width: 0; }
-.af-card__match { position: absolute; right: 10px; bottom: 10px; padding: 5px 9px; font-family: var(--af-mono); font-size: 0.62rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #2f6b3a; font-weight: 600; z-index: 2; }
+.af-card__match { position: absolute; right: 10px; bottom: 10px; padding: 5px 9px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #2f6b3a; font-weight: 600; z-index: 2; }
 .af-filebtn { position: relative; justify-content: center; cursor: pointer; }
 .af-filebtn:focus-within { outline: 2px solid var(--af-ink); outline-offset: 3px; }
 .af-demos { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1362,13 +1388,14 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round {
 .af-faq--compact details > .af-trust > h2 { display: none; }
 .af-faq--compact details > .af-copy__list { margin: 4px 0 14px; }
 
-/* KI-Hinweis: fast durchsichtig, ausführlich in den AGB */
-.af-imgnote, .xc__fine p { opacity: 0.4; font-size: 0.72rem !important; }
+/* KI-Hinweis und Preis-Pflichtangaben: ruhig, aber voll lesbar (KI-VO Art. 50, § 4 PAngV „gut lesbar“; besucher.md Regel 5).
+   Keine verminderte Deckkraft, nie unter 13 px. Feinwerte für .af-body stehen in shop.css. */
+.af-imgnote, .xc__fine p { font-size: 0.8125rem; color: var(--af-muted); }
 
-/* Grundpreis (§ 4 PAngV, Pflicht neben dem Preis): klein und ruhig */
-.af-base { font-size: 0.82em; opacity: 0.6; white-space: nowrap; }
-.af-hx__pieceunit, .af-card__sub:last-child { font-size: 0.78rem; }
-.af-pdp__price .af-pricenote, .af-pricenote { font-size: 0.74rem; opacity: 0.7; }
+/* Grundpreis (§ 4 PAngV, Pflicht neben dem Preis): ruhig, nicht blass */
+.af-base { font-size: 1em; color: var(--af-muted); white-space: nowrap; }
+.af-hx__pieceunit, .af-card__sub:last-child { font-size: 0.8125rem; }
+.af-pdp__price .af-pricenote, .af-pricenote { font-size: 0.8125rem; }
 
 /* Hero-Extensions: ganzes Stück sichtbar (Hochformat-Fotos nicht beschneiden) */
 .af-hx__pieceimg { background: #e8dfd7; }
