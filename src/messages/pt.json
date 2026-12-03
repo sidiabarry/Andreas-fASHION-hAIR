@@ -263,11 +263,11 @@
         },
         {
           "q": "Em quanto tempo chega?",
-          "a": "Peças em estoque: em {stock} dias úteis após a confirmação pessoal, com envio por {carrier}. Uma peça sob medida leva {custom} dias úteis, porque ela é criada especialmente para você."
+          "a": "Dentro da Alemanha, peças em estoque chegam em {stock} dias úteis, com envio por {carrier}. No pagamento antecipado e no PayPal, o prazo começa no dia seguinte ao recebimento do pagamento. Uma peça sob medida leva {custom} dias úteis a partir do dia seguinte ao recebimento de todas as informações e do seu pagamento, porque ela é criada especialmente para você."
         },
         {
           "q": "Quando eu pago?",
-          "a": "Quando você preferir: logo após o pedido, por QR Code no app do seu banco, ou após a confirmação pessoal. Nada é debitado automaticamente."
+          "a": "Logo após o pedido, por QR Code no app do seu banco, ou após a nossa confirmação de aceitação por e-mail, no máximo 7 dias depois dela. O contrato de compra é celebrado com a confirmação de aceitação. Nada é debitado automaticamente."
         },
         {
           "q": "E se não der certo?",
@@ -275,7 +275,7 @@
         },
         {
           "q": "Vocês enviam para o exterior?",
-          "a": "Sim, por {carrier}: para a UE por {euShip}. Para outros países, você recebe o valor do frete antes da confirmação."
+          "a": "Sim, por {carrier}: para a UE por {euShip}. Para outros países, informamos o valor do frete mediante solicitação, antes de você fazer o pedido."
         }
       ],
       "returnsLink": "Direito de arrependimento em detalhes",
@@ -290,7 +290,7 @@
         },
         {
           "title": "Confirmação pessoal",
-          "text": "Ela confere o seu pedido mais uma vez e entra em contato com você. Você pode pagar na hora, por QR Code, ou após a confirmação dela."
+          "text": "Ela confere o seu pedido mais uma vez e entra em contato com você. Você pode pagar na hora, por QR Code, ou após a confirmação de aceitação dela."
         },
         {
           "title": "Chegada",
@@ -518,7 +518,7 @@
     "removed": "Item removido: {name}.",
     "subtotal": "Subtotal",
     "shipping": "Envio",
-    "shippingFrom": "Envio para a Alemanha: 6,00 €, grátis a partir de 150,00 € em compras. UE: 15,00 €. Demais países: informamos os custos antes da confirmação (pode haver taxas alfandegárias e impostos de importação).",
+    "shippingFrom": "Envio para a Alemanha: 6,00 €, grátis a partir de 150,00 € em compras. UE: 15,00 €. Demais países: informamos os custos mediante solicitação, antes do seu pedido (pode haver taxas alfandegárias e impostos de importação).",
     "toCheckout": "Finalizar compra",
     "storageNote": "Sua sacola fica salva apenas neste dispositivo (no navegador), e não conosco.",
     "inquiryTitle": "No momento, pedidos apenas por solicitação",
@@ -537,7 +537,7 @@
     "postalCode": "Código postal",
     "city": "Cidade",
     "country": "País",
-    "countryHint": "Os pedidos on-line são possíveis dentro da UE. Enviamos para o mundo todo: para outros países, envie uma <link>solicitação</link>; você recebe os custos de envio antes da confirmação.",
+    "countryHint": "Os pedidos on-line são possíveis dentro da UE. Enviamos para o mundo todo: para outros países, envie uma <link>solicitação</link>; você recebe os custos de envio antes de fazer o pedido.",
     "note": "Mensagem para o ateliê",
     "noteHint": "Por exemplo, uma dúvida sobre a cor ou a fixação. Por favor, não informe dados de saúde.",
     "items": "Itens",
@@ -547,7 +547,7 @@
     "deliveryTimeEu": "O prazo de entrega para o exterior é informado antes da celebração do contrato. Envio via {carrier}.",
     "deliveryCustom": "Peças sob medida levam de {mFrom} a {mTo} dias úteis.",
     "payment": "Pagamento",
-    "paymentText": "Nada é debitado automaticamente. Depois de enviar o pedido, você faz a transferência com facilidade pelo QR code no aplicativo do seu banco, na hora ou após a confirmação pessoal. Se preferir, também por PayPal.",
+    "paymentText": "Nada é debitado automaticamente. Depois de enviar o pedido, você faz a transferência com facilidade pelo QR code no aplicativo do seu banco, na hora ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se preferir, também por PayPal.",
     "total": "Total",
     "shippingFree": "grátis",
     "consentsLegend": "Consentimento",
@@ -563,7 +563,7 @@
     "metaTitle": "Seu pedido",
     "number": "Pedido nº {id}",
     "thanks": "Obrigado, {name}. Recebemos o seu pedido.",
-    "lead": "Agora sua peça será verificada mais uma vez, à mão; você receberá uma mensagem em {email}. Você pode pagar aqui mesmo ou após a confirmação.",
+    "lead": "Agora sua peça será verificada mais uma vez, à mão; você receberá uma mensagem em {email}. Você pode pagar aqui mesmo ou após a nossa confirmação de aceitação.",
     "mailSent": "Uma confirmação de recebimento está a caminho do seu e-mail.",
     "mailNotSent": "Não foi possível enviar a confirmação de recebimento por e-mail neste momento. Mesmo assim, seu pedido está salvo, e você receberá uma mensagem pessoal.",
     "notFound": "Não encontramos este pedido.",
@@ -640,7 +640,7 @@
     "contactPerson": "Pessoa de contato",
     "salonNote": "Para salões, há uma proposta individual. Os Termos e Condições da loja valem para consumidoras e consumidores.",
     "country": "País de entrega",
-    "countryHint": "Para países fora da UE, você recebe os custos de envio antes da confirmação."
+    "countryHint": "Para países fora da UE, você recebe os custos de envio antes de fazer o pedido."
   },
   "about": {
     "metaTitle": "Sobre a Andréia Pereira Da Costa",
@@ -896,18 +896,18 @@
     "title": "Compra segura",
     "returns": "14 dias de direito de arrependimento a partir do recebimento da mercadoria, sem necessidade de justificativa. As exceções (por exemplo, peças sob medida) constam nas <link>informações sobre o direito de arrependimento</link>.",
     "shipping": "Envio para a Alemanha: {de}, grátis a partir de {free} em compras. Para a UE: {eu}.",
-    "delivery": "Prazo de entrega para itens em estoque: de {from} a {to} dias úteis via {carrier}; peças sob medida: de {mFrom} a {mTo} dias úteis.",
+    "delivery": "Prazo de entrega dentro da Alemanha: itens em estoque, de {from} a {to} dias úteis via {carrier}; peças sob medida, de {mFrom} a {mTo} dias úteis.",
     "contact": "Contato pessoal: Andréia, telefone <tel>{phone}</tel>",
     "atelier": "Ateliê em {city}, atendimento com hora marcada",
-    "payLater": "Você decide quando pagar: na hora, pelo QR code, ou após a confirmação pessoal. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
-    "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio antes da confirmação. Nesses casos, pode haver taxas alfandegárias e impostos de importação."
+    "payLater": "Pagamento: na hora, pelo QR code, ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio mediante solicitação, antes de você fazer o pedido. Nesses casos, pode haver taxas alfandegárias e impostos de importação."
   },
   "objections": {
     "title": "O que você quer saber antes da compra",
     "visibleQ": "Dá para perceber que estou usando uma peça capilar?",
     "visibleA": "É para isso que a base nano-skin foi feita: cada fio é injetado individualmente, por isso a risca se parece com o próprio couro cabeludo.",
     "colorQ": "A cor combina com o meu cabelo?",
-    "colorA": "Envie uma foto do seu cabelo com luz natural; o mais simples é pelo WhatsApp. Antes de pagar, você recebe uma avaliação sincera dizendo se o tom combina.",
+    "colorA": "Envie uma foto do seu cabelo com luz natural; o mais simples é pelo WhatsApp. Antes de fazer o pedido, você recebe uma avaliação sincera dizendo se o tom combina.",
     "holdQ": "Como a peça é fixada?",
     "holdClips": "Com pequenas presilhas no seu próprio cabelo. Você coloca e retira a peça por conta própria; seu cabelo não é colado nem aquecido.",
     "holdOther": "A fixação ideal para você é definida em conjunto no atendimento personalizado.",
@@ -917,7 +917,7 @@
     "returnQ": "E se não servir?",
     "returnA": "14 dias de direito de arrependimento a partir do recebimento da mercadoria. Todos os detalhes estão nas informações sobre o direito de arrependimento.",
     "payQ": "Quando eu pago?",
-    "payA": "Quando você preferir: logo após o pedido, por QR Code no app do seu banco, ou só depois da confirmação pessoal. Nada é debitado automaticamente. Se, contra o esperado, uma peça não estiver disponível, você recebe o seu dinheiro de volta imediatamente.",
+    "payA": "Logo após o pedido, por QR Code no app do seu banco, ou após a nossa confirmação de aceitação por e-mail, no máximo 7 dias depois dela. O contrato de compra é celebrado com a confirmação de aceitação. Nada é debitado automaticamente. Se, contra o esperado, uma peça não estiver disponível, você recebe o seu dinheiro de volta imediatamente.",
     "packQ": "De quantos pacotes eu preciso?",
     "packA": "Depende do seu próprio cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido; o mais simples é pelo WhatsApp, com uma foto."
   },
@@ -1098,9 +1098,9 @@
     "copied": "Copiado",
     "copyLabel": "Copiar {label}",
     "instant": "Com uma transferência instantânea, o dinheiro costuma chegar ao ateliê em segundos.",
-    "when": "Você pode pagar agora ou após a confirmação pessoal. Se, contra todas as expectativas, uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "when": "Você pode pagar agora ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se, contra todas as expectativas, uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
     "paypal": "Prefere PayPal? Com um clique, você vai para o PayPal, com o valor e o número do pedido já preenchidos.",
-    "mailTitle": "Como pagar (agora ou após a confirmação pessoal):",
+    "mailTitle": "Como pagar (agora ou após a nossa confirmação de aceitação):",
     "mailQr": "QR code para o aplicativo do seu banco: {url}",
     "paypalButton": "Pagar com PayPal",
     "paypalItem": "Pedido {id} · Andréia's Fashion Hair",
@@ -1174,9 +1174,9 @@
     "film": "Vídeo",
     "benefitsTitle": "O que você ganha",
     "assureTitle": "Compra segura",
-    "assurePay": "Pague quando preferir",
+    "assurePay": "Pague agora ou após a confirmação de aceitação",
     "assureReturn": "<link>14 dias de direito de arrependimento</link>",
-    "assureShip": "Entrega em {from}–{to} dias úteis",
+    "assureShip": "Entrega na Alemanha em {from}–{to} dias úteis",
     "techKicker": "A técnica por trás",
     "techLink": "Comparar as sete técnicas",
     "colorsTitle": "Sua cor não está aqui?",
@@ -1254,8 +1254,8 @@
       "priceFrom": "a partir de {price} por pacote",
       "proof": [
         "100 % cabelo humano, especialmente fino",
-        "Comparação de cor por foto antes de você pagar",
-        "Pague quando quiser",
+        "Comparação de cor por foto antes do pedido",
+        "Pague agora ou após a confirmação de aceitação",
         "Qualquer tom sob consulta"
       ],
       "filmLabel": "Vídeo do ateliê: tela extrafina, cacheado natural",
@@ -1495,7 +1495,7 @@
     },
     "shop": {
       "title": "Pronta *entrega*",
-      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de você pagar.",
+      "lead": "Estes pacotes estão prontos no ateliê. O tom e a quantidade são confirmados pessoalmente antes de a compra ser concluída.",
       "more": "Mais pacotes junto da técnica"
     },
     "faq": {
@@ -1535,7 +1535,7 @@
         },
         {
           "q": "Quando eu pago?",
-          "a": "Quando você quiser: logo após o pedido, por QR Code no app do seu banco, ou só depois da confirmação pessoal. Nada é debitado automaticamente."
+          "a": "Logo após o pedido, por QR Code no app do seu banco, ou após a nossa confirmação de aceitação por e-mail, no máximo 7 dias depois dela. O contrato de compra é celebrado com a confirmação de aceitação. Nada é debitado automaticamente."
         },
         {
           "q": "E se as extensões não servirem?",
