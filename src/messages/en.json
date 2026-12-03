@@ -263,11 +263,11 @@
         },
         {
           "q": "How soon will it arrive?",
-          "a": "From stock in {stock} working days after the personal confirmation, shipped with {carrier}. A made-to-measure piece takes {custom} working days, because it is made just for you."
+          "a": "Within Germany, in-stock pieces arrive in {stock} working days, shipped with {carrier}. For advance payment and PayPal the period starts on the day after we receive your payment. A made-to-measure piece takes {custom} working days from the day after we have all details and your payment, because it is made just for you."
         },
         {
           "q": "When do I pay?",
-          "a": "Whenever you like: straight after ordering by QR code in your banking app, or after the personal confirmation. Nothing is debited automatically."
+          "a": "Either straight after ordering by QR code in your banking app, or after our order confirmation by email, no later than 7 days after it. The contract of sale is concluded with the order confirmation. Nothing is debited automatically."
         },
         {
           "q": "And if it doesn't suit me?",
@@ -275,7 +275,7 @@
         },
         {
           "q": "Do you ship abroad?",
-          "a": "Yes, with {carrier}: to the EU for {euShip}. For other countries you'll receive the shipping costs before confirmation."
+          "a": "Yes, with {carrier}: to the EU for {euShip}. For other countries we tell you the shipping costs on request, before you order."
         }
       ],
       "returnsLink": "Withdrawal in detail",
@@ -290,7 +290,7 @@
         },
         {
           "title": "Confirmed personally",
-          "text": "She checks your order once more and gets in touch. You can pay straight away by QR code or after her confirmation."
+          "text": "She checks your order once more and gets in touch. You can pay straight away by QR code or after her order confirmation."
         },
         {
           "title": "Arrival",
@@ -518,7 +518,7 @@
     "removed": "{name} was removed.",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
-    "shippingFrom": "Shipping to Germany: €6.00, free from €150.00 order value. EU: €15.00. Worldwide: costs given before confirmation (customs duties and import taxes possible).",
+    "shippingFrom": "Shipping to Germany: €6.00, free from €150.00 order value. EU: €15.00. Worldwide: costs given on request before you order (customs duties and import taxes possible).",
     "toCheckout": "Checkout",
     "storageNote": "Your bag is only stored on this device (in your browser), not with us.",
     "inquiryTitle": "Ordering by enquiry for now",
@@ -537,7 +537,7 @@
     "postalCode": "Postcode",
     "city": "Town or city",
     "country": "Country",
-    "countryHint": "You can order online within the EU. We ship worldwide: for other countries, please send an <link>enquiry</link>; you'll receive the shipping costs before confirmation.",
+    "countryHint": "You can order online within the EU. We ship worldwide: for other countries, please send an <link>enquiry</link>; you'll receive the shipping costs before you order.",
     "note": "Message to the atelier",
     "noteHint": "For example a question about colour or attachment. Please do not share any health information.",
     "items": "Items",
@@ -547,7 +547,7 @@
     "deliveryTimeEu": "We will tell you the delivery time abroad before the contract is concluded. Shipped with {carrier}.",
     "deliveryCustom": "Made-to-measure pieces need {mFrom} to {mTo} working days.",
     "payment": "Payment",
-    "paymentText": "Nothing is debited automatically. After sending, you transfer conveniently by QR code in your banking app, straight away or after the personal confirmation. PayPal is also possible on request.",
+    "paymentText": "Nothing is debited automatically. After sending, you transfer conveniently by QR code in your banking app, straight away or after our order confirmation, no later than 7 days after it. PayPal is also possible on request.",
     "total": "Total",
     "shippingFree": "free",
     "consentsLegend": "Agreement",
@@ -563,7 +563,7 @@
     "metaTitle": "Your order",
     "number": "Order number {id}",
     "thanks": "Thank you, {name}. Your order has been received.",
-    "lead": "Your piece is now checked by hand once more; you'll receive a message at {email}. You can pay right here or after the confirmation.",
+    "lead": "Your piece is now checked by hand once more; you'll receive a message at {email}. You can pay right here or after our order confirmation by email.",
     "mailSent": "A confirmation of receipt is on its way to your e-mail address.",
     "mailNotSent": "The confirmation email couldn't be sent just now. Your order is saved nonetheless, and you'll receive a personal message.",
     "notFound": "We cannot find this order.",
@@ -640,7 +640,7 @@
     "contactPerson": "Contact person",
     "salonNote": "Salons receive an individual offer. The shop's terms apply to consumers.",
     "country": "Delivery country",
-    "countryHint": "For countries outside the EU, you'll receive the shipping costs before confirmation."
+    "countryHint": "For countries outside the EU, you'll receive the shipping costs before you order."
   },
   "about": {
     "metaTitle": "About Andréia Pereira Da Costa",
@@ -896,18 +896,18 @@
     "title": "Order with confidence",
     "returns": "14-day right of withdrawal from receipt of the goods, without giving reasons. Exceptions (e.g. made-to-measure pieces) are listed in the <link>cancellation policy</link>.",
     "shipping": "Shipping to Germany {de}, free from {free} order value. To the EU {eu}.",
-    "delivery": "Delivery time for in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
+    "delivery": "Delivery time within Germany: in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
     "contact": "Your personal contact: Andréia, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",
-    "payLater": "You decide when to pay: straight away by QR code or after the personal confirmation. If a piece isn't available, you get your money back immediately.",
-    "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs before confirming. Customs duties and import taxes may apply there."
+    "payLater": "Payment: straight away by QR code or after our order confirmation, no later than 7 days after it. If a piece isn't available, you get your money back immediately.",
+    "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs on request, before you order. Customs duties and import taxes may apply there."
   },
   "objections": {
     "title": "What you would like to know before buying",
     "visibleQ": "Can people tell that I am wearing a hair piece?",
     "visibleA": "That is what the nano skin base is made for: every hair is injected individually, so the parting looks much like your own scalp.",
     "colorQ": "Does the colour match my hair?",
-    "colorA": "Send a photo of your hair in daylight, most easily via WhatsApp. You'll receive an honest assessment of whether the shade matches before you pay.",
+    "colorA": "Send a photo of your hair in daylight, most easily via WhatsApp. You will receive an honest assessment of whether the shade matches before you order.",
     "holdQ": "How is the piece attached?",
     "holdClips": "With small clips in your own hair. You put the piece in yourself and take it out again; your hair is neither glued nor heated.",
     "holdOther": "Which attachment suits you is discussed with you in a personal consultation.",
@@ -917,7 +917,7 @@
     "returnQ": "What if it does not fit?",
     "returnA": "You have a 14-day right of withdrawal from receipt of the goods. Everything else is in the withdrawal information.",
     "payQ": "When do I pay?",
-    "payA": "Whenever you like: straight after ordering by QR code in your banking app, or only after the personal confirmation. Nothing is debited automatically. If a piece is unexpectedly unavailable, you get your money back immediately.",
+    "payA": "Either straight after ordering by QR code in your banking app, or after our order confirmation by email, no later than 7 days after it. The contract of sale is concluded with the order confirmation. Nothing is debited automatically. If a piece is unexpectedly unavailable, you get your money back immediately.",
     "packQ": "How many packs do I need?",
     "packA": "That depends on your own hair and what you'd like. You receive a personal recommendation before you order, most easily via WhatsApp with a photo."
   },
@@ -1098,9 +1098,9 @@
     "copied": "Copied",
     "copyLabel": "Copy {label}",
     "instant": "With an instant transfer, the money usually reaches the atelier within seconds.",
-    "when": "You can pay now or after the personal confirmation. If a piece is unexpectedly unavailable, you get your money back immediately.",
+    "when": "You can pay now or after our order confirmation, no later than 7 days after it. If a piece is unexpectedly unavailable, you get your money back immediately.",
     "paypal": "Prefer PayPal? One click takes you to PayPal with the amount and order number already filled in.",
-    "mailTitle": "How to pay (now or after the personal confirmation):",
+    "mailTitle": "How to pay (now or after our order confirmation):",
     "mailQr": "QR code for your banking app: {url}",
     "paypalButton": "Pay with PayPal",
     "paypalItem": "Order {id} · Andréia's Fashion Hair",
@@ -1174,9 +1174,9 @@
     "film": "Film",
     "benefitsTitle": "What it means for you",
     "assureTitle": "Order with confidence",
-    "assurePay": "Pay when you like",
+    "assurePay": "Pay now or after the order confirmation",
     "assureReturn": "<link>14-day right of withdrawal</link>",
-    "assureShip": "Delivery in {from}–{to} working days",
+    "assureShip": "Delivery in Germany in {from}–{to} working days",
     "techKicker": "The technique behind it",
     "techLink": "Compare all seven techniques",
     "colorsTitle": "Your colour isn't here?",
@@ -1254,8 +1254,8 @@
       "priceFrom": "from {price} per pack",
       "proof": [
         "100 % human hair, especially fine",
-        "Colour matched by photo before you pay",
-        "Pay when it suits you",
+        "Colour match by photo before you order",
+        "Pay now or after the order confirmation",
         "Every shade on request"
       ],
       "filmLabel": "Film from the atelier: extra-thin weft band, naturally curly",
@@ -1495,7 +1495,7 @@
     },
     "shop": {
       "title": "Ready *to order*",
-      "lead": "These packs are ready in the atelier. Shade and quantity are confirmed personally before you pay.",
+      "lead": "These packs are ready in the atelier. Shade and quantity are confirmed personally before the purchase is concluded.",
       "more": "More packs with their technique"
     },
     "faq": {
@@ -1535,7 +1535,7 @@
         },
         {
           "q": "When do I pay?",
-          "a": "Whenever you like: straight after ordering by QR code in your banking app, or only after the personal confirmation. Nothing is debited automatically."
+          "a": "Either straight after ordering by QR code in your banking app, or after our order confirmation by email, no later than 7 days after it. The contract of sale is concluded with the order confirmation. Nothing is debited automatically."
         },
         {
           "q": "What if the extensions don't suit me?",

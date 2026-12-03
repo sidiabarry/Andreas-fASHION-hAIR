@@ -225,6 +225,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <TopperChapter
         cards={cards}
         needs={needs}
+        priceNote={<PriceNote locale={locale} />}
         t={{
           chapter,
           compassCta: t("cat.compassCta"),
