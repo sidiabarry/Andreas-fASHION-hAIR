@@ -1566,7 +1566,7 @@
     "askText": "Senden Sie ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Empfehlung, bevor Sie bestellen.",
     "askForm": "Anfrage senden",
     "updated": "Stand: {date}",
-    "source": "Text: <link>Andréia Pereira Da Costa</link>, Atelier Andréia's Fashion Hair, Iserlohn.",
+    "source": "<label>Text:</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andréia's Fashion Hair, Iserlohn.</place>",
     "crumb": "Ratgeber",
     "topics": {
       "clip-in-extensions": {
@@ -1651,7 +1651,13 @@
         "term": "Grundpreis",
         "text": "Der Grundpreis ist der Preis je Kilogramm. Er steht bei Extensions-Packungen neben dem Preis, damit sich Packungen mit unterschiedlichem Gewicht vergleichen lassen."
       }
-    }
+    },
+    "titleEm": "Extensions und Haarteile, *kurz erklärt*",
+    "buyFrom": "Sofort bestellbar ab {price}",
+    "buyAt": "Sofort bestellbar für {price}",
+    "askJump": "Foto senden und Empfehlung erhalten",
+    "tableAll": "Ganze Tabelle zeigen",
+    "onPage": "Auf dieser Seite"
   },
   "faqPage": {
     "metaTitle": "Häufige Fragen zu Bestellung, Versand und Extensions",
@@ -1671,6 +1677,7 @@
     "visibleQ": "Sieht man ein Haarteil mit Nano-Skin-Basis?",
     "holdQ": "Wie wird ein Haarteil mit Clips befestigt?",
     "priceQ": "Was kosten Extensions, Topper und Perücken?",
-    "priceA": "Extensions-Packungen kosten derzeit {extFrom} bis {extTo}, Topper {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG)."
+    "priceA": "Extensions-Packungen kosten derzeit {extFrom} bis {extTo}, Topper {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG).",
+    "titleEm": "Ihre Fragen, *kurz beantwortet*"
   }
 }

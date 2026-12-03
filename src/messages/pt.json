@@ -1566,7 +1566,7 @@
     "askText": "Envie uma foto do seu cabelo com luz do dia. Você recebe uma recomendação sincera antes de fazer o pedido.",
     "askForm": "Enviar solicitação",
     "updated": "Atualizado em: {date}",
-    "source": "Texto: <link>Andréia Pereira Da Costa</link>, ateliê Andréia's Fashion Hair, Iserlohn.",
+    "source": "<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>ateliê Andréia's Fashion Hair, Iserlohn.</place>",
     "crumb": "Guia",
     "topics": {
       "clip-in-extensions": {
@@ -1651,7 +1651,13 @@
         "term": "Preço por unidade de medida",
         "text": "O preço por unidade de medida é o preço por quilo. Ele aparece ao lado do preço dos pacotes de extensões, para que pacotes com pesos diferentes possam ser comparados."
       }
-    }
+    },
+    "titleEm": "Extensões e peças capilares, *explicadas em poucas palavras*",
+    "buyFrom": "Pronta entrega a partir de {price}",
+    "buyAt": "Pronta entrega por {price}",
+    "askJump": "Enviar uma foto e receber uma recomendação",
+    "tableAll": "Ver a tabela completa",
+    "onPage": "Nesta página"
   },
   "faqPage": {
     "metaTitle": "Perguntas frequentes sobre pedido, envio e mega hair",
@@ -1671,6 +1677,7 @@
     "visibleQ": "Dá para perceber uma peça capilar com base nano-skin?",
     "holdQ": "Como é fixada uma peça capilar com presilhas?",
     "priceQ": "Quanto custam extensões, toppers e perucas?",
-    "priceA": "Os pacotes de extensões custam atualmente de {extFrom} a {extTo}; os toppers, de {topperFrom} a {topperTo}; as perucas, de {wigFrom} a {wigTo}. O preço aparece em cada peça; não é cobrado IVA (§ 19 UStG)."
+    "priceA": "Os pacotes de extensões custam atualmente de {extFrom} a {extTo}; os toppers, de {topperFrom} a {topperTo}; as perucas, de {wigFrom} a {wigTo}. O preço aparece em cada peça; não é cobrado IVA (§ 19 UStG).",
+    "titleEm": "Suas perguntas, *respondidas em poucas palavras*"
   }
 }
