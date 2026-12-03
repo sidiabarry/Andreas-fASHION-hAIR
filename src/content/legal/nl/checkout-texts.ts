@@ -29,7 +29,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Levertijd: stukken op voorraad binnen Duitsland ${delivery} werkdagen (vooruitbetaling/PayPal: vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst); buitenland: vermeld vóór het sluiten van de overeenkomst. Maatwerk: zie productpagina.`,
+      `Levertijd: stukken op voorraad binnen Duitsland ${delivery} werkdagen (vooruitbetaling/PayPal: vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst); buitenland: alleen op aanvraag; wij noemen u de levertijd vóór uw bestelling. Maatwerk: zie productpagina.`,
       "Veel stukken zijn unica. Wij controleren de beschikbaarheid persoonlijk; de overeenkomst komt pas tot stand met onze orderbevestiging per e-mail. U kunt direct na het verzenden of na de orderbevestiging betalen.",
       "Maatwerk is uitgesloten van het herroepingsrecht.",
     ],

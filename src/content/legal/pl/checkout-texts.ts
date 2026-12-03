@@ -29,7 +29,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Czas dostawy: produkty z magazynu na terenie Niemiec ${delivery} dni roboczych (przedpłata/PayPal: od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy); zagranica: podawany przed zawarciem umowy. Produkty na wymiar: zob. strona produktu.`,
+      `Czas dostawy: produkty z magazynu na terenie Niemiec ${delivery} dni roboczych (przedpłata/PayPal: od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy); zagranica: wyłącznie na zapytanie; czas dostawy podamy przed złożeniem zamówienia. Produkty na wymiar: zob. strona produktu.`,
       "Wiele produktów to egzemplarze unikatowe. Osobiście sprawdzamy dostępność; umowa zostaje zawarta dopiero z naszym potwierdzeniem zamówienia przesłanym e-mailem. Zapłacić mogą Państwo od razu po wysłaniu zamówienia lub po potwierdzeniu zamówienia.",
       "Produkty na wymiar są wyłączone z prawa odstąpienia od umowy.",
     ],
