@@ -52,8 +52,21 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
               {company.address.country === "Deutschland" ? t("contact.countryGermany") : company.address.country}
             </address>
           </div>
-          <div>
-            <h2>{t("contact.phone")}</h2>
+          {/* WhatsApp zuerst und als Knopf (natürlicher nächster Schritt), Telefon und E-Mail als ruhige Zeilen */}
+          <div className="af-contact__ways">
+            {company.social.whatsapp ? (
+              <>
+                <h2>WhatsApp</h2>
+                <p style={{ margin: 0 }}>
+                  <a className="af-chip" href={company.social.whatsapp} rel="noopener noreferrer" target="_blank">
+                    <span>{t("contact.whatsapp")}</span>
+                    <span className="af-sr"> {t("common.newTab")}</span>
+                  </a>
+                </p>
+                <p className="af-note">{t("contact.whatsappNote")}</p>
+              </>
+            ) : null}
+            <h2 style={company.social.whatsapp ? { marginTop: 22 } : undefined}>{t("contact.phone")}</h2>
             <p style={{ margin: 0 }}>
               <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
             </p>
@@ -61,18 +74,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
             <p style={{ margin: 0 }}>
               <a href={`mailto:${company.email}`}>{company.email}</a>
             </p>
-            {company.social.whatsapp ? (
-              <>
-                <h2 style={{ marginTop: 22 }}>WhatsApp</h2>
-                <p style={{ margin: 0 }}>
-                  <a href={company.social.whatsapp} rel="noopener noreferrer" target="_blank">
-                    {t("contact.whatsapp")}
-                    <span className="af-sr"> {t("common.newTab")}</span>
-                  </a>
-                </p>
-                <p className="af-note">{t("contact.whatsappNote")}</p>
-              </>
-            ) : null}
           </div>
           <div>
             <h2>{t("contact.hours")}</h2>
