@@ -1677,7 +1677,7 @@
     "visibleQ": "Dá para perceber uma peça capilar com base nano-skin?",
     "holdQ": "Como é fixada uma peça capilar com presilhas?",
     "priceQ": "Quanto custam extensões, toppers e perucas?",
-    "priceA": "Os pacotes de extensões custam atualmente de {extFrom} a {extTo}; os toppers, de {topperFrom} a {topperTo}; as perucas, de {wigFrom} a {wigTo}. O preço aparece em cada peça; não é cobrado IVA (§ 19 UStG).",
+    "priceA": "Nos pacotes de extensões, o preço e o preço por quilo aparecem em cada pacote. Os toppers custam atualmente de {topperFrom} a {topperTo}; as perucas, de {wigFrom} a {wigTo}. O preço aparece em cada peça; não é cobrado IVA (§ 19 UStG).",
     "titleEm": "Suas perguntas, *respondidas em poucas palavras*"
   }
 }

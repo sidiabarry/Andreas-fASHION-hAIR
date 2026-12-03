@@ -1677,7 +1677,7 @@
     "visibleQ": "Can people tell I'm wearing a hairpiece with a nano skin base?",
     "holdQ": "How is a hairpiece with clips attached?",
     "priceQ": "What do extensions, toppers and wigs cost?",
-    "priceA": "Extension packs currently cost {extFrom} to {extTo}, toppers {topperFrom} to {topperTo}, wigs {wigFrom} to {wigTo}. The price is shown on every piece; no VAT is charged (§ 19 UStG).",
+    "priceA": "For extension packs, the price and the base price per kilogram are shown on every pack. Toppers currently cost {topperFrom} to {topperTo}, wigs {wigFrom} to {wigTo}. The price is shown on every piece; no VAT is charged (§ 19 UStG).",
     "titleEm": "Your questions, *briefly answered*"
   }
 }

@@ -1677,7 +1677,7 @@
     "visibleQ": "¿Se nota un postizo con base nano skin?",
     "holdQ": "¿Cómo se sujeta un postizo con clips?",
     "priceQ": "¿Cuánto cuestan las extensiones, los toppers y las pelucas?",
-    "priceA": "Los paquetes de extensiones cuestan actualmente de {extFrom} a {extTo}; los toppers, de {topperFrom} a {topperTo}; las pelucas, de {wigFrom} a {wigTo}. El precio figura en cada pieza; no se cobra IVA (§ 19 UStG).",
+    "priceA": "En los paquetes de extensiones, el precio y el precio por kilogramo figuran en cada paquete. Los toppers cuestan actualmente de {topperFrom} a {topperTo}; las pelucas, de {wigFrom} a {wigTo}. El precio figura en cada pieza; no se cobra IVA (§ 19 UStG).",
     "titleEm": "Sus preguntas, *respondidas en breve*"
   }
 }

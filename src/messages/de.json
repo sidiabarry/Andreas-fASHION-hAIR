@@ -1677,7 +1677,7 @@
     "visibleQ": "Sieht man ein Haarteil mit Nano-Skin-Basis?",
     "holdQ": "Wie wird ein Haarteil mit Clips befestigt?",
     "priceQ": "Was kosten Extensions, Topper und Perücken?",
-    "priceA": "Extensions-Packungen kosten derzeit {extFrom} bis {extTo}, Topper {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG).",
+    "priceA": "Bei Extensions-Packungen stehen Preis und Grundpreis je Kilogramm an jeder Packung. Topper kosten derzeit {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG).",
     "titleEm": "Ihre Fragen, *kurz beantwortet*"
   }
 }
