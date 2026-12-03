@@ -8,7 +8,10 @@ import { Cormorant_Garamond, Geist, Geist_Mono, Pinyon_Script } from "next/font/
  */
 export const geistSans = Geist({ display: "swap", subsets: ["latin", "latin-ext"], variable: "--font-geist-sans" });
 export const geistMono = Geist_Mono({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], variable: "--font-geist-mono", weight: ["400", "500"] });
+// Eigene Ersatzschrift „AF Serif Fallback“ in globals.css (aufrecht wie bisher, kursiv eigens angepasst):
+// Die automatische kennt nur die aufrechte Form; kursiv lief sie breiter und brach Titel um (Layout-Sprung, F14).
 export const serif = Cormorant_Garamond({
+  adjustFontFallback: false,
   display: "swap",
   preload: false,
   style: ["normal", "italic"],

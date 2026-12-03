@@ -298,6 +298,7 @@
 .xt-compare thead th:first-child { position: sticky; left: 0; z-index: 2; background: var(--xt-paper); }
 .xt-compare td { font-size: 0.93rem; line-height: 1.45; }
 .xt-compare tbody tr:last-child > * { border-bottom: 0; }
+.xt-cmp { display: none; }
 .xe-mark { display: inline-flex; align-items: flex-start; gap: 6px; color: var(--af-muted); }
 .xe-mark svg { flex: none; margin-top: 0.22em; }
 .xe-mark[data-on] svg { color: var(--af-gold); }
@@ -335,11 +336,11 @@
 }
 @keyframes xt-rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .xt-index__shot, .xt-index__count span, .xt-index__row::before, .xt-link::after, .xt-link svg, .xt-pack > svg, .xf__opt > span { transition: none; }
+  .xt-index__shot, .xt-index__count span, .xt-index__row::before, .xt-link::after, .xt-link svg, .xt-pack > svg, .xf__opt > span, .xt-cmp summary i::after { transition: none; }
   .xf__q, .xf__result { animation: none; }
 }
 html[data-motion="paused"] :is(.xt-index__shot, .xt-index__count span, .xt-link svg, .xt-pack > svg, .xf__opt > span),
-html[data-motion="paused"] .xt-index__row::before, html[data-motion="paused"] .xt-link::after, html[data-motion="paused"] .xt-more summary i::after { transition: none; }
+html[data-motion="paused"] .xt-index__row::before, html[data-motion="paused"] .xt-link::after, html[data-motion="paused"] .xt-more summary i::after, html[data-motion="paused"] .xt-cmp summary i::after { transition: none; }
 html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
 
 /* ---------- 761–1080 px: 8 Spalten à 20 px ---------- */
@@ -429,14 +430,26 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xt-ch__nav { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 16px; margin: 0; }
   .xt-ch__nav > :last-child:not(:first-child) { justify-self: end; text-align: right; }
 
-  /* Vergleich: waagerecht wischbar, je Spalte einrastend, erste Spalte klebt */
-  .xt-compare table { width: auto; min-width: 0; }
-  .xt-compare th, .xt-compare td { width: 148px; padding: 12px; }
-  .xt-compare thead th:first-child, .xt-compare tbody th { width: 132px; }
-  /* Zeilenköpfe am Handy in der Textschrift (keine winzigen Mono-Versalien), Silbentrennung erlaubt */
-  .xt-compare tbody th { font-family: var(--af-sans); font-size: 0.875rem; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--af-ink); hyphens: auto; }
-  .xt-compare__scroll { scroll-snap-type: x mandatory; scroll-padding-left: 132px; }
-  .xt-compare :is(thead th, td):not(:first-child) { scroll-snap-align: start; }
+  /* Vergleich am Handy: keine wischbare Tabelle, sondern je Technik eine aufklappbare Liste (Tiefe auf Abruf).
+     Beschriftung in der Textschrift links, Wert rechts, getrennt durch Haarlinien; keine Silbentrennung in Namen. */
+  .xt-compare__plate { padding: 4px 16px 8px; }
+  .xt-compare__scroll { display: none; }
+  .xt-cmp { display: block; margin: 0; padding: 0; list-style: none; }
+  .xt-cmp li + li { border-top: 1px solid var(--af-line); }
+  .xt-cmp summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding-block: 8px; list-style: none; cursor: pointer; }
+  .xt-cmp summary::-webkit-details-marker { display: none; }
+  .xt-cmp summary:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 2px; border-radius: 2px; }
+  .xt-cmp__name { display: grid; gap: 2px; font-family: var(--af-display); font-size: 1.25rem; font-weight: 500; line-height: 1.15; color: var(--af-ink); hyphens: manual; }
+  .xt-cmp__name small { color: var(--af-gold); }
+  .xt-cmp summary i { position: relative; flex: none; width: 44px; height: 44px; }
+  .xt-cmp summary i::before, .xt-cmp summary i::after { content: ""; position: absolute; top: 21.5px; left: 15px; width: 14px; height: 1px; background: var(--af-gold); transition: transform var(--af-dur) var(--af-ease); }
+  .xt-cmp summary i::after { transform: rotate(90deg); }
+  .xt-cmp details[open] summary i::after { transform: rotate(0deg); }
+  .xt-cmp dl { margin: 0; }
+  .xt-cmp dl > div { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--af-line); }
+  .xt-cmp dt { font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--af-ink); hyphens: manual; }
+  .xt-cmp dd { margin: 0; font-size: 1rem; line-height: 1.45; }
+  .xt-cmp .xt-link { margin: 4px 0 16px; }
 
   .xe-color__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 60vw; gap: 16px; margin: -16px -24px -84px; padding: 16px 24px 88px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
   .xe-color__row::-webkit-scrollbar { display: none; }

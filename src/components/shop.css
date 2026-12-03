@@ -115,7 +115,7 @@
 .pdp-color__name { display: grid; gap: 2px; margin: 0; }
 .pdp-color__name span { font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--af-muted); }
 .pdp-color__name b { font-weight: 550; line-height: 1.3; }
-.pdp-color__more { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 32px; font-size: 0.9rem; font-weight: 500; color: var(--af-ink); border-bottom: 1px solid color-mix(in srgb, var(--af-gold) 60%, transparent); transition: color 0.3s var(--af-ease), gap 0.3s var(--af-ease); }
+.pdp-color__more { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; font-size: 0.9rem; font-weight: 500; color: var(--af-ink); background: linear-gradient(color-mix(in srgb, var(--af-gold) 60%, transparent) 0 0) no-repeat 0 calc(100% - 6px) / 100% 1px; transition: color 0.3s var(--af-ease), gap 0.3s var(--af-ease); }
 .pdp-color__more:hover { color: var(--af-gold); gap: 12px; }
 .pdp-color__note { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--af-muted); }
 .pdp-story { color: var(--af-ink); }
@@ -275,6 +275,16 @@
 }
 /* Schmale Handys: Name, Untertitel und Steuerhinweis brechen öfter um (besonders auf Portugiesisch und Spanisch) */
 @media (max-width: 380px) { .af-pdp .af-pdp__gallery { --pdp-rest: 492px; } }
+/* Tablet (761–900 px): Die Kaufleiste steht hier von Anfang an unten. Der Galerieblock wird höchstens so breit,
+ * dass Bild (3:4), Lupen und KI-Hinweis im ersten Bildschirm über der Leiste liegen; die Galerie selbst bleibt,
+ * wie sie ist. --pdp-rest-t: Kopfzeile und Brotkrume (180), KI-Hinweis (48), Leiste mit Rand (87), Luft. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .af-pdp .af-pdp__gallery {
+    --pdp-rest-t: 330px;
+    width: min(100%, max(300px, calc((100svh - var(--pdp-rest-t)) * 0.75)));
+    justify-self: center;
+  }
+}
 
 /* ===== Illustrationen der Produktseite: Länge, Scheitel, Gewicht ===== */
 .af-pdp__figure { width: min(100%, 400px); }
@@ -328,7 +338,7 @@
 /* Extensions: Auslöser und Panel */
 .af-body .af-mega { position: relative; display: inline-flex; align-items: center; }
 .af-body .af-mega[data-open]::before { content: ""; position: absolute; left: -28px; right: -28px; top: 100%; height: 24px; }
-.af-mega__btn { display: inline-grid; place-items: center; width: 30px; height: 44px; margin-left: -2px; padding: 0; border: 0; background: none; color: var(--af-ink); cursor: pointer; }
+.af-mega__btn { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: -2px; padding: 0 14px 0 0; border: 0; background: none; color: var(--af-ink); cursor: pointer; }
 .af-mega__btn:hover, .af-mega[data-open] .af-mega__btn { color: var(--af-gold); }
 .af-mega[data-open] .af-mega__btn .af-chev { transform: rotate(180deg); }
 .af-body .af-mega__panel { position: fixed; left: 0; right: 0; top: var(--af-nav-h); z-index: 60; padding: clamp(32px, 3.4vw, 48px) 0 clamp(34px, 3.6vw, 52px); background: radial-gradient(90% 140% at 100% 0%, color-mix(in srgb, var(--af-cream) 70%, transparent), transparent 60%), linear-gradient(180deg, var(--af-raise), var(--af-bg)); box-shadow: 0 50px 90px -50px rgba(74, 52, 28, 0.5); color: var(--af-ink); font-size: 1rem; font-weight: 400; letter-spacing: normal; text-transform: none; }

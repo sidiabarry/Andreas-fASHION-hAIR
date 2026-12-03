@@ -1483,7 +1483,8 @@
       "always": "Repetidas vezes",
       "regrow": "Nova aplicação",
       "tape": "Fita adesiva",
-      "keratin": "Queratina"
+      "keratin": "Queratina",
+      "toChapter": "Mais sobre {name}"
     },
     "color": {
       "kicker": "Cor",

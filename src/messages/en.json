@@ -1483,7 +1483,8 @@
       "always": "Again and again",
       "regrow": "Applied anew",
       "tape": "Adhesive strip",
-      "keratin": "Keratin"
+      "keratin": "Keratin",
+      "toChapter": "More on {name}"
     },
     "color": {
       "kicker": "Colour",

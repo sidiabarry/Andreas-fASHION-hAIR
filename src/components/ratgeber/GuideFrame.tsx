@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { FilmSwitch } from "@/components/extensions/FilmSwitch";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
+import { ATELIER_FILM_SKIP } from "@/components/fx/films";
 
 /**
  * Fotorahmen 3:4 mit Bildunterschrift (eine der drei Flächen). Das Standbild ist immer das scharfe Produktfoto; hat das
@@ -31,7 +32,7 @@ export function GuideFrame({
         <Image alt={alt} fill loading={priority ? undefined : "lazy"} priority={priority} sizes={sizes} src={src} />
         {film ? (
           <>
-            <AmbientVideo desktop={film.src} mobile={film.src} />
+            <AmbientVideo desktop={film.src} mobile={film.src} skip={ATELIER_FILM_SKIP} />
             <span className="rg-micro rg-frame__badge">{film.label}</span>
             <FilmSwitch label={film.pause} />
           </>

@@ -10,6 +10,7 @@ import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagr
 import { SwipeRegion } from "@/components/extensions/SwipeRegion";
 import { TechniqueFinder, type FinderMethod } from "@/components/extensions/TechniqueFinder";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
+import { ATELIER_FILM_SKIP } from "@/components/fx/films";
 import { GoldSeamMount } from "@/components/fx/GoldSeamMount";
 import { CustomStrip } from "@/components/product/CustomStrip";
 import { ExtensionsInquiry } from "@/components/product/ExtensionsInquiry";
@@ -203,7 +204,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             {heroFilm ? (
               <figure className="xe-hero__film">
                 <Image alt="" fill priority sizes="(max-width: 900px) 80vw, 440px" src={heroFilm.poster} />
-                <AmbientVideo desktop={heroFilm.src} mobile={heroFilm.src} />
+                <AmbientVideo desktop={heroFilm.src} mobile={heroFilm.src} skip={ATELIER_FILM_SKIP} />
               </figure>
             ) : null}
             {heroFilm ? (
@@ -393,7 +394,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                         {s.film ? (
                           <>
                             <Image alt="" fill sizes="(max-width: 760px) 78vw, (max-width: 1080px) 32vw, 400px" src={s.film.poster} />
-                            <AmbientVideo desktop={s.film.src} mobile={s.film.src} />
+                            <AmbientVideo desktop={s.film.src} mobile={s.film.src} skip={ATELIER_FILM_SKIP} />
                             <span className="xt-micro xt-frame__badge">{t("ext.labels.film")}</span>
                             <FilmSwitch label={t("ext.labels.motionPause")} />
                           </>
@@ -552,6 +553,33 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 </tbody>
               </table>
             </SwipeRegion>
+            {/* Am Handy (bis 760 px) statt der wischbaren Tabelle: je Technik eine aufklappbare Liste mit denselben Angaben */}
+            <ul className="xt-cmp">
+              {showcases.map((s) => (
+                <li key={s.id}>
+                  <details>
+                    <summary>
+                      <span className="xt-cmp__name">
+                        {m(s.id, "name")}
+                        {s.onRequest ? <small className="xt-micro">{t("ext.labels.onRequestBadge")}</small> : null}
+                      </span>
+                      <i aria-hidden="true" />
+                    </summary>
+                    <dl>
+                      {compareRows.map((row) => (
+                        <div key={row.key}>
+                          <dt>{row.label}</dt>
+                          <dd>{row.cell(s.id)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <a className="xt-link" href={`#technik-${s.id}`}>
+                      {t("ext.compare.toChapter", { name: m(s.id, "name") })} <Arrow />
+                    </a>
+                  </details>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
