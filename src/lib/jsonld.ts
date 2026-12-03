@@ -5,7 +5,7 @@
  * Einbindung nur über src/components/JsonLd.tsx.
  */
 import { company } from "../config/company";
-import { DELIVERY_DAYS_IN_STOCK, EU_COUNTRIES, MADE_TO_ORDER_DAYS, ORDER_COUNTRIES, SHIPPING_ZONES, shippingCents } from "../config/shipping";
+import { DELIVERY_DAYS_IN_STOCK, EU_COUNTRIES, EU_ONLINE_ORDERS, MADE_TO_ORDER_DAYS, ORDER_COUNTRIES, SHIPPING_ZONES, shippingCents } from "../config/shipping";
 import type { Product, ProductText } from "../data/catalog";
 import { unitInfo } from "../data/catalog";
 import { LOCALE_TAGS, LOCALES } from "../i18n/locales";
@@ -152,7 +152,7 @@ export function shippingServiceJsonLd(input: { name: string }) {
       conditions.push({ "@type": "ShippingConditions", shippingDestination: region("DE"), shippingRate: { "@type": "MonetaryAmount", currency: "EUR", value: de.priceCents / 100 }, transitTime });
     }
   }
-  if (eu.priceCents !== null) {
+  if (eu.priceCents !== null && EU_ONLINE_ORDERS) {
     conditions.push({
       "@type": "ShippingConditions",
       shippingDestination: EU_COUNTRIES.map(region),

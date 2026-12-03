@@ -53,9 +53,16 @@ export const EU_COUNTRIES = [
  * Vorerst: Deutschland 6,00 € (frei ab 150 €), alle anderen EU-Länder pauschal 15,00 €.
  * Abweichungen je Land hier eintragen. Länder außerhalb: individuelles Angebot (Anfrage).
  */
+/**
+ * Online-Kasse auch für die übrige EU? Erst einschalten, wenn die Inhaberin eine Gesamtlieferzeit für EU-Lieferungen
+ * bestätigt hat (Pflichtangabe vor Abgabe der Bestellung, Art. 246a § 1 Abs. 1 Nr. 10 EGBGB; docs/COMPLIANCE.md Nr. 12).
+ * Bis dahin: EU-Lieferungen über die Anfrage, Preis bleibt 15 € je Bestellung.
+ */
+export const EU_ONLINE_ORDERS = false;
+
 export const COUNTRY_RATES: Record<string, number> = Object.fromEntries([
   ["DE", 600],
-  ...EU_COUNTRIES.map((code) => [code, 1500] as const),
+  ...(EU_ONLINE_ORDERS ? EU_COUNTRIES.map((code) => [code, 1500] as const) : []),
 ]);
 
 /** Länder, in die online bestellt werden kann. Alles andere: Versand anfragen (individuelles Angebot). */

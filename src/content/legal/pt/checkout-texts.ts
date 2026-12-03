@@ -45,7 +45,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Prazo de entrega: peças em estoque dentro da Alemanha ${delivery} dias úteis (com pagamento antecipado/PayPal, a partir do dia seguinte ao recebimento do pagamento; nos demais casos, a partir do dia seguinte à celebração do contrato); exterior: informado antes da celebração do contrato. Peças sob medida: veja a página do produto.`,
+      `Prazo de entrega: peças em estoque dentro da Alemanha ${delivery} dias úteis (com pagamento antecipado/PayPal, a partir do dia seguinte ao recebimento do pagamento; nos demais casos, a partir do dia seguinte à celebração do contrato); envios ao exterior somente mediante solicitação; informamos o prazo de entrega antes do seu pedido. Peças sob medida: veja a página do produto.`,
       "Muitas peças são únicas. Verificamos a disponibilidade pessoalmente; o contrato só é celebrado com a nossa confirmação de aceitação por e-mail. Você pode pagar logo após o envio do pedido ou após a confirmação de aceitação.",
       "Peças sob medida estão excluídas do direito de arrependimento.",
     ],

@@ -56,7 +56,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Lieferzeit: lagernde Stücke innerhalb Deutschlands ${delivery} Werktage (Beginn bei Vorkasse/PayPal am Tag nach Zahlungseingang, sonst am Tag nach Vertragsschluss); Ausland: Angabe vor Vertragsschluss. Maßanfertigungen: siehe Produktseite.`,
+      `Lieferzeit: lagernde Stücke innerhalb Deutschlands ${delivery} Werktage (Beginn bei Vorkasse/PayPal am Tag nach Zahlungseingang, sonst am Tag nach Vertragsschluss); Lieferungen ins Ausland nur nach Anfrage; die Lieferzeit nennen wir Ihnen vor Ihrer Bestellung. Maßanfertigungen: siehe Produktseite.`,
       "Viele Stücke sind Einzelstücke. Wir prüfen die Verfügbarkeit persönlich; der Vertrag kommt erst mit unserer Auftragsbestätigung per E-Mail zustande. Bezahlen können Sie gleich nach dem Absenden oder nach der Auftragsbestätigung.",
       "Maßanfertigungen sind vom Widerrufsrecht ausgeschlossen.",
     ],

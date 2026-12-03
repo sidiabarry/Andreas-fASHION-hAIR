@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { company } from "@/config/company";
-import { EU_COUNTRIES, ORDER_COUNTRIES } from "@/config/shipping";
+import { EU_COUNTRIES, EU_ONLINE_ORDERS, ORDER_COUNTRIES } from "@/config/shipping";
 import { getProductById, productText, unitInfo } from "@/data/catalog";
 import { GUIDE_PUBLISHED, GUIDE_UPDATED } from "@/data/guide";
 import type { Locale } from "@/i18n/locales";
@@ -122,11 +122,11 @@ test("Unternehmen und Website: feste @id, keine Chat-Links in sameAs", () => {
   assert.equal(site["@id"], ids.website());
 });
 
-test("Rückgabe: 27 Länder, 14 Tage, Link auf die Widerrufsseite der Sprache", () => {
+test("Rückgabe: alle online bestellbaren Länder, 14 Tage, Link auf die Widerrufsseite der Sprache", () => {
   const data = roundtrip(returnPolicyPageJsonLd("pt"));
   assertClean(data);
   const policy = data.hasMerchantReturnPolicy;
-  assert.equal(policy.applicableCountry.length, 27);
+  assert.equal(policy.applicableCountry.length, EU_ONLINE_ORDERS ? 27 : 1);
   assert.deepEqual([...policy.applicableCountry].sort(), [...ORDER_COUNTRIES].sort());
   assert.equal(policy.merchantReturnDays, 14);
   assert.match(policy.merchantReturnLink, /\/pt\/widerruf$/);
@@ -137,11 +137,12 @@ test("Versand: Deutschland zwei Stufen (bis 149,99 € → 6 €, ab 150 € fre
   const data = roundtrip(shippingServiceJsonLd({ name: "Versand" }));
   assertClean(data);
   const conditions = data.hasShippingService.shippingConditions as Json[];
-  assert.equal(conditions.length, 3);
+  assert.equal(conditions.length, EU_ONLINE_ORDERS ? 3 : 2);
   const [low, free, eu] = conditions;
   assert.deepEqual([low.orderValue.minValue, low.orderValue.maxValue, low.shippingRate.value], [0, 149.99, 6]);
   assert.deepEqual([free.orderValue.minValue, free.shippingRate.value], [150, 0]);
   assert.equal(low.shippingDestination.addressCountry, "DE");
+  if (!EU_ONLINE_ORDERS) return assert.equal(eu, undefined, "EU nicht online bestellbar: keine Versandbedingung");
   assert.equal(eu.shippingDestination.length, EU_COUNTRIES.length);
   assert.equal(eu.shippingDestination.length, 26);
   assert.equal(eu.shippingRate.value, 15);

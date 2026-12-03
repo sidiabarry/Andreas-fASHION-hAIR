@@ -1,3 +1,4 @@
+import { EU_ONLINE_ORDERS } from "@/config/shipping";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -22,7 +23,8 @@ test("Versand unter 150 € in DE, EU-Pauschale", () => {
   const de = priceOrder([{ quantity: 1, slug: glue.slug }], "DE", new Set());
   assert.ok(de.ok && de.order.shippingCents === 600 && de.order.totalCents === 12100);
   const at = priceOrder([{ quantity: 1, slug: glue.slug }], "AT", new Set());
-  assert.ok(at.ok && at.order.shippingCents === 1500);
+  if (EU_ONLINE_ORDERS) assert.ok(at.ok && at.order.shippingCents === 1500);
+  else assert.deepEqual(at, { error: { code: "country" }, ok: false });
 });
 
 test("Fehlerfälle", () => {

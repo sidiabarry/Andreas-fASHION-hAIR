@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { shippingCents, zoneForCountry } from "@/config/shipping";
+import { EU_ONLINE_ORDERS, SHIPPING_ZONES, shippingCents, zoneForCountry } from "@/config/shipping";
 import { formatPrice } from "@/lib/money";
 
 test("Deutschland: 6,00 € unter 150 €, kostenlos ab genau 150,00 €", () => {
@@ -11,10 +11,16 @@ test("Deutschland: 6,00 € unter 150 €, kostenlos ab genau 150,00 €", () =>
   assert.equal(shippingCents("de", 0), 600);
 });
 
-test("EU: 15,00 €, auch über 150 €", () => {
-  assert.equal(shippingCents("AT", 14999), 1500);
-  assert.equal(shippingCents("FR", 99999), 1500);
+test("EU: 15,00 €, auch über 150 € – online nur, wenn die EU-Lieferzeit bestätigt ist", () => {
   assert.equal(zoneForCountry("PL").id, "eu");
+  assert.equal(SHIPPING_ZONES.eu.priceCents, 1500);
+  if (EU_ONLINE_ORDERS) {
+    assert.equal(shippingCents("AT", 14999), 1500);
+    assert.equal(shippingCents("FR", 99999), 1500);
+  } else {
+    assert.equal(shippingCents("AT", 14999), null, "EU nur über Anfrage");
+    assert.equal(shippingCents("FR", 99999), null);
+  }
 });
 
 test("Weltweit: nur auf Anfrage", () => {

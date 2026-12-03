@@ -7,7 +7,7 @@ import type { Company as LegalCompany } from "@/content/legal/company-type";
 
 import { company } from "./company";
 import type { Company } from "./company";
-import { DELIVERY_DAYS_IN_STOCK, EU_COUNTRIES, MADE_TO_ORDER_DAYS, SHIPPING_ZONES } from "./shipping";
+import { DELIVERY_DAYS_IN_STOCK, MADE_TO_ORDER_DAYS, ORDER_COUNTRIES, SHIPPING_ZONES } from "./shipping";
 import { formatIban } from "@/lib/payment";
 
 /** Hosting und Auftragsverarbeiter (für die Datenschutzerklärung). Vor dem Launch mit den AV-Verträgen abgleichen. */
@@ -116,7 +116,7 @@ export function toLegalCompany(c: Company = company, locale = "de"): LegalCompan
     deliveryDays: `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`,
     processors: locale === "de" ? PROCESSORS : PROCESSORS.map((p) => ({ basis: localized(p.basis, locale), country: localized(p.country, locale), name: localized(p.name, locale), purpose: localized(p.purpose, locale) })),
     returnCosts: c.returnCosts,
-    shippingCountries: ["DE", ...EU_COUNTRIES],
+    shippingCountries: ORDER_COUNTRIES,
     shippingRates: {
       domesticCents: SHIPPING_ZONES.de.priceCents ?? 0,
       euCents: SHIPPING_ZONES.eu.priceCents,

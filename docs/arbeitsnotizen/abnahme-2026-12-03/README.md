@@ -15,3 +15,10 @@ Seiten: /de, /de/kollektion, /de/extensions, /de/ratgeber, /de/fragen, /de/ueber
 | 10 Jede Sprache | pt/es ohne Überlauf |
 
 Prüfskript: `abnahme.cjs` im Scratchpad (Playwright). Nach den Korrekturen: verify 101/101, Build ok, seo:check 352/0.
+
+## Nachtrag: EU-Lieferzeit (COMPLIANCE Nr. 12)
+
+Ohne bestätigte EU-Gesamtlieferzeit darf die Kasse keine EU-Bestellungen annehmen. Umgesetzt: `EU_ONLINE_ORDERS = false`
+(`src/config/shipping.ts`) – Online-Kasse nur Deutschland, EU und weltweit über die Anfrage; 15 € EU-Versand bleibt
+mit „auf Anfrage“ sichtbar. AGB, Versandseite, JSON-LD (Versand, Rückgabe), llms.txt und Hinweise in de/en/es/pt folgen
+dem Schalter. Screenshot: `kasse-land.png`. Freischalten, sobald Andréia die Tage nennt.

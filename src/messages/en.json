@@ -275,7 +275,7 @@
         },
         {
           "q": "Do you ship abroad?",
-          "a": "Yes, with {carrier}: to the EU for {euShip}. For other countries we tell you the shipping costs on request, before you order."
+          "a": "Yes, with {carrier}: to the EU for {euShip}. Online orders are currently available for delivery addresses in Germany; for the EU and other countries, please send an enquiry and you'll receive the shipping costs and delivery time before you order."
         }
       ],
       "returnsLink": "Withdrawal in detail",
@@ -518,7 +518,7 @@
     "removed": "{name} was removed.",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
-    "shippingFrom": "Shipping to Germany: €6.00, free from €150.00 order value. EU: €15.00. Worldwide: costs given on request before you order (customs duties and import taxes possible).",
+    "shippingFrom": "Shipping to Germany: €6.00, free from €150.00 order value. EU: €15.00 (by enquiry). Worldwide: costs given on request before you order (customs duties and import taxes possible).",
     "toCheckout": "Checkout",
     "storageNote": "Your bag is only stored on this device (in your browser), not with us.",
     "inquiryTitle": "Ordering by enquiry for now",
@@ -537,7 +537,7 @@
     "postalCode": "Postcode",
     "city": "Town or city",
     "country": "Country",
-    "countryHint": "You can order online within the EU. We ship worldwide: for other countries, please send an <link>enquiry</link>; you'll receive the shipping costs before you order.",
+    "countryHint": "Online orders are currently available for delivery addresses in Germany. We also ship to the EU and worldwide: please send an <link>enquiry</link>; you'll receive the shipping costs and delivery time before you order.",
     "note": "Message to the atelier",
     "noteHint": "For example a question about colour or attachment. Please do not share any health information.",
     "items": "Items",
@@ -640,7 +640,7 @@
     "contactPerson": "Contact person",
     "salonNote": "Salons receive an individual offer. The shop's terms apply to consumers.",
     "country": "Delivery country",
-    "countryHint": "For countries outside the EU, you'll receive the shipping costs before you order."
+    "countryHint": "For deliveries outside Germany, you'll receive the shipping costs and delivery time before you order."
   },
   "about": {
     "metaTitle": "About Andréia Pereira Da Costa",
@@ -709,7 +709,7 @@
       },
       {
         "title": "Shipping with {carrier}",
-        "text": "Within Germany, to the EU and worldwide on request."
+        "text": "Online within Germany; to the EU and worldwide on request."
       }
     ],
     "visitTitle": "Come *to the atelier.*",
@@ -895,7 +895,7 @@
   "trust": {
     "title": "Order with confidence",
     "returns": "14-day right of withdrawal from receipt of the goods, without giving reasons. Exceptions (e.g. made-to-measure pieces) are listed in the <link>cancellation policy</link>.",
-    "shipping": "Shipping to Germany {de}, free from {free} order value. To the EU {eu}.",
+    "shipping": "Shipping to Germany {de}, free from {free} order value. To the EU {eu}, by enquiry.",
     "delivery": "Delivery time within Germany: in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
     "contact": "Your personal contact: Andréia, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",

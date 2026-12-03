@@ -29,7 +29,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Plazo de entrega: piezas en stock dentro de Alemania ${delivery} días hábiles (con pago anticipado/PayPal a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato); extranjero: se indica antes de la celebración del contrato. Piezas a medida: véase la página del producto.`,
+      `Plazo de entrega: piezas en stock dentro de Alemania ${delivery} días hábiles (con pago anticipado/PayPal a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato); envíos al extranjero solo previa consulta; le indicamos el plazo de entrega antes de su pedido. Piezas a medida: véase la página del producto.`,
       "Muchas piezas son únicas. Comprobamos personalmente la disponibilidad; el contrato solo se celebra con nuestra confirmación del pedido por correo electrónico. Puede pagar justo después del envío o tras la confirmación del pedido.",
       "Las piezas fabricadas a medida están excluidas del derecho de desistimiento.",
     ],

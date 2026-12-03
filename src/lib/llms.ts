@@ -1,5 +1,5 @@
 import { company } from "@/config/company";
-import { deliveryParams, EU_COUNTRIES, SHIPPING_ZONES } from "@/config/shipping";
+import { deliveryParams, EU_COUNTRIES, EU_ONLINE_ORDERS, SHIPPING_ZONES } from "@/config/shipping";
 import { products, VISIBLE_CATEGORY_IDS } from "@/data/catalog";
 import type { CategoryId } from "@/data/catalog";
 import { LOCALE_NAMES, LOCALES } from "@/i18n/locales";
@@ -61,7 +61,7 @@ export function llmsText(input: { base: string; sold: ReadonlySet<string>; guide
 
   const shipping = [
     deZone.priceCents !== null ? `Deutschland ${price(deZone.priceCents)}${deZone.freeFromCents !== null ? `, ab ${price(deZone.freeFromCents)} Warenwert kostenlos` : ""}` : null,
-    eu.priceCents !== null ? `übrige EU (${EU_COUNTRIES.length} Länder) ${price(eu.priceCents)}` : null,
+    eu.priceCents !== null ? `übrige EU (${EU_COUNTRIES.length} Länder) ${price(eu.priceCents)}${EU_ONLINE_ORDERS ? "" : " (Bestellung über Anfrage, Online-Kasse derzeit nur Deutschland)"}` : null,
     "andere Länder auf Anfrage",
     company.shippingCarrier ? `Versand mit ${company.shippingCarrier}` : null,
     `ab Lager ${delivery.from} bis ${delivery.to} Werktage`,
