@@ -1323,7 +1323,7 @@
       "pieceCaption": "A peça",
       "plateCaption": "A prancha",
       "toOverview": "Voltar à visão geral",
-      "guideLink": "{name}, explicado",
+      "guideLink": "Saiba mais: {name}",
       "next": "A seguir: {name}",
       "moreInfo": "Vantagens e observações",
       "colorRegion": "Exemplos de cor do ateliê, deslize para ver",

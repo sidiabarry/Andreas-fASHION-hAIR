@@ -1323,7 +1323,7 @@
       "pieceCaption": "La pieza",
       "plateCaption": "La lámina",
       "toOverview": "Volver al resumen",
-      "guideLink": "{name}, explicado",
+      "guideLink": "Más información: {name}",
       "next": "Siguiente: {name}",
       "moreInfo": "Ventajas y notas",
       "colorRegion": "Ejemplos de color del taller, deslice para ver todos",

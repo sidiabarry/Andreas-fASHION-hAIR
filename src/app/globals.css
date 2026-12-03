@@ -251,7 +251,7 @@ body.af-body {
 .af-card__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .af-card__name { font-weight: 550; letter-spacing: -0.015em; }
 .af-card__price { font-family: var(--af-mono); font-size: 0.86rem; white-space: nowrap; }
-.af-card__sub { margin-top: 4px; color: var(--af-muted); font-size: 0.9rem; }
+.af-card__sub { margin-top: 4px; color: var(--af-muted); font-size: 0.9rem; hyphens: manual; }
 
 /* ---------- split ---------- */
 .af-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -309,7 +309,7 @@ body.af-body {
 .af-foot { border-top: 1px solid var(--af-line); padding-block: 64px 40px; }
 .af-foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 40px; }
 .af-foot__h { margin: 0 0 16px; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); font-weight: 500; }
-.af-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.af-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .af-foot a:hover { color: var(--af-gold); }
 .af-foot__base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--af-line); color: var(--af-muted); font-size: 0.86rem; }
 @media (max-width: 860px) { .af-foot__grid { grid-template-columns: 1fr 1fr; } }
@@ -431,8 +431,9 @@ body.af-body {
 .af-social a:hover { border-color: var(--af-gold); color: var(--af-gold); }
 .af-social svg { width: 18px; height: 18px; }
 .af-foot__legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.af-foot__legal a { display: inline-flex; min-height: 44px; align-items: center; }
-.af-foot li a { display: inline-flex; min-height: 32px; align-items: center; }
+/* Zielgröße mind. 44 × 44 px (besucher.md Regel 5), auch für kurze Wörter wie „AGB“ */
+.af-foot__legal a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
+.af-foot li a { display: inline-flex; min-height: 44px; align-items: center; }
 .af-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--af-line); }
 .af-values > div { padding: 30px 28px 10px 0; }
 .af-values > div + div { padding-left: 28px; border-left: 1px solid var(--af-line); }
@@ -1413,3 +1414,12 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round {
 .af-hx__pieceimg { background: #e8dfd7; }
 .af-hx__pieceimg img { object-fit: contain !important; }
 .af-hx__piece:hover .af-hx__pieceimg img { transform: none; }
+
+/* Formularfelder und Kästchen: Fokus deutlich sichtbar (WCAG 2.4.7/2.4.13) – 2 px Ring in der Fokusfarbe (Tinte, im Dunkeln Gold),
+   zusätzlich zum Randwechsel. Überschreibt das frühere „outline: none“ nur bei Tastaturfokus. */
+.af-body :is(input, select, textarea):focus-visible,
+.af-body .af-ui-field:focus-visible { outline: 2px solid var(--af-focus, var(--af-ink)); outline-offset: 2px; }
+.af-body .af-check input:focus-visible { outline-offset: 3px; }
+
+/* Zielhöhe 44 px auch für Linien-Links (z. B. „Als Anfrage senden“ in der Kasse) */
+.af-cta-line { min-height: 44px; }

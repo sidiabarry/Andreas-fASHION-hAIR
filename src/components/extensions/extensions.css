@@ -433,7 +433,8 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xt-compare table { width: auto; min-width: 0; }
   .xt-compare th, .xt-compare td { width: 148px; padding: 12px; }
   .xt-compare thead th:first-child, .xt-compare tbody th { width: 132px; }
-  .xt-compare tbody th { letter-spacing: 0.12em; }
+  /* Zeilenköpfe am Handy in der Textschrift (keine winzigen Mono-Versalien), Silbentrennung erlaubt */
+  .xt-compare tbody th { font-family: var(--af-sans); font-size: 0.875rem; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--af-ink); hyphens: auto; }
   .xt-compare__scroll { scroll-snap-type: x mandatory; scroll-padding-left: 132px; }
   .xt-compare :is(thead th, td):not(:first-child) { scroll-snap-align: start; }
 
