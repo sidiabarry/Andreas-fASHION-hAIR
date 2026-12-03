@@ -45,7 +45,7 @@
 /* rg-pill: Goldrand, nie gefüllt; nur „Auf Anfrage“ und die Sprungleisten */
 .rg-pill { display: inline-flex; align-items: center; padding: 4px 12px; border: 1px solid var(--af-gold); border-radius: 999px; font-family: var(--af-mono); font-size: 0.7rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--af-gold); hyphens: none; }
 /* Links im Satz (Versandkosten im Preishinweis): Zielfläche 44 px hoch, ohne die Zeile zu verschieben */
-.rg small .af-link { padding-block: 12px; }
+.rg small .af-link { padding-block: 13px; }
 
 /* ---------- Fotorahmen und Tafel ---------- */
 .rg-frame { display: grid; align-content: start; gap: var(--af-space-3); min-width: 0; margin: 0; }
@@ -378,8 +378,7 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
   .rg-cover, .rg-more, .rg-ask, .rg-faq { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 20px; }
   .rg-glass { grid-template-columns: minmax(0, 1fr); }
   .rg-shop__head, .rg-pieces { grid-column: 1 / -1; }
-  .rg-head { grid-column: 1 / span 6; }
-  .rg-index { grid-column: 1 / span 5; }
+  .rg-head, .rg-index { grid-column: 1 / span 5; }
   .rg-index__stage { grid-column: 6 / -1; }
   .rg-more > :is(.rg-h2, .rg-more__list) { grid-column: 1 / span 5; }
   .rg-more__frame { grid-column: 6 / -1; }
@@ -392,9 +391,11 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
 }
 /* Ohne Bühne (kein Zeiger, schmaler als 901 px): Liste breiter */
 @media (min-width: 761px) and (max-width: 900px), (min-width: 761px) and (hover: none) {
+  .rg-head { grid-column: 1 / span 6; }
   .rg-index { grid-column: 1 / -1; }
 }
 @media (min-width: 1081px) and (hover: none) {
+  .rg-head { grid-column: 1 / span 7; }
   .rg-index { grid-column: 1 / span 8; }
 }
 
@@ -443,7 +444,7 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
   .rg-more__frame { grid-row: auto; margin-top: var(--af-space-7); }
   .rg-faq > .rg-jump { position: static; margin-bottom: var(--af-space-6); }
   .rg-group + .rg-group { margin-top: var(--af-space-7); }
-  .rg-faq .af-faq summary { min-height: 56px; }
+  .rg-faq .af-faq summary { min-height: 56px; padding-block: 6px; }
   .rg-entry { padding-block: var(--af-space-4); }
   .rg-entry::before { display: none; }
   .rg-term { padding-left: 48px; }
