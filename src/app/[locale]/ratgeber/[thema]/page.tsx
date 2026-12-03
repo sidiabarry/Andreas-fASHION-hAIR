@@ -4,16 +4,22 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
 import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagram";
+import { SwipeRegion } from "@/components/extensions/SwipeRegion";
 import { JsonLd } from "@/components/JsonLd";
-import { ProductCard } from "@/components/product/ProductCard";
 import { GuideAsk } from "@/components/ratgeber/GuideAsk";
+import { GuideBuy } from "@/components/ratgeber/GuideBuy";
 import { GuideFacts } from "@/components/ratgeber/GuideFacts";
-import { byCategory } from "@/data/catalog";
-import { GUIDE_PUBLISHED, GUIDE_TOPICS, GUIDE_UPDATED, guideDate, guideTopic } from "@/data/guide";
-import { METHOD_FACTS } from "@/data/methods";
+import { GuideFrame } from "@/components/ratgeber/GuideFrame";
+import { GuidePieces } from "@/components/ratgeber/GuidePieces";
+import { GuideSign } from "@/components/ratgeber/GuideSign";
+import { ROMAN } from "@/components/ratgeber/shared";
+import { byCategory, imageKindOf, productText } from "@/data/catalog";
+import type { Product } from "@/data/catalog";
+import { GUIDE_PUBLISHED, GUIDE_TOPICS, GUIDE_UPDATED, guideTopic } from "@/data/guide";
+import { METHOD_FACTS, methodShowcases } from "@/data/methods";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { methodOf } from "@/lib/collection";
+import { METHOD_IDS, methodOf } from "@/lib/collection";
 import type { MethodId } from "@/lib/collection";
 import { breadcrumbJsonLd, guideArticleJsonLd } from "@/lib/jsonld";
 import { clip, pageMetadata, siteUrl } from "@/lib/seo";
@@ -34,6 +40,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/ratgeber
   });
 }
 
+/** Kopfbild: höchstens 345 px breit am Schreibtisch, ein Drittel bei 761–1080, 78 vw in der Wischleiste am Handy. */
+const FRAME_SIZES = "(min-width: 1081px) 345px, (min-width: 761px) 31vw, 78vw";
+
 export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ratgeber/[thema]">) {
   const { locale: raw, thema } = await params;
   const locale = raw as Locale;
@@ -49,11 +58,23 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
   const answer = t(`guide.topics.${topic.slug}.answer` as "guide.topics.genius-weft.answer");
   const name = method ? m(method, "name") : t("pdp.endsFullLabel");
   const url = `${siteUrl()}/${locale}/ratgeber/${topic.slug}`;
-  const [updatedBefore, updatedAfter] = t("guide.updated", { date: "\u0000" }).split("\u0000");
 
   // Sofort bestellbar: freie Packungen dieser Technik bzw. Double-Drawn-Packungen (Katalog, ohne verkaufte)
   const sold = await soldSlugs();
-  const pieces = byCategory("extensions").filter((p) => !p.sold && !sold.has(p.slug) && (method ? methodOf(p) === method : p.ends === "full"));
+  const available = (p: Product) => !p.sold && !sold.has(p.slug);
+  const pieces = byCategory("extensions").filter((p) => available(p) && (method ? methodOf(p) === method : p.ends === "full"));
+
+  // Leitstück, Nahaufnahme und Film aus derselben Quelle wie die Extensions-Seite; bei Double Drawn das erste freie Stück
+  const showcase = method ? (methodShowcases(available).find((s) => s.id === method) ?? null) : null;
+  const lead = method ? (showcase?.image ? (showcase.products.find((p) => p.image === showcase.image) ?? null) : null) : (pieces[0] ?? null);
+  const leadAlt = lead
+    ? t(imageKindOf(lead) === "staged" ? "product.imageAltStaged" : "product.imageAlt", { name: productText(lead, locale).name, subtitle: productText(lead, locale).subtitle })
+    : "";
+  const ddSecond = !method && lead ? (lead.secondImage ?? lead.extraImages?.[0] ?? null) : null;
+  // Variante: Foto und Tafel (Technik mit freiem Stück), Tafel allein (nur auf Anfrage), zwei Fotos (Double Drawn),
+  // nur Text (Double Drawn ohne freies Stück)
+  const variant = method ? (lead ? "piece" : "request") : lead ? "ends" : "text";
+  const index = method ? METHOD_IDS.indexOf(method) : -1;
 
   const yes = t("ext.compare.yes");
   const reuse = (id: MethodId) => {
@@ -61,6 +82,13 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
     return value === "always" ? t("ext.compare.always") : value === "yes" ? yes : value === "newTape" ? t("ext.compare.newTape") : t("ext.compare.regrow");
   };
   const others = GUIDE_TOPICS.filter((other) => other.method && other.slug !== topic.slug);
+  const legend = <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />;
+  const plate = method ? (
+    <div className="xe-plate rg-plate">
+      <MethodDiagram id={method} loading="eager" title={t("ext.labels.diagram", { name })} />
+      {legend}
+    </div>
+  ) : null;
 
   return (
     <main className="af-page af-zone-light rg" data-zone="light">
@@ -84,23 +112,69 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
         ])}
       />
       <article className="af-wrap rg-wrap">
-        <nav aria-label={t("common.breadcrumb")} className="af-crumb">
-          <ol>
-            <li>
-              <Link href="/ratgeber">{t("guide.crumb")}</Link>
-            </li>
-            <li aria-current="page">{name}</li>
-          </ol>
-        </nav>
-        <header className="rg-head">
-          <h1 className="rg-h1">{question}</h1>
-          <p className="rg-answer">{answer}</p>
-        </header>
+        <div className="rg-top" data-variant={variant}>
+          {/* Kopf: Pfad, Kennzeile, Frage, Antwort unmittelbar danach, Kaufzeile */}
+          <header className="rg-hero">
+            <nav aria-label={t("common.breadcrumb")} className="af-crumb rg-crumb">
+              <ol>
+                <li>
+                  <Link href="/ratgeber">{t("guide.crumb")}</Link>
+                </li>
+                <li aria-current="page">{name}</li>
+              </ol>
+            </nav>
+            {method ? (
+              <p className="rg-meta">
+                <span aria-hidden="true" className="rg-num rg-meta__num">
+                  {ROMAN[index]}
+                </span>
+                <span aria-hidden="true" className="rg-meta__rule" />
+                <span className="rg-micro">{t("ext.labels.count", { n: index + 1 })}</span>
+                {variant === "request" ? <span className="rg-pill">{t("ext.labels.onRequestBadge")}</span> : null}
+              </p>
+            ) : (
+              <p className="rg-eyebrow rg-meta">{t("guide.kicker")}</p>
+            )}
+            <h1 className="rg-title">{question}</h1>
+            <p className="rg-answer">{answer}</p>
+            <GuideBuy locale={locale} pieces={pieces} product={name} />
+          </header>
 
-        {method ? (
-          <>
-            <div className="rg-pair">
+          {/* Rechts wird gezeigt: das Stück (mit Film, wo vorhanden) und die Tafel; nur auf Anfrage: die Tafel allein */}
+          {variant === "piece" && lead ? (
+            <SwipeRegion className="rg-pair" label={t("ext.labels.pairRegion", { name })}>
+              <GuideFrame
+                alt={leadAlt}
+                caption={t("ext.labels.pieceCaption")}
+                film={showcase?.film ? { label: t("ext.labels.film"), pause: t("ext.labels.motionPause"), src: showcase.film.src } : null}
+                priority
+                sizes={FRAME_SIZES}
+                src={lead.image}
+              />
+              <figure className="rg-frame">
+                <div className="rg-frame__box rg-frame__box--plate">{plate}</div>
+                <figcaption className="rg-micro">{t("ext.labels.plateCaption")}</figcaption>
+              </figure>
+            </SwipeRegion>
+          ) : null}
+          {variant === "request" ? (
+            <figure className="rg-solo">
+              {plate}
+              <figcaption className="rg-micro">{t("ext.labels.plateCaption")}</figcaption>
+            </figure>
+          ) : null}
+          {variant === "ends" && lead ? (
+            <SwipeRegion className="rg-pair" label={t("ext.labels.pairRegion", { name })}>
+              <GuideFrame alt={leadAlt} caption={t("ext.labels.pieceCaption")} priority sizes={FRAME_SIZES} src={lead.image} />
+              {ddSecond ? <GuideFrame alt="" caption={t("ext.labels.detailCaption")} sizes={FRAME_SIZES} src={ddSecond} /> : null}
+            </SwipeRegion>
+          ) : null}
+
+          {/* Auf einen Blick: Angaben, Vorteile, Hinweise (Double Drawn: wie die Spitzen fallen) */}
+          {method ? (
+            <section aria-labelledby="rg-facts-title" className="rg-glance">
               <GuideFacts
+                id="rg-facts-title"
                 rows={[
                   { label: t("ext.labels.who"), value: m(method, "who") },
                   { label: t("ext.labels.fix"), value: m(method, "fix") },
@@ -111,112 +185,91 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
                 ]}
                 title={t("guide.factsTitle")}
               />
-              <figure className="rg-plate">
-                <MethodDiagram id={method} loading="lazy" title={t("ext.labels.diagram", { name })} />
-                <figcaption>
-                  <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />
-                </figcaption>
-              </figure>
-            </div>
-            <div className="rg-section rg-cols">
-              <section aria-labelledby="rg-pros" className="rg-facts">
-                <h2 className="rg-h2" id="rg-pros">
-                  {t("ext.labels.pros")}
-                </h2>
-                <ul className="rg-list">
-                  {list(method, "pros").map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-              <section aria-labelledby="rg-consider" className="rg-facts">
-                <h2 className="rg-h2" id="rg-consider">
-                  {t("ext.labels.consider")}
-                </h2>
-                <ul className="rg-list">
-                  {list(method, "consider").map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          </>
-        ) : (
-          <section aria-labelledby="rg-ends" className="rg-section">
-            <h2 className="rg-h2" id="rg-ends">
-              {t("pdp.endsTitle")}
-            </h2>
-            <p className="rg-text">{t("pdp.endsLead")}</p>
-            <div className="rg-boxes">
-              <div className="rg-box">
-                <h3 className="rg-h3">{t("pdp.endsTaperedLabel")}</h3>
-                <p className="rg-text">{t("pdp.endsTaperedText")}</p>
+              <div className="rg-lists">
+                <section aria-labelledby="rg-pros">
+                  <h2 className="rg-h3" id="rg-pros">
+                    {t("ext.labels.pros")}
+                  </h2>
+                  <ul className="rg-ticks">
+                    {list(method, "pros").map((item) => (
+                      <li className="rg-text" key={item}>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section aria-labelledby="rg-consider">
+                  <h2 className="rg-h3" id="rg-consider">
+                    {t("ext.labels.consider")}
+                  </h2>
+                  <ul className="rg-notes">
+                    {list(method, "consider").map((item) => (
+                      <li className="rg-text" key={item}>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               </div>
-              <div className="rg-box">
-                <h3 className="rg-h3">{t("pdp.endsFullLabel")}</h3>
-                <p className="rg-text">{t("pdp.endsFullText")}</p>
-              </div>
-            </div>
-          </section>
-        )}
-
-        <section aria-labelledby="rg-shop" className="rg-section">
-          <h2 className="rg-h2" id="rg-shop">
-            {t("ext.labels.inShop")}
-          </h2>
-          {pieces.length ? (
-            <div className="af-grid">
-              {pieces.map((product) => (
-                <ProductCard key={product.slug} locale={locale} product={product} />
-              ))}
-            </div>
+            </section>
           ) : (
-            <>
-              <p className="rg-text">{t("ext.labels.onRequest")}</p>
-              <Link className="rg-line" href={{ pathname: "/anfrage", query: { produkt: name, thema: "extensions" } }}>
-                {t("ext.labels.requestCta")} <Arrow />
-              </Link>
-            </>
+            <section aria-labelledby="rg-ends" className="rg-glance">
+              <div className="rg-glance__facts">
+                <h2 className="rg-h2" id="rg-ends">
+                  {t("pdp.endsTitle")}
+                </h2>
+                <p className="rg-lead">{t("pdp.endsLead")}</p>
+              </div>
+              <div className="rg-ends">
+                <div>
+                  <h3 className="rg-h3">{t("pdp.endsTaperedLabel")}</h3>
+                  <p className="rg-text">{t("pdp.endsTaperedText")}</p>
+                </div>
+                <div>
+                  <h3 className="rg-h3">{t("pdp.endsFullLabel")}</h3>
+                  <p className="rg-text">{t("pdp.endsFullText")}</p>
+                </div>
+              </div>
+            </section>
           )}
-        </section>
 
-        <nav aria-labelledby="rg-others" className="rg-section">
+          <GuideSign locale={locale} />
+
+          {variant === "piece" && showcase?.detail ? <GuideFrame alt="" caption={t("ext.labels.detailCaption")} className="rg-detail" sizes="(min-width: 1081px) 397px, (min-width: 761px) 31vw, 100vw" src={showcase.detail} /> : null}
+        </div>
+
+        <GuidePieces locale={locale} pieces={pieces} product={name} />
+
+        <nav aria-labelledby="rg-others" className="rg-next">
+          <p className="rg-eyebrow">{t("ext.nav.label")}</p>
           <h2 className="rg-h2" id="rg-others">
             {method ? t("guide.othersTitle") : t("guide.techniquesTitle")}
           </h2>
-          <ul className="rg-others">
+          <ul className="rg-next__list">
             {others.map((other) => (
               <li key={other.slug}>
-                <Link href={`/ratgeber/${other.slug}`}>
-                  <span className="rg-others__name">{m(other.method!, "name")}</span>
-                  <span className="rg-others__tag">{m(other.method!, "tagline")}</span>
+                <Link className="rg-next__row" href={`/ratgeber/${other.slug}`}>
+                  <span aria-hidden="true" className="rg-next__seal">
+                    <MethodDiagram id={other.method!} loading="lazy" title="" variant="detail" />
+                  </span>
+                  <span aria-hidden="true" className="rg-num rg-next__num">
+                    {ROMAN[METHOD_IDS.indexOf(other.method!)]}
+                  </span>
+                  <span className="rg-next__txt">
+                    <span className="rg-row">{m(other.method!, "name")}</span>
+                    <span className="rg-small">{m(other.method!, "tagline")}</span>
+                  </span>
+                  <Arrow />
                 </Link>
               </li>
             ))}
           </ul>
-          <Link className="rg-line" href="/extensions">
+          <Link className="rg-link" href="/extensions">
             {t("guide.compareLink")} <Arrow />
           </Link>
         </nav>
 
         <GuideAsk product={name} topic="extensions" />
-
-        <footer className="rg-foot">
-          <p>
-            {updatedBefore}
-            <time dateTime={GUIDE_UPDATED}>{guideDate(locale)}</time>
-            {updatedAfter}
-          </p>
-          <p>
-            {t.rich("guide.source", {
-              link: (chunks) => (
-                <Link className="af-link" href="/ueber-andrea">
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </p>
-        </footer>
       </article>
     </main>
   );

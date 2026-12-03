@@ -1566,7 +1566,7 @@
     "askText": "Envíe una foto de su cabello con luz de día. Recibirá una recomendación honesta antes de hacer su pedido.",
     "askForm": "Enviar una consulta",
     "updated": "Actualizado: {date}",
-    "source": "Texto: <link>Andréia Pereira Da Costa</link>, taller Andréia's Fashion Hair, Iserlohn.",
+    "source": "<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>taller Andréia's Fashion Hair, Iserlohn.</place>",
     "crumb": "Guía",
     "topics": {
       "clip-in-extensions": {
@@ -1651,7 +1651,13 @@
         "term": "Precio por unidad",
         "text": "El precio por unidad es el precio por kilogramo. Aparece junto al precio de los paquetes de extensiones para poder comparar paquetes de distinto peso."
       }
-    }
+    },
+    "titleEm": "Extensiones y postizos, *explicados en breve*",
+    "buyFrom": "Disponible ya desde {price}",
+    "buyAt": "Disponible ya por {price}",
+    "askJump": "Enviar una foto y recibir una recomendación",
+    "tableAll": "Ver la tabla completa",
+    "onPage": "En esta página"
   },
   "faqPage": {
     "metaTitle": "Preguntas frecuentes sobre pedido, envío y extensiones",
@@ -1671,6 +1677,7 @@
     "visibleQ": "¿Se nota un postizo con base nano skin?",
     "holdQ": "¿Cómo se sujeta un postizo con clips?",
     "priceQ": "¿Cuánto cuestan las extensiones, los toppers y las pelucas?",
-    "priceA": "Los paquetes de extensiones cuestan actualmente de {extFrom} a {extTo}; los toppers, de {topperFrom} a {topperTo}; las pelucas, de {wigFrom} a {wigTo}. El precio figura en cada pieza; no se cobra IVA (§ 19 UStG)."
+    "priceA": "Los paquetes de extensiones cuestan actualmente de {extFrom} a {extTo}; los toppers, de {topperFrom} a {topperTo}; las pelucas, de {wigFrom} a {wigTo}. El precio figura en cada pieza; no se cobra IVA (§ 19 UStG).",
+    "titleEm": "Sus preguntas, *respondidas en breve*"
   }
 }

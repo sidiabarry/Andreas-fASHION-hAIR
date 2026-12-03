@@ -1566,7 +1566,7 @@
     "askText": "Send a photo of your hair in daylight. You will receive an honest recommendation before you order.",
     "askForm": "Send an enquiry",
     "updated": "Last updated: {date}",
-    "source": "Written by <link>Andréia Pereira Da Costa</link>, Atelier Andréia's Fashion Hair, Iserlohn.",
+    "source": "<label>Written by</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andréia's Fashion Hair, Iserlohn.</place>",
     "crumb": "Guide",
     "topics": {
       "clip-in-extensions": {
@@ -1651,7 +1651,13 @@
         "term": "Unit price",
         "text": "The unit price is the price per kilogram. It appears next to the price of extension packs so that packs of different weights can be compared."
       }
-    }
+    },
+    "titleEm": "Hair extensions and hairpieces, *briefly explained*",
+    "buyFrom": "Ready to order from {price}",
+    "buyAt": "Ready to order for {price}",
+    "askJump": "Send a photo and get a recommendation",
+    "tableAll": "Show the full table",
+    "onPage": "On this page"
   },
   "faqPage": {
     "metaTitle": "Frequently asked questions on ordering, shipping and extensions",
@@ -1671,6 +1677,7 @@
     "visibleQ": "Can people tell I'm wearing a hairpiece with a nano skin base?",
     "holdQ": "How is a hairpiece with clips attached?",
     "priceQ": "What do extensions, toppers and wigs cost?",
-    "priceA": "Extension packs currently cost {extFrom} to {extTo}, toppers {topperFrom} to {topperTo}, wigs {wigFrom} to {wigTo}. The price is shown on every piece; no VAT is charged (§ 19 UStG)."
+    "priceA": "Extension packs currently cost {extFrom} to {extTo}, toppers {topperFrom} to {topperTo}, wigs {wigFrom} to {wigTo}. The price is shown on every piece; no VAT is charged (§ 19 UStG).",
+    "titleEm": "Your questions, *briefly answered*"
   }
 }
