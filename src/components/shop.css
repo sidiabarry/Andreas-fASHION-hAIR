@@ -495,7 +495,7 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
 
 /* Grundpreis gut lesbar (§ 4 Abs. 1 PAngV: „klar erkennbar und gut lesbar“): volle Deckkraft, Textfarbe gedämpft (6,5 : 1), nicht kleiner als die Zeile */
 .af-body .af-base { color: var(--af-muted); font-size: 1em; opacity: 1; }
-.af-body .af-card__sub:last-child { font-size: 0.8rem; }
+.af-body .af-card__sub:last-child { font-size: 0.875rem; }
 
 /* KI-Hinweis (KI-Verordnung Art. 50 Abs. 4 und 5: klar, unterscheidbar, barrierefrei, beim ersten Zeigen) – ruhig, aber voll lesbar */
 .af-body .af-imgnote { color: var(--af-muted); font-size: 0.8125rem !important; opacity: 1; }

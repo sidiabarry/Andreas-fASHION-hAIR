@@ -260,6 +260,7 @@ html[data-motion="paused"] .fx-canvas { opacity: 0.55; }
 .piece__body { display: grid; gap: 4px; }
 .piece__name { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.35rem; line-height: 1.1; }
 .piece[data-size="l"] .piece__name { font-size: clamp(1.5rem, 2vw, 1.9rem); }
+.piece__name a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 .piece__sub { margin: 0; color: var(--af-muted); font-size: 0.92rem; }
 .piece__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .piece__price { font-family: var(--af-mono); font-size: 0.98rem; font-weight: 600; letter-spacing: 0.04em; color: var(--af-gold); }

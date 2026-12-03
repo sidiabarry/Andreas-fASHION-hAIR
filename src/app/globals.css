@@ -1418,7 +1418,8 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round {
 
 /* Grundpreis (§ 4 PAngV, Pflicht neben dem Preis): ruhig, nicht blass */
 .af-base { font-size: 1em; color: var(--af-muted); white-space: nowrap; }
-.af-hx__pieceunit, .af-card__sub:last-child { font-size: 0.8125rem; }
+.af-hx__pieceunit { font-size: 0.8125rem; }
+.af-card__sub:last-child { font-size: 0.875rem; }
 .af-pdp__price .af-pricenote, .af-pricenote { font-size: 0.8125rem; }
 
 /* Hero-Extensions: ganzes Stück sichtbar (Hochformat-Fotos nicht beschneiden) */
