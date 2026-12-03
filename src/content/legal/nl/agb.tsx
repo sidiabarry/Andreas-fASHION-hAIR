@@ -77,13 +77,13 @@ export default function Page({ company: c }: { company: Company }) {
           </p>
         ) : (
           <>
-            <p>U kunt met de volgende betaalwijzen betalen. De betaalgegevens sturen wij mee met de orderbevestiging.</p>
+            <p>U kunt met de volgende betaalwijzen betalen. De betaalgegevens vindt u direct na uw bestelling op de overzichtspagina van de bestelling; daarnaast sturen wij ze mee met de orderbevestiging.</p>
             <ul>
               {c.payments.prepayment ? (
-                <li><strong>Vooruitbetaling per overschrijving:</strong> maak het totaalbedrag binnen 7 dagen na ontvangst van de orderbevestiging over. Wij verzenden na ontvangst van de betaling. Blijft de betaling ondanks herinnering uit, dan kunnen wij de overeenkomst ontbinden.</li>
+                <li><strong>Vooruitbetaling per overschrijving:</strong> u kunt het totaalbedrag direct na uw bestelling overmaken, uiterlijk binnen 7 dagen na ontvangst van de orderbevestiging. Wij verzenden na ontvangst van de betaling. Blijft de betaling ondanks herinnering uit, dan kunnen wij de overeenkomst ontbinden.</li>
               ) : null}
               {c.payments.paypal ? (
-                <li><strong>PayPal:</strong> na de orderbevestiging ontvangt u een betaalverzoek van PayPal. Betaal binnen 7 dagen. Daarnaast gelden de voorwaarden van PayPal. Verzending na ontvangst van de betaling.</li>
+                <li><strong>PayPal:</strong> u kunt direct na de bestelling betalen via de PayPal-knop op de overzichtspagina van de bestelling, of u ontvangt na de orderbevestiging een betaalverzoek van PayPal. Betaal uiterlijk 7 dagen na de orderbevestiging. Daarnaast gelden de voorwaarden van PayPal. Verzending na ontvangst van de betaling.</li>
               ) : null}
               {c.payments.paypalInstallments ? <li><strong>Betalen in termijnen via PayPal:</strong> als PayPal u deze optie aanbiedt, kunt u na een kredietcontrole door PayPal in termijnen betalen. Het krediet sluit u rechtstreeks met PayPal als kredietgever; diens voorwaarden en precontractuele informatie gelden. Wij verlenen zelf geen krediet. Uw koopovereenkomst met ons blijft ongewijzigd.</li> : null}
               {c.payments.bankTransfer ? (
@@ -134,6 +134,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>De wettelijke rechten bij gebreken zijn van toepassing (artikelen 434 e.v. BGB). De termijn voor aanspraken wegens gebreken bedraagt twee jaar vanaf de levering van de goederen.</li>
           <li>Neem bij een gebrek contact met ons op: {c.email}, telefoon {c.phone}, of per post: {addressLine(c)}.</li>
           <li>Een aanvullende commerciële garantie geven wij alleen als wij die bij een product uitdrukkelijk vermelden.</li>
+          <li>De productafbeeldingen in de shop zijn met AI bewerkt, vooral licht en achtergrond; bij de extensions zijn vorm, volume en schikking geënsceneerd. De vermelding staat telkens bij de afbeelding. Echte opnamen en films uit het atelier zijn als zodanig gemarkeerd.</li>
         </ol>
       </section>
 
