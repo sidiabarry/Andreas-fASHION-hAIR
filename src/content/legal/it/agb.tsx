@@ -77,13 +77,13 @@ export default function Page({ company: c }: { company: Company }) {
           </p>
         ) : (
           <>
-            <p>Può pagare con i seguenti metodi. Le inviamo i dati di pagamento con la conferma d'ordine.</p>
+            <p>Può pagare con i seguenti metodi. Trova i dati di pagamento subito dopo l'ordine nella pagina di riepilogo dell'ordine; inoltre glieli inviamo con la conferma d'ordine.</p>
             <ul>
               {c.payments.prepayment ? (
-                <li><strong>Pagamento anticipato con bonifico:</strong> bonifichi l'importo totale entro 7 giorni dal ricevimento della conferma d'ordine. Spediamo dopo il ricevimento del pagamento. Se il pagamento non perviene nonostante un sollecito, possiamo recedere dal contratto.</li>
+                <li><strong>Pagamento anticipato con bonifico:</strong> può bonificare l'importo totale subito dopo l'ordine, al più tardi entro 7 giorni dal ricevimento della conferma d'ordine. Spediamo dopo il ricevimento del pagamento. Se il pagamento non perviene nonostante un sollecito, possiamo recedere dal contratto.</li>
               ) : null}
               {c.payments.paypal ? (
-                <li><strong>PayPal:</strong> dopo la conferma d'ordine riceve una richiesta di pagamento PayPal. Paghi entro 7 giorni. Si applicano inoltre le condizioni di PayPal. Spediamo dopo il ricevimento del pagamento.</li>
+                <li><strong>PayPal:</strong> può pagare subito dopo l'ordine con il pulsante PayPal nella pagina di riepilogo dell'ordine oppure riceve, dopo la conferma d'ordine, una richiesta di pagamento PayPal. Paghi al più tardi 7 giorni dopo la conferma d'ordine. Si applicano inoltre le condizioni di PayPal. Spediamo dopo il ricevimento del pagamento.</li>
               ) : null}
               {c.payments.paypalInstallments ? <li><strong>Pagamento rateale tramite PayPal:</strong> se PayPal Le offre questa opzione, può pagare a rate previa verifica del merito creditizio da parte di PayPal. Il credito è concluso direttamente con PayPal in qualità di finanziatore; si applicano le sue condizioni e informazioni precontrattuali. Noi non concediamo credito. Il Suo contratto di vendita con noi non ne è influenzato.</li> : null}
               {c.payments.bankTransfer ? (
@@ -134,6 +134,7 @@ export default function Page({ company: c }: { company: Company }) {
           <li>Si applicano i diritti di legge in caso di difetti (articoli 434 e seguenti BGB). Il termine per far valere i diritti per difetti è di due anni dalla consegna della merce.</li>
           <li>In caso di difetto ci contatti: {c.email}, telefono {c.phone}, oppure per posta: {addressLine(c)}.</li>
           <li>Concediamo una garanzia convenzionale aggiuntiva solo se la indichiamo espressamente per un prodotto.</li>
+          <li>Le immagini dei prodotti nel negozio sono elaborate con l'IA, soprattutto luce e sfondo; per le extension forma, volume e disposizione sono messi in scena. L'avviso è riportato accanto a ciascuna immagine. Le foto e i filmati reali dell'atelier sono contrassegnati come tali.</li>
         </ol>
       </section>
 

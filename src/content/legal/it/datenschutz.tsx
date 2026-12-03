@@ -60,7 +60,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="anfragen">6. Contatto, consulenza e richieste</h2>
         <p>Quando ci contatta tramite modulo, e-mail o telefono – ad esempio per una consulenza, una realizzazione su misura o una richiesta per saloni – trattiamo i dati che ci comunica (di norma nome, indirizzo e-mail, eventualmente telefono e il Suo messaggio).</p>
         <p>La finalità è gestire la Sua richiesta. La base giuridica è l'articolo 6, paragrafo 1, lettera b), GDPR se la richiesta riguarda un contratto, altrimenti la lettera f) (nostro legittimo interesse a rispondere). Cancelliamo le richieste una volta evase se non ne deriva un contratto, al più tardi 12 mesi dopo l'ultimo contatto. Se viene concluso un contratto, valgono i termini della sezione 15.</p>
-        <p>Salviamo i dati dei moduli nel nostro database e usiamo un servizio di invio e-mail per le notifiche (vedi sezione 12).</p>
+        <p>Salviamo i dati dei moduli nel nostro database e usiamo un servizio di invio e-mail per le notifiche (vedi sezione 12). Se lo desidera, inoltriamo la Sua richiesta anche tramite Telegram; altrimenti la titolare riceve lì solo un breve avviso senza i Suoi dati (sezione 12, «Notifica alla titolare tramite Telegram»).</p>
         {gmail ? (
           <p>La nostra casella di posta è fornita da {GOOGLE_IRELAND} (Gmail). Le e-mail che ci invia e le nostre risposte sono quindi archiviate su server di Google; i dati possono essere trasferiti negli Stati Uniti (vedi sezione 13).</p>
         ) : null}
@@ -71,7 +71,7 @@ export default function Page({ company: c }: { company: Company }) {
         {c.social?.whatsapp ? (
           <>
             <p>Se lo desidera, può scriverci anche tramite WhatsApp. Il fornitore è {WHATSAPP_IRELAND}. WhatsApp fa parte del gruppo Meta; i dati possono essere trasferiti negli Stati Uniti. WhatsApp tratta sotto la propria responsabilità il Suo numero di telefono, il profilo, i metadati della comunicazione (ad esempio l'ora) e – a seconda delle impostazioni – la rubrica. Per i dettagli si veda l'informativa privacy di WhatsApp.</p>
-            <p>Utilizziamo i messaggi solo per rispondere alla Sua richiesta (articolo 6, paragrafo 1, lettere b) o f), GDPR) e cancelliamo le chat una volta evase, al più tardi dopo 12 mesi. Può sempre contattarci per e-mail o telefono. Non ci invii dati sanitari tramite WhatsApp.</p>
+            <p>Utilizziamo i messaggi solo per rispondere alla Sua richiesta e – se ordina tramite WhatsApp – per gestire il Suo ordine. Per un ordine Le chiediamo in chat i dati necessari (nome, indirizzo di consegna, pezzi desiderati e modalità di pagamento); si applica allora la sezione 9. La base giuridica è l'articolo 6, paragrafo 1, lettere b) o f), GDPR. Cancelliamo le chat una volta evase, al più tardi dopo 12 mesi; per gli ordini valgono i periodi di conservazione della sezione 15. Se non desidera usare WhatsApp, può sempre contattarci per e-mail o telefono. Non ci invii dati sanitari tramite WhatsApp.</p>
           </>
         ) : (
           <p>Al momento non offriamo contatti tramite servizi di messaggistica.</p>
@@ -125,11 +125,60 @@ export default function Page({ company: c }: { company: Company }) {
             </li>
           ))}
         </ul>
+        <h3 id="telegram">Notifica alla titolare tramite Telegram</h3>
+        <p>
+          La titolare gestisce le richieste anche tramite il servizio di messaggistica Telegram. A tal
+          fine utilizziamo un nostro bot Telegram che invia messaggi al suo account Telegram. Telegram
+          non è un nostro responsabile del trattamento; Telegram non offre un accordo sul trattamento
+          dei dati.
+        </p>
+        <p>
+          <strong>Senza il Suo consenso</strong> – per ordini, recessi e richieste in cui non spunta la
+          casella relativa a Telegram – la titolare riceve tramite Telegram solo un breve avviso: il
+          tipo di comunicazione, il numero d'ordine o di pratica, per gli ordini i pezzi ordinati e
+          l'importo totale, per le richieste l'argomento scelto. In questo caso non inviamo a Telegram
+          il Suo nome, il Suo indirizzo, l'indirizzo e-mail, il numero di telefono né il Suo messaggio;
+          Telegram non può attribuire l'avviso a nessuna persona. La base giuridica è l'articolo 6,
+          paragrafo 1, lettera f), GDPR; il nostro legittimo interesse consiste nella gestione
+          tempestiva.
+        </p>
+        <p>
+          <strong>Con il Suo consenso</strong> – casella nel modulo di richiesta – inoltriamo alla
+          titolare tramite Telegram, oltre all'e-mail, l'intera richiesta: nome, indirizzo e-mail,
+          eventualmente numero di telefono, argomento, i dati inseriti nel modulo e il Suo messaggio.
+          La base giuridica è il Suo consenso (articolo 6, paragrafo 1, lettera a), GDPR) e, per il
+          trasferimento a Telegram al di fuori dell'UE, il Suo consenso esplicito ai sensi
+          dell'articolo 49, paragrafo 1, lettera a), GDPR. Il consenso è facoltativo; senza di esso
+          gestiamo la Sua richiesta allo stesso modo, per e-mail.
+        </p>
+        <p>
+          Il destinatario è Telegram Messenger Inc., con sede al di fuori dello Spazio economico
+          europeo. Il rappresentante nell'UE ai sensi dell'articolo 27 GDPR è European Data Protection
+          Office (EDPO), Avenue Huart Hamoir 71, 1030 Bruxelles, Belgio. Secondo quanto dichiarato da
+          Telegram, i dati degli utenti registrati nello Spazio economico europeo sono conservati in
+          centri dati nei Paesi Bassi e vengono comunicati a società del gruppo nelle Isole Vergini
+          britanniche e a Dubai (Emirati Arabi Uniti). Telegram è responsabile del proprio trattamento
+          (informativa privacy:{" "}
+          <a href="https://telegram.org/privacy">telegram.org/privacy</a>).
+        </p>
+        <p>
+          Rischi: per le Isole Vergini britanniche e gli Emirati Arabi Uniti non esiste una decisione
+          di adeguatezza della Commissione europea, e tra noi e Telegram non sussistono clausole
+          contrattuali tipo né altre garanzie ai sensi dell'articolo 46 GDPR. I Suoi dati potrebbero
+          quindi non essere tutelati in modo equivalente, le autorità potrebbero accedervi e far
+          valere i Suoi diritti potrebbe risultare più difficile. I messaggi di un bot non sono chat
+          segrete con crittografia end-to-end su Telegram.
+        </p>
+        <p>
+          Può revocare il Suo consenso in qualsiasi momento con effetto per il futuro, ad esempio per
+          e-mail a {c.email}. La titolare cancella il messaggio Telegram non appena la Sua richiesta è
+          stata evasa o Lei revoca il consenso, al più tardi dopo 12 mesi.
+        </p>
       </section>
 
       <section>
         <h2 id="drittland">13. Trasferimenti verso paesi terzi</h2>
-        <p>Alcuni fornitori hanno sede negli Stati Uniti o possono trattare dati lì. Per gli Stati Uniti la Commissione europea ha adottato il 10 luglio 2023 una decisione di adeguatezza (EU-US Data Privacy Framework). I trasferimenti verso imprese certificate si basano sull'articolo 45 GDPR. In aggiunta, o per destinatari non certificati, abbiamo concordato le clausole contrattuali tipo della Commissione europea (articolo 46, paragrafo 2, lettera c), GDPR). Può richiederci una copia. La base applicabile è indicata nell'elenco della sezione 12.</p>
+        <p>Alcuni fornitori hanno sede negli Stati Uniti o possono trattare dati lì. Per gli Stati Uniti la Commissione europea ha adottato il 10 luglio 2023 una decisione di adeguatezza (EU-US Data Privacy Framework). I trasferimenti verso imprese certificate si basano sull'articolo 45 GDPR. In aggiunta, o per destinatari non certificati, abbiamo concordato le clausole contrattuali tipo della Commissione europea (articolo 46, paragrafo 2, lettera c), GDPR). Può richiederci una copia. La base applicabile è indicata nell'elenco della sezione 12. Secondo la nostra valutazione, i brevi avvisi a Telegram non comportano alcun trasferimento dei Suoi dati personali verso un paese terzo, poiché non contengono informazioni che Telegram possa attribuirLe. L'inoltro completo di una richiesta tramite Telegram si basa sul Suo consenso esplicito (articolo 49, paragrafo 1, lettera a), GDPR; dettagli e rischi nella sezione 12).</p>
       </section>
 
       <section>
@@ -193,7 +242,7 @@ export default function Page({ company: c }: { company: Company }) {
         <h2 id="sonstiges">19. Sicurezza, decisioni automatizzate, modifiche</h2>
         <p>La connessione al nostro sito è cifrata con TLS (riconoscibile da «https://»). Non adottiamo decisioni automatizzate né effettuiamo profilazione ai sensi dell'articolo 22 GDPR. Aggiorniamo la presente informativa quando cambiano il sito o la normativa.</p>
         <p>
-          Ultimo aggiornamento: {c.effectiveDate ?? <Missing field="effectiveDate" label="data di entrata in vigore" />}
+          Ultimo aggiornamento: {c.privacyEffectiveDate ?? c.effectiveDate ?? <Missing field="effectiveDate" label="data di entrata in vigore" />}
         </p>
       </section>
     </>
