@@ -976,9 +976,11 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round { background: var(--af-
 .af-hx__spot { grid-area: spot; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--af-raise); border: 1px solid var(--af-line); box-shadow: var(--af-shadow); }
 .af-hx__spothead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 0 6px; }
 .af-hx__spothead .af-mono { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; color: var(--af-ink); }
-.af-hx__arrows { display: flex; gap: 6px; }
-.af-hx__arrows button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--af-field-line); background: var(--af-raise); color: var(--af-ink); transition: background 0.3s var(--af-ease), color 0.3s var(--af-ease); }
-.af-hx__arrows button:hover { background: var(--af-ink); color: var(--af-bg); border-color: var(--af-ink); }
+/* Pfeile: sichtbar 36 px, Trefferfläche 44 px (4 px durchsichtiger Rand, Linie als innerer Schatten); der negative Rand hält Kopfzeile und Überzeile wie bisher */
+.af-hx__arrows { display: flex; gap: 0; margin: -4px -4px -4px -6px; }
+.af-hx__arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 4px solid transparent; background: var(--af-raise) padding-box; box-shadow: inset 0 0 0 1px var(--af-field-line); color: var(--af-ink); transition: background 0.3s var(--af-ease), color 0.3s var(--af-ease); }
+.af-hx__arrows button:hover { background: var(--af-ink) padding-box; color: var(--af-bg); box-shadow: inset 0 0 0 1px var(--af-ink); }
+@media (forced-colors: active) { .af-hx__arrows button { border: 1px solid ButtonText; } }
 .af-hx__stage { position: relative; flex: 1; min-height: 0; }
 .af-hx__piece { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translate3d(16px, 0, 0); pointer-events: none; transition: opacity 0.6s var(--af-ease), transform 0.8s var(--af-ease-out); }
 .af-hx__piece[data-active="true"] { opacity: 1; transform: none; pointer-events: auto; }
@@ -989,8 +991,9 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round { background: var(--af-
 .af-hx__piecename { font-weight: 600; letter-spacing: -0.015em; font-size: 0.98rem; line-height: 1.25; }
 .af-hx__piecesub { grid-column: 1; font-size: 0.84rem; color: var(--af-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .af-hx__pieceprice { grid-column: 2; grid-row: 1 / span 2; padding: 7px 11px; border-radius: 999px; background: var(--af-cream); font-family: var(--af-sans); font-size: 0.95rem; font-weight: 600; color: var(--af-gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.af-hx__dots { display: flex; justify-content: center; }
-.af-hx__dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; }
+/* Punkte: 44 px Trefferfläche; sie reicht in den Abstand darüber, sodass die Karte so hoch bleibt wie mit 24 px */
+.af-hx__dots { display: flex; justify-content: center; margin-top: -10px; }
+.af-hx__dots button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
 .af-hx__dots span { display: block; width: 6px; height: 6px; border-radius: 999px; background: var(--af-field-line); opacity: 0.5; transition: width 0.4s var(--af-ease), background 0.4s var(--af-ease), opacity 0.4s var(--af-ease); }
 .af-hx__dots [aria-current="true"] span { width: 20px; background: var(--af-gold-fill); opacity: 1; }
 
@@ -1425,3 +1428,21 @@ a:hover > .af-hx__round, a:focus-visible > .af-hx__round {
 
 /* Zielhöhe 44 px auch für Linien-Links (z. B. „Als Anfrage senden“ in der Kasse) */
 .af-cta-line { min-height: 44px; }
+
+/* Ziele 44 × 44 px (Hausregel, besucher.md Regel 5): Logo, kurze Fußzeilen-Links („Pony“, pt „Guia“), Brotkrume */
+.af-homelink { min-width: var(--af-touch); min-height: var(--af-touch); }
+.af-foot li a { min-width: var(--af-touch); }
+.af-crumb a, .af-crumb li { min-height: var(--af-touch); }
+.af-crumb a { min-width: var(--af-touch); justify-content: center; }
+
+/* Kästchen in .af-check: 44 × 44 px Trefferfläche, sichtbar bleibt das 22-px-Kästchen.
+   Der 11 px breite Rand ist durchsichtig, Hintergrund und Linie liegen nur innen (background-clip, innerer Schatten).
+   Negative Ränder halten die Zeile so hoch wie bisher; das Kästchen steht an derselben Stelle. */
+.af-body .af-check input.af-ui-check { box-sizing: border-box; width: 44px; height: 44px; min-height: 44px; margin: -9px 0 -11px -11px; border: 11px solid transparent; border-radius: 17px; background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--af-field-line); }
+.af-body .af-check input.af-ui-check:checked { border-color: transparent; background-color: var(--af-ink); background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--af-ink); }
+.af-body .af-check input.af-ui-check[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--af-err); }
+.af-body .af-check input.af-ui-check:focus-visible { outline-offset: -8px; }
+@media (forced-colors: active) {
+  .af-body .af-check input.af-ui-check { width: 22px; height: 22px; min-height: 22px; margin: 2px 0 0; border: 1px solid CanvasText; border-radius: 6px; }
+  .af-body .af-check input.af-ui-check:focus-visible { outline-offset: 3px; }
+}

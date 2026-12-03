@@ -209,7 +209,8 @@
 .rg-entry__seal .xd { width: 56px; height: 56px; }
 .rg-entry__num { grid-area: num; font-size: 1.3rem; }
 .rg-entry__name { grid-area: name; transition: color var(--af-dur) var(--af-ease); }
-.rg-entry__link { color: inherit; }
+/* Der Link liegt über der ganzen Zeile (::after); der Innenabstand macht auch den Link selbst 44 px hoch, ohne die Zeile zu verschieben */
+.rg-entry__link { padding-block: 10px; color: inherit; }
 .rg-entry__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 4px; }
 .rg-entry__link:focus-visible { outline: 0; }
 .rg-entry__link:focus-visible::after { outline: 2px solid var(--af-focus); outline-offset: 3px; }
