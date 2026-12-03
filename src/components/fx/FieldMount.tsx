@@ -1,17 +1,20 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
 import { useEffect, useState } from "react";
 
-/** Lädt das Goldfeld erst im Browser und getrennt vom Seiten-Bundle (kein Einfluss auf LCP). */
-const AtelierField = dynamic(() => import("./AtelierField"), { ssr: false });
+/**
+ * Lädt das Goldfeld erst im Browser und getrennt vom Seiten-Bundle (kein Einfluss auf LCP). Bewusst ohne next/dynamic:
+ * Lädt der Code-Teil nicht (Funkloch), wird der Fehler geschluckt – die Seite bleibt vollständig, nur ohne Feld
+ * (wie GoldSeamMount).
+ */
 
 /**
  * Hängt das Goldfeld erst ein, wenn die Seite fertig geladen ist und der Browser Luft hat. So konkurriert es
  * weder mit der Erstdarstellung noch mit dem Hydrieren und dem Filmstart. Eingeblendet wird es sanft (home.css).
  */
 export function FieldMount() {
-  const [ready, setReady] = useState(false);
+  const [Field, setField] = useState<ComponentType | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -21,7 +24,12 @@ export function FieldMount() {
     const schedule = () => {
       if (cancelled) return;
       const go = () => {
-        if (!cancelled) setReady(true);
+        if (cancelled) return;
+        import("./AtelierField")
+          .then((m) => {
+            if (!cancelled) setField(() => m.default);
+          })
+          .catch(() => {});
       };
       handle = hasIdle ? window.requestIdleCallback(go, { timeout: 2500 }) : window.setTimeout(go, 400);
     };
@@ -35,5 +43,5 @@ export function FieldMount() {
     };
   }, []);
 
-  return ready ? <AtelierField /> : null;
+  return Field ? <Field /> : null;
 }

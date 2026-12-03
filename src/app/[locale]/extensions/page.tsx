@@ -69,6 +69,12 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const inShop = showcases.filter((s) => s.products.length > 0).map((s) => s.id);
   const loosePacks = packs.filter((p) => !methodOf(p));
   const minPrice = packs.length ? Math.min(...packs.map((p) => p.priceCents)) : null;
+  // Grundpreis zur „ab“-Angabe (PAngV): Packungsgröße und Preis je kg genau dieser günstigsten Packung
+  const cheapest = minPrice !== null ? packs.find((p) => p.priceCents === minPrice) : undefined;
+  const cheapestUnit = cheapest ? unitInfo(cheapest) : null;
+  const fromBase = cheapestUnit?.baseCents
+    ? `${cheapestUnit.kind === "set" ? t("product.setSize", { grams: cheapestUnit.grams, pieces: cheapestUnit.parts }) : t("product.spec.packValue", { grams: cheapestUnit.grams })}\u00a0· ${t("product.unitPrice", { amount: formatPrice(cheapestUnit.baseCents, locale) })}`
+    : null;
   const whatsapp = company.social.whatsapp;
   const m = (id: MethodId, key: string) => t(`ext.methods.${id}.${key}`);
   const legend = <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />;
@@ -163,7 +169,12 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
               </a>
               <a className="af-cta-line" href="#packungen">
                 {t("ext.hero.ctaShop")}
-                {minPrice !== null ? <span className="xe-hero__from">{t("ext.hero.priceFrom", { price: formatPrice(minPrice, locale) })}</span> : null}
+                {minPrice !== null ? (
+                  <span className="xe-hero__from">
+                    {t("ext.hero.priceFrom", { price: formatPrice(minPrice, locale) })}
+                    {fromBase ? <span className="xe-hero__base">{` (${fromBase})`}</span> : null}
+                  </span>
+                ) : null}
               </a>
             </div>
             <ul className="xe-proof">
@@ -670,7 +681,7 @@ async function PackRow({ product, locale }: { product: Product; locale: Locale }
   const text = productText(product, locale);
   const unit = unitInfo(product);
   const cm = Number.parseInt(product.length, 10);
-  const size = [cm > 0 ? t("spec.lengthValue", { cm }) : null, unit ? (unit.kind === "set" ? t("setSize", { grams: unit.grams, pieces: unit.parts }) : t("packSize", { grams: unit.grams })) : null].filter(Boolean).join(" · ");
+  const size = [cm > 0 ? t("spec.lengthValue", { cm }) : null, unit ? (unit.kind === "set" ? t("setSize", { grams: unit.grams, pieces: unit.parts }) : t("packSize", { grams: unit.grams })) : null, unit?.baseCents ? t("unitPrice", { amount: formatPrice(unit.baseCents, locale) }) : null].filter(Boolean).join("\u00a0· ");
   return (
     <Link className="xt-pack" href={`/produkt/${product.slug}`}>
       <span className="xt-pack__img">
