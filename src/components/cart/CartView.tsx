@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { useCart } from "@/components/cart/CartProvider";
@@ -14,11 +14,32 @@ import { MAX_QUANTITY } from "@/lib/cart";
 import { formatPrice } from "@/lib/money";
 import { ShippingProgress } from "./ShippingProgress";
 
-export function CartView({ checkoutOpen, contact }: { checkoutOpen: boolean; contact: { phone: string; phoneHref: string; email: string; whatsapp: string | null } }) {
+export function CartView({
+  checkoutOpen,
+  contact,
+  priceNote,
+}: {
+  checkoutOpen: boolean;
+  contact: { phone: string; phoneHref: string; email: string; whatsapp: string | null };
+  /** Pflichtangaben zum Preis (§ 19 UStG, Versandkosten), serverseitig gerendert */
+  priceNote?: ReactNode;
+}) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const cart = useCart();
   const [announce, setAnnounce] = useState("");
+  // Handy: Summe und nächster Schritt in einer ruhigen Leiste, solange der Knopf der Zusammenfassung nicht zu sehen ist
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [barVisible, setBarVisible] = useState(false);
+  const hasItems = cart.ready && cart.items.length > 0;
+  useEffect(() => {
+    const anchor = ctaRef.current;
+    if (!hasItems || !anchor || !("IntersectionObserver" in window)) return;
+    // Oben verdeckt die Kopfzeile (72 px), unten zählt ein nur angeschnittener Knopf nicht als sichtbar
+    const observer = new IntersectionObserver(([entry]) => setBarVisible(!entry.isIntersecting), { rootMargin: "-72px 0px -56px 0px", threshold: 0 });
+    observer.observe(anchor);
+    return () => observer.disconnect();
+  }, [hasItems]);
 
   if (!cart.ready) {
     return <p className="af-lead af-cartview">{t("common.loading")}</p>;
@@ -51,33 +72,34 @@ export function CartView({ checkoutOpen, contact }: { checkoutOpen: boolean; con
                 </Link>
                 <p className="af-note">{product.subtitle}</p>
                 {product.unit ? <p className="af-note">{unitText(t, product.unit, locale)}</p> : null}
-                {product.unique ? (
-                  <p className="af-unique">{t("cart.unique")}</p>
-                ) : (
-                  <div className="af-qty">
-                    <label className="af-note" htmlFor={`qty-${product.slug}`}>
-                      {t("cart.quantity")}
-                    </label>
-                    <select className="af-ui-field af-ui-select" id={`qty-${product.slug}`} onChange={(event) => cart.setQuantity(product.slug, Number(event.target.value))} value={quantity}>
-                      {Array.from({ length: MAX_QUANTITY }, (_, i) => i + 1).map((value) => (
-                        <option key={value} value={value}>
-                          {value}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                <button
-                  aria-label={t("cart.removeLabel", { name: product.name })}
-                  className="af-line__remove"
-                  onClick={() => {
-                    cart.remove(product.slug);
-                    setAnnounce(t("cart.removed", { name: product.name }));
-                  }}
-                  type="button"
-                >
-                  {t("cart.remove")}
-                </button>
+                {product.unique ? <p className="af-unique">{t("cart.unique")}</p> : null}
+                <div className="af-line__actions">
+                  {product.unique ? null : (
+                    <div className="af-qty">
+                      <label className="af-note" htmlFor={`qty-${product.slug}`}>
+                        {t("cart.quantity")}
+                      </label>
+                      <select className="af-ui-field af-ui-select" id={`qty-${product.slug}`} onChange={(event) => cart.setQuantity(product.slug, Number(event.target.value))} value={quantity}>
+                        {Array.from({ length: MAX_QUANTITY }, (_, i) => i + 1).map((value) => (
+                          <option key={value} value={value}>
+                            {value}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                  <button
+                    aria-label={t("cart.removeLabel", { name: product.name })}
+                    className="af-line__remove"
+                    onClick={() => {
+                      cart.remove(product.slug);
+                      setAnnounce(t("cart.removed", { name: product.name }));
+                    }}
+                    type="button"
+                  >
+                    {t("cart.remove")}
+                  </button>
+                </div>
               </div>
               <span className="af-card__price">{formatPrice(product.priceCents * quantity, locale)}</span>
             </li>
@@ -100,14 +122,17 @@ export function CartView({ checkoutOpen, contact }: { checkoutOpen: boolean; con
           <span>{t("cart.shipping")}</span>
           <span>{shipping === 0 ? t("checkout.shippingFree") : formatPrice(shipping, locale)}</span>
         </div>
+        {priceNote ? <div className="af-sum__vat">{priceNote}</div> : null}
         <ShippingProgress subtotalCents={cart.subtotalCents} />
         <p className="af-note">{t("cart.shippingFrom")}</p>
         {checkoutOpen ? (
-          <Link className="af-cta-band af-glass af-glass--gold" href="/kasse">
-            {t("cart.toCheckout")} <Arrow />
-          </Link>
+          <div ref={ctaRef}>
+            <Link className="af-cta-band af-glass af-glass--gold" href="/kasse">
+              {t("cart.toCheckout")} <Arrow />
+            </Link>
+          </div>
         ) : (
-          <div className="af-stack" style={{ "--gap": "14px" } as React.CSSProperties}>
+          <div className="af-stack" ref={ctaRef} style={{ "--gap": "14px" } as React.CSSProperties}>
             <h2 className="af-h3">{t("cart.inquiryTitle")}</h2>
             <p className="af-note">{t("cart.inquiryLead")}</p>
             <Link className="af-cta-band af-glass af-glass--gold" href={{ pathname: "/anfrage", query: { thema: "bestellung" } }}>
@@ -134,6 +159,16 @@ export function CartView({ checkoutOpen, contact }: { checkoutOpen: boolean; con
         )}
         <p className="af-note">{t("cart.lead")}</p>
       </aside>
+
+      <div aria-hidden={!barVisible} aria-label={t("cart.subtotal")} className="af-sticky af-zone-light af-cartbar" data-visible={barVisible} inert={!barVisible} role="region">
+        <div className="af-sticky__info">
+          <span className="af-cartbar__label">{t("cart.subtotal")}</span>
+          <span className="af-card__price">{formatPrice(cart.subtotalCents, locale)}</span>
+        </div>
+        <Link className="af-sticky__btn af-glass af-glass--gold af-glass--lens af-glass--caps" href={checkoutOpen ? "/kasse" : { pathname: "/anfrage", query: { thema: "bestellung" } }}>
+          {checkoutOpen ? t("cart.toCheckout") : t("cart.inquiryCta")}
+        </Link>
+      </div>
     </div>
   );
 }

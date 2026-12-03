@@ -384,6 +384,13 @@ body.af-body {
 .af-check a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--af-gold); }
 .af-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .af-line__remove { min-height: 44px; display: inline-flex; align-items: center; }
+/* Menge und Entfernen mit Abstand nebeneinander (nicht aneinandergeklebt) */
+.af-line__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px; }
+/* Warenkorb: § 19 UStG und Versandhinweis direkt unter den Summen, gut lesbar */
+.af-sum__vat { font-size: 0.875rem; line-height: 1.45; color: var(--af-muted); }
+.af-sum__vat small { font-size: inherit; }
+/* Warenkorb am Handy: feste Leiste mit Zwischensumme und „Zur Kasse“ (wie die Kaufleiste der Produktseite) */
+.af-cartbar__label { font-size: 0.8125rem; line-height: 1.3; color: var(--af-muted); }
 .af-qty { display: inline-flex; align-items: center; gap: 8px; }
 .af-body .af-qty select { width: 84px; min-height: 44px; height: 44px; padding-inline: 12px; }
 .af-msg a { text-decoration: underline; text-underline-offset: 3px; }
