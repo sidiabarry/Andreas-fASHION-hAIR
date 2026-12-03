@@ -275,6 +275,16 @@
 }
 /* Schmale Handys: Name, Untertitel und Steuerhinweis brechen öfter um (besonders auf Portugiesisch und Spanisch) */
 @media (max-width: 380px) { .af-pdp .af-pdp__gallery { --pdp-rest: 492px; } }
+/* Tablet (761–900 px): Die Kaufleiste steht hier von Anfang an unten. Der Galerieblock wird höchstens so breit,
+ * dass Bild (3:4), Lupen und KI-Hinweis im ersten Bildschirm über der Leiste liegen; die Galerie selbst bleibt,
+ * wie sie ist. --pdp-rest-t: Kopfzeile und Brotkrume (180), KI-Hinweis (48), Leiste mit Rand (87), Luft. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .af-pdp .af-pdp__gallery {
+    --pdp-rest-t: 330px;
+    width: min(100%, max(300px, calc((100svh - var(--pdp-rest-t)) * 0.75)));
+    justify-self: center;
+  }
+}
 
 /* ===== Illustrationen der Produktseite: Länge, Scheitel, Gewicht ===== */
 .af-pdp__figure { width: min(100%, 400px); }
