@@ -1319,6 +1319,7 @@
       "pieceCaption": "The piece",
       "plateCaption": "The plate",
       "toOverview": "Back to overview",
+      "guideLink": "{name} explained",
       "next": "Next: {name}",
       "moreInfo": "Benefits and notes",
       "colorRegion": "Colour examples from the atelier, swipe to see all",

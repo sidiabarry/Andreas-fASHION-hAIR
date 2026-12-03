@@ -1319,6 +1319,7 @@
       "pieceCaption": "Das Stück",
       "plateCaption": "Die Tafel",
       "toOverview": "Zur Übersicht",
+      "guideLink": "{name} kurz erklärt",
       "next": "Weiter: {name}",
       "moreInfo": "Vorteile und Hinweise",
       "colorRegion": "Farbbeispiele aus dem Atelier, zum Wischen",

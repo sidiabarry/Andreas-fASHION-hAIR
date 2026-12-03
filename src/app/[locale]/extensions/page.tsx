@@ -16,6 +16,7 @@ import { ExtensionsInquiry } from "@/components/product/ExtensionsInquiry";
 import { ProductCard } from "@/components/product/ProductCard";
 import { company } from "@/config/company";
 import { byCategory, productText, unitInfo } from "@/data/catalog";
+import { guideSlugOf } from "@/data/guide";
 import type { Product } from "@/data/catalog";
 import { METHOD_FACTS, methodShowcases } from "@/data/methods";
 import type { Locale } from "@/i18n/locales";
@@ -468,6 +469,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                     </Link>
                   ) : null}
                   <div className="xt-ch__nav">
+                    <Link className="xt-link" href={`/ratgeber/${guideSlugOf(s.id)}`}>
+                      {t("ext.labels.guideLink", { name })}
+                    </Link>
                     <a className="xt-link" href="#techniken">
                       {t("ext.labels.toOverview")}
                     </a>
