@@ -75,6 +75,7 @@ Gedrehte, überlappende oder gefächerte Bilder; Balkendiagramme; Kasten im Kast
 
 | F Goldfeld (nach B) | fünf neue Dateien in `src/components/fx/` (`GoldSeamMount.tsx`, `GoldSeam.tsx`, `seamEngine.ts`, `seamShapes.ts`, `gold-seam.css`), in `src/app/[locale]/extensions/page.tsx` nur Einhängen und `data-gf…`-Attribute | keine |
 | G Kollektion | Rumpf von `CollectionPage` in `src/app/[locale]/kollektion/page.tsx` (nicht `generateMetadata`, nicht `JsonLd`), `src/components/catalog/**` (neu: `FilterBar.tsx`, `FilterEnhance.tsx`, `collection.css`), `src/components/product/SortSelect.tsx` | `collection.*` (nur neue Schlüssel) |
+| J Ratgeber und Fragen (Vorgabe `J-ratgeber.md`) | `src/app/[locale]/ratgeber/**` (Rumpf; `generateMetadata` und `JsonLd` unverändert), `src/app/[locale]/fragen/page.tsx` (Rumpf), `src/components/ratgeber/**` | `guide.*`, `faqPage.*` (Wortlaut bestehender Antworten unverändert; `guide.source` darf Marken `<label>`/`<place>` bekommen) |
 
 Niemand ändert `shop.css`, übrige Teile von `globals.css`, `Header.tsx`, `src/data/catalog.ts`, bestehende Dateien in `src/components/fx/`. Texte: neue Schlüssel in de, en, es, pt (pt-BR, „você“) am Ende des eigenen Namensraums anhängen, Datei nicht umsortieren.
 
