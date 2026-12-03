@@ -109,6 +109,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     spotlightPrev: t("hero.spotlightPrev"),
     spotlightShow: t.raw("hero.spotlightShow") as string,
     spotlightTitle: t("home.ext.galleryLabel"),
+    ask: whatsappHref ? { href: whatsappHref, label: t("product.askWhatsappShort"), note: whatsappNote } : null,
     symbolImage,
     title: t("hero.line1"),
   };
@@ -175,7 +176,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <FieldMount />
       <Reveal />
 
-      <HeroShowcase pieces={spotlight} t={showcase} />
+      <HeroShowcase pieces={spotlight} priceNote={<PriceNote locale={locale} />} t={showcase} />
 
       <Ribbon items={strings("home.ribbon", v)} label={t("home.ribbonLabel")} />
 

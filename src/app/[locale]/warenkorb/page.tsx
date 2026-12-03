@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CartView } from "@/components/cart/CartView";
+import { PriceNote } from "@/components/product/PriceNote";
 import { company } from "@/config/company";
 import type { Locale } from "@/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -28,6 +29,7 @@ export default async function CartPage({ params }: PageProps<"/[locale]/warenkor
         <CartView
           checkoutOpen={siteMode().checkoutOpen}
           contact={{ email: company.email, phone: company.phone, phoneHref: company.phoneHref, whatsapp: company.social.whatsapp }}
+          priceNote={<PriceNote locale={locale as Locale} />}
         />
         </div>
       </div>

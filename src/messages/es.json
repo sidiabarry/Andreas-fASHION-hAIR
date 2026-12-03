@@ -458,7 +458,8 @@
     "smallBusiness": "No se aplica IVA conforme al § 19 de la ley alemana del IVA (pequeña empresa).",
     "inclVat": "IVA legal incluido",
     "unknownVat": "Precio final",
-    "plusShipping": "más <link>gastos de envío</link>"
+    "plusShipping": "más <link>gastos de envío</link>",
+    "plusShippingStart": "Más <link>gastos de envío</link>"
   },
   "collection": {
     "title": "La colección",
@@ -542,8 +543,8 @@
     "items": "Artículos",
     "deliveryAddress": "Dirección de entrega",
     "deliveryTime": "Plazo de entrega",
-    "deliveryTimeDe": "Normalmente de {from} a {to} días laborables tras la confirmación personal, envío con {carrier}.",
-    "deliveryTimeEu": "Normalmente de {from} a {to} días laborables tras la confirmación personal, envío con {carrier}. A otros países de la UE puede tardar unos días más.",
+    "deliveryTimeDe": "De {from} a {to} días hábiles dentro de Alemania: con pago anticipado y PayPal, a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato. Envío con {carrier}.",
+    "deliveryTimeEu": "El plazo al extranjero se lo indicamos antes de la celebración del contrato. Envío con {carrier}.",
     "deliveryCustom": "Las piezas a medida necesitan de {mFrom} a {mTo} días laborables.",
     "payment": "Pago",
     "paymentText": "No se cobra nada automáticamente. Tras el envío, transfiere cómodamente con el código QR en su app bancaria, enseguida o tras la confirmación personal. Si lo desea, también con PayPal.",
@@ -1259,7 +1260,10 @@
       ],
       "filmLabel": "Vídeo del atelier: cortina extrafina, rizado natural",
       "tileLabel": "Ver {name}",
-      "filmKicker": "Película del taller"
+      "filmKicker": "Película del taller",
+      "askLead": "¿Prefiere preguntar primero?",
+      "askWhatsapp": "Escribir por WhatsApp",
+      "askInquiry": "Enviar una consulta"
     },
     "nav": {
       "label": "Técnicas",
@@ -1319,7 +1323,7 @@
       "pieceCaption": "La pieza",
       "plateCaption": "La lámina",
       "toOverview": "Volver al resumen",
-      "guideLink": "{name}, explicado",
+      "guideLink": "Más información: {name}",
       "next": "Siguiente: {name}",
       "moreInfo": "Ventajas y notas",
       "colorRegion": "Ejemplos de color del taller, deslice para ver todos",

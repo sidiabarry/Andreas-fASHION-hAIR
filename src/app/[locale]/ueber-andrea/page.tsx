@@ -40,13 +40,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "about" });
   const th = await getTranslations({ locale, namespace: "home" });
+  const tcol = await getTranslations({ locale, namespace: "collection" });
   const tm = await getTranslations({ locale, namespace: "meta" });
   const v = homeValues(locale);
   const chapters = t.raw("chapters") as Chapter[];
   const trust = (t.raw("trust") as unknown[]).map((_, i) => ({ text: t(`trust.${i}.text`, v), title: t(`trust.${i}.title`, v) }));
   const colors = COLOR_IDS.map((id) => getProductById(id))
     .filter((p) => p !== undefined)
-    .map((p) => ({ image: imageOf(p.id, p.image), name: productText(p, locale).subtitle, slug: p.slug }));
+    .map((p) => ({ image: imageOf(p.id, p.image), name: productText(p, locale).subtitle, restyled: p.restyled, slug: p.slug }));
   const a = company.address;
   const symbol = th("symbolImage");
   const wa = whatsappHref;
@@ -195,16 +196,22 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
             <p className="h-lead h-in">{chapters[6].text}</p>
             {quote(6)}
           </div>
-          <ul aria-label={t("colorsLabel")} className="aa-tones h-in">
-            {colors.map((c, i) => (
-              <li key={c.slug} style={{ "--k": i } as CSSProperties}>
-                <Link href={`/produkt/${c.slug}`}>
-                  <Image alt="" fill sizes="(max-width: 900px) 25vw, 12vw" src={c.image} />
-                  <span>{c.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="aa-tonesbox h-in">
+            <ul aria-label={t("colorsLabel")} className="aa-tones">
+              {colors.map((c, i) => (
+                <li key={c.slug} style={{ "--k": i } as CSSProperties}>
+                  <Link href={`/produkt/${c.slug}`}>
+                    <span className="aa-tones__img">
+                      <Image alt="" fill sizes="(max-width: 900px) 25vw, 12vw" src={c.image} />
+                    </span>
+                    <span className="aa-tones__name">{c.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {/* KI-Hinweis wie in Kollektion und Startseite: beim ersten Zeigen bearbeiteter Produktfotos, gut lesbar */}
+            {colors.some((c) => c.restyled) ? <p className="aa-tones__note">{tcol("imageNote")}</p> : null}
+          </div>
         </div>
       </section>
 

@@ -458,7 +458,8 @@
     "smallBusiness": "Conforme o § 19 da Lei alemã do IVA (UStG), não é cobrado IVA.",
     "inclVat": "IVA legal incluído",
     "unknownVat": "Preço final",
-    "plusShipping": "mais <link>custos de envio</link>"
+    "plusShipping": "mais <link>custos de envio</link>",
+    "plusShippingStart": "Mais <link>custos de envio</link>"
   },
   "collection": {
     "title": "A coleção",
@@ -542,8 +543,8 @@
     "items": "Itens",
     "deliveryAddress": "Endereço de entrega",
     "deliveryTime": "Prazo de entrega",
-    "deliveryTimeDe": "Em geral, de {from} a {to} dias úteis após a confirmação pessoal, com envio via {carrier}.",
-    "deliveryTimeEu": "Em geral, de {from} a {to} dias úteis após a confirmação pessoal, com envio via {carrier}. Para outros países da UE, pode levar alguns dias a mais.",
+    "deliveryTimeDe": "De {from} a {to} dias úteis dentro da Alemanha – no pagamento antecipado e no PayPal, a partir do dia seguinte ao recebimento do pagamento; nos demais casos, a partir do dia seguinte à celebração do contrato. Envio via {carrier}.",
+    "deliveryTimeEu": "O prazo de entrega para o exterior é informado antes da celebração do contrato. Envio via {carrier}.",
     "deliveryCustom": "Peças sob medida levam de {mFrom} a {mTo} dias úteis.",
     "payment": "Pagamento",
     "paymentText": "Nada é debitado automaticamente. Depois de enviar o pedido, você faz a transferência com facilidade pelo QR code no aplicativo do seu banco, na hora ou após a confirmação pessoal. Se preferir, também por PayPal.",
@@ -1259,7 +1260,10 @@
       ],
       "filmLabel": "Vídeo do ateliê: tela extrafina, cacheado natural",
       "tileLabel": "Ver {name}",
-      "filmKicker": "Vídeo do ateliê"
+      "filmKicker": "Vídeo do ateliê",
+      "askLead": "Prefere perguntar antes?",
+      "askWhatsapp": "Escrever pelo WhatsApp",
+      "askInquiry": "Enviar solicitação"
     },
     "nav": {
       "label": "Técnicas",
@@ -1319,7 +1323,7 @@
       "pieceCaption": "A peça",
       "plateCaption": "A prancha",
       "toOverview": "Voltar à visão geral",
-      "guideLink": "{name}, explicado",
+      "guideLink": "Saiba mais: {name}",
       "next": "A seguir: {name}",
       "moreInfo": "Vantagens e observações",
       "colorRegion": "Exemplos de cor do ateliê, deslize para ver",

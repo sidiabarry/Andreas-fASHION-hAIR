@@ -58,3 +58,15 @@ export function roman(n: number): string {
 export function starParts(text: string): string[] {
   return text.split("*");
 }
+
+/** Beschriftung der Farbzeile in den Spezifikationen aller Sprachen (de „Farbe“, en „Colour“, es „Color“, pt „Cor“). */
+const COLOR_SPEC = /^(?:Farbe|Colour|Color|Cor|Couleur)\s*:\s*(.+)$/i;
+
+/** Farbe aus den Spezifikationen der Seitensprache („Cor: Castanho-escuro“ → „Castanho-escuro“); null, wenn keine Zeile passt. */
+export function colorFromSpecs(specs: readonly string[]): string | null {
+  for (const spec of specs) {
+    const match = COLOR_SPEC.exec(spec);
+    if (match) return match[1];
+  }
+  return null;
+}

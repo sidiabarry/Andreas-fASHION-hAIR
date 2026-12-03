@@ -458,7 +458,8 @@
     "smallBusiness": "No VAT is charged in accordance with § 19 of the German VAT Act (small business).",
     "inclVat": "incl. statutory VAT",
     "unknownVat": "Final price",
-    "plusShipping": "plus <link>shipping</link>"
+    "plusShipping": "plus <link>shipping</link>",
+    "plusShippingStart": "Plus <link>shipping</link>"
   },
   "collection": {
     "title": "The collection",
@@ -542,8 +543,8 @@
     "items": "Items",
     "deliveryAddress": "Delivery address",
     "deliveryTime": "Delivery time",
-    "deliveryTimeDe": "Usually {from} to {to} working days after the personal confirmation, shipped with {carrier}.",
-    "deliveryTimeEu": "Usually {from} to {to} working days after the personal confirmation, shipped with {carrier}. Other EU countries may take a few days longer.",
+    "deliveryTimeDe": "{from} to {to} business days within Germany – for advance payment and PayPal from the day after receipt of payment, otherwise from the day after conclusion of the contract. Shipped with {carrier}.",
+    "deliveryTimeEu": "We will tell you the delivery time abroad before the contract is concluded. Shipped with {carrier}.",
     "deliveryCustom": "Made-to-measure pieces need {mFrom} to {mTo} working days.",
     "payment": "Payment",
     "paymentText": "Nothing is debited automatically. After sending, you transfer conveniently by QR code in your banking app, straight away or after the personal confirmation. PayPal is also possible on request.",
@@ -1259,7 +1260,10 @@
       ],
       "filmLabel": "Film from the atelier: extra-thin weft band, naturally curly",
       "tileLabel": "View {name}",
-      "filmKicker": "Film from the atelier"
+      "filmKicker": "Film from the atelier",
+      "askLead": "Rather ask first?",
+      "askWhatsapp": "Message us on WhatsApp",
+      "askInquiry": "Send an enquiry"
     },
     "nav": {
       "label": "Techniques",

@@ -1,4 +1,6 @@
 import Image, { getImageProps } from "next/image";
+import type { ReactNode } from "react";
+
 import { Arrow } from "@/components/Arrow";
 import { Logo } from "@/components/Logo";
 import type { CategoryId } from "@/data/catalog";
@@ -27,13 +29,15 @@ export type ShowcaseTexts = {
   customKicker: string;
   customTitle: string;
   symbolImage: string;
+  /** Ruhiger Frageweg am Handy (statt „Maßanfertigung anfragen“; die Kachel Maßanfertigung folgt weiter unten) */
+  ask?: { href: string; label: string; note: string } | null;
 };
 
 /**
  * Hero als Schaufenster (Bento): Versprechen + Einstiege nach Bedarf, der Film „Wie neu geboren“ in
  * drei Kapiteln, Extensions mit Preis und Grundpreis, Maßanfertigung. Keine erfundenen Belege, keine Countdowns.
  */
-export function HeroShowcase({ t, pieces }: { t: ShowcaseTexts; pieces: SpotlightPiece[] }) {
+export function HeroShowcase({ t, pieces, priceNote }: { t: ShowcaseTexts; pieces: SpotlightPiece[]; priceNote?: ReactNode }) {
   // Standbild = ERSTES Filmbild (Glut): der Film setzt beim Start nahtlos darauf an. Bei „Bewegung reduzieren“ gleich das
   // Endbild (Haar). Der Browser wählt per <picture> eines von beiden, geladen wird nur dieses.
   const posterSizes = "(max-width: 759px) 100vw, (max-width: 1099px) 60vw, 560px";
@@ -43,24 +47,37 @@ export function HeroShowcase({ t, pieces }: { t: ShowcaseTexts; pieces: Spotligh
   return (
     <section aria-labelledby="hero-title" className="af-hx">
       <div className="af-hx__grid">
+        {/* Am Handy löst sich die Karte auf (display: contents): Versprechen oben, darunter gleich ein Stück mit Foto und Preis,
+            erst dann die Bedarfe. Am Desktop bleibt alles in einer Karte (af-hx__intro ist dort display: contents). */}
         <div className="af-hx__copy">
-          <p className="af-hx__live">
-            <span aria-hidden="true" className="af-hx__dot" />
-            {t.live}
-          </p>
-          <div className="af-hx__head">
-            <h1 className="af-hx__title" id="hero-title">
-              {emphasis(t.title)}
-            </h1>
-            <p className="af-hx__lead">{t.lead}</p>
-            <div className="af-hx__actions">
-              <Link className="h-btn h-btn--gold af-glass af-glass--gold af-hx__primary" data-magnetic="" href="/extensions">
-                <span>{t.ctaExtensions}</span> <Arrow />
-              </Link>
-              <Link className="h-link h-link--glass" href="/massanfertigung">
-                {t.ctaCustom}
-              </Link>
+          <div className="af-hx__intro">
+            <p className="af-hx__live">
+              <span aria-hidden="true" className="af-hx__dot" />
+              {t.live}
+            </p>
+            <div className="af-hx__head">
+              <h1 className="af-hx__title" id="hero-title">
+                {emphasis(t.title)}
+              </h1>
+              <p className="af-hx__lead">{t.lead}</p>
+              <div className="af-hx__actions">
+                <Link className="h-btn h-btn--gold af-glass af-glass--gold af-hx__primary" data-magnetic="" href="/extensions">
+                  <span>{t.ctaExtensions}</span> <Arrow />
+                </Link>
+                <Link className="h-link h-link--glass" data-has-ask={t.ask ? "" : undefined} href="/massanfertigung">
+                  {t.ctaCustom}
+                </Link>
+                {t.ask ? (
+                  <a className="h-link h-link--glass af-hx__ask" href={t.ask.href} rel="noopener noreferrer" target="_blank">
+                    {t.ask.label}
+                    <span className="af-sr"> ({t.ask.note})</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
+            <span aria-hidden="true" className="af-hx__watermark">
+              <Logo size={320} variant="mark" />
+            </span>
           </div>
           <nav aria-labelledby="hx-needs" className="af-hx__needs">
             <p className="af-mono" id="hx-needs">
@@ -77,9 +94,6 @@ export function HeroShowcase({ t, pieces }: { t: ShowcaseTexts; pieces: Spotligh
               ))}
             </ul>
           </nav>
-          <span aria-hidden="true" className="af-hx__watermark">
-            <Logo size={320} variant="mark" />
-          </span>
         </div>
 
         <div className="af-hx__film af-ondark">
@@ -99,7 +113,7 @@ export function HeroShowcase({ t, pieces }: { t: ShowcaseTexts; pieces: Spotligh
           />
         </div>
 
-        <HeroSpotlight nextLabel={t.spotlightNext} note={t.spotlightNote} pieces={pieces} prevLabel={t.spotlightPrev} showTemplate={t.spotlightShow} title={t.spotlightTitle} />
+        <HeroSpotlight nextLabel={t.spotlightNext} note={t.spotlightNote} pieces={pieces} prevLabel={t.spotlightPrev} priceNote={priceNote} showTemplate={t.spotlightShow} title={t.spotlightTitle} />
 
         <Link className="af-hx__ext af-ondark" href="/massanfertigung">
           <Image alt="" fill sizes="(max-width: 759px) 46vw, (max-width: 1099px) 38vw, 300px" src="/assets/content/craft.jpg" />

@@ -31,7 +31,8 @@ export async function PriceNote({ locale, unit, split = false }: { locale: Local
         <span style={{ display: "block" }}>{unitLine}</span>
       ) : null}
       <span className="af-vatnote">
-        {t(key ?? "unknownVat")} {t.rich("plusShipping", { link: (chunks) => <Link className="af-link" href="/versand-und-zahlung">{chunks}</Link> })}
+        {/* Nach dem ganzen Satz zu § 19 UStG beginnt der Versandhinweis neu (en/es/pt groß; de bleibt „zzgl.“) */}
+        {t(key ?? "unknownVat")} {t.rich(key === "smallBusiness" ? "plusShippingStart" : "plusShipping", { link: (chunks) => <Link className="af-link" href="/versand-und-zahlung">{chunks}</Link> })}
       </span>
     </small>
   );
