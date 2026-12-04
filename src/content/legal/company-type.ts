@@ -74,6 +74,11 @@ export type Company = {
   shippingRates?: { domesticCents: number; freeFromCents: number | null; euCents: number | null };
   /** Gesamtlieferzeit lagernder Ware bis zur Zustellung in Deutschland, in Werktagen (nur Zahlen). Standard "2–5". */
   deliveryDays?: string;
+  /**
+   * Gesamtlieferzeit lagernder Ware bis zur Zustellung in die übrigen EU-Länder, in Werktagen (nur Zahlen),
+   * gleicher Fristbeginn wie in Deutschland. Kein Standardwert: fehlt/null = Marker.
+   */
+  deliveryDaysEu?: string | null;
   /** @deprecated Nicht mehr verwendet; ersetzt durch `deliveryDays`. */
   processingDays?: string;
   /** Fertigungszeit bei Maßanfertigung in Werktagen (nur Zahlen). Standard "15–20". */
@@ -100,6 +105,11 @@ export function euro(cents: number, locale = "de-DE"): string {
 
 export function deliveryDaysOf(c: Company): string {
   return c.deliveryDays ?? "2–5";
+}
+
+/** EU-Lieferzeit lagernder Ware; `null`, solange sie nicht bestätigt ist (dann Marker, nie raten). */
+export function deliveryDaysEuOf(c: Company): string | null {
+  return c.deliveryDaysEu ?? null;
 }
 
 export function madeToOrderDaysOf(c: Company): string {

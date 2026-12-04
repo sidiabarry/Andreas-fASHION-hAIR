@@ -1,4 +1,4 @@
-import { type Company, countryNames, anyPayment, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "./company-type";
+import { type Company, countryNames, anyPayment, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "./company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Angabe fehlt: {label}]</mark>
@@ -8,6 +8,7 @@ export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
   const carrier = c.carrier ?? <Missing field="carrier" label="Versanddienstleister" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
+  const euDays = deliveryDaysEuOf(c);
   return (
     <>
       <section>
@@ -48,9 +49,16 @@ export default function Page({ company: c }: { company: Company }) {
             Deutschland{others.length > 0 ? <>, {countryNames(others)}</> : null}; weitere Länder nach
             Absprache.
           </li>
-          <li>Lagernde Stücke sind innerhalb Deutschlands in {deliveryDaysOf(c)} Werktagen bei Ihnen – bei Vorkasse und PayPal ab dem Tag nach Zahlungseingang, sonst ab dem Tag nach Vertragsschluss. Die Lieferzeit ins Ausland nennen wir Ihnen vor Vertragsschluss.</li>
           <li>
-            Maßanfertigungen sind innerhalb Deutschlands in {madeToOrderDaysOf(c)} Werktagen bei Ihnen, gerechnet ab dem Tag, nachdem alle Angaben und – bei Vorkasse oder PayPal – die Zahlung vorliegen.
+            Lagernde Stücke sind innerhalb Deutschlands in {deliveryDaysOf(c)} Werktagen bei Ihnen, in
+            den übrigen Ländern der Europäischen Union in{" "}
+            {euDays ?? <Missing field="deliveryDaysEu" label="Lieferzeit EU" />} Werktagen – jeweils
+            bei Vorkasse und PayPal ab dem Tag nach Zahlungseingang, sonst ab dem Tag nach
+            Vertragsschluss. In Länder außerhalb der Europäischen Union liefern wir nur nach Anfrage;
+            die Lieferzeit nennen wir Ihnen vor Ihrer Bestellung.
+          </li>
+          <li>
+            Maßanfertigungen sind innerhalb Deutschlands in {madeToOrderDaysOf(c)} Werktagen bei Ihnen, gerechnet ab dem Tag, nachdem alle Angaben und – bei Vorkasse oder PayPal – die Zahlung vorliegen. Maßanfertigungen in andere Länder liefern wir nur nach Anfrage; die Lieferzeit nennen wir Ihnen vor Ihrer Bestellung.
           </li>
           <li>
             Einige Pflege-, Klebe- und Lösungsmittelprodukte können wir aus Sicherheitsgründen

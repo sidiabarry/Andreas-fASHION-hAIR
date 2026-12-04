@@ -1,4 +1,4 @@
-import { type Company, UNIVERSAL_ADR, addressLine, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, UNIVERSAL_ADR, addressLine, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Gegeven ontbreekt: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "nl-NL");
   const carrier = c.carrier ?? <Missing field="carrier" label="vervoerder" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -102,9 +103,9 @@ export default function Page({ company: c }: { company: Company }) {
             {others.length > 0 ? <> en naar de volgende landen: {countryNames(others, "nl")}</> : null}. Levering
             naar andere landen is mogelijk na overleg. De verzending gebeurt met {carrier}.
           </li>
-          <li>Levertijd voor artikelen op voorraad binnen Duitsland: {deliveryDaysOf(c)} werkdagen. Bij vooruitbetaling of PayPal begint de termijn op de dag na ontvangst van de betaling, anders op de dag na het sluiten van de overeenkomst. De levertijd voor zendingen naar het buitenland delen wij u vóór het sluiten van de overeenkomst mee.</li>
+          <li>Levertijd voor artikelen op voorraad binnen Duitsland: {deliveryDaysOf(c)} werkdagen; naar de overige landen van de Europese Unie: {euDays ?? <Missing field="deliveryDaysEu" label="levertijd EU" />} werkdagen. In beide gevallen begint de termijn bij vooruitbetaling of PayPal op de dag na ontvangst van de betaling, anders op de dag na het sluiten van de overeenkomst. Naar landen buiten de Europese Unie leveren wij alleen na voorafgaande aanvraag; de levertijd delen wij u vóór uw bestelling mee.</li>
           <li>
-            Maatwerk is binnen Duitsland in {madeToOrderDaysOf(c)} werkdagen bij u. De termijn begint op de dag nadat alle benodigde gegevens en – bij vooruitbetaling of PayPal – de betaling bij ons zijn binnengekomen. De levertijd voor zendingen naar het buitenland delen wij u vóór het sluiten van de overeenkomst mee.
+            Maatwerk is binnen Duitsland in {madeToOrderDaysOf(c)} werkdagen bij u. De termijn begint op de dag nadat alle benodigde gegevens en – bij vooruitbetaling of PayPal – de betaling bij ons zijn binnengekomen. Maatwerk leveren wij naar andere landen alleen na voorafgaande aanvraag; de levertijd delen wij u vóór uw bestelling mee.
           </li>
           <li>Komen de goederen aan met zichtbare transportschade, meld dit dan bij de bezorger en laat het ons kort weten. Uw wettelijke rechten blijven onverlet; uw melding helpt ons aanspraken tegenover de vervoerder geldend te maken.</li>
         </ol>

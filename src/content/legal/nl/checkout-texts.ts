@@ -1,7 +1,8 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /** Nederlandse vertaling van ../checkout-texts.ts (zelfde sleutels en plaatshouders). Alleen de Duitse versie is bindend. */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "nl-NL");
   const vatNote =
     smallBusiness === true
@@ -29,7 +30,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Levertijd: stukken op voorraad binnen Duitsland ${delivery} werkdagen (vooruitbetaling/PayPal: vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst); buitenland: alleen op aanvraag; wij noemen u de levertijd vóór uw bestelling. Maatwerk: zie productpagina.`,
+      `Levertijd: stukken op voorraad binnen Duitsland ${delivery} werkdagen, naar de overige EU-landen ${deliveryEu ?? "[Gegeven ontbreekt: levertijd EU]"} werkdagen (in beide gevallen vooruitbetaling/PayPal: vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst). Landen buiten de EU: alleen op aanvraag; wij noemen u de levertijd vóór uw bestelling. Maatwerk: levertijd binnen Duitsland zie productpagina; naar andere landen alleen op aanvraag.`,
       "Veel stukken zijn unica. Wij controleren de beschikbaarheid persoonlijk; de overeenkomst komt pas tot stand met onze orderbevestiging per e-mail. U kunt direct na het verzenden of na de orderbevestiging betalen.",
       "Maatwerk is uitgesloten van het herroepingsrecht.",
     ],
@@ -138,7 +139,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);

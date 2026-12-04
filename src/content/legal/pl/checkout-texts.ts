@@ -1,7 +1,8 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /** Polskie tłumaczenie ../checkout-texts.ts (te same klucze i znaczniki). Wiążąca jest wyłącznie wersja niemiecka. */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "pl-PL");
   const vatNote =
     smallBusiness === true
@@ -29,7 +30,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Czas dostawy: produkty z magazynu na terenie Niemiec ${delivery} dni roboczych (przedpłata/PayPal: od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy); zagranica: wyłącznie na zapytanie; czas dostawy podamy przed złożeniem zamówienia. Produkty na wymiar: zob. strona produktu.`,
+      `Czas dostawy: produkty z magazynu na terenie Niemiec ${delivery} dni roboczych, do pozostałych państw UE ${deliveryEu ?? "[Brak danych: czas dostawy UE]"} dni roboczych (w obu przypadkach przedpłata/PayPal: od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy). Państwa spoza UE: wyłącznie na zapytanie; czas dostawy podamy przed złożeniem zamówienia. Produkty na wymiar: czas dostawy na terenie Niemiec zob. strona produktu; do innych państw wyłącznie na zapytanie.`,
       "Wiele produktów to egzemplarze unikatowe. Osobiście sprawdzamy dostępność; umowa zostaje zawarta dopiero z naszym potwierdzeniem zamówienia przesłanym e-mailem. Zapłacić mogą Państwo od razu po wysłaniu zamówienia lub po potwierdzeniu zamówienia.",
       "Produkty na wymiar są wyłączone z prawa odstąpienia od umowy.",
     ],
@@ -138,7 +139,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);

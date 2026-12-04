@@ -1,4 +1,4 @@
-import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Eksik bilgi: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "tr-TR");
   const carrier = c.carrier ?? <Missing field="carrier" label="kargo şirketi" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -52,9 +53,9 @@ export default function Page({ company: c }: { company: Company }) {
             Gönderim kargo şirketi ile yapılır: {carrier} – gizli ambalajda ve takip numarasıyla.
             Teslimat ülkeleri: Almanya{others.length > 0 ? <>, {countryNames(others, "tr")}</> : null}; diğer ülkeler anlaşma ile.
           </li>
-          <li>Stoktaki ürünler Almanya içinde {deliveryDaysOf(c)} iş günü içinde size ulaşır – ön ödeme ve PayPal'da ödemenin alındığı günü izleyen günden, diğer durumlarda sözleşmenin kurulduğu günü izleyen günden itibaren. Yurt dışı teslimat süresini sözleşme kurulmadan önce bildiririz.</li>
+          <li>Stoktaki ürünler Almanya içinde {deliveryDaysOf(c)} iş günü, diğer Avrupa Birliği ülkelerinde {euDays ?? <Missing field="deliveryDaysEu" label="AB teslimat süresi" />} iş günü içinde size ulaşır – her iki durumda da ön ödeme ve PayPal'da ödemenin alındığı günü izleyen günden, diğer durumlarda sözleşmenin kurulduğu günü izleyen günden itibaren. Avrupa Birliği dışındaki ülkelere yalnızca talep üzerine teslimat yaparız; teslimat süresini siparişinizden önce bildiririz.</li>
           <li>
-            Ölçüye göre ürünler, tüm bilgiler ve – ön ödeme veya PayPal'da – ödeme alındıktan sonraki günden itibaren Almanya içinde {madeToOrderDaysOf(c)} iş günü içinde size ulaşır.
+            Ölçüye göre ürünler, tüm bilgiler ve – ön ödeme veya PayPal'da – ödeme alındıktan sonraki günden itibaren Almanya içinde {madeToOrderDaysOf(c)} iş günü içinde size ulaşır. Ölçüye göre ürünleri diğer ülkelere yalnızca talep üzerine gönderiyoruz; teslimat süresini siparişinizden önce bildiririz.
           </li>
           <li>Güvenlik nedeniyle bazı bakım, yapıştırıcı ve çözücü ürünlerini her ülkeye gönderemiyoruz. Bunu ürün sayfasında belirtiriz.</li>
         </ul>

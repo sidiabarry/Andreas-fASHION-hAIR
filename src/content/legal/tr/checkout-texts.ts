@@ -1,7 +1,8 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /** ../checkout-texts.ts dosyasının Türkçe çevirisi (aynı anahtarlar ve yer tutucular). Yalnızca Almanca metin bağlayıcıdır. */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "tr-TR");
   const vatNote =
     smallBusiness === true
@@ -29,7 +30,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Teslimat süresi: stoktaki ürünler Almanya içinde ${delivery} iş günü (ön ödeme/PayPal: ödemenin alındığı günü izleyen günden itibaren, diğer durumlarda sözleşmenin kurulduğu günü izleyen günden itibaren); yurt dışı: yalnızca talep üzerine; teslimat süresini siparişinizden önce bildiririz. Ölçüye göre ürünler: ürün sayfasına bakın.`,
+      `Teslimat süresi: stoktaki ürünler Almanya içinde ${delivery} iş günü, diğer AB ülkelerine ${deliveryEu ?? "[Eksik bilgi: AB teslimat süresi]"} iş günü (her iki durumda da ön ödeme/PayPal: ödemenin alındığı günü izleyen günden itibaren, diğer durumlarda sözleşmenin kurulduğu günü izleyen günden itibaren). AB dışındaki ülkeler: yalnızca talep üzerine; teslimat süresini siparişinizden önce bildiririz. Ölçüye göre ürünler: Almanya içi süre için ürün sayfasına bakın; diğer ülkelere yalnızca talep üzerine.`,
       "Ürünlerin birçoğu tektir. Stok durumunu kişisel olarak kontrol ederiz; sözleşme ancak e-posta ile göndereceğimiz sipariş onayıyla kurulur. Ödemeyi siparişi gönderdikten hemen sonra veya sipariş onayından sonra yapabilirsiniz.",
       "Ölçüye göre üretilen ürünlerde cayma hakkı yoktur.",
     ],
@@ -138,7 +139,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);

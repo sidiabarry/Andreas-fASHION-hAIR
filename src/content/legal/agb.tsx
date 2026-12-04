@@ -1,4 +1,4 @@
-import { type Company, countryNames, UNIVERSAL_ADR, addressLine, anyPayment, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "./company-type";
+import { type Company, countryNames, UNIVERSAL_ADR, addressLine, anyPayment, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "./company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Angabe fehlt: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const carrier = c.carrier ?? <Missing field="carrier" label="Versanddienstleister" />;
   return (
     <>
@@ -159,9 +160,16 @@ export default function Page({ company: c }: { company: Company }) {
             . Lieferungen in andere Länder sind nach vorheriger Absprache möglich. Der Versand
             erfolgt mit {carrier}.
           </li>
-          <li>Lieferzeit für lagernde Ware innerhalb Deutschlands: {deliveryDaysOf(c)} Werktage. Die Frist beginnt bei Zahlung per Vorkasse oder PayPal am Tag nach Zahlungseingang, sonst am Tag nach Vertragsschluss. Die Lieferzeit für Sendungen ins Ausland teilen wir Ihnen vor Vertragsschluss mit.</li>
           <li>
-            Maßanfertigungen sind innerhalb Deutschlands in {madeToOrderDaysOf(c)} Werktagen bei Ihnen. Die Frist beginnt am Tag, nachdem alle für die Anfertigung nötigen Angaben bei uns vorliegen und – bei Vorkasse oder PayPal – die Zahlung eingegangen ist. Die Lieferzeit für Sendungen ins Ausland teilen wir Ihnen vor Vertragsschluss mit.
+            Lieferzeit für lagernde Ware innerhalb Deutschlands: {deliveryDaysOf(c)} Werktage; in die
+            übrigen Länder der Europäischen Union:{" "}
+            {euDays ?? <Missing field="deliveryDaysEu" label="Lieferzeit EU" />} Werktage. Die Frist
+            beginnt jeweils bei Zahlung per Vorkasse oder PayPal am Tag nach Zahlungseingang, sonst
+            am Tag nach Vertragsschluss. In Länder außerhalb der Europäischen Union liefern wir nur
+            nach vorheriger Anfrage; die Lieferzeit teilen wir Ihnen vor Ihrer Bestellung mit.
+          </li>
+          <li>
+            Maßanfertigungen sind innerhalb Deutschlands in {madeToOrderDaysOf(c)} Werktagen bei Ihnen. Die Frist beginnt am Tag, nachdem alle für die Anfertigung nötigen Angaben bei uns vorliegen und – bei Vorkasse oder PayPal – die Zahlung eingegangen ist. Maßanfertigungen in andere Länder liefern wir nur nach vorheriger Anfrage; die Lieferzeit teilen wir Ihnen vor Ihrer Bestellung mit.
           </li>
           <li>
             Kommt die Ware mit äußerlich erkennbaren Transportschäden an, bitten wir Sie, dies beim

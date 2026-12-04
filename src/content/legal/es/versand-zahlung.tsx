@@ -1,4 +1,4 @@
-import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Dato pendiente: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "es-ES");
   const carrier = c.carrier ?? <Missing field="carrier" label="empresa de transporte" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -52,9 +53,9 @@ export default function Page({ company: c }: { company: Company }) {
             Enviamos con {carrier}, en un embalaje discreto y con seguimiento. Países de entrega:
             Alemania{others.length > 0 ? <>, {countryNames(others, "es")}</> : null}; otros países previo acuerdo.
           </li>
-          <li>Las piezas en stock le llegan dentro de Alemania en {deliveryDaysOf(c)} días hábiles –con pago anticipado y PayPal, a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato–. El plazo al extranjero se lo indicamos antes de la celebración del contrato.</li>
+          <li>Las piezas en stock le llegan dentro de Alemania en {deliveryDaysOf(c)} días hábiles y en los demás países de la Unión Europea en {euDays ?? <Missing field="deliveryDaysEu" label="plazo de entrega UE" />} días hábiles –en ambos casos, con pago anticipado y PayPal, a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato–. A países fuera de la Unión Europea solo enviamos previa consulta; le indicamos el plazo de entrega antes de que realice su pedido.</li>
           <li>
-            Las piezas a medida le llegan dentro de Alemania en {madeToOrderDaysOf(c)} días hábiles, a contar desde el día siguiente a la recepción de todos los datos y –con pago anticipado o PayPal– del pago.
+            Las piezas a medida le llegan dentro de Alemania en {madeToOrderDaysOf(c)} días hábiles, a contar desde el día siguiente a la recepción de todos los datos y –con pago anticipado o PayPal– del pago. Las piezas a medida solo las enviamos a otros países previa consulta; le indicamos el plazo de entrega antes de que realice su pedido.
           </li>
           <li>Por motivos de seguridad, no podemos enviar algunos productos de cuidado, adhesivos y disolventes a todos los países. Lo indicamos en la página del producto.</li>
         </ul>

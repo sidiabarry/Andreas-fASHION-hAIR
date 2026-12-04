@@ -1,4 +1,4 @@
-import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Gegeven ontbreekt: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "nl-NL");
   const carrier = c.carrier ?? <Missing field="carrier" label="vervoerder" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -52,9 +53,9 @@ export default function Page({ company: c }: { company: Company }) {
             Wij verzenden met {carrier}, discreet verpakt en met track-and-trace. Leverlanden:
             Duitsland{others.length > 0 ? <>, {countryNames(others, "nl")}</> : null}; andere landen na overleg.
           </li>
-          <li>Stukken op voorraad zijn binnen Duitsland in {deliveryDaysOf(c)} werkdagen bij u – bij vooruitbetaling en PayPal vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst. De levertijd naar het buitenland noemen wij u vóór het sluiten van de overeenkomst.</li>
+          <li>Stukken op voorraad zijn binnen Duitsland in {deliveryDaysOf(c)} werkdagen en in de overige landen van de Europese Unie in {euDays ?? <Missing field="deliveryDaysEu" label="levertijd EU" />} werkdagen bij u – in beide gevallen bij vooruitbetaling en PayPal vanaf de dag na ontvangst van de betaling, anders vanaf de dag na het sluiten van de overeenkomst. Naar landen buiten de Europese Unie leveren wij alleen op aanvraag; de levertijd noemen wij u vóór uw bestelling.</li>
           <li>
-            Maatwerk is binnen Duitsland in {madeToOrderDaysOf(c)} werkdagen bij u, gerekend vanaf de dag nadat alle gegevens en – bij vooruitbetaling of PayPal – de betaling binnen zijn.
+            Maatwerk is binnen Duitsland in {madeToOrderDaysOf(c)} werkdagen bij u, gerekend vanaf de dag nadat alle gegevens en – bij vooruitbetaling of PayPal – de betaling binnen zijn. Maatwerk leveren wij naar andere landen alleen op aanvraag; de levertijd noemen wij u vóór uw bestelling.
           </li>
           <li>Om veiligheidsredenen kunnen wij sommige verzorgings-, lijm- en oplosmiddelproducten niet naar elk land verzenden. Wij vermelden dit op de productpagina.</li>
         </ul>
