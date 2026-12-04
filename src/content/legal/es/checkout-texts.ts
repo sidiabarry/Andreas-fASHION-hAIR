@@ -1,7 +1,8 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /** Traducción española de ../checkout-texts.ts (mismas claves y marcadores). Solo la versión alemana es vinculante. */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "es-ES");
   const vatNote =
     smallBusiness === true
@@ -29,7 +30,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Plazo de entrega: piezas en stock dentro de Alemania ${delivery} días hábiles (con pago anticipado/PayPal a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato); envíos al extranjero solo previa consulta; le indicamos el plazo de entrega antes de su pedido. Piezas a medida: véase la página del producto.`,
+      `Plazo de entrega: piezas en stock dentro de Alemania ${delivery} días hábiles, a los demás países de la UE ${deliveryEu ?? "[Dato pendiente: plazo de entrega UE]"} días hábiles (en ambos casos, con pago anticipado/PayPal a partir del día siguiente a la recepción del pago; en los demás casos, a partir del día siguiente a la celebración del contrato). Envíos a países fuera de la UE solo previa consulta; le indicamos el plazo de entrega antes de su pedido. Piezas a medida: plazo dentro de Alemania, véase la página del producto; a otros países solo previa consulta.`,
       "Muchas piezas son únicas. Comprobamos personalmente la disponibilidad; el contrato solo se celebra con nuestra confirmación del pedido por correo electrónico. Puede pagar justo después del envío o tras la confirmación del pedido.",
       "Las piezas fabricadas a medida están excluidas del derecho de desistimiento.",
     ],
@@ -138,7 +139,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);
