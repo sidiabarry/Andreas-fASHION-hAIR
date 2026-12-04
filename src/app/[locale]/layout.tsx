@@ -40,7 +40,18 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     formatDetection: { address: false, email: false, telephone: false },
     metadataBase: new URL(siteUrl()),
     title: { default: t("defaultTitle"), template: t("titleTemplate") },
+    // Search Console und Bing Webmaster: nur den Wert nach „content=“ als Umgebungsvariable in Vercel eintragen,
+    // dann neu bereitstellen. Ohne Variable kein Tag.
+    verification: siteVerification(),
   };
+}
+
+function siteVerification(): Metadata["verification"] {
+  const clean = (value: string | undefined) => value?.trim().replace(/^google-site-verification=/, "") || undefined;
+  const google = clean(process.env.GOOGLE_SITE_VERIFICATION);
+  const bing = clean(process.env.BING_SITE_VERIFICATION);
+  if (!google && !bing) return undefined;
+  return { google, other: bing ? { "msvalidate.01": bing } : undefined };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

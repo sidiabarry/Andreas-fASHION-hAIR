@@ -159,3 +159,6 @@ Auftrag: Produktseiten waren zu lang, die Entscheidung soll schneller fallen, oh
 | Abnahme | Besucherpsychologie Start, Kollektion, Extensions, Ratgeber, Fragen, Über Andrea, Produkt, Warenkorb, Kasse (Handy und Desktop) | dokumentiert in `docs/arbeitsnotizen/abnahme-2026-12-03/` |
 
 Nicht durch Arbeit lösbar, laut Inhaber „kommt später“: Search-Console-Code, Porträt, Filme in höherer Auflösung.
+- Search Console ohne Codeänderung: In Vercel → Projekt → Settings → Environment Variables `GOOGLE_SITE_VERIFICATION`
+  (Wert aus Search Console, mit oder ohne Präfix `google-site-verification=`) anlegen, neu bereitstellen, in Search
+  Console „Bestätigen“. Für Bing genauso `BING_SITE_VERIFICATION`.
