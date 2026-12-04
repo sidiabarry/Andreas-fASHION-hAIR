@@ -1,4 +1,5 @@
 import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /**
  * English convenience translation of ../checkout-texts.ts (same keys and placeholders).
@@ -144,4 +145,4 @@ export function checkoutTextsFor(c: Company): CheckoutTexts {
   return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5", "7–12");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);

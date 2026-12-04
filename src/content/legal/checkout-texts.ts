@@ -1,4 +1,5 @@
 import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "./company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /**
  * Texte für Warenkorb, Kasse, Bestätigungsseite, Widerrufsfunktion und E-Mails (Deutsch,
@@ -179,5 +180,5 @@ export function checkoutTextsFor(c: Company): CheckoutTexts {
   return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-/** Vorbelegt: Kleinunternehmerin, DE 6,00 € (frei ab 150,00 €), EU 15,00 €, DE 2–5 und EU 7–12 Werktage. */
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5", "7–12");
+/** Vorbelegt: Kleinunternehmerin, DE 6,00 € (frei ab 150,00 €), EU 15,00 €, Lieferzeiten aus src/config/shipping.ts. */
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);
