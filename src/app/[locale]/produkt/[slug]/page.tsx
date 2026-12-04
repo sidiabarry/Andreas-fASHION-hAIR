@@ -256,7 +256,16 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 </Link>
               ) : (
                 <div className="af-buyrow" id="buy-anchor">
-                  <AddToCart price={price} slug={product.slug} unique={unique} />
+                  <div className="af-buyrow__main">
+                    <AddToCart price={price} slug={product.slug} unique={unique} />
+                    {company.social.whatsapp ? (
+                      <AskWhatsApp
+                        ctx={{ base: product.base || null, length: product.length ? `${product.length} cm` : null, name: text.name, price, subtitle: text.subtitle, url: pageUrl }}
+                        icon
+                        phoneHref={company.phoneHref}
+                      />
+                    ) : null}
+                  </div>
                   <Assurance locale={locale} madeToOrder={product.madeToOrder} />
                 </div>
               )}
@@ -368,7 +377,18 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           ) : null}
         </div>
       </div>
-      {!isSold ? <StickyBuyBar available name={text.name} price={price} slug={product.slug} unique={unique} unitLine={unitInfo(product) ? unitText(t, unitInfo(product)!, locale) : undefined} /> : null}
+      {!isSold ? <StickyBuyBar
+          ask={
+            company.social.whatsapp ? (
+              <AskWhatsApp
+                ctx={{ base: product.base || null, length: product.length ? `${product.length} cm` : null, name: text.name, price, subtitle: text.subtitle, url: pageUrl }}
+                icon
+                phoneHref={company.phoneHref}
+              />
+            ) : undefined
+          }
+          available
+          name={text.name} price={price} slug={product.slug} unique={unique} unitLine={unitInfo(product) ? unitText(t, unitInfo(product)!, locale) : undefined} /> : null}
     </main>
   );
 }

@@ -22,3 +22,16 @@ Ohne bestätigte EU-Gesamtlieferzeit darf die Kasse keine EU-Bestellungen annehm
 (`src/config/shipping.ts`) – Online-Kasse nur Deutschland, EU und weltweit über die Anfrage; 15 € EU-Versand bleibt
 mit „auf Anfrage“ sichtbar. AGB, Versandseite, JSON-LD (Versand, Rückgabe), llms.txt und Hinweise in de/en/es/pt folgen
 dem Schalter. Screenshot: `kasse-land.png`. Freischalten, sobald Andréia die Tage nennt.
+
+## Nachtrag 4.12.2026: Produktseite, Warenkorb, Kasse (Handy und Desktop, live)
+
+| Regel | Ergebnis |
+| --- | --- |
+| 1 Erster Bildschirm | Foto, Preis mit Grundpreis, Kaufknopf sichtbar. **Behoben:** „Wie frage ich nach?“ fehlte (WhatsApp 180 px unter dem Rand) – jetzt ruhiges WhatsApp-Symbol neben dem Kaufknopf und in der Kaufleiste; geprüft auf iPhone 13, iPhone SE, Pixel 7, Desktop |
+| 2 Eine Hauptaktion | Kaufknopf gold, WhatsApp als einziger ruhiger Nebenweg (weiß, Symbol) |
+| 7 Würde | WhatsApp-Text in der Sprache der Kundin, keine Gesundheitsfragen |
+| 8 Belege | § 19 UStG, Versandkosten, KI-Hinweis, Farbhinweis, „nach Auftragsbestätigung“, Widerruf in der Kasse |
+| 9 Schnell | Produktseite 0,5 s (live) |
+| Sonstiges | Warenkorb und Kasse ohne Überlauf, keine Konsolenfehler; Kasse: DE + 26 EU-Länder, Lieferzeiten am Länderfeld |
+
+Screenshots: `pdp-wa-Pixel7.png`, `pdp-desktop.png`, `warenkorb-phone.png`, `kasse-phone.png`.

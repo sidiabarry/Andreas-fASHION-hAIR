@@ -595,6 +595,7 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
   .af-body .af-sticky.af-zone-light[data-visible="true"] { transform: none; }
   .af-sticky__info .af-card__price { font-family: var(--af-sans); font-size: 1.12rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
   .af-sticky .af-sticky__unit { margin: 0; font-size: 0.78rem; line-height: 1.3; color: #4e433a; }
+  .af-sticky .af-ask-icon { margin-left: auto; }
   .af-body .af-sticky .af-sticky__btn { --g-r: 999px; min-height: 50px; padding: 0 22px; border-radius: 999px; corner-shape: round; }
   body:has(.af-sticky[data-visible="true"]) .af-foot { padding-bottom: 136px; }
 }
@@ -622,3 +623,11 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
 .af-ends__text { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--af-muted); }
 @media (max-width: 420px) { .af-ends__grid { gap: 10px; } .af-ends__grid li { padding: 12px 12px 14px; border-radius: 20px; } .af-ends__text { font-size: 0.86rem; } }
 @media (forced-colors: active) { .af-ends__grid li { border: 1px solid CanvasText; } .af-ends__grid li[data-this] { border-width: 3px; } }
+
+/* Ruhiger Nebenweg „Per WhatsApp fragen“ als Symbol neben dem Kaufknopf und in der Kaufleiste (besucher.md, Regel 1 und 2) */
+.af-ask-icon { flex: none; display: inline-grid; place-items: center; width: 50px; min-height: 50px; border-radius: 999px; border: 1px solid var(--af-line); background: #fff; color: var(--af-ink); transition: border-color 0.3s, color 0.3s; }
+.af-ask-icon:hover { border-color: var(--af-gold); }
+.af-ask-icon:focus-visible { outline: 2px solid var(--af-gold); outline-offset: 2px; }
+.af-buyrow__main { display: flex; align-items: stretch; gap: 10px; }
+.af-buyrow__main > :first-child { flex: 1 1 auto; min-width: 0; }
+@media (forced-colors: active) { .af-ask-icon { border: 1px solid CanvasText; } }

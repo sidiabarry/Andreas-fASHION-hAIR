@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 import { useCart } from "@/components/cart/CartProvider";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +13,7 @@ import { Link } from "@/i18n/navigation";
  * Tablets), ist die Leiste von Anfang an da, damit der nächste Schritt nie fehlt.
  * Beobachtet das Element mit der Kennung `buy-anchor`.
  */
-export function StickyBuyBar({ slug, unique, price, unitLine, name, available }: { slug: string; unique: boolean; price: string; unitLine?: string; name: string; available: boolean }) {
+export function StickyBuyBar({ slug, unique, price, unitLine, name, available, ask }: { slug: string; unique: boolean; price: string; unitLine?: string; name: string; available: boolean; /** Ruhiger Nebenweg (WhatsApp-Symbol), Regel 1/2 in besucher.md */ ask?: ReactNode }) {
   const t = useTranslations("product");
   const cart = useCart();
   const [visible, setVisible] = useState(false);
@@ -32,6 +33,7 @@ export function StickyBuyBar({ slug, unique, price, unitLine, name, available }:
         <span className="af-card__price">{price}</span>
         {unitLine ? <span className="af-note af-sticky__unit">{unitLine}</span> : null}
       </div>
+      {ask}
       {!available ? null : inCart ? (
         <Link className="af-sticky__btn af-glass af-glass--gold af-glass--lens af-glass--caps" href="/warenkorb">
           {t("toCart")}
