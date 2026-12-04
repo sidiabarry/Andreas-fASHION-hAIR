@@ -140,3 +140,22 @@ Auftrag: Produktseiten waren zu lang, die Entscheidung soll schneller fallen, oh
 - Stand 4.12.2026 abends: Search-Console-Code, Porträt und Filme in höherer Auflösung **kommen später** (Entscheidung des Inhabers).
   Bis dahin bleibt die Website mit aktuellem Bild und aktuellen Filmen live. Einbau, sobald geliefert: Code als
   `google-site-verification` in die Metadaten, Porträt auf „Über Andrea“, Filme neu schneiden und tauschen.
+
+## Abschluss aller Stränge (4.12.2026, live geprüft)
+
+| Strang | Inhalt | Status |
+| --- | --- | --- |
+| A | Produktdetails neu | live |
+| B | Extensions-Seite, Techniken | live |
+| C | Technik-Tafeln | live |
+| D | Bildfolge Extensions | live |
+| E | Startseiten-Auswahl | live |
+| F | Goldnaht Extensions-Seite | live |
+| G | Filterleiste Kollektion | live |
+| H | SEO/AEO: Ratgeber, Fragen, JSON-LD, llms.txt, IndexNow, Metadaten im Kopf | live, 352/352 Adressen ohne Fehler |
+| I | Produktseite am Handy, erster Bildschirm (inkl. WhatsApp-Nebenweg) | live |
+| J | Ratgeber und Fragen auf Atelier-Niveau | live |
+| Recht | Auftragsbestätigung, PAngV, § 19, EU-Lieferzeit 5–7 Werktage, 8 Sprachen | live |
+| Abnahme | Besucherpsychologie Start, Kollektion, Extensions, Ratgeber, Fragen, Über Andrea, Produkt, Warenkorb, Kasse (Handy und Desktop) | dokumentiert in `docs/arbeitsnotizen/abnahme-2026-12-03/` |
+
+Nicht durch Arbeit lösbar, laut Inhaber „kommt später“: Search-Console-Code, Porträt, Filme in höherer Auflösung.
