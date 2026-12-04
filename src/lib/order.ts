@@ -67,6 +67,10 @@ export function priceOrder(
   const shipping = shippingCents(countryCode, subtotalCents);
   const zone = zoneForCountry(countryCode).id;
   if (shipping === null || zone === "world") return { error: { code: "country" }, ok: false };
+  // Maßanfertigungen: bestätigte Lieferzeit nur für Deutschland; ins Ausland nur über Anfrage (Rechtstexte, 4.12.2026).
+  if (countryCode.toUpperCase() !== "DE" && input.some((item) => getProduct(item.slug)?.madeToOrder)) {
+    return { error: { code: "country" }, ok: false };
+  }
   return {
     ok: true,
     order: { lines, shippingCents: shipping, subtotalCents, totalCents: subtotalCents + shipping, zone },

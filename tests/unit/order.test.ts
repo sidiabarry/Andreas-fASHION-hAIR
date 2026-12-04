@@ -2,7 +2,7 @@ import { EU_ONLINE_ORDERS } from "@/config/shipping";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { getProductById } from "@/data/catalog";
+import { getProductById, getProducts } from "@/data/catalog";
 import { priceOrder } from "@/lib/order";
 import { checkoutSchema, isTooFast } from "@/lib/validation";
 
@@ -84,4 +84,11 @@ test("Zeit-Check gegen Bots", () => {
   assert.equal(isTooFast(now - 5000, now), false);
   assert.equal(isTooFast(now + 3_600_000, now), true);
   assert.equal(isTooFast(now - 2 * 24 * 3600 * 1000, now), true);
+});
+
+test("Maßanfertigung: online nur mit Lieferadresse in Deutschland", () => {
+  const custom = getProducts({ includeSold: true }).find((product) => product.madeToOrder);
+  if (!custom) return;
+  assert.ok(priceOrder([{ quantity: 1, slug: custom.slug }], "DE", new Set()).ok);
+  assert.deepEqual(priceOrder([{ quantity: 1, slug: custom.slug }], "AT", new Set()), { error: { code: "country" }, ok: false });
 });
