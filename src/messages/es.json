@@ -275,7 +275,7 @@
         },
         {
           "q": "¿Envían al extranjero?",
-          "a": "Sí, con {carrier}: a la UE por {euShip}. Por ahora puede pedir en línea con dirección de entrega en Alemania; para la UE y otros países, envíe una consulta y recibirá los gastos de envío y el plazo de entrega antes de hacer el pedido."
+          "a": "Sí, con {carrier}: a la UE por {euShip}, piezas en stock en {euStock} días hábiles. Para otros países le indicamos los gastos de envío y el plazo de entrega previa consulta, antes de que haga el pedido."
         }
       ],
       "returnsLink": "El desistimiento en detalle",
@@ -525,7 +525,7 @@
     "removed": "Se ha quitado {name}.",
     "subtotal": "Subtotal",
     "shipping": "Envío",
-    "shippingFrom": "Envío a Alemania: 6,00 €, gratis a partir de 150,00 € de compra. UE: 15,00 € (previa consulta). Resto del mundo: costes indicados previa consulta antes de su pedido (posibles aranceles e impuestos de importación).",
+    "shippingFrom": "Envío a Alemania: 6,00 €, gratis a partir de 150,00 € de compra. UE: 15,00 €. Resto del mundo: costes indicados previa consulta antes de su pedido (posibles aranceles e impuestos de importación).",
     "toCheckout": "Ir a pagar",
     "storageNote": "Su cesta solo se guarda en este dispositivo (en su navegador), no en nuestros servidores.",
     "inquiryTitle": "Por ahora, pedidos por consulta",
@@ -544,7 +544,7 @@
     "postalCode": "Código postal",
     "city": "Localidad",
     "country": "País",
-    "countryHint": "Por ahora puede pedir en línea con dirección de entrega en Alemania. También enviamos a la UE y a todo el mundo: envíe una <link>consulta</link>; recibirá los gastos de envío y el plazo de entrega antes de hacer el pedido.",
+    "countryHint": "Puede pedir en línea dentro de la UE; las piezas en stock llegan en {from}–{to} días hábiles en Alemania y en {euFrom}–{euTo} días hábiles en otros países de la UE. Para otros países, envíe una <link>consulta</link>; recibirá los gastos de envío y el plazo de entrega antes de hacer el pedido.",
     "note": "Mensaje para el taller",
     "noteHint": "Por ejemplo, una pregunta sobre el color o la sujeción. Por favor, no indique datos de salud.",
     "items": "Artículos",
@@ -647,7 +647,7 @@
     "contactPerson": "Persona de contacto",
     "salonNote": "Los salones reciben una oferta individual. Las condiciones de la tienda se aplican a consumidores.",
     "country": "País de entrega",
-    "countryHint": "Para entregas fuera de Alemania, recibe los gastos de envío y el plazo de entrega antes de hacer el pedido."
+    "countryHint": "Para países fuera de la UE, recibe los gastos de envío y el plazo de entrega antes de hacer el pedido."
   },
   "about": {
     "metaTitle": "Sobre Andréia Pereira Da Costa",
@@ -716,7 +716,7 @@
       },
       {
         "title": "Envío con {carrier}",
-        "text": "En línea dentro de Alemania; a la UE y a todo el mundo previa consulta."
+        "text": "A Alemania, a la UE y, bajo petición, a todo el mundo."
       }
     ],
     "visitTitle": "Venga *al taller.*",
@@ -902,7 +902,7 @@
   "trust": {
     "title": "Pedir con seguridad",
     "returns": "Derecho de desistimiento de 14 días desde la recepción de la mercancía, sin indicar motivos. Las excepciones (p. ej., piezas a medida) figuran en la <link>información sobre el desistimiento</link>.",
-    "shipping": "Envío a Alemania {de}, gratis a partir de {free} de compra. A la UE {eu}, previa consulta.",
+    "shipping": "Envío a Alemania {de}, gratis a partir de {free} de compra. A la UE {eu}.",
     "delivery": "Plazo de entrega dentro de Alemania: piezas en stock, de {from} a {to} días laborables con {carrier}; piezas a medida, de {mFrom} a {mTo} días laborables.",
     "contact": "Su persona de contacto: Andréia, teléfono <tel>{phone}</tel>",
     "atelier": "Taller en {city}, asesoramiento con cita previa",

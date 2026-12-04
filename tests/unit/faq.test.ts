@@ -48,7 +48,7 @@ test("Fragen-Seite: 17 Fragen mit Preisfrage, 16 ohne; Preise aus dem Katalog", 
     (lookup(de, key) as string).replace(/\{(\w+)\}/g, (_, name: string) => values?.[name] ?? `{${name}}`);
   const prices = priceRanges(new Set(), "de");
   assert.ok(prices, "Extensions, Topper und Perücken haben freie Stücke");
-  const all = faqGroups({ prices, text, values: { carrier: "DHL", custom: "15–20", euShip: "15,00 €", stock: "2–5" } }).flatMap((g) => g.items);
+  const all = faqGroups({ prices, text, values: { carrier: "DHL", custom: "15–20", euShip: "15,00 €", euStock: "7–12", stock: "2–5" } }).flatMap((g) => g.items);
   assert.equal(all.length, 17);
   assert.ok(all.every((item) => !/\{\w+\}/.test(item.q + item.a)), "keine offenen Platzhalter");
   assert.equal(new Set(all.map((item) => item.q)).size, 17, "keine Frage doppelt");

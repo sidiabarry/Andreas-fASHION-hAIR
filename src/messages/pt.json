@@ -275,7 +275,7 @@
         },
         {
           "q": "Vocês enviam para o exterior?",
-          "a": "Sim, por {carrier}: para a UE por {euShip}. No momento, os pedidos on-line são possíveis com endereço de entrega na Alemanha; para a UE e outros países, envie uma solicitação e você recebe o valor do frete e o prazo de entrega antes de fazer o pedido."
+          "a": "Sim, por {carrier}: para a UE por {euShip}, peças em estoque em {euStock} dias úteis. Para outros países, informamos o valor do frete e o prazo de entrega mediante solicitação, antes de você fazer o pedido."
         }
       ],
       "returnsLink": "Direito de arrependimento em detalhes",
@@ -525,7 +525,7 @@
     "removed": "Item removido: {name}.",
     "subtotal": "Subtotal",
     "shipping": "Envio",
-    "shippingFrom": "Envio para a Alemanha: 6,00 €, grátis a partir de 150,00 € em compras. UE: 15,00 € (mediante solicitação). Demais países: informamos os custos mediante solicitação, antes do seu pedido (pode haver taxas alfandegárias e impostos de importação).",
+    "shippingFrom": "Envio para a Alemanha: 6,00 €, grátis a partir de 150,00 € em compras. UE: 15,00 €. Demais países: informamos os custos mediante solicitação, antes do seu pedido (pode haver taxas alfandegárias e impostos de importação).",
     "toCheckout": "Finalizar compra",
     "storageNote": "Sua sacola fica salva apenas neste dispositivo (no navegador), e não conosco.",
     "inquiryTitle": "No momento, pedidos apenas por solicitação",
@@ -544,7 +544,7 @@
     "postalCode": "Código postal",
     "city": "Cidade",
     "country": "País",
-    "countryHint": "No momento, os pedidos on-line são possíveis com endereço de entrega na Alemanha. Também enviamos para a UE e para o mundo todo: envie uma <link>solicitação</link>; você recebe os custos de envio e o prazo de entrega antes de fazer o pedido.",
+    "countryHint": "Os pedidos on-line são possíveis dentro da UE; peças em estoque chegam em {from}–{to} dias úteis na Alemanha e em {euFrom}–{euTo} dias úteis nos demais países da UE. Para outros países, envie uma <link>solicitação</link>; você recebe os custos de envio e o prazo de entrega antes de fazer o pedido.",
     "note": "Mensagem para o ateliê",
     "noteHint": "Por exemplo, uma dúvida sobre a cor ou a fixação. Por favor, não informe dados de saúde.",
     "items": "Itens",
@@ -647,7 +647,7 @@
     "contactPerson": "Pessoa de contato",
     "salonNote": "Para salões, há uma proposta individual. Os Termos e Condições da loja valem para consumidoras e consumidores.",
     "country": "País de entrega",
-    "countryHint": "Para entregas fora da Alemanha, você recebe os custos de envio e o prazo de entrega antes de fazer o pedido."
+    "countryHint": "Para países fora da UE, você recebe os custos de envio e o prazo de entrega antes de fazer o pedido."
   },
   "about": {
     "metaTitle": "Sobre a Andréia Pereira Da Costa",
@@ -716,7 +716,7 @@
       },
       {
         "title": "Envio com {carrier}",
-        "text": "On-line dentro da Alemanha; para a UE e o mundo todo mediante solicitação."
+        "text": "Para a Alemanha, para a UE e, mediante solicitação, para o mundo todo."
       }
     ],
     "visitTitle": "Visite *o ateliê.*",
@@ -902,7 +902,7 @@
   "trust": {
     "title": "Compra segura",
     "returns": "14 dias de direito de arrependimento a partir do recebimento da mercadoria, sem necessidade de justificativa. As exceções (por exemplo, peças sob medida) constam nas <link>informações sobre o direito de arrependimento</link>.",
-    "shipping": "Envio para a Alemanha: {de}, grátis a partir de {free} em compras. Para a UE: {eu}, mediante solicitação.",
+    "shipping": "Envio para a Alemanha: {de}, grátis a partir de {free} em compras. Para a UE: {eu}.",
     "delivery": "Prazo de entrega dentro da Alemanha: itens em estoque, de {from} a {to} dias úteis via {carrier}; peças sob medida, de {mFrom} a {mTo} dias úteis.",
     "contact": "Contato pessoal: Andréia, telefone <tel>{phone}</tel>",
     "atelier": "Ateliê em {city}, atendimento com hora marcada",

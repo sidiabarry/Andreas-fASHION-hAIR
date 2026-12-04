@@ -1,5 +1,5 @@
 import { company } from "@/config/company";
-import { DELIVERY_DAYS_IN_STOCK, MADE_TO_ORDER_DAYS, SHIPPING_ZONES } from "@/config/shipping";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS, MADE_TO_ORDER_DAYS, SHIPPING_ZONES } from "@/config/shipping";
 import type { Locale } from "@/i18n/locales";
 import { formatPrice } from "@/lib/money";
 
@@ -13,6 +13,7 @@ export function homeValues(locale: Locale) {
     carrier: company.shippingCarrier ?? "",
     custom: range(MADE_TO_ORDER_DAYS),
     deShip: de.priceCents === null ? "" : formatPrice(de.priceCents, locale),
+    euStock: range(EU_DELIVERY_DAYS),
     euShip: eu.priceCents === null ? "" : formatPrice(eu.priceCents, locale),
     freeFrom: de.freeFromCents === null ? "" : formatPrice(de.freeFromCents, locale),
     stock: range(DELIVERY_DAYS_IN_STOCK),

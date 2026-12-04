@@ -58,7 +58,7 @@ export const EU_COUNTRIES = [
  * am 4.12.2026 (Bearbeitung 3–5 + EU-Versand 4–7 laut alter Website). Pflichtangabe vor Abgabe der Bestellung
  * (Art. 246a § 1 Abs. 1 Nr. 10 EGBGB; docs/COMPLIANCE.md Nr. 12).
  */
-export const EU_DELIVERY_DAYS: readonly [number, number] = [7, 12];
+export const EU_DELIVERY_DAYS: [number, number] = [7, 12];
 
 /** Online-Kasse auch für die übrige EU. Nur `true`, solange `EU_DELIVERY_DAYS` bestätigt ist. */
 export const EU_ONLINE_ORDERS = true;
@@ -95,6 +95,8 @@ export function shippingCents(countryCode: string, subtotalCents: number): numbe
 /** Platzhalter für Texte zu Lieferzeiten (eine Quelle für alle Seiten). */
 export function deliveryParams() {
   return {
+    euFrom: EU_DELIVERY_DAYS[0],
+    euTo: EU_DELIVERY_DAYS[1],
     from: DELIVERY_DAYS_IN_STOCK[0],
     mFrom: MADE_TO_ORDER_DAYS[0],
     mTo: MADE_TO_ORDER_DAYS[1],
