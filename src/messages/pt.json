@@ -361,6 +361,13 @@
     }
   },
   "product": {
+    "waMessage": {
+      "greeting": "Olá, Andréia! Tenho interesse nesta peça:",
+      "length": "Comprimento {value}",
+      "base": "Base {value}",
+      "height": "Minha altura: {value} cm",
+      "question": "Você pode me contar mais sobre ela?"
+    },
     "flagSold": "Vendida",
     "flagCustom": "Sob medida",
     "flagUnique": "Peça única",

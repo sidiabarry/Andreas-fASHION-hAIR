@@ -127,3 +127,13 @@ Auftrag: Produktseiten waren zu lang, die Entscheidung soll schneller fallen, oh
 - Zahlung: Überweisung per GiroCode (EPC-QR, ohne Drittanbieter) + Kopierfelder auf der Bestellbestätigung und in der Eingangsmail; IBAN der Inhaberin in `company.ts`. Zahlen sofort oder nach Andreas Bestätigung (AGB/Versand & Zahlung angepasst, de/en/fr/es).
 - Kasse ohne Pflicht-Häkchen (AGB-Hinweis über dem Bestellknopf).
 - Livebetrieb: Kasse öffnet sich automatisch, sobald in Vercel gesetzt sind: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Schema `supabase/migrations/0001_init.sql` einspielen), `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO_OWNER`, `IP_HASH_SECRET`, `SITE_URL`.
+
+## Antworten der Inhaberin (4.12.2026)
+
+- 7-Tage-Zahlungsfrist nach Auftragsbestätigung (AGB § 5): **bleibt**.
+- Farbe und Menge gleicht Andréia **vor** der Auftragsbestätigung ab: **ja** – Texte (Farbabgleich) stimmen damit.
+- Preisrahmen Maßanfertigung: **keiner**, Preis je nach Anfrage – Website nennt weiter „Preis auf Anfrage“, keine Spanne.
+- WhatsApp-Nachricht: **in der Sprache der Kundin** – umgesetzt (`product.waMessage`, de/en/es/pt).
+- Phönix im Goldfeld und übersprungener Phönix-Vorspann der Filme: **okay**.
+- Offen, kommt noch: Porträt, Filme in höherer Auflösung. Offen: EU-Lieferzeit in Werktagen (Kasse bis dahin nur DE),
+  Search-Console-Code.

@@ -47,10 +47,23 @@ const text = (html) =>
     .replace(/\s+/g, " ")
     .trim();
 
-async function get(url, init = {}) {
-  const res = await fetch(toLocal(url), { redirect: "manual", ...init });
-  const body = await res.text();
-  return { body, headers: res.headers, status: res.status };
+/** Ein Wiederholversuch bei Netz-Aussetzern, 429 und 5xx; danach zählt der Status als Befund. */
+async function get(url, init = {}, attempt = 0) {
+  try {
+    const res = await fetch(toLocal(url), { redirect: "manual", ...init });
+    const body = await res.text();
+    if ((res.status === 429 || res.status >= 500) && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 1500));
+      return get(url, init, 1);
+    }
+    return { body, headers: res.headers, status: res.status };
+  } catch (error) {
+    if (attempt === 0) {
+      await new Promise((r) => setTimeout(r, 1500));
+      return get(url, init, 1);
+    }
+    throw error;
+  }
 }
 
 function head(html) {

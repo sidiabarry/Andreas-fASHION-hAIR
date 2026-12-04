@@ -361,6 +361,13 @@
     }
   },
   "product": {
+    "waMessage": {
+      "greeting": "Hello Andréia, I'm interested in this piece:",
+      "length": "Length {value}",
+      "base": "Base {value}",
+      "height": "My height: {value} cm",
+      "question": "Could you tell me more about it?"
+    },
     "flagSold": "Sold",
     "flagCustom": "Made to measure",
     "flagUnique": "One of a kind",

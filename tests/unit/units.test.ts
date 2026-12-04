@@ -26,6 +26,8 @@ test("WhatsApp: Nummer, Text und Link", () => {
   assert.match(text, /Echthaar-Topper 45 cm, Helles Aschblond/);
   assert.match(text, /590,00 € · Länge 45 cm · Basis 11 x 9/);
   assert.match(text, /Körpergröße: 168 cm/);
+  const pt = buildAndreaMessage({ heightCm: 160, length: "45 cm", name: "Topper" }, { base: (v) => `Base ${v}`, greeting: "Olá, Andréia!", height: (v) => `Minha altura: ${v} cm`, length: (v) => `Comprimento ${v}`, question: "?" });
+  assert.match(pt, /^Olá, Andréia!\nTopper\nComprimento 45 cm\nMinha altura: 160 cm\n\?$/);
   const url = buildAndreaWhatsAppUrl("+4917623681585", { name: "A" });
   assert.ok(url.startsWith("https://wa.me/4917623681585?text="));
 });
