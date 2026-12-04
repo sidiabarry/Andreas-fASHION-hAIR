@@ -1,4 +1,4 @@
-import { type Company, UNIVERSAL_ADR, addressLine, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, UNIVERSAL_ADR, addressLine, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Brak danych: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "pl-PL");
   const carrier = c.carrier ?? <Missing field="carrier" label="przewoźnik" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -102,9 +103,9 @@ export default function Page({ company: c }: { company: Company }) {
             {others.length > 0 ? <> oraz do następujących krajów: {countryNames(others, "pl")}</> : null}. Dostawy
             do innych krajów są możliwe po wcześniejszym uzgodnieniu. Wysyłkę realizuje {carrier}.
           </li>
-          <li>Czas dostawy produktów z magazynu na terenie Niemiec: {deliveryDaysOf(c)} dni roboczych. Przy przedpłacie lub PayPal termin biegnie od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy. Czas dostawy za granicę podajemy przed zawarciem umowy.</li>
+          <li>Czas dostawy produktów z magazynu na terenie Niemiec: {deliveryDaysOf(c)} dni roboczych; do pozostałych państw Unii Europejskiej: {euDays ?? <Missing field="deliveryDaysEu" label="czas dostawy UE" />} dni roboczych. W obu przypadkach przy przedpłacie lub PayPal termin biegnie od dnia następującego po otrzymaniu płatności, w pozostałych przypadkach od dnia następującego po zawarciu umowy. Do państw spoza Unii Europejskiej dostarczamy wyłącznie po wcześniejszym zapytaniu; czas dostawy podajemy przed złożeniem zamówienia.</li>
           <li>
-            Produkty na wymiar dostarczamy na terenie Niemiec w ciągu {madeToOrderDaysOf(c)} dni roboczych. Termin biegnie od dnia następującego po otrzymaniu wszystkich niezbędnych danych oraz – przy przedpłacie lub PayPal – płatności. Termin dostawy za granicę podajemy przed zawarciem umowy.
+            Produkty na wymiar dostarczamy na terenie Niemiec w ciągu {madeToOrderDaysOf(c)} dni roboczych. Termin biegnie od dnia następującego po otrzymaniu wszystkich niezbędnych danych oraz – przy przedpłacie lub PayPal – płatności. Produkty na wymiar dostarczamy do innych państw wyłącznie po wcześniejszym zapytaniu; czas dostawy podajemy przed złożeniem zamówienia.
           </li>
           <li>Jeżeli towar dotrze z widocznymi uszkodzeniami transportowymi, prosimy zgłosić to doręczycielowi i krótko nas poinformować. Państwa ustawowe prawa pozostają nienaruszone; zgłoszenie pomaga nam dochodzić roszczeń wobec przewoźnika.</li>
         </ol>
