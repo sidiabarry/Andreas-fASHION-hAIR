@@ -1,4 +1,4 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "./company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "./company-type";
 
 /**
  * Texte für Warenkorb, Kasse, Bestätigungsseite, Widerrufsfunktion und E-Mails (Deutsch,
@@ -15,7 +15,7 @@ import { type Company, euro, deliveryDaysOf, shippingOf } from "./company-type";
  * vorbelegt. Für andere Konstellationen `checkoutTextsFor(company)` verwenden.
  */
 
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const vatNote =
     smallBusiness === true
       ? "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Alle Preise sind Endpreise."
@@ -56,7 +56,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Lieferzeit: lagernde Stücke innerhalb Deutschlands ${delivery} Werktage (Beginn bei Vorkasse/PayPal am Tag nach Zahlungseingang, sonst am Tag nach Vertragsschluss); Lieferungen ins Ausland nur nach Anfrage; die Lieferzeit nennen wir Ihnen vor Ihrer Bestellung. Maßanfertigungen: siehe Produktseite.`,
+      `Lieferzeit: lagernde Stücke innerhalb Deutschlands ${delivery} Werktage, in die übrigen EU-Länder ${deliveryEu ?? "[Angabe fehlt: Lieferzeit EU]"} Werktage (Beginn jeweils bei Vorkasse/PayPal am Tag nach Zahlungseingang, sonst am Tag nach Vertragsschluss). Lieferungen in Länder außerhalb der EU nur nach Anfrage; die Lieferzeit nennen wir Ihnen vor Ihrer Bestellung. Maßanfertigungen: Lieferzeit innerhalb Deutschlands siehe Produktseite; in andere Länder nur nach Anfrage.`,
       "Viele Stücke sind Einzelstücke. Wir prüfen die Verfügbarkeit persönlich; der Vertrag kommt erst mit unserer Auftragsbestätigung per E-Mail zustande. Bezahlen können Sie gleich nach dem Absenden oder nach der Auftragsbestätigung.",
       "Maßanfertigungen sind vom Widerrufsrecht ausgeschlossen.",
     ],
@@ -176,8 +176,8 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-/** Vorbelegt: Kleinunternehmerin, DE 6,00 € (frei ab 150,00 €), EU 15,00 €, 3–5 Werktage. */
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+/** Vorbelegt: Kleinunternehmerin, DE 6,00 € (frei ab 150,00 €), EU 15,00 €, DE 2–5 und EU 7–12 Werktage. */
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5", "7–12");
