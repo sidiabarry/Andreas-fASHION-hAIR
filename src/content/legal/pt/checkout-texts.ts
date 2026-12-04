@@ -1,4 +1,5 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /**
  * Tradução para o português do Brasil de ../checkout-texts.ts (mesmas chaves e os mesmos
@@ -8,7 +9,7 @@ import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type"
  * “confirmação de recebimento”; Bestellbestätigung (página após o envio) = “página de
  * confirmação do pedido”; Widerruf = “direito de arrependimento” / “desistir do contrato”.
  */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "pt-BR");
   const vatNote =
     smallBusiness === true
@@ -45,7 +46,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Prazo de entrega: peças em estoque dentro da Alemanha ${delivery} dias úteis (com pagamento antecipado/PayPal, a partir do dia seguinte ao recebimento do pagamento; nos demais casos, a partir do dia seguinte à celebração do contrato); envios ao exterior somente mediante solicitação; informamos o prazo de entrega antes do seu pedido. Peças sob medida: veja a página do produto.`,
+      `Prazo de entrega: peças em estoque dentro da Alemanha ${delivery} dias úteis, para os demais países da UE ${deliveryEu ?? "[Informação pendente: prazo de entrega UE]"} dias úteis (em ambos os casos, com pagamento antecipado/PayPal, a partir do dia seguinte ao recebimento do pagamento; nos demais casos, a partir do dia seguinte à celebração do contrato). Envios para países fora da UE somente mediante solicitação; informamos o prazo de entrega antes do seu pedido. Peças sob medida: prazo dentro da Alemanha, veja a página do produto; para outros países somente mediante solicitação.`,
       "Muitas peças são únicas. Verificamos a disponibilidade pessoalmente; o contrato só é celebrado com a nossa confirmação de aceitação por e-mail. Você pode pagar logo após o envio do pedido ou após a confirmação de aceitação.",
       "Peças sob medida estão excluídas do direito de arrependimento.",
     ],
@@ -165,7 +166,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);

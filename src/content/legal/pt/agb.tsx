@@ -1,4 +1,4 @@
-import { type Company, UNIVERSAL_ADR, addressLine, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, UNIVERSAL_ADR, addressLine, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Informação pendente: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "pt-BR");
   const carrier = c.carrier ?? <Missing field="carrier" label="transportadora" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -164,9 +165,9 @@ export default function Page({ company: c }: { company: Company }) {
             . Entregas para outros países são possíveis mediante acordo prévio. O envio é feito por{" "}
             {carrier}.
           </li>
-          <li>Prazo de entrega de mercadorias em estoque dentro da Alemanha: {deliveryDaysOf(c)} dias úteis. Com pagamento antecipado ou PayPal, o prazo começa no dia seguinte ao recebimento do pagamento; nos demais casos, no dia seguinte à celebração do contrato. Informamos o prazo de entrega para envios ao exterior antes da celebração do contrato.</li>
+          <li>Prazo de entrega de mercadorias em estoque dentro da Alemanha: {deliveryDaysOf(c)} dias úteis; para os demais países da União Europeia: {euDays ?? <Missing field="deliveryDaysEu" label="prazo de entrega UE" />} dias úteis. Em ambos os casos, com pagamento antecipado ou PayPal, o prazo começa no dia seguinte ao recebimento do pagamento; nos demais casos, no dia seguinte à celebração do contrato. Para países fora da União Europeia, só enviamos mediante consulta prévia; informamos o prazo de entrega antes de você fazer o pedido.</li>
           <li>
-            Peças sob medida chegam até você, dentro da Alemanha, em {madeToOrderDaysOf(c)} dias úteis. O prazo começa no dia seguinte àquele em que tivermos recebido todas as informações necessárias para a confecção e – em caso de pagamento antecipado ou PayPal – o pagamento. Informamos o prazo de entrega para envios ao exterior antes da celebração do contrato.
+            Peças sob medida chegam até você, dentro da Alemanha, em {madeToOrderDaysOf(c)} dias úteis. O prazo começa no dia seguinte àquele em que tivermos recebido todas as informações necessárias para a confecção e – em caso de pagamento antecipado ou PayPal – o pagamento. Peças sob medida para outros países só enviamos mediante consulta prévia; informamos o prazo de entrega antes de você fazer o pedido.
           </li>
           <li>
             Se a mercadoria chegar com danos de transporte visíveis externamente, pedimos que você
