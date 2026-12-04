@@ -44,6 +44,9 @@ function domainRedirects() {
 }
 
 const nextConfig: NextConfig = {
+  // Metadaten (Titel, Canonical, hreflang) immer im <head>, nie nachgestreamt: KI-Crawler und Link-Vorschauen
+  // führen kein JavaScript aus und sähen sonst bei frisch gerenderten Seiten keinen Titel (Schlussabnahme 4.12.2026).
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
