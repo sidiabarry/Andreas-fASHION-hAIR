@@ -54,11 +54,14 @@ export const EU_COUNTRIES = [
  * Abweichungen je Land hier eintragen. Länder außerhalb: individuelles Angebot (Anfrage).
  */
 /**
- * Online-Kasse auch für die übrige EU? Erst einschalten, wenn die Inhaberin eine Gesamtlieferzeit für EU-Lieferungen
- * bestätigt hat (Pflichtangabe vor Abgabe der Bestellung, Art. 246a § 1 Abs. 1 Nr. 10 EGBGB; docs/COMPLIANCE.md Nr. 12).
- * Bis dahin: EU-Lieferungen über die Anfrage, Preis bleibt 15 € je Bestellung.
+ * Gesamtlieferzeit lagernder Stücke in die übrige EU, Werktage ab Fristbeginn bis zur Zustellung. Vom Inhaber bestätigt
+ * am 4.12.2026 (Bearbeitung 3–5 + EU-Versand 4–7 laut alter Website). Pflichtangabe vor Abgabe der Bestellung
+ * (Art. 246a § 1 Abs. 1 Nr. 10 EGBGB; docs/COMPLIANCE.md Nr. 12).
  */
-export const EU_ONLINE_ORDERS = false;
+export const EU_DELIVERY_DAYS: readonly [number, number] = [7, 12];
+
+/** Online-Kasse auch für die übrige EU. Nur `true`, solange `EU_DELIVERY_DAYS` bestätigt ist. */
+export const EU_ONLINE_ORDERS = true;
 
 export const COUNTRY_RATES: Record<string, number> = Object.fromEntries([
   ["DE", 600],
