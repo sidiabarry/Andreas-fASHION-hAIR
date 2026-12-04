@@ -137,3 +137,6 @@ Auftrag: Produktseiten waren zu lang, die Entscheidung soll schneller fallen, oh
 - Phönix im Goldfeld und übersprungener Phönix-Vorspann der Filme: **okay**.
 - Offen, kommt noch: Porträt, Filme in höherer Auflösung. Search-Console-Code offen.
 - EU-Lieferzeit lagernder Stücke: **5–7 Werktage** (Antwort 4.12.2026) – EU-Kasse wieder eingeschaltet.
+- Stand 4.12.2026 abends: Search-Console-Code, Porträt und Filme in höherer Auflösung **kommen später** (Entscheidung des Inhabers).
+  Bis dahin bleibt die Website mit aktuellem Bild und aktuellen Filmen live. Einbau, sobald geliefert: Code als
+  `google-site-verification` in die Metadaten, Porträt auf „Über Andrea“, Filme neu schneiden und tauschen.
