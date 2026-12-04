@@ -226,7 +226,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
             </div>
             <Field
               error={err("country")}
-              hint={t.rich("checkout.countryHint", { link: (chunks) => <Link className="af-link" href={{ pathname: "/anfrage", query: { thema: "bestellung" } }}>{chunks}</Link> })}
+              hint={t.rich("checkout.countryHint", { ...deliveryParams(), link: (chunks) => <Link className="af-link" href={{ pathname: "/anfrage", query: { thema: "bestellung" } }}>{chunks}</Link> })}
               label={t("checkout.country")}
               name="country"
               required

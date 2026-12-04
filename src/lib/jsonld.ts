@@ -5,7 +5,7 @@
  * Einbindung nur über src/components/JsonLd.tsx.
  */
 import { company } from "../config/company";
-import { DELIVERY_DAYS_IN_STOCK, EU_COUNTRIES, EU_ONLINE_ORDERS, MADE_TO_ORDER_DAYS, ORDER_COUNTRIES, SHIPPING_ZONES, shippingCents } from "../config/shipping";
+import { DELIVERY_DAYS_IN_STOCK, EU_COUNTRIES, EU_DELIVERY_DAYS, EU_ONLINE_ORDERS, MADE_TO_ORDER_DAYS, ORDER_COUNTRIES, SHIPPING_ZONES, shippingCents } from "../config/shipping";
 import type { Product, ProductText } from "../data/catalog";
 import { unitInfo } from "../data/catalog";
 import { LOCALE_TAGS, LOCALES } from "../i18n/locales";
@@ -121,9 +121,8 @@ export function returnPolicyPageJsonLd(locale: Locale) {
 
 /**
  * Nur auf /versand-und-zahlung: Versandregeln des Unternehmens aus src/config/shipping.ts.
- * Lieferzeit: Die Seite verspricht innerhalb Deutschlands nur die Gesamtzeit ab Lager (2 bis 5 Werktage) und nennt die
- * Zeit ins Ausland erst vor Vertragsschluss. Deshalb steht die Gesamtzeit vollständig in transitTime, ohne handlingTime,
- * und die EU-Bedingung hat keine Zeit. Länder außerhalb der EU (Versand auf Anfrage) fehlen.
+ * Lieferzeit: Die Seite verspricht nur Gesamtzeiten ab Lager (Deutschland 2 bis 5, übrige EU 7 bis 12 Werktage). Deshalb
+ * steht die Gesamtzeit vollständig in transitTime, ohne handlingTime. Länder außerhalb der EU (Versand auf Anfrage) fehlen.
  */
 export function shippingServiceJsonLd(input: { name: string }) {
   const de = SHIPPING_ZONES.de;
@@ -157,6 +156,7 @@ export function shippingServiceJsonLd(input: { name: string }) {
       "@type": "ShippingConditions",
       shippingDestination: EU_COUNTRIES.map(region),
       shippingRate: { "@type": "MonetaryAmount", currency: "EUR", value: eu.priceCents / 100 },
+      transitTime: { "@type": "ServicePeriod", duration: days(EU_DELIVERY_DAYS) },
     });
   }
   return {

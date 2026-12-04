@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { company } from "@/config/company";
-import { EU_COUNTRIES, EU_ONLINE_ORDERS, ORDER_COUNTRIES } from "@/config/shipping";
+import { EU_COUNTRIES, EU_DELIVERY_DAYS, EU_ONLINE_ORDERS, ORDER_COUNTRIES } from "@/config/shipping";
 import { getProductById, productText, unitInfo } from "@/data/catalog";
 import { GUIDE_PUBLISHED, GUIDE_UPDATED } from "@/data/guide";
 import type { Locale } from "@/i18n/locales";
@@ -146,7 +146,7 @@ test("Versand: Deutschland zwei Stufen (bis 149,99 € → 6 €, ab 150 € fre
   assert.equal(eu.shippingDestination.length, EU_COUNTRIES.length);
   assert.equal(eu.shippingDestination.length, 26);
   assert.equal(eu.shippingRate.value, 15);
-  assert.ok(!eu.transitTime, "EU: keine versprochene Zeit");
+  assert.deepEqual([eu.transitTime.duration.minValue, eu.transitTime.duration.maxValue], [...EU_DELIVERY_DAYS], "EU: bestätigte Gesamtlieferzeit");
 });
 
 test("FAQ: Fragen und Antworten unverändert übernommen", () => {

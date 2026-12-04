@@ -275,7 +275,7 @@
         },
         {
           "q": "Versenden Sie ins Ausland?",
-          "a": "Ja, mit {carrier}: in die EU für {euShip}. Online bestellen können Sie derzeit mit Lieferadresse in Deutschland; für die EU und andere Länder senden Sie bitte eine Anfrage und erhalten Versandkosten und Lieferzeit, bevor Sie bestellen."
+          "a": "Ja, mit {carrier}: in die EU für {euShip}, lagernde Stücke in {euStock} Werktagen. Für andere Länder nennen wir Ihnen Versandkosten und Lieferzeit auf Anfrage, bevor Sie bestellen."
         }
       ],
       "returnsLink": "Widerruf im Detail",
@@ -525,7 +525,7 @@
     "removed": "{name} wurde entfernt.",
     "subtotal": "Zwischensumme",
     "shipping": "Versand",
-    "shippingFrom": "Versand nach Deutschland: 6,00 €, ab 150,00 € Warenwert kostenlos. EU: 15,00 € (über eine Anfrage). Weltweit: Kosten nennen wir Ihnen auf Anfrage vor Ihrer Bestellung (Zoll und Einfuhrabgaben möglich).",
+    "shippingFrom": "Versand nach Deutschland: 6,00 €, ab 150,00 € Warenwert kostenlos. EU: 15,00 €. Weltweit: Kosten nennen wir Ihnen auf Anfrage vor Ihrer Bestellung (Zoll und Einfuhrabgaben möglich).",
     "toCheckout": "Zur Kasse",
     "storageNote": "Ihr Warenkorb wird nur auf diesem Gerät gespeichert (im Browser), nicht bei uns.",
     "inquiryTitle": "Bestellen derzeit per Anfrage",
@@ -544,7 +544,7 @@
     "postalCode": "Postleitzahl",
     "city": "Ort",
     "country": "Land",
-    "countryHint": "Online bestellen können Sie derzeit mit Lieferadresse in Deutschland. Wir versenden auch in die EU und weltweit: Senden Sie dafür bitte eine <link>Anfrage</link>; Sie erhalten Versandkosten und Lieferzeit, bevor Sie bestellen.",
+    "countryHint": "Online bestellen können Sie innerhalb der EU; lagernde Stücke sind in Deutschland in {from}–{to}, in anderen EU-Ländern in {euFrom}–{euTo} Werktagen bei Ihnen. Für andere Länder senden Sie bitte eine <link>Anfrage</link>; Sie erhalten Versandkosten und Lieferzeit, bevor Sie bestellen.",
     "note": "Nachricht an das Atelier",
     "noteHint": "Zum Beispiel eine Frage zur Farbe oder Befestigung. Bitte keine Gesundheitsdaten angeben.",
     "items": "Artikel",
@@ -647,7 +647,7 @@
     "contactPerson": "Ansprechpartnerin oder Ansprechpartner",
     "salonNote": "Für Salons gibt es ein individuelles Angebot. Die AGB des Shops gelten für Verbraucherinnen und Verbraucher.",
     "country": "Lieferland",
-    "countryHint": "Für Lieferungen außerhalb Deutschlands erhalten Sie Versandkosten und Lieferzeit, bevor Sie bestellen."
+    "countryHint": "Für Länder außerhalb der EU erhalten Sie Versandkosten und Lieferzeit, bevor Sie bestellen."
   },
   "about": {
     "metaTitle": "Über Andréia Pereira Da Costa",
@@ -716,7 +716,7 @@
       },
       {
         "title": "Versand mit {carrier}",
-        "text": "Online in Deutschland; in die EU und weltweit auf Anfrage."
+        "text": "In Deutschland, in die EU und auf Anfrage weltweit."
       }
     ],
     "visitTitle": "Kommen Sie *ins Atelier.*",
@@ -902,7 +902,7 @@
   "trust": {
     "title": "Sicher bestellen",
     "returns": "14 Tage Widerrufsrecht ab Erhalt der Ware, ohne Angabe von Gründen. Ausnahmen (z. B. Maßanfertigungen) stehen in der <link>Widerrufsbelehrung</link>.",
-    "shipping": "Versand nach Deutschland {de}, ab {free} Warenwert kostenlos. In die EU {eu}, auf Anfrage.",
+    "shipping": "Versand nach Deutschland {de}, ab {free} Warenwert kostenlos. In die EU {eu}.",
     "delivery": "Lieferzeit innerhalb Deutschlands: ab Lager {from} bis {to} Werktage mit {carrier}, Maßanfertigungen {mFrom} bis {mTo} Werktage.",
     "contact": "Persönliche Ansprechpartnerin: Andréia, Telefon <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, Beratung nach Terminabsprache",
