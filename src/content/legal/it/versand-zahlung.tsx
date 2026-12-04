@@ -1,4 +1,4 @@
-import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Dato mancante: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "it-IT");
   const carrier = c.carrier ?? <Missing field="carrier" label="corriere" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -52,9 +53,9 @@ export default function Page({ company: c }: { company: Company }) {
             Spediamo con {carrier}, in un imballaggio discreto e con tracciamento. Paesi di consegna:
             Germania{others.length > 0 ? <>, {countryNames(others, "it")}</> : null}; altri paesi previo accordo.
           </li>
-          <li>I pezzi disponibili arrivano in Germania in {deliveryDaysOf(c)} giorni lavorativi – con pagamento anticipato e PayPal dal giorno successivo al ricevimento del pagamento, altrimenti dal giorno successivo alla conclusione del contratto. I tempi per l'estero Le vengono comunicati prima della conclusione del contratto.</li>
+          <li>I pezzi disponibili arrivano in Germania in {deliveryDaysOf(c)} giorni lavorativi e negli altri Paesi dell'Unione europea in {euDays ?? <Missing field="deliveryDaysEu" label="tempi di consegna UE" />} giorni lavorativi – in entrambi i casi, con pagamento anticipato e PayPal dal giorno successivo al ricevimento del pagamento, altrimenti dal giorno successivo alla conclusione del contratto. Nei Paesi al di fuori dell'Unione europea consegniamo solo su richiesta; Le comunichiamo i tempi di consegna prima del Suo ordine.</li>
           <li>
-            I pezzi su misura Le vengono consegnati in Germania entro {madeToOrderDaysOf(c)} giorni lavorativi, a partire dal giorno successivo al ricevimento di tutti i dati e – con pagamento anticipato o PayPal – del pagamento.
+            I pezzi su misura Le vengono consegnati in Germania entro {madeToOrderDaysOf(c)} giorni lavorativi, a partire dal giorno successivo al ricevimento di tutti i dati e – con pagamento anticipato o PayPal – del pagamento. I pezzi su misura vengono consegnati in altri Paesi solo su richiesta; Le comunichiamo i tempi di consegna prima del Suo ordine.
           </li>
           <li>Per motivi di sicurezza non possiamo spedire alcuni prodotti per la cura, adesivi e solventi in tutti i paesi. Lo indichiamo nella pagina del prodotto.</li>
         </ul>

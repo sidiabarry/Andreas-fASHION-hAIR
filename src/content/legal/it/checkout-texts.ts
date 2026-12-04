@@ -1,7 +1,8 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
+import { DELIVERY_DAYS_IN_STOCK, EU_DELIVERY_DAYS } from "@/config/shipping";
 
 /** Traduzione italiana di ../checkout-texts.ts (stesse chiavi e segnaposto). Fa fede solo la versione tedesca. */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "it-IT");
   const vatNote =
     smallBusiness === true
@@ -29,7 +30,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Tempi di consegna: pezzi disponibili in Germania ${delivery} giorni lavorativi (pagamento anticipato/PayPal: dal giorno successivo al ricevimento del pagamento, altrimenti dal giorno successivo alla conclusione del contratto); estero: solo su richiesta; vi indichiamo i tempi di consegna prima dell'ordine. Pezzi su misura: vedi pagina del prodotto.`,
+      `Tempi di consegna: pezzi disponibili in Germania ${delivery} giorni lavorativi, negli altri Paesi UE ${deliveryEu ?? "[Dato mancante: tempi di consegna UE]"} giorni lavorativi (in entrambi i casi, pagamento anticipato/PayPal: dal giorno successivo al ricevimento del pagamento, altrimenti dal giorno successivo alla conclusione del contratto). Paesi al di fuori dell'UE: solo su richiesta; vi indichiamo i tempi di consegna prima dell'ordine. Pezzi su misura: tempi in Germania, vedi pagina del prodotto; altri Paesi solo su richiesta.`,
       "Molti pezzi sono unici. Verifichiamo personalmente la disponibilità; il contratto è concluso solo con la nostra conferma d'ordine via e-mail. Può pagare subito dopo l'invio o dopo la conferma d'ordine.",
       "I pezzi realizzati su misura sono esclusi dal diritto di recesso.",
     ],
@@ -138,7 +139,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, `${DELIVERY_DAYS_IN_STOCK[0]}–${DELIVERY_DAYS_IN_STOCK[1]}`, `${EU_DELIVERY_DAYS[0]}–${EU_DELIVERY_DAYS[1]}`);
