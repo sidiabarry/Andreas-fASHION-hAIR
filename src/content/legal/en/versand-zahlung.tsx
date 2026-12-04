@@ -1,4 +1,4 @@
-import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, anyPayment, countryNames, euro, madeToOrderDaysOf, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 const Missing = ({ field, label }: { field: string; label: string }) => (
   <mark data-missing={field}>[Missing: {label}]</mark>
@@ -6,6 +6,7 @@ const Missing = ({ field, label }: { field: string; label: string }) => (
 
 export default function Page({ company: c }: { company: Company }) {
   const ship = shippingOf(c);
+  const euDays = deliveryDaysEuOf(c);
   const eur = (n: number) => euro(n, "en-IE");
   const carrier = c.carrier ?? <Missing field="carrier" label="shipping carrier" />;
   const others = c.shippingCountries.filter((x) => x !== "DE");
@@ -52,9 +53,9 @@ export default function Page({ company: c }: { company: Company }) {
             We ship with {carrier}, discreetly packed and with tracking. Delivery countries: Germany
             {others.length > 0 ? <>, {countryNames(others, "en")}</> : null}; other countries by arrangement.
           </li>
-          <li>Pieces in stock reach you within Germany in {deliveryDaysOf(c)} business days – for advance payment and PayPal from the day after receipt of payment, otherwise from the day after conclusion of the contract. We will tell you the delivery time abroad before the contract is concluded.</li>
+          <li>Pieces in stock reach you within Germany in {deliveryDaysOf(c)} business days and in the other countries of the European Union in {euDays ?? <Missing field="deliveryDaysEu" label="EU delivery time" />} business days – in each case for advance payment and PayPal from the day after receipt of payment, otherwise from the day after conclusion of the contract. We deliver to countries outside the European Union only on enquiry; we will tell you the delivery time before you place your order.</li>
           <li>
-            Custom-made pieces reach you within Germany in {madeToOrderDaysOf(c)} business days, counting from the day after all details and – for advance payment or PayPal – payment have been received.
+            Custom-made pieces reach you within Germany in {madeToOrderDaysOf(c)} business days, counting from the day after all details and – for advance payment or PayPal – payment have been received. We deliver custom-made pieces to other countries only on enquiry; we will tell you the delivery time before you place your order.
           </li>
           <li>For safety reasons we cannot ship some care, adhesive and solvent products to every country. We point this out on the product page.</li>
         </ul>

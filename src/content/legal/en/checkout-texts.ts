@@ -1,10 +1,10 @@
-import { type Company, euro, deliveryDaysOf, shippingOf } from "../company-type";
+import { type Company, euro, deliveryDaysOf, deliveryDaysEuOf, shippingOf } from "../company-type";
 
 /**
  * English convenience translation of ../checkout-texts.ts (same keys and placeholders).
  * Legally binding is the German version.
  */
-function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string) {
+function build(smallBusiness: boolean | null, domesticCents: number, freeFromCents: number | null, euCents: number | null, delivery: string, deliveryEu: string | null) {
   const eur = (n: number) => euro(n, "en-IE");
   const vatNote =
     smallBusiness === true
@@ -32,7 +32,7 @@ function build(smallBusiness: boolean | null, domesticCents: number, freeFromCen
     summaryNotes: [
       vatNote,
       shipNote,
-      `Delivery time: pieces in stock within Germany ${delivery} business days (starting with advance payment/PayPal on the day after receipt of payment, otherwise on the day after conclusion of the contract); deliveries abroad by enquiry only; we will tell you the delivery time before you order. Custom-made pieces: see product page.`,
+      `Delivery time: pieces in stock within Germany ${delivery} business days, to the other EU countries ${deliveryEu ?? "[Missing: EU delivery time]"} business days (in each case starting with advance payment/PayPal on the day after receipt of payment, otherwise on the day after conclusion of the contract). Deliveries to countries outside the EU by enquiry only; we will tell you the delivery time before you order. Custom-made pieces: delivery time within Germany see product page; to other countries by enquiry only.`,
       "Many pieces are unique. We check availability personally; the contract is only concluded with our order confirmation by email. You can pay right after sending or after the order confirmation.",
       "Custom-made pieces are excluded from the right of withdrawal.",
     ],
@@ -141,7 +141,7 @@ export type CheckoutTexts = ReturnType<typeof build>;
 
 export function checkoutTextsFor(c: Company): CheckoutTexts {
   const s = shippingOf(c);
-  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c));
+  return build(c.smallBusiness, s.domesticCents, s.freeFromCents, s.euCents, deliveryDaysOf(c), deliveryDaysEuOf(c));
 }
 
-export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5");
+export const checkoutTexts: CheckoutTexts = build(true, 600, 15000, 1500, "2–5", "7–12");
