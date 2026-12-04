@@ -135,5 +135,5 @@ Auftrag: Produktseiten waren zu lang, die Entscheidung soll schneller fallen, oh
 - Preisrahmen Maßanfertigung: **keiner**, Preis je nach Anfrage – Website nennt weiter „Preis auf Anfrage“, keine Spanne.
 - WhatsApp-Nachricht: **in der Sprache der Kundin** – umgesetzt (`product.waMessage`, de/en/es/pt).
 - Phönix im Goldfeld und übersprungener Phönix-Vorspann der Filme: **okay**.
-- Offen, kommt noch: Porträt, Filme in höherer Auflösung. Offen: EU-Lieferzeit in Werktagen (Kasse bis dahin nur DE),
-  Search-Console-Code.
+- Offen, kommt noch: Porträt, Filme in höherer Auflösung. Search-Console-Code offen.
+- EU-Lieferzeit lagernder Stücke: **5–7 Werktage** (Antwort 4.12.2026) – EU-Kasse wieder eingeschaltet.
