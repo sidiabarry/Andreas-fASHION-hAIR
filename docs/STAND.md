@@ -162,3 +162,8 @@ Nicht durch Arbeit lösbar, laut Inhaber „kommt später“: Search-Console-Cod
 - Search Console ohne Codeänderung: In Vercel → Projekt → Settings → Environment Variables `GOOGLE_SITE_VERIFICATION`
   (Wert aus Search Console, mit oder ohne Präfix `google-site-verification=`) anlegen, neu bereitstellen, in Search
   Console „Bestätigen“. Für Bing genauso `BING_SITE_VERIFICATION`.
+
+## Offene Fragen zu Tape-in 55 cm Dunkelbraun (436, live seit 06.12.2026)
+
+- Herkunft des Haares (bei den anderen Tapes Vietnam)? Bis zur Antwort ohne Herkunftsangabe.
+- Sind 50 g beide Karten zusammen, und wie viele Tapes enthält die Packung? Dann Spezifikation wie bei 427 ergänzen.
