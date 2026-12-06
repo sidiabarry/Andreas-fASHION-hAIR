@@ -455,5 +455,39 @@
         "a": "Send a photo of your hair in daylight before you order. You'll receive an honest assessment of whether the shade matches."
       }
     ]
+  },
+  "436": {
+    "headline": "Dark brown and 55 cm long, straight to the ends",
+    "story": "Dark brown human hair, 55 cm long and straight. It sits on tapes, flat adhesive strips that your hairdresser applies close to the root on fine sections of your own hair. Your hair gains length and fullness, and the tapes lie flat against the head. One pack contains 50 g.",
+    "benefits": [
+      "55 cm, straight → your hair gains visible length that falls calmly and straight.",
+      "Flat adhesive strips → the tapes lie close to the head and don't add bulk.",
+      "Human hair → you blow-dry, straighten and curl it like your own hair, in the lengths and with heat protection."
+    ],
+    "howItWorks": "With the tape-in method, the hair sits on a flat adhesive strip. Your hairdresser separates a fine section of your own hair and places the tapes close to the root above and below it, so your section lies in between. Application, refitting and removal are done by a hairdresser or extension specialist.",
+    "goodFor": "For dark brown hair that should gain more length or more density, and for anyone who likes a straight, calm look.",
+    "care": [
+      "Do not wash for the first 48 hours after application.",
+      "Use a sulphate-free shampoo; keep conditioner and oil away from the tapes.",
+      "Before sleeping, braid the hair loosely or tie it in a loose ponytail."
+    ],
+    "faq": [
+      {
+        "q": "Can you see the tapes?",
+        "a": "The tapes are flat and lie close to the head. When professionally applied, they sit beneath your own hair."
+      },
+      {
+        "q": "Does the colour match my hair?",
+        "a": "Send a photo of your hair in daylight before you order. You'll receive an honest assessment of whether the shade matches."
+      },
+      {
+        "q": "Will it hold?",
+        "a": "The tapes are attached close to the root on fine sections of your own hair. Good hold depends on care: don't wash for the first 48 hours, and keep conditioner and oil away from the tapes. As your hair grows, your hairdresser refits the tapes."
+      },
+      {
+        "q": "Are 50 g enough for me?",
+        "a": "That depends on how dense your own hair is and how much fullness you would like. Send a photo of your hair in advance; you'll receive an honest assessment of whether 50 g is enough for what you have in mind."
+      }
+    ]
   }
 }

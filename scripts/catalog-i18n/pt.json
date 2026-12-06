@@ -22,6 +22,7 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Tela extrafina {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
+    "tapeIn": "Extensões Tape-in {len} cm",
     "butterfly": "Butterfly Weft {len} cm",
     "doubleDrawn": "Cabelo humano Double Drawn {len} cm"
   },
@@ -109,6 +110,7 @@
     "genius": "Genius Weft de cabelo humano {color}, com {len} cm de comprimento. Cada pacote contém {grams} g.",
     "thinWeftCurly": "Tela extrafina de cabelo humano cacheado natural, {color}, com {len} cm de comprimento. Cada pacote contém {grams} g.",
     "invisibleTape": "Extensões Invisible Tape de cabelo humano {color}, com {len} cm de comprimento. Quando aplicadas por um profissional, as fitas se integram com discrição ao seu próprio cabelo. Cada pacote contém {grams} g.",
+    "tapeIn": "Extensões Tape-in de cabelo humano {color}, com {len} cm de comprimento e lisas. O cabelo fica em fitas adesivas planas que uma profissional aplica perto da raiz, em mechas finas do seu próprio cabelo. Cada pacote contém {grams} g.",
     "butterfly": "Butterfly Weft de cabelo humano {color}, com {len} cm de comprimento. A largura da tela é de {width} cm por fileira. Cada pacote contém {grams} g.",
     "clipIn4": "Extensões clip-in de cabelo humano {color}, com {len} cm de comprimento. O kit é composto por quatro telas com presilhas e pesa {grams} g no total.",
     "butterflyNet": "Butterfly Weft de cabelo humano {color}, com {len} cm de comprimento e liso, em uma faixa de rede estreita e plana, de malha fina e aberta. As pontas afinam naturalmente. A largura da tela é de {width} cm por fileira. Cada pacote contém {grams} g.",

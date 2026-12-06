@@ -22,6 +22,7 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Extra-thin weft band {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
+    "tapeIn": "Tape-in extensions {len} cm",
     "butterfly": "Butterfly Weft {len} cm",
     "doubleDrawn": "Double Drawn human hair {len} cm"
   },
@@ -109,6 +110,7 @@
     "genius": "Genius Weft in human hair in {color}, {len} cm long. One pack contains {grams} g.",
     "thinWeftCurly": "Extra-thin weft band in human hair in {color}, {len} cm long, naturally curly. One pack contains {grams} g.",
     "invisibleTape": "Invisible Tape extensions in human hair in {color}, {len} cm long. When professionally applied, the tapes blend discreetly into your own hair. One pack contains {grams} g.",
+    "tapeIn": "Tape-in extensions in human hair in {color}, {len} cm long and straight. The hair sits on flat adhesive strips that a specialist applies close to the root on fine sections of your own hair. One pack contains {grams} g.",
     "butterfly": "Butterfly Weft in human hair in {color}, {len} cm long. The weft is {width} cm wide per row. One pack contains {grams} g.",
     "clipIn4": "Clip-in extensions in human hair in {color}, {len} cm long. The set consists of four wefts with clips and weighs {grams} g in total.",
     "butterflyNet": "Butterfly Weft in human hair in {color}, {len} cm long and straight, on a narrow, flat mesh band with fine, open meshes. The ends taper naturally. The weft is {width} cm wide per row. One pack contains {grams} g.",

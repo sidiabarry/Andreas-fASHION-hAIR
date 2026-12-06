@@ -68,8 +68,10 @@ def main():
     CLIPS.mkdir(parents=True, exist_ok=True)
     fonts()
     shutil.copyfile(HERE.parents[1] / "public" / "assets" / "brand" / "phoenix.svg", HERE / "public" / "phoenix.svg")
+    # Vorhandene Clips brauchen ihr Rohvideo nicht mehr: So genügt für einen neuen Film der Ordner mit seinen eigenen Rohvideos.
     jobs = [(CLIPS / f"{film}-{n}.mp4", source(scene[0]), float(scene[1]), float(scene[2]))
-            for film, spec in plan.items() for n, scene in enumerate(spec["scenes"], start=1)]
+            for film, spec in plan.items() for n, scene in enumerate(spec["scenes"], start=1)
+            if not (CLIPS / f"{film}-{n}.mp4").exists()]
     with ThreadPoolExecutor(max_workers=4) as pool:
         for name in pool.map(stabilize, jobs):
             print("fertig:", name, flush=True)

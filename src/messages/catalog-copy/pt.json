@@ -455,5 +455,39 @@
         "a": "Antes de fazer o pedido, envie uma foto do seu cabelo à luz do dia. Você recebe uma avaliação sincera sobre se o tom combina."
       }
     ]
+  },
+  "436": {
+    "headline": "Castanho-escuro e 55 cm de comprimento, liso até as pontas",
+    "story": "Cabelo humano castanho-escuro, 55 cm de comprimento e liso. Ele vem preso a fitas, tiras adesivas planas que a sua cabeleireira aplica perto da raiz, em mechas finas do seu próprio cabelo. O seu cabelo ganha comprimento e volume, e as fitas ficam planas rentes à cabeça. Um pacote contém 50 g.",
+    "benefits": [
+      "55 cm, liso → O seu cabelo ganha um comprimento visível, que cai sereno e reto.",
+      "Fitas adesivas planas → As fitas ficam rentes à cabeça e não marcam volume.",
+      "Cabelo humano → Você seca, alisa e cacheia o cabelo como o seu próprio, no comprimento e com protetor térmico."
+    ],
+    "howItWorks": "No método tape-in, o cabelo fica preso a uma fita adesiva plana. A sua cabeleireira separa uma mecha fina do seu próprio cabelo e aplica as fitas perto da raiz, por cima e por baixo, de modo que a sua mecha fique no meio. A aplicação, a manutenção e a remoção ficam a cargo de uma cabeleireira ou especialista em extensões.",
+    "goodFor": "Para cabelo castanho-escuro que deve ganhar mais comprimento ou mais densidade, e para quem gosta de um visual liso e sereno.",
+    "care": [
+      "Não lavar nas primeiras 48 horas após a aplicação.",
+      "Usar xampu sem sulfato; não aplicar condicionador nem óleo nas fitas.",
+      "Antes de dormir, fazer uma trança solta ou prender o cabelo num rabo de cavalo frouxo."
+    ],
+    "faq": [
+      {
+        "q": "Dá para ver as fitas?",
+        "a": "As fitas são planas e ficam rentes à cabeça. Quando aplicadas por um profissional, ficam por baixo do seu próprio cabelo."
+      },
+      {
+        "q": "A cor combina com o meu cabelo?",
+        "a": "Envie uma foto do seu cabelo à luz do dia antes de fazer o pedido. Você recebe uma avaliação sincera sobre se o tom combina."
+      },
+      {
+        "q": "Fica firme?",
+        "a": "As fitas são fixadas perto da raiz em mechas finas do seu próprio cabelo. Para uma boa fixação, o cuidado é essencial: não lavar nas primeiras 48 horas e não aplicar condicionador nem óleo nas fitas. Quando o seu cabelo cresce, a sua cabeleireira reaplica as fitas."
+      },
+      {
+        "q": "50 g são suficientes para mim?",
+        "a": "Depende de quão denso é o seu próprio cabelo e de quanto volume você deseja. Envie antes uma foto do seu cabelo; você recebe uma avaliação sincera sobre se 50 g são suficientes para o que você procura."
+      }
+    ]
   }
 }

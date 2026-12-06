@@ -7,6 +7,7 @@ Nicht Teil des Shop-Builds, eigene Abhängigkeiten (`npm install` in diesem Ordn
 | --- | --- | --- | --- |
 | `422-film-v2.mp4` | V-Toupet 46 cm | WA0047 + WA0048 (27.11.2026) | 7: Fall des Haars → Basis mit Clips → Clip → Aufsetzen → Clip schließen → Scheitel → fertiger Look |
 | `425-film-v2.mp4` | Genius Weft 55 cm Goldblond Ombré | WA0260 (29.11.2026) | 5 |
+| `436-film-v2.mp4` | Tape-in 55 cm Dunkelbraun | WA0017 + WA0018 (04.12.2026) | 4: Tapes nah → ganze Länge → Schwung → ruhig hängend |
 | `426-film-v2.mp4` | Tressenband lockig 45 cm | WA0046 (27.11.2026) | 3: Locken in Bewegung → dünnes Band → Gesamtansicht |
 | `429-film-v2.mp4` | Clip-in 27 cm wellig | WA0196 (29.11.2026) | 4 |
 | `430-film-v2.mp4` | Clip-in 29 cm leicht gewellt | WA0205 (29.11.2026) | 3 |

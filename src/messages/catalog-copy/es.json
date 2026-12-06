@@ -455,5 +455,39 @@
         "a": "Envíe una foto de su cabello con luz natural antes de pedir. Recibirá una valoración sincera de si el tono encaja."
       }
     ]
+  },
+  "436": {
+    "headline": "Castaño oscuro y 55 cm de largo, liso hasta las puntas",
+    "story": "Cabello natural castaño oscuro, 55 cm de largo y liso. Va sobre cintas, tiras adhesivas planas que su peluquera coloca cerca de la raíz en mechones finos de su propio cabello. Su cabello gana largo y volumen, y las cintas quedan planas contra la cabeza. Un paquete contiene 50 g.",
+    "benefits": [
+      "55 cm, liso → su cabello gana un largo visible que cae tranquilo y recto.",
+      "Tiras adhesivas planas → las cintas quedan pegadas a la cabeza y no abultan.",
+      "Cabello natural → lo seca, alisa y riza como el suyo, en los largos y con protector térmico."
+    ],
+    "howItWorks": "En el método tape-in, el cabello va sobre una tira adhesiva plana. Su peluquera separa un mechón fino de su propio cabello y coloca las cintas cerca de la raíz por encima y por debajo, de modo que su mechón queda en medio. La colocación, el reajuste y la retirada los realiza una peluquera o una especialista en extensiones.",
+    "goodFor": "Para cabello castaño oscuro que quiera ganar más largo o más densidad, y para quien prefiera un aspecto liso y sereno.",
+    "care": [
+      "No lavar durante las primeras 48 horas después de la colocación.",
+      "Usar champú sin sulfatos; no aplicar acondicionador ni aceite en las cintas.",
+      "Antes de dormir, hacer una trenza suelta o recoger el cabello en una coleta floja."
+    ],
+    "faq": [
+      {
+        "q": "¿Se ven las cintas?",
+        "a": "Las cintas son planas y quedan pegadas a la cabeza. Bien colocadas por una profesional, quedan debajo de su propio cabello."
+      },
+      {
+        "q": "¿El color combina con mi cabello?",
+        "a": "Envíe una foto de su cabello con luz natural antes de hacer el pedido. Recibirá una valoración sincera de si el tono combina."
+      },
+      {
+        "q": "¿Aguanta?",
+        "a": "Las cintas se fijan cerca de la raíz a mechones finos de su propio cabello. Para una buena sujeción, el cuidado es clave: no lavar durante las primeras 48 horas y no aplicar acondicionador ni aceite en las cintas. Cuando su cabello crece, su peluquera vuelve a colocar las cintas."
+      },
+      {
+        "q": "¿Me bastan 50 g?",
+        "a": "Depende de lo denso que sea su propio cabello y de cuánto volumen desee. Envíe antes una foto de su cabello; recibirá una valoración sincera de si 50 g bastan para lo que busca."
+      }
+    ]
   }
 }

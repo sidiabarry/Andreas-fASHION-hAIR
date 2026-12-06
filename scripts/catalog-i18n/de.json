@@ -20,6 +20,7 @@
     "genius": "Genius Weft {len} cm",
     "thinWeft": "Extra dünnes Tressenband {len} cm",
     "invisibleTape": "Invisible Tape {len} cm",
+    "tapeIn": "Tape-in-Extensions {len} cm",
     "butterfly": "Butterfly Weft {len} cm",
     "doubleDrawn": "Double Drawn Echthaar {len} cm"
   },
@@ -107,6 +108,7 @@
     "genius": "Genius Weft aus Echthaar in {color}, {len} cm lang. Eine Packung enthält {grams} g.",
     "thinWeftCurly": "Extra dünnes Tressenband aus Echthaar in {color}, {len} cm lang, naturlockig. Eine Packung enthält {grams} g.",
     "invisibleTape": "Invisible-Tape-Extensions aus Echthaar in {color}, {len} cm lang. Die Tapes fügen sich bei fachgerechter Einarbeitung unauffällig ins eigene Haar ein. Eine Packung enthält {grams} g.",
+    "tapeIn": "Tape-in-Extensions aus Echthaar in {color}, {len} cm lang und glatt. Das Haar sitzt auf flachen Klebestreifen, die eine Fachfrau nah am Ansatz an feinen Strähnen des eigenen Haares einarbeitet. Eine Packung enthält {grams} g.",
     "butterfly": "Butterfly Weft aus Echthaar in {color}, {len} cm lang. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",
     "clipIn4": "Clip-in-Extensions aus Echthaar in {color}, {len} cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen {grams} g.",
     "butterflyNet": "Butterfly Weft aus Echthaar in {color}, {len} cm lang und glatt, an einem schmalen, flachen Netzband mit feinen, offenen Maschen. Die Spitzen laufen natürlich aus. Die Tressenbreite beträgt {width} cm je Reihe. Eine Packung enthält {grams} g.",

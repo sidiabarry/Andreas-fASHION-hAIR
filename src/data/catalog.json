@@ -2675,5 +2675,84 @@
       "#4a3d35"
     ],
     "ends": "full"
+  },
+  {
+    "id": 436,
+    "slug": "tape-in-extensions-55-cm-dunkelbraun-glatt-436",
+    "name": "Tape-in-Extensions 55 cm",
+    "subtitle": "Dunkelbraun, glatt",
+    "category": "extensions",
+    "priceCents": 12000,
+    "sold": false,
+    "length": "55",
+    "base": "",
+    "color": "Dunkelbraun",
+    "texture": "Glatt",
+    "description": "Tape-in-Extensions aus Echthaar in Dunkelbraun, 55 cm lang und glatt. Das Haar sitzt auf flachen Klebestreifen, die eine Fachfrau nah am Ansatz an feinen Strähnen des eigenen Haares einarbeitet. Eine Packung enthält 50 g.",
+    "specs": [
+      "Echthaar",
+      "Haarlänge 55 cm",
+      "Farbe: Dunkelbraun",
+      "Struktur: Glatt",
+      "50 g je Packung"
+    ],
+    "image": "/assets/products/436-1.webp",
+    "restyled": true,
+    "originals": [],
+    "madeToOrder": false,
+    "safety": null,
+    "availability": "in_stock",
+    "origin": null,
+    "netWeightGrams": 50,
+    "priceUnit": "pack",
+    "weightGrams": 50,
+    "imageKind": "staged",
+    "secondImage": "/assets/products/436-2.webp",
+    "headline": "Dunkelbraun und 55 cm lang, glatt bis in die Spitzen",
+    "story": "Dunkelbraunes Echthaar, 55 cm lang und glatt. Es sitzt auf Tapes, flachen Klebestreifen, die Ihre Friseurin nah am Ansatz an feinen Strähnen Ihres eigenen Haares einsetzt. So bekommt Ihr Haar mehr Länge und mehr Fülle, und die Tapes liegen flach am Kopf. Eine Packung enthält 50 g.",
+    "benefits": [
+      "55 cm, glatt → Ihr Haar bekommt sichtbar mehr Länge, die ruhig und gerade fällt.",
+      "Flache Klebestreifen → Die Tapes liegen dicht am Kopf und tragen nicht auf.",
+      "Echthaar → Sie föhnen, glätten und locken es wie Ihr eigenes Haar, in den Längen und mit Hitzeschutz."
+    ],
+    "howItWorks": "Bei der Tape-In-Methode sitzt das Haar auf einem flachen Klebestreifen. Ihre Friseurin teilt eine feine Strähne Ihres eigenen Haares ab und setzt die Tapes nah am Ansatz von oben und unten daran, sodass Ihre Strähne dazwischen liegt. Einarbeiten, Nachsetzen und Entfernen übernimmt eine Friseurin oder Extension-Fachfrau.",
+    "goodFor": "Für dunkelbraunes Haar, das mehr Länge oder mehr Dichte bekommen soll, und für alle, die ein glattes, ruhiges Haarbild mögen.",
+    "care": [
+      "Die ersten 48 Stunden nach dem Einsetzen nicht waschen.",
+      "Sulfatfreies Shampoo verwenden; keine Spülung und kein Öl an die Tapes geben.",
+      "Vor dem Schlafen locker flechten oder zu einem lockeren Zopf binden."
+    ],
+    "faq": [
+      {
+        "q": "Sieht man die Tapes?",
+        "a": "Die Tapes sind flach und liegen dicht am Kopf. Bei fachgerechter Einarbeitung sitzen sie unter Ihrem eigenen Haar."
+      },
+      {
+        "q": "Passt die Farbe zu meinem Haar?",
+        "a": "Senden Sie vor dem Bestellen ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Einschätzung, ob der Ton passt."
+      },
+      {
+        "q": "Hält das?",
+        "a": "Die Tapes werden nah am Ansatz an feinen Strähnen Ihres eigenen Haares befestigt. Für guten Halt kommt es auf die Pflege an: die ersten 48 Stunden nicht waschen, keine Spülung und kein Öl an die Tapes. Wächst Ihr Haar nach, setzt Ihre Friseurin die Tapes nach."
+      },
+      {
+        "q": "Reichen 50 g für mich?",
+        "a": "Das hängt davon ab, wie dicht Ihr eigenes Haar ist und wie viel Fülle Sie sich wünschen. Senden Sie vorab ein Foto Ihres Haares; Sie erhalten eine ehrliche Einschätzung, ob 50 g für Ihren Wunsch reichen."
+      }
+    ],
+    "manufacturer": "atelier",
+    "extraImages": [
+      "/assets/products/436-3.webp"
+    ],
+    "atelierImages": [],
+    "swatch": [
+      "#070604",
+      "#1d140f",
+      "#4f453c"
+    ],
+    "video": {
+      "poster": "/assets/video/436-film-v2-poster.jpg",
+      "src": "/assets/video/436-film-v2.mp4"
+    }
   }
 ]
