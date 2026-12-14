@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { FieldMount } from "@/components/fx/FieldMount";
 import { Dock } from "@/components/home/Dock";
-import type { CompassNeed } from "@/components/home/HairZoneCompass";
 import { HeroCover, type CoverTexts } from "@/components/home/HeroCover";
 import { PieceCard, type CardTexts } from "@/components/home/PieceCard";
 import { Reveal } from "@/components/home/Reveal";
 import { Bespoke } from "@/components/home/scenes/Bespoke";
-import { ColorFan, type Swatch } from "@/components/home/scenes/ColorFan";
+import { ColorMatch } from "@/components/home/scenes/ColorMatch";
 import { ExtensionsChapter, type ExtPiece } from "@/components/home/scenes/ExtensionsChapter";
 import { Near } from "@/components/home/scenes/Near";
-import { Ribbon } from "@/components/home/scenes/Ribbon";
-import { Close, Concerns, Hand, Steps } from "@/components/home/scenes/Story";
+import { Close, Concerns, Hand } from "@/components/home/scenes/Story";
 import { TopperChapter } from "@/components/home/scenes/TopperChapter";
 import { homeValues, openingHours, whatsappHref } from "@/components/home/values";
 import { JsonLd } from "@/components/JsonLd";
@@ -47,23 +44,16 @@ const NEAR = [
   { id: 427, focus: "50% 40%", src: "/assets/products/427-3.webp" },
   { id: 428, focus: "50% 45%", src: "/assets/products/428-v2-7.webp" },
 ];
-/** Farbfächer: Ausschnitt dort, wo das Haar am meisten zeigt (Längen, Ombré-Verlauf, Locken). */
-const SWATCHES = [
-  { id: 424, focus: "50% 40%" },
-  { id: 426, focus: "50% 30%" },
-  { id: 425, focus: "50% 40%" },
-  { id: 427, focus: "55% 40%" },
-];
 /** Kapitel II: das neue V-Toupet groß, dazu Einzelstücke in verschiedenen Farben und Strukturen. */
 const TOPPER_IDS = [422, 287, 415, 413];
-const NEEDS: CategoryId[] = ["topper", "peruecken", "pony", "maenner"];
+/**
+ * Fragen, die der Farbabgleich („Ihre Farbe. Ihre Menge.“) schon beantwortet (Farbe, Menge), stehen nicht noch einmal
+ * im Fragenteil: jede Information einmal (Redaktion 14.12.2026). Die Texte bleiben in den Nachrichten erhalten.
+ */
+const CONCERNS_SHOWN_FROM = 2;
 
 const byIds = (ids: number[]) => ids.map((id) => getProductById(id)).filter((p): p is Product => Boolean(p));
 
-/**
- * Bildkarten der Bedarfe am Handy: je Bereich ein echtes Stück aus dem Katalog (nur Licht und Hintergrund bearbeitet,
- * das Stück selbst unverändert), für Extensions ein Standbild aus einem echten Atelier-Film (Tresse 431).
- */
 /** Startseiten-Karten am Handy: je Bereich ein ruhiges Stück. Extensions: Nahaufnahme auf der dunklen Markenkarte (Invisible Tape 432). */
 const COVER_NEED_PIECES: Partial<Record<CategoryId, number>> = { extensions: 432, maenner: 21, peruecken: 417, pony: 407, topper: 414 };
 function coverNeed(id: CategoryId): { image: string | null; staged: boolean } {
@@ -75,6 +65,11 @@ function coverNeed(id: CategoryId): { image: string | null; staged: boolean } {
   return { image, staged: imageKindOf(piece) === "staged" };
 }
 
+/**
+ * Startseite als Magazin in neun Bildern, jede Abschnittsform genau einmal hintereinander, je Abschnitt ein nächster
+ * Schritt: Titelblatt · I Extensions (Vitrine) · Kommen Sie näher (Methoden) · Farbabgleich (Band) · II Topper und
+ * Perücken · III Maßanfertigung (Film im Passepartout) · Andréia · Fragen (Band) · Schluss (dunkles Band).
+ */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale: raw } = await params;
   const locale = raw as Locale;
@@ -89,6 +84,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const strings = (key: string, values: Record<string, string> = {}) => Array.from({ length: count(key) }, (_, i) => t(`${key}.${i}`, values));
   const whatsappNote = t("home.whatsappNote");
   const symbolImage = t("home.symbolImage");
+  const chapter = t("home.chapterLabel");
 
   // Kapitel I: Extensions mit Preis und Grundpreis (PAngV) direkt am Stück
   const pieces: ExtPiece[] = byIds(EXT_IDS).map((p) => {
@@ -131,13 +127,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   });
   const progress = shots.map((_, i) => t("home.near.progress", { index: i + 1, total: shots.length }));
 
-  const swatches: Swatch[] = byIds(SWATCHES.map((s) => s.id)).map((p, i) => ({ color: productText(p, locale).subtitle, focus: SWATCHES[i].focus, image: studio(p.id), slug: p.slug }));
-
-  // Kapitel II: Einzelstücke (verkaufte werden übersprungen)
+  // Kapitel II: Einzelstücke (verkaufte werden übersprungen); gekauft wird auf der Produktseite, nicht viermal hier
   const cardTexts: CardTexts = {
-    add: t("home.topper.add"),
     custom: t("home.topper.custom"),
-    inCart: t("home.topper.inCart"),
     sold: t("home.topper.sold"),
     unique: t("home.topper.unique"),
     view: t.raw("home.topper.view") as string,
@@ -150,22 +142,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       locale={locale}
       product={{ ...p, image: p.id === 422 ? studio(422) : p.image }}
       size={i === 0 ? "l" : "m"}
-      sizes={i === 0 ? "(max-width: 900px) 86vw, 40vw" : "(max-width: 900px) 64vw, 22vw"}
+      sizes={i === 0 ? "(max-width: 900px) 80vw, 36vw" : "(max-width: 900px) 62vw, 20vw"}
       sold={false}
       t={cardTexts}
     />
   ));
-  // „Wonach suchen Sie?“: nur Bedarfe mit offenen Stücken; bei genau einem Stück führt der Link direkt dorthin
-  const needs: CompassNeed[] = NEEDS.flatMap((id) => {
-    const open = byCategory(id).filter((p) => !p.sold && !sold.has(p.slug));
-    if (!open.length) return [];
-    const label = t(`categories.${id}.label`);
-    const zone = t(`home.need.zone.${id}`);
-    return [{ alt: t("home.need.plateAlt", { label, zone }), caption: t(`categories.${id}.caption`), id, label, need: t(`categories.${id}.need`), only: open.length === 1 ? open[0].slug : null, zone }];
-  });
 
-  const concerns = items("home.concerns.items", ["q", "a"], v);
-  const chapter = t("home.chapterLabel");
+  const concerns = items("home.concerns.items", ["q", "a"], v).slice(CONCERNS_SHOWN_FROM);
   const business = organizationJsonLd({
     aboutUrl: `${siteUrl()}/${locale}/ueber-andrea`,
     description: t("footer.claim"),
@@ -178,12 +161,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <JsonLd data={business} />
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={faqJsonLd(concerns)} />
-      <FieldMount />
       <Reveal />
 
       <HeroCover t={cover} />
-
-      <Ribbon items={strings("home.ribbon", v)} label={t("home.ribbonLabel")} />
 
       <ExtensionsChapter
         pieces={pieces}
@@ -205,20 +185,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <Near progress={progress} shots={shots} t={{ cta: t("home.near.cta"), kicker: t("home.near.kicker"), lead: t("home.near.lead"), title: t("home.near.title") }} />
 
-      <ColorFan
-        swatches={swatches}
+      <ColorMatch
         t={{
           cta: t("home.color.cta"),
           ctaForm: t("home.color.ctaForm"),
           customText: t("home.color.customText"),
           customTitle: t("home.color.customTitle"),
-          fanLabel: t("home.color.fanLabel"),
           kicker: t("home.color.kicker"),
           lead: t("home.color.lead"),
-          lightDay: t("cat.lightDay"),
-          lightLabel: t("cat.lightLabel"),
-          lightWarm: t("cat.lightWarm"),
-          view: t("cat.compareView"),
           steps: items("home.color.steps", ["title", "text"]),
           stepsLabel: t("home.color.stepsLabel"),
           title: t("home.color.title"),
@@ -229,21 +203,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <TopperChapter
         cards={cards}
-        needs={needs}
         priceNote={<PriceNote locale={locale} />}
-        t={{
-          chapter,
-          compassCta: t("cat.compassCta"),
-          compassOne: t("cat.compassOne"),
-          consult: t("home.topper.consult"),
-          cta: t("home.topper.cta"),
-          kicker: t("home.topper.kicker"),
-          lead: t("home.topper.lead"),
-          legendOwn: t("home.need.legendOwn"),
-          legendPiece: t("home.need.legendPiece"),
-          needsLabel: t("home.topper.needsLabel"),
-          title: t("home.topper.title"),
-        }}
+        t={{ chapter, consult: t("home.topper.consult"), cta: t("home.topper.cta"), kicker: t("home.topper.kicker"), lead: t("home.topper.lead"), title: t("home.topper.title") }}
       />
 
       <Bespoke
@@ -263,11 +224,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <Hand
         hours={openingHours(locale)}
-        symbolImage={symbolImage}
         t={{
           by: t("home.hand.by"),
           cta: t("home.hand.cta"),
-          imageAlt: t("home.hand.imageAlt"),
+          imageAlt: t("about.portraitAlt"),
           kicker: t("home.hand.kicker"),
           lead: t("home.hand.lead"),
           quote: t("home.hand.quote"),
@@ -285,11 +245,9 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         whatsappNote={whatsappNote}
       />
 
-      <Steps t={{ cta: t("home.steps.cta"), items: items("home.steps.items", ["title", "text"], v), title: t("home.steps.title") }} />
-
       <Close ctaCustom={t("hero.ctaCustom")} ctaExtensions={t("hero.ctaExtensions")} symbolImage={symbolImage} t={{ imageAlt: t("home.close.imageAlt"), lead: t("home.close.lead"), title: t("home.close.title") }} />
 
-      <Dock label={t("home.dock")} note={whatsappNote} pause={t("hero.pause")} play={t("hero.play")} whatsapp={whatsappHref} />
+      <Dock after=".af-cover" label={t("home.dock")} note={whatsappNote} pause={t("hero.pause")} play={t("hero.play")} whatsapp={whatsappHref} />
     </main>
   );
 }

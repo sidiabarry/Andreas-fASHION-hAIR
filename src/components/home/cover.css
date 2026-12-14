@@ -1,7 +1,8 @@
 /*
  * Titelseite (HeroCover) – Bereich home-design.
  * Modemagazin: randloses Bild im Fensterlicht, links der Schriftzug (H1) mit Titelzeile, Versprechen und Hauptknopf,
- * unten die Bedarfe als nummerierte Titelzeilen auf hellem Glas (wie die Kopfleiste: das Bild liegt zwischen zwei Glasbändern).
+ * im Querformat ohne Leiste darunter (die Titelseite steht allein); am Handy folgen die Bedarfe als Bildkarten.
+ * Der Hauptknopf ist auf dem Foto invertiert: Elfenbein mit Tinte, 2-px-Ecke, gesperrte Versalien (wie das Titelblatt).
  * Querformat: alles liegt auf dem Bild. Hochformat (Handy, Tablet hochkant): Schriftzug über dem Kopf, darunter auf Elfenbein
  * Titelzeile und Hauptknopf im ersten Bildschirm. Kein JavaScript; das Bild kommt einmal ruhig an (nur transform).
  */
@@ -11,7 +12,9 @@
   --cv-gold: #f3cb6c;
   /* linke Kante wie im Bild der Inhaberin (115 von 2000 Bildpunkten) */
   --cv-pad: max(20px, 5.75vw);
-  --cv-h: max(620px, min(calc(100svh - var(--af-nav-h)), 56.25vw));
+  /* Querformat: füllt den ersten Bildschirm bis zur Unterkante (keine Leiste, kein leerer Streifen darunter);
+     höchstens 3:2, damit der Ausschnitt das Gesicht nicht anschneidet */
+  --cv-h: max(620px, min(calc(100svh - var(--af-nav-h)), 66.7vw));
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -19,7 +22,7 @@
   height: var(--cv-h);
   display: grid;
   grid-template-columns: var(--cv-pad) minmax(0, 1fr) var(--cv-pad);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
   background: #6d5e4d;
   color: var(--cv-ivory);
 }
@@ -64,6 +67,10 @@
   color: var(--cv-ivory);
   text-shadow: 0 1px 8px rgba(20, 14, 9, 0.55);
   pointer-events: none;
+}
+/* Nur Demo-Modus: das kompakte Demo-Schild sitzt fest unten links; der KI-Hinweis rückt rechts daneben */
+@media (min-width: 760px) and (min-aspect-ratio: 9/10) {
+  body:has(.af-demo) .af-cover__note { margin-left: max(0px, calc(96px - var(--cv-pad))); }
 }
 
 /* ---------- Titel links ---------- */
@@ -124,112 +131,28 @@
   text-wrap: pretty;
 }
 .af-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 2px; }
-.af-cover__primary {
-  min-height: 54px;
-  padding: 0 26px;
+.af-cover .af-cover__primary {
+  min-height: 52px;
+  padding: 0 28px;
+  border-color: var(--cv-ivory);
   color: #1e1813;
-  background: linear-gradient(135deg, #f8d470 0%, #e8ae23 54%, #d39614 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 251, 236, 0.75), inset 0 -1px 0 rgba(120, 80, 6, 0.25), 0 16px 34px -16px rgba(30, 18, 6, 0.75);
+  background: var(--cv-ivory);
+  white-space: nowrap;
 }
-.af-cover__primary svg { transition: transform 0.5s var(--af-ease); }
-.af-cover__primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 251, 236, 0.85), 0 20px 40px -16px rgba(30, 18, 6, 0.8); }
-.af-cover__primary:hover svg { transform: translateX(5px); }
-.af-cover__primary:focus-visible { outline: 2px solid var(--cv-ivory); outline-offset: 3px; }
+.af-cover .af-cover__primary:hover { border-color: #fffaf1; background: #fffaf1; color: #1e1813; }
+.af-cover .af-cover__primary:focus-visible { outline: 2px solid var(--cv-ivory); outline-offset: 3px; }
 .af-cover .af-cover__copy .h-link {
   color: var(--cv-ivory);
   text-shadow: 0 1px 12px rgba(30, 20, 12, 0.45);
-  background:
-    linear-gradient(var(--cv-gold), var(--cv-gold)) left calc(100% - 8px) / 0 1px no-repeat,
-    linear-gradient(rgba(247, 240, 229, 0.55), rgba(247, 240, 229, 0.55)) left calc(100% - 8px) / 100% 1px no-repeat;
+  text-decoration-color: rgba(247, 240, 229, 0.6);
 }
-.af-cover .af-cover__copy .h-link:hover { color: var(--cv-gold); background-size: 100% 1px, 100% 1px; }
+.af-cover .af-cover__copy .h-link:hover { text-decoration-color: var(--cv-gold); }
 .af-cover .af-cover__ask { display: none; }
 
-/* ---------- Titelzeilen unten (Bedarfe) auf hellem Glas ---------- */
-.af-cover__lines {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: stretch;
-  padding: 0 var(--cv-pad);
-  color: var(--af-ink);
-  background: color-mix(in srgb, var(--af-bg) 82%, transparent);
-  border-top: 1px solid rgba(255, 255, 255, 0.6);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-}
-.af-cover__live {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding-right: clamp(16px, 2vw, 32px);
-  font-family: var(--af-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--af-ink);
-  hyphens: none;
-}
-.af-cover__dot { width: 7px; height: 7px; border-radius: 50%; background: #2f8a4b; box-shadow: 0 0 0 4px rgba(47, 138, 75, 0.16); flex: none; }
-.af-cover__lineslabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
-.af-cover__lines ul { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 0; padding: 0; list-style: none; }
-.af-cover__lines li { min-width: 0; border-left: 1px solid var(--af-line); }
-.af-cover__lines a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: center;
-  gap: 3px 9px;
-  height: 100%;
-  min-height: 44px;
-  padding: 16px clamp(10px, 1.2vw, 20px) 17px;
-  color: var(--af-ink);
-  text-decoration: none;
-  transition: background 0.4s var(--af-ease);
-}
-.af-cover__lines a:hover { background: rgba(255, 255, 255, 0.45); }
-.af-cover__lines a:focus-visible { outline: 2px solid var(--af-gold); outline-offset: -2px; }
-.af-cover__thumb { display: none; }
-.af-cover__no { font-family: var(--af-display); font-style: italic; font-size: 1.05rem; line-height: 1; color: var(--af-gold); }
-.af-cover__cat {
-  align-self: center;
-  font-family: var(--af-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--af-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  hyphens: none;
-}
-.af-cover__need {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--af-display);
-  font-weight: 500;
-  font-size: clamp(1.05rem, 1.2vw, 1.28rem);
-  line-height: 1.12;
-  text-wrap: balance;
-  hyphens: manual;
-}
-.af-cover__need svg { flex: none; opacity: 0; transform: translateX(-6px); color: var(--af-gold); transition: opacity 0.4s var(--af-ease), transform 0.5s var(--af-ease); }
-.af-cover__lines a:hover .af-cover__need svg,
-.af-cover__lines a:focus-visible .af-cover__need svg { opacity: 1; transform: none; }
+/* Bedarfe: nur am Handy und Tablet hochkant als Bildkarten (siehe unten); im Querformat steht die Titelseite allein */
+.af-cover__lines { display: none; }
 
-/* Schmale Querformate (Tablet quer, kleine Laptops): Live-Zahl über die Titelzeilen */
-@media (max-width: 1180px) and (min-width: 760px) and (min-aspect-ratio: 9/10) {
-  .af-cover__lines { grid-template-columns: minmax(0, 1fr); }
-  .af-cover__live { padding: 10px 0 0; }
-  .af-cover__lines li:first-child { border-left: 0; }
-  .af-cover__lines a { padding-block: 8px 12px; padding-left: 0; }
-  .af-cover__lines li + li a { padding-left: clamp(10px, 1.2vw, 20px); }
-}
-/* Niedrige Querformate: ruhiger stapeln, damit nichts an die Glasleiste stößt */
+/* Niedrige Querformate: ruhiger stapeln */
 @media (max-height: 760px) and (min-aspect-ratio: 9/10) and (min-width: 760px) {
   .af-cover__copy { gap: 10px; }
   .af-cover__lead { font-size: 0.98rem; line-height: 1.5; }
@@ -270,29 +193,13 @@
   .af-cover__title { font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1; text-align: center; color: var(--cv-ivory); text-shadow: 0 1px 18px rgba(14, 10, 8, 0.35); }
   .af-cover__title em { color: #f1d9a6; }
   .af-cover__actions { flex-direction: column; align-items: center; gap: 4px; margin: 0; }
-  .af-cover .af-cover__primary {
-    min-height: 52px;
-    padding: 0 30px;
-    border-radius: 2px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: #1e1813;
-    background: #f7f0e5;
-    box-shadow: none;
-  }
-  .af-cover .af-cover__primary:hover { background: #fffaf1; transform: none; box-shadow: none; }
-  .af-cover .af-cover__primary:focus-visible { outline: 2px solid #f7f0e5; outline-offset: 3px; }
+  .af-cover .af-cover__primary { padding: 0 30px; letter-spacing: 0.16em; }
   .af-cover .af-cover__ask { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
   .af-cover__actions [data-has-ask] { display: none; }
   /* KI-Hinweis: kleiner Text unten links im Bild */
   .af-cover__note { position: absolute; top: calc(var(--cv-stage) - 26px); left: var(--cv-pad); margin: 0; }
-  /* Nur Demo-Modus: Das Demo-Schild sitzt fest unten links. Am Handy (kleines Schild) steht der Hinweis daneben,
-     am Tablet (großes Schild) darüber – so bleibt der KI-Hinweis lesbar. Ohne Demo-Modus greift nichts davon. */
+  /* Nur Demo-Modus: Das kompakte Demo-Schild sitzt fest unten links; der KI-Hinweis rückt daneben. */
   body:has(.af-demo) .af-cover__note { left: 96px; }
-  @media (min-width: 761px) { body:has(.af-demo) .af-cover__note { left: var(--cv-pad); top: calc(var(--cv-stage) - 116px); } }
   /* Darunter auf Elfenbein: das Versprechen als ruhiger Vorspann in der Buchschrift */
   .af-cover__lead {
     margin: 0;
@@ -307,24 +214,10 @@
     text-wrap: pretty;
   }
   /* Bedarfe als Bildkarten zum Wischen: echtes Stück, Nummer im Bild, darunter Bereich und Bedarf */
-  .af-cover__lines {
-    display: flex;
-    flex-direction: column;
-    margin: 44px 0 0;
-    padding: 0 0 12px;
-    background: none;
-    border: 0;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  .af-cover__lines { display: flex; flex-direction: column; margin: 44px 0 0; padding: 0 0 12px; color: var(--af-ink); }
   .af-cover__lineslabel {
     order: 0;
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
+    margin: 0;
     padding: 0 var(--cv-pad);
     font-family: var(--af-display);
     font-style: italic;
@@ -333,44 +226,77 @@
     line-height: 1.1;
     color: var(--af-ink);
   }
-  .af-cover__live { order: 1; padding: 8px var(--cv-pad) 18px; font-size: 0.75rem; color: var(--af-muted); }
-  .af-cover__dot { display: none; }
+  .af-cover__live {
+    order: 1;
+    margin: 0;
+    padding: 8px var(--cv-pad) 18px;
+    font-family: var(--af-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--af-muted);
+    hyphens: none;
+  }
   .af-cover__lines ul {
     order: 2;
     display: flex;
     gap: 12px;
+    margin: 0;
+    padding: 0 var(--cv-pad) 4px;
+    list-style: none;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--cv-pad);
-    padding: 0 var(--cv-pad) 4px;
-    border: 0;
     scrollbar-width: none;
   }
   .af-cover__lines ul::-webkit-scrollbar { display: none; }
-  .af-cover__lines li { flex: 0 0 min(64vw, 280px); scroll-snap-align: start; border: 0; }
+  .af-cover__lines li { flex: 0 0 min(64vw, 280px); min-width: 0; scroll-snap-align: start; }
   .af-cover__lines a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto auto;
     align-items: start;
     gap: 3px 8px;
-    height: auto;
-    min-height: 0;
     padding: 0 0 6px;
     color: var(--af-ink);
+    text-decoration: none;
   }
-  .af-cover__lines a:hover { background: none; }
-  .af-cover__lines a:focus-visible { outline-offset: 3px; }
+  .af-cover__lines a:focus-visible { outline: 2px solid var(--af-gold); outline-offset: 3px; }
   .af-cover__thumb { position: relative; display: block; grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; margin-bottom: 10px; overflow: hidden; background: #191512; }
   .af-cover__thumb img { object-fit: cover; transition: transform 0.9s var(--af-ease); }
   .af-cover__lines a:hover .af-cover__thumb img { transform: scale(1.03); }
   /* KI-Hinweis im Kartenbild: wie im Titelbild nur kleiner Text unten links, ohne eigenen Hintergrund */
   .af-cover__thumbnote { position: absolute; left: 12px; bottom: 10px; z-index: 1; font-size: 0.6875rem; line-height: 1.2; letter-spacing: 0.02em; color: var(--cv-ivory); text-shadow: 0 1px 6px rgba(14, 10, 8, 0.7); }
-  .af-cover__no { position: relative; z-index: 1; grid-column: 1; grid-row: 1; padding: 12px 14px; font-size: 1.15rem; color: #f7f0e5; }
-  .af-cover__cat { grid-column: 1 / -1; grid-row: 2; }
-  .af-cover__need { grid-column: 1 / -1; grid-row: 3; font-size: 1.3rem; line-height: 1.15; }
-  .af-cover__need svg { opacity: 0.85; transform: none; color: var(--af-gold); }
+  .af-cover__no { position: relative; z-index: 1; grid-column: 1; grid-row: 1; padding: 12px 14px; font-family: var(--af-display); font-style: italic; font-size: 1.15rem; line-height: 1; color: var(--cv-ivory); }
+  .af-cover__cat {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-family: var(--af-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--af-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    hyphens: none;
+  }
+  .af-cover__need {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--af-display);
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    hyphens: manual;
+  }
+  .af-cover__need svg { flex: none; opacity: 0.85; color: var(--af-gold); }
 }
 /* Sehr kleine Handys (SE): Cover passt in den Bildschirm, Knopf bleibt einzeilig */
 @media (max-width: 359px) {
@@ -391,6 +317,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .af-cover__img { animation: none; }
+  .af-cover .af-cover__primary svg { transition: none; }
   .af-cover__lines a:hover .af-cover__thumb img { transform: none; }
 }
 html[data-motion="paused"] .af-cover__img { animation: none; }

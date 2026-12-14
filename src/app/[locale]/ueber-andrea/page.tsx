@@ -5,9 +5,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
-import { FieldMount } from "@/components/fx/FieldMount";
 import { HairStage } from "@/components/fx/HairStage";
 import { JsonLd } from "@/components/JsonLd";
+import { Dock } from "@/components/home/Dock";
 import { Reveal } from "@/components/home/Reveal";
 import { homeValues, openingHours, whatsappHref } from "@/components/home/values";
 import { Words } from "@/components/home/Words";
@@ -74,6 +74,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
     ) : null;
 
   const tc = await getTranslations({ locale, namespace: "common" });
+  const thero = await getTranslations({ locale, namespace: "hero" });
   const tn = await getTranslations({ locale, namespace: "nav" });
   const pageUrl = `${siteUrl()}/${locale}/ueber-andrea`;
 
@@ -88,7 +89,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
           { name: tn("about"), path: `/${locale}/ueber-andrea` },
         ])}
       />
-      <FieldMount />
       <Reveal />
 
       {/* Eröffnung: Andréia selbst, echtes Foto ohne Retusche (Vertrauen durch Belege, besucher.md Regel 8) */}
@@ -105,7 +105,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
                 {chapters.map((c, i) => (
                   <li key={c.label}>
                     <a href={`#kapitel-${i + 1}`}>
-                      <span>{String(i + 1).padStart(2, "0")}</span> {c.label}
+                      <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      {c.label}
                     </a>
                   </li>
                 ))}
@@ -186,7 +187,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
       </section>
 
       {/* 6 Der Phönix: Zeichen in der Mitte, Partikel formen ihn nach */}
-      <section aria-labelledby="kapitel-6-title" className="aa-ch aa-ch--phoenix" data-fx="embers" data-fx-a="0.4" data-fx-heat="1" data-fx-loose="0.6" data-fx-s="1" data-fx-y="-0.8" id="kapitel-6">
+      <section aria-labelledby="kapitel-6-title" className="aa-ch aa-ch--phoenix" id="kapitel-6">
         <HairStage mscale={0.9} my={0.26} scale={0.62} x={0.5} y={0.36} />
         <div className="af-wrap aa-phoenix">
           <div className="aa-phoenix__mark h-in">
@@ -250,12 +251,12 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
             <p className="h-lead h-in">{t("visitLead")}</p>
             <div className="aa-actions h-in">
               {wa ? (
-                <a className="h-btn h-btn--gold af-glass af-glass--gold" data-magnetic="" href={wa} rel="noopener noreferrer" target="_blank">
+                <a className="h-btn h-btn--gold" href={wa} rel="noopener noreferrer" target="_blank">
                   <span>{t("visitCta")}</span> <Arrow />
                   <span className="af-sr"> ({waNote})</span>
                 </a>
               ) : null}
-              <Link className={wa ? "h-link" : "h-btn h-btn--gold af-glass af-glass--gold"} href="/anfrage">
+              <Link className={wa ? "h-link" : "h-btn h-btn--gold"} href="/anfrage">
                 {t("visitForm")}
               </Link>
             </div>
@@ -278,7 +279,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
             <Words text={t("nextTitle")} />
           </h2>
           <div className="aa-actions aa-actions--center h-in">
-            <Link className="h-btn h-btn--gold af-glass af-glass--gold" data-magnetic="" href="/extensions">
+            <Link className="h-btn h-btn--gold" href="/extensions">
               <span>{t("nextExtensions")}</span> <Arrow />
             </Link>
             <Link className="h-link" href="/massanfertigung">
@@ -287,6 +288,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
           </div>
         </div>
       </section>
+
+      <Dock after=".aa-open" label={th("dock")} note={waNote} pause={thero("pause")} play={thero("play")} whatsapp={wa} />
     </main>
   );
 }

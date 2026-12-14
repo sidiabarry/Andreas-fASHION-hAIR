@@ -24,45 +24,28 @@ export type ExtTexts = {
 };
 
 /**
- * Kapitel I – Extensions (Hauptverkauf). Links eine ruhige, mitlaufende Textspalte mit genau einem
- * Hauptknopf, rechts die Studioaufnahmen als Vitrine: jedes Stück im eigenen Lichtkegel, Preis und
- * Grundpreis direkt darunter (PAngV). Auf dem Handy wird die Vitrine zur Wischreihe.
+ * Kapitel I – Extensions (Hauptverkauf). Links eine ruhige, mitlaufende Textspalte mit genau einem Hauptknopf, rechts
+ * die Studioaufnahmen als Vitrine im Wechselschritt: randlos auf Sand, darunter Name, Farbe, Preis und Grundpreis
+ * (PAngV). Die sieben Methoden stehen einmal als schlichte Textzeile; erklärt werden sie im nächsten Abschnitt.
+ * Am Handy wird die Vitrine zur Wischreihe.
  */
 export function ExtensionsChapter({ t, pieces, priceNote }: { t: ExtTexts; pieces: ExtPiece[]; priceNote: ReactNode }) {
   return (
-    <section
-      aria-labelledby="ext-title"
-      className="xc"
-      data-fx="weft"
-      data-fx-a="0.42"
-      data-fx-ma="0.22"
-      data-fx-ms="0.8"
-      data-fx-mx="0"
-      data-fx-my="0.55"
-      data-fx-s="0.62"
-      data-fx-x="-0.55"
-      data-fx-y="-0.5"
-      id="extensions"
-    >
+    <section aria-labelledby="ext-title" className="xc" id="extensions">
       <div className="af-wrap xc__grid">
         <header className="xc__head">
-          <Chapter label={t.chapter} numeral="I" />
-          <p className="h-eyebrow h-in">{t.kicker}</p>
+          <Chapter chapter={t.chapter} label={t.kicker} numeral="I" />
           <h2 className="h-title h-in" id="ext-title">
             <Words text={t.title} />
           </h2>
           <p className="h-lead h-in">{t.lead}</p>
-          <div className="xc__methods h-in">
-            <p className="h-micro">{t.methodsLabel}</p>
-            <ul>
-              {t.methods.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-            <p className="h-note">{t.methodsNote}</p>
-          </div>
-          <div className="xc__cta h-in">
-            <Link className="h-btn h-btn--gold af-glass af-glass--gold" data-magnetic="" href="/extensions">
+          <ul aria-label={t.methodsLabel} className="xc__methods h-in">
+            {t.methods.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+          <div className="h-actions h-in">
+            <Link className="h-btn h-btn--gold" href="/extensions">
               <span>{t.cta}</span> <Arrow />
             </Link>
             <Link className="h-link" href={{ pathname: "/anfrage", query: { thema: "salon" } }}>
@@ -75,15 +58,9 @@ export function ExtensionsChapter({ t, pieces, priceNote }: { t: ExtTexts; piece
           <ul aria-label={t.galleryLabel} className="xc__gallery">
             {pieces.map((p, i) => (
               <li className="xp h-in" key={p.slug} style={{ "--k": i } as CSSProperties}>
-                <div className="xp__stage" data-tilt="">
-                  <Link aria-label={p.label} className="xp__media" data-lens="" href={`/produkt/${p.slug}`}>
-                    <Image alt="" height={1600} sizes="(max-width: 900px) 72vw, (max-width: 1240px) 30vw, 380px" src={p.image} width={1200} />
-                    <span aria-hidden="true" className="xp__cone" />
-                  </Link>
-                  <div aria-hidden="true" className="xp__floor">
-                    <Image alt="" height={1600} sizes="(max-width: 900px) 72vw, (max-width: 1240px) 30vw, 380px" src={p.image} width={1200} />
-                  </div>
-                </div>
+                <Link aria-label={p.label} className="xp__media" href={`/produkt/${p.slug}`}>
+                  <Image alt="" height={1600} sizes="(max-width: 900px) 72vw, (max-width: 1240px) 28vw, 360px" src={p.image} width={1200} />
+                </Link>
                 <div className="xp__body">
                   <h3 className="xp__name">
                     <Link href={`/produkt/${p.slug}`}>{p.name}</Link>
@@ -98,6 +75,7 @@ export function ExtensionsChapter({ t, pieces, priceNote }: { t: ExtTexts; piece
           <div className="xc__fine">
             <p>{t.imageNote}</p>
             <p>{priceNote}</p>
+            <p>{t.methodsNote}</p>
           </div>
         </div>
       </div>

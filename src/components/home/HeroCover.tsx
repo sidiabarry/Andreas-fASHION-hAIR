@@ -18,7 +18,7 @@ export type CoverTexts = {
   ctaExtensions: string;
   ctaCustom: string;
   needsLabel: string;
-  /** image: Bildkarte am Handy (dekorativ, der Linktext trägt die Bedeutung); am Desktop nicht geladen */
+  /** Bildkarten nur am Handy/Tablet hochkant; image ist dekorativ, der Linktext trägt die Bedeutung */
   needs: { id: CategoryId; image?: string | null; label: string; need: string; staged?: boolean }[];
   aiNote: string;
   /** Kleiner Hinweis im Kartenbild, wenn das Bild inszeniert ist */
@@ -29,8 +29,9 @@ export type CoverTexts = {
 
 /**
  * Titelseite im Stil eines Modemagazins: randloses Bild im Fensterlicht, links der Schriftzug „ANDRÉIA’S / FASHION HAIR“
- * (H1, als Pfad gesetzt), darunter die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf; unten die Bedarfe als
- * nummerierte Titelzeilen auf hellem Glas. Am Handy steht der Schriftzug über dem Kopf, Text und Knopf folgen darunter.
+ * (H1, als Pfad gesetzt), darunter die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf. Im Querformat steht
+ * die Titelseite allein (keine Leiste darunter). Am Handy steht der Schriftzug über dem Kopf, Text und Knopf folgen darunter,
+ * danach die Bedarfe als Bildkarten „Wonach suchen Sie?“ (im Querformat per CSS ausgeblendet, Bilder dort nicht geladen).
  * Kein Film, kein Client-JavaScript: das Bild ist sofort fertig (LCP), die Bewegung ist ein einmaliges ruhiges Ankommen.
  */
 export function HeroCover({ t }: { t: CoverTexts }) {
@@ -40,7 +41,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
   const tall = getImageProps({ ...common, height: 1790, src: "/assets/world/hero-cover-mobile.jpg", width: 1080 }).props;
 
   return (
-    <section aria-labelledby="hero-title" className="af-cover" data-fx="dust" data-fx-a="0.14" data-fx-ma="0.08" data-fx-s="1">
+    <section aria-labelledby="hero-title" className="af-cover">
       <div className="af-cover__stage">
         <picture>
           <source height={1790} media={COVER_PORTRAIT} sizes={tall.sizes} srcSet={tall.srcSet} width={1080} />
@@ -65,7 +66,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
         <div className="af-cover__head">
           <p className="af-cover__title">{emphasis(t.title)}</p>
           <div className="af-cover__actions">
-            <Link className="h-btn af-cover__primary" data-magnetic="" href="/extensions">
+            <Link className="h-btn af-cover__primary" href="/extensions">
               <span>{t.ctaExtensions}</span> <Arrow />
             </Link>
             <Link className="h-link af-cover__custom" data-has-ask={t.ask ? "" : undefined} href="/massanfertigung">
@@ -83,10 +84,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
       </div>
 
       <nav aria-labelledby="cover-lines" className="af-cover__lines">
-        <p className="af-cover__live">
-          <span aria-hidden="true" className="af-cover__dot" />
-          {t.live}
-        </p>
+        <p className="af-cover__live">{t.live}</p>
         <p className="af-cover__lineslabel" id="cover-lines">
           {t.needsLabel}
         </p>
