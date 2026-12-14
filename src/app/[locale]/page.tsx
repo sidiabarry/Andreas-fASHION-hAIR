@@ -96,7 +96,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           .join(" · ")
       : null;
     const color = text.subtitle;
-    return { color, image: studio(p.id), label: t("home.ext.view", { color, name: text.name }), name: text.name, price: formatPrice(p.priceCents, locale), slug: p.slug, unit: unitLine };
+    return { color, image: studio(p.id), name: text.name, price: formatPrice(p.priceCents, locale), slug: p.slug, unit: unitLine };
   });
 
   // Titelseite: Live-Zahl echter Einzelstücke, Bedarfe als Titelzeilen, ehrlicher KI-Hinweis zum Bild

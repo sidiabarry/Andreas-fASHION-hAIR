@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { Chapter } from "../Chapter";
 import { Words } from "../Words";
 
-export type ExtPiece = { slug: string; image: string; name: string; color: string; price: string; unit: string | null; label: string };
+export type ExtPiece = { slug: string; image: string; name: string; color: string; price: string; unit: string | null };
 
 export type ExtTexts = {
   chapter: string;
@@ -58,8 +58,9 @@ export function ExtensionsChapter({ t, pieces, priceNote }: { t: ExtTexts; piece
           <ul aria-label={t.galleryLabel} className="xc__gallery">
             {pieces.map((p, i) => (
               <li className="xp h-in" key={p.slug} style={{ "--k": i } as CSSProperties}>
-                <Link aria-label={p.label} className="xp__media" href={`/produkt/${p.slug}`}>
-                  <Image alt="" height={1600} sizes="(max-width: 900px) 72vw, (max-width: 1240px) 28vw, 360px" src={p.image} width={1200} />
+                <Link className="xp__media" href={`/produkt/${p.slug}`}>
+                  {/* Der Bildtext ist zugleich der Name des Links (Suchmaschinen und Screenreader) */}
+                  <Image alt={`${p.name}, ${p.color}`} height={1600} sizes="(max-width: 900px) 72vw, (max-width: 1240px) 28vw, 360px" src={p.image} width={1200} />
                 </Link>
                 <div className="xp__body">
                   <h3 className="xp__name">
