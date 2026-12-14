@@ -15,6 +15,8 @@
   background: var(--af-bg);
 }
 .home .af-wrap { width: min(1312px, calc(100% - 2 * var(--h-gutter))); }
+/* Sprungziele (#geschichte, #stuecke, #fragen, Kapitel auf „Über Andréia“) nicht unter die feste Kopfzeile schieben */
+.home section[id] { scroll-margin-top: calc(var(--af-nav-h, 72px) + 16px); }
 @media (max-width: 1080px) { .home { --h-section: 96px; } }
 @media (max-width: 760px) { .home { --h-section: 72px; } }
 
@@ -94,33 +96,49 @@
 .h-chapter__line { flex: none; width: 48px; height: 1px; background: color-mix(in srgb, var(--af-ink) 28%, transparent); }
 .h-chapter__label { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 
-/* ---------- Kapitel I: Extensions (Textspalte links, Vitrine im Wechselschritt rechts) ---------- */
-.xc { padding-block: var(--h-section); }
-.xc__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); align-items: start; }
-.xc__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--af-nav-h) + 48px); display: grid; gap: 24px; justify-items: start; }
-.xc__methods { display: flex; flex-wrap: wrap; width: 100%; margin: 0; padding: 18px 0 2px; border-top: 1px solid var(--h-rule); list-style: none; font-size: 0.9375rem; line-height: 1.7; color: var(--af-ink); }
-.xc__methods li { white-space: nowrap; }
-.xc__methods li:not(:last-child)::after { content: "·"; margin-inline: 0.55em; color: var(--af-muted); }
-.xc__head .h-actions { padding-top: 8px; }
-.xc__shelf { grid-column: 6 / -1; display: grid; gap: 40px; }
-.xc__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px var(--h-gap); margin: 0; padding: 0 0 128px; list-style: none; }
-.xc__gallery > li:nth-child(even) { translate: 0 128px; }
-.xc__fine { display: grid; gap: 6px; max-width: 64ch; font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); }
-.xc__fine p { margin: 0; }
-/* Pflichthinweis (§ 19 UStG, Versandkosten) kommt als <small>: nicht weiter verkleinern */
-.xc__fine small, .tc__fine small { font-size: inherit; }
-.xp { display: grid; gap: 18px; align-content: start; }
-.xp__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--af-surface); }
-.xp__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--af-ease); }
-.xp__media:hover img { transform: scale(1.03); }
-.xp__media:focus-visible, .piece__media:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 4px; }
-.xp__body { display: grid; gap: 4px; }
-.xp__name { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.375rem; line-height: 1.15; }
-.xp__name a { display: inline-block; padding-block: 10px; margin-block: -10px; }
-.xp__name a:hover, .piece__name a:hover { color: var(--af-gold); }
-.xp__color { margin: 0; font-size: 0.875rem; color: var(--af-muted); }
-.xp__price { margin: 8px 0 0; font-size: 1rem; font-weight: 500; color: var(--af-ink); font-variant-numeric: tabular-nums; }
-.xp__unit { margin: 0; font-size: 0.8125rem; color: var(--af-muted); font-variant-numeric: tabular-nums; }
+/* ---------- Die Frau hinter der Manufaktur: Sandband, kleines Porträt links, Satz, Zitat, Phönix ---------- */
+.ab { padding-block: clamp(72px, 8vw, 112px); background: var(--af-surface); }
+.ab__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); align-items: start; }
+.ab__media { grid-column: 1 / span 3; grid-row: 1 / span 3; position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--af-ink) 6%, var(--af-surface)); }
+.ab__media img { object-fit: cover; object-position: 50% 26%; }
+.ab__head, .ab__quote, .ab__foot { grid-column: 5 / span 7; }
+.ab__head { display: grid; gap: 16px; }
+.ab__title { margin: 0; max-width: 24ch; font-family: var(--af-display); font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.12; letter-spacing: -0.01em; color: var(--af-ink); text-wrap: balance; }
+.ab__quote { display: grid; gap: 12px; margin: 32px 0 0; padding-top: 28px; border-top: 1px solid var(--h-rule); }
+.ab__quote blockquote { margin: 0; max-width: 34ch; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; color: var(--af-ink); text-wrap: pretty; }
+.ab__quote figcaption { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); }
+.ab__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 28px; }
+.ab__phoenix { display: flex; align-items: center; gap: 14px; margin: 0; max-width: 46ch; font-size: 0.9375rem; line-height: 1.5; color: var(--af-muted); }
+.ab__phoenix svg, .ab__phoenix img { flex: none; }
+
+/* ---------- Kapitel I: Ausgewählte Stücke (drei gleich hohe Rahmen, Angaben über ein gemeinsames Raster) ---------- */
+.pk { padding-block: var(--h-section); }
+.pk__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); row-gap: 20px; align-items: end; margin-bottom: 56px; }
+.pk__title { grid-column: 1 / span 6; display: grid; gap: 24px; }
+.pk__head .h-lead { grid-column: 8 / -1; }
+.pk__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--h-gap); margin: 0; padding: 0; list-style: none; }
+/* Sieben Zeilen je Stück (Bild, Bereich, Name, Farbe, Preis, Eigenschaft, Weg) teilen sich das Raster: Bildkanten,
+   Namen, Preise und Knöpfe stehen bündig, auch wenn ein Text umbricht. */
+.pk__item { grid-row: span 7; display: grid; grid-template-rows: subgrid; align-content: start; min-width: 0; }
+.pk__media { margin: 0; padding: clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px) 0; background: var(--af-surface); }
+.pk__frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--af-ink) 6%, var(--af-surface)); }
+.pk__frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--af-ease); }
+.pk__frame:hover img { transform: scale(1.03); }
+.pk__note { min-height: calc(1.5em + 20px); margin: 0; padding: 9px 0 11px; font-family: var(--af-mono); font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; text-align: right; color: var(--af-muted); }
+.pk__cat { margin: 22px 0 0; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
+.pk__name { margin: 8px 0 0; font-family: var(--af-display); font-weight: 500; font-size: 1.5rem; line-height: 1.15; }
+.pk__name a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.pk__name a:hover { color: var(--af-gold); }
+.pk__name a:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+.pk__color { margin: 4px 0 0; font-size: 0.875rem; color: var(--af-muted); }
+.pk__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--h-rule); font-size: 1.0625rem; font-weight: 500; color: var(--af-ink); font-variant-numeric: tabular-nums; }
+.pk__unit { font-size: 0.8125rem; font-weight: 400; color: var(--af-muted); }
+.pk__feature { margin: 10px 0 0; max-width: 40ch; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
+.pk__more { justify-self: start; margin-top: 24px; }
+.pk__fine { display: grid; gap: 6px; margin-top: 40px; max-width: 72ch; font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); }
+.pk__fine p { margin: 0; }
+.pk__fine small { font-size: inherit; }
+.pk__fine .h-link { min-height: 44px; font-size: 0.9375rem; }
 
 /* ---------- Kommen Sie näher (Bild links, Register rechts) ---------- */
 .near { padding-block: var(--h-section); border-top: 1px solid var(--h-rule); }
@@ -161,29 +179,7 @@
 .cm__own { max-width: 46ch; }
 .cm__own em { font-family: var(--af-display); font-size: 1.125rem; font-style: italic; color: var(--af-ink); }
 
-/* ---------- Kapitel II: Topper und Perücken (mittiger Auftakt, Reihe der Einzelstücke) ---------- */
-.tc { padding-block: var(--h-section); }
-.tc__head { display: grid; gap: 22px; justify-items: center; max-width: 760px; margin: 0 auto 64px; text-align: center; }
-.tc__head .h-lead { max-width: 64ch; }
-.tc__row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--h-gap); align-items: end; }
-.tc__fine { margin: 28px 0 0; max-width: 64ch; font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); }
-.tc__cta { display: grid; gap: 16px; justify-items: center; margin-top: 56px; text-align: center; }
-/* Karten der Einzelstücke (PieceCard) */
-.piece { display: grid; gap: 18px; align-content: end; min-width: 0; }
-.piece__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--af-surface); }
-.piece__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--af-ease); }
-.piece__media:hover img { transform: scale(1.03); }
-.piece__sold { position: absolute; left: 0; top: 0; padding: 8px 12px; background: var(--af-ink); color: var(--af-bg); font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
-.piece__body { display: grid; gap: 4px; }
-.piece__name { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.1875rem; line-height: 1.15; }
-.piece[data-size="l"] .piece__name { font-size: 1.5rem; }
-.piece__name a { display: inline-block; padding-block: 10px; margin-block: -10px; }
-.piece__sub { margin: 0; font-size: 0.875rem; color: var(--af-muted); }
-.piece__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 8px 0 0; }
-.piece__price { font-size: 1rem; font-weight: 500; color: var(--af-ink); font-variant-numeric: tabular-nums; }
-.piece__flag { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); }
-
-/* ---------- Kapitel III: Maßanfertigung (Film im Passepartout, darunter Auftakt und Register) ---------- */
+/* ---------- Kapitel II: Maßanfertigung und Handwerk (Film im Passepartout, darunter Auftakt und Register) ---------- */
 .bs { padding-block: var(--h-section); border-top: 1px solid var(--h-rule); }
 .bs__film { margin: 0 0 72px; padding: clamp(10px, 1.4vw, 20px) clamp(10px, 1.4vw, 20px) 0; background: var(--af-surface); }
 .bs__frame { position: relative; aspect-ratio: 21 / 9; overflow: hidden; background: #1a130e; }
@@ -198,29 +194,22 @@
 .bs__steps h3 { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.375rem; line-height: 1.2; }
 .bs__steps p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); }
 
-/* ---------- Die Hand dahinter (Porträt links, Text rechts) ---------- */
-.hand { padding-block: var(--h-section); border-top: 1px solid var(--h-rule); }
-.hand__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); row-gap: 40px; align-items: center; }
-.hand__media { grid-column: 1 / span 5; position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--af-surface); }
-.hand__media img { object-fit: cover; object-position: 50% 28%; }
-.hand__copy { grid-column: 7 / -1; display: grid; gap: 24px; justify-items: start; }
-.hand__quote { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 8px 18px; width: 100%; margin: 8px 0 0; padding: 24px 0; border-block: 1px solid var(--h-rule); }
-.hand__quote > :first-child { grid-column: 1; grid-row: 1 / span 2; }
-.hand__quote blockquote { grid-column: 2; margin: 0; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.375rem, 1.9vw, 1.625rem); line-height: 1.3; color: var(--af-ink); text-wrap: pretty; }
-.hand__quote figcaption { grid-column: 2; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); }
-.hand__visit { display: grid; gap: 8px; justify-items: start; width: 100%; padding-top: 24px; border-top: 1px solid var(--h-rule); }
-.hand__visit .h-subtitle { font-size: 1.375rem; }
-.hand__visit address { font-style: normal; line-height: 1.65; color: var(--af-muted); }
-
-/* ---------- Ihre Fragen (Sandband: Überschrift links mitlaufend, Register rechts) ---------- */
+/* ---------- Häufige Fragen (Sandband: Überschrift links, drei aufklappbare Fragen rechts) ---------- */
 .concerns { padding-block: var(--h-section); background: var(--af-surface); }
 .concerns__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); row-gap: 40px; align-items: start; }
-.concerns__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--af-nav-h) + 48px); display: grid; gap: 24px; justify-items: start; }
-.concerns__head .h-actions { padding-top: 8px; }
-.concerns__list { grid-column: 6 / -1; margin: 0; border-top: 1px solid var(--h-rule); }
-.concerns__item { display: grid; gap: 10px; padding: 26px 0 30px; border-bottom: 1px solid var(--h-rule); }
-.concerns__item dt { font-family: var(--af-display); font-weight: 500; font-size: 1.375rem; line-height: 1.2; }
-.concerns__item dd { margin: 0; max-width: 62ch; line-height: 1.65; color: var(--af-muted); }
+.concerns__head { grid-column: 1 / span 5; display: grid; gap: 24px; justify-items: start; }
+.concerns__list { grid-column: 7 / -1; border-top: 1px solid var(--h-rule); }
+.concerns__item { border-bottom: 1px solid var(--h-rule); }
+.concerns__item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding-block: 18px; list-style: none; cursor: pointer; }
+.concerns__item summary::-webkit-details-marker { display: none; }
+.concerns__item summary:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 4px; }
+.concerns__item h3 { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.375rem; line-height: 1.2; color: var(--af-ink); }
+.concerns__plus { position: relative; flex: none; width: 18px; height: 18px; }
+.concerns__plus::before, .concerns__plus::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--af-ink); transition: transform 0.4s var(--af-ease); }
+.concerns__plus::after { transform: rotate(90deg); }
+.concerns__item[open] .concerns__plus::after { transform: rotate(0deg); }
+.concerns__item summary:hover .concerns__plus::before, .concerns__item summary:hover .concerns__plus::after { background: var(--af-gold); }
+.concerns__item p { margin: 0; padding: 0 48px 28px 0; max-width: 62ch; line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
 
 /* ---------- Abschluss: dunkles Band über die ganze Breite, Phönix aus Haar ---------- */
 .close {
@@ -251,6 +240,8 @@
 .close__in { display: grid; gap: 24px; justify-items: start; padding-block: 160px 120px; }
 .close .h-lead { max-width: 42ch; color: color-mix(in srgb, var(--af-ink) 84%, transparent); }
 .close .h-link { color: var(--af-ink); }
+.close__visit { display: grid; gap: 2px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--h-rule); font-size: 0.9375rem; line-height: 1.6; color: var(--af-muted); }
+.close__visit-title { font-family: var(--af-display); font-size: 1.25rem; font-weight: 500; color: var(--af-ink); }
 
 /* ---------- Dock (WhatsApp + Bewegung): schwebende Ebene, darum als einzige mit Schatten ---------- */
 .dock { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 55; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.5s var(--af-ease), transform 0.5s var(--af-ease); }
@@ -258,6 +249,8 @@
 .dock__wa, .dock__motion { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--af-ink); background: var(--af-bg); color: var(--af-ink); box-shadow: var(--af-shadow-l); }
 .dock__wa { gap: 10px; padding: 0 18px 0 16px; border-radius: 2px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .dock__wa:hover { background: var(--af-ink); color: var(--af-bg); }
+.dock__wa { transition: opacity 0.4s var(--af-ease), transform 0.4s var(--af-ease), background-color 0.3s var(--af-ease), color 0.3s var(--af-ease); }
+.dock__wa[data-quiet] { opacity: 0; transform: translateX(12px); pointer-events: none; }
 .dock__motion { width: 48px; padding: 0; border-radius: 50%; cursor: pointer; }
 .dock__motion:hover { background: color-mix(in srgb, var(--af-ink) 8%, var(--af-bg)); }
 .dock__wa:focus-visible, .dock__motion:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
@@ -267,19 +260,19 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 @media (prefers-reduced-motion: reduce) {
   .real__shot img { animation: none !important; transform: none; }
   .real__shot, .methods__bar > span { transition: none; }
+  .dock__wa { transition: none; }
+  .dock__wa[data-quiet] { transform: none; }
   .h-in, .w__i { transition: none !important; }
-  .xp__media img, .piece__media img { transition: none; }
-  .xp__media:hover img, .piece__media:hover img { transform: none; }
+  .pk__frame img, .concerns__plus::before, .concerns__plus::after { transition: none; }
+  .pk__frame:hover img { transform: none; }
 }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
-  .xc__head { grid-column: 1 / span 5; }
-  .xc__shelf { grid-column: 7 / -1; }
-  .xc__gallery { gap: 48px var(--h-gap); padding-bottom: 0; }
-  .xc__gallery > li:nth-child(even) { translate: none; }
-  .tc__row { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); }
-  .tc__row > :nth-child(4) { display: none; }
+  .ab__media { grid-column: 1 / span 4; }
+  .ab__head, .ab__quote, .ab__foot { grid-column: 6 / -1; }
+  .pk__title { grid-column: 1 / span 7; }
+  .pk__head .h-lead { grid-column: 8 / -1; }
   .bs__copy { grid-column: 1 / -1; max-width: 640px; }
   .bs__steps { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .concerns__head { grid-column: 1 / span 5; }
@@ -288,14 +281,25 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 
 /* ---------- Handy: alles in einer Spalte, Reihen zum Wischen ---------- */
 @media (max-width: 760px) {
-  .xc__grid, .real__stage, .hand__grid, .concerns__grid, .bs__grid, .cm__head { display: flex; flex-direction: column; align-items: stretch; }
-  .xc__head, .concerns__head { position: static; }
-  .xc__head { margin-bottom: 40px; }
-  .xc__shelf { gap: 28px; }
-  .xc__gallery { display: flex; gap: 16px; margin-inline: calc(-1 * var(--h-gutter)); padding: 0 var(--h-gutter) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--h-gutter); scrollbar-width: none; }
-  .xc__gallery::-webkit-scrollbar { display: none; }
-  .xc__gallery > li { flex: 0 0 min(68vw, 300px); scroll-snap-align: start; }
-  .h-js .xc__gallery > li:not(.is-in) { opacity: 1; transform: none; }
+  .real__stage, .concerns__grid, .bs__grid, .cm__head, .pk__head { display: flex; flex-direction: column; align-items: stretch; }
+
+  /* Andréia: Porträt klein neben Überschrift, darunter Zitat und Phönix über die ganze Breite */
+  .ab__grid { grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; }
+  .ab__media { grid-column: 1; grid-row: 1; align-self: start; }
+  .ab__head { grid-column: 2; grid-row: 1; align-self: center; gap: 10px; }
+  .ab__title { font-size: 1.5rem; }
+  .ab__quote, .ab__foot { grid-column: 1 / -1; }
+  .ab__quote { margin-top: 28px; padding-top: 24px; }
+  .ab__foot { flex-direction: column; align-items: flex-start; margin-top: 24px; }
+
+  /* Ausgewählte Stücke: Wischreihe, jede Karte mit eigenem Raster */
+  .pk__head { margin-bottom: 36px; }
+  .pk__row { display: flex; gap: 16px; margin-inline: calc(-1 * var(--h-gutter)); padding: 0 var(--h-gutter) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--h-gutter); scrollbar-width: none; }
+  .pk__row::-webkit-scrollbar { display: none; }
+  .pk__item { flex: 0 0 min(82vw, 340px); grid-template-rows: none; scroll-snap-align: start; }
+  .h-js .pk__row > .pk__item:not(.is-in) { opacity: 1; transform: none; }
+  .pk__name { font-size: 1.375rem; }
+  .pk__more { letter-spacing: 0.08em; }
 
   /* Kommen Sie näher: Überschrift, Bild, Register (2 × 2), Text der gewählten Methode, Textlink */
   .real__stage { gap: 0; }
@@ -318,23 +322,11 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
   .cm__steps li + li { border-top: 1px solid var(--h-rule); }
   .cm__foot { align-items: flex-start; flex-direction: column; }
 
-  .tc__head { justify-items: start; text-align: left; margin-bottom: 40px; }
-  .tc__row { display: flex; gap: 16px; margin-inline: calc(-1 * var(--h-gutter)); padding: 0 var(--h-gutter) 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--h-gutter); scrollbar-width: none; align-items: end; }
-  .tc__row::-webkit-scrollbar { display: none; }
-  .tc__row > * { flex: 0 0 min(60vw, 280px); scroll-snap-align: start; }
-  .tc__row > :first-child { flex-basis: min(78vw, 360px); }
-  .tc__row > :nth-child(4) { display: grid; }
-  .h-js .tc__row > .piece:not(.is-in) { opacity: 1; transform: none; }
-  .tc__cta { justify-items: start; text-align: left; margin-top: 40px; }
-
   .bs__film { margin-bottom: 40px; margin-inline: calc(-1 * var(--h-gutter)); padding: 0; background: none; }
   .bs__frame { aspect-ratio: 4 / 3; }
   .bs__film figcaption { padding-inline: var(--h-gutter); }
   .bs__grid { gap: 40px; }
   .bs__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .hand__grid { gap: 40px; }
-  .hand__media { aspect-ratio: 4 / 5; }
 
   .concerns__grid { gap: 40px; }
 
@@ -351,7 +343,7 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 @media (min-width: 761px) and (max-width: 900px) {
   .real__side { gap: 24px; }
   .real__label { font-size: 1.25rem; }
-  .hand__copy, .real__side { grid-column: 7 / -1; }
+  .real__side { grid-column: 7 / -1; }
   .close__in { padding-block: 220px 88px; }
 }
 @media (max-width: 520px) {

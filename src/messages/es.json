@@ -103,7 +103,7 @@
   "home": {
     "whatsappNote": "abre WhatsApp",
     "symbolImage": "Imagen ilustrativa",
-    "dock": "Pedir asesoría",
+    "dock": "Asesoría",
     "ribbonLabel": "Lo que puede esperar",
     "ribbon": [
       "Hecho a mano en Iserlohn",
@@ -118,7 +118,7 @@
     "chapterLabel": "Capítulo",
     "ext": {
       "kicker": "Extensiones",
-      "title": "Más largo. *Más volumen.*",
+      "title": "Más largo. Más volumen.",
       "lead": "Cabello natural en siete métodos, desde el clip-in que se pone usted misma hasta la banda extrafina. Los paquetes se piden aquí directamente. Qué método y cuánto cabello le van, lo sabrá en una asesoría personal.",
       "methodsLabel": "Siete métodos",
       "methods": [
@@ -138,9 +138,9 @@
       "galleryLabel": "Extensiones en el taller"
     },
     "near": {
-      "kicker": "De cerca",
-      "title": "Acérquese *un poco más.*",
-      "lead": "La cortina, el clip y la cinta deciden cómo se llevan las extensiones. Así se ven las piezas en detalle.",
+      "kicker": "Técnica",
+      "title": "¿Qué técnica le va a usted?",
+      "lead": "Clip, cortina o cinta: de ello depende cómo se llevan las extensiones. El buscador de técnicas le propone un método tras unas pocas preguntas.",
       "shots": [
         {
           "label": "Clip-in",
@@ -161,12 +161,13 @@
       ],
       "shotAlt": "{name}, {color}: imagen de detalle",
       "progress": "Imagen {index} de {total}",
-      "cta": "Comparar métodos"
+      "cta": "Comparar métodos",
+      "finder": "Iniciar el buscador de técnicas"
     },
     "color": {
-      "kicker": "Color y cantidad",
-      "title": "Su color. *Su cantidad.*",
-      "lead": "Su tono se comprueba en persona, y sabrá cuántos paquetes necesita para su objetivo.",
+      "kicker": "Ajuste de color personal",
+      "title": "Determinar color y cantidad",
+      "lead": "Su tono se comprueba en persona, y sabrá cuántos paquetes necesita.",
       "fanLabel": "Colores en el taller",
       "customTitle": "¿No encuentra su color?",
       "customText": "Entonces se hace a medida para usted.",
@@ -178,7 +179,7 @@
         },
         {
           "title": "Enviar una foto",
-          "text": "Por WhatsApp o mediante el formulario, si quiere con su deseo: más largo, más volumen o ambas cosas."
+          "text": "Envíenos su foto por WhatsApp. Si usa el formulario, describa primero su deseo sin foto."
         },
         {
           "title": "Respuesta personal",
@@ -186,11 +187,11 @@
         }
       ],
       "cta": "Enviar una foto",
-      "ctaForm": "Prefiero consultar por formulario"
+      "ctaForm": "Iniciar una consulta sin foto"
     },
     "topper": {
       "kicker": "Toppers y pelucas",
-      "title": "Volumen *donde falta.*",
+      "title": "Volumen donde falta.",
       "lead": "Para más volumen en la coronilla, una frente bonita o un look totalmente nuevo: toppers, pelucas, flequillos y sistemas capilares de cabello natural. Cada una de estas piezas existe una sola vez.",
       "needsLabel": "¿Qué busca?",
       "cta": "Ver toppers y pelucas",
@@ -204,13 +205,13 @@
     },
     "custom": {
       "kicker": "A medida",
-      "title": "Su pieza. *A medida.*",
+      "title": "Su pieza. A medida.",
       "lead": "Su color, su largo, su textura: lo que no encuentre en la tienda se hace para usted en el taller. Toppers, pelucas, sistemas capilares y extensiones.",
-      "stepsLabel": "Seis datos para su solicitud",
+      "stepsLabel": "Seis pasos de la solicitud",
       "steps": [
         {
           "title": "Sistema",
-          "text": "Extensiones, topper, peluca o sistema capilar."
+          "text": "Extensiones, topper, peluca, flequillo o sistema capilar."
         },
         {
           "title": "Largo",
@@ -218,7 +219,7 @@
         },
         {
           "title": "Color",
-          "text": "Su tono, si quiere con raíz o ombré."
+          "text": "Su tono con sus propias palabras. La foto la envía después por WhatsApp o por correo electrónico."
         },
         {
           "title": "Estructura",
@@ -226,11 +227,11 @@
         },
         {
           "title": "Cantidad",
-          "text": "Cuánto volumen desea."
+          "text": "Paquetes o gramos. Si tiene dudas, déjelo abierto."
         },
         {
-          "title": "Foto",
-          "text": "Una foto con luz natural ayuda a ajustar el color."
+          "title": "Contacto",
+          "text": "Adónde debe ir la respuesta. Recibirá una propuesta con precio fijo."
         }
       ],
       "time": "Plazo de entrega en Alemania: {custom} días laborables, una vez recibidos todos los datos y su pago.",
@@ -238,18 +239,19 @@
       "imageAlt": "Manos que introducen cabellos uno a uno en una base fina con una aguja fina"
     },
     "hand": {
-      "kicker": "La mano detrás de todo",
-      "title": "Andréia sabe *cómo se siente.*",
+      "kicker": "La mujer detrás del taller",
+      "title": "Andréia conoce la pérdida de cabello por experiencia propia.",
       "lead": "Andréia trabaja con cabello desde los 19 años, empezando en Río de Janeiro. Conoce la pérdida de cabello por experiencia propia y lleva ella misma una pieza que fabricó con sus manos. Por eso, para ella cuenta lo siguiente: tiene que ser auténtico y tiene que resistir el día a día.",
-      "quote": "«Sé muy bien lo que significa el cabello para una persona, porque yo misma lo he vivido.»",
+      "quote": "«Cuando el cabello vuelve, se es otra persona. Es como volver a nacer.»",
       "by": "Andréia, fundadora de la HaarManufaktur",
       "cta": "Leer la historia de Andréia",
       "visitTitle": "Conozca a Andréia en el taller",
       "visitCta": "Concertar una cita por WhatsApp",
-      "imageAlt": "Una mujer ante un espejo con marco dorado, tocándose el cabello"
+      "imageAlt": "Una mujer ante un espejo con marco dorado, tocándose el cabello",
+      "phoenix": "Su símbolo es el fénix. Representa el antes y el después."
     },
     "concerns": {
-      "title": "Sus preguntas. *Respondidas con honestidad.*",
+      "title": "Sus preguntas. Respondidas con honestidad.",
       "lead": "Lo que nuestras clientas y clientes quieren saber antes de decidirse. Respuestas breves y francas.",
       "items": [
         {
@@ -274,7 +276,7 @@
         },
         {
           "q": "¿Cuándo pago?",
-          "a": "O bien justo después del pedido con el código QR en su app bancaria, o bien tras nuestra confirmación del pedido por correo electrónico, como máximo 7 días después. El contrato de compraventa se celebra con la confirmación del pedido. No se cobra nada automáticamente."
+          "a": "Con el código QR en su app bancaria o con PayPal: o bien justo después del pedido, o bien tras nuestra confirmación del pedido por correo electrónico, como máximo 7 días después. El contrato de compraventa se celebra con la confirmación del pedido. No se cobra nada automáticamente."
         },
         {
           "q": "¿Y si no me convence?",
@@ -286,10 +288,11 @@
         }
       ],
       "returnsLink": "El desistimiento en detalle",
-      "cta": "Recibir asesoramiento personal"
+      "cta": "Recibir asesoramiento personal",
+      "all": "Todas las preguntas y respuestas"
     },
     "steps": {
-      "title": "Tres pasos *hacia su pieza.*",
+      "title": "Tres pasos hacia su pieza.",
       "items": [
         {
           "title": "Elegir",
@@ -308,7 +311,7 @@
     },
     "close": {
       "title": "Como *volver a nacer.*",
-      "lead": "Más largo, más volumen, más usted. Puede que su pieza ya esté esperando. Y si no, nace para usted en el taller.",
+      "lead": "¿No sabe qué le va? Escriba a Andréia, si puede con una foto de su cabello con luz natural. O visite el taller en Iserlohn.",
       "imageAlt": "Alas de fénix hechas de mechones dorados que se elevan desde una brasa"
     },
     "need": {
@@ -321,6 +324,16 @@
       "legendOwn": "Cabello propio",
       "legendPiece": "La pieza",
       "plateAlt": "Dibujo: {label}, {zone}"
+    },
+    "pieces": {
+      "kicker": "Del taller",
+      "title": "Piezas seleccionadas",
+      "lead": "Un ejemplo de cada una de tres categorías. Las extensiones se piden por paquete, directamente en la tienda. Los toppers y las pelucas son piezas únicas: cada una existe solo una vez.",
+      "vNote": "Delante, la base se abre en una V estrecha. Desde ahí, el cabello cae hacia ambos lados.",
+      "staged": "Imagen editada con IA",
+      "extensions": "Todas las extensiones",
+      "toppers": "Todos los toppers",
+      "wigs": "Todas las pelucas"
     }
   },
   "categories": {

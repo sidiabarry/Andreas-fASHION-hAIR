@@ -20,9 +20,9 @@ type BespokeTexts = {
 };
 
 /**
- * Kapitel III – Maßanfertigung: der Atelierfilm im Passepartout über die ganze Breite (Standbild sofort, Film erst im
- * Bild, angehalten bei reduzierter Bewegung), darunter links Auftakt und ein Hauptknopf, rechts die sechs Angaben der
- * Anfrage als Register mit Haarlinien.
+ * Kapitel II – Maßanfertigung und Handwerk: der Atelierfilm im Passepartout über die ganze Breite (Standbild sofort,
+ * Film erst im Bild, angehalten bei reduzierter Bewegung), darunter links Auftakt und ein Hauptknopf, rechts die sechs
+ * Schritte genau in der Reihenfolge des Formulars (System, Länge, Farbe, Struktur, Menge, Kontakt).
  */
 export function Bespoke({ t, symbolImage }: { t: BespokeTexts; symbolImage: string }) {
   return (
@@ -37,7 +37,7 @@ export function Bespoke({ t, symbolImage }: { t: BespokeTexts; symbolImage: stri
         </figure>
         <div className="bs__grid">
           <div className="bs__copy">
-            <Chapter chapter={t.chapter} label={t.kicker} numeral="III" />
+            <Chapter chapter={t.chapter} label={t.kicker} numeral="II" />
             <h2 className="h-title h-in" id="bespoke-title">
               <Words text={t.title} />
             </h2>

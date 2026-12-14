@@ -30,11 +30,14 @@ export function RealCycler({ shots, progress, head, more }: { shots: Shot[]; pro
         <ol className="real__captions h-in">
           {shots.map((shot, i) => (
             <li data-on={i === index || undefined} key={shot.label}>
-              <button aria-current={i === index || undefined} aria-label={`${shot.label}. ${progress[i]}`} onClick={() => select(i)} type="button">
+              <button aria-current={i === index || undefined} onClick={() => select(i)} type="button">
                 <span aria-hidden="true" className="real__no">
                   {pad(i + 1)}
                 </span>
-                <span className="real__label">{shot.label}</span>
+                <span className="real__label">
+                  {shot.label}
+                  <span className="af-sr">. {progress[i]}</span>
+                </span>
                 <span aria-hidden="true" className="methods__bar">
                   <span key={`${index}-${running}`} />
                 </span>

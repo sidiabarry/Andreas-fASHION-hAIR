@@ -8,63 +8,51 @@ import { Link } from "@/i18n/navigation";
 
 import { Words } from "../Words";
 
-type HandTexts = { kicker: string; title: string; lead: string; quote: string; by: string; cta: string; visitTitle: string; visitCta: string; imageAlt: string };
+type BridgeTexts = { kicker: string; title: string; quote: string; by: string; phoenix: string; cta: string; imageAlt: string };
 
 /**
- * Die Hand dahinter: Andréias echtes Porträt (unbearbeitet, wie auf „Über Andréia“), daneben ihre Erfahrung, ihr Satz
- * und der Weg zu ihrer Geschichte; darunter, durch eine Haarlinie getrennt, der Besuch im Atelier.
+ * Die Frau hinter der Manufaktur: kurze Brücke direkt nach der Auswahl. Kleines echtes Porträt (unbearbeitet, wie auf
+ * „Über Andréia“), ein Satz zu ihrer Erfahrung, zwei Sätze in ihrer Stimme und der Phönix als Zeichen für Vorher und
+ * Nachher. Die lange Geschichte bleibt auf der Über-Seite. Sprungmarke #geschichte für ältere Links.
  */
-export function Hand({ t, hours, whatsapp, whatsappNote }: { t: HandTexts; hours: string; whatsapp: string | null; whatsappNote: string }) {
-  const a = company.address;
+export function Bridge({ t }: { t: BridgeTexts }) {
   return (
-    <section aria-labelledby="hand-title" className="hand">
-      <div className="af-wrap hand__grid">
-        <figure className="hand__media h-in">
-          <Image alt={t.imageAlt} fill quality={80} sizes="(max-width: 900px) 100vw, 40vw" src="/assets/content/andreia.jpg" />
+    <section aria-labelledby="bridge-title" className="ab" id="geschichte">
+      <div className="af-wrap ab__grid">
+        <figure className="ab__media h-in">
+          <Image alt={t.imageAlt} fill quality={80} sizes="(max-width: 760px) 104px, (max-width: 1080px) 32vw, 320px" src="/assets/content/andreia.jpg" />
         </figure>
-        <div className="hand__copy">
+        <div className="ab__head">
           <p className="h-eyebrow h-in">{t.kicker}</p>
-          <h2 className="h-title h-in" id="hand-title">
-            <Words text={t.title} />
+          <h2 className="ab__title h-in" id="bridge-title">
+            {t.title}
           </h2>
-          <p className="h-lead h-in">{t.lead}</p>
-          <figure className="hand__quote h-in">
-            <Logo size={30} variant="mark" />
-            <blockquote>{t.quote}</blockquote>
-            <figcaption>{t.by}</figcaption>
-          </figure>
-          <div className="h-actions h-in">
-            <Link className="h-btn h-btn--gold" href="/ueber-andrea">
-              <span>{t.cta}</span> <Arrow />
-            </Link>
-          </div>
-          <div className="hand__visit h-in">
-            <h3 className="h-subtitle">{t.visitTitle}</h3>
-            <address>
-              {a.street}, {a.postalCode} {a.city}
-              <br />
-              {hours}
-            </address>
-            {whatsapp ? (
-              <a className="h-link" href={whatsapp} rel="noopener noreferrer" target="_blank">
-                {t.visitCta} <Arrow />
-                <span className="af-sr"> ({whatsappNote})</span>
-              </a>
-            ) : null}
-          </div>
+        </div>
+        <figure className="ab__quote h-in">
+          <blockquote>{t.quote}</blockquote>
+          <figcaption>{t.by}</figcaption>
+        </figure>
+        <div className="ab__foot h-in">
+          <p className="ab__phoenix">
+            <Logo size={28} variant="mark" />
+            <span>{t.phoenix}</span>
+          </p>
+          <Link className="h-link" href="/ueber-andrea">
+            {t.cta} <Arrow />
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
-type ConcernTexts = { title: string; lead: string; items: { q: string; a: string }[]; returnsLink: string; cta: string };
+type ConcernTexts = { title: string; lead: string; items: { q: string; a: string }[]; all: string };
 
 /**
- * Alle Bedenken offen sichtbar (kein Akkordeon) auf einem Sandband: links mitlaufend Überschrift und ein Hauptknopf,
- * rechts die Fragen als Register mit Haarlinien.
+ * Drei häufige Fragen (Lieferung, Passform, Zahlung) als Akkordeon auf einem Sandband, ohne Client-Code
+ * (`<details>`). Alle weiteren Fragen auf /fragen; die persönliche Beratung lädt der Abschluss ein.
  */
-export function Concerns({ t, whatsapp, whatsappNote }: { t: ConcernTexts; whatsapp: string | null; whatsappNote: string }) {
+export function Concerns({ t }: { t: ConcernTexts }) {
   return (
     <section aria-labelledby="concerns-title" className="concerns" id="fragen">
       <div className="af-wrap concerns__grid">
@@ -73,40 +61,35 @@ export function Concerns({ t, whatsapp, whatsappNote }: { t: ConcernTexts; whats
             <Words text={t.title} />
           </h2>
           <p className="h-lead h-in">{t.lead}</p>
-          <div className="h-actions h-in">
-            {whatsapp ? (
-              <a className="h-btn h-btn--gold" href={whatsapp} rel="noopener noreferrer" target="_blank">
-                <span>{t.cta}</span> <Arrow />
-                <span className="af-sr"> ({whatsappNote})</span>
-              </a>
-            ) : (
-              <Link className="h-btn h-btn--gold" href="/anfrage">
-                <span>{t.cta}</span> <Arrow />
-              </Link>
-            )}
-            <Link className="h-link" href="/widerruf">
-              {t.returnsLink}
-            </Link>
-          </div>
+          <Link className="h-link h-in" href="/fragen">
+            {t.all} <Arrow />
+          </Link>
         </header>
-        <dl className="concerns__list">
+        <div className="concerns__list h-in">
           {t.items.map((item) => (
-            <div className="concerns__item h-in" key={item.q}>
-              <dt>{item.q}</dt>
-              <dd>{item.a}</dd>
-            </div>
+            <details className="concerns__item" key={item.q} name="home-faq">
+              <summary>
+                <h3>{item.q}</h3>
+                <span aria-hidden="true" className="concerns__plus" />
+              </summary>
+              <p>{item.a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
 }
 
+type CloseTexts = { title: string; lead: string; imageAlt: string; cta: string; form: string; visitTitle: string };
+
 /**
- * Abschluss „Wie neu geboren“ als dunkles Band über die ganze Breite: Haar fällt als Vorhang und ordnet sich zum Phönix
- * (WebGL, nur im Bild und bei erlaubter Bewegung). Ohne WebGL oder bei reduzierter Bewegung: Phönix aus Haar als Bild.
+ * Abschluss „Wie neu geboren“ als dunkles Band: Haar fällt als Vorhang und ordnet sich zum Phönix (WebGL, nur im Bild
+ * und bei erlaubter Bewegung; sonst Phönix aus Haar als Bild). Statt der zwei Wege aus dem Titelbild eine Einladung
+ * zur persönlichen Beratung, per WhatsApp oder im Atelier.
  */
-export function Close({ t, ctaExtensions, ctaCustom, symbolImage }: { t: { title: string; lead: string; imageAlt: string }; ctaExtensions: string; ctaCustom: string; symbolImage: string }) {
+export function Close({ t, symbolImage, hours, whatsapp, whatsappNote }: { t: CloseTexts; symbolImage: string; hours: string; whatsapp: string | null; whatsappNote: string }) {
+  const a = company.address;
   return (
     <section aria-labelledby="close-title" className="close">
       <HairStage my={0.3} mscale={0.95} scale={0.7} x={0.7} y={0.56} />
@@ -121,13 +104,23 @@ export function Close({ t, ctaExtensions, ctaCustom, symbolImage }: { t: { title
         </h2>
         <p className="h-lead h-in">{t.lead}</p>
         <div className="h-actions h-in">
-          <Link className="h-btn h-btn--light" href="/extensions">
-            <span>{ctaExtensions}</span> <Arrow />
-          </Link>
-          <Link className="h-link" href="/massanfertigung">
-            {ctaCustom}
+          {whatsapp ? (
+            <a className="h-btn h-btn--light" data-consult="" href={whatsapp} rel="noopener noreferrer" target="_blank">
+              <span>{t.cta}</span> <Arrow />
+              <span className="af-sr"> ({whatsappNote})</span>
+            </a>
+          ) : null}
+          <Link className={whatsapp ? "h-link" : "h-btn h-btn--light"} data-consult="" href="/anfrage">
+            {whatsapp ? t.form : <span>{t.form}</span>}
           </Link>
         </div>
+        <p className="close__visit h-in">
+          <span className="close__visit-title">{t.visitTitle}</span>
+          <span>
+            {a.street}, {a.postalCode} {a.city}
+          </span>
+          <span>{hours}</span>
+        </p>
       </div>
     </section>
   );
