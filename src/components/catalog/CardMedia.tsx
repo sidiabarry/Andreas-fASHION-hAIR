@@ -11,10 +11,10 @@ export function CardMedia({ slug, src, alt, priority, matchLabel, children }: { 
   const shown = src;
   const score = match?.[slug];
   return (
-    <div className="af-card__media" data-tilt="">
+    <div className="af-card__media">
       <Image alt={alt} height={800} key={shown} priority={priority} sizes="(max-width: 760px) 46vw, (max-width: 1080px) 31vw, 300px" src={shown} width={600} />
       {children}
-      {score !== undefined ? <span className="af-card__match af-glass af-glass--badge">{matchLabel.replace("{pct}", String(score))}</span> : null}
+      {score !== undefined ? <span className="af-card__match">{matchLabel.replace("{pct}", String(score))}</span> : null}
     </div>
   );
 }

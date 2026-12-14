@@ -37,7 +37,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
     return (
       <main className="af-page af-zone-light" data-zone="light">
         <div className="af-wrap af-empty">
-          <h1 className="af-h2">{t("order.notFound")}</h1>
+          <h1 className="af-h2 af-shop-title">{t("order.notFound")}</h1>
           <p className="af-lead">{mode.demo ? t("order.demoGone") : t("order.notFoundLead")}</p>
           <Link className="af-cta-line" href="/kollektion">
             {t("notFound.cta")}
@@ -59,7 +59,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
         <p className="af-mono" style={{ marginTop: 28 }}>
           {t("order.number", { id: order.id })}
         </p>
-        <h1 className="af-h1" style={{ marginTop: 16 }}>
+        <h1 className="af-h1 af-shop-title" style={{ marginTop: 16 }}>
           {t("order.thanks", { name: first })}
         </h1>
         <p className="af-lead" style={{ marginTop: 24 }}>

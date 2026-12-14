@@ -169,6 +169,10 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   ].filter((group) => group.options.length > 1 || group.selected !== null);
   const filtered = Boolean(method || color || length);
   const stateKey = [category, method, color, length, sort].join("|");
+  // Redaktionelle Pause im Raster (Moncler-Prinzip): der vorhandene Hinweis auf die Maßanfertigung nach zwei Desktop-Reihen,
+  // nur bei langen Listen; sonst steht er wie bisher unter dem Raster (nie zweimal)
+  const pauseAfter = 8;
+  const pauseInGrid = list.length > pauseAfter + 4;
   // Bühne nach Anzahl (Modul 6): 1 Spotlight, 2 Duell, 3 Dreier, sonst Raster
   const stage = category && !filtered && sort === "empfehlung" ? ({ 1: "spot", 2: "duel", 3: "trio" } as const)[list.length as 1 | 2 | 3] ?? null : null;
   const swatches = products.flatMap((p) => {
@@ -190,7 +194,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         ])}
       />
       <div className="af-wrap">
-        <h1 className="af-h1">{category ? t(`categories.${category}.label`) : t("collection.title")}</h1>
+        <h1 className="af-h1 af-shop-title">{category ? t(`categories.${category}.label`) : t("collection.title")}</h1>
         <p className="af-lead" style={{ marginTop: 22 }}>
           {category === "extensions" ? t("collection.leadExtensions") : category ? t(`categories.${category}.caption`) : t("collection.lead")}
         </p>
@@ -249,6 +253,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
                   <CatalogGrid
                     className={`af-grid${stage ? ` af-grid--${stage}` : ""}`}
                     items={list.map((product, index) => ({ node: <ProductCard locale={locale} priority={index < 2} product={product} sold={sold.has(product.slug)} />, slug: product.slug }))}
+                    pause={stage || !pauseInGrid ? undefined : { after: pauseAfter, node: <CustomStrip /> }}
                   />
                 </>
               ) : (
@@ -270,11 +275,13 @@ export default async function CollectionPage({ params, searchParams }: PageProps
             <p className="kf-sold">{t("collection.soldHint")}</p>
           </div>
         </div>
-        <div className="af-wrap">
-          <div className="kf-strip">
-            <CustomStrip />
+        {stage || !pauseInGrid ? (
+          <div className="af-wrap">
+            <div className="kf-strip">
+              <CustomStrip />
+            </div>
           </div>
-        </div>
+        ) : null}
         <FilterEnhance stateKey={stateKey} />
       </div>
     </main>

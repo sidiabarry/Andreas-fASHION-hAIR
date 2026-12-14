@@ -3,7 +3,7 @@
  * Ein Kapitel unter dem Kaufbereich, Vorbild „Kommen Sie näher.“: ein großes Bild je Gedanke, Text als ruhige
  * Zeilen mit Haarlinien statt Kästen, Serifen-Titel mit kursivem Goldwort, viel Luft.
  * Raster: ab 1081 px 12 Spalten (24 px), 761–1080 px 8 Spalten (20 px), darunter eine Spalte.
- * Flächen: Fotorahmen (28 px, Handy 22 px), Tafel (.xe-plate aus shop.css), Glas nur am Goldknopf.
+ * Flächen: Fotos randlos (Ecke 0, 4:5, ohne Schatten), Tafel (.xe-plate aus shop.css); kein Glas (Atelier Royal).
  * Bewegung nur transform/opacity, aus bei reduzierter Bewegung und beim Pause-Schalter. Alle Klassen mit Präfix pd-.
  * ====================================================================== */
 .pd {
@@ -21,8 +21,7 @@
 .pd-head + .pd-chapter { margin-top: var(--pd-head); }
 
 /* ---------- Schrift (Werte der Leitlinie) ---------- */
-.pd-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--af-mono); font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
-.pd-eyebrow::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--af-gold-fill); box-shadow: 0 0 0 4px rgba(232, 174, 35, 0.22); }
+.pd-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
 .pd-title { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.022em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .pd-title em { font-style: italic; color: var(--af-gold); }
 .pd-title--m { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.04; }
@@ -31,13 +30,13 @@
 .pd-lead { margin: 0; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.25; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .pd-text-l { margin: 0; max-width: 52ch; font-family: var(--af-sans); font-size: clamp(1.06rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; hyphens: auto; }
 .pd-text { margin: 0; max-width: 62ch; font-family: var(--af-sans); font-size: 1rem; line-height: 1.6; color: var(--af-muted); text-wrap: pretty; hyphens: auto; }
-.pd-micro { margin: 0; font-family: var(--af-mono); font-size: 0.7rem; line-height: 1.55; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
+.pd-micro { margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.55; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
 .pd-num { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: 1.6rem; line-height: 1; color: var(--af-gold); }
 @media (max-width: 760px) { .pd-row { font-size: 1.15rem; } }
 
 /* Unterstrich-Link, 44 px hoch */
-.pd-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; justify-self: start; font-size: 1rem; color: var(--af-ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--af-gold) 70%, transparent); text-underline-offset: 6px; }
-.pd-link:hover { color: var(--af-gold); text-decoration-color: currentColor; }
+.pd-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; justify-self: start; font-size: 1rem; color: var(--af-ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--af-ink); text-underline-offset: 4px; transition: text-decoration-color 0.3s var(--af-ease); }
+.pd-link:hover { text-decoration-color: var(--af-gold); }
 
 /* ---------- 3.1 Kopf ---------- */
 .pd-head { row-gap: 18px; padding-bottom: clamp(24px, 3vw, 32px); border-bottom: 1px solid var(--af-line); }
@@ -50,7 +49,7 @@
 .pd-fold > summary::-webkit-details-marker { display: none; }
 .pd-fold__body { padding-bottom: 22px; }
 .pd-plus { position: relative; flex: none; width: 44px; height: 44px; margin-right: -14px; }
-.pd-plus::before, .pd-plus::after { content: ""; position: absolute; left: 15px; top: 21.25px; width: 14px; height: 1.5px; border-radius: 1px; background: var(--af-gold); }
+.pd-plus::before, .pd-plus::after { content: ""; position: absolute; left: 15px; top: 21.5px; width: 14px; height: 1px; background: var(--af-ink); }
 .pd-plus::after { transform: rotate(90deg); }
 .pd details[open] > summary .pd-plus::after { transform: rotate(0deg); }
 .pd summary:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; border-radius: 2px; }
@@ -65,10 +64,9 @@
 
 /* ---------- Fotorahmen ---------- */
 .pd-frame { margin: 0; display: grid; gap: 14px; }
-.pd-frame__img { position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 28px; background: var(--af-surface); box-shadow: var(--af-shadow-l); isolation: isolate; }
+.pd-frame__img { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 0; background: var(--af-surface); isolation: isolate; }
 .pd-frame__img img { object-fit: cover; object-position: 50% 50%; }
 .pd-frame figcaption { max-width: 52ch; }
-@media (max-width: 760px) { .pd-frame__img { border-radius: 22px; } }
 
 /* ---------- 3.2 Über dieses Stück ---------- */
 .pd-about { row-gap: 32px; align-items: start; }
@@ -149,7 +147,7 @@
 .pd-ends__copy { display: grid; gap: 16px; align-content: start; }
 .pd-ends__plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 14px; }
 .pd .pd-ends__plate { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 12px; align-content: start; padding: 14px 14px 20px; }
-.pd .pd-ends__plate[data-this] { outline: 1px solid var(--af-gold); outline-offset: 4px; }
+.pd .pd-ends__plate[data-this] { outline: 1px solid var(--af-ink); outline-offset: 4px; }
 .pd-ends__seal { display: flex; align-items: flex-start; }
 .pd .pdp-seal { font-size: 0.7rem; }
 .pd-ends__art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
@@ -175,7 +173,7 @@
 .pd-faq { row-gap: 24px; align-items: start; }
 .pd-faq__list { border-bottom: 1px solid var(--af-line); }
 .pd-faq__item > summary { min-height: 64px; padding-block: 16px; }
-.pd-faq__q { font-family: var(--af-display); font-weight: 500; font-size: 1.15rem; line-height: 1.2; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.pd-faq__q { font-family: var(--af-display); font-weight: 500; font-size: 1.25rem; line-height: 1.2; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .pd-faq .pd-fold__body { padding-bottom: 26px; }
 .pd-faq__trust .pd-fold__body { display: grid; gap: 16px; justify-items: start; }
 .pd-faq__trust .pd-fold__body > p { margin: 0; max-width: 62ch; font-size: 1rem; line-height: 1.6; color: var(--af-muted); }
@@ -183,7 +181,8 @@
 .pd-faq .af-trust > h2 { display: none; }
 .pd-faq .af-trust ul { gap: 10px; }
 .pd-faq .af-trust li { font-size: 1rem; line-height: 1.55; color: var(--af-muted); }
-.pd-faq .af-trust li::before { top: 0.62em; }
+.pd-faq .af-trust li { padding-left: 0; }
+.pd-faq .af-trust li::before { display: none; }
 .pd-faq__trust .af-cta-line { min-height: 44px; padding-inline: 0; font-size: 1rem; }
 @media (min-width: 761px) {
   .pd .pd-faq__title { grid-column: 1 / span 3; padding-top: 18px; }
@@ -202,7 +201,7 @@
 .pd-colors__cta { display: grid; gap: 10px; justify-items: stretch; }
 .pd-colors__cta .af-cta-gold { justify-content: center; width: 100%; }
 .pd-swatches { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; padding: 0 3px; list-style: none; }
-.pd-swatches li { flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px var(--af-bg), 0 0 0 3px var(--af-gold); }
+.pd-swatches li { flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px var(--af-rule, rgba(30, 24, 19, 0.14)); }
 @media (min-width: 761px) {
   .pd .pd-colors__copy { grid-column: 1 / span 6; }
   .pd .pd-colors__cta { grid-column: 1 / span 4; justify-items: start; }
@@ -245,5 +244,4 @@
   .pd .pd-plus::before, .pd .pd-plus::after { background: CanvasText; }
   .pd .pd-ends__plate[data-this] { outline: 3px solid CanvasText; }
   .pd .pd-swatches li { border: 1px solid CanvasText; }
-  .pd-eyebrow::before { background: CanvasText; }
 }

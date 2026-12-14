@@ -125,9 +125,6 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
   ];
   const base = siteUrl();
   const pageUrl = `${base}/${locale}/produkt/${product.slug}`;
-  // Rechenbeispiel Tageswert nur für Haarteile und Systeme (Modul 12), ohne Maßanfertigung
-  const showDaily = ["topper", "peruecken", "pony", "maenner"].includes(product.category) && !product.madeToOrder && !isSold;
-  const perDay = formatPrice(Math.round(product.priceCents / 730), locale);
   const lengthCm = hair && !isExtension ? parseLengthCm(product.length) : null;
   const baseCm = hair && !isExtension ? parseBaseCm(product.base) : null;
   const method = methodOf(product);
@@ -212,7 +209,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 <p className={product.manufacturer === "atelier" ? "af-mono pdp-eyebrow" : "af-mono"}>
                   {product.manufacturer === "atelier" ? t("product.handmade", { city: company.address.city }) : t(`categories.${product.category}.label`)}
                 </p>
-                <h1 className="af-h2 pdp-title">
+                <h1 className="pdp-title">
                   {/* Umbruch nur zwischen Wörtern (Desktop), Zahl und Einheit bleiben zusammen: „Clip-in-Extensions / 55 cm“ */}
                   {text.name
                     .replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")
@@ -228,7 +225,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
               </div>
 
-              {/* Preiskarte unter Glas: Preis, Einzelstück-Siegel, darunter Verkaufseinheit und Grundpreis, Steuer und Versand */}
+              {/* Preis flach unter dem Namen: Betrag, echte Knappheit als Textzeile, darunter Einheit, Grundpreis, Steuer und Versand (PAngV) */}
               <div className="af-pdp__price pdp-plate">
                 <p className="pdp-plate__top">
                   <span className="pdp-plate__price">{price}</span>
@@ -236,7 +233,6 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 </p>
                 <PriceNote locale={locale} split unit={unitInfo(product)} />
               </div>
-              {showDaily ? <p className="af-note af-daily">{t("pdp.daily", { perDay, price })}</p> : null}
 
               <SpecChips extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />
               {hair ? <ColorRow isExtension={isExtension} locale={locale} product={product} text={text} /> : null}
