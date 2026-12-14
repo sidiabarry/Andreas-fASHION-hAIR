@@ -5,8 +5,9 @@
  * ersten Bildschirm die Leiste „Wonach suchen Sie?“ mit allen Bereichen (Bildchen, Bereich, Bedarf).
  * Weil die Wand hell ist, steht alles in Tinte ohne Abdunkeln; Gold nur als tiefes Altgold (4,9 : 1 auf der Wand).
  * Der Hauptknopf ist die Tinten-Pille mit Medaille wie überall auf der Seite.
- * Handy: das ganze Bild ohne Auslauf, der Schriftzug steht oben auf der verlängerten Wand; Titelzeile, Knopf und
- * Versprechen folgen darunter auf dem Papier. Tablet hochkant: das Bild läuft unten in das Papier aus.
+ * Handy: das ganze Bild ohne Auslauf wie ein Kampagnenmotiv, oben auf der verlängerten Wand der Schriftzug, unten im
+ * Abendlicht Titelzeile, helle Pille und Frageweg; das Versprechen folgt auf dem Papier. Tablet hochkant: das Bild läuft
+ * unten in das Papier aus.
  * Kein JavaScript; das Bild kommt einmal ruhig an.
  */
 .af-cover {
@@ -19,6 +20,9 @@
   --cv-muted: #4f4236;
   --cv-gold: #6e4a05;
   --cv-paper: #fbf7f1;
+  /* Am Handy auf dem Abendlicht im Bild: hellere Pille beim Darüberfahren, Champagner wie auf allen dunklen Flächen */
+  --cv-paper-hi: #fffaf1;
+  --cv-champagne: #f3dfb3;
   --cv-pad: max(20px, 5.75vw);
   /* Querformat: Bild und Leiste füllen zusammen den ersten Bildschirm bis zur Unterkante;
      höchstens 3:2, damit der Ausschnitt das Gesicht nicht anschneidet */
@@ -482,37 +486,96 @@
   }
   .af-cover__need svg { flex: none; opacity: 0.85; color: var(--af-gold); }
 }
-/* ---------- Handy hochkant: das ganze Bild ----------
- * Das Bild steht in voller Höhe und Breite, ohne Auslauf: oben auf der freien Wand der Schriftzug, unten im Bild der
- * Hauptknopf (Tinten-Pille mit hellem Haarstrich, damit sie auch vor dunklem Haar als Form steht). Er sitzt kurz über
- * der Bildkante, auf kurzen Bildschirmen so weit höher, dass er immer im ersten Bildschirm bleibt. Unter dem Bild klein
- * der KI-Hinweis als Bildzeile, danach auf dem Papier Titelzeile, Frageweg und Versprechen.
+/* ---------- Handy hochkant: das ganze Bild, wie ein Kampagnenmotiv ----------
+ * Das Bild steht in voller Höhe und Breite, ohne Auslauf: oben auf der freien Wand der Schriftzug in Tinte, unten im
+ * Bild als eine Gruppe Titelzeile, Hauptknopf und Frageweg. Dort wird das Bild zum Boden hin dunkler wie Abendlicht;
+ * die Schrift steht hell darauf, der Knopf als helle Pille. Die Gruppe sitzt knapp über der Bildkante, auf kurzen
+ * Bildschirmen so weit höher, dass sie im ersten Bildschirm bleibt, aber nie so hoch, dass die Titelzeile das Gesicht
+ * berührt (Kinn bei etwa 53 % der Bildhöhe). Unter dem Bild klein der KI-Hinweis, danach das Versprechen.
+ * Gemessen (Text ausgeblendet, Hintergrund abgetastet, 320–430 px, alle Sprachen): Frageweg mindestens 5,6 : 1,
+ * Titelzeile auf 95 % ihrer Fläche mindestens 3,6 : 1 (große Schrift, Ziel 3 : 1), dazu ein weicher Schatten.
  */
 @media (max-width: 599px) and (max-aspect-ratio: 9/10) {
   .af-cover {
     --cv-mast: min(64vw, 380px);
-    /* Abstand der Pillen-Oberkante von der Bild- bzw. Bildschirmunterkante (Pille 52 px + Luft) */
-    --cv-cta-lift: 88px;
+    /* Bildhöhe: das Bild füllt die Breite; ohne Containereinheiten gilt die Fensterbreite */
+    --cv-img-h: calc(100vw * 3644 / 2244);
+    /* Unterkante der Gruppe (Titelzeile, Knopf, Frageweg ≈ 150 px) */
+    --cv-group-b: max(
+      min(calc(var(--cv-img-h) - 18px), calc(100svh - var(--af-nav-h) - 18px)),
+      calc(var(--cv-img-h) * 0.53 + 158px)
+    );
     container-type: inline-size;
     padding-bottom: 8px;
   }
-  .af-cover .af-cover__primary {
-    position: absolute;
-    z-index: 2;
-    left: 50%;
-    /* Bildhöhe = Breite × 3644 / 2244; ohne Containereinheiten gilt die Fensterbreite */
-    top: min(calc(100vw * 3644 / 2244 - var(--cv-cta-lift)), calc(100svh - var(--af-nav-h) - var(--cv-cta-lift)));
-    top: min(calc(100cqi * 3644 / 2244 - var(--cv-cta-lift)), calc(100svh - var(--af-nav-h) - var(--cv-cta-lift)));
-    translate: -50% 0;
-    box-shadow: 0 0 0 1px rgba(251, 247, 241, 0.4), 0 14px 34px rgba(14, 10, 8, 0.3);
+  @supports (width: 1cqi) {
+    .af-cover { --cv-img-h: calc(100cqi * 3644 / 2244); }
   }
   .af-cover__stage { height: auto; aspect-ratio: 2244 / 3644; }
   .af-cover__img { object-position: 50% 0%; transform-origin: 34% 34%; }
+  /* Abendlicht: fest an der Gruppe verankert, beginnt unter dem Kinn und wird zur Bildkante hin dunkler */
+  .af-cover__scrim {
+    display: block;
+    inset: auto 0;
+    top: calc(var(--cv-group-b) - 250px);
+    height: 520px;
+    background: linear-gradient(
+      180deg,
+      rgba(22, 15, 10, 0) 0,
+      rgba(22, 15, 10, 0.05) 30px,
+      rgba(22, 15, 10, 0.14) 62px,
+      rgba(22, 15, 10, 0.3) 96px,
+      rgba(22, 15, 10, 0.44) 130px,
+      rgba(22, 15, 10, 0.54) 175px,
+      rgba(22, 15, 10, 0.6) 230px,
+      rgba(22, 15, 10, 0.64) 100%
+    );
+  }
   .af-cover__top { top: clamp(16px, 5.6vw, 30px); gap: 10px; }
-  .af-cover__head { position: static; gap: 16px; padding: 30px var(--cv-pad) 0; background: none; }
+  .af-cover__head {
+    top: var(--cv-group-b);
+    bottom: auto;
+    translate: 0 -100%;
+    gap: 14px;
+    padding: 0 var(--cv-pad);
+    background: none;
+  }
   .af-cover__head::before { content: none; }
+  .af-cover__title {
+    font-size: clamp(2.2rem, 10.2vw, 2.9rem);
+    color: var(--cv-paper);
+    text-shadow: 0 0 28px rgba(14, 10, 8, 0.38), 0 1px 3px rgba(14, 10, 8, 0.3);
+  }
+  .af-cover__title em { color: var(--cv-champagne); }
+  .af-cover__actions { gap: 0; }
+  .af-cover .af-cover__primary { border-color: var(--cv-paper); background: var(--cv-paper); color: var(--cv-ink); box-shadow: 0 14px 34px rgba(14, 10, 8, 0.26); }
+  .af-cover .af-cover__primary:hover { border-color: var(--cv-paper-hi); background: var(--cv-paper-hi); color: var(--cv-ink); }
+  .af-cover .af-cover__primary:focus-visible { outline-color: var(--cv-paper); }
+  .af-body .af-cover .af-cover__primary > .af-arrow { border-color: rgba(30, 24, 19, 0.28); color: var(--cv-ink); }
+  .af-body .af-cover .af-cover__primary:is(:hover, :focus-visible) > .af-arrow { border-color: var(--cv-ink); background: var(--cv-ink); color: var(--cv-paper); }
+  .af-cover .af-cover__copy .af-cover__ask {
+    color: var(--cv-paper);
+    text-decoration-color: color-mix(in srgb, var(--cv-champagne) 75%, transparent);
+    text-shadow: 0 1px 10px rgba(14, 10, 8, 0.45);
+  }
+  .af-cover .af-cover__copy .af-cover__ask:hover { text-decoration-color: var(--cv-champagne); }
+  .af-cover .af-cover__copy .af-cover__ask:focus-visible { outline: 2px solid var(--cv-paper); outline-offset: 2px; }
   .af-cover__note { position: static; margin: 8px var(--cv-pad) 0; }
-  .af-cover__lead { padding-top: 36px; }
+  .af-cover__lead { padding-top: 28px; }
+  /* Systemeinstellung „mehr Kontrast“: das Abendlicht wird unter der Schrift deutlich dunkler, die Linie voll */
+  @media (prefers-contrast: more) {
+    .af-cover__scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(22, 15, 10, 0) 50px,
+        rgba(22, 15, 10, 0.36) 85px,
+        rgba(22, 15, 10, 0.64) 115px,
+        rgba(22, 15, 10, 0.78) 150px,
+        rgba(22, 15, 10, 0.82) 100%
+      );
+    }
+    .af-cover .af-cover__copy .af-cover__ask { text-decoration-color: var(--cv-champagne); }
+  }
 }
 /* Sehr kleine Handys (SE): Knopf bleibt einzeilig */
 @media (max-width: 359px) {

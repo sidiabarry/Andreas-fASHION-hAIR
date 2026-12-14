@@ -32,8 +32,9 @@ export type CoverTexts = {
  * Titelseite im Stil eines Modemagazins: randloses Studiobild vor heller Leinenwand, links der Schriftzug „ANDRÉIA’S / FASHION HAIR“
  * (H1, als Pfad gesetzt) als ruhige Signatur, darunter groß die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf.
  * Danach „Wonach suchen Sie?“ mit allen Bereichen: im Querformat als Leiste unter dem Bild noch im ersten Bildschirm,
- * am Handy und Tablet hochkant als Bildkarten zum Wischen. Am Handy steht das ganze Bild, der Schriftzug oben auf der
- * freien Wand, Titelzeile und Knopf darunter auf dem Papier; am Tablet hochkant läuft das Bild unten ins Papier aus.
+ * am Handy und Tablet hochkant als Bildkarten zum Wischen. Am Handy steht das ganze Bild wie ein Kampagnenmotiv: der
+ * Schriftzug oben auf der freien Wand, Titelzeile, Knopf und Frageweg unten im Bild im Abendlicht; am Tablet hochkant
+ * läuft das Bild unten ins Papier aus.
  * Kein Film, kein Client-JavaScript: das Bild ist sofort fertig (LCP), die Bewegung ist ein einmaliges ruhiges Ankommen.
  */
 export function HeroCover({ t }: { t: CoverTexts }) {
@@ -56,7 +57,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
       <p className="af-cover__note">{t.aiNote}</p>
 
       <div className="af-cover__copy">
-        {/* Am Handy: Kopf oben auf der Wand, Titelzeile und Knopf auf dem Papier unter dem Bild, Versprechen darunter.
+        {/* Am Handy: Kopf oben auf der Wand, Titelzeile, Knopf und Frageweg unten im Bild, Versprechen unter dem Bild.
             Am Desktop sind beide Gruppen display: contents und alles steht in einer Spalte (Reihenfolge per order). */}
         <div className="af-cover__top">
           <p className="af-cover__kicker">{t.kicker}</p>
