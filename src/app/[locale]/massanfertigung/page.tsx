@@ -32,8 +32,11 @@ export default async function CustomPage({ params, searchParams }: PageProps<"/[
   setRequestLocale(locale);
   const query = await searchParams;
   const t = await getTranslations({ locale });
-  // Bezugsstück von der Produktseite (?ref=Katalognummer); ohne gültige Nummer gilt der bisherige Freitext ?produkt=
-  const reference = inquiryReference(query.ref);
+  // Bezugsstück von der Produktseite (?ref=Katalognummer); ohne gültige Nummer gilt der bisherige Freitext ?produkt=.
+  // Nur Haarteile mit eigenem System (Topper, Perücke, Pony, Haarsystem), wie der Streifen auf der Produktseite;
+  // Pflege oder Extensions als Bezug einer Maßanfertigung ergeben keinen Sinn und werden ignoriert.
+  const found = inquiryReference(query.ref);
+  const reference = found?.system ? found : null;
   const product = reference ? "" : typeof query.produkt === "string" ? query.produkt.slice(0, 120) : "";
   const mode = siteMode();
   const available = mode.demo || mode.inquiry;
