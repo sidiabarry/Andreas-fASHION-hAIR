@@ -270,6 +270,30 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
           </fieldset>
         </div>
 
+        {/* Pflichthinweise und EU-Gewährleistung stehen vor der Übersicht: im Lesefluss vor dem Knopf, ohne die
+            Übersicht (Gesamtpreis, Versand, Stücke) vom Knopf zu trennen (§ 312j BGB). Am Desktop links unter dem Formular. */}
+        <div className="af-checkout__notes">
+          {legal.notes.length ? (
+            <section aria-label={legal.notesTitle}>
+              <h3 className="af-mono">{legal.notesTitle}</h3>
+              {legal.notesPreface ? <p className="af-note">{legal.notesPreface}</p> : null}
+              <ul className="af-note" lang={legal.notesLang} style={{ margin: 0, paddingLeft: 20 }}>
+                {legal.notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          {legal.warrantyImage ? (
+            // eslint-disable-next-line @next/next/no-img-element -- amtliche Grafik unverändert ausliefern
+            <img alt={legal.warranty} className="af-warranty" height={legal.warrantyImage.height} src={legal.warrantyImage.src} width={legal.warrantyImage.width} />
+          ) : legal.warranty ? (
+            <p className="af-msg" data-kind="info" lang={legal.notesLang}>
+              {legal.warranty}
+            </p>
+          ) : null}
+        </div>
+
         <div className="af-sum af-checkout__summary">
           <h2 className="af-h3">{t("checkoutx.summaryTitle")}</h2>
           <ul className="af-lines af-ksum__lines" aria-label={t("checkout.items")}>
@@ -313,28 +337,6 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
             {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
             {pending ? t("common.sending") : legal.buyButton}
           </button>
-        </div>
-
-        <div className="af-checkout__notes">
-          {legal.notes.length ? (
-            <section aria-label={legal.notesTitle}>
-              <h3 className="af-mono">{legal.notesTitle}</h3>
-              {legal.notesPreface ? <p className="af-note">{legal.notesPreface}</p> : null}
-              <ul className="af-note" lang={legal.notesLang} style={{ margin: 0, paddingLeft: 20 }}>
-                {legal.notes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-          {legal.warrantyImage ? (
-            // eslint-disable-next-line @next/next/no-img-element -- amtliche Grafik unverändert ausliefern
-            <img alt={legal.warranty} className="af-warranty" height={legal.warrantyImage.height} src={legal.warrantyImage.src} width={legal.warrantyImage.width} />
-          ) : legal.warranty ? (
-            <p className="af-msg" data-kind="info" lang={legal.notesLang}>
-              {legal.warranty}
-            </p>
-          ) : null}
         </div>
 
         <div className="af-checkout__undecided">

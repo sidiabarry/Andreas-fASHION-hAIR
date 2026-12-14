@@ -3,6 +3,16 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 14.12.2026, nachts (Runde 3: Kasse)
+
+- **Kasse als abgeschlossener Bereich:** Auf `/kasse` ein schlanker Kopf (`src/components/site/CheckoutBar.tsx`: Logo, „Zurück zum Warenkorb“, „Hilfe“ mit WhatsApp, Telefon und E-Mail aus `company.ts`; schließt mit Escape oder Klick daneben, Fokus zurück auf „Hilfe“) und eine schlanke Fußzeile nur mit © und Rechtstexten (`FooterGate.tsx`). Keine Navigation, die kurz vor dem Kauf wegführt.
+- **Übersicht:** Bildchen der Stücke mit Name und Farbe, Versand, Gesamtsumme, Lieferzeit und Zahlung direkt über dem Bestellknopf; am Desktop klebt sie rechts neben dem Formular (`src/components/cart/checkout.css`).
+- **Reihenfolge (§ 312j Abs. 2 BGB):** Zwischen Gesamtsumme und Knopf steht nichts anderes. „Wichtige Hinweise“ und der EU-Hinweis zur gesetzlichen Gewährleistung stehen im Lesefluss davor: Handy Formular → Hinweise → Übersicht mit Knopf → „Noch unsicher?“, Desktop links unter dem Formular.
+- **Kopfzeile site-weit:** Unter 1241 px wird der Schriftzug nur noch optisch ausgeblendet; Screenreader hören am Handy „Andréia's Fashion Hair – Startseite“ statt nur „– Startseite“. Der Kassenkopf zeigt den Schriftzug bis 521 px.
+- **Zitate** auf Startseite und „Über Andréia“ ohne Silbentrennung (Spanisch trennte „den-tro“), bei 320 px in vier Sprachen ohne Überlauf.
+- **Titelbild am Desktop:** neue Höhe vom Inhaber bestätigt („Höhe passt so“).
+- **Geprüft:** `npm run verify` (115 Tests), Build; axe ohne Verstoß auf `/kasse` in de, en, es, pt (Handy und Desktop) und auf 20 Seiten × 2 Größen; kein Überlauf; Tab-Reihenfolge gleich Lesereihenfolge, alle Ziele mindestens 44 px; leeres Absenden zeigt die Fehlerzusammenfassung. Interne Testbestellung nur lokal im Demo-Modus ohne Mail, Telegram und Datenbank: Bestätigungsseite, Warenkorb geleert, keine Anfrage nach außen.
+
 ## Stand 14.12.2026, nachts (Runde 3: Teilen, Sprachen)
 
 - **Vorschaubilder für geteilte Links:** Das alte dunkle `og.png` zeigte noch „ANDREA'S“ und nur Deutsch; es ist entfernt. Jede Sprache hat ein eigenes Bild im Look des Titelbilds (`public/assets/og/site-<sprache>.jpg`: Spitzmarke, Schriftzug, „Wie neu geboren.“, die vier Wege, KI-Hinweis), erzeugt mit `scripts/og-karten.mjs` aus der laufenden Seite (Texte und Schriften von dort). Das Gesicht steht knapp rechts der Mitte, damit es auch im quadratischen WhatsApp-Ausschnitt bleibt. `meta.ogAlt` beschreibt das neue Bild in vier Sprachen.

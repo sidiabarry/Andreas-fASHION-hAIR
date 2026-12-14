@@ -408,7 +408,8 @@ ul.af-seg .af-seg__code { text-transform: uppercase; }
 .af-menu__label { display: inline-block; transition: opacity 0.3s var(--af-ease), transform 0.45s var(--af-ease); }
 .af-menu__label[data-open] { opacity: 0; transform: translateY(-40%); }
 @media (max-width: 960px) { .af-body .af-nav__right > :is(.af-prefs, .af-nav__consult) { display: none; } }
-@media (max-width: 1240px) { .af-body .af-nav .af-logo__text { display: none; } }
+/* Schriftzug nur optisch aus (Name bleibt im Linknamen); der schlanke Kassenkopf hat Platz und zeigt ihn bis 521 px */
+@media (max-width: 1240px) { .af-body .af-nav:not(.af-nav--lean) .af-logo__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; } }
 /* Warenkorb: unter 1367 px als Tasche, die Zahl klein daneben, damit Marke und Menü Platz behalten */
 .af-bag__icon { display: none; flex: none; }
 @media (max-width: 1366px) {

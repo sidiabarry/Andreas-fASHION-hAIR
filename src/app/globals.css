@@ -188,7 +188,8 @@ body.af-body {
   .af-menu { display: inline-flex; align-items: center; justify-content: center; }
 }
 @media (max-width: 520px) {
-  .af-nav .af-logo__text { display: none; }
+  /* nur optisch aus: der Markenname bleibt im Namen des Startseiten-Links */
+  .af-nav .af-logo__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .af-nav .af-logo { --logo-size: 38px; }
   .af-bag { padding-inline: 12px; }
 }

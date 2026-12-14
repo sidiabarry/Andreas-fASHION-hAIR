@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 
 import { Logo } from "@/components/Logo";
 import { company } from "@/config/company";
@@ -15,6 +16,26 @@ import "../cart/checkout.css";
  */
 export function CheckoutBar({ whatsapp }: { whatsapp: string | null }) {
   const t = useTranslations();
+  const help = useRef<HTMLDetailsElement>(null);
+  // Hilfe schließt wie ein Menü: Klick daneben oder Escape (Fokus zurück auf „Hilfe“)
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const d = help.current;
+      if (d?.open && !d.contains(event.target as Node)) d.open = false;
+    };
+    const onKey = (event: KeyboardEvent) => {
+      const d = help.current;
+      if (event.key !== "Escape" || !d?.open) return;
+      d.open = false;
+      d.querySelector("summary")?.focus();
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
   return (
     <header className="af-nav af-nav--lean" data-scrolled="">
       <div className="af-wrap af-nav__in">
@@ -26,7 +47,7 @@ export function CheckoutBar({ whatsapp }: { whatsapp: string | null }) {
           <Link className="af-kbar__back" href="/warenkorb">
             {t("checkoutx.backToCart")}
           </Link>
-          <details className="af-kbar__help">
+          <details className="af-kbar__help" ref={help}>
             <summary>{t("checkoutx.help")}</summary>
             <ul>
               {whatsapp ? (
