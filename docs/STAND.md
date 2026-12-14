@@ -3,7 +3,7 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
-## Stand 14.12.2026 (Atelier Royal, nicht live)
+## Stand 14.12.2026 (Atelier Royal, live)
 
 Gestaltungssystem: `docs/DESIGN-ROYAL.md`. Ganze Seite in vier Bereichen umgestellt (Fundament/Rahmen, Shop, Startseite + Über Andréia, Inhaltsseiten), vorhandene Elemente recycelt; Notizen der Agenten lagen in den Worktrees unter `.coordination/findings/{fundament,shop,home,inhalte}-royal.md`.
 
@@ -12,7 +12,9 @@ Gestaltungssystem: `docs/DESIGN-ROYAL.md`. Ganze Seite in vier Bereichen umgeste
 - **Startseite:** Leiste unter der Desktop-Titelseite entfernt (Wunsch des Inhabers); Handy rund 20 % kürzer, Desktop rund 17 %.
 - **Produktseite:** Galerie randlos am Handy, Kaufleiste erst nach dem eigenen Kaufknopf, Merkliste/Teilen als ruhige Nebenwege. Unbelegtes Rechenbeispiel „2 Jahre Tragedauer“ entfernt (`pdp.daily`).
 - **DEMO-Schild:** senkrecht im linken Rand, überdeckt nichts; alle `:has(.af-demo)`-Umwege entfernt.
-- **Offen:** Freigabe des Inhabers für den Deploy; Frage an Andréia, wie lange ein Topper im Alltag hält (erst dann wieder eine Rechnung pro Tag); ungenutzte Message-Schlüssel (ribbon, compass, steps, color.fan, QuickAdd, `ext.labels.film`) können aufgeräumt werden.
+- **Extensions-Kapitel, Textband:** „So funktioniert es“ als Leittext in der Display-Schrift mit goldener Initiale, daneben der Steckbrief als Tabelle (Beschriftung links, Wert rechts), darunter die Atelierkarte im Passepartout der Tafel: Vorteile mit Goldsiegel, „Gut zu wissen“ daneben (Handy: zugeklappt, Siegel links).
+- **Live:** Produktion auf andreasfashionhair.com seit 14.12.2026 (zuerst `dpl_GYazhA46…`, Bildbeschreibungen der Startseite in `dpl_4Ec5oeA4…`); SEO-Prüfung live 356 Adressen, 0 Fehler; IndexNow gemeldet.
+- **Offen:** Frage an Andréia, wie lange ein Topper im Alltag hält (erst dann wieder eine Rechnung pro Tag); ungenutzte Message-Schlüssel (ribbon, compass, steps, color.fan, QuickAdd, `ext.labels.film`, `home.ext.view`) können aufgeräumt werden.
 
 ## Stand 2.12.2026 (Strang H: SEO und AEO)
 

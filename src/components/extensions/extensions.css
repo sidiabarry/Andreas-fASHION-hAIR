@@ -226,27 +226,47 @@
 .xt-plate { align-content: center; }
 .xt-plate .xd { max-height: 100%; }
 
-/* c) Textband: drei Spalten, jede unter einem Rahmen */
-.xt-ch__body { grid-column: 1 / -1; margin-top: 40px; }
-.xt-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
+/* c) Textband (Atelier Royal): links die Arbeitsweise als Leittext in der Display-Schrift mit goldener Initiale,
+      rechts der Steckbrief als Tabelle (Beschriftung links, Wert rechts, Haarlinien, oben Gold wie die Kapitellinie);
+      darunter die Atelierkarte im Passepartout der Tafel: Vorteile mit Siegel (Goldring mit Häkchen), daneben „Gut zu wissen“. */
+.xt-ch__body { grid-column: 1 / -1; margin-top: clamp(48px, 5vw, 72px); }
+.xt-band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
 .xt-band h3, .xt-packs h3 { margin: 0 0 12px; }
-.xt-facts { margin: 0; }
-.xt-facts > div { padding: 12px 0 13px; border-top: 1px solid var(--xt-rule); }
-.xt-facts > div:first-child { padding-top: 0; border-top: 0; }
-.xt-facts dd { margin: 4px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--af-ink); }
-.xt-more__lists { display: grid; gap: 24px; }
-.xt-ticks, .xt-notes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 0.93rem; line-height: 1.5; }
-.xt-ticks li, .xt-notes li { position: relative; padding-left: 24px; text-wrap: pretty; }
-.xt-ticks li::before { content: ""; position: absolute; left: 3px; top: 0.36em; width: 10px; height: 5px; border-bottom: 1px solid var(--af-ink); border-left: 1px solid var(--af-ink); transform: rotate(-45deg); }
-.xt-notes li { color: var(--af-muted); }
-.xt-notes li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 12px; height: 1px; background: var(--af-muted); }
+/* Überzeile mit kurzer Goldlinie davor (wie Ziffer und Linie im Kapitelkopf) */
+.xt-band__label { display: flex; align-items: center; gap: 12px; }
+.xt-band__label::before { content: ""; flex: none; width: 24px; height: 1px; background: var(--af-gold); }
+.xt-band__how { grid-column: 1 / 7; }
+.xt-band__how .xt-band__label { margin-bottom: 20px; }
+.xt-band__lead { max-width: 42ch; margin: 0; font-family: var(--af-display); font-size: clamp(1.375rem, 1.85vw, 1.75rem); font-weight: 400; line-height: 1.38; letter-spacing: -0.006em; color: var(--af-ink); text-wrap: pretty; hyphens: manual; }
+.xt-band__lead::first-letter { font-style: italic; font-weight: 500; color: var(--af-gold); }
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .xt-band__lead::first-letter { -webkit-initial-letter: 2; initial-letter: 2; margin-right: 0.12em; }
+}
+.xt-facts { grid-column: 8 / 13; margin: 0; border-top: 1px solid color-mix(in srgb, var(--af-gold) 62%, transparent); border-bottom: 1px solid var(--xt-rule); }
+.xt-facts > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: baseline; gap: 16px; padding: 15px 0 16px; }
+.xt-facts > div + div { border-top: 1px solid var(--xt-rule); }
+.xt-facts dt { hyphens: manual; }
+.xt-facts dd { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--af-ink); text-wrap: pretty; }
+.xt-more { grid-column: 1 / -1; margin-top: clamp(40px, 4.5vw, 64px); }
+/* Atelierkarte: Elfenbein-Karton mit Goldrand und innerer Haarlinie (gleiches Passepartout wie .xe-plate) */
+.xt-more__lists { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 32px 48px; padding: clamp(28px, 3vw, 40px) clamp(28px, 3.2vw, 44px); border: 1px solid color-mix(in srgb, var(--af-gold) 55%, transparent); background: var(--xt-paper); box-shadow: inset 0 0 0 6px var(--xt-paper), inset 0 0 0 7px color-mix(in srgb, var(--af-ink) 12%, transparent); }
+.xt-more__lists h3 { margin-bottom: 20px; }
+.xt-gains__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.xt-gains__list li { display: grid; align-content: start; gap: 14px; font-size: 1rem; line-height: 1.5; color: var(--af-ink); text-wrap: pretty; }
+/* Siegel: Goldring mit innerer Haarlinie, darin ein feines Häkchen (rein dekorativ) */
+.xt-seal { position: relative; display: block; width: 36px; height: 36px; border: 1px solid color-mix(in srgb, var(--af-gold) 70%, transparent); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--xt-paper), inset 0 0 0 4px color-mix(in srgb, var(--af-gold) 26%, transparent); }
+.xt-seal::after { content: ""; position: absolute; left: 12px; top: 12px; width: 11px; height: 6px; border-bottom: 1.25px solid var(--af-gold); border-left: 1.25px solid var(--af-gold); transform: rotate(-45deg); }
+.xt-notes { padding-left: 40px; border-left: 1px solid var(--xt-rule); }
+.xt-notes__list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.xt-notes__list li { position: relative; padding-left: 26px; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
+.xt-notes__list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 14px; height: 1px; background: var(--af-gold); }
 .xt-more summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-block: 1px solid var(--xt-rule); font-family: var(--af-display); font-size: 1.25rem; font-weight: 500; list-style: none; cursor: pointer; }
 .xt-more summary::-webkit-details-marker { display: none; }
 .xt-more summary i { position: relative; flex: none; width: 44px; height: 44px; }
 .xt-more summary i::before, .xt-more summary i::after { content: ""; position: absolute; top: 21.5px; left: 15px; width: 14px; height: 1px; background: var(--af-ink); transition: transform var(--af-dur) var(--af-ease); }
 .xt-more summary i::after { transform: rotate(90deg); }
 .xt-more[open] summary i::after { transform: rotate(0deg); }
-.xt-more[open] .xt-more__lists { padding-top: 20px; }
+.xt-more[open] .xt-more__lists { margin-top: 16px; }
 
 /* d) Packungen als ruhige Zeilen, vier je Reihe, Haarlinie zwischen den Reihen */
 .xt-packs { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--xt-rule); }
@@ -275,8 +295,14 @@
 .xt-ch__plate { margin: 0; }
 .xt-ch[data-request] .xt-ch__plate { position: sticky; top: calc(var(--af-nav-h) + 24px); grid-column: 1 / 6; align-self: start; max-width: 520px; }
 .xt-ch[data-request] .xt-ch__body { grid-column: 7 / 13; margin-top: 0; }
-.xt-ch[data-request] .xt-band { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-.xt-ch[data-request] .xt-more__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.xt-ch[data-request] .xt-band { grid-template-columns: minmax(0, 1fr); }
+.xt-ch[data-request] :is(.xt-band__how, .xt-facts, .xt-more) { grid-column: 1 / -1; }
+.xt-ch[data-request] .xt-facts { margin-top: 36px; }
+/* Atelierkarte gestapelt (schmale Spalte, Tablet, Handy): Siegel links neben dem Vorteil, Hinweise darunter */
+.xt-ch[data-request] .xt-more__lists { grid-template-columns: minmax(0, 1fr); }
+.xt-ch[data-request] .xt-gains__list { grid-auto-flow: row; gap: 16px; }
+.xt-ch[data-request] .xt-gains__list li { grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 16px; }
+.xt-ch[data-request] .xt-notes { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--xt-rule); }
 
 /* Ab 761 px: Vorteile und Hinweise offen, ohne Schalter (Browser ohne ::details-content behalten den Schalter) */
 @media (min-width: 761px) {
@@ -359,16 +385,17 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xt-ch__titles { grid-column: 1 / 7; }
   .xt-ch__aside { grid-column: 7 / 9; }
   .xt-trip { gap: 20px; }
-  .xt-band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
-  .xt-band__how { grid-area: 1 / 1; }
-  .xt-more { grid-area: 2 / 1; }
-  .xt-facts { grid-area: 1 / 2 / 3 / 3; }
+  .xt-band { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 20px; }
+  .xt-band__how { grid-column: 1 / 5; }
+  .xt-facts { grid-column: 5 / 9; }
+  .xt-more__lists { grid-template-columns: minmax(0, 1fr); }
+  .xt-notes { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--xt-rule); }
+  .xt-notes__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .xt-packs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .xt-packs__list li:nth-child(n + 3) { border-top: 1px solid var(--xt-rule); }
   .xt-ch[data-request] .xt-ch__plate { grid-column: 1 / 4; }
   .xt-ch[data-request] .xt-ch__body { grid-column: 4 / 9; }
-  .xt-ch[data-request] .xt-band { grid-template-columns: minmax(0, 1fr); }
-  .xt-ch[data-request] :is(.xt-band__how, .xt-more, .xt-facts) { grid-area: auto; }
+  .xt-ch[data-request] .xt-notes__list { grid-template-columns: minmax(0, 1fr); }
   .xe-color__copy, .xe-color__row { grid-column: 1 / -1; }
   .xe-color__copy { max-width: 62ch; }
 }
@@ -414,15 +441,23 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xt-trip::-webkit-scrollbar { display: none; }
   .xt-frame { scroll-snap-align: start; }
   .xt-ch__body { margin-top: 24px; }
-  .xt-band { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .xt-band__how, .xt-more, .xt-facts { grid-area: auto; }
-  .xt-facts { order: 1; }
-  .xt-band__how { order: 2; }
-  .xt-more { order: 3; }
-  /* Angaben am Handy paarweise (Beschriftung klein, Wert groß), „Ideal für“ über die ganze Breite */
-  .xt-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
-  .xt-facts > div:nth-child(2) { padding-top: 0; border-top: 0; }
-  .xt-facts > div:last-child { grid-column: 1 / -1; }
+  /* Textband am Handy: Leittext, Steckbrief (Beschriftung links, Wert rechts), zugeklappte Atelierkarte */
+  .xt-band { grid-template-columns: minmax(0, 1fr); }
+  .xt-band__how, .xt-facts, .xt-more { grid-column: 1 / -1; }
+  .xt-band__how .xt-band__label { margin-bottom: 14px; }
+  .xt-facts { margin-top: 28px; }
+  .xt-facts > div { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 12px; padding: 13px 0 14px; }
+  /* Die untere Linie des Steckbriefs trennt zugleich den Schalter: keine Doppellinie */
+  .xt-more { margin-top: 0; }
+  .xt-more summary { border-top: 0; }
+  .xt-more__lists { padding: 24px 22px 26px; }
+  .xt-more__lists h3 { margin-bottom: 16px; }
+  .xt-gains__list { grid-auto-flow: row; gap: 14px; }
+  .xt-gains__list li { grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 14px; font-size: 0.9688rem; }
+  .xt-seal { width: 32px; height: 32px; }
+  .xt-seal::after { left: 10px; top: 10px; width: 10px; height: 5px; }
+  .xt-notes { padding-top: 22px; }
+  .xt-notes__list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .xt-packs { margin-top: 24px; padding-top: 16px; }
   .xt-packs__list { grid-template-columns: minmax(0, 1fr); }
   .xt-packs__list li + li { border-top: 1px solid var(--xt-rule); }
@@ -431,8 +466,8 @@ html[data-motion="paused"] :is(.xf__q, .xf__result) { animation: none; }
   .xt-ch[data-request] .xt-ch__plate, .xt-ch[data-request] .xt-ch__body { grid-column: 1; }
   .xt-ch[data-request] .xt-ch__plate { position: static; max-width: none; }
   .xt-ch[data-request] .xt-ch__body { margin-top: 32px; }
-  .xt-ch[data-request] .xt-band { gap: 24px; }
-  .xt-ch[data-request] .xt-more__lists { grid-template-columns: minmax(0, 1fr); }
+  .xt-ch[data-request] .xt-facts { margin-top: 28px; }
+  .xt-ch[data-request] .xt-gains__list li { grid-template-columns: 32px minmax(0, 1fr); gap: 14px; }
   .xt-ch__end { display: grid; gap: 8px; margin-top: 16px; }
   .xt-ch__nav { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0; margin: 0; }
 

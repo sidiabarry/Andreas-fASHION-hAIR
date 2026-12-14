@@ -408,10 +408,11 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 )}
 
                 <div className="xt-ch__body">
+                  {/* Textband: Arbeitsweise als Leittext, daneben der Steckbrief; darunter die Atelierkarte mit Vorteilen und Hinweisen */}
                   <div className="xt-band">
                     <div className="xt-band__how">
-                      <h3 className="xt-micro">{t("ext.labels.how")}</h3>
-                      <p className="xt-text xt-text--ink">{m(s.id, "how")}</p>
+                      <h3 className="xt-micro xt-band__label">{t("ext.labels.how")}</h3>
+                      <p className="xt-band__lead">{m(s.id, "how")}</p>
                     </div>
                     <dl className="xt-facts">
                       {(["who", "fix", "wear", "heatGlue", "best"] as const).map((key) => (
@@ -428,17 +429,20 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                         <i aria-hidden="true" />
                       </summary>
                       <div className="xt-more__lists">
-                        <div>
-                          <h3 className="xt-micro">{t("ext.labels.pros")}</h3>
-                          <ul className="xt-ticks">
+                        <div className="xt-gains">
+                          <h3 className="xt-micro xt-band__label">{t("ext.labels.pros")}</h3>
+                          <ul className="xt-gains__list">
                             {list(s.id, "pros").map((item) => (
-                              <li key={item}>{item}</li>
+                              <li key={item}>
+                                <span aria-hidden="true" className="xt-seal" />
+                                <span>{item}</span>
+                              </li>
                             ))}
                           </ul>
                         </div>
-                        <div>
-                          <h3 className="xt-micro">{t("ext.labels.consider")}</h3>
-                          <ul className="xt-notes">
+                        <div className="xt-notes">
+                          <h3 className="xt-micro xt-band__label">{t("ext.labels.consider")}</h3>
+                          <ul className="xt-notes__list">
                             {list(s.id, "consider").map((item) => (
                               <li key={item}>{item}</li>
                             ))}
