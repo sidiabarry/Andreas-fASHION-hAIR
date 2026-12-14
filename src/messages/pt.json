@@ -38,11 +38,15 @@
     "about": "Sobre a Andréia",
     "contact": "Contato",
     "wigs": "Perucas e toppers",
+    "topper": "Toppers",
+    "peruecken": "Perucas",
     "custom": "Sob medida",
     "care": "Cuidados e acessórios",
     "desc": {
       "extensions": "Sete técnicas em cabelo humano",
       "wigs": "Feito à mão, cada peça existe uma só vez",
+      "topper": "Mais volume no topo da cabeça",
+      "peruecken": "Um visual totalmente novo",
       "custom": "Feito de acordo com os seus desejos",
       "about": "A história por trás do ateliê"
     },
@@ -468,7 +472,8 @@
     "inclVat": "IVA legal incluído",
     "unknownVat": "Preço final",
     "plusShipping": "mais <link>custos de envio</link>",
-    "plusShippingStart": "Mais <link>custos de envio</link>"
+    "plusShippingStart": "Mais <link>custos de envio</link>",
+    "shipLine": "{free, select, yes {Envio para a Alemanha: {de}} other {Envio para a Alemanha: {de}, grátis a partir de {from} em compras}}{hasEu, select, yes {, para a UE: {eu}} other {}}. <link>Envio e pagamento</link>"
   },
   "collection": {
     "title": "A coleção",
@@ -910,7 +915,7 @@
     "delivery": "Prazo de entrega dentro da Alemanha: itens em estoque, de {from} a {to} dias úteis via {carrier}; peças sob medida, de {mFrom} a {mTo} dias úteis.",
     "contact": "Contato pessoal: Andréia, telefone <tel>{phone}</tel>",
     "atelier": "Ateliê em {city}, atendimento com hora marcada",
-    "payLater": "Pagamento: na hora, pelo QR code, ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "payLater": "Pagamento: na hora, pelo QR code, ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se preferir, também por PayPal. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
     "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio mediante solicitação, antes de você fazer o pedido. Nesses casos, pode haver taxas alfandegárias e impostos de importação."
   },
   "objections": {
@@ -928,7 +933,7 @@
     "returnQ": "E se não servir?",
     "returnA": "14 dias de direito de arrependimento a partir do recebimento da mercadoria. Todos os detalhes estão nas informações sobre o direito de arrependimento.",
     "payQ": "Quando eu pago?",
-    "payA": "Logo após o pedido, por QR Code no app do seu banco, ou após a nossa confirmação de aceitação por e-mail, no máximo 7 dias depois dela. O contrato de compra é celebrado com a confirmação de aceitação. Nada é debitado automaticamente. Se, contra o esperado, uma peça não estiver disponível, você recebe o seu dinheiro de volta imediatamente.",
+    "payA": "Logo após o pedido, por QR Code no app do seu banco, ou após a nossa confirmação de aceitação por e-mail, no máximo 7 dias depois dela. Se preferir, também por PayPal. O contrato de compra é celebrado com a confirmação de aceitação. Nada é debitado automaticamente. Se, contra o esperado, uma peça não estiver disponível, você recebe o seu dinheiro de volta imediatamente.",
     "packQ": "De quantos pacotes eu preciso?",
     "packA": "Depende do seu próprio cabelo e do que você deseja. Você recebe uma recomendação personalizada antes de fazer o pedido; o mais simples é pelo WhatsApp, com uma foto."
   },
@@ -964,6 +969,8 @@
     "progressDetails": "Dados",
     "progressOrder": "Pedido",
     "progressDone": "Confirmação",
+    "stepOf": "Etapa {n} de {total} · {name}",
+    "brief": "Total do pedido com envio",
     "undecidedTitle": "Ainda em dúvida?",
     "undecided": "Envie sua seleção como solicitação ou escreva pelo WhatsApp. Você só paga após a confirmação pessoal.",
     "undecidedCta": "Enviar como solicitação",
@@ -1125,6 +1132,7 @@
     "videoHint": "Você recebe o vídeo pelo WhatsApp no seu número de telefone, com cerca de 10 segundos."
   },
   "pdp": {
+    "videoNote": "Um vídeo curto da sua peça à luz do dia antes do envio, gratuito. Você escolhe ao finalizar a compra.",
     "helpersTitle": "Combina comigo? Faça uma medição rápida",
     "heightTitle": "Até onde o cabelo chega em mim?",
     "heightLabel": "Sua altura",

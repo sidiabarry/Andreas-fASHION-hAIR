@@ -184,17 +184,26 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
 
   return (
     <form className="af-checkout" noValidate onSubmit={submit}>
+      {/* Handy: eine kompakte Zeile; die Liste bleibt für Screenreader (aria-current) und ab Tablet sichtbar */}
       <ol aria-label={t("checkout.progress")} className="af-steps-nav">
         <li aria-current={!detailsComplete ? "step" : undefined}>1 · {t("checkoutx.progressDetails")}</li>
         <li aria-current={detailsComplete ? "step" : undefined}>2 · {t("checkoutx.progressOrder")}</li>
         <li>3 · {t("checkoutx.progressDone")}</li>
       </ol>
+      <p aria-hidden="true" className="af-steps-compact">
+        {t("checkoutx.stepOf", { n: detailsComplete ? 2 : 1, name: detailsComplete ? t("checkoutx.progressOrder") : t("checkoutx.progressDetails"), total: 3 })}
+      </p>
       {message ? (
         <div className="af-msg" data-kind="error" ref={summary} role="alert" tabIndex={-1}>
           {message}
         </div>
       ) : null}
       <Honeypot />
+      {/* Bestellsumme vor der langen Adresseingabe (die Übersicht folgt erst unter dem Formular) */}
+      <p className="af-checkout__brief">
+        <span>{t("checkoutx.brief")}</span>
+        <b>{formatPrice(total, locale)}</b>
+      </p>
       <div className="af-checkout__grid">
         <div className="af-form">
           <fieldset className="af-fieldset">

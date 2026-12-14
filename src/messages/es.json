@@ -38,11 +38,15 @@
     "about": "Sobre Andréia",
     "contact": "Contacto",
     "wigs": "Pelucas y toppers",
+    "topper": "Toppers",
+    "peruecken": "Pelucas",
     "custom": "A medida",
     "care": "Cuidado y accesorios",
     "desc": {
       "extensions": "Siete técnicas en cabello natural",
       "wigs": "Hechos a mano, cada pieza única",
+      "topper": "Más volumen en la parte superior",
+      "peruecken": "Un nacimiento totalmente nuevo",
       "custom": "Hecho según sus deseos",
       "about": "La historia detrás del taller"
     },
@@ -468,7 +472,8 @@
     "inclVat": "IVA legal incluido",
     "unknownVat": "Precio final",
     "plusShipping": "más <link>gastos de envío</link>",
-    "plusShippingStart": "Más <link>gastos de envío</link>"
+    "plusShippingStart": "Más <link>gastos de envío</link>",
+    "shipLine": "{free, select, yes {Envío a Alemania {de}} other {Envío a Alemania {de}, gratis a partir de {from} de compra}}{hasEu, select, yes {, a la UE {eu}} other {}}. <link>Envío y pago</link>"
   },
   "collection": {
     "title": "La colección",
@@ -910,7 +915,7 @@
     "delivery": "Plazo de entrega dentro de Alemania: piezas en stock, de {from} a {to} días laborables con {carrier}; piezas a medida, de {mFrom} a {mTo} días laborables.",
     "contact": "Su persona de contacto: Andréia, teléfono <tel>{phone}</tel>",
     "atelier": "Taller en {city}, asesoramiento con cita previa",
-    "payLater": "Pago: enseguida con el código QR o tras nuestra confirmación del pedido, como máximo 7 días después. Si una pieza no está disponible, recibe su dinero de vuelta de inmediato.",
+    "payLater": "Pago: enseguida con el código QR o tras nuestra confirmación del pedido, como máximo 7 días después. Si lo desea, también con PayPal. Si una pieza no está disponible, recibe su dinero de vuelta de inmediato.",
     "world": "Envíos a todo el mundo: para países fuera de la UE le indicamos los gastos de envío previa consulta, antes de que haga el pedido. Allí pueden aplicarse aranceles e impuestos de importación."
   },
   "objections": {
@@ -928,7 +933,7 @@
     "returnQ": "¿Y si no me queda bien?",
     "returnA": "Tiene 14 días de desistimiento desde la recepción. Lo demás figura en la información sobre desistimiento.",
     "payQ": "¿Cuándo pago?",
-    "payA": "O bien justo después del pedido con el código QR en su app bancaria, o bien tras nuestra confirmación del pedido por correo electrónico, como máximo 7 días después. El contrato de compraventa se celebra con la confirmación del pedido. No se cobra nada automáticamente. Si una pieza no estuviera disponible, recibe su dinero de vuelta de inmediato.",
+    "payA": "O bien justo después del pedido con el código QR en su app bancaria, o bien tras nuestra confirmación del pedido por correo electrónico, como máximo 7 días después. Si lo desea, también con PayPal. El contrato de compraventa se celebra con la confirmación del pedido. No se cobra nada automáticamente. Si una pieza no estuviera disponible, recibe su dinero de vuelta de inmediato.",
     "packQ": "¿Cuántos paquetes necesito?",
     "packA": "Depende de su propio cabello y de lo que desee. Recibe una recomendación personal antes de pedir, lo más fácil por WhatsApp con una foto."
   },
@@ -964,6 +969,8 @@
     "progressDetails": "Datos",
     "progressOrder": "Pedir",
     "progressDone": "Confirmación",
+    "stepOf": "Paso {n} de {total} · {name}",
+    "brief": "Total del pedido con envío",
     "undecidedTitle": "¿Todavía no está segura?",
     "undecided": "Envíe su selección como consulta o escriba por WhatsApp. Solo paga tras la confirmación personal.",
     "undecidedCta": "Enviar como consulta",
@@ -1125,6 +1132,7 @@
     "videoHint": "Lo recibe por WhatsApp en su número de teléfono, unos 10 segundos."
   },
   "pdp": {
+    "videoNote": "Un breve vídeo de su pieza a la luz del día antes del envío, gratis. Lo elige en la caja.",
     "helpersTitle": "¿Es para mí? Comprobación rápida",
     "heightTitle": "¿Cómo me caerá el cabello?",
     "heightLabel": "Su estatura",

@@ -38,11 +38,15 @@
     "about": "Über Andréia",
     "contact": "Kontakt",
     "wigs": "Perücken & Topper",
+    "topper": "Topper",
+    "peruecken": "Perücken",
     "custom": "Maßanfertigung",
     "care": "Pflege & Zubehör",
     "desc": {
       "extensions": "Sieben Techniken aus Echthaar",
       "wigs": "Handgefertigt, jedes Stück nur einmal",
+      "topper": "Mehr Fülle am Oberkopf",
+      "peruecken": "Ein ganz neuer Ansatz",
       "custom": "Nach Ihren Wünschen gefertigt",
       "about": "Die Geschichte hinter dem Atelier"
     },
@@ -468,7 +472,8 @@
     "inclVat": "inkl. gesetzlicher MwSt.",
     "unknownVat": "Endpreis",
     "plusShipping": "zzgl. <link>Versandkosten</link>",
-    "plusShippingStart": "zzgl. <link>Versandkosten</link>"
+    "plusShippingStart": "zzgl. <link>Versandkosten</link>",
+    "shipLine": "{free, select, yes {Versand nach Deutschland {de}} other {Versand nach Deutschland {de}, ab {from} Warenwert kostenlos}}{hasEu, select, yes {, in die EU {eu}} other {}}. <link>Versand und Zahlung</link>"
   },
   "collection": {
     "title": "Die Kollektion",
@@ -910,7 +915,7 @@
     "delivery": "Lieferzeit innerhalb Deutschlands: ab Lager {from} bis {to} Werktage mit {carrier}, Maßanfertigungen {mFrom} bis {mTo} Werktage.",
     "contact": "Persönliche Ansprechpartnerin: Andréia, Telefon <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, Beratung nach Terminabsprache",
-    "payLater": "Bezahlen: gleich per QR-Code oder nach unserer Auftragsbestätigung, spätestens 7 Tage danach. Ist ein Stück nicht verfügbar, gibt es Ihr Geld umgehend zurück.",
+    "payLater": "Bezahlen: gleich per QR-Code oder nach unserer Auftragsbestätigung, spätestens 7 Tage danach. Auf Wunsch auch per PayPal. Ist ein Stück nicht verfügbar, gibt es Ihr Geld umgehend zurück.",
     "world": "Versand weltweit: Für Länder außerhalb der EU nennen wir Ihnen die Versandkosten auf Anfrage, bevor Sie bestellen. Dort können Zoll und Einfuhrabgaben anfallen."
   },
   "objections": {
@@ -928,7 +933,7 @@
     "returnQ": "Was, wenn es nicht passt?",
     "returnA": "14 Tage Widerrufsrecht ab Erhalt der Ware. Alles Weitere steht in der Widerrufsbelehrung.",
     "payQ": "Wann bezahle ich?",
-    "payA": "Entweder gleich nach der Bestellung per QR-Code in Ihrer Banking-App oder nach unserer Auftragsbestätigung per E-Mail, spätestens 7 Tage danach. Mit der Auftragsbestätigung kommt der Kaufvertrag zustande. Abgebucht wird nichts automatisch. Ist ein Stück wider Erwarten nicht verfügbar, bekommen Sie Ihr Geld umgehend zurück.",
+    "payA": "Entweder gleich nach der Bestellung per QR-Code in Ihrer Banking-App oder nach unserer Auftragsbestätigung per E-Mail, spätestens 7 Tage danach. Auf Wunsch auch per PayPal. Mit der Auftragsbestätigung kommt der Kaufvertrag zustande. Abgebucht wird nichts automatisch. Ist ein Stück wider Erwarten nicht verfügbar, bekommen Sie Ihr Geld umgehend zurück.",
     "packQ": "Wie viele Packungen brauche ich?",
     "packA": "Das hängt von Ihrem eigenen Haar und Ihrem Wunsch ab. Sie erhalten eine persönliche Empfehlung, bevor Sie bestellen, am einfachsten per WhatsApp mit einem Foto."
   },
@@ -964,6 +969,8 @@
     "progressDetails": "Angaben",
     "progressOrder": "Bestellen",
     "progressDone": "Bestätigung",
+    "stepOf": "Schritt {n} von {total} · {name}",
+    "brief": "Bestellsumme inkl. Versand",
     "undecidedTitle": "Noch unsicher?",
     "undecided": "Senden Sie Ihre Auswahl als Anfrage oder schreiben Sie per WhatsApp. Sie bezahlen erst nach der persönlichen Bestätigung.",
     "undecidedCta": "Als Anfrage senden",
@@ -1125,6 +1132,7 @@
     "videoHint": "Sie erhalten es per WhatsApp an Ihre Telefonnummer, ca. 10 Sekunden."
   },
   "pdp": {
+    "videoNote": "Vor dem Versand ein kurzes Tageslichtvideo Ihres Stücks, kostenlos. Sie wählen es in der Kasse.",
     "helpersTitle": "Passt das zu mir? Kurz nachmessen",
     "heightTitle": "Wie fällt das Haar bei mir?",
     "heightLabel": "Ihre Körpergröße",

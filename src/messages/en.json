@@ -38,11 +38,15 @@
     "about": "About Andréia",
     "contact": "Contact",
     "wigs": "Wigs & toppers",
+    "topper": "Toppers",
+    "peruecken": "Wigs",
     "custom": "Made to measure",
     "care": "Care & accessories",
     "desc": {
       "extensions": "Seven techniques in human hair",
       "wigs": "Handmade, every piece only once",
+      "topper": "More volume on top",
+      "peruecken": "A completely new hairline",
       "custom": "Made to your wishes",
       "about": "The story behind the atelier"
     },
@@ -468,7 +472,8 @@
     "inclVat": "incl. statutory VAT",
     "unknownVat": "Final price",
     "plusShipping": "plus <link>shipping</link>",
-    "plusShippingStart": "Plus <link>shipping</link>"
+    "plusShippingStart": "Plus <link>shipping</link>",
+    "shipLine": "{free, select, yes {Shipping to Germany {de}} other {Shipping to Germany {de}, free from {from} order value}}{hasEu, select, yes {, to the EU {eu}} other {}}. <link>Shipping and payment</link>"
   },
   "collection": {
     "title": "The collection",
@@ -910,7 +915,7 @@
     "delivery": "Delivery time within Germany: in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
     "contact": "Your personal contact: Andréia, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",
-    "payLater": "Payment: straight away by QR code or after our order confirmation, no later than 7 days after it. If a piece isn't available, you get your money back immediately.",
+    "payLater": "Payment: straight away by QR code or after our order confirmation, no later than 7 days after it. PayPal is also possible on request. If a piece isn't available, you get your money back immediately.",
     "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs on request, before you order. Customs duties and import taxes may apply there."
   },
   "objections": {
@@ -928,7 +933,7 @@
     "returnQ": "What if it does not fit?",
     "returnA": "You have a 14-day right of withdrawal from receipt of the goods. Everything else is in the withdrawal information.",
     "payQ": "When do I pay?",
-    "payA": "Either straight after ordering by QR code in your banking app, or after our order confirmation by email, no later than 7 days after it. The contract of sale is concluded with the order confirmation. Nothing is debited automatically. If a piece is unexpectedly unavailable, you get your money back immediately.",
+    "payA": "Either straight after ordering by QR code in your banking app, or after our order confirmation by email, no later than 7 days after it. PayPal is also possible on request. The contract of sale is concluded with the order confirmation. Nothing is debited automatically. If a piece is unexpectedly unavailable, you get your money back immediately.",
     "packQ": "How many packs do I need?",
     "packA": "That depends on your own hair and what you'd like. You receive a personal recommendation before you order, most easily via WhatsApp with a photo."
   },
@@ -964,6 +969,8 @@
     "progressDetails": "Details",
     "progressOrder": "Order",
     "progressDone": "Confirmation",
+    "stepOf": "Step {n} of {total} · {name}",
+    "brief": "Order total incl. shipping",
     "undecidedTitle": "Still unsure?",
     "undecided": "Send your selection as an enquiry or write via WhatsApp. You only pay after the personal confirmation.",
     "undecidedCta": "Send as enquiry",
@@ -1125,6 +1132,7 @@
     "videoHint": "You'll receive it via WhatsApp at your phone number, about 10 seconds."
   },
   "pdp": {
+    "videoNote": "A short daylight video of your piece before it ships, free of charge. You choose it at checkout.",
     "helpersTitle": "Will it suit me? Quick check",
     "heightTitle": "How will the hair fall on me?",
     "heightLabel": "Your height",
