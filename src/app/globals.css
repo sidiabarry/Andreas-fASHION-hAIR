@@ -51,7 +51,8 @@
   --af-sans: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --af-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --af-display: var(--font-serif), "AF Serif Fallback", "Cormorant Garamond", Garamond, "Times New Roman", serif;
-  --af-script: var(--font-script), "Snell Roundhand", cursive;
+  /* Schreibschrift: keine Webschrift mehr. Der Claim „HaarManufaktur“ ist public/assets/brand/claim.svg (scripts/brand/claim.py). */
+  --af-script: "Snell Roundhand", cursive;
   --af-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --af-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --af-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -156,7 +157,10 @@ body.af-body {
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .af-logo__name { background: linear-gradient(100deg, var(--af-gold-deep) 0%, var(--af-gold-light) 45%, var(--af-gold) 70%, var(--af-gold-deep) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 }
-.af-logo__claim { font-family: var(--af-script); font-size: var(--logo-claim, 1.05rem); color: var(--af-gold); margin-top: 6px; padding-bottom: 4px; letter-spacing: 0.01em; border-bottom: 1px solid color-mix(in srgb, var(--af-gold) 55%, transparent); border-bottom-left-radius: 60% 6px; border-bottom-right-radius: 60% 6px; hyphens: none; }
+.af-logo__claim { font-size: var(--logo-claim, 1.05rem); color: var(--af-gold); margin-top: 6px; padding-bottom: 4px; border-bottom: 1px solid color-mix(in srgb, var(--af-gold) 55%, transparent); border-bottom-left-radius: 60% 6px; border-bottom-right-radius: 60% 6px; }
+/* Bild umfasst die ganze Tinte; die Ränder (aus scripts/brand/claim.py) geben ihm genau den 1-em-Zeilenkasten der
+   früheren Textzeile (line-height 1), Schwünge über und unter der Zeile ragen wie bei der Schrift heraus. */
+.af-logo__claim-art { display: block; width: auto; height: 1.167em; margin: -0.041em -0.0576em -0.126em -0.002em; }
 .af-logo--stack { flex-direction: column; text-align: center; gap: 18px; }
 .af-logo--stack .af-logo__text { justify-items: center; }
 @media (forced-colors: active) {

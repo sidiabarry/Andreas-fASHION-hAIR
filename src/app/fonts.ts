@@ -1,10 +1,12 @@
-import { Cormorant_Garamond, Geist, Geist_Mono, Pinyon_Script } from "next/font/google";
+import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 
 /**
  * Schriften (alle SIL Open Font License 1.1). next/font lädt sie beim Build herunter und liefert
  * sie von der eigenen Domain aus: Im Browser gibt es keine Anfrage an Google.
- * Vorgeladen wird nur die Textschrift; Mono, Serif und Schreibschrift laden bei Bedarf (display: swap mit
- * angepasster Ersatzschrift), damit sie am Handy nicht mit dem Hauptbild um die Leitung konkurrieren.
+ * Vorgeladen wird nur die Textschrift; Mono und Serif laden bei Bedarf (display: swap mit angepasster
+ * Ersatzschrift), damit sie am Handy nicht mit dem Hauptbild um die Leitung konkurrieren.
+ * Der Claim „HaarManufaktur“ (Pinyon Script) ist keine Webschrift mehr, sondern public/assets/brand/claim.svg
+ * (scripts/brand/claim.py): ein Viertel der Daten und kein Umspringen der Schrift im Logo.
  */
 // Textschrift nur mit „latin“: de, en, es und pt kommen komplett damit aus (geprüft über alle Texte, Katalog und Rechtstexte).
 // „latin-ext“ würde mit vorgeladen (rund 29 KB auf jeder Seite, ohne je gebraucht zu werden). Kommt eine Sprache mit
@@ -22,6 +24,4 @@ export const serif = Cormorant_Garamond({
   variable: "--font-serif",
   weight: ["500", "600"],
 });
-export const script = Pinyon_Script({ display: "swap", preload: false, subsets: ["latin", "latin-ext"], variable: "--font-script", weight: "400" });
-
-export const fontVariables = [geistSans.variable, geistMono.variable, serif.variable, script.variable].join(" ");
+export const fontVariables = [geistSans.variable, geistMono.variable, serif.variable].join(" ");

@@ -26,7 +26,7 @@ Gold-Button: dunkle Schrift `#100e0d` auf Gold = 8,8:1. Das Logo-SVG nutzt `#E8A
 | `--af-sans` | Geist | Oberfläche, Fließtext |
 | `--af-mono` | Geist Mono | Preise, Mikro-Beschriftungen |
 | `--af-display` | Cormorant Garamond (500/600, kursiv) | Namenszug, editoriale Überschriften |
-| `--af-script` | Pinyon Script | Claim „HaarManufaktur“ |
+| `--af-script` | „Snell Roundhand“, cursive (keine Webschrift) | nur Reserve; der Claim „HaarManufaktur“ ist `public/assets/brand/claim.svg` (Pinyon Script als Vektor, `scripts/brand/claim.py`) |
 
 Alle mit `latin-ext` (Polnisch, Türkisch).
 
