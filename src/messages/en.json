@@ -474,7 +474,7 @@
     "unknownVat": "Final price",
     "plusShipping": "plus <link>shipping</link>",
     "plusShippingStart": "Plus <link>shipping</link>",
-    "shipLine": "{free, select, yes {Shipping to Germany {de}} other {Shipping to Germany {de}, free from {from} order value}}{hasEu, select, yes {, to the EU {eu}} other {}}. <link>Shipping and payment</link>"
+    "shipLine": "{free, select, yes {Free shipping to Germany} other {Shipping to Germany {de}, free from {from} order value}}{hasEu, select, yes {, to the EU {eu}} other {}}. <link>Shipping and payment</link>"
   },
   "collection": {
     "title": "The collection",

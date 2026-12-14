@@ -474,7 +474,7 @@
     "unknownVat": "Endpreis",
     "plusShipping": "zzgl. <link>Versandkosten</link>",
     "plusShippingStart": "zzgl. <link>Versandkosten</link>",
-    "shipLine": "{free, select, yes {Versand nach Deutschland {de}} other {Versand nach Deutschland {de}, ab {from} Warenwert kostenlos}}{hasEu, select, yes {, in die EU {eu}} other {}}. <link>Versand und Zahlung</link>"
+    "shipLine": "{free, select, yes {Versand nach Deutschland kostenlos} other {Versand nach Deutschland {de}, ab {from} Warenwert kostenlos}}{hasEu, select, yes {, in die EU {eu}} other {}}. <link>Versand und Zahlung</link>"
   },
   "collection": {
     "title": "Die Kollektion",

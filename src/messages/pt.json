@@ -474,7 +474,7 @@
     "unknownVat": "Preço final",
     "plusShipping": "mais <link>custos de envio</link>",
     "plusShippingStart": "Mais <link>custos de envio</link>",
-    "shipLine": "{free, select, yes {Envio para a Alemanha: {de}} other {Envio para a Alemanha: {de}, grátis a partir de {from} em compras}}{hasEu, select, yes {, para a UE: {eu}} other {}}. <link>Envio e pagamento</link>"
+    "shipLine": "{free, select, yes {Envio grátis para a Alemanha} other {Envio para a Alemanha: {de}, grátis a partir de {from} em compras}}{hasEu, select, yes {, para a UE: {eu}} other {}}. <link>Envio e pagamento</link>"
   },
   "collection": {
     "title": "A coleção",
