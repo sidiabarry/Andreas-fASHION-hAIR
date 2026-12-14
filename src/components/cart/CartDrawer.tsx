@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
 import { ShippingProgress } from "./ShippingProgress";
+import { tieUnits } from "@/lib/tieUnits";
 
 /**
  * Mini-Warenkorb als Schublade: öffnet sich nach „In den Warenkorb“, statt die Seite zu wechseln.
@@ -66,9 +67,9 @@ export function CartDrawer({ checkoutOpen }: { checkoutOpen: boolean }) {
             <li className="af-drawer__line" key={product.slug}>
               <Image alt="" height={92} sizes="72px" src={product.image} width={72} />
               <div>
-                <b>{product.name}</b>
+                <b>{tieUnits(product.name)}</b>
                 <p className="af-note">
-                  {product.subtitle}
+                  {tieUnits(product.subtitle)}
                   {quantity > 1 ? ` · ${quantity} ×` : ""}
                 </p>
                 {product.unit ? <p className="af-note">{unitText(t, product.unit, locale)}</p> : null}
@@ -114,7 +115,7 @@ export function CartDrawer({ checkoutOpen }: { checkoutOpen: boolean }) {
                   <Image alt="" height={92} sizes="72px" src={product.image} width={72} />
                   <div>
                     <Link href={`/produkt/${product.slug}`} onClick={() => cart.dismiss()}>
-                      <b>{product.name}</b>
+                      <b>{tieUnits(product.name)}</b>
                     </Link>
                     <p className="af-note">{formatPrice(product.priceCents, locale)}</p>
                   </div>

@@ -12,6 +12,7 @@ import { WishlistButton } from "@/components/product/WishlistButton";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
+import { tieUnits } from "@/lib/tieUnits";
 
 const noop = () => () => {};
 
@@ -47,7 +48,7 @@ export function WishlistView({ soldSlugs, emptyExtra }: { soldSlugs: string[]; e
             <Link href={`/produkt/${product.slug}`}>
               <b>{keepUnits(product.name)}</b>
             </Link>
-            <p className="af-note">{product.subtitle}</p>
+            <p className="af-note">{tieUnits(product.subtitle)}</p>
             {product.unit ? <p className="af-note">{unitText(t, product.unit, locale)}</p> : null}
             {sold.has(product.slug) ? <p className="af-note af-wishlist__sold">{t("wishlist.sold")}</p> : null}
             <WishlistButton slug={product.slug} />

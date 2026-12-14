@@ -36,6 +36,7 @@ import { pageMetadata, productDescription, productTitle, siteUrl } from "@/lib/s
 import { methodOf } from "@/lib/collection";
 import { parseBaseCm, parseLengthCm } from "@/lib/units";
 import { soldSlugs } from "@/server/sold";
+import { tieUnits } from "@/lib/tieUnits";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/produkt/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -211,8 +212,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 </p>
                 <h1 className="pdp-title">
                   {/* Umbruch nur zwischen Wörtern (Desktop), Zahl und Einheit bleiben zusammen: „Clip-in-Extensions / 55 cm“ */}
-                  {text.name
-                    .replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")
+                  {tieUnits(text.name)
                     .split(" ")
                     .map((word, i, all) => (
                       <Fragment key={`${i}-${word}`}>
@@ -221,7 +221,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                       </Fragment>
                     ))}
                 </h1>
-                <p className="af-lead pdp-sub">{text.subtitle}</p>
+                <p className="af-lead pdp-sub">{tieUnits(text.subtitle)}</p>
                 {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
               </div>
 

@@ -13,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { MAX_QUANTITY } from "@/lib/cart";
 import { formatPrice } from "@/lib/money";
 import { ShippingProgress } from "./ShippingProgress";
+import { tieUnits } from "@/lib/tieUnits";
 
 export function CartView({
   checkoutOpen,
@@ -88,9 +89,9 @@ export function CartView({
               <Image alt="" height={118} sizes="92px" src={product.image} width={92} />
               <div>
                 <Link href={`/produkt/${product.slug}`}>
-                  <b>{product.name}</b>
+                  <b>{tieUnits(product.name)}</b>
                 </Link>
-                <p className="af-note">{product.subtitle}</p>
+                <p className="af-note">{tieUnits(product.subtitle)}</p>
                 {product.unit ? <p className="af-note">{unitText(t, product.unit, locale)}</p> : null}
                 {product.unique ? <p className="af-unique">{t("cart.unique")}</p> : null}
                 <div className="af-line__actions">
