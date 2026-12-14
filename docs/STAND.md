@@ -3,6 +3,17 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 14.12.2026 (Atelier Royal, nicht live)
+
+Gestaltungssystem: `docs/DESIGN-ROYAL.md`. Ganze Seite in vier Bereichen umgestellt (Fundament/Rahmen, Shop, Startseite + Über Andréia, Inhaltsseiten), vorhandene Elemente recycelt; Notizen der Agenten lagen in den Worktrees unter `.coordination/findings/{fundament,shop,home,inhalte}-royal.md`.
+
+- **Grammatik:** flach in Elfenbein mit Haarlinien (`--af-rule`), Ecken 0 (Bilder, Bänder) bzw. 2 px (Knöpfe, Felder), keine Schatten außer schwebenden Ebenen, kein Glas. Genau drei Knopfarten (Primär Tinte, Sekundär Haarlinie, Textlink); `.af-glass*`-Klassen bleiben als Namen, sehen aber so aus.
+- **Entfernt:** eigener Mauszeiger, Neigung, Magnet-Knöpfe, Glas-Lichtbrechung (`GlassDefs`), Partikelfeld der Startseite (`AtelierField`, `engine`, `shapes`) und das WebGL-Feld der Goldnaht (jetzt feine Linie). Die Lupe der Produktgalerie bleibt (`FxUi`).
+- **Startseite:** Leiste unter der Desktop-Titelseite entfernt (Wunsch des Inhabers); Handy rund 20 % kürzer, Desktop rund 17 %.
+- **Produktseite:** Galerie randlos am Handy, Kaufleiste erst nach dem eigenen Kaufknopf, Merkliste/Teilen als ruhige Nebenwege. Unbelegtes Rechenbeispiel „2 Jahre Tragedauer“ entfernt (`pdp.daily`).
+- **DEMO-Schild:** senkrecht im linken Rand, überdeckt nichts; alle `:has(.af-demo)`-Umwege entfernt.
+- **Offen:** Freigabe des Inhabers für den Deploy; Frage an Andréia, wie lange ein Topper im Alltag hält (erst dann wieder eine Rechnung pro Tag); ungenutzte Message-Schlüssel (ribbon, compass, steps, color.fan, QuickAdd, `ext.labels.film`) können aufgeräumt werden.
+
 ## Stand 2.12.2026 (Strang H: SEO und AEO)
 
 Plan: `docs/arbeitsnotizen/seo-aeo-2026-11-30/plan.md`. Umgesetzt M1–M4 und M6–M16, M5 nur im Code. Prüfen: `BASE=http://localhost:<PORT> npm run seo:check` (alle Adressen der Sitemap, zuletzt 352 ohne Fehler).
