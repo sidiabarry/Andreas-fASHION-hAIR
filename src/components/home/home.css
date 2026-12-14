@@ -96,18 +96,24 @@
 .h-chapter__line { flex: none; width: 48px; height: 1px; background: color-mix(in srgb, var(--af-ink) 28%, transparent); }
 .h-chapter__label { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 
-/* ---------- Die Frau hinter der Manufaktur: Sandband, kleines Porträt links, Satz, Zitat, Phönix ---------- */
-.ab { padding-block: clamp(72px, 8vw, 112px); background: var(--af-surface); }
-.ab__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); align-items: start; }
-.ab__media { grid-column: 1 / span 3; grid-row: 1 / span 3; position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--af-ink) 6%, var(--af-surface)); }
-.ab__media img { object-fit: cover; object-position: 50% 26%; }
-.ab__head, .ab__quote, .ab__foot { grid-column: 5 / span 7; }
+/* ---------- Die Frau hinter der Manufaktur: redaktionelle Doppelseite auf Sand ----------
+ * Porträt 5/12, Hochformat 4:5, randlos über die volle Höhe des Bandes (oben und unten bündig). Rechts der Text in
+ * drei Lagen: Titel oben, ihr Satz groß in der Mitte, Phönix und Weg zur Geschichte unten. Wird der Text höher als
+ * das Bild (Tablet), wächst das Bild mit (Ausschnitt per object-fit). */
+.ab { background: var(--af-surface); }
+.ab__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); align-items: stretch; }
+.ab__media { grid-column: 1 / span 5; position: relative; width: 100%; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--af-ink) 6%, var(--af-surface)); }
+.ab__media img { object-fit: cover; object-position: 50% 24%; }
+.ab__copy { grid-column: 7 / -1; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; padding-block: clamp(48px, 6vw, 88px); }
 .ab__head { display: grid; gap: 16px; }
-.ab__title { margin: 0; max-width: 24ch; font-family: var(--af-display); font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.12; letter-spacing: -0.01em; color: var(--af-ink); text-wrap: balance; }
-.ab__quote { display: grid; gap: 12px; margin: 32px 0 0; padding-top: 28px; border-top: 1px solid var(--h-rule); }
-.ab__quote blockquote { margin: 0; max-width: 34ch; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; color: var(--af-ink); text-wrap: pretty; }
-.ab__quote figcaption { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); }
-.ab__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 28px; }
+.ab__title { margin: 0; max-width: 22ch; font-family: var(--af-display); font-weight: 500; font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.12; letter-spacing: -0.01em; color: var(--af-ink); text-wrap: balance; }
+.ab__quote { display: grid; align-content: center; gap: 22px; margin: 0; }
+/* Anführungszeichen hängt in den Rand, damit die Zeilen bündig stehen; Größe wie das Phönix-Zitat der Über-Seite */
+.ab__quote blockquote { margin: 0; max-width: 21ch; text-indent: -0.36em; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.14; letter-spacing: -0.005em; color: var(--af-ink); text-wrap: balance; }
+.ab__quote figcaption { display: flex; align-items: center; gap: 16px; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); }
+/* feine Goldlinie als Licht vor dem Namen */
+.ab__quote figcaption::before { content: ""; flex: none; width: 40px; height: 1px; background: var(--af-gold); }
+.ab__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 24px; border-top: 1px solid var(--h-rule); }
 .ab__phoenix { display: flex; align-items: center; gap: 14px; margin: 0; max-width: 46ch; font-size: 0.9375rem; line-height: 1.5; color: var(--af-muted); }
 .ab__phoenix svg, .ab__phoenix img { flex: none; }
 
@@ -134,21 +140,25 @@
 .pk__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--h-rule); font-size: 1.0625rem; font-weight: 500; color: var(--af-ink); font-variant-numeric: tabular-nums; }
 .pk__unit { font-size: 0.8125rem; font-weight: 400; color: var(--af-muted); }
 .pk__feature { margin: 10px 0 0; max-width: 40ch; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
-.pk__more { justify-self: start; margin-top: 24px; }
+.pk__more { justify-self: start; margin-top: 14px; font-size: 0.9375rem; }
 .pk__fine { display: grid; gap: 6px; margin-top: 40px; max-width: 72ch; font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); }
 .pk__fine p { margin: 0; }
 .pk__fine small { font-size: inherit; }
 .pk__fine .h-link { min-height: 44px; font-size: 0.9375rem; }
 
-/* ---------- Kommen Sie näher (Bild links, Register rechts) ---------- */
+/* ---------- Welche Technik passt? (Tafel links, Register rechts) ----------
+ * Die Tafel steht im Passepartout wie auf /extensions (.xe-plate): Elfenbein-Karton, Goldhaarlinie, innere Linie.
+ * Kein Foto mehr: der reinweiße Grund der Tresse wirkte auf dem Papier wie ein Loch. */
 .near { padding-block: var(--h-section); border-top: 1px solid var(--h-rule); }
 .real__stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); align-items: center; }
-.real__frame { grid-column: 1 / span 6; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #120d0a; }
+.real__frame { grid-column: 1 / span 6; display: grid; gap: 4px; margin: 0; padding: clamp(16px, 2.4vw, 32px) clamp(16px, 2.4vw, 32px) clamp(18px, 2vw, 26px); border: 1px solid color-mix(in srgb, var(--af-gold) 55%, transparent); border-radius: 2px; background: #fffdf8; box-shadow: inset 0 0 0 6px #fffdf8, inset 0 0 0 7px color-mix(in srgb, var(--af-ink) 14%, transparent); }
+.real__plates { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
 .real__shot { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--af-ease-in-out); }
 .real__shot[data-on] { opacity: 1; }
-.real__shot img { object-fit: cover; object-position: var(--focus, 50% 50%); transform-origin: var(--focus, 50% 50%); }
+.real__shot img { object-fit: contain; transform-origin: var(--focus, 50% 50%); }
+/* Kamerafahrt: langsam auf die Lupe zu, „Kommen Sie näher“ */
 .real__stage[data-running] .real__shot[data-on] img { animation: h-kenburns 9s linear forwards; }
-@keyframes h-kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes h-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
 .real__side { grid-column: 8 / -1; display: grid; gap: 32px; justify-items: start; }
 .near__head { display: grid; gap: 20px; }
 .real__captions { width: 100%; margin: 0; padding: 0; list-style: none; }
@@ -269,8 +279,8 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
-  .ab__media { grid-column: 1 / span 4; }
-  .ab__head, .ab__quote, .ab__foot { grid-column: 6 / -1; }
+  .ab__copy { grid-column: 6 / -1; gap: 32px; padding-left: 12px; }
+  .ab__foot { flex-direction: column; align-items: flex-start; }
   .pk__title { grid-column: 1 / span 7; }
   .pk__head .h-lead { grid-column: 8 / -1; }
   .bs__copy { grid-column: 1 / -1; max-width: 640px; }
@@ -283,14 +293,15 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 @media (max-width: 760px) {
   .real__stage, .concerns__grid, .bs__grid, .cm__head, .pk__head { display: flex; flex-direction: column; align-items: stretch; }
 
-  /* Andréia: Porträt klein neben Überschrift, darunter Zitat und Phönix über die ganze Breite */
-  .ab__grid { grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; }
-  .ab__media { grid-column: 1; grid-row: 1; align-self: start; }
-  .ab__head { grid-column: 2; grid-row: 1; align-self: center; gap: 10px; }
-  .ab__title { font-size: 1.5rem; }
-  .ab__quote, .ab__foot { grid-column: 1 / -1; }
-  .ab__quote { margin-top: 28px; padding-top: 24px; }
-  .ab__foot { flex-direction: column; align-items: flex-start; margin-top: 24px; }
+  /* Andréia: Porträt groß und fast randlos (8 px Sand ringsum) vor dem Text */
+  .ab { padding-top: 8px; }
+  .ab__grid { display: block; }
+  .ab__media { width: auto; margin-inline: calc(8px - var(--h-gutter)); }
+  .ab__quote figcaption::before { width: 24px; }
+  .ab__foot { flex-direction: column; align-items: flex-start; }
+  .ab__copy { gap: 32px; padding-block: 44px var(--h-section); }
+  .ab__title { font-size: 1.625rem; }
+  .ab__quote blockquote { font-size: clamp(1.75rem, 7.6vw, 2.125rem); line-height: 1.18; }
 
   /* Ausgewählte Stücke: Wischreihe, jede Karte mit eigenem Raster */
   .pk__head { margin-bottom: 36px; }
@@ -299,13 +310,12 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
   .pk__item { flex: 0 0 min(82vw, 340px); grid-template-rows: none; scroll-snap-align: start; }
   .h-js .pk__row > .pk__item:not(.is-in) { opacity: 1; transform: none; }
   .pk__name { font-size: 1.375rem; }
-  .pk__more { letter-spacing: 0.08em; }
 
   /* Kommen Sie näher: Überschrift, Bild, Register (2 × 2), Text der gewählten Methode, Textlink */
   .real__stage { gap: 0; }
   .real__side { display: contents; }
   .near__head { order: 1; margin-bottom: 32px; }
-  .real__frame { order: 2; aspect-ratio: 1 / 1; }
+  .real__frame { order: 2; }
   .real__captions { order: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; margin-top: 8px; }
   .real__captions li { display: contents; }
   .real__captions button { grid-template-columns: 30px minmax(0, 1fr); row-gap: 0; min-height: 56px; align-content: center; }

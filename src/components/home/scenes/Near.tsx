@@ -1,4 +1,5 @@
 import { Arrow } from "@/components/Arrow";
+import { MethodLegend } from "@/components/extensions/MethodDiagram";
 import { Link } from "@/i18n/navigation";
 
 import { RealCycler, type Shot } from "../RealCycler";
@@ -6,11 +7,14 @@ import { Words } from "../Words";
 
 /**
  * „Welche Technik passt zu Ihnen?“: die einzige Stelle, an der die Methoden kurz gezeigt werden. Links die
- * Detailaufnahme mit langsamer Kamerafahrt, rechts das Register der Methoden mit Haarlinie und Fortschritt. Läuft von
+ * Kupferstich-Tafel der Methode (dieselben Tafeln wie auf /extensions, mit Schlüssel I–III) im Passepartout, mit
+ * langsamer Kamerafahrt auf die Lupe; rechts das Register der Methoden mit Haarlinie und Fortschritt. Läuft von
  * selbst, hält bei Zeiger, Fokus und mit dem Pause-Schalter. Die ausführliche Hilfe steht auf der Extensions-Seite:
  * ein Hauptknopf zum Technik-Finder (#finder), ein Textlink zum Methodenvergleich (#vergleich).
  */
-export function Near({ t, shots, progress }: { t: { kicker: string; title: string; lead: string; cta: string; finder: string }; shots: Shot[]; progress: string[] }) {
+type NearTexts = { kicker: string; title: string; lead: string; cta: string; finder: string; legend: { own: string; fix: string; ext: string } };
+
+export function Near({ t, shots, progress }: { t: NearTexts; shots: Shot[]; progress: string[] }) {
   return (
     <section aria-labelledby="near-title" className="near">
       <div className="af-wrap">
@@ -34,6 +38,7 @@ export function Near({ t, shots, progress }: { t: { kicker: string; title: strin
               </Link>
             </div>
           }
+          legend={<MethodLegend ext={t.legend.ext} fix={t.legend.fix} own={t.legend.own} />}
           progress={progress}
           shots={shots}
         />
