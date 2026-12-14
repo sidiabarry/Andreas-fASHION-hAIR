@@ -109,7 +109,7 @@
 .ab__title { margin: 0; max-width: 22ch; font-family: var(--af-display); font-weight: 500; font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.12; letter-spacing: -0.01em; color: var(--af-ink); text-wrap: balance; }
 .ab__quote { display: grid; align-content: center; gap: 22px; margin: 0; }
 /* Anführungszeichen hängt in den Rand, damit die Zeilen bündig stehen; Größe wie das Phönix-Zitat der Über-Seite */
-.ab__quote blockquote { margin: 0; max-width: 21ch; text-indent: -0.36em; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.14; letter-spacing: -0.005em; color: var(--af-ink); text-wrap: balance; }
+.ab__quote blockquote { margin: 0; max-width: 21ch; text-indent: -0.36em; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.14; letter-spacing: -0.005em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .ab__quote figcaption { display: flex; align-items: center; gap: 16px; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); }
 /* feine Goldlinie als Licht vor dem Namen */
 .ab__quote figcaption::before { content: ""; flex: none; width: 40px; height: 1px; background: var(--af-gold); }
