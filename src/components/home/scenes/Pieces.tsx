@@ -32,7 +32,7 @@ type PiecesTexts = { chapter: string; kicker: string; title: string; lead: strin
 /**
  * Kapitel I – Ausgewählte Stücke: je ein Beispiel für Extensions, Topper und Perücken in drei gleich hohen Rahmen
  * (Passepartout auf Sand, gleiches Seitenverhältnis). Name, Preis und Eigenschaft stehen über ein gemeinsames Raster
- * (subgrid) auf einer Linie; darunter je ein Weg in den Bereich. Am Handy eine Wischreihe.
+ * (subgrid) auf einer Linie; darunter je ein leiser Textlink in den Bereich. Am Handy eine Wischreihe.
  */
 export function Pieces({ t, pieces, priceNote }: { t: PiecesTexts; pieces: PickedPiece[]; priceNote: ReactNode }) {
   return (
@@ -67,8 +67,9 @@ export function Pieces({ t, pieces, priceNote }: { t: PiecesTexts; pieces: Picke
                 {p.unit ? <span className="pk__unit">{p.unit}</span> : null}
               </p>
               <p className="pk__feature">{p.feature}</p>
-              <Link className="h-btn pk__more" href={p.more.href}>
-                <span>{p.more.label}</span> <Arrow />
+              {/* leiser Textlink statt drei gleicher Knöpfe; Zielfläche 44 px über .h-link */}
+              <Link className="h-link pk__more" href={p.more.href}>
+                {p.more.label} <Arrow />
               </Link>
             </li>
           ))}

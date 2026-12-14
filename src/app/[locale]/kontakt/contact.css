@@ -1,0 +1,32 @@
+/*
+ * Kontakt (Bereich home-design, Award-Audit Runde 2): Andréias Porträt neben der Überschrift, damit die Seite eine
+ * Person hat und nicht wie ein Formular wirkt. Grammatik wie „Über Andréia“ (.aa-portrait): Foto ohne Ecke und Schatten,
+ * feine Haarlinie im Abstand, Name kursiv in der Display-Antiqua, Rolle in Mono. Am Handy eine Absenderzeile über der
+ * Überschrift (kleines Porträt, Name, Rolle), damit Telefon, WhatsApp und Öffnungszeiten früh im Bild bleiben.
+ */
+.kt-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); align-items: center; }
+.kt-head .af-pagehead { grid-column: 1 / span 7; padding-bottom: 8px; }
+.kt-portrait { grid-column: 10 / -1; display: grid; gap: 0; margin: 0; }
+.kt-portrait__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--af-surface); outline: 1px solid var(--af-rule); outline-offset: 10px; }
+.kt-portrait__frame img { object-fit: cover; object-position: 50% 24%; }
+.kt-portrait figcaption { display: grid; gap: 6px; padding-top: 22px; }
+.kt-portrait__name { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.15; color: var(--af-ink); }
+.kt-portrait__role { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+
+@media (max-width: 1080px) {
+  .kt-head .af-pagehead { grid-column: 1 / span 7; }
+  .kt-portrait { grid-column: 8 / -1; }
+}
+
+/* Handy: Absenderzeile über der Überschrift */
+@media (max-width: 760px) {
+  .kt-head { display: flex; flex-direction: column; align-items: stretch; gap: 32px; }
+  .kt-portrait { order: -1; grid-template-columns: 96px minmax(0, 1fr); align-items: center; column-gap: 18px; }
+  .kt-portrait__frame { outline-offset: 4px; }
+  .kt-portrait figcaption { padding-top: 0; }
+  .kt-portrait__name { font-size: 1.25rem; }
+}
+
+@media (forced-colors: active) {
+  .kt-portrait__frame { outline-color: CanvasText; }
+}

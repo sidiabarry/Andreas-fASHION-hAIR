@@ -11,35 +11,39 @@ import { Words } from "../Words";
 type BridgeTexts = { kicker: string; title: string; quote: string; by: string; phoenix: string; cta: string; imageAlt: string };
 
 /**
- * Die Frau hinter der Manufaktur: kurze Brücke direkt nach der Auswahl. Kleines echtes Porträt (unbearbeitet, wie auf
- * „Über Andréia“), ein Satz zu ihrer Erfahrung, zwei Sätze in ihrer Stimme und der Phönix als Zeichen für Vorher und
- * Nachher. Die lange Geschichte bleibt auf der Über-Seite. Sprungmarke #geschichte für ältere Links.
+ * Die Frau hinter der Manufaktur: redaktionelle Doppelseite direkt nach der Auswahl. Links das echte Porträt
+ * (unbearbeitet, wie auf „Über Andréia“) über die volle Höhe des Bandes, rechts Titel, ihr Satz groß in der
+ * Display-Antiqua (wie das Phönix-Zitat auf der Über-Seite) und der Phönix als Zeichen für Vorher und Nachher.
+ * Am Handy steht das Porträt fast randlos vor dem Text. Die lange Geschichte bleibt auf der Über-Seite.
+ * Sprungmarke #geschichte für ältere Links.
  */
 export function Bridge({ t }: { t: BridgeTexts }) {
   return (
     <section aria-labelledby="bridge-title" className="ab" id="geschichte">
       <div className="af-wrap ab__grid">
-        <figure className="ab__media h-in">
-          <Image alt={t.imageAlt} fill quality={80} sizes="(max-width: 760px) 104px, (max-width: 1080px) 32vw, 320px" src="/assets/content/andreia.jpg" />
+        <figure className="ab__media">
+          <Image alt={t.imageAlt} fill quality={80} sizes="(max-width: 760px) 100vw, (max-width: 1080px) 40vw, 540px" src="/assets/content/andreia.jpg" />
         </figure>
-        <div className="ab__head">
-          <p className="h-eyebrow h-in">{t.kicker}</p>
-          <h2 className="ab__title h-in" id="bridge-title">
-            {t.title}
-          </h2>
-        </div>
-        <figure className="ab__quote h-in">
-          <blockquote>{t.quote}</blockquote>
-          <figcaption>{t.by}</figcaption>
-        </figure>
-        <div className="ab__foot h-in">
-          <p className="ab__phoenix">
-            <Logo size={28} variant="mark" />
-            <span>{t.phoenix}</span>
-          </p>
-          <Link className="h-link" href="/ueber-andrea">
-            {t.cta} <Arrow />
-          </Link>
+        <div className="ab__copy">
+          <header className="ab__head">
+            <p className="h-eyebrow h-in">{t.kicker}</p>
+            <h2 className="ab__title h-in" id="bridge-title">
+              {t.title}
+            </h2>
+          </header>
+          <figure className="ab__quote h-in">
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>{t.by}</figcaption>
+          </figure>
+          <div className="ab__foot h-in">
+            <p className="ab__phoenix">
+              <Logo size={28} variant="mark" />
+              <span>{t.phoenix}</span>
+            </p>
+            <Link className="h-link" href="/ueber-andrea">
+              {t.cta} <Arrow />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

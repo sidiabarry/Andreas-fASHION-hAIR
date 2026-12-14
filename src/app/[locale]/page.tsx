@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PriceNote } from "@/components/product/PriceNote";
 import { byCategory, getProductById, imageAltKey, imageKindOf, isUnique, productText, products, unitInfo, VISIBLE_CATEGORY_IDS, type CategoryId, type Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
+import type { MethodId } from "@/lib/collection";
 import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
 import { catalogPriceRange, pageMetadata, siteUrl } from "@/lib/seo";
@@ -40,22 +41,18 @@ const PICKS: { id: number; category: CategoryId; image?: string; spec?: number; 
   { category: "peruecken", id: 287, more: "peruecken", spec: 4 },
 ];
 /**
- * „Kommen Sie näher“: Detailaufnahmen mit Bildausschnitt für die Kamerafahrt. Die Bilder sind fest eingetragen,
- * damit der Abschnitt gleich bleibt, wenn sich die Bildfolge im Katalog ändert (Vertrag 4, Designvorgaben 30.11.).
+ * „Welche Technik passt zu Ihnen?“: die Kupferstich-Tafeln der vier Methoden aus /extensions (Croquis in Tusche,
+ * Extension in Gold, Lupe auf die Befestigung). Sie stehen auf Papier ohne weiße Fläche (Award-Audit Runde 2: das
+ * Foto der Clip-Tresse wirkte mit seinem reinweißen Hintergrund wie ein Loch im Papiergrund). Reihenfolge wie
+ * `home.near.shots`; `focus` ist die Mitte der Lupe, auf die die langsame Kamerafahrt zugeht.
  */
-const NEAR = [
-  { id: 423, focus: "50% 40%", src: "/assets/products/423-3.webp" },
-  { id: 425, focus: "50% 42%", src: "/assets/products/425-v2-5.webp" },
-  { id: 427, focus: "50% 40%", src: "/assets/products/427-3.webp" },
-  { id: 428, focus: "50% 45%", src: "/assets/products/428-v2-7.webp" },
-];
+const NEAR: MethodId[] = ["clip", "genius", "invisible", "butterfly"];
+const NEAR_FOCUS = "79% 63%";
 /**
  * Drei Fragen auf der Startseite (Shopanalyse 14.12.2026): Lieferung, Passform (Widerruf), Zahlung – Listenplätze in
  * `home.concerns.items`. Alle übrigen Fragen stehen auf /fragen; die Reihenfolge der Liste bleibt (FAQ_GROUPS).
  */
 const CONCERNS_SHOWN = [4, 6, 5];
-
-const byIds = (ids: number[]) => ids.map((id) => getProductById(id)).filter((p): p is Product => Boolean(p));
 
 /** Startseiten-Karten am Handy: je Bereich ein ruhiges Stück. Extensions: Nahaufnahme auf der dunklen Markenkarte (Invisible Tape 432). */
 const COVER_NEED_PIECES: Partial<Record<CategoryId, number>> = { extensions: 432, maenner: 21, peruecken: 417, pony: 407, topper: 414 };
@@ -140,13 +137,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     title: t("hero.line1"),
   };
 
-  const shots = byIds(NEAR.map((n) => n.id)).map((p, i) => {
-    const text = productText(p, locale);
+  const shots = NEAR.map((id, i) => {
+    const label = t(`home.near.shots.${i}.label`);
     return {
-      alt: t("home.near.shotAlt", { color: text.subtitle, name: text.name }),
-      focus: NEAR[i].focus,
-      label: t(`home.near.shots.${i}.label`),
-      src: NEAR[i].src,
+      alt: t("ext.labels.diagram", { name: label }),
+      focus: NEAR_FOCUS,
+      label,
+      src: `/assets/illustrations/technik-${id}.svg`,
       text: t(`home.near.shots.${i}.text`),
     };
   });
@@ -198,7 +195,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <Near
         progress={progress}
         shots={shots}
-        t={{ cta: t("home.near.cta"), finder: t("home.near.finder"), kicker: t("home.near.kicker"), lead: t("home.near.lead"), title: t("home.near.title") }}
+        t={{
+          cta: t("home.near.cta"),
+          finder: t("home.near.finder"),
+          kicker: t("home.near.kicker"),
+          lead: t("home.near.lead"),
+          legend: { ext: t("ext.labels.legendExt"), fix: t("ext.labels.legendFix"), own: t("ext.labels.legendOwn") },
+          title: t("home.near.title"),
+        }}
       />
 
       <ColorMatch

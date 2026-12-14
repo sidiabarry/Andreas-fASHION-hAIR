@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
@@ -6,9 +7,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { company } from "@/config/company";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { organizationJsonLd } from "@/lib/jsonld";
+import { FOUNDER_NAME, organizationJsonLd } from "@/lib/jsonld";
 import { catalogPriceRange, pageMetadata, siteUrl } from "@/lib/seo";
 import { soldSlugs } from "@/server/sold";
+
+import "./contact.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/kontakt">): Promise<Metadata> {
   const { locale } = await params;
@@ -16,6 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/kontakt"
   return pageMetadata({ description: t("metaDescription"), locale: locale as Locale, path: "/kontakt", title: t("metaTitle") });
 }
 
+/**
+ * Kontakt: Andréias Porträt (dasselbe unbearbeitete Foto wie auf „Über Andréia“) steht neben der Überschrift, am Handy
+ * als Absenderzeile darüber. So ist klar, mit wem man schreibt. Name und Rolle sind vorhandene Angaben
+ * (FOUNDER_NAME, about.schemaJobTitle); kein neuer Text.
+ */
 export default async function ContactPage({ params }: PageProps<"/[locale]/kontakt">) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -32,11 +40,22 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
         })}
       />
       <div className="af-wrap">
-        <header className="af-pagehead">
-          <p className="af-mono">{t("contact.kicker")}</p>
-          <h1 className="af-h1">{t("contact.title")}</h1>
-          <p className="af-lead">{t("contact.lead")}</p>
-        </header>
+        <div className="kt-head">
+          <header className="af-pagehead">
+            <p className="af-mono">{t("contact.kicker")}</p>
+            <h1 className="af-h1">{t("contact.title")}</h1>
+            <p className="af-lead">{t("contact.lead")}</p>
+          </header>
+          <figure className="kt-portrait">
+            <div className="kt-portrait__frame">
+              <Image alt={t("about.portraitAlt")} fill priority quality={80} sizes="(max-width: 760px) 112px, (max-width: 1080px) 34vw, 400px" src="/assets/content/andreia.jpg" />
+            </div>
+            <figcaption>
+              <span className="kt-portrait__name">{FOUNDER_NAME}</span>
+              <span className="kt-portrait__role">{t("about.schemaJobTitle")}</span>
+            </figcaption>
+          </figure>
+        </div>
         <div className="af-contact">
           <div>
             <h2>{t("contact.studio")}</h2>
