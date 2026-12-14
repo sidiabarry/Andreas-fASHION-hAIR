@@ -5,8 +5,6 @@ import { Arrow } from "@/components/Arrow";
 import { byCategory, getProductById, imageKindOf, VISIBLE_CATEGORY_IDS, type CategoryId } from "@/data/catalog";
 import { Link } from "@/i18n/navigation";
 
-import "./ways.css";
-
 /**
  * Je Bereich ein ruhiges Stück für die Bildkarten (dieselbe Auswahl wie „Wonach suchen Sie?“ auf der Startseite,
  * dort `coverNeed` in `app/[locale]/page.tsx`; Extensions: Nahaufnahme auf der dunklen Markenkarte).

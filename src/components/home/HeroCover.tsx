@@ -1,4 +1,5 @@
 import Image, { getImageProps } from "next/image";
+import { preload } from "react-dom";
 
 import { Arrow } from "@/components/Arrow";
 import { company } from "@/config/company";
@@ -6,7 +7,7 @@ import type { CategoryId } from "@/data/catalog";
 import { Link } from "@/i18n/navigation";
 
 import "./cover.css";
-import { COVER_PORTRAIT } from "./coverMedia";
+import { COVER_LANDSCAPE, COVER_PORTRAIT } from "./coverMedia";
 import { emphasis } from "./emphasis";
 import { Masthead } from "./Masthead";
 
@@ -39,9 +40,18 @@ export type CoverTexts = {
  */
 export function HeroCover({ t }: { t: CoverTexts }) {
   // Art Direction: Quer- und Hochformat haben je einen eigenen Ausschnitt, geladen wird nur einer
-  const common = { alt: "", priority: true, quality: 80, sizes: "100vw" } as const;
+  // getImageProps setzt weder fetchpriority noch Preload (das tut nur <Image priority>): beides hier von Hand,
+  // sonst entdeckt der Browser das Bild erst spät und es konkurriert mit CSS und Skripten (LCP-Verzögerung)
+  const common = { alt: "", fetchPriority: "high", loading: "eager", quality: 80, sizes: "100vw" } as const;
   const wide = getImageProps({ ...common, height: 1712, src: "/assets/world/hero-wand.jpg", width: 3676 }).props;
   const tall = getImageProps({ ...common, height: 3644, src: "/assets/world/hero-wand-mobile.jpg", width: 2244 }).props;
+
+  // Preload je Quelle mit genau der Abfrage der <source> (das genaue Gegenteil für das Querformat), damit nur ein Bild
+  // geladen wird. preload() legt den Link in den <head>; ein <link> im JSX bliebe mitten im <body> stehen.
+  const hint = (img: typeof wide, media: string) =>
+    preload(img.src, { as: "image", fetchPriority: "high", imageSizes: img.sizes, imageSrcSet: img.srcSet, media } as Parameters<typeof preload>[1]);
+  hint(tall, COVER_PORTRAIT);
+  hint(wide, COVER_LANDSCAPE);
 
   return (
     <section aria-labelledby="hero-title" className="af-cover">

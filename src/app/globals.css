@@ -5,6 +5,9 @@
  * Dunkle Inseln nur, wo Text auf einem Foto steht (.af-ondark, .af-zone-dark). Kontraste: docs/DESIGN-TOKENS.md.
  * Design-Tokens (--af-*) sind in docs/DESIGN-TOKENS.md beschrieben: ergänzen ja, umbenennen nein.
  */
+/* Das Blatt „Wege“ (404, Warenkorb, Merkliste) steht hier statt im Bauteil: sonst lädt Next es auf jeder Seite als ungenutzten
+ * Preload (Konsolenwarnung) und bei Gebrauch als eigene Datei. */
+@import "../components/product/ways.css";
 /* Ersatzschrift für Cormorant Garamond, solange die Webschrift lädt (display: swap): Times New Roman, so skaliert, dass
  * Zeilen gleich lang laufen und Titel beim Wechsel nicht umbrechen. Aufrecht mit den Werten von next/font; kursiv eigens
  * gemessen (Cormorant Italic 500 ist 87,18 % so breit wie Times Italic, über alle kursiven Titelteile in vier Sprachen).

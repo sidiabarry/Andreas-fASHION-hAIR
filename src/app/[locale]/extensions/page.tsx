@@ -240,7 +240,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 <div className="xt-index__shots">
                   {showcases.map((s, i) => (
                     <div className="xt-index__shot" key={s.id}>
-                      <MethodDiagram id={s.id} loading={i === 0 ? "eager" : "lazy"} title="" />
+                      <MethodDiagram id={s.id} loading="lazy" title="" />
                     </div>
                   ))}
                 </div>
