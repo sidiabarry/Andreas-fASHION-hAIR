@@ -3,15 +3,19 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
-## Stand 14.12.2026, nachts (Runde 3: Kasse)
+## Stand 14.12.2026, nachts (Runde 3: Kasse und Ladezeit)
 
 - **Kasse als abgeschlossener Bereich:** Auf `/kasse` ein schlanker Kopf (`src/components/site/CheckoutBar.tsx`: Logo, „Zurück zum Warenkorb“, „Hilfe“ mit WhatsApp, Telefon und E-Mail aus `company.ts`; schließt mit Escape oder Klick daneben, Fokus zurück auf „Hilfe“) und eine schlanke Fußzeile nur mit © und Rechtstexten (`FooterGate.tsx`). Keine Navigation, die kurz vor dem Kauf wegführt.
 - **Übersicht:** Bildchen der Stücke mit Name und Farbe, Versand, Gesamtsumme, Lieferzeit und Zahlung direkt über dem Bestellknopf; am Desktop klebt sie rechts neben dem Formular (`src/components/cart/checkout.css`).
 - **Reihenfolge (§ 312j Abs. 2 BGB):** Zwischen Gesamtsumme und Knopf steht nichts anderes. „Wichtige Hinweise“ und der EU-Hinweis zur gesetzlichen Gewährleistung stehen im Lesefluss davor: Handy Formular → Hinweise → Übersicht mit Knopf → „Noch unsicher?“, Desktop links unter dem Formular.
+- **Übersicht beim Scrollen:** Am Handy steht sie still (die globale Regel `.af-sum` ließ sie sonst über „Noch unsicher?“ gleiten). Am Desktop läuft sie mit und hält den Bestellknopf im Blick, auch wenn sie höher ist als der Bildschirm: `pinSummary` in `Checkout.tsx` setzt `--ksum-top` (vorher lag der Knopf bei 1440×900 und 1366×768 unter dem Rand). Hilfe-Menü mit Beschriftung über dem Wert, die E-Mail-Adresse bricht nicht mehr im Wort.
+- **Ladezeit am Handy (platform, Notiz `docs/arbeitsnotizen/ladezeit-2026-12-14.md`):** Das Titelbild wird im `<head>` mit hoher Priorität vorgeladen, je Quelle mit eigener Medienabfrage (`preload()` aus react-dom, `COVER_LANDSCAPE` in `coverMedia.ts`); jedes Gerät lädt weiter genau ein Bild. Gedrosselt im echten Browser gemessen (Median aus 10 Läufen): LCP der Startseite 1490 → 1190 ms. Textschrift Geist nur noch mit „latin“ (29 KB weniger auf jeder Seite; wenn it, nl, pl oder tr freigeschaltet werden, `latin-ext` in `src/app/fonts.ts` wieder ergänzen). `ways.css` per `@import` am Anfang von `globals.css` (keine ungenutzte Vorab-Datei mehr; die Zeile muss dort bleiben). zod ohne JIT (`z.config({ jitless: true })`), damit die strenge CSP keinen eval-Versuch meldet. Technik-Tafeln mit festem Seitenverhältnis.
+- **Konsole:** Zehn Hauptseiten am Handy unter der echten CSP ohne Fehler und ohne DevTools-Hinweis. Nur im Testbrowser ohne Grafikkarte meldet der Treiber beim WebGL-Bild auf Start- und Über-Seite „GPU stall due to ReadPixels“; der Code selbst liest keine Pixel aus.
 - **Kopfzeile site-weit:** Unter 1241 px wird der Schriftzug nur noch optisch ausgeblendet; Screenreader hören am Handy „Andréia's Fashion Hair – Startseite“ statt nur „– Startseite“. Der Kassenkopf zeigt den Schriftzug bis 521 px.
 - **Zitate** auf Startseite und „Über Andréia“ ohne Silbentrennung (Spanisch trennte „den-tro“), bei 320 px in vier Sprachen ohne Überlauf.
 - **Titelbild am Desktop:** neue Höhe vom Inhaber bestätigt („Höhe passt so“).
-- **Geprüft:** `npm run verify` (115 Tests), Build; axe ohne Verstoß auf `/kasse` in de, en, es, pt (Handy und Desktop) und auf 20 Seiten × 2 Größen; kein Überlauf; Tab-Reihenfolge gleich Lesereihenfolge, alle Ziele mindestens 44 px; leeres Absenden zeigt die Fehlerzusammenfassung. Interne Testbestellung nur lokal im Demo-Modus ohne Mail, Telegram und Datenbank: Bestätigungsseite, Warenkorb geleert, keine Anfrage nach außen.
+- **Geprüft (Gesamtstand nach beiden Runden):** `npm run verify` (115 Tests), Build; axe ohne Verstoß auf `/kasse` in de, en, es, pt (Handy und Desktop) und auf 20 Seiten × 2 Größen; kein Überlauf; Tab-Reihenfolge gleich Lesereihenfolge, alle Ziele mindestens 44 px; leeres Absenden zeigt die Fehlerzusammenfassung. Interne Testbestellungen (de, pt) nur lokal im Demo-Modus ohne Mail, Telegram und Datenbank: Bestätigungsseite, Warenkorb geleert, keine Anfrage nach außen. Kasse beim Scrollen in fünf Bildschirmgrößen ohne Überdeckung.
+- **Vorschlag (offen):** Claim „HaarManufaktur“ als Pfad statt in Pinyon Script setzen wie den Schriftzug im Titelbild; spart rund 28 KB Schrift, am Handy kommt die Schreibschrift nur in der Fußzeile vor.
 
 ## Stand 14.12.2026, nachts (Runde 3: Teilen, Sprachen)
 
