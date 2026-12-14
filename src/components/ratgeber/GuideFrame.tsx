@@ -7,7 +7,8 @@ import { ATELIER_FILM_SKIP } from "@/components/fx/films";
 /**
  * Fotorahmen 3:4 mit Bildunterschrift (eine der drei Flächen). Das Standbild ist immer das scharfe Produktfoto; hat das
  * Stück einen Film, blendet er darüber ein (AmbientVideo: lädt erst im Sichtfeld, stumm, bei reduzierter Bewegung oder
- * Pause gar nicht). Marke „Film“ oben links, Pause-Schalter unten rechts (WCAG 2.2.2).
+ * Pause gar nicht). Pause-Schalter unten rechts (WCAG 2.2.2). `note`: Hinweis zur Bildbearbeitung (inszenierte Extensions,
+ * docs/COMPLIANCE.md 4e) klein unter der Bildunterschrift.
  */
 export function GuideFrame({
   src,
@@ -17,14 +18,16 @@ export function GuideFrame({
   priority,
   film,
   className,
+  note,
 }: {
   src: string;
   alt: string;
   caption: string;
   sizes: string;
   priority?: boolean;
-  film?: { src: string; label: string; pause: string } | null;
+  film?: { src: string; pause: string } | null;
   className?: string;
+  note?: string | null;
 }) {
   return (
     <figure className={["rg-frame", className].filter(Boolean).join(" ")}>
@@ -33,12 +36,14 @@ export function GuideFrame({
         {film ? (
           <>
             <AmbientVideo desktop={film.src} mobile={film.src} skip={ATELIER_FILM_SKIP} />
-            <span className="rg-micro rg-frame__badge">{film.label}</span>
             <FilmSwitch label={film.pause} />
           </>
         ) : null}
       </div>
-      <figcaption className="rg-micro">{caption}</figcaption>
+      <figcaption className="rg-micro">
+        {caption}
+        {note ? <small className="rg-frame__note">{note}</small> : null}
+      </figcaption>
     </figure>
   );
 }

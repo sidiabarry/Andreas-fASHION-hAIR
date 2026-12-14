@@ -49,9 +49,9 @@ export function CustomWizard({
   };
 
   const choice = <T extends string>(name: string, ids: readonly T[], value: T | "", set: (v: T) => void, label: (v: T) => string) => (
-    <div aria-labelledby={`${id}-title`} className="af-choices" role="radiogroup">
+    <div aria-labelledby={`${id}-title`} className="af-choices mf-choices" role="radiogroup">
       {ids.map((option) => (
-        <label className="af-choice" data-on={value === option} key={option}>
+        <label className="af-choice mf-choice" data-on={value === option} key={option}>
           <input checked={value === option} className="af-ui-check" name={name} onChange={() => set(option)} type="radio" value={option} />
           <span>{label(option)}</span>
         </label>
@@ -62,7 +62,7 @@ export function CustomWizard({
   return (
     <form
       action={action}
-      className="af-form af-wizard"
+      className="af-form af-wizard mf-wiz"
       noValidate
       onKeyDown={(event) => {
         // Enter in einem Textfeld geht zum nächsten Schritt statt abzusenden
@@ -84,17 +84,22 @@ export function CustomWizard({
       <StartedAt />
       <Honeypot />
 
-      <div className="af-wizard__head">
-        <p className="af-mono" aria-live="polite">
-          {t("stepOf", { step: step + 1, total: STEPS.length })}
-        </p>
-        <div aria-hidden="true" className="af-wizard__bar">
-          <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+      <div className="af-wizard__head mf-wiz__head">
+        <div className="mf-wiz__meta">
+          <p className="af-mono" aria-live="polite">
+            {t("stepOf", { step: step + 1, total: STEPS.length })}
+          </p>
+          {/* Fortschritt als sechs Haarlinien (wie der Technik-Finder); erledigte und aktuelle in Tinte */}
+          <ol aria-hidden="true" className="mf-wiz__steps">
+            {STEPS.map((key, i) => (
+              <li data-on={i <= step || undefined} key={key} />
+            ))}
+          </ol>
         </div>
-        <h2 className="af-h3" id={`${id}-title`} tabIndex={-1}>
+        <h2 className="mf-wiz__title" id={`${id}-title`} tabIndex={-1}>
           {t(`steps.${STEPS[step]}.title`)}
         </h2>
-        <p className="af-note">{t(`steps.${STEPS[step]}.hint`)}</p>
+        <p className="af-note mf-wiz__hint">{t(`steps.${STEPS[step]}.hint`)}</p>
       </div>
 
       <div hidden={step !== 0}>{choice("system", CUSTOM_SYSTEMS, system, setSystem, (v) => (v === "topper" || v === "peruecke" || v === "pony" || v === "haarsystem" || v === "unsure" ? t(`systems.${v}`) : t(`methods.${v}`)))}</div>
@@ -119,7 +124,7 @@ export function CustomWizard({
       </div>
 
       {!last ? (
-        <div className="af-wizard__nav">
+        <div className="af-wizard__nav mf-wiz__nav">
           {step > 0 ? (
             <button className="af-cta-line" onClick={() => go(step - 1)} type="button">
               {t("back")}
@@ -132,7 +137,7 @@ export function CustomWizard({
           </button>
         </div>
       ) : (
-        <div className="af-wizard__nav">
+        <div className="af-wizard__nav mf-wiz__nav">
           <button className="af-cta-line" onClick={() => go(step - 1)} type="button">
             {t("back")}
           </button>

@@ -42,17 +42,6 @@ function emph(text: string): ReactNode[] {
   return text.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>));
 }
 
-const PROOF_ICONS = [
-  // Strähne
-  <path d="M12 3c-3 4-3 8 0 12s3 6 0 6M8 4c-2 4-2 7 0 11M16 4c2 4 2 7 0 11" key="hair" />,
-  // Farbe/Kamera
-  <path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" key="cam" />,
-  // Zahlung
-  <path d="M3 6h18v12H3zM3 10h18M7 15h4" key="pay" />,
-  // Farbfächer
-  <path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14 7.5h.01M16.5 11h.01" key="palette" />,
-];
-
 /** Goldziffern der Techniken (Reihenfolge wie METHOD_IDS) und der Farb-Schritte */
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
@@ -83,13 +72,13 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
   const list = (id: MethodId, key: string) => t.raw(`ext.methods.${id}.${key}`) as string[];
   const packsHref = (id: MethodId) => `/${locale}/kollektion?kategorie=extensions&methode=${id}`;
 
-  // Hero: Atelierfilm (echte Aufnahme) im Rundbogen, darunter das Stück aus dem Film
+  // Hero: Atelierfilm (echte Aufnahme) im geraden Passepartout, darunter das Stück aus dem Film
   // Bevorzugt das lockige Kupferbraun (431): ruhigstes, schärfstes Standbild. Ist es verkauft, der erste Film der Techniken.
   const heroPiece = packs.find((p) => p.id === 431 && p.video) ?? null;
   const heroShow = (heroPiece ? showcases.find((s) => s.products.some((p) => p.id === heroPiece.id)) : null) ?? showcases.find((s) => s.film) ?? null;
   const heroFilm = heroPiece?.video ?? heroShow?.film ?? null;
   const heroProduct = heroPiece ?? (heroShow ? (heroShow.products.find((p) => p.video) ?? heroShow.products[0] ?? null) : null);
-  // Grundpreis am Preis im Film-Bogen (PAngV), gleiche Form wie bei den Packungszeilen
+  // Grundpreis am Preis unter dem Film (PAngV), gleiche Form wie bei den Packungszeilen
   const heroUnit = heroProduct ? unitInfo(heroProduct) : null;
   const heroBase = heroUnit
     ? [heroUnit.kind === "set" ? t("product.setSize", { grams: heroUnit.grams, pieces: heroUnit.parts }) : t("product.packSize", { grams: heroUnit.grams }), heroUnit.baseCents ? t("product.unitPrice", { amount: formatPrice(heroUnit.baseCents, locale) }) : null]
@@ -164,9 +153,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       />
 
       {/* 1 · Hero */}
-      <section aria-labelledby="xe-title" className="xe-hero" data-gf="strands" data-gf-a="0.6" data-gf-at=".xe-hero__film" data-gf-ma="0.45">
+      <section aria-labelledby="xe-title" className="xe-hero">
         <div className="af-wrap xe-hero__grid">
-          <div className="xe-hero__copy" data-gf-quiet>
+          <div className="xe-hero__copy">
             <p className="af-mono xe-kicker">{t("ext.hero.kicker")}</p>
             <h1 className="xe-display" id="xe-title">
               {emph(t("ext.hero.title"))}
@@ -203,12 +192,15 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
           <div className="xe-hero__stage">
             {heroFilm ? (
               <figure className="xe-hero__film">
-                <Image alt="" fill priority sizes="(max-width: 900px) 80vw, 440px" src={heroFilm.poster} />
-                <AmbientVideo desktop={heroFilm.src} mobile={heroFilm.src} skip={ATELIER_FILM_SKIP} />
+                <div className="xe-hero__frame">
+                  <Image alt="" fill priority sizes="(max-width: 980px) 90vw, 460px" src={heroFilm.poster} />
+                  <AmbientVideo desktop={heroFilm.src} mobile={heroFilm.src} skip={ATELIER_FILM_SKIP} />
+                  <FilmSwitch label={t("ext.labels.motionPause")} />
+                </div>
               </figure>
             ) : null}
             {heroFilm ? (
-              <p className="xe-hero__cap" data-gf-quiet>
+              <p className="xe-hero__cap">
                 <span>{t("ext.hero.filmKicker")}</span>
                 {heroShow && heroProduct ? (
                   <Link className="xe-hero__piece" href={`/produkt/${heroProduct.slug}`}>
@@ -221,23 +213,18 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
               </p>
             ) : null}
           </div>
-          <ul className="xe-proof" data-gf-quiet>
-            {(t.raw("ext.hero.proof") as string[]).map((item, i) => (
-              <li key={item}>
-                <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" viewBox="0 0 24 24" width="20">
-                  {PROOF_ICONS[i % PROOF_ICONS.length]}
-                </svg>
-                {item}
-              </li>
+          <ul className="xe-proof">
+            {(t.raw("ext.hero.proof") as string[]).map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* 2 · Übersicht „Sieben Techniken“: Zeile unter Zeiger oder Fokus zeigt ihre Tafel (reines CSS, :has()) */}
-      <section aria-labelledby="xt-index-title" className="xt-sec xt-index" data-gf="thread" data-gf-a="0.7" id="techniken">
+      <section aria-labelledby="xt-index-title" className="xt-sec xt-index" id="techniken">
         <div className="af-wrap">
-          <header className="xt-head" data-gf-quiet>
+          <header className="xt-head">
             <div>
               <p className="xt-eyebrow">{t("ext.nav.label")}</p>
               <h2 className="xt-title" id="xt-index-title">
@@ -288,9 +275,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 3 · Finder */}
-      <section aria-labelledby="xe-finder-title" className="xt-sec xt-findersec" data-gf="thread" data-gf-a="0.5" data-gf-hush=".xf" id="finder">
+      <section aria-labelledby="xe-finder-title" className="xt-sec xt-findersec" id="finder">
         <div className="af-wrap xt-grid xt-finder">
-          <header className="xt-finder__head" data-gf-quiet>
+          <header className="xt-finder__head">
             <p className="xt-eyebrow">{t("ext.finder.kicker")}</p>
             <h2 className="xt-title" id="xe-finder-title">
               {emph(t("ext.finder.title"))}
@@ -355,7 +342,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             </div>
           );
           return (
-            <section aria-labelledby={`technik-${s.id}-title`} className="xt-ch" data-gf={`kante-${s.id}`} data-gf-a="0.8" data-gf-ma="0.65" data-request={s.onRequest || undefined} id={`technik-${s.id}`} key={s.id}>
+            <section aria-labelledby={`technik-${s.id}-title`} className="xt-ch" data-request={s.onRequest || undefined} id={`technik-${s.id}`} key={s.id}>
               <div className="af-wrap xt-ch__in">
                 <header className="xt-ch__head">
                   <div className="xt-ch__titles">
@@ -367,14 +354,14 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                       <span className="xt-micro">{t("ext.labels.count", { n: i + 1 })}</span>
                       {s.onRequest ? <span className="xt-pill">{t("ext.labels.onRequestBadge")}</span> : null}
                     </p>
-                    <h2 className="xt-title xt-ch__name" data-gf-quiet id={`technik-${s.id}-title`}>
+                    <h2 className="xt-title xt-ch__name" id={`technik-${s.id}-title`}>
                       {name}
                     </h2>
-                    <p className="xt-tag" data-gf-quiet>
+                    <p className="xt-tag">
                       {m(s.id, "tagline")}
                     </p>
                   </div>
-                  <div className="xt-ch__aside" data-gf-quiet>
+                  <div className="xt-ch__aside">
                     {s.products.length ? (
                       <a className="xt-link" href={`#technik-${s.id}-packungen`}>
                         {t("ext.finder.toPacks")} <Arrow />
@@ -395,7 +382,6 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                           <>
                             <Image alt="" fill sizes="(max-width: 760px) 78vw, (max-width: 1080px) 32vw, 400px" src={s.film.poster} />
                             <AmbientVideo desktop={s.film.src} mobile={s.film.src} skip={ATELIER_FILM_SKIP} />
-                            <span className="xt-micro xt-frame__badge">{t("ext.labels.film")}</span>
                             <FilmSwitch label={t("ext.labels.motionPause")} />
                           </>
                         ) : (
@@ -484,7 +470,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
                 </div>
 
                 {/* Eine Zeile zum Schluss: andere Farben (links), Übersicht und nächste Technik (rechts) */}
-                <div className="xt-ch__end" data-gf-quiet>
+                <div className="xt-ch__end">
                   {s.products.length ? (
                     <Link className="xt-link" href={{ pathname: "/anfrage", query: { produkt: `${name}, ${t("ext.labels.otherColors")}`, thema: "extensions" } }}>
                       {t("ext.labels.otherColors")} <Arrow />
@@ -511,9 +497,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </div>
 
       {/* 5 · Vergleich: Tabelle auf einer Tafel, nur Haarlinien */}
-      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare" data-gf="thread" data-gf-a="0.5" data-gf-hush=".xt-compare__plate">
+      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare">
         <div className="af-wrap">
-          <header className="xt-head xt-head--stack" data-gf-quiet>
+          <header className="xt-head xt-head--stack">
             <p className="xt-eyebrow">{t("ext.compare.kicker")}</p>
             <h2 className="xt-title" id="xe-compare-title">
               {emph(t("ext.compare.title"))}
@@ -585,9 +571,9 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 6 · Farbe: drei gerade Fotorahmen statt gedrehter Pillen */}
-      <section aria-labelledby="xe-color-title" className="xt-sec xe-color" data-gf="thread" data-gf-a="0.7" data-gf-heat="0.6">
+      <section aria-labelledby="xe-color-title" className="xt-sec xe-color">
         <div className="af-wrap xt-grid xe-color__grid">
-          <div className="xe-color__copy" data-gf-quiet>
+          <div className="xe-color__copy">
             <p className="xt-eyebrow">{t("ext.color.kicker")}</p>
             <h2 className="xt-title" id="xe-color-title">
               {emph(t("ext.color.title"))}
@@ -630,7 +616,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 7 · Shop */}
-      <section aria-labelledby="xe-shop-title" className="xt-sec" data-gf="none" id="packungen">
+      <section aria-labelledby="xe-shop-title" className="xt-sec" id="packungen">
         <div className="af-wrap">
           <header className="xt-head xt-head--stack">
             <h2 className="xt-title" id="xe-shop-title">
@@ -681,10 +667,10 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
       </section>
 
       {/* 8 · Fragen */}
-      <section aria-labelledby="xe-faq-title" className="xt-sec" data-gf="none">
+      <section aria-labelledby="xe-faq-title" className="xt-sec">
         <div className="af-wrap">
-          <div className="xe-faq" data-gf-quiet>
-            <h2 className="xt-title" id="xe-faq-title">
+          <div className="xt-grid xe-faq">
+            <h2 className="xt-title xe-faq__title" id="xe-faq-title">
               {t("ext.faq.title")}
             </h2>
             <div className="af-faq">
@@ -704,7 +690,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
 
       {/* 9 · Anfrage, Salons, Maßanfertigung */}
       <div className="af-wrap">
-        <div className="xt-sec" data-gf="phoenix" data-gf-a="0.6">
+        <div className="xt-sec">
           <ExtensionsInquiry locale={locale} />
         </div>
         <div className="xt-sec xt-sec--tight">

@@ -14,6 +14,11 @@ import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 import { siteMode } from "@/server/mode";
 
+import "./massanfertigung.css";
+
+/** Römische Ziffern der sechs Schritte (wie die Kapitelziffern der Extensions-Seite) */
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/massanfertigung">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "custom" });
@@ -31,43 +36,53 @@ export default async function CustomPage({ params, searchParams }: PageProps<"/[
   const available = mode.demo || mode.inquiry;
 
   return (
-    <main className="af-page">
+    <main className="af-page mf">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: t("common.home"), path: `/${locale}` },
           { name: t("custom.title"), path: `/${locale}/massanfertigung` },
         ])}
       />
-      <div className="af-wrap af-pdp">
-        <div className="af-stack af-inquiry-intro">
-          <p className="af-mono">{t("custom.kicker")}</p>
-          <h1 className="af-h2">{t("custom.title")}</h1>
-          <p className="af-lead">{t("custom.lead")}</p>
-          {product ? <p className="af-only">{t("inquiry.about", { product })}</p> : null}
-          <p className="af-note">
+      {/* Handy: Titel, gleich danach der Assistent, dann Lieferzeit und direkter Kontakt.
+          Ab 981 px: links Titel und Hinweise (stehen beim Ausfüllen), rechts der Assistent. */}
+      <div className="af-wrap mf-grid">
+        <header className="mf-intro">
+          <p className="af-mono mf-kicker">{t("custom.kicker")}</p>
+          <h1 className="mf-title">{t("custom.title")}</h1>
+          <p className="mf-lead">{t("custom.lead")}</p>
+          {product ? <p className="af-only mf-only">{t("inquiry.about", { product })}</p> : null}
+        </header>
+        <div className="mf-form">
+          {available ? (
+            <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice} fixedTopic ownerEmail={company.email} product={product} topic="massanfertigung" wizard />
+          ) : (
+            <div className="af-msg" data-kind="info" role="status">
+              <h2 className="af-h3">{t("inquiry.unavailableTitle")}</h2>
+              <p>{t("inquiry.unavailable")}</p>
+            </div>
+          )}
+        </div>
+        <aside className="mf-aside">
+          {/* Die sechs Schritte als ruhige Vorschau (nur Desktop; am Handy zeigt der Assistent sie selbst) */}
+          <ol className="mf-plan">
+            {(["system", "length", "color", "structure", "amount", "contact"] as const).map((step, i) => (
+              <li key={step}>
+                <span aria-hidden="true" className="mf-plan__num">{ROMAN[i]}</span>
+                <span>{t(`custom.steps.${step}.title`)}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mf-note">
             {t("custom.timing", deliveryParams())}{" "}
             <Link className="af-link" href="/widerruf">
               {t("home.concerns.returnsLink")}
             </Link>
           </p>
-          <ol className="af-hubsteps af-hubsteps--plain">
-            {(["system", "length", "color", "structure", "amount", "contact"] as const).map((step) => (
-              <li key={step}>
-                <b>{t(`custom.steps.${step}.title`)}</b>
-              </li>
-            ))}
-          </ol>
-          <h2 className="af-h3">{t("inquiry.contactAlt")}</h2>
-          <ContactLinks />
-        </div>
-        {available ? (
-          <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice} fixedTopic ownerEmail={company.email} product={product} topic="massanfertigung" wizard />
-        ) : (
-          <div className="af-msg" data-kind="info" role="status">
-            <h2 className="af-h3">{t("inquiry.unavailableTitle")}</h2>
-            <p>{t("inquiry.unavailable")}</p>
+          <div className="mf-direct">
+            <h2 className="mf-direct__title">{t("inquiry.contactAlt")}</h2>
+            <ContactLinks />
           </div>
-        )}
+        </aside>
       </div>
     </main>
   );

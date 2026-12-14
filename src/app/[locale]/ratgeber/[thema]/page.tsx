@@ -70,6 +70,8 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
   const leadAlt = lead
     ? t(imageKindOf(lead) === "staged" ? "product.imageAltStaged" : "product.imageAlt", { name: productText(lead, locale).name, subtitle: productText(lead, locale).subtitle })
     : "";
+  // Inszenierte Extensions-Bilder tragen den sichtbaren KI-Hinweis am Bild (docs/COMPLIANCE.md 4e)
+  const leadNote = lead && imageKindOf(lead) === "staged" ? t("product.imageNoteStaged") : null;
   const ddSecond = !method && lead ? (lead.secondImage ?? lead.extraImages?.[0] ?? null) : null;
   // Variante: Foto und Tafel (Technik mit freiem Stück), Tafel allein (nur auf Anfrage), zwei Fotos (Double Drawn),
   // nur Text (Double Drawn ohne freies Stück)
@@ -146,7 +148,8 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
               <GuideFrame
                 alt={leadAlt}
                 caption={t("ext.labels.pieceCaption")}
-                film={showcase?.film ? { label: t("ext.labels.film"), pause: t("ext.labels.motionPause"), src: showcase.film.src } : null}
+                film={showcase?.film ? { pause: t("ext.labels.motionPause"), src: showcase.film.src } : null}
+                note={leadNote}
                 priority
                 sizes={FRAME_SIZES}
                 src={lead.image}
@@ -165,7 +168,7 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
           ) : null}
           {variant === "ends" && lead ? (
             <SwipeRegion className="rg-pair" label={t("ext.labels.pairRegion", { name })}>
-              <GuideFrame alt={leadAlt} caption={t("ext.labels.pieceCaption")} priority sizes={FRAME_SIZES} src={lead.image} />
+              <GuideFrame alt={leadAlt} caption={t("ext.labels.pieceCaption")} note={leadNote} priority sizes={FRAME_SIZES} src={lead.image} />
               {ddSecond ? <GuideFrame alt="" caption={t("ext.labels.detailCaption")} sizes={FRAME_SIZES} src={ddSecond} /> : null}
             </SwipeRegion>
           ) : null}
