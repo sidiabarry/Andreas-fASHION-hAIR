@@ -231,7 +231,13 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                   <span className="pdp-plate__price">{price}</span>
                   {!isSold && unique ? <span className="pdp-seal">{t("product.uniqueSeal")}</span> : null}
                 </p>
-                <PriceNote locale={locale} split unit={unitInfo(product)} />
+                <PriceNote locale={locale} priceCents={product.priceCents} split unit={unitInfo(product)} />
+                {/* Kostenlose Kassen-Option schon hier ankündigen (Wortlaut der Bedingungen: shop.videoHint, gewählt wird in der Kasse) */}
+                {!isSold && !product.madeToOrder && product.category !== "pflege" ? (
+                  <p className="pdp-videonote">
+                    {t("pdp.videoNote")} {t("shop.videoHint")}
+                  </p>
+                ) : null}
               </div>
 
               <SpecChips extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />

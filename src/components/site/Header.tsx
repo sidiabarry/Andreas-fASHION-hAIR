@@ -129,7 +129,8 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
 
   const current = (href: string) => (pathname === href ? "page" : undefined);
   const primary = [
-    { desc: t("nav.desc.wigs"), href: { pathname: "/kollektion", query: { kategorie: "topper" } } as const, key: "wigs", label: t("nav.wigs") },
+    { desc: t("nav.desc.topper"), href: { pathname: "/kollektion", query: { kategorie: "topper" } } as const, key: "topper", label: t("nav.topper") },
+    { desc: t("nav.desc.peruecken"), href: { pathname: "/kollektion", query: { kategorie: "peruecken" } } as const, key: "peruecken", label: t("nav.peruecken") },
     { desc: t("nav.desc.custom"), href: "/massanfertigung" as const, key: "custom", label: t("nav.custom") },
     { desc: t("nav.desc.about"), href: "/ueber-andrea" as const, key: "about", label: t("nav.about") },
   ];
@@ -176,7 +177,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
                       <Link className="af-mega__cta" href={{ hash: "finder", pathname: "/extensions" }}>
                         {t("ext.mega.finder")} <Arrow />
                       </Link>
-                      <Link className="af-mega__all" href="/extensions">
+                      <Link className="af-mega__all" href={{ hash: "packungen", pathname: "/extensions" }}>
                         {t("ext.mega.all")}
                       </Link>
                     </div>
@@ -343,7 +344,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
               <Link className="af-sheet__btn af-sheet__btn--gold" href={{ hash: "finder", pathname: "/extensions" }}>
                 {t("ext.mega.finder")}
               </Link>
-              <Link className="af-sheet__all" href="/extensions">
+              <Link className="af-sheet__all" href={{ hash: "packungen", pathname: "/extensions" }}>
                 {t("ext.mega.all")} <Chevron dir="right" />
               </Link>
             </div>

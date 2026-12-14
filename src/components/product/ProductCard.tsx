@@ -32,23 +32,25 @@ export async function ProductCard({ product, locale, sold, priority }: { product
       </CardMedia>
       <span className="af-card__name">{text.name.replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")}</span>
       <p className="af-card__sub">{text.subtitle}</p>
-      {unit ? (
-        <p className="af-card__sub">
-          {Number.parseInt(product.length, 10) > 0 ? `${t("spec.lengthValue", { cm: Number.parseInt(product.length, 10) })}\u00a0· ` : ""}
-          {unit.kind === "set" ? t("setSize", { grams: unit.grams, pieces: unit.parts }) : t("packSize", { grams: unit.grams })}
-          {/* Trenner außerhalb des nicht umbrechenden Grundpreises: „·“ bleibt am Zeilenende, nie am Zeilenanfang */}
-          {unit.baseCents ? (
-            <>
-              {"\u00a0· "}
-              <span className="af-base">{t("unitPrice", { amount: formatPrice(unit.baseCents, locale) })}</span>
-            </>
-          ) : null}
+      {/* Preis und Grundpreis als Gruppe; Länge steht im Namen, Farbton, Struktur und Teilezahl im Untertitel (kein Doppel) */}
+      <div className="af-card__buy">
+        <p className="af-card__row">
+          <span className="af-card__price">{formatPrice(product.priceCents, locale)}</span>
+          {tag ? <span className="af-card__tag">{tag}</span> : null}
         </p>
-      ) : null}
-      <p className="af-card__row">
-        <span className="af-card__price">{formatPrice(product.priceCents, locale)}</span>
-        {tag ? <span className="af-card__tag">{tag}</span> : null}
-      </p>
+        {unit ? (
+          <p className="af-card__unit">
+            {unit.kind === "set" ? `${t("spec.set")}\u00a0${t("spec.packValue", { grams: unit.grams })}` : t("packSize", { grams: unit.grams })}
+            {/* Trenner außerhalb des nicht umbrechenden Grundpreises: „·“ bleibt am Zeilenende, nie am Zeilenanfang */}
+            {unit.baseCents ? (
+              <>
+                {"\u00a0· "}
+                <span className="af-base">{t("unitPrice", { amount: formatPrice(unit.baseCents, locale) })}</span>
+              </>
+            ) : null}
+          </p>
+        ) : null}
+      </div>
     </Link>
   );
 }
