@@ -2,27 +2,17 @@
 
 import { useEffect } from "react";
 
-import { isPaused, onMotionChange, prefersReducedMotion } from "./motion";
+import { isPaused, prefersReducedMotion } from "./motion";
 
 /**
- * Globale Effekt-Schicht (einmal im Layout eingehängt, ohne eigenes Markup im HTML):
- *  - eigener Cursor (nur Maus/Stift): Punkt + Lichtring; über Links wächst der Ring, über
- *    `[data-lens]`-Bildern wird er zur Lupe mit echter Vergrößerung des Bildes.
- *  - `[data-tilt]`: 3D-Neigung zum Zeiger, setzt --rx/--ry (-1…1) für Licht und Parallaxe.
- *  - `[data-magnetic]`: Knopf folgt dem Zeiger ein Stück (max. 10 px).
- * Touch-Geräte bekommen nichts davon. Reduzierte Bewegung/Pause: Cursor ohne Nachziehen,
- * keine Neigung, kein Magnet.
+ * Lupe der Produktgalerie (einmal im Layout eingehängt, ohne eigenes Markup im HTML):
+ * Über `[data-lens]`-Bildern zeigt ein Kreis das Bild vergrößert (nur Maus/Stift).
+ * Sonst bleibt der normale Zeiger – kein eigener Cursor, keine Neigung, kein Magnet
+ * (Atelier Royal: ruhig und vertraut bedienbar). Reduzierte Bewegung: Lupe ohne Nachziehen.
  */
 const LENS = 2.4;
 
 export function FxUi() {
-  // Echte Lichtbrechung im Glas nur, wo backdrop-filter mit SVG-Filter läuft (Chromium)
-  useEffect(() => {
-    const root = document.documentElement;
-    if ("userAgentData" in navigator && CSS.supports("backdrop-filter", "url(#af-glass-lens)")) root.classList.add("af-lens");
-    return () => root.classList.remove("af-lens");
-  }, []);
-
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)");
     if (!fine.matches) return;
@@ -42,9 +32,6 @@ export function FxUi() {
     const r = { x: -100, y: -100 };
     let raf = 0;
     let lensImg: HTMLImageElement | null = null;
-    let tiltEl: HTMLElement | null = null;
-    let magEl: HTMLElement | null = null;
-    let glassEl: HTMLElement | null = null;
 
     const frame = () => {
       raf = 0;
@@ -70,25 +57,6 @@ export function FxUi() {
       if (!raf) raf = requestAnimationFrame(frame);
     };
 
-    const resetTilt = () => {
-      if (!tiltEl) return;
-      tiltEl.style.setProperty("--rx", "0");
-      tiltEl.style.setProperty("--ry", "0");
-      delete tiltEl.dataset.tilting;
-      tiltEl = null;
-    };
-    const resetGlass = () => {
-      if (!glassEl) return;
-      glassEl.style.removeProperty("--mx");
-      glassEl.style.removeProperty("--my");
-      glassEl = null;
-    };
-    const resetMag = () => {
-      if (!magEl) return;
-      magEl.style.translate = "";
-      magEl = null;
-    };
-
     const onMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       p.x = event.clientX;
@@ -105,78 +73,22 @@ export function FxUi() {
           delete ring.dataset.src;
         }
       }
-      const field = target?.closest("input, textarea, select, [contenteditable='true']");
-      const link = target?.closest("a, button, [role='button'], label, summary");
-      cursor.dataset.state = lensImg ? "lens" : field ? "text" : link ? "link" : "";
-      // Farbzone unter dem Zeiger: auf Hell wird der Cursor dunkel (Bildflächen bleiben Bühne)
-      const zone = target?.closest(".af-zone-light, .af-zone-dark, .af-card__media, .af-pdp__gallery");
-      if (zone?.classList.contains("af-zone-light")) cursor.dataset.zone = "light";
-      else delete cursor.dataset.zone;
-      // Neigung
-      const tilt = calm() ? null : (target?.closest<HTMLElement>("[data-tilt]") ?? null);
-      if (tilt !== tiltEl) resetTilt();
-      if (tilt) {
-        tiltEl = tilt;
-        const b = tilt.getBoundingClientRect();
-        tilt.dataset.tilting = "";
-        tilt.style.setProperty("--rx", (((p.x - b.left) / b.width) * 2 - 1).toFixed(3));
-        tilt.style.setProperty("--ry", (((p.y - b.top) / b.height) * 2 - 1).toFixed(3));
-      }
-      // Glanzlicht im Glas folgt dem Zeiger (bei reduzierter Bewegung bleibt es stehen)
-      const glass = calm() ? null : (target?.closest<HTMLElement>(".af-glass") ?? null);
-      if (glass !== glassEl) resetGlass();
-      if (glass) {
-        glassEl = glass;
-        const b = glass.getBoundingClientRect();
-        glass.style.setProperty("--mx", `${(((p.x - b.left) / b.width) * 100).toFixed(1)}%`);
-        glass.style.setProperty("--my", `${(((p.y - b.top) / b.height) * 100).toFixed(1)}%`);
-      }
-      // Magnet
-      const mag = calm() ? null : (target?.closest<HTMLElement>("[data-magnetic]") ?? null);
-      if (mag !== magEl) resetMag();
-      if (mag) {
-        magEl = mag;
-        const b = mag.getBoundingClientRect();
-        const dx = p.x - (b.left + b.width / 2);
-        const dy = p.y - (b.top + b.height / 2);
-        mag.style.translate = `${Math.max(-10, Math.min(10, dx * 0.18)).toFixed(1)}px ${Math.max(-8, Math.min(8, dy * 0.3)).toFixed(1)}px`;
-      }
+      cursor.dataset.state = lensImg ? "lens" : "";
       kick();
     };
     const onLeave = () => {
       delete cursor.dataset.shown;
-      resetTilt();
-      resetMag();
-      resetGlass();
-    };
-    const onDown = () => (cursor.dataset.down = "");
-    const onUp = () => delete cursor.dataset.down;
-    const onMotion = () => {
-      if (calm()) {
-        resetTilt();
-        resetMag();
-        resetGlass();
-      }
     };
 
     document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerdown", onDown, { passive: true });
-    document.addEventListener("pointerup", onUp, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("blur", onLeave);
-    const offMotion = onMotionChange(onMotion);
 
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("pointerup", onUp);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
-      offMotion();
-      resetTilt();
-      resetMag();
-      resetGlass();
       cursor.remove();
       root.classList.remove("af-fx-cursor-on");
     };

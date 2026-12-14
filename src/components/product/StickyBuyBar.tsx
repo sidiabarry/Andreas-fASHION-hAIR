@@ -46,7 +46,7 @@ export function StickyBuyBar({ slug, unique, price, unitLine, name, available, a
           {t("toCart")}
         </Link>
       ) : (
-        <button className="af-sticky__btn af-glass af-glass--gold" data-magnetic="" onClick={() => cart.add(slug)} type="button">
+        <button className="af-sticky__btn af-glass af-glass--gold" onClick={() => cart.add(slug)} type="button">
           {t("addToCart")}
         </button>
       )}

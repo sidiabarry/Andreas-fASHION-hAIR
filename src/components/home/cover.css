@@ -68,10 +68,6 @@
   text-shadow: 0 1px 8px rgba(20, 14, 9, 0.55);
   pointer-events: none;
 }
-/* Nur Demo-Modus: das kompakte Demo-Schild sitzt fest unten links; der KI-Hinweis rückt rechts daneben */
-@media (min-width: 760px) and (min-aspect-ratio: 9/10) {
-  body:has(.af-demo) .af-cover__note { margin-left: max(0px, calc(96px - var(--cv-pad))); }
-}
 
 /* ---------- Titel links ---------- */
 .af-cover__copy {
@@ -198,8 +194,6 @@
   .af-cover__actions [data-has-ask] { display: none; }
   /* KI-Hinweis: kleiner Text unten links im Bild */
   .af-cover__note { position: absolute; top: calc(var(--cv-stage) - 26px); left: var(--cv-pad); margin: 0; }
-  /* Nur Demo-Modus: Das kompakte Demo-Schild sitzt fest unten links; der KI-Hinweis rückt daneben. */
-  body:has(.af-demo) .af-cover__note { left: 96px; }
   /* Darunter auf Elfenbein: das Versprechen als ruhiger Vorspann in der Buchschrift */
   .af-cover__lead {
     margin: 0;

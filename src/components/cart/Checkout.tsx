@@ -330,7 +330,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
             <p className="af-note">{linked(legal.withdrawalNote, legal.links)}</p>
             <p className="af-note">{linked(legal.privacyNote, legal.links)}</p>
           </fieldset>
-          <button aria-busy={pending} className="af-cta-band af-glass af-glass--gold" data-magnetic disabled={pending || !meta} type="submit">
+          <button aria-busy={pending} className="af-cta-band af-glass af-glass--gold" disabled={pending || !meta} type="submit">
             {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
             {pending ? t("common.sending") : legal.buyButton}
           </button>
