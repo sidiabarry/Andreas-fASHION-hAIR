@@ -9,6 +9,11 @@ import { MAX_LINES, MAX_QUANTITY } from "./cart";
 import { CUSTOM_STRUCTURES, CUSTOM_SYSTEMS, parseRef } from "./custom-request";
 import { FULLNESS_LEVELS, HAIR_AREAS, METHOD_IDS } from "./hair-options";
 
+// Muss vor dem ersten Schema stehen. Zod prüft sonst beim ersten Parsen mit `new Function("")`, ob eval erlaubt ist.
+// Die strenge CSP (ohne 'unsafe-eval') meldet diesen abgefangenen Versuch im Browser als Verstoß; ohne JIT-Pfad
+// fällt der Test weg. Für die paar Formularfelder ist der Geschwindigkeitsunterschied nicht messbar.
+z.config({ jitless: true });
+
 const text = (min: number, max: number) =>
   z
     .string("required")

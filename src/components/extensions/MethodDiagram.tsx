@@ -17,6 +17,9 @@ export function MethodDiagram({ id, title, variant = "full", loading }: { id: Me
       height={detail ? 280 : 720}
       loading={loading}
       src={`/assets/illustrations/technik-${id}${detail ? "-detail" : ""}.svg`}
+      // Alle Tafeln sind quadratisch. Ohne festes Seitenverhältnis (CSS: width 100 %, height auto) meldet Chrome die
+      // träge geladenen Bilder als LazyLoadImageIssue (Platz erst nach dem Laden gewiss); so steht die Höhe von Anfang an fest.
+      style={{ aspectRatio: "1 / 1" }}
       unoptimized
       width={detail ? 280 : 720}
     />
