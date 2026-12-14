@@ -15,6 +15,7 @@ Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 - **Zitate** auf Startseite und „Über Andréia“ ohne Silbentrennung (Spanisch trennte „den-tro“), bei 320 px in vier Sprachen ohne Überlauf.
 - **Titelbild am Desktop:** neue Höhe vom Inhaber bestätigt („Höhe passt so“).
 - **Geprüft (Gesamtstand nach beiden Runden):** `npm run verify` (115 Tests), Build; axe ohne Verstoß auf `/kasse` in de, en, es, pt (Handy und Desktop) und auf 20 Seiten × 2 Größen; kein Überlauf; Tab-Reihenfolge gleich Lesereihenfolge, alle Ziele mindestens 44 px; leeres Absenden zeigt die Fehlerzusammenfassung. Interne Testbestellungen (de, pt) nur lokal im Demo-Modus ohne Mail, Telegram und Datenbank: Bestätigungsseite, Warenkorb geleert, keine Anfrage nach außen. Kasse beim Scrollen in fünf Bildschirmgrößen ohne Überdeckung.
+- **Live:** `dpl_GfjovLvzP9vg9zYccEEuVKQASvUv` auf andreasfashionhair.com; live geprüft (nur lesen, keine Bestellung): schlanker Kopf und Fuß in der Kasse, Übersicht am Handy still und am Desktop mitlaufend, je Gerät ein Titelbild, Konsole sauber; SEO-Prüfung live 356 Adressen, 0 Fehler.
 - **Vorschlag (offen):** Claim „HaarManufaktur“ als Pfad statt in Pinyon Script setzen wie den Schriftzug im Titelbild; spart rund 28 KB Schrift, am Handy kommt die Schreibschrift nur in der Fußzeile vor.
 
 ## Stand 14.12.2026, nachts (Runde 3: Teilen, Sprachen)
