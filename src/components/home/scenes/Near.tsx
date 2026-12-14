@@ -5,11 +5,12 @@ import { RealCycler, type Shot } from "../RealCycler";
 import { Words } from "../Words";
 
 /**
- * „Kommen Sie näher“: die einzige Stelle, an der die Methoden erklärt werden. Links die Detailaufnahme mit langsamer
- * Kamerafahrt, rechts das Register der Methoden mit Haarlinie und Fortschritt. Läuft von selbst, hält bei Zeiger,
- * Fokus und mit dem Pause-Schalter; ein Textlink führt zum Vergleich.
+ * „Welche Technik passt zu Ihnen?“: die einzige Stelle, an der die Methoden kurz gezeigt werden. Links die
+ * Detailaufnahme mit langsamer Kamerafahrt, rechts das Register der Methoden mit Haarlinie und Fortschritt. Läuft von
+ * selbst, hält bei Zeiger, Fokus und mit dem Pause-Schalter. Die ausführliche Hilfe steht auf der Extensions-Seite:
+ * ein Hauptknopf zum Technik-Finder (#finder), ein Textlink zum Methodenvergleich (#vergleich).
  */
-export function Near({ t, shots, progress }: { t: { kicker: string; title: string; lead: string; cta: string }; shots: Shot[]; progress: string[] }) {
+export function Near({ t, shots, progress }: { t: { kicker: string; title: string; lead: string; cta: string; finder: string }; shots: Shot[]; progress: string[] }) {
   return (
     <section aria-labelledby="near-title" className="near">
       <div className="af-wrap">
@@ -24,9 +25,14 @@ export function Near({ t, shots, progress }: { t: { kicker: string; title: strin
             </header>
           }
           more={
-            <Link className="h-link near__more" href="/extensions">
-              {t.cta} <Arrow />
-            </Link>
+            <div className="h-actions near__more">
+              <Link className="h-btn h-btn--gold" href={{ hash: "finder", pathname: "/extensions" }}>
+                <span>{t.finder}</span> <Arrow />
+              </Link>
+              <Link className="h-link" href={{ hash: "vergleich", pathname: "/extensions" }}>
+                {t.cta}
+              </Link>
+            </div>
           }
           progress={progress}
           shots={shots}

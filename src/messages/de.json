@@ -98,7 +98,7 @@
   "home": {
     "whatsappNote": "öffnet WhatsApp",
     "symbolImage": "Symbolbild",
-    "dock": "Beratung anfragen",
+    "dock": "Beratung",
     "ribbonLabel": "Was Sie erwarten können",
     "ribbon": [
       "Handgefertigt in Iserlohn",
@@ -113,7 +113,7 @@
     "chapterLabel": "Kapitel",
     "ext": {
       "kicker": "Extensions",
-      "title": "Mehr Länge. *Mehr Fülle.*",
+      "title": "Mehr Länge. Mehr Fülle.",
       "lead": "Echthaar in sieben Methoden, vom Clip-in zum Selbst-Einsetzen bis zum extra dünnen Tressenband. Die Packungen hier bestellen Sie direkt. Welche Methode und wie viel Haar zu Ihnen passen, erfahren Sie in der persönlichen Beratung.",
       "methodsLabel": "Sieben Methoden",
       "methods": [
@@ -133,9 +133,9 @@
       "galleryLabel": "Extensions im Atelier"
     },
     "near": {
-      "kicker": "Aus der Nähe",
-      "title": "Kommen Sie *näher.*",
-      "lead": "Tresse, Clip und Tape entscheiden, wie sich Extensions tragen. So sehen die Stücke im Detail aus.",
+      "kicker": "Technik",
+      "title": "Welche Technik passt zu Ihnen?",
+      "lead": "Clip, Tresse oder Tape: Davon hängt ab, wie sich Extensions tragen. Der Technik-Finder schlägt Ihnen nach wenigen Fragen eine Methode vor.",
       "shots": [
         {
           "label": "Clip-in",
@@ -156,12 +156,13 @@
       ],
       "shotAlt": "{name}, {color}: Detailaufnahme",
       "progress": "Bild {index} von {total}",
-      "cta": "Methoden vergleichen"
+      "cta": "Methoden vergleichen",
+      "finder": "Technik-Finder starten"
     },
     "color": {
-      "kicker": "Farbe und Menge",
-      "title": "Ihre Farbe. *Ihre Menge.*",
-      "lead": "Ihr Farbton wird persönlich abgeglichen, und Sie erfahren, wie viele Packungen Sie für Ihr Ziel brauchen.",
+      "kicker": "Persönlicher Farbabgleich",
+      "title": "Farbe und Menge bestimmen",
+      "lead": "Ihr Farbton wird persönlich abgeglichen, und Sie erfahren, wie viele Packungen Sie brauchen.",
       "fanLabel": "Farben im Atelier",
       "customTitle": "Ihre Farbe nicht dabei?",
       "customText": "Dann wird sie für Sie nach Maß gefertigt.",
@@ -173,7 +174,7 @@
         },
         {
           "title": "Foto senden",
-          "text": "Per WhatsApp oder über das Formular, gern mit Ihrem Wunsch: mehr Länge, mehr Fülle oder beides."
+          "text": "Senden Sie uns Ihr Foto per WhatsApp. Wenn Sie das Formular nutzen, beschreiben Sie Ihren Wunsch zunächst ohne Foto."
         },
         {
           "title": "Persönliche Antwort",
@@ -181,11 +182,11 @@
         }
       ],
       "cta": "Foto senden",
-      "ctaForm": "Lieber per Formular anfragen"
+      "ctaForm": "Anfrage ohne Foto starten"
     },
     "topper": {
       "kicker": "Topper und Perücken",
-      "title": "Fülle, *wo sie fehlt.*",
+      "title": "Fülle, wo sie fehlt.",
       "lead": "Für mehr Fülle am Oberkopf, eine schöne Stirnpartie oder einen ganz neuen Look: Topper, Perücken, Pony und Haarsysteme aus Echthaar. Jedes dieser Stücke gibt es genau einmal.",
       "needsLabel": "Wonach suchen Sie?",
       "cta": "Topper und Perücken ansehen",
@@ -199,13 +200,13 @@
     },
     "custom": {
       "kicker": "Maßanfertigung",
-      "title": "Ihr Stück. *Nach Maß.*",
+      "title": "Ihr Stück. Nach Maß.",
       "lead": "Ihre Farbe, Ihre Länge, Ihre Struktur: Was Sie im Shop nicht finden, wird im Atelier für Sie gefertigt. Topper, Perücken, Haarsysteme und Extensions.",
-      "stepsLabel": "Sechs Angaben für Ihre Anfrage",
+      "stepsLabel": "Sechs Schritte der Anfrage",
       "steps": [
         {
           "title": "System",
-          "text": "Extensions, Topper, Perücke oder Haarsystem."
+          "text": "Extensions, Topper, Perücke, Pony oder Haarsystem."
         },
         {
           "title": "Länge",
@@ -213,7 +214,7 @@
         },
         {
           "title": "Farbe",
-          "text": "Ihr Ton, gern mit Ansatz oder Ombré."
+          "text": "Ihr Ton in eigenen Worten. Ein Foto senden Sie danach per WhatsApp oder E-Mail."
         },
         {
           "title": "Struktur",
@@ -221,11 +222,11 @@
         },
         {
           "title": "Menge",
-          "text": "Wie viel Fülle Sie sich wünschen."
+          "text": "Packungen oder Gramm. Wenn Sie unsicher sind, lassen Sie es offen."
         },
         {
-          "title": "Foto",
-          "text": "Ein Foto bei Tageslicht hilft beim Abgleich."
+          "title": "Kontakt",
+          "text": "Wohin die Antwort gehen soll. Sie erhalten einen Vorschlag mit festem Preis."
         }
       ],
       "time": "Lieferzeit in Deutschland: {custom} Werktage, sobald alle Angaben und Ihre Zahlung vorliegen.",
@@ -233,18 +234,19 @@
       "imageAlt": "Hände, die mit einer feinen Nadel einzelne Haare in eine dünne Basis einarbeiten"
     },
     "hand": {
-      "kicker": "Die Hand dahinter",
-      "title": "Andréia weiß, *wie es sich anfühlt.*",
+      "kicker": "Die Frau hinter der Manufaktur",
+      "title": "Andréia kennt Haarverlust aus eigener Erfahrung.",
       "lead": "Seit sie 19 ist, arbeitet Andréia mit Haar, angefangen in Rio de Janeiro. Sie kennt Haarverlust aus eigener Erfahrung und trägt selbst ein Haarteil, das sie selbst gefertigt hat. Deshalb gilt bei ihr: Es muss echt sein, und es muss sich im Alltag bewähren.",
-      "quote": "„Ich weiß ganz genau, was Haar für einen Menschen bedeutet, weil ich es selbst erlebt habe.“",
+      "quote": "„Wenn die Haare wieder da sind, ist man ein anderer Mensch. Man ist wie neu geboren.“",
       "by": "Andréia, Gründerin der HaarManufaktur",
       "cta": "Andréias Geschichte lesen",
       "visitTitle": "Treffen Sie Andréia im Atelier",
       "visitCta": "Termin per WhatsApp vereinbaren",
-      "imageAlt": "Eine Frau vor einem goldgerahmten Spiegel, die ihr Haar berührt"
+      "imageAlt": "Eine Frau vor einem goldgerahmten Spiegel, die ihr Haar berührt",
+      "phoenix": "Ihr Zeichen ist der Phönix. Er steht für Vorher und Nachher."
     },
     "concerns": {
-      "title": "Ihre Fragen. *Ehrlich beantwortet.*",
+      "title": "Ihre Fragen. Ehrlich beantwortet.",
       "lead": "Was Kundinnen und Kunden wissen möchten, bevor sie sich entscheiden. Kurz und offen beantwortet.",
       "items": [
         {
@@ -269,7 +271,7 @@
         },
         {
           "q": "Wann bezahle ich?",
-          "a": "Entweder gleich nach der Bestellung per QR-Code in Ihrer Banking-App oder nach unserer Auftragsbestätigung per E-Mail, spätestens 7 Tage danach. Mit der Auftragsbestätigung kommt der Kaufvertrag zustande. Abgebucht wird nichts automatisch."
+          "a": "Per QR-Code in Ihrer Banking-App oder mit PayPal, entweder gleich nach der Bestellung oder nach unserer Auftragsbestätigung per E-Mail, spätestens 7 Tage danach. Mit der Auftragsbestätigung kommt der Kaufvertrag zustande. Abgebucht wird nichts automatisch."
         },
         {
           "q": "Und wenn es nicht passt?",
@@ -281,10 +283,11 @@
         }
       ],
       "returnsLink": "Widerruf im Detail",
-      "cta": "Persönlich beraten lassen"
+      "cta": "Persönlich beraten lassen",
+      "all": "Alle Fragen und Antworten"
     },
     "steps": {
-      "title": "Drei Schritte *zu Ihrem Stück.*",
+      "title": "Drei Schritte zu Ihrem Stück.",
       "items": [
         {
           "title": "Auswählen",
@@ -303,7 +306,7 @@
     },
     "close": {
       "title": "Wie neu *geboren.*",
-      "lead": "Mehr Länge, mehr Fülle, mehr Sie selbst. Ihr Stück liegt vielleicht schon bereit. Und wenn nicht, entsteht es im Atelier für Sie.",
+      "lead": "Unsicher, was zu Ihnen passt? Schreiben Sie Andréia, gern mit einem Foto Ihres Haares bei Tageslicht. Oder kommen Sie ins Atelier nach Iserlohn.",
       "imageAlt": "Phönixflügel aus goldenen Haarsträhnen, die aus Glut aufsteigen"
     },
     "need": {
@@ -316,6 +319,16 @@
       "legendOwn": "Eigenes Haar",
       "legendPiece": "Das Stück",
       "plateAlt": "Zeichnung: {label}, {zone}"
+    },
+    "pieces": {
+      "kicker": "Aus dem Atelier",
+      "title": "Ausgewählte Stücke",
+      "lead": "Je ein Beispiel aus drei Bereichen. Extensions bestellen Sie als Packung direkt im Shop. Topper und Perücken sind Einzelstücke: Jedes gibt es genau einmal.",
+      "vNote": "Vorne öffnet sich die Basis zu einem schmalen V. Von dort fällt das Haar zu beiden Seiten.",
+      "staged": "Bild mit KI bearbeitet",
+      "extensions": "Alle Extensions",
+      "toppers": "Alle Topper",
+      "wigs": "Alle Perücken"
     }
   },
   "categories": {

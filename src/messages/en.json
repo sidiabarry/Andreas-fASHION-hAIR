@@ -98,7 +98,7 @@
   "home": {
     "whatsappNote": "opens WhatsApp",
     "symbolImage": "Illustrative image",
-    "dock": "Request advice",
+    "dock": "Advice",
     "ribbonLabel": "What you can expect",
     "ribbon": [
       "Handmade in Iserlohn",
@@ -113,7 +113,7 @@
     "chapterLabel": "Chapter",
     "ext": {
       "kicker": "Extensions",
-      "title": "More length. *More fullness.*",
+      "title": "More length. More fullness.",
       "lead": "Human hair in seven methods, from clip-ins you put in yourself to the extra-thin band. You can order the packs here directly. Which method and how much hair suit you is something you'll learn in a personal consultation.",
       "methodsLabel": "Seven methods",
       "methods": [
@@ -133,9 +133,9 @@
       "galleryLabel": "Extensions in the atelier"
     },
     "near": {
-      "kicker": "Up close",
-      "title": "Come *closer.*",
-      "lead": "Weft, clip and tape decide how extensions feel to wear. This is what the pieces look like in detail.",
+      "kicker": "Technique",
+      "title": "Which technique suits you?",
+      "lead": "Clip, weft or tape: this decides how extensions feel to wear. The technique finder suggests a method after a few questions.",
       "shots": [
         {
           "label": "Clip-in",
@@ -156,12 +156,13 @@
       ],
       "shotAlt": "{name}, {color}: detail shot",
       "progress": "Image {index} of {total}",
-      "cta": "Compare methods"
+      "cta": "Compare methods",
+      "finder": "Start the technique finder"
     },
     "color": {
-      "kicker": "Colour and quantity",
-      "title": "Your colour. *Your amount.*",
-      "lead": "Your shade is matched personally, and you'll learn how many packs you need for your goal.",
+      "kicker": "Personal colour matching",
+      "title": "Find your colour and amount",
+      "lead": "Your shade is matched personally, and you'll learn how many packs you need.",
       "fanLabel": "Colours in the atelier",
       "customTitle": "Your colour isn't here?",
       "customText": "Then it is made to measure for you.",
@@ -173,7 +174,7 @@
         },
         {
           "title": "Send a photo",
-          "text": "Via WhatsApp or the form, ideally with your wish: more length, more fullness or both."
+          "text": "Send us your photo via WhatsApp. If you use the form, describe your wish without a photo for now."
         },
         {
           "title": "A personal answer",
@@ -181,11 +182,11 @@
         }
       ],
       "cta": "Send a photo",
-      "ctaForm": "Prefer the form"
+      "ctaForm": "Start a request without a photo"
     },
     "topper": {
       "kicker": "Toppers and wigs",
-      "title": "Fullness *where it's missing.*",
+      "title": "Fullness where it's missing.",
       "lead": "For more fullness on top, a lovely hairline or a whole new look: toppers, wigs, fringes and hair systems in human hair. Each of these pieces exists only once.",
       "needsLabel": "What are you looking for?",
       "cta": "View toppers and wigs",
@@ -199,13 +200,13 @@
     },
     "custom": {
       "kicker": "Made to measure",
-      "title": "Your piece. *Made to measure.*",
+      "title": "Your piece. Made to measure.",
       "lead": "Your colour, your length, your texture: whatever you don't find in the shop is made for you in the atelier. Toppers, wigs, hair systems and extensions.",
-      "stepsLabel": "Six details for your request",
+      "stepsLabel": "Six steps of the request",
       "steps": [
         {
           "title": "System",
-          "text": "Extensions, topper, wig or hair system."
+          "text": "Extensions, topper, wig, fringe or hair system."
         },
         {
           "title": "Length",
@@ -213,7 +214,7 @@
         },
         {
           "title": "Colour",
-          "text": "Your shade, with roots or ombré if you like."
+          "text": "Your shade in your own words. You send a photo afterwards via WhatsApp or email."
         },
         {
           "title": "Texture",
@@ -221,11 +222,11 @@
         },
         {
           "title": "Amount",
-          "text": "How much fullness you would like."
+          "text": "Packs or grams. If you're unsure, leave it open."
         },
         {
-          "title": "Photo",
-          "text": "A photo in daylight helps with matching."
+          "title": "Contact",
+          "text": "Where the reply should go. You'll receive a proposal with a fixed price."
         }
       ],
       "time": "Delivery time in Germany: {custom} working days once all details and your payment have been received.",
@@ -233,18 +234,19 @@
       "imageAlt": "Hands using a fine needle to work single hairs into a thin base"
     },
     "hand": {
-      "kicker": "The hand behind it",
-      "title": "Andréia knows *how it feels.*",
+      "kicker": "The woman behind the atelier",
+      "title": "Andréia knows hair loss from her own experience.",
       "lead": "Andréia has worked with hair since she was 19, starting in Rio de Janeiro. She knows hair loss from her own experience and wears a hairpiece she made herself. That is why her rule is: it has to be real, and it has to hold up in everyday life.",
-      "quote": "“I know exactly what hair means to a person, because I have lived it myself.”",
+      "quote": "“When the hair is back, you are a different person. You are as if reborn.”",
       "by": "Andréia, founder of the HaarManufaktur",
       "cta": "Read Andréia's story",
       "visitTitle": "Meet Andréia in the atelier",
       "visitCta": "Book a visit via WhatsApp",
-      "imageAlt": "A woman in front of a gold-framed mirror, touching her hair"
+      "imageAlt": "A woman in front of a gold-framed mirror, touching her hair",
+      "phoenix": "Her sign is the phoenix. It stands for before and after."
     },
     "concerns": {
-      "title": "Your questions. *Honestly answered.*",
+      "title": "Your questions. Honestly answered.",
       "lead": "What customers want to know before they decide. Answered briefly and openly.",
       "items": [
         {
@@ -269,7 +271,7 @@
         },
         {
           "q": "When do I pay?",
-          "a": "Either straight after ordering by QR code in your banking app, or after our order confirmation by email, no later than 7 days after it. The contract of sale is concluded with the order confirmation. Nothing is debited automatically."
+          "a": "By QR code in your banking app or with PayPal, either straight after ordering or after our order confirmation by email, no later than 7 days after it. The contract of sale is concluded with the order confirmation. Nothing is debited automatically."
         },
         {
           "q": "And if it doesn't suit me?",
@@ -281,10 +283,11 @@
         }
       ],
       "returnsLink": "Withdrawal in detail",
-      "cta": "Get personal advice"
+      "cta": "Get personal advice",
+      "all": "All questions and answers"
     },
     "steps": {
-      "title": "Three steps *to your piece.*",
+      "title": "Three steps to your piece.",
       "items": [
         {
           "title": "Choose",
@@ -303,7 +306,7 @@
     },
     "close": {
       "title": "As if *reborn.*",
-      "lead": "More length, more fullness, more you. Your piece may already be waiting. And if not, it is made for you in the atelier.",
+      "lead": "Not sure what suits you? Write to Andréia, ideally with a photo of your hair in daylight. Or visit the atelier in Iserlohn.",
       "imageAlt": "Phoenix wings of golden strands of hair rising from embers"
     },
     "need": {
@@ -316,6 +319,16 @@
       "legendOwn": "Own hair",
       "legendPiece": "The piece",
       "plateAlt": "Drawing: {label}, {zone}"
+    },
+    "pieces": {
+      "kicker": "From the atelier",
+      "title": "Selected pieces",
+      "lead": "One example from each of three ranges. Extensions are ordered by the pack, directly in the shop. Toppers and wigs are one of a kind: each exists exactly once.",
+      "vNote": "At the front, the base opens into a narrow V. From there, the hair falls to both sides.",
+      "staged": "Image edited with AI",
+      "extensions": "All extensions",
+      "toppers": "All toppers",
+      "wigs": "All wigs"
     }
   },
   "categories": {

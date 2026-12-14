@@ -16,9 +16,9 @@ type ColorTexts = {
 };
 
 /**
- * „Ihre Farbe. Ihre Menge.“ als Sandband über die ganze Breite: Farbabgleich in drei Schritten nebeneinander, getrennt
- * durch Haarlinien, und genau ein Hauptknopf (Foto an Andréia). Die Farben selbst zeigt die Vitrine darüber; hier geht
- * es nur um den Weg zur passenden Farbe und Menge. Kein Client-Code.
+ * „Farbe und Menge bestimmen“ als Sandband über die ganze Breite: Farbabgleich in drei Schritten nebeneinander,
+ * getrennt durch Haarlinien, und genau ein Hauptknopf (Foto per WhatsApp). Das Formular nimmt keine Fotos an: Der
+ * Textlink startet die Anfrage deshalb ausdrücklich ohne Foto. Kein Client-Code.
  */
 export function ColorMatch({ t, whatsapp, whatsappNote }: { t: ColorTexts; whatsapp: string | null; whatsappNote: string }) {
   return (
@@ -47,7 +47,7 @@ export function ColorMatch({ t, whatsapp, whatsappNote }: { t: ColorTexts; whats
         <div className="cm__foot h-in">
           <div className="h-actions">
             {whatsapp ? (
-              <a className="h-btn h-btn--gold" href={whatsapp} rel="noopener noreferrer" target="_blank">
+              <a className="h-btn h-btn--gold" data-consult="" href={whatsapp} rel="noopener noreferrer" target="_blank">
                 <span>{t.cta}</span> <Arrow />
                 <span className="af-sr"> ({whatsappNote})</span>
               </a>

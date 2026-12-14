@@ -3,14 +3,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Dock } from "@/components/home/Dock";
 import { HeroCover, type CoverTexts } from "@/components/home/HeroCover";
-import { PieceCard, type CardTexts } from "@/components/home/PieceCard";
 import { Reveal } from "@/components/home/Reveal";
 import { Bespoke } from "@/components/home/scenes/Bespoke";
 import { ColorMatch } from "@/components/home/scenes/ColorMatch";
-import { ExtensionsChapter, type ExtPiece } from "@/components/home/scenes/ExtensionsChapter";
 import { Near } from "@/components/home/scenes/Near";
-import { Close, Concerns, Hand } from "@/components/home/scenes/Story";
-import { TopperChapter } from "@/components/home/scenes/TopperChapter";
+import { Pieces, type PickedPiece } from "@/components/home/scenes/Pieces";
+import { Bridge, Close, Concerns } from "@/components/home/scenes/Story";
 import { homeValues, openingHours, whatsappHref } from "@/components/home/values";
 import { JsonLd } from "@/components/JsonLd";
 import { PriceNote } from "@/components/product/PriceNote";
@@ -29,11 +27,18 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return pageMetadata({ description: t("defaultDescription"), locale: locale as Locale, path: "/", title: t("defaultTitle") });
 }
 
-/** Studioaufnahmen der neuen Stücke (Hauptbild `<id>.jpg`, Detail `<id>-2.jpg`). */
-const studio = (id: number) => getProductById(id)?.image ?? `/assets/products/${id}.jpg`;
-
-/** Kapitel I: Reihenfolge der Vitrine (hellstes Stück zuerst, Farben abwechselnd). */
-const EXT_IDS = [425, 423, 426, 427, 428, 424];
+/**
+ * Kapitel I „Ausgewählte Stücke“: je ein Beispiel für Extensions, Topper und Perücken (Shopanalyse 14.12.2026).
+ * `image`: getragene Fotos gibt es noch nicht; gezeigt wird deshalb das Stück am Kopf (V-Toupet: Vorderansicht statt
+ * der hellen Seitenansicht mit offener V-Fläche). `spec`: Index der wichtigsten Eigenschaft in `specs` (alle Sprachen
+ * gleich sortiert); `vNote`: Bildtext zur V-Basis, belegt durch Katalogtext und Eigenschaften von Nr. 422.
+ * Farben bewusst verschieden (Kupfer lockig, Dunkelblond, Goldblond); verkaufte Stücke fallen weg.
+ */
+const PICKS: { id: number; category: CategoryId; image?: string; spec?: number; vNote?: true; more: "extensions" | "topper" | "peruecken" }[] = [
+  { category: "extensions", id: 431, more: "extensions", spec: 5 },
+  { category: "topper", id: 422, image: "/assets/products/422-2.webp", more: "topper", vNote: true },
+  { category: "peruecken", id: 287, more: "peruecken", spec: 4 },
+];
 /**
  * „Kommen Sie näher“: Detailaufnahmen mit Bildausschnitt für die Kamerafahrt. Die Bilder sind fest eingetragen,
  * damit der Abschnitt gleich bleibt, wenn sich die Bildfolge im Katalog ändert (Vertrag 4, Designvorgaben 30.11.).
@@ -44,13 +49,11 @@ const NEAR = [
   { id: 427, focus: "50% 40%", src: "/assets/products/427-3.webp" },
   { id: 428, focus: "50% 45%", src: "/assets/products/428-v2-7.webp" },
 ];
-/** Kapitel II: das neue V-Toupet groß, dazu Einzelstücke in verschiedenen Farben und Strukturen. */
-const TOPPER_IDS = [422, 287, 415, 413];
 /**
- * Fragen, die der Farbabgleich („Ihre Farbe. Ihre Menge.“) schon beantwortet (Farbe, Menge), stehen nicht noch einmal
- * im Fragenteil: jede Information einmal (Redaktion 14.12.2026). Die Texte bleiben in den Nachrichten erhalten.
+ * Drei Fragen auf der Startseite (Shopanalyse 14.12.2026): Lieferung, Passform (Widerruf), Zahlung – Listenplätze in
+ * `home.concerns.items`. Alle übrigen Fragen stehen auf /fragen; die Reihenfolge der Liste bleibt (FAQ_GROUPS).
  */
-const CONCERNS_SHOWN_FROM = 2;
+const CONCERNS_SHOWN = [4, 6, 5];
 
 const byIds = (ids: number[]) => ids.map((id) => getProductById(id)).filter((p): p is Product => Boolean(p));
 
@@ -66,9 +69,10 @@ function coverNeed(id: CategoryId): { image: string | null; staged: boolean } {
 }
 
 /**
- * Startseite als Magazin in neun Bildern, jede Abschnittsform genau einmal hintereinander, je Abschnitt ein nächster
- * Schritt: Titelblatt · I Extensions (Vitrine) · Kommen Sie näher (Methoden) · Farbabgleich (Band) · II Topper und
- * Perücken · III Maßanfertigung (Film im Passepartout) · Andréia · Fragen (Band) · Schluss (dunkles Band).
+ * Startseite in neun Bildern (Reihenfolge der Inhaberin nach der Shopanalyse vom 14.12.2026), jede Abschnittsform
+ * genau einmal hintereinander, je Abschnitt ein nächster Schritt: Titelbild · „Wonach suchen Sie?“ (beides HeroCover)
+ * · Die Frau hinter der Manufaktur · I Ausgewählte Stücke · Welche Technik passt? · Farbabgleich (Band) ·
+ * II Maßanfertigung und Handwerk (Film im Passepartout) · Fragen (Band, aufklappbar) · Phönix und Beratung (dunkel).
  */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale: raw } = await params;
@@ -81,22 +85,42 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const count = (key: string) => (t.raw(key) as unknown[]).length;
   const items = <T extends string>(key: string, fields: T[], values: Record<string, string> = {}) =>
     Array.from({ length: count(key) }, (_, i) => Object.fromEntries(fields.map((f) => [f, t(`${key}.${i}.${f as string}`, values)])) as Record<T, string>);
-  const strings = (key: string, values: Record<string, string> = {}) => Array.from({ length: count(key) }, (_, i) => t(`${key}.${i}`, values));
   const whatsappNote = t("home.whatsappNote");
   const symbolImage = t("home.symbolImage");
   const chapter = t("home.chapterLabel");
 
-  // Kapitel I: Extensions mit Preis und Grundpreis (PAngV) direkt am Stück
-  const pieces: ExtPiece[] = byIds(EXT_IDS).map((p) => {
-    const text = productText(p, locale);
+  // Kapitel I: je ein Beispiel, Preis und bei Extensions Packung und Grundpreis (PAngV) direkt am Stück
+  const unitLine = (p: Product) => {
     const unit = unitInfo(p);
-    const unitLine = unit
-      ? [unit.kind === "set" ? tp("setSize", { grams: unit.grams, pieces: unit.parts }) : tp("packSize", { grams: unit.grams }), unit.baseCents ? tp("unitPrice", { amount: formatPrice(unit.baseCents, locale) }) : null]
-          .filter(Boolean)
-          .join(" · ")
-      : null;
-    const color = text.subtitle;
-    return { color, image: studio(p.id), name: text.name, price: formatPrice(p.priceCents, locale), slug: p.slug, unit: unitLine };
+    if (!unit) return null;
+    const size = unit.kind === "set" ? tp("setSize", { grams: unit.grams, pieces: unit.parts }) : tp("packSize", { grams: unit.grams });
+    return [size, unit.baseCents ? tp("unitPrice", { amount: formatPrice(unit.baseCents, locale) }) : null].filter(Boolean).join(" · ");
+  };
+  const moreLink = {
+    extensions: { href: { hash: "packungen", pathname: "/extensions" as const }, label: t("home.pieces.extensions") },
+    peruecken: { href: { pathname: "/kollektion" as const, query: { kategorie: "peruecken" } }, label: t("home.pieces.wigs") },
+    topper: { href: { pathname: "/kollektion" as const, query: { kategorie: "topper" } }, label: t("home.pieces.toppers") },
+  };
+  const picks: PickedPiece[] = PICKS.flatMap((pick) => {
+    const p = getProductById(pick.id);
+    if (!p || p.sold || sold.has(p.slug)) return [];
+    const text = productText(p, locale);
+    const staged = imageKindOf(p) === "staged";
+    return [
+      {
+        alt: tp(staged ? "imageAltStaged" : "imageAlt", { name: text.name, subtitle: text.subtitle }),
+        category: t(`categories.${pick.category}.label`),
+        color: text.subtitle,
+        feature: pick.vNote ? t("home.pieces.vNote") : (text.specs[pick.spec ?? -1] ?? ""),
+        image: pick.image ?? p.image,
+        more: moreLink[pick.more],
+        name: text.name,
+        note: staged ? t("home.pieces.staged") : null,
+        price: formatPrice(p.priceCents, locale),
+        slug: p.slug,
+        unit: unitLine(p) ?? (isUnique(p) ? t("home.topper.unique") : null),
+      },
+    ];
   });
 
   // Titelseite: Live-Zahl echter Einzelstücke, Bedarfe als Titelzeilen, ehrlicher KI-Hinweis zum Bild
@@ -127,28 +151,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   });
   const progress = shots.map((_, i) => t("home.near.progress", { index: i + 1, total: shots.length }));
 
-  // Kapitel II: Einzelstücke (verkaufte werden übersprungen); gekauft wird auf der Produktseite, nicht viermal hier
-  const cardTexts: CardTexts = {
-    custom: t("home.topper.custom"),
-    sold: t("home.topper.sold"),
-    unique: t("home.topper.unique"),
-    view: t.raw("home.topper.view") as string,
-  };
-  const toppers = byIds(TOPPER_IDS).filter((p) => !p.sold && !sold.has(p.slug));
-  const cards = toppers.map((p, i) => (
-    <PieceCard
-      index={i}
-      key={p.slug}
-      locale={locale}
-      product={{ ...p, image: p.id === 422 ? studio(422) : p.image }}
-      size={i === 0 ? "l" : "m"}
-      sizes={i === 0 ? "(max-width: 900px) 80vw, 36vw" : "(max-width: 900px) 62vw, 20vw"}
-      sold={false}
-      t={cardTexts}
-    />
-  ));
-
-  const concerns = items("home.concerns.items", ["q", "a"], v).slice(CONCERNS_SHOWN_FROM);
+  const allConcerns = items("home.concerns.items", ["q", "a"], v);
+  const concerns = CONCERNS_SHOWN.map((i) => allConcerns[i]);
   const business = organizationJsonLd({
     aboutUrl: `${siteUrl()}/${locale}/ueber-andrea`,
     description: t("footer.claim"),
@@ -165,25 +169,36 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <HeroCover t={cover} />
 
-      <ExtensionsChapter
-        pieces={pieces}
-        priceNote={<PriceNote locale={locale} />}
+      <Bridge
         t={{
-          chapter,
-          cta: t("home.ext.cta"),
-          galleryLabel: t("home.ext.galleryLabel"),
-          imageNote: t("home.ext.imageNote"),
-          kicker: t("home.ext.kicker"),
-          lead: t("home.ext.lead"),
-          methods: strings("home.ext.methods"),
-          methodsLabel: t("home.ext.methodsLabel"),
-          methodsNote: t("home.ext.methodsNote"),
-          salon: t("home.ext.salon"),
-          title: t("home.ext.title"),
+          by: t("home.hand.by"),
+          cta: t("home.hand.cta"),
+          imageAlt: t("about.portraitAlt"),
+          kicker: t("home.hand.kicker"),
+          phoenix: t("home.hand.phoenix"),
+          quote: t("home.hand.quote"),
+          title: t("home.hand.title"),
         }}
       />
 
-      <Near progress={progress} shots={shots} t={{ cta: t("home.near.cta"), kicker: t("home.near.kicker"), lead: t("home.near.lead"), title: t("home.near.title") }} />
+      <Pieces
+        pieces={picks}
+        priceNote={<PriceNote locale={locale} />}
+        t={{
+          chapter,
+          imageNote: picks.some((p) => p.note) ? t("home.ext.imageNote") : null,
+          kicker: t("home.pieces.kicker"),
+          lead: t("home.pieces.lead"),
+          salon: t("home.ext.salon"),
+          title: t("home.pieces.title"),
+        }}
+      />
+
+      <Near
+        progress={progress}
+        shots={shots}
+        t={{ cta: t("home.near.cta"), finder: t("home.near.finder"), kicker: t("home.near.kicker"), lead: t("home.near.lead"), title: t("home.near.title") }}
+      />
 
       <ColorMatch
         t={{
@@ -201,12 +216,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         whatsappNote={whatsappNote}
       />
 
-      <TopperChapter
-        cards={cards}
-        priceNote={<PriceNote locale={locale} />}
-        t={{ chapter, consult: t("home.topper.consult"), cta: t("home.topper.cta"), kicker: t("home.topper.kicker"), lead: t("home.topper.lead"), title: t("home.topper.title") }}
-      />
-
       <Bespoke
         symbolImage={symbolImage}
         t={{
@@ -222,30 +231,22 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         }}
       />
 
-      <Hand
+      <Concerns t={{ all: t("home.concerns.all"), items: concerns, lead: t("home.concerns.lead"), title: t("home.concerns.title") }} />
+
+      <Close
         hours={openingHours(locale)}
+        symbolImage={symbolImage}
         t={{
-          by: t("home.hand.by"),
-          cta: t("home.hand.cta"),
-          imageAlt: t("about.portraitAlt"),
-          kicker: t("home.hand.kicker"),
-          lead: t("home.hand.lead"),
-          quote: t("home.hand.quote"),
-          title: t("home.hand.title"),
-          visitCta: t("home.hand.visitCta"),
+          cta: t("home.concerns.cta"),
+          form: t("about.visitForm"),
+          imageAlt: t("home.close.imageAlt"),
+          lead: t("home.close.lead"),
+          title: t("home.close.title"),
           visitTitle: t("home.hand.visitTitle"),
         }}
         whatsapp={whatsappHref}
         whatsappNote={whatsappNote}
       />
-
-      <Concerns
-        t={{ cta: t("home.concerns.cta"), items: concerns, lead: t("home.concerns.lead"), returnsLink: t("home.concerns.returnsLink"), title: t("home.concerns.title") }}
-        whatsapp={whatsappHref}
-        whatsappNote={whatsappNote}
-      />
-
-      <Close ctaCustom={t("hero.ctaCustom")} ctaExtensions={t("hero.ctaExtensions")} symbolImage={symbolImage} t={{ imageAlt: t("home.close.imageAlt"), lead: t("home.close.lead"), title: t("home.close.title") }} />
 
       <Dock after=".af-cover" label={t("home.dock")} note={whatsappNote} pause={t("hero.pause")} play={t("hero.play")} whatsapp={whatsappHref} />
     </main>
