@@ -1,4 +1,4 @@
-# Farbpsychologie: dunkel, hell oder Hybrid? (Andrea's Fashion Hair)
+# Farbpsychologie: dunkel, hell oder Hybrid? (Andrea’s Fashion Hair)
 
 Stand 21.11.2026. Nur Quellen, deren Abstract (oder mehr) ich selbst gelesen habe (PubMed/Crossref/PDF). Keine Zahl ist geschätzt. Kontrastwerte sind gerechnet (WCAG 2.x, relative Luminanz).
 

@@ -1,4 +1,4 @@
-# Design Brief: Andrea's Fashion Hair (revision 2)
+# Design Brief: Andrea’s Fashion Hair (revision 2)
 
 Revision 2 replaces the first direction after the owner's brief: the phoenix carries the brand, the real logo and the complete real catalog are used, and the page is built to sell. The boards in `refs/` document the first direction and are kept as a record only.
 

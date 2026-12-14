@@ -1,6 +1,6 @@
-# Andrea's Fashion Hair
+# Andrea’s Fashion Hair
 
-Website der HaarManufaktur Andrea's Fashion Hair (Iserlohn): Echthaar-Topper, Perücken, Pony, Haarsysteme und Pflege. Next.js 16 (App Router, TypeScript), mehrsprachig (`/de`, `/en`, weitere folgen), gebaut für Vercel.
+Website der HaarManufaktur Andrea’s Fashion Hair (Iserlohn): Echthaar-Topper, Perücken, Pony, Haarsysteme und Pflege. Next.js 16 (App Router, TypeScript), mehrsprachig (`/de`, `/en`, weitere folgen), gebaut für Vercel.
 
 ## Schnellstart
 
@@ -50,7 +50,7 @@ Siehe `.env.example`:
 
 1. Konto bei resend.com, Domain `andreasfashionhair.com` verifizieren (SPF/DKIM-Einträge beim DNS-Anbieter).
 2. API-Schlüssel mit Sendeberechtigung erzeugen → `RESEND_API_KEY`.
-3. `MAIL_FROM` z. B. `Andrea's Fashion Hair <bestellung@andreasfashionhair.com>`, `MAIL_TO_OWNER` = Postfach der Inhaberin.
+3. `MAIL_FROM` z. B. `Andrea’s Fashion Hair <bestellung@andreasfashionhair.com>`, `MAIL_TO_OWNER` = Postfach der Inhaberin.
 4. Auftragsverarbeitungsvertrag mit Resend abschließen (die Datenschutzerklärung nennt den Dienst).
 
 ## Supabase (später)

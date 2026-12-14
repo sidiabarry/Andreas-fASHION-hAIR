@@ -9,7 +9,7 @@ const base = "https://andreasfashionhair.com";
 
 test("llms.txt: jede sichtbare Kategorie, nur Adressen der Hauptdomain, aktueller Name", () => {
   const text = llmsText({ base, guide: [{ answer: "Antwort.", path: "/ratgeber/genius-weft", question: "Was ist ein Genius Weft?" }], sold: new Set() });
-  assert.ok(text.startsWith("# Andréia's Fashion Hair\n"));
+  assert.ok(text.startsWith("# Andrea’s Fashion Hair\n"));
   assert.ok(!text.includes("andreasfashionhair.de"));
   assert.ok(!text.includes("Andrea's"));
   for (const id of VISIBLE_CATEGORY_IDS) assert.ok(text.includes(`(${base}/de/kollektion?kategorie=${id})`), id);

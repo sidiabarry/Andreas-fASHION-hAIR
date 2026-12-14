@@ -334,14 +334,14 @@ Andréia ist als Autorin freigegeben; der Satz `guide.source` nennt sie mit Link
 
 **Zwei Fassungen am Bildschirm verglichen** (1440, 390 und 320 px; de, en, es, pt):
 
-- A, Verfasserzeile: der Satz in einer Zeile, nur der Name in Display-Kursiv. Am Schreibtisch hübsch, am Handy drei ungleiche Zeilen („Written by Name, / Atelier Andréia's Fashion Hair, / Iserlohn.“).
+- A, Verfasserzeile: der Satz in einer Zeile, nur der Name in Display-Kursiv. Am Schreibtisch hübsch, am Handy drei ungleiche Zeilen („Written by Name, / Atelier Andrea’s Fashion Hair, / Iserlohn.“).
 - **B, Signatur – gewählt:** derselbe Satz, in drei Stufen gesetzt. Ruhig bei jeder Breite, der Name trägt.
 
 ```
 ────                                         Gold-Haarlinie, 56 px
 [Phönix]  TEXT:                              rg-micro
           Andréia Pereira Da Costa           Display kursiv, Link
-          Atelier Andréia's Fashion Hair, Iserlohn.     rg-small
+          Atelier Andrea’s Fashion Hair, Iserlohn.     rg-small
           STAND: 2. DEZEMBER 2026            rg-micro, <time>
 ```
 
@@ -362,10 +362,10 @@ Es bleibt **ein Satz** im Dokument – für Vorleseprogramme, Suchmaschinen und 
 
 | Sprache | `guide.source` |
 | --- | --- |
-| de | `<label>Text:</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andréia's Fashion Hair, Iserlohn.</place>` |
-| en | `<label>Written by</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andréia's Fashion Hair, Iserlohn.</place>` |
-| es | `<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>taller Andréia's Fashion Hair, Iserlohn.</place>` |
-| pt | `<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>ateliê Andréia's Fashion Hair, Iserlohn.</place>` |
+| de | `<label>Text:</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andrea’s Fashion Hair, Iserlohn.</place>` |
+| en | `<label>Written by</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andrea’s Fashion Hair, Iserlohn.</place>` |
+| es | `<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>taller Andrea’s Fashion Hair, Iserlohn.</place>` |
+| pt | `<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>ateliê Andrea’s Fashion Hair, Iserlohn.</place>` |
 
 `label` und `place` werden `span`, `link` bleibt der `Link` auf `/ueber-andrea` (Klasse `rg-sign__name` statt `af-link`).
 

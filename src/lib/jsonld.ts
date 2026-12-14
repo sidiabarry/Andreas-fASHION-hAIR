@@ -17,8 +17,8 @@ const SCHEMA = "https://schema.org";
 
 /** Name der Inhaberin mit Akzent, wie sichtbar auf „Über Andréia“ (about.lead); im Impressum ohne Akzent (company.ownerFullName). */
 export const FOUNDER_NAME = "Andréia Pereira Da Costa";
-/** Frühere Schreibweise des Shops (Titel der alten Seite): verbindet beide Namen zu einem Unternehmen. */
-export const FORMER_NAME = "Andrea's Fashion Hair";
+/** Schreibweise ohne Apostroph wie in der Domain (so wird der Name oft gesucht). */
+export const FORMER_NAME = "Andreas Fashion Hair";
 /** Gesetzliche Widerrufsfrist in Tagen ab Erhalt der Ware (Widerrufsbelehrung). */
 export const WITHDRAWAL_DAYS = 14;
 

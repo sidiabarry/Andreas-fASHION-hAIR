@@ -151,7 +151,7 @@ function Card({ frame, end, phoenix }: { frame: number; end: number; phoenix: { 
           top: top + size + 22 - INNER.y,
         }}
       >
-        Andréia&apos;s Fashion Hair
+        Andrea’s Fashion Hair
       </div>
       <div
         style={{

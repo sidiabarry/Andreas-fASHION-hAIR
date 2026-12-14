@@ -1,5 +1,5 @@
 /**
- * Logo von Andréia's Fashion Hair. EINZIGE Stelle, an der das Markenzeichen eingebunden wird.
+ * Logo von Andrea’s Fashion Hair. EINZIGE Stelle, an der das Markenzeichen eingebunden wird.
  * Der Phönix ist ein Vektor (public/assets/brand/phoenix.svg), der Namenszug echter Text. Der Claim „HaarManufaktur“
  * ist die Zeile in Pinyon Script als Vektor (public/assets/brand/claim.svg, erzeugt mit scripts/brand/claim.py), damit
  * keine eigene Webschrift dafür laden muss; sein Text steckt im Alternativtext.
@@ -52,7 +52,7 @@ export function Logo({ variant = "lockup", claim = false, size = 40, stacked = f
     >
       {mark}
       <span className="af-logo__text">
-        <span className="af-logo__name">Andréia&apos;s Fashion Hair</span>
+        <span className="af-logo__name">Andrea’s Fashion Hair</span>
         {claim ? (
           <span className="af-logo__claim">
             {/* Niedrige Priorität: Am Handy ist der Claim im Kopf ausgeblendet und darf dem Titelbild keine Leitung nehmen. */}

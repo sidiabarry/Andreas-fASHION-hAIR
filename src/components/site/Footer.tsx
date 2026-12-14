@@ -46,7 +46,7 @@ export async function Footer({ demo }: { demo: boolean }) {
   const lean = (
     <footer className="af-foot af-foot--lean">
       <div className="af-wrap af-foot__base">
-        <span>© {year} Andréia&apos;s Fashion Hair</span>
+        <span>© {year} Andrea’s Fashion Hair</span>
         {legalLinks}
       </div>
     </footer>
@@ -138,7 +138,7 @@ export async function Footer({ demo }: { demo: boolean }) {
           </div>
         </div>
         <div className="af-foot__base">
-          <span>© {year} Andréia&apos;s Fashion Hair</span>
+          <span>© {year} Andrea’s Fashion Hair</span>
           {legalLinks}
           <span>
             {company.madeInGermany ? t("footer.madeIn") : null}

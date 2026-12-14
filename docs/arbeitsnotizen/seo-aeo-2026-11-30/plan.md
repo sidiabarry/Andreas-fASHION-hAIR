@@ -34,7 +34,7 @@ Auftrag der Auftraggeberin: „mache diese Website AEO und SEO stark nach den be
 
 **Falsch (belegt, Details im Anhang A):**
 
-1. **Die alte Domain läuft weiter.** `https://www.andreasfashionhair.de/` zeigt mit 200 den alten Shop („Andrea's Fashion Hair“) statt auf `.com` weiterzuleiten. Zwei Shops, zwei Schreibweisen, die Weiterleitungen aus `legacy-redirects.ts` erreicht niemand.
+1. **Die alte Domain läuft weiter.** `https://www.andreasfashionhair.de/` zeigt mit 200 den alten Shop („Andrea’s Fashion Hair“) statt auf `.com` weiterzuleiten. Zwei Shops, zwei Schreibweisen, die Weiterleitungen aus `legacy-redirects.ts` erreicht niemand.
 2. **`/llms.txt` ist veraltet:** alter Name, alle Links auf die `.de`-Domain, Extensions fehlen.
 3. **Kategorieseiten widersprechen sich:** Canonical mit `?kategorie=…`, hreflang und `og:url` ohne.
 4. **Web-App-Manifest** → 307 → 404 (Matcher in `src/proxy.ts`); **`/favicon.ico`** → 404, und Google führt SVG nicht als Favicon-Format.
@@ -134,7 +134,7 @@ Auftrag der Auftraggeberin: „mache diese Website AEO und SEO stark nach den be
 2. Neue Route `src/app/llms.txt/route.ts` (`export const dynamic = "force-static"`; `GET` liefert `text/plain; charset=utf-8`). Inhalt aus `company`, `products`, `VISIBLE_CATEGORY_IDS`, `SHIPPING_ZONES`, `deliveryParams()` und den deutschen Texten (`src/messages/de.json` direkt importieren). Aufbau nach llmstxt.org (H1, Zitat, H2-Abschnitte mit Linklisten), alle Links absolut über `siteUrl()`:
 
    ```markdown
-   # Andréia's Fashion Hair
+   # Andrea’s Fashion Hair
 
    > HaarManufaktur in Iserlohn (Deutschland): Echthaar-Extensions in sieben Techniken, Topper, Front-Lace-Perücken, Pony-Haarteile und Haarsysteme für Männer. Handgefertigt von Andréia Pereira Da Costa. Jedes Haarteil gibt es einmal, Extensions in Packungen. Sprachen: Deutsch (rechtlich maßgeblich), Englisch, Spanisch, Portugiesisch.
 
@@ -181,7 +181,7 @@ Auftrag der Auftraggeberin: „mache diese Website AEO und SEO stark nach den be
 
 **Umsetzung:**
 
-1. **Regel für die Länge** in `pageMetadata()` (`src/lib/seo.ts`): Passt „Titel | Andréia's Fashion Hair“ nicht in 60 Zeichen, steht der Titel ohne Markenzusatz (Google zeigt den Namen der Website ohnehin eigens an):
+1. **Regel für die Länge** in `pageMetadata()` (`src/lib/seo.ts`): Passt „Titel | Andrea’s Fashion Hair“ nicht in 60 Zeichen, steht der Titel ohne Markenzusatz (Google zeigt den Namen der Website ohnehin eigens an):
    ```ts
    const withBrand = `${input.title} | ${company.brandName}`;
    const title = input.title && withBrand.length > 60 ? { absolute: input.title } : input.title;
@@ -199,7 +199,7 @@ Auftrag der Auftraggeberin: „mache diese Website AEO und SEO stark nach den be
 
    | Schlüssel | Deutsch |
    | --- | --- |
-   | `meta.defaultTitle` | Andréia's Fashion Hair \| Echthaar-Extensions, Topper, Perücken |
+   | `meta.defaultTitle` | Andrea’s Fashion Hair \| Echthaar-Extensions, Topper, Perücken |
    | `meta.defaultDescription` | Echthaar-Extensions zur Haarverlängerung, Topper, Perücken und Haarsysteme aus dem Atelier in Iserlohn. Handgefertigt, persönlich beraten, Versand mit DHL. |
    | `ext.metaTitle` | Echthaar-Extensions: Haarverlängerung und Haarverdichtung |
    | `ext.metaDescription` | Echthaar-Extensions für mehr Länge und Fülle: Clip-in, Tressen, Tapes und Bondings. Packungen ab {from}, jeder Farbton auf Anfrage, Beratung per Foto. |
@@ -291,8 +291,8 @@ Grundsätze für alle Datensätze:
      "@context": "https://schema.org",
      "@type": ["OnlineStore", "Store"],
      "@id": "https://andreasfashionhair.com/#business",
-     "name": "Andréia's Fashion Hair",
-     "alternateName": "Andrea's Fashion Hair",
+     "name": "Andrea’s Fashion Hair",
+     "alternateName": "Andrea’s Fashion Hair",
      "url": "https://andreasfashionhair.com/",
      "description": "Echthaar-Extensions, Perücken und Topper aus dem Atelier von Andréia in Iserlohn. Auf Wunsch nach Maß gefertigt.",
      "slogan": "HaarManufaktur",
@@ -329,7 +329,7 @@ Grundsätze für alle Datensätze:
      "sameAs": ["https://www.instagram.com/andreasfashionhair/"]
    }
    ```
-   Herkunft der Werte: `alternateName` ist die frühere Schreibweise der alten Seite (Titel „Home - Andrea's Fashion Hair“, live geprüft) und verbindet beide Namen zu einem Unternehmen. Der Name der Inhaberin mit Akzent steht so sichtbar in `about.lead`; als Konstante `FOUNDER_NAME` in `jsonld.ts` führen. `availableLanguage`: Deutsch und Portugiesisch laut `docs/ANDREA-GESCHICHTE.md` (Rückfrage 6 klärt weitere Sprachen). `priceRange` wird berechnet. **Bewusst nicht enthalten**, weil im Repo nicht belegt: `geo` (Koordinaten), `foundingDate`, `vatID`, `addressRegion`, Facebook-Profil (Rückfragen 3–5).
+   Herkunft der Werte: `alternateName` ist die frühere Schreibweise der alten Seite (Titel „Home - Andrea’s Fashion Hair“, live geprüft) und verbindet beide Namen zu einem Unternehmen. Der Name der Inhaberin mit Akzent steht so sichtbar in `about.lead`; als Konstante `FOUNDER_NAME` in `jsonld.ts` führen. `availableLanguage`: Deutsch und Portugiesisch laut `docs/ANDREA-GESCHICHTE.md` (Rückfrage 6 klärt weitere Sprachen). `priceRange` wird berechnet. **Bewusst nicht enthalten**, weil im Repo nicht belegt: `geo` (Koordinaten), `foundingDate`, `vatID`, `addressRegion`, Facebook-Profil (Rückfragen 3–5).
 2. `websiteJsonLd()`: nur auf den vier Startseiten (`src/app/[locale]/page.tsx`), überall identisch. Google liest den Namen der Website von der Startadresse; weil `/` weiterleitet, zählt das Ziel der Weiterleitung, also jede Sprach-Startseite.
    ```json
    {
@@ -337,8 +337,8 @@ Grundsätze für alle Datensätze:
      "@type": "WebSite",
      "@id": "https://andreasfashionhair.com/#website",
      "url": "https://andreasfashionhair.com/",
-     "name": "Andréia's Fashion Hair",
-     "alternateName": ["Andrea's Fashion Hair", "andreasfashionhair.com"],
+     "name": "Andrea’s Fashion Hair",
+     "alternateName": ["Andrea’s Fashion Hair", "andreasfashionhair.com"],
      "inLanguage": ["de-DE", "en-GB", "es-ES", "pt-BR"],
      "publisher": { "@id": "https://andreasfashionhair.com/#business" }
    }
@@ -350,7 +350,7 @@ Grundsätze für alle Datensätze:
      "@context": "https://schema.org",
      "@type": ["OnlineStore", "Store"],
      "@id": "https://andreasfashionhair.com/#business",
-     "name": "Andréia's Fashion Hair",
+     "name": "Andrea’s Fashion Hair",
      "url": "https://andreasfashionhair.com/",
      "hasMerchantReturnPolicy": {
        "@type": "MerchantReturnPolicy",
@@ -371,7 +371,7 @@ Grundsätze für alle Datensätze:
      "@context": "https://schema.org",
      "@type": ["OnlineStore", "Store"],
      "@id": "https://andreasfashionhair.com/#business",
-     "name": "Andréia's Fashion Hair",
+     "name": "Andrea’s Fashion Hair",
      "url": "https://andreasfashionhair.com/",
      "hasShippingService": {
        "@type": "ShippingService",
@@ -440,7 +440,7 @@ Grundsätze für alle Datensätze:
      "description": "Clip-in-Extensions aus Echthaar in Kupferbraun, 55 cm lang. Das Set besteht aus vier Tressen mit Clips und wiegt zusammen 122 g.",
      "sku": "431",
      "category": "Extensions",
-     "brand": { "@type": "Brand", "name": "Andréia's Fashion Hair" },
+     "brand": { "@type": "Brand", "name": "Andrea’s Fashion Hair" },
      "color": "Kupferbraun",
      "material": "Echthaar",
      "weight": { "@type": "QuantitativeValue", "value": 122, "unitCode": "GRM" },
@@ -472,7 +472,7 @@ Grundsätze für alle Datensätze:
        },
        "availability": "https://schema.org/InStock",
        "itemCondition": "https://schema.org/NewCondition",
-       "seller": { "@type": "Organization", "@id": "https://andreasfashionhair.com/#business", "name": "Andréia's Fashion Hair" },
+       "seller": { "@type": "Organization", "@id": "https://andreasfashionhair.com/#business", "name": "Andrea’s Fashion Hair" },
        "shippingDetails": {
          "@type": "OfferShippingDetails",
          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "DE" },
@@ -669,7 +669,7 @@ Dazu `breadcrumbJsonLd` (Start → Ratgeber → Thema). Die Übersicht erhält e
 | `guide.askText` | Senden Sie ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Empfehlung, bevor Sie bestellen. |
 | `guide.askForm` | Anfrage senden |
 | `guide.updated` | Stand: {date} |
-| `guide.source` | Text und Angaben: Atelier Andréia's Fashion Hair, Iserlohn. |
+| `guide.source` | Text und Angaben: Atelier Andrea’s Fashion Hair, Iserlohn. |
 | `guide.crumb` | Ratgeber |
 | `footer.guide` | Ratgeber |
 
@@ -841,7 +841,7 @@ Abgeleitet aus den vorhandenen Fragen (`home.concerns`, `ext.faq`, `objections`)
 5. **Listen und Tabellen für Vergleiche,** Fließtext für Gründe. Kein Absatz über vier Zeilen am Handy.
 6. **Würde:** keine beschämenden Wörter, keine Vorher-nachher-Sprache, kein Druck. „Dünner werdendes Haar“ statt Krankheitsbegriffen; nie Gesundheit abfragen.
 7. **Ehrlich begrenzt:** Was das Atelier nicht sicher weiß oder was vom Haar abhängt, wird so gesagt („erfahren Sie in der Beratung“). Keine Tragedauer in Wochen, keine Haltbarkeitsversprechen (die Quellen widersprechen sich; steht so in `src/data/methods.ts`).
-8. **Stand und Herkunft sichtbar:** Datum der letzten Änderung und „Atelier Andréia's Fashion Hair, Iserlohn“ unter jedem Ratgebertext.
+8. **Stand und Herkunft sichtbar:** Datum der letzten Änderung und „Atelier Andrea’s Fashion Hair, Iserlohn“ unter jedem Ratgebertext.
 9. **Dieselbe Antwort überall.** Eine Frage hat eine Fassung (ein Schlüssel); Seiten verweisen aufeinander statt umzuformulieren.
 
 ### 3.4 Suchbegriffe je Sprache
@@ -908,7 +908,7 @@ Alle Schritte sind kostenlos. DNS-Einträge kann die Hauptsitzung bei Vercel set
 ### 4.4 Google-Unternehmensprofil (lokale Suche und Karte)
 
 1. https://business.google.com öffnen → „Unternehmen hinzufügen“.
-2. Name genau wie auf der Website: **Andréia's Fashion Hair**. Keine Zusätze wie „Extensions Iserlohn“ (Google sperrt Profile mit Zusätzen im Namen).
+2. Name genau wie auf der Website: **Andrea’s Fashion Hair**. Keine Zusätze wie „Extensions Iserlohn“ (Google sperrt Profile mit Zusätzen im Namen).
 3. Kategorie: die treffendste aus Googles Liste wählen, so wenige wie möglich. Nach meinem Wissen gibt es dort Einträge für Perückengeschäfte, Haarverlängerung und Haarersatz; die genaue Bezeichnung in der Liste suchen. Welche passt, hängt davon ab, ob im Atelier auch eingesetzt wird (Rückfrage 12).
 4. Adresse: Flehmestr. 2, 58642 Iserlohn. Kommen Kundinnen nur nach Terminabsprache, das im Profil so angeben; Öffnungszeiten nur eintragen, wenn das Atelier dann wirklich besetzt ist.
 5. Telefon +49 176 23681585, Website `https://andreasfashionhair.com`.
@@ -1035,8 +1035,8 @@ Einordnung: **belegt** = steht so in der Originalquelle (Anhang B); **Praxis** =
 
 | Nr. | Fehler | Beleg |
 | --- | --- | --- |
-| F1 | Alte Domain läuft parallel | `curl -I https://www.andreasfashionhair.de/` → 200, alter Shop (Nuxt), Titel „Home - Andrea's Fashion Hair“, eigene Sitemap mit `/products`, `/about` …; `/products` → 200. Keine Weiterleitung auf `.com`. |
-| F2 | `llms.txt` veraltet | `public/llms.txt`, live unter `/llms.txt`: Titel „Andrea's Fashion Hair“, alle Links `https://www.andreasfashionhair.de/…`, „auch auf Englisch“, Extensions fehlen. |
+| F1 | Alte Domain läuft parallel | `curl -I https://www.andreasfashionhair.de/` → 200, alter Shop (Nuxt), Titel „Home - Andrea’s Fashion Hair“, eigene Sitemap mit `/products`, `/about` …; `/products` → 200. Keine Weiterleitung auf `.com`. |
+| F2 | `llms.txt` veraltet | `public/llms.txt`, live unter `/llms.txt`: Titel „Andrea’s Fashion Hair“, alle Links `https://www.andreasfashionhair.de/…`, „auch auf Englisch“, Extensions fehlen. |
 | F3 | Kategorieseiten widersprüchlich | `/de/kollektion?kategorie=extensions`: Canonical mit Parameter; hreflang-Alternativen und `og:url` ohne (`generateMetadata` in `kollektion/page.tsx` überschreibt nur `canonical`). Die Sitemap nennt die Parameter-Adressen. |
 | F4 | Manifest nicht erreichbar | `/manifest.webmanifest` → 307 `/en/manifest.webmanifest` → 404. Matcher in `src/proxy.ts`: `.*\.[a-zA-Z0-9]{2,5}$`, `webmanifest` hat 11 Zeichen. Jede Seite verlinkt die Datei. `src/app/manifest.ts`: Beschreibung ohne Extensions. |
 | F5 | Kein `favicon.ico` | `/favicon.ico` → 404; vorhanden sind `icon.svg` und `apple-icon.png`. |

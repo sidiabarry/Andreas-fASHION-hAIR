@@ -1,11 +1,11 @@
 {
   "meta": {
-    "siteName": "Andréia's Fashion Hair",
+    "siteName": "Andrea’s Fashion Hair",
     "claim": "HaarManufaktur",
-    "titleTemplate": "%s | Andréia's Fashion Hair",
-    "defaultTitle": "Andréia's Fashion Hair | Mega hair, toppers e perucas",
+    "titleTemplate": "%s | Andrea’s Fashion Hair",
+    "defaultTitle": "Andrea’s Fashion Hair | Mega hair, toppers e perucas",
     "defaultDescription": "Extensões de cabelo humano (mega hair), toppers, perucas e próteses capilares do ateliê em Iserlohn, Alemanha. Feito à mão, atendimento pessoal, envio via DHL.",
-    "ogAlt": "Mulher com cabelo longo castanho-escuro diante de uma parede clara; ao lado, o logotipo da Andréia's Fashion Hair e “Como renascer.” (imagem ilustrativa, criada com IA)"
+    "ogAlt": "Mulher com cabelo longo castanho-escuro diante de uma parede clara; ao lado, o logotipo da Andrea’s Fashion Hair e “Como renascer.” (imagem ilustrativa, criada com IA)"
   },
   "common": {
     "skip": "Pular para o conteúdo",
@@ -25,7 +25,7 @@
     "breadcrumb": "Trilha de navegação"
   },
   "logo": {
-    "markAlt": "Fênix, o símbolo da Andréia's Fashion Hair"
+    "markAlt": "Fênix, o símbolo da Andrea’s Fashion Hair"
   },
   "nav": {
     "main": "Navegação principal",
@@ -767,7 +767,7 @@
   },
   "contact": {
     "metaTitle": "Contato",
-    "metaDescription": "Andréia's Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemanha. Telefone, e-mail, WhatsApp e horário de funcionamento do ateliê.",
+    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemanha. Telefone, e-mail, WhatsApp e horário de funcionamento do ateliê.",
     "kicker": "Entre em contato",
     "title": "Será um prazer ter notícias suas.",
     "lead": "Escreva, ligue ou venha ao ateliê com hora marcada.",
@@ -810,10 +810,10 @@
     "withdrawal": "Direito de arrependimento",
     "madeIn": "Made in Germany",
     "shippedWith": "Envio via {carrier}",
-    "social": "Andréia's Fashion Hair nas redes sociais",
-    "instagram": "Andréia's Fashion Hair no Instagram",
-    "facebook": "Andréia's Fashion Hair no Facebook",
-    "whatsapp": "Escrever para a Andréia's Fashion Hair pelo WhatsApp",
+    "social": "Andrea’s Fashion Hair nas redes sociais",
+    "instagram": "Andrea’s Fashion Hair no Instagram",
+    "facebook": "Andrea’s Fashion Hair no Facebook",
+    "whatsapp": "Escrever para a Andrea’s Fashion Hair pelo WhatsApp",
     "socialNote": "Links externos. Ao simplesmente abrir esta página, nenhum dado é transmitido a esses serviços.",
     "newsTitle": "Veja as novas peças em primeira mão",
     "newsNote": "Cada peça capilar existe uma só vez. O ateliê mostra as novas peças primeiro no Instagram.",
@@ -833,7 +833,7 @@
     "metaTitle": "Desistir do contrato",
     "kicker": "Direito de arrependimento",
     "title": "Desistir do contrato",
-    "lead": "Aqui você pode desistir de um contrato celebrado on-line com a Andréia's Fashion Hair. Para isso, não é preciso ter uma conta. Você não precisa informar nenhum motivo.",
+    "lead": "Aqui você pode desistir de um contrato celebrado on-line com a Andrea’s Fashion Hair. Para isso, não é preciso ter uma conta. Você não precisa informar nenhum motivo.",
     "name": "Seu nome",
     "email": "Endereço de e-mail para a confirmação de recebimento",
     "orderNumber": "Número do pedido",
@@ -867,11 +867,11 @@
     "terms": "Termos e Condições",
     "withdrawal": "Informações sobre o direito de arrependimento",
     "shipping": "Envio e pagamento",
-    "imprintDescription": "Identificação do fornecedor da Andréia's Fashion Hair, Iserlohn.",
-    "privacyDescription": "Como a Andréia's Fashion Hair trata os seus dados.",
-    "termsDescription": "Termos e Condições da Andréia's Fashion Hair.",
+    "imprintDescription": "Identificação do fornecedor da Andrea’s Fashion Hair, Iserlohn.",
+    "privacyDescription": "Como a Andrea’s Fashion Hair trata os seus dados.",
+    "termsDescription": "Termos e Condições da Andrea’s Fashion Hair.",
     "withdrawalDescription": "Informações sobre o direito de arrependimento e modelo de formulário de arrependimento.",
-    "shippingDescription": "Custos de envio, prazos de entrega e pagamento na Andréia's Fashion Hair.",
+    "shippingDescription": "Custos de envio, prazos de entrega e pagamento na Andrea’s Fashion Hair.",
     "withdrawCta": "Desistir do contrato"
   },
   "notFound": {
@@ -905,7 +905,7 @@
   },
   "mail": {
     "greeting": "Olá, {name},",
-    "orderIntro": "muito obrigada pelo seu pedido na Andréia's Fashion Hair. Nós o recebemos em {date}, às {time}.",
+    "orderIntro": "muito obrigada pelo seu pedido na Andrea’s Fashion Hair. Nós o recebemos em {date}, às {time}.",
     "orderItems": "Seu pedido:",
     "orderShipping": "Envio: {amount}",
     "orderTotal": "Total: {amount}",
@@ -1176,7 +1176,7 @@
     "mailTitle": "Como pagar (agora ou após a nossa confirmação de aceitação):",
     "mailQr": "QR code para o aplicativo do seu banco: {url}",
     "paypalButton": "Pagar com PayPal",
-    "paypalItem": "Pedido {id} · Andréia's Fashion Hair",
+    "paypalItem": "Pedido {id} · Andrea’s Fashion Hair",
     "mailPaypal": "Prefere PayPal? {url}"
   },
   "shop": {
@@ -1238,7 +1238,7 @@
     "returnLink": "Ler as informações sobre o direito de arrependimento",
     "share": "Compartilhar com alguém de confiança",
     "shareCopied": "Link copiado",
-    "shareText": "Olha só esta peça da Andréia’s Fashion Hair: {name}",
+    "shareText": "Olha só esta peça da Andrea’s Fashion Hair: {name}",
     "trustFold": "Envio, devolução e pagamento",
     "prev": "Imagem anterior",
     "next": "Próxima imagem",
@@ -1646,7 +1646,7 @@
     "askText": "Envie uma foto do seu cabelo com luz do dia. Você recebe uma recomendação sincera antes de fazer o pedido.",
     "askForm": "Enviar solicitação",
     "updated": "Atualizado em: {date}",
-    "source": "<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>ateliê Andréia's Fashion Hair, Iserlohn.</place>",
+    "source": "<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>ateliê Andrea’s Fashion Hair, Iserlohn.</place>",
     "crumb": "Guia",
     "topics": {
       "clip-in-extensions": {

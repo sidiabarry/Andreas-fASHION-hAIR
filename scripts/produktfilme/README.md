@@ -25,7 +25,7 @@ Neue Fassung ⇒ neuer Dateiname (`-v2`, `-v3` …), sonst liefern Browser und V
   darin das Bild mit weichen Ecken (Passepartout), kleine Rauten in den Ecken, darunter ein schmales Band mit der
   römischen Kapitelziffer (I, II, III …) und einer goldenen Fortschrittslinie, die von der Ziffer nach außen wächst.
 - **Auftakt und Schluss** auf derselben Elfenbein-Karte: Der Phönix (`public/assets/brand/phoenix.svg`) zeichnet sich als
-  feine Goldlinie und füllt sich, darunter „Andréia's Fashion Hair“ und „HaarManufaktur“ mit Haarlinie. Am Schluss blendet
+  feine Goldlinie und füllt sich, darunter „Andrea’s Fashion Hair“ und „HaarManufaktur“ mit Haarlinie. Am Schluss blendet
   das Material auf die Karte zurück, die Marke verblasst; erstes und letztes Bild sind gleich → Endlosschleife ohne Sprung.
   Kurz gehalten: Auftakt 1,3 s (39 Bilder inkl. Überblendung), Schluss 0,9 s (27 Bilder) – zusammen 2,2 s je Schleife
   (`INTRO`/`OUTRO_*` in `src/cuts.ts`, `INTRO` auch in `finish.py`).

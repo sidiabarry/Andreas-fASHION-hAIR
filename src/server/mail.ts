@@ -29,7 +29,7 @@ export async function sendMail(mail: Mail): Promise<MailStatus> {
       const { createTransport } = await import("nodemailer");
       const transport = createTransport({ auth: gmail, connectionTimeout: 10_000, host: "smtp.gmail.com", port: 465, secure: true, socketTimeout: 15_000 });
       await transport.sendMail({
-        from: { address: gmail.user, name: process.env.MAIL_FROM_NAME || "Andréia's Fashion Hair" },
+        from: { address: gmail.user, name: process.env.MAIL_FROM_NAME || "Andrea’s Fashion Hair" },
         replyTo: mail.replyTo,
         subject: mail.subject.slice(0, 200),
         text: mail.text,

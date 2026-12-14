@@ -1,5 +1,5 @@
 /*
- * Andréia's Fashion Hair – Gestaltung. Seit 14.12.2026 „Atelier Royal“ (docs/DESIGN-ROYAL.md):
+ * Andrea’s Fashion Hair – Gestaltung. Seit 14.12.2026 „Atelier Royal“ (docs/DESIGN-ROYAL.md):
  * flach, Elfenbein und Tinte, Gold nur als Licht (Text, feine Linie), Haarlinien statt Kästen und Schatten,
  * Ecken 0 (Bilder, Bänder, Karten) bzw. 2 px (Knöpfe, Felder, Tags), Display-Schrift für Überschriften.
  * Dunkle Inseln nur, wo Text auf einem Foto steht (.af-ondark, .af-zone-dark). Kontraste: docs/DESIGN-TOKENS.md.
@@ -529,11 +529,13 @@ body.af-body {
 .af-social { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
 .af-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--af-rule-strong); color: var(--af-ink); transition: border-color 0.3s var(--af-ease), color 0.3s var(--af-ease); }
 .af-social a:hover { border-color: var(--af-ink); color: var(--af-gold); }
-.af-social svg { width: 18px; height: 18px; }
+.af-social svg { display: block; width: 18px; height: 18px; }
 .af-foot__legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 /* Zielgröße mind. 44 × 44 px (besucher.md Regel 5), auch für kurze Wörter wie „AGB“ */
 .af-foot__legal a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
 .af-foot li a { display: inline-flex; min-height: 44px; align-items: center; }
+/* Runde Symbolknöpfe: die allgemeine Linkregel der Fußzeile (inline-flex, links) darf sie nicht verschieben. */
+.af-foot .af-social a { display: inline-grid; place-items: center; }
 .af-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--af-rule); }
 .af-values > div { padding: 30px 28px 10px 0; }
 .af-values > div + div { padding-left: 28px; border-left: 1px solid var(--af-line); }

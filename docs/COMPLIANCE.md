@@ -1,10 +1,10 @@
-# Compliance-Grundlage – Andrea's Fashion Hair
+# Compliance-Grundlage – Andrea’s Fashion Hair
 
 **Stand:** 21.11.2026 (Abschnitt 4c neu) · **Arbeitsstand:** Deutsche Rechtstexte vollständig (`src/content/legal/*`). Übersetzungen vollständig: en, fr, es, pt, it, nl, pl, tr (siehe Abschnitt 9).
 
 > **Wichtig – bitte zuerst lesen.** Die Texte sind sorgfältig nach der Rechtslage vom November 2026 erarbeitet und an den Gesetzestexten geprüft (Quellen: `docs/QUELLEN.md`). Sie sind aber **keine Rechtsberatung**. Vor dem Livegang muss eine Rechtsanwältin/ein Rechtsanwalt oder ein Rechtstexter-Dienst (z. B. Händlerbund, IT-Recht Kanzlei, Trusted Shops) die Texte und den Bestellprozess prüfen. Steuerfragen gehören zur Steuerberatung. Die Punkte unter „Von Anwalt prüfen lassen“ (Abschnitt 5) sind dabei besonders wichtig.
 
-Inhaberin: **Andreia Pereira Da Costa**, Einzelunternehmen, Geschäftsbezeichnung „Andrea's Fashion Hair“, Flehmestr. 2, 58642 Iserlohn. Kleinunternehmerin nach § 19 UStG. Versand mit DHL. Öffentliche E-Mail: andreasfashionhair5@gmail.com.
+Inhaberin: **Andreia Pereira Da Costa**, Einzelunternehmen, Geschäftsbezeichnung „Andrea’s Fashion Hair“, Flehmestr. 2, 58642 Iserlohn. Kleinunternehmerin nach § 19 UStG. Versand mit DHL. Öffentliche E-Mail: andreasfashionhair5@gmail.com.
 
 ---
 
@@ -13,7 +13,7 @@ Inhaberin: **Andreia Pereira Da Costa**, Einzelunternehmen, Geschäftsbezeichnun
 | # | Aufgabe | Warum | Wer |
 |---|---|---|---|
 | 1 | **Rechtsprüfung** aller Texte und des Bestellablaufs durch Anwalt/Rechtstexter-Dienst; idealerweise mit Update-Service und Abmahnschutz. | Abmahnrisiko; Gesetze ändern sich laufend (2026 allein: Widerrufsbutton, Gewährleistungslabel, Verpackungsrecht). | Inhaberin |
-| 2 | **Gewerbeanmeldung** prüfen: Name muss exakt „Andreia Pereira Da Costa“ lauten; Tätigkeit „Handel mit Haarersatz, Zubehör und Pflegeprodukten“ (plus ggf. Anpassung/Anfertigung). „Andrea's Fashion Hair“ und „HaarManufaktur“ dürfen als **Geschäftsbezeichnung** geführt werden, aber Impressum, AGB und Rechnungen müssen den **bürgerlichen Namen** nennen. | § 5 DDG; Einzelunternehmer firmieren ohne Handelsregister unter ihrem Namen. Die Schreibweise „Andrea“ weicht von „Andreia“ ab. | Inhaberin |
+| 2 | **Gewerbeanmeldung** prüfen: Name muss exakt „Andreia Pereira Da Costa“ lauten; Tätigkeit „Handel mit Haarersatz, Zubehör und Pflegeprodukten“ (plus ggf. Anpassung/Anfertigung). „Andrea’s Fashion Hair“ und „HaarManufaktur“ dürfen als **Geschäftsbezeichnung** geführt werden, aber Impressum, AGB und Rechnungen müssen den **bürgerlichen Namen** nennen. | § 5 DDG; Einzelunternehmer firmieren ohne Handelsregister unter ihrem Namen. Die Schreibweise „Andrea“ weicht von „Andreia“ ab. | Inhaberin |
 | 3 | **Handwerksrecht klären** (Handwerkskammer Südwestfalen): Reiner Handel mit fertigen Haarteilen ist Gewerbe. Wer Haarteile am Kunden anpasst, schneidet, färbt oder einarbeitet, übt ggf. Tätigkeiten des **Friseurhandwerks** aus (HwO Anlage A Nr. 38, zulassungspflichtig; einen eigenen Beruf „Perückenmacher“ führt die HwO nicht mehr). Ggf. Eintragung in die Handwerksrolle/Ausnahmebewilligung. | Ordnungswidrigkeit bei unerlaubter Handwerksausübung; bei Eintragung gehört die Kammer ins Impressum. | Inhaberin |
 | 4 | **Finanzamt:** Kleinunternehmerregelung bestätigen lassen (Grenzen 2026: Vorjahresumsatz ≤ 25.000 €, laufendes Jahr ≤ 100.000 € – bei Überschreiten von 100.000 € endet die Regelung sofort). Steuernummer gehört **nicht** ins Impressum. Eine USt-IdNr. ist für Kleinunternehmer nicht Pflicht; falls eine erteilt ist, muss sie ins Impressum (§ 5 Abs. 1 Nr. 6 DDG). | Preisangaben „ohne USt nach § 19 UStG“ müssen stimmen. | Inhaberin + Steuerberatung |
 | 5 | **Verpackungsregister LUCID** registrieren **und** Versandverpackungen bei einem dualen System lizenzieren; Mengen melden. Seit 12.8.2026 gilt die EU-Verpackungsverordnung (PPWR) mit neuem deutschen Durchführungsrecht – aktuelle Pflichten bei der ZSVR prüfen. | Ohne Registrierung Vertriebsverbot und Bußgeld. | Inhaberin |

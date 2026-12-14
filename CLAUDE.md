@@ -1,4 +1,4 @@
-# Andrea's Fashion Hair – Arbeitsregeln für Claude
+# Andrea’s Fashion Hair – Arbeitsregeln für Claude
 
 Shop der HaarManufaktur von Andreia Pereira Da Costa („Andrea“), Iserlohn: Echthaar-Topper, Perücken, Pony, Haarsysteme, Pflege; Extensions (6 Methoden) nur auf Anfrage. Next.js 16 App Router, React 19, TS, next-intl, Vercel. Ton: ruhig, würdevoll, ehrlich – nie mitleidig, nie marktschreierisch.
 

@@ -72,6 +72,6 @@ Claude darf sich Freigaben nicht selbst eintragen. Wenn ihr sie wollt, legt dies
 Bewusst **nicht** installiert:
 
 - Cloud-Sitzungen (claude.ai/code) laden keine Plugins. Es ginge nur über ein Setup-Skript der Umgebung, das bei jeder Sitzung ein npm-Paket lädt und Hooks auf jeden Werkzeugaufruf legt, also fremden Code mit vollem Zugriff.
-- Lizenz: PolyForm Noncommercial. Für Kleinunternehmen (unter 5 Personen und unter 20.000 $ Umsatz im Monat) gibt es eine schriftliche kostenlose Erlaubnis. Andrea's Fashion Hair dürfte darunter fallen; bitte selbst prüfen.
+- Lizenz: PolyForm Noncommercial. Für Kleinunternehmen (unter 5 Personen und unter 20.000 $ Umsatz im Monat) gibt es eine schriftliche kostenlose Erlaubnis. Andrea’s Fashion Hair dürfte darunter fallen; bitte selbst prüfen.
 
 Lokal (Claude Code im Terminal) ist die Installation einfach: `/plugin marketplace add alexgreensh/token-optimizer`, dann `/plugin install token-optimizer@alexgreensh-token-optimizer`.

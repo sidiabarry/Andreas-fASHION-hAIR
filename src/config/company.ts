@@ -1,5 +1,5 @@
 /**
- * Firmendaten von Andréia's Fashion Hair.
+ * Firmendaten von Andrea’s Fashion Hair.
  *
  * Quelle: öffentliche Angaben auf https://www.andreasfashionhair.de/ (Stand 11/2026)
  * sowie ausdrückliche Bestätigungen des Auftraggebers (markiert).
@@ -77,7 +77,7 @@ export type Company = {
 };
 
 export const company: Company = {
-  brandName: "Andréia's Fashion Hair",
+  brandName: "Andrea’s Fashion Hair",
   // Vom Auftraggeber bestätigt (11/2026), Schreibweise exakt so.
   ownerFullName: "Andreia Pereira Da Costa",
   // Vom Auftraggeber angegeben (Einzelperson, Kleinunternehmerin, 11/2026).

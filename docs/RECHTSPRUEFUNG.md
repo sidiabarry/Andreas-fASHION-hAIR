@@ -1,6 +1,6 @@
 # Rechtsprüfung vor dem Livegang (eine Seite für die Rechtsberatung)
 
-Stand 22.11.2026. Shop: Andrea's Fashion Hair, Inhaberin Andreia Pereira Da Costa, Iserlohn, Kleinunternehmerin nach § 19 UStG. Rechtstexte in de/en/fr/es; maßgeblich ist Deutsch. Bitte diese vier Punkte prüfen und freigeben oder ändern.
+Stand 22.11.2026. Shop: Andrea’s Fashion Hair, Inhaberin Andreia Pereira Da Costa, Iserlohn, Kleinunternehmerin nach § 19 UStG. Rechtstexte in de/en/fr/es; maßgeblich ist Deutsch. Bitte diese vier Punkte prüfen und freigeben oder ändern.
 
 ## 1. Zahlungszeitpunkt (Vorkasse per Überweisung, PayPal)
 - Wortlaut (`src/content/legal/versand-zahlung.tsx`): „Vorkasse per Überweisung – zahlbar sofort nach der Bestellung, spätestens 7 Tage nach der Auftragsbestätigung; Versand nach Zahlungseingang.“ Dazu: „Sie können sofort nach der Bestellung bezahlen oder nach unserer Auftragsbestätigung. Ist ein Stück nicht verfügbar, erstatten wir bereits gezahlte Beträge unverzüglich.“

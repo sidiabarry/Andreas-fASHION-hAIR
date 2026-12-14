@@ -61,7 +61,7 @@ Hinweis zum Tarif: Nach meinem Wissensstand kann Supabase auf dem kostenlosen Ta
 2. Die angezeigten DNS-Einträge (SPF/DKIM) genau so beim Domain-Anbieter eintragen, dann in Resend **Verify**. Das dauert von Minuten bis zu Stunden und betrifft nur den Mailversand, nicht die Website.
 3. **API Keys → Create API Key** mit Berechtigung *Sending access* → wird `RESEND_API_KEY` (wird nur einmal angezeigt).
 4. Zwei Adressen festlegen:
-   - `MAIL_FROM`: Absender an der verifizierten Domain, z. B. `Andrea's Fashion Hair <bestellung@andreasfashionhair.com>` (Beispiel; die Domain muss die verifizierte sein)
+   - `MAIL_FROM`: Absender an der verifizierten Domain, z. B. `Andrea’s Fashion Hair <bestellung@andreasfashionhair.com>` (Beispiel; die Domain muss die verifizierte sein)
    - `MAIL_TO_OWNER`: das Postfach, in dem Andrea die Bestellungen erhält (naheliegend: die Adresse aus dem Impressum)
 5. AVV mit Resend abschließen. Aktuelle Grenzen des kostenlosen Tarifs auf resend.com/pricing nachsehen.
 

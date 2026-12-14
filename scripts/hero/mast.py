@@ -1,4 +1,4 @@
-"""Schriftzug „ANDRÉIA’S / FASHION HAIR“ als Pfade (Bodoni Moda, OFL, opsz 96) für ein schriftfreies SVG."""
+"""Schriftzug „ANDREA’S / FASHION HAIR“ als Pfade (Bodoni Moda, OFL, opsz 96) für ein schriftfreies SVG."""
 import sys
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
@@ -53,10 +53,10 @@ def ink_bounds(gs, glyphs):
 f500 = f"{S}/font/bodoni-" + (sys.argv[2] if len(sys.argv) > 2 else "48") + "-500.ttf"
 f400 = f"{S}/font/bodoni-" + (sys.argv[3] if len(sys.argv) > 3 else "24") + "-500.ttf"
 size1 = 200.0
-d1, w1, asc1, desc1 = outline(f500, "ANDRÉIA’S", size1, 0, 0)
+d1, w1, asc1, desc1 = outline(f500, "ANDREA’S", size1, 0, 0)
 # Zeile 1: Oberkante (inkl. Akzent) bei y = 0
 top = asc1
-d1, w1, asc1, desc1 = outline(f500, "ANDRÉIA’S", size1, 0, top)
+d1, w1, asc1, desc1 = outline(f500, "ANDREA’S", size1, 0, top)
 size2 = size1 * float(sys.argv[4] if len(sys.argv) > 4 else 0.5)
 gap = size1 * 0.16
 # Versalhöhe der Grundzeile für den Abstand

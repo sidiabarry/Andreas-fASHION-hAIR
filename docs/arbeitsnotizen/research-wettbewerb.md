@@ -1,4 +1,4 @@
-# Wettbewerbsanalyse – Andrea's Fashion Hair (Stand 20.11.2026)
+# Wettbewerbsanalyse – Andrea’s Fashion Hair (Stand 20.11.2026)
 
 Methode: Seiten per Playwright/WebFetch gelesen (Navigation, Produktseite, Guides), 6 Produktseiten-Screenshots selbst angesehen (Global Extend, Hairfusion, Rapunzel, Luxy, Verlocke-Galerieleiste, Toptress-Filter nur als Text). Nur Prinzipien, keine Texte/Bilder übernehmen.
 **Nicht erreichbar/ungeprüft:** Mia&Pia, extensions-shop.de, La Peruca (403), Ellen Wille (403), hairfabrik.de (403), Great Lengths nur Startseite. Bildaussagen unten beruhen nur dort auf Sicht, wo "gesehen" steht; sonst auf Bildunterschriften/Dateinamen/Galerie-Thumbnails.
