@@ -184,7 +184,7 @@ html[data-kf-lock], html[data-kf-lock] body { overflow: hidden; }
 }
 /* Seitliches Blatt auf breiten Tabletts und Laptops */
 @media (min-width: 901px) and (max-width: 1080px) {
-  .kf-sheet__panel { display: flex; flex-direction: column; inset: 0 0 0 auto; width: min(440px, 100%); max-height: none; padding-top: 32px; border-radius: 28px 0 0 28px; }
+  .kf-sheet__panel { display: flex; flex-direction: column; inset: 0 0 0 auto; width: min(440px, 100%); max-height: none; padding-top: 32px; border-radius: 0; }
   @starting-style { .kf-sheet[open] .kf-sheet__panel { transform: translateX(100%); } }
   .kf-sheet__foot { margin-top: auto; }
 }
