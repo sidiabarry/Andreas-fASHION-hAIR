@@ -62,6 +62,7 @@
     "current": "Idioma atual: {language}"
   },
   "hero": {
+    "aiNote": "Imagem ilustrativa · criada com IA",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "Como *renascer.*",
     "line2": "Mais comprimento. *Mais volume.*",
@@ -731,6 +732,7 @@
     "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas sobre fundo escuro",
     "craftAlt": "Mãos que, com uma agulha fina, implantam fios de cabelo um a um em uma base delicada",
     "mirrorAlt": "Uma mulher diante de um espelho de moldura dourada, sorrindo e tocando o cabelo",
+    "portraitAlt": "Andréia Pereira Da Costa sentada em uma cadeira de salão preta; ao fundo, um quadro com ramos de oliveira",
     "schemaJobTitle": "Fundadora e proprietária"
   },
   "consult": {

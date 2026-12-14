@@ -1,0 +1,348 @@
+/*
+ * Titelseite (HeroCover) – Bereich home-design.
+ * Modemagazin: randloses Bild im Fensterlicht, links der Schriftzug (H1) mit Titelzeile, Versprechen und Hauptknopf,
+ * unten die Bedarfe als nummerierte Titelzeilen auf hellem Glas (wie die Kopfleiste: das Bild liegt zwischen zwei Glasbändern).
+ * Querformat: alles liegt auf dem Bild. Hochformat (Handy, Tablet hochkant): Schriftzug über dem Kopf, darunter auf Elfenbein
+ * Titelzeile und Hauptknopf im ersten Bildschirm. Kein JavaScript; das Bild kommt einmal ruhig an (nur transform).
+ */
+.af-cover {
+  --cv-ivory: #f7f0e5;
+  --cv-soft: rgba(247, 240, 229, 0.9);
+  --cv-gold: #f3cb6c;
+  /* linke Kante wie im Bild der Inhaberin (115 von 2000 Bildpunkten) */
+  --cv-pad: max(20px, 5.75vw);
+  --cv-h: max(620px, min(calc(100svh - var(--af-nav-h)), 56.25vw));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--af-nav-h);
+  height: var(--cv-h);
+  display: grid;
+  grid-template-columns: var(--cv-pad) minmax(0, 1fr) var(--cv-pad);
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #6d5e4d;
+  color: var(--cv-ivory);
+}
+
+/* ---------- Bild ---------- */
+.af-cover__stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.af-cover__stage picture { display: contents; }
+.af-cover__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 0%;
+  transform-origin: 72% 28%;
+  animation: af-cover-arrive 2.8s var(--af-ease-out) both;
+}
+@keyframes af-cover-arrive {
+  from { transform: scale(1.05); }
+  to { transform: none; }
+}
+/* Leichte Vertiefung der Wand hinter dem Text (Kontrast ≥ 4,5:1), das Licht am Boden bleibt sichtbar */
+.af-cover__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 74% at 16% 46%, rgba(36, 24, 14, 0.56) 0%, rgba(36, 24, 14, 0.34) 50%, rgba(36, 24, 14, 0) 100%),
+    radial-gradient(ellipse 36% 34% at 24% 76%, rgba(36, 24, 14, 0.3) 0%, rgba(36, 24, 14, 0) 100%),
+    linear-gradient(90deg, rgba(36, 24, 14, 0.22) 0%, rgba(36, 24, 14, 0) 46%);
+}
+.af-cover__note {
+  position: absolute;
+  top: 16px;
+  right: var(--cv-pad);
+  margin: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: var(--af-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--af-ink);
+  background: color-mix(in srgb, var(--af-bg) 74%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  hyphens: none;
+}
+
+/* ---------- Titel links ---------- */
+.af-cover__copy {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 2.1svh, 22px);
+  width: min(100%, clamp(330px, 40vw, 660px));
+  padding-block: clamp(18px, 3svh, 36px);
+}
+.af-cover__top,
+.af-cover__head { display: contents; }
+.af-cover__kicker { order: 0; }
+.af-cover__mast { order: 1; }
+.af-cover__title { order: 2; }
+.af-cover__lead { order: 3; }
+.af-cover__actions { order: 4; }
+.af-cover__kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--af-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cv-soft);
+  text-shadow: 0 1px 12px rgba(30, 20, 12, 0.35);
+  hyphens: none;
+}
+.af-cover__kicker::before { content: ""; width: 34px; height: 1px; background: var(--cv-gold); flex: none; }
+.af-cover__mast { margin: 0 0 clamp(2px, 0.9svh, 12px); width: min(100%, 38vw, 98svh, 640px); line-height: 0; }
+.af-cover__mast svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--cv-ivory); filter: drop-shadow(0 2px 22px rgba(30, 20, 12, 0.28)); }
+.af-cover__title {
+  margin: 0;
+  font-family: var(--af-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, min(3vw, 5.4svh), 3.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--cv-ivory);
+  text-shadow: 0 1px 16px rgba(30, 20, 12, 0.3);
+  text-wrap: balance;
+  hyphens: none;
+}
+.af-cover__title em { font-style: italic; color: var(--cv-gold); }
+.af-cover__lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.08vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--cv-soft);
+  text-shadow: 0 1px 14px rgba(30, 20, 12, 0.4);
+  text-wrap: pretty;
+}
+.af-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 2px; }
+.af-cover__primary {
+  min-height: 54px;
+  padding: 0 26px;
+  color: #1e1813;
+  background: linear-gradient(135deg, #f8d470 0%, #e8ae23 54%, #d39614 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 251, 236, 0.75), inset 0 -1px 0 rgba(120, 80, 6, 0.25), 0 16px 34px -16px rgba(30, 18, 6, 0.75);
+}
+.af-cover__primary svg { transition: transform 0.5s var(--af-ease); }
+.af-cover__primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 251, 236, 0.85), 0 20px 40px -16px rgba(30, 18, 6, 0.8); }
+.af-cover__primary:hover svg { transform: translateX(5px); }
+.af-cover__primary:focus-visible { outline: 2px solid var(--cv-ivory); outline-offset: 3px; }
+.af-cover .af-cover__copy .h-link {
+  color: var(--cv-ivory);
+  text-shadow: 0 1px 12px rgba(30, 20, 12, 0.45);
+  background:
+    linear-gradient(var(--cv-gold), var(--cv-gold)) left calc(100% - 8px) / 0 1px no-repeat,
+    linear-gradient(rgba(247, 240, 229, 0.55), rgba(247, 240, 229, 0.55)) left calc(100% - 8px) / 100% 1px no-repeat;
+}
+.af-cover .af-cover__copy .h-link:hover { color: var(--cv-gold); background-size: 100% 1px, 100% 1px; }
+.af-cover .af-cover__ask { display: none; }
+
+/* ---------- Titelzeilen unten (Bedarfe) auf hellem Glas ---------- */
+.af-cover__lines {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  padding: 0 var(--cv-pad);
+  color: var(--af-ink);
+  background: color-mix(in srgb, var(--af-bg) 82%, transparent);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.af-cover__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding-right: clamp(16px, 2vw, 32px);
+  font-family: var(--af-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--af-ink);
+  hyphens: none;
+}
+.af-cover__dot { width: 7px; height: 7px; border-radius: 50%; background: #2f8a4b; box-shadow: 0 0 0 4px rgba(47, 138, 75, 0.16); flex: none; }
+.af-cover__lineslabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.af-cover__lines ul { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 0; padding: 0; list-style: none; }
+.af-cover__lines li { min-width: 0; border-left: 1px solid var(--af-line); }
+.af-cover__lines a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 3px 9px;
+  height: 100%;
+  min-height: 44px;
+  padding: 16px clamp(10px, 1.2vw, 20px) 17px;
+  color: var(--af-ink);
+  text-decoration: none;
+  transition: background 0.4s var(--af-ease);
+}
+.af-cover__lines a:hover { background: rgba(255, 255, 255, 0.45); }
+.af-cover__lines a:focus-visible { outline: 2px solid var(--af-gold); outline-offset: -2px; }
+.af-cover__no { font-family: var(--af-display); font-style: italic; font-size: 1.05rem; line-height: 1; color: var(--af-gold); }
+.af-cover__cat {
+  align-self: center;
+  font-family: var(--af-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--af-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  hyphens: none;
+}
+.af-cover__need {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--af-display);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.2vw, 1.28rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  hyphens: manual;
+}
+.af-cover__need svg { flex: none; opacity: 0; transform: translateX(-6px); color: var(--af-gold); transition: opacity 0.4s var(--af-ease), transform 0.5s var(--af-ease); }
+.af-cover__lines a:hover .af-cover__need svg,
+.af-cover__lines a:focus-visible .af-cover__need svg { opacity: 1; transform: none; }
+
+/* Schmale Querformate (Tablet quer, kleine Laptops): Live-Zahl über die Titelzeilen */
+@media (max-width: 1180px) and (min-width: 760px) and (min-aspect-ratio: 9/10) {
+  .af-cover__lines { grid-template-columns: minmax(0, 1fr); }
+  .af-cover__live { padding: 10px 0 0; }
+  .af-cover__lines li:first-child { border-left: 0; }
+  .af-cover__lines a { padding-block: 8px 12px; padding-left: 0; }
+  .af-cover__lines li + li a { padding-left: clamp(10px, 1.2vw, 20px); }
+}
+/* Niedrige Querformate: ruhiger stapeln, damit nichts an die Glasleiste stößt */
+@media (max-height: 760px) and (min-aspect-ratio: 9/10) and (min-width: 760px) {
+  .af-cover__copy { gap: 10px; }
+  .af-cover__lead { font-size: 0.98rem; line-height: 1.5; }
+  .af-cover__primary { min-height: 50px; }
+}
+
+/* ---------- Hochformat (Handy, Tablet hochkant): Titelblatt wie das Bild der Inhaberin ----------
+ * Ruhig und flach, ohne Effekte: das ganze Bild randlos im ersten Bildschirm, oben auf der dunklen Wand der Schriftzug
+ * in Elfenbein (Kontrast 6–10 : 1 ohne Abdunkeln), darunter die Ortszeile. Unten, wo Top und Haar ohnehin dunkel sind,
+ * Titelzeile, ein schlichter Elfenbein-Knopf und der Frageweg; nur ein leichter neutraler Schatten an der Unterkante.
+ * Der KI-Hinweis steht klein und waagerecht als Bildzeile darunter. Versprechen und Bedarfe folgen auf Elfenbein.
+ */
+@media (max-width: 759px), (max-aspect-ratio: 9/10) {
+  .af-cover {
+    --cv-pad: 24px;
+    --cv-stage: clamp(540px, calc(100svh - var(--af-nav-h)), 190vw);
+    --cv-mast: min(78vw, 480px);
+    display: block;
+    height: auto;
+    padding-bottom: 8px;
+    color: var(--af-ink);
+    background: var(--af-bg);
+  }
+  .af-cover__stage { position: relative; inset: auto; z-index: 0; height: var(--cv-stage); background: #5a4a3a; }
+  .af-cover__img { object-position: 50% 0%; transform-origin: 50% 40%; }
+  .af-cover__scrim { background: linear-gradient(0deg, rgba(14, 10, 8, 0.46) 0%, rgba(14, 10, 8, 0.26) 18%, rgba(14, 10, 8, 0) 38%); }
+  .af-cover__copy { display: block; width: auto; padding: 0; }
+  .af-cover__top,
+  .af-cover__head { position: absolute; left: 0; right: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .af-cover__top > *,
+  .af-cover__head > * { pointer-events: auto; }
+  .af-cover__top { top: clamp(22px, 3.6svh, 36px); gap: 12px; }
+  .af-cover__mast { order: 0; width: var(--cv-mast); margin: 0; }
+  .af-cover__mast svg { filter: drop-shadow(0 1px 16px rgba(20, 14, 9, 0.25)); }
+  .af-cover__kicker { order: 1; font-size: 0.75rem; letter-spacing: 0.24em; color: var(--cv-ivory); text-shadow: none; }
+  .af-cover__kicker::before { display: none; }
+  .af-cover__head { top: 0; height: var(--cv-stage); justify-content: flex-end; gap: 16px; padding: 0 var(--cv-pad) 32px; color: var(--cv-ivory); }
+  .af-cover__title { font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1; text-align: center; color: var(--cv-ivory); text-shadow: 0 1px 18px rgba(14, 10, 8, 0.35); }
+  .af-cover__title em { color: #f1d9a6; }
+  .af-cover__actions { flex-direction: column; align-items: center; gap: 4px; margin: 0; }
+  .af-cover .af-cover__primary {
+    min-height: 52px;
+    padding: 0 30px;
+    border-radius: 2px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #1e1813;
+    background: #f7f0e5;
+    box-shadow: none;
+  }
+  .af-cover .af-cover__primary:hover { background: #fffaf1; transform: none; box-shadow: none; }
+  .af-cover .af-cover__primary:focus-visible { outline: 2px solid #f7f0e5; outline-offset: 3px; }
+  .af-cover .af-cover__ask { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+  .af-cover__actions [data-has-ask] { display: none; }
+  /* KI-Hinweis: kleine waagerechte Bildzeile rechts an der Unterkante, wie ein Fotonachweis */
+  .af-cover__note {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    padding: 0 var(--cv-pad) 6px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    text-align: right;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: rgba(247, 240, 229, 0.9);
+  }
+  /* Darunter auf Elfenbein: das Versprechen, dann Live-Zahl und Bedarfe */
+  .af-cover__lead { margin: 0; padding: 28px var(--cv-pad) 0; max-width: 46ch; font-size: 1.0625rem; line-height: 1.6; color: var(--af-muted); text-shadow: none; }
+  .af-cover__lines { display: block; margin: 26px var(--cv-pad) 0; padding: 0; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .af-cover__live { padding: 0 0 18px; }
+  .af-cover__lineslabel { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; padding: 0 0 10px; font-family: var(--af-display); font-style: italic; font-size: 1.35rem; line-height: 1.1; }
+  .af-cover__lines ul { display: block; border-top: 1px solid var(--af-line); }
+  .af-cover__lines li { border-left: 0; border-bottom: 1px solid var(--af-line); }
+  .af-cover__lines a { grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 13px 2px; min-height: 62px; }
+  .af-cover__lines a:hover { background: none; }
+  .af-cover__no { grid-row: 1 / 3; font-size: 1.3rem; }
+  .af-cover__cat { grid-column: 2; grid-row: 1; }
+  .af-cover__need { grid-column: 2 / 4; grid-row: 2; font-size: 1.28rem; }
+  .af-cover__need svg { opacity: 0.85; transform: none; }
+}
+/* Sehr kleine Handys (SE): Cover passt in den Bildschirm, Knopf bleibt einzeilig */
+@media (max-width: 359px) {
+  .af-cover { --cv-pad: 18px; --cv-stage: clamp(470px, calc(100svh - var(--af-nav-h)), 190vw); }
+  .af-cover__kicker { letter-spacing: 0.16em; }
+  .af-cover__title { font-size: 1.95rem; }
+  .af-cover__head { gap: 12px; }
+  .af-cover .af-cover__primary { padding: 0 20px; letter-spacing: 0.1em; }
+}
+/* Tablet hochkant: großzügigere Ränder, Bedarfe in zwei Spalten */
+@media (min-width: 600px) and (max-aspect-ratio: 9/10) {
+  .af-cover { --cv-pad: 6vw; --cv-mast: min(66vw, 540px); }
+  .af-cover__title { font-size: clamp(3rem, 7vw, 4rem); }
+  .af-cover__lead { max-width: 60ch; }
+  .af-cover__lines ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; border-top: 0; }
+  .af-cover__lines li:nth-child(-n + 2) { border-top: 1px solid var(--af-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-cover__img { animation: none; }
+}
+html[data-motion="paused"] .af-cover__img { animation: none; }
+@media (forced-colors: active) {
+  .af-cover__scrim { display: none; }
+  .af-cover__mast svg { color: CanvasText; }
+}

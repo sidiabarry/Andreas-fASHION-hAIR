@@ -98,11 +98,12 @@ export function Concerns({ t, whatsapp, whatsappNote }: { t: ConcernTexts; whats
   );
 }
 
-/** Drei Schritte mit goldenem Faden, der sich beim Erscheinen einmal durchzieht. */
+/** Drei Schritte mit goldenem Faden, der sich beim Erscheinen einmal durchzieht. Das Goldfeld bleibt hier nur ein
+ * kaum sichtbarer Staub: Ein Partikelfaden quer durch Ziffern und Überschriften störte das Lesen. */
 export function Steps({ t }: { t: { title: string; items: { title: string; text: string }[]; cta: string } }) {
   const numerals = ["I", "II", "III"];
   return (
-    <section aria-labelledby="steps-title" className="steps" data-fx="thread" data-fx-a="0.45" data-fx-ma="0.25" data-fx-s="0.62" data-fx-x="0" data-fx-y="-0.02">
+    <section aria-labelledby="steps-title" className="steps" data-fx="dust" data-fx-a="0.12" data-fx-ma="0.08" data-fx-s="1">
       <div className="af-wrap">
         <header className="h-head h-head--center h-in">
           <h2 className="h-title" id="steps-title">

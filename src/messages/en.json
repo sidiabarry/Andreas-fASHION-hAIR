@@ -62,6 +62,7 @@
     "current": "Current language: {language}"
   },
   "hero": {
+    "aiNote": "Illustrative image · made with AI",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "As if *reborn.*",
     "line2": "More length. *More fullness.*",
@@ -731,6 +732,7 @@
     "imageAlt": "Phoenix wings made of golden strands of hair against a dark background",
     "craftAlt": "Hands using a fine needle to work single hairs into a thin base",
     "mirrorAlt": "A woman in front of a gold-framed mirror, smiling as she touches her hair",
+    "portraitAlt": "Andréia Pereira Da Costa sitting in a black salon chair, with a picture of olive branches behind her",
     "schemaJobTitle": "Founder and owner"
   },
   "consult": {

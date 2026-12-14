@@ -10,14 +10,23 @@
 .aa-quote--big { padding: 0; border: 0; justify-items: center; text-align: center; }
 .aa-quote--big blockquote { font-size: clamp(1.7rem, 3.4vw, 2.9rem); max-width: 26ch; text-wrap: balance; }
 
-/* Eröffnung */
-.aa-open { position: relative; min-height: max(640px, 100svh); display: grid; align-items: end; isolation: isolate; overflow: hidden; padding-top: var(--af-nav-h); }
-.aa-open__media { position: absolute; inset: 0; z-index: -1; }
-.aa-open__media img { object-fit: cover; object-position: 50% 40%; }
-.aa-open__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--af-bg) 8%, rgba(251, 247, 241, 0.86) 46%, rgba(251, 247, 241, 0.25) 100%), linear-gradient(90deg, rgba(251, 247, 241, 0.7) 0%, transparent 70%); }
-.aa-open__in { display: grid; gap: 26px; justify-items: start; padding-block: 120px 64px; }
+/* Eröffnung: Text links, Andréias echtes Porträt rechts (Passepartout mit Goldlinie); am Handy zuerst ihr Gesicht */
+.aa-open { position: relative; padding-top: var(--af-nav-h); overflow: hidden; }
+.aa-open__grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(32px, 6vw, 96px); min-height: min(max(640px, calc(100svh - var(--af-nav-h))), 980px); padding-block: clamp(40px, 6vw, 88px); }
+.aa-open__in { display: grid; gap: 26px; justify-items: start; }
 .aa-open__in .h-title { max-width: 14ch; }
-.aa-open__note { position: absolute; right: 16px; top: calc(var(--af-nav-h) + 12px); font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--af-ink) 60%, transparent); }
+.aa-portrait { margin: 0; display: grid; gap: 16px; justify-self: end; width: min(100%, 520px); }
+.aa-portrait__frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; box-shadow: 0 40px 80px -46px rgba(74, 52, 28, 0.55); outline: 1px solid color-mix(in srgb, var(--af-gold) 45%, transparent); outline-offset: 12px; }
+.aa-portrait__frame img { object-fit: cover; object-position: 50% 30%; }
+.aa-portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 14px 2px 0; border-top: 1px solid var(--af-line); }
+.aa-portrait__name { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.1; }
+.aa-portrait__role { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+@media (max-width: 899px) {
+  .aa-open__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 34px; padding-block: 18px 56px; }
+  .aa-portrait { order: -1; justify-self: stretch; width: 100%; }
+  .aa-portrait__frame { aspect-ratio: 4 / 5; outline-offset: 8px; }
+  .aa-portrait__frame img { object-position: 50% 18%; }
+}
 .aa-index ol { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .aa-index a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--af-ink) 18%, transparent); border-radius: 999px; font-size: 0.86rem; color: color-mix(in srgb, var(--af-ink) 88%, transparent); background: color-mix(in srgb, var(--af-bg) 40%, transparent); backdrop-filter: blur(6px); transition: border-color 0.3s; }
 .aa-index a:hover { border-color: var(--af-gold); }

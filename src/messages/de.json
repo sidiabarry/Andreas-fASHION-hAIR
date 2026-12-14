@@ -62,6 +62,7 @@
     "current": "Aktuelle Sprache: {language}"
   },
   "hero": {
+    "aiNote": "Symbolbild · mit KI erstellt",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "Wie neu *geboren.*",
     "line2": "Mehr Länge. *Mehr Fülle.*",
@@ -731,6 +732,7 @@
     "imageAlt": "Phönixflügel aus goldenen Haarsträhnen vor dunklem Grund",
     "craftAlt": "Hände, die mit einer feinen Nadel einzelne Haare in eine dünne Basis einarbeiten",
     "mirrorAlt": "Eine Frau vor einem goldgerahmten Spiegel, die lächelnd ihr Haar berührt",
+    "portraitAlt": "Andréia Pereira Da Costa sitzt in einem schwarzen Friseurstuhl, hinter ihr ein Bild mit Olivenzweigen",
     "schemaJobTitle": "Gründerin und Inhaberin"
   },
   "consult": {

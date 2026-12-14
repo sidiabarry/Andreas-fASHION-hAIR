@@ -16,7 +16,7 @@ import { company } from "@/config/company";
 import { getProductById, productText } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { aboutPageJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { aboutPageJsonLd, breadcrumbJsonLd, FOUNDER_NAME } from "@/lib/jsonld";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 
 import "@/components/home/home.css";
@@ -25,12 +25,14 @@ import "./about.css";
 export async function generateMetadata({ params }: PageProps<"/[locale]/ueber-andrea">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return pageMetadata({ description: t("metaDescription"), locale: locale as Locale, path: "/ueber-andrea", title: t("metaTitle") });
+  return pageMetadata({ description: t("metaDescription"), image: "/assets/og/andreia.jpg", imageAlt: t("portraitAlt"), locale: locale as Locale, path: "/ueber-andrea", title: t("metaTitle") });
 }
 
 /** „Für jede Haarfarbe“: echte Stücke aus dem Atelier, hell bis dunkel, glatt bis lockig. */
 const COLOR_IDS = [427, 425, 422, 287, 426, 415, 58, 424];
 const imageOf = (id: number, fallback: string) => getProductById(id)?.image ?? fallback;
+/** Echtes Foto von Andréia (vom Inhaber bereitgestellt, unbearbeitet). */
+const PORTRAIT = "/assets/content/andreia.jpg";
 
 type Chapter = { label: string; title: string; text: string; quote?: string };
 
@@ -78,7 +80,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
   return (
     <main className="home about">
       <JsonLd
-        data={aboutPageJsonLd({ description: t("metaDescription"), jobTitle: t("schemaJobTitle"), locale, name: t("metaTitle"), url: pageUrl })}
+        data={aboutPageJsonLd({ description: t("metaDescription"), image: `${siteUrl()}${PORTRAIT}`, jobTitle: t("schemaJobTitle"), locale, name: t("metaTitle"), url: pageUrl })}
       />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -89,29 +91,37 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
       <FieldMount />
       <Reveal />
 
+      {/* Eröffnung: Andréia selbst, echtes Foto ohne Retusche (Vertrauen durch Belege, besucher.md Regel 8) */}
       <section aria-labelledby="about-title" className="aa-open">
-        <div aria-hidden="true" className="aa-open__media">
-          <Image alt="" fill priority sizes="100vw" src="/assets/content/phoenix.jpg" />
+        <div className="af-wrap aa-open__grid">
+          <div className="aa-open__in">
+            <p className="h-eyebrow">{t("kicker")}</p>
+            <h1 className="h-title h-title--xl" id="about-title">
+              <Words text={t("title")} />
+            </h1>
+            <p className="h-lead">{t("lead")}</p>
+            <nav aria-label={t("chaptersLabel")} className="aa-index">
+              <ol>
+                {chapters.map((c, i) => (
+                  <li key={c.label}>
+                    <a href={`#kapitel-${i + 1}`}>
+                      <span>{String(i + 1).padStart(2, "0")}</span> {c.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+          <figure className="aa-portrait">
+            <div className="aa-portrait__frame">
+              <Image alt={t("portraitAlt")} fill priority quality={80} sizes="(max-width: 899px) 100vw, 42vw" src={PORTRAIT} />
+            </div>
+            <figcaption>
+              <span className="aa-portrait__name">{FOUNDER_NAME}</span>
+              <span className="aa-portrait__role">{t("schemaJobTitle")}</span>
+            </figcaption>
+          </figure>
         </div>
-        <div className="af-wrap aa-open__in">
-          <p className="h-eyebrow">{t("kicker")}</p>
-          <h1 className="h-title h-title--xl" id="about-title">
-            <Words text={t("title")} />
-          </h1>
-          <p className="h-lead">{t("lead")}</p>
-          <nav aria-label={t("chaptersLabel")} className="aa-index">
-            <ol>
-              {chapters.map((c, i) => (
-                <li key={c.label}>
-                  <a href={`#kapitel-${i + 1}`}>
-                    <span>{String(i + 1).padStart(2, "0")}</span> {c.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </div>
-        <span className="aa-open__note">{symbol}</span>
       </section>
 
       {/* 1 Rio: die Zahl als Bild */}

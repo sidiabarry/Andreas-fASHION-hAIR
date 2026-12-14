@@ -273,7 +273,7 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
 }
 
 /** „Über Andréia“: Seite und Person. Keine Angaben mit Gesundheitsbezug, kein Foto (Bilder der Seite sind Symbolbilder). */
-export function aboutPageJsonLd(input: { locale: Locale; url: string; name: string; description: string; jobTitle: string }) {
+export function aboutPageJsonLd(input: { locale: Locale; url: string; name: string; description: string; jobTitle: string; image?: string | null }) {
   return {
     "@context": SCHEMA,
     "@type": "AboutPage",
@@ -286,6 +286,7 @@ export function aboutPageJsonLd(input: { locale: Locale; url: string; name: stri
       "@type": "Person",
       "@id": ids.founder(),
       ...(company.ownerFullName && company.ownerFullName !== FOUNDER_NAME ? { alternateName: company.ownerFullName } : {}),
+      ...(input.image ? { image: { "@type": "ImageObject", contentUrl: input.image, url: input.image } } : {}),
       jobTitle: input.jobTitle,
       knowsLanguage: ["pt-BR", "de"],
       name: FOUNDER_NAME,

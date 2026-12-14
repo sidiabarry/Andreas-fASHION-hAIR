@@ -4,8 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FieldMount } from "@/components/fx/FieldMount";
 import { Dock } from "@/components/home/Dock";
 import type { CompassNeed } from "@/components/home/HairZoneCompass";
-import { HeroShowcase, type ShowcaseTexts } from "@/components/home/HeroShowcase";
-import type { SpotlightPiece } from "@/components/home/HeroSpotlight";
+import { HeroCover, type CoverTexts } from "@/components/home/HeroCover";
 import { PieceCard, type CardTexts } from "@/components/home/PieceCard";
 import { Reveal } from "@/components/home/Reveal";
 import { Bespoke } from "@/components/home/scenes/Bespoke";
@@ -89,28 +88,18 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     return { color, image: studio(p.id), label: t("home.ext.view", { color, name: text.name }), name: text.name, price: formatPrice(p.priceCents, locale), slug: p.slug, unit: unitLine };
   });
 
-  // Hero (Schaufenster): Extensions mit Preis im Wechsel, Live-Zahl echter Einzelstücke, Film in drei Kapiteln
-  const spotlight: SpotlightPiece[] = pieces.map((p) => ({ flag: null, image: p.image, name: p.name, price: p.price, slug: p.slug, subtitle: p.color, unit: p.unit }));
+  // Titelseite: Live-Zahl echter Einzelstücke, Bedarfe als Titelzeilen, ehrlicher KI-Hinweis zum Bild
   const uniqueOpen = products.filter((p) => isUnique(p) && !p.sold && !sold.has(p.slug)).length;
-  const showcase: ShowcaseTexts = {
-    chapters: [1, 2, 3].map((n) => ({ label: t(`hero.ch${n}`), title: t(`hero.line${n}`) })),
+  const cover: CoverTexts = {
+    aiNote: t("hero.aiNote"),
+    ask: whatsappHref ? { href: whatsappHref, label: t("product.askWhatsappShort"), note: whatsappNote } : null,
     ctaCustom: t("hero.ctaCustom"),
     ctaExtensions: t("hero.ctaExtensions"),
-    customKicker: t("home.custom.kicker"),
-    customTitle: t("home.custom.title"),
+    kicker: t("hero.kicker"),
     lead: t("hero.lead"),
     live: t("hero.liveCount", { count: uniqueOpen }),
-    needs: VISIBLE_CATEGORY_IDS.map((id) => ({ id, label: t(`categories.${id}.need`) })),
+    needs: VISIBLE_CATEGORY_IDS.map((id) => ({ id, label: t(`categories.${id}.label`), need: t(`categories.${id}.need`) })),
     needsLabel: t("hero.needsLabel"),
-    pause: t("hero.pause"),
-    play: t("hero.play"),
-    spotlightNext: t("hero.spotlightNext"),
-    spotlightNote: t("home.ext.imageNote"),
-    spotlightPrev: t("hero.spotlightPrev"),
-    spotlightShow: t.raw("hero.spotlightShow") as string,
-    spotlightTitle: t("home.ext.galleryLabel"),
-    ask: whatsappHref ? { href: whatsappHref, label: t("product.askWhatsappShort"), note: whatsappNote } : null,
-    symbolImage,
     title: t("hero.line1"),
   };
 
@@ -176,7 +165,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <FieldMount />
       <Reveal />
 
-      <HeroShowcase pieces={spotlight} priceNote={<PriceNote locale={locale} />} t={showcase} />
+      <HeroCover t={cover} />
 
       <Ribbon items={strings("home.ribbon", v)} label={t("home.ribbonLabel")} />
 
