@@ -1,5 +1,5 @@
 /*
- * „Über Andréia“ – sieben Kapitel, jedes mit eigenem Layout. Baut auf home.css auf (Bereich home-design).
+ * „Über Andrea“ – sieben Kapitel, jedes mit eigenem Layout. Baut auf home.css auf (Bereich home-design).
  * Atelier Royal: Bilder ohne Ecken und Schatten, Gliederung über Haarlinien, Gold nur als Licht (Ziffern, Zitatlinie).
  */
 .about .aa-ch { position: relative; padding-block: var(--h-section); }
@@ -13,7 +13,7 @@
 .aa-quote--big { padding: 0; border: 0; justify-items: center; text-align: center; }
 .aa-quote--big blockquote { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.2; max-width: 26ch; text-wrap: balance; }
 
-/* Eröffnung: Text links, Andréias echtes Porträt rechts im Passepartout (Haarlinie mit Abstand); am Handy zuerst ihr Gesicht */
+/* Eröffnung: Text links, Andreas echtes Porträt rechts im Passepartout (Haarlinie mit Abstand); am Handy zuerst ihr Gesicht */
 .aa-open { position: relative; padding-top: var(--af-nav-h); overflow: hidden; }
 .aa-open__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); align-items: center; min-height: min(max(640px, calc(100svh - var(--af-nav-h))), 980px); padding-block: clamp(40px, 6vw, 88px); }
 .aa-open__in { grid-column: 1 / span 6; display: grid; gap: 24px; justify-items: start; }

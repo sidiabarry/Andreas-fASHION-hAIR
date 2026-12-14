@@ -12,7 +12,7 @@ type BridgeTexts = { kicker: string; title: string; quote: string; by: string; p
 
 /**
  * Die Frau hinter der Manufaktur: redaktionelle Doppelseite direkt nach der Auswahl. Links das echte Porträt
- * (unbearbeitet, wie auf „Über Andréia“) über die volle Höhe des Bandes, rechts Titel, ihr Satz groß in der
+ * (unbearbeitet, wie auf „Über Andrea“) über die volle Höhe des Bandes, rechts Titel, ihr Satz groß in der
  * Display-Antiqua (wie das Phönix-Zitat auf der Über-Seite) und der Phönix als Zeichen für Vorher und Nachher.
  * Am Handy steht das Porträt fast randlos vor dem Text. Die lange Geschichte bleibt auf der Über-Seite.
  * Sprungmarke #geschichte für ältere Links.

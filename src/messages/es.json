@@ -35,7 +35,7 @@
     "craft": "Artesanía",
     "story": "Historia",
     "consultation": "Asesoramiento",
-    "about": "Sobre Andréia",
+    "about": "Sobre Andrea",
     "contact": "Contacto",
     "wigs": "Pelucas y toppers",
     "topper": "Toppers",
@@ -73,7 +73,7 @@
     "line1": "Como *volver a nacer.*",
     "line2": "Más largo. *Más volumen.*",
     "line3": "Más *usted.*",
-    "lead": "Más longitud, más volumen, plenamente usted: extensiones de cabello natural y, además, toppers y pelucas que Andréia confecciona a mano en Iserlohn, cada pieza única. Acuerda personalmente con usted el color y la cantidad antes de que su pedido quede confirmado.",
+    "lead": "Más longitud, más volumen, plenamente usted: extensiones de cabello natural y, además, toppers y pelucas que Andrea confecciona a mano en Iserlohn, cada pieza única. Acuerda personalmente con usted el color y la cantidad antes de que su pedido quede confirmado.",
     "chapters": "Capítulos de la película",
     "ch1": "Brasa",
     "ch2": "Fénix",
@@ -82,8 +82,8 @@
     "play": "Reanudar el movimiento",
     "replay": "Volver a verlo",
     "trust": [
-      "Cabello natural, hecho a mano por Andréia",
-      "Asesoramiento personal de Andréia",
+      "Cabello natural, hecho a mano por Andrea",
+      "Asesoramiento personal de Andrea",
       "Pago solo tras su confirmación",
       "Envío con {carrier}, también al extranjero"
     ],
@@ -240,12 +240,12 @@
     },
     "hand": {
       "kicker": "La mujer detrás del taller",
-      "title": "Andréia conoce la pérdida de cabello por experiencia propia.",
-      "lead": "Andréia trabaja con cabello desde los 19 años, empezando en Río de Janeiro. Conoce la pérdida de cabello por experiencia propia y lleva ella misma una pieza que fabricó con sus manos. Por eso, para ella cuenta lo siguiente: tiene que ser auténtico y tiene que resistir el día a día.",
+      "title": "Andrea conoce la pérdida de cabello por experiencia propia.",
+      "lead": "Andrea trabaja con cabello desde los 19 años, empezando en Río de Janeiro. Conoce la pérdida de cabello por experiencia propia y lleva ella misma una pieza que fabricó con sus manos. Por eso, para ella cuenta lo siguiente: tiene que ser auténtico y tiene que resistir el día a día.",
       "quote": "«Cuando el cabello vuelve, se es otra persona. Es como volver a nacer.»",
-      "by": "Andréia, fundadora de la HaarManufaktur",
-      "cta": "Leer la historia de Andréia",
-      "visitTitle": "Conozca a Andréia en el taller",
+      "by": "Andrea, fundadora de la HaarManufaktur",
+      "cta": "Leer la historia de Andrea",
+      "visitTitle": "Conozca a Andrea en el taller",
       "visitCta": "Concertar una cita por WhatsApp",
       "imageAlt": "Una mujer ante un espejo con marco dorado, tocándose el cabello",
       "phoenix": "Su símbolo es el fénix. Representa el antes y el después."
@@ -311,7 +311,7 @@
     },
     "close": {
       "title": "Como *volver a nacer.*",
-      "lead": "¿No sabe qué le va? Escriba a Andréia, si puede con una foto de su cabello con luz natural. O visite el taller en Iserlohn.",
+      "lead": "¿No sabe qué le va? Escriba a Andrea, si puede con una foto de su cabello con luz natural. O visite el taller en Iserlohn.",
       "imageAlt": "Alas de fénix hechas de mechones dorados que se elevan desde una brasa"
     },
     "need": {
@@ -382,7 +382,7 @@
   },
   "product": {
     "waMessage": {
-      "greeting": "Hola, Andréia: me interesa esta pieza:",
+      "greeting": "Hola, Andrea: me interesa esta pieza:",
       "length": "Largo {value}",
       "base": "Base {value}",
       "height": "Mi estatura: {value} cm",
@@ -465,7 +465,7 @@
     "compareTitleStaged": "Imagen editada y foto original",
     "compareLabelStaged": "Mover la comparación: imagen editada a la izquierda, foto original sin editar a la derecha",
     "manufacturer": "Fabricado por {name}, {address}, {email}",
-    "handmade": "Hecho a mano por Andréia en {city}",
+    "handmade": "Hecho a mano por Andrea en {city}",
     "captionAtelier": "Foto real del atelier, solo se han ajustado la luz y el balance de blancos.",
     "captionFilm": "Vídeo del atelier: grabación real, acortada y sin sonido.",
     "atelierAlt": "{name}, {subtitle}: foto real del atelier, imagen {index}",
@@ -492,7 +492,7 @@
   },
   "collection": {
     "title": "La colección",
-    "lead": "Hecho a mano por Andréia en Iserlohn. Cada pieza existe una sola vez, las extensiones vienen en paquetes.",
+    "lead": "Hecho a mano por Andrea en Iserlohn. Cada pieza existe una sola vez, las extensiones vienen en paquetes.",
     "available": "{count, plural, =0 {Ninguna pieza disponible} one {# pieza disponible} other {# piezas disponibles}}",
     "all": "Todo",
     "filterLabel": "Filtrar por categoría",
@@ -666,7 +666,7 @@
     "healthNote": "Por favor, no indique datos de salud (por ejemplo, diagnósticos o tratamientos). Para elegir bastan el color, el largo y sus deseos.",
     "photoNote": "Aquí no se pueden adjuntar fotos. Una foto de su cabello con luz natural la puede enviar después de la consulta, por WhatsApp o por correo electrónico.",
     "privacy": "He leído la <link>política de privacidad</link>. Mis datos solo se usarán para responder a mi consulta.",
-    "telegramConsent": "Opcional: mi consulta puede reenviarse además a Andréia a través del servicio de mensajería Telegram, para que pueda responder antes. Telegram tiene su sede fuera de la UE; allí es posible que mis datos no tengan una protección equivalente (detalles en la <link>política de privacidad</link>). Puedo retirar este consentimiento en cualquier momento.",
+    "telegramConsent": "Opcional: mi consulta puede reenviarse además a Andrea a través del servicio de mensajería Telegram, para que pueda responder antes. Telegram tiene su sede fuera de la UE; allí es posible que mis datos no tengan una protección equivalente (detalles en la <link>política de privacidad</link>). Puedo retirar este consentimiento en cualquier momento.",
     "submit": "Enviar consulta",
     "doneKicker": "Consulta enviada",
     "doneTitle": "Gracias. Recibirá una respuesta personal.",
@@ -689,28 +689,28 @@
     "countryHint": "Para países fuera de la UE, recibe los gastos de envío y el plazo de entrega antes de hacer el pedido."
   },
   "about": {
-    "metaTitle": "Sobre Andréia Pereira Da Costa",
-    "metaDescription": "Andréia trabaja con cabello desde los 19 años, primero en Río de Janeiro. Hoy hace en Iserlohn extensiones, toppers y pelucas de cabello natural.",
-    "kicker": "Sobre Andréia",
+    "metaTitle": "Sobre Andrea Pereira Da Costa",
+    "metaDescription": "Andrea trabaja con cabello desde los 19 años, primero en Río de Janeiro. Hoy hace en Iserlohn extensiones, toppers y pelucas de cabello natural.",
+    "kicker": "Sobre Andrea",
     "title": "No es solo cabello. *Es mucho más.*",
-    "lead": "La historia de Andréia Pereira Da Costa: de Río de Janeiro a un taller en Iserlohn.",
+    "lead": "La historia de Andrea Pereira Da Costa: de Río de Janeiro a un taller en Iserlohn.",
     "chaptersLabel": "Siete capítulos",
     "chapters": [
       {
         "label": "Río de Janeiro",
         "title": "A los 19, *todo empieza.*",
-        "text": "En Río de Janeiro, Andréia empieza a trabajar con el cabello y sigue en ello durante muchos años. En Brasil, el cabello tiene mucha importancia. La gente le da mucho valor, porque es más que belleza.",
+        "text": "En Río de Janeiro, Andrea empieza a trabajar con el cabello y sigue en ello durante muchos años. En Brasil, el cabello tiene mucha importancia. La gente le da mucho valor, porque es más que belleza.",
         "quote": "«El cabello muestra quién eres por dentro, de dentro hacia fuera.»"
       },
       {
         "label": "Un nuevo comienzo",
         "title": "Un nuevo país. *Un nuevo idioma.*",
-        "text": "Andréia se traslada a Alemania. Como al principio apenas habla alemán, trabaja durante muchos años en el cuidado de personas con discapacidad. Allí aprende a tratar a las personas con paciencia y dignidad. Eso sigue marcando hoy su manera de asesorar."
+        "text": "Andrea se traslada a Alemania. Como al principio apenas habla alemán, trabaja durante muchos años en el cuidado de personas con discapacidad. Allí aprende a tratar a las personas con paciencia y dignidad. Eso sigue marcando hoy su manera de asesorar."
       },
       {
         "label": "Afectada ella misma",
         "title": "Ella sabe *cómo se siente.*",
-        "text": "Andréia conoce la pérdida de cabello por experiencia propia. Ella misma lleva una pieza que fabricó con sus manos. Quien acude a ella habla con alguien que conoce esa mirada al espejo.",
+        "text": "Andrea conoce la pérdida de cabello por experiencia propia. Ella misma lleva una pieza que fabricó con sus manos. Quien acude a ella habla con alguien que conoce esa mirada al espejo.",
         "quote": "«Sé muy bien lo que significa el cabello para una persona, porque yo misma lo he vivido.»"
       },
       {
@@ -721,7 +721,7 @@
       {
         "label": "El taller",
         "title": "De vuelta *al cabello.*",
-        "text": "Hace unos tres años, Andréia fundó su propio taller en Iserlohn y volvió a su oficio: extensiones, toppers, pelucas y sistemas capilares de cabello natural, también a medida.",
+        "text": "Hace unos tres años, Andrea fundó su propio taller en Iserlohn y volvió a su oficio: extensiones, toppers, pelucas y sistemas capilares de cabello natural, también a medida.",
         "quote": "«Donde más feliz soy es en mi taller, cuando elaboro mis piezas.»"
       },
       {
@@ -733,11 +733,11 @@
       {
         "label": "Su motivación",
         "title": "Para *todas y todos.*",
-        "text": "Andréia quiere ayudar a las personas que se sienten como ella misma se sintió una vez. Para cualquier color de cabello, cualquier estructura, cualquier origen: rubio, castaño, pelirrojo, negro, liso, ondulado, rizado, muy rizado. Que nadie piense: esto no es para mí.",
+        "text": "Andrea quiere ayudar a las personas que se sienten como ella misma se sintió una vez. Para cualquier color de cabello, cualquier estructura, cualquier origen: rubio, castaño, pelirrojo, negro, liso, ondulado, rizado, muy rizado. Que nadie piense: esto no es para mí.",
         "quote": "«Para mí es importante ayudar a las personas. Así mi conciencia está tranquila.»"
       }
     ],
-    "quoteBy": "Andréia",
+    "quoteBy": "Andrea",
     "colorsLabel": "Cabello en muchos tonos, del taller",
     "trustTitle": "En qué *puede confiar.*",
     "trust": [
@@ -747,11 +747,11 @@
       },
       {
         "title": "Confirmado personalmente",
-        "text": "Paga enseguida con código QR o solo cuando Andréia haya revisado y confirmado su pedido."
+        "text": "Paga enseguida con código QR o solo cuando Andrea haya revisado y confirmado su pedido."
       },
       {
         "title": "A medida, cuando hace falta",
-        "text": "Lo que no existe ya hecho, Andréia lo elabora en el taller. Plazo de entrega: {custom} días laborables."
+        "text": "Lo que no existe ya hecho, Andrea lo elabora en el taller. Plazo de entrega: {custom} días laborables."
       },
       {
         "title": "Envío con {carrier}",
@@ -759,7 +759,7 @@
       }
     ],
     "visitTitle": "Venga *al taller.*",
-    "visitLead": "O escriba a Andréia por WhatsApp, si quiere con una foto de su cabello con luz natural. Ella responde personalmente.",
+    "visitLead": "O escriba a Andrea por WhatsApp, si quiere con una foto de su cabello con luz natural. Ella responde personalmente.",
     "visitCta": "Concertar una cita por WhatsApp",
     "visitForm": "Consulta por formulario",
     "hoursLabel": "Horario",
@@ -770,12 +770,12 @@
     "imageAlt": "Alas de fénix hechas de mechones dorados sobre un fondo oscuro",
     "craftAlt": "Manos que introducen cabellos uno a uno en una base fina con una aguja fina",
     "mirrorAlt": "Una mujer ante un espejo con marco dorado, tocándose el cabello con una sonrisa",
-    "portraitAlt": "Andréia Pereira Da Costa sentada en un sillón de peluquería negro; detrás, un cuadro con ramas de olivo",
+    "portraitAlt": "Andrea Pereira Da Costa sentada en un sillón de peluquería negro; detrás, un cuadro con ramas de olivo",
     "schemaJobTitle": "Fundadora y propietaria"
   },
   "consult": {
     "kicker": "Asesoramiento privado",
-    "title": "Conozca a Andréia en el taller",
+    "title": "Conozca a Andrea en el taller",
     "lead": "¿No está segura de lo que busca? Concierte una cita personal y descubra texturas, colores y ajustes con calma.",
     "cta": "Concertar asesoramiento"
   },
@@ -808,10 +808,10 @@
     "range": "{from} a {to}"
   },
   "footer": {
-    "claim": "Extensiones de cabello natural, pelucas y toppers del taller de Andréia en Iserlohn. Elaborados a medida si lo desea.",
+    "claim": "Extensiones de cabello natural, pelucas y toppers del taller de Andrea en Iserlohn. Elaborados a medida si lo desea.",
     "collection": "Colección",
     "atelier": "Taller",
-    "story": "La historia de Andréia",
+    "story": "La historia de Andrea",
     "faq": "Preguntas frecuentes",
     "custom": "A medida",
     "service": "Servicio",
@@ -946,7 +946,7 @@
     "returns": "Derecho de desistimiento de 14 días desde la recepción de la mercancía, sin indicar motivos. Las excepciones (p. ej., piezas a medida) figuran en la <link>información sobre el desistimiento</link>.",
     "shipping": "Envío a Alemania {de}, gratis a partir de {free} de compra. A la UE {eu}.",
     "delivery": "Plazo de entrega dentro de Alemania: piezas en stock, de {from} a {to} días laborables con {carrier}; piezas a medida, de {mFrom} a {mTo} días laborables.",
-    "contact": "Su persona de contacto: Andréia, teléfono <tel>{phone}</tel>",
+    "contact": "Su persona de contacto: Andrea, teléfono <tel>{phone}</tel>",
     "atelier": "Taller en {city}, asesoramiento con cita previa",
     "payLater": "Se paga solo después de enviar el pedido: enseguida con código QR o PayPal, o con calma tras la confirmación de Andrea, como máximo 7 días después. Si una pieza no está disponible, recibe su dinero de vuelta de inmediato.",
     "world": "Envíos a todo el mundo: para países fuera de la UE le indicamos los gastos de envío previa consulta, antes de que haga el pedido. Allí pueden aplicarse aranceles e impuestos de importación."
@@ -1661,7 +1661,7 @@
     "askText": "Envíe una foto de su cabello con luz de día. Recibirá una recomendación honesta antes de hacer su pedido.",
     "askForm": "Enviar una consulta",
     "updated": "Actualizado: {date}",
-    "source": "<label>Texto:</label> <link>Andréia Pereira Da Costa</link>, <place>taller Andrea’s Fashion Hair, Iserlohn.</place>",
+    "source": "<label>Texto:</label> <link>Andrea Pereira Da Costa</link>, <place>taller Andrea’s Fashion Hair, Iserlohn.</place>",
     "crumb": "Guía",
     "topics": {
       "clip-in-extensions": {

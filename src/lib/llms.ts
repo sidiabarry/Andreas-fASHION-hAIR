@@ -25,7 +25,7 @@ export function llmsText(input: { base: string; sold: ReadonlySet<string>; guide
   const deZone = SHIPPING_ZONES.de;
   const eu = SHIPPING_ZONES.eu;
   const open = (id: CategoryId) => products.filter((p) => p.category === id && !p.sold && !input.sold.has(p.slug));
-  const owner = de.about.lead.match(/Andréia Pereira Da Costa/)?.[0] ?? company.ownerFullName ?? company.brandName;
+  const owner = de.about.lead.match(/Andrea Pereira Da Costa/)?.[0] ?? company.ownerFullName ?? company.brandName;
   const languages = LOCALES.map((l) => LOCALE_NAMES[l]).join(", ");
 
   const lines: string[] = [];

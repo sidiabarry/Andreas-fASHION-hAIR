@@ -71,7 +71,7 @@ export type Product = ProductCopy & {
   video?: { src: string; poster: string } | null;
   /** Aus dem Shop genommen (Daten bleiben erhalten). Auftraggeber 21.11.2026: Walker-Tape-Produkte. */
   hidden?: boolean;
-  /** GPSR Art. 19: "atelier" = von Andréia selbst gefertigt (Angaben aus company.ts; vom Auftraggeber bestätigt 21.11.2026). */
+  /** GPSR Art. 19: "atelier" = von Andrea selbst gefertigt (Angaben aus company.ts; vom Auftraggeber bestätigt 21.11.2026). */
   manufacturer?: "atelier" | null;
   /** Spitzen laut Auftraggeberin: "full" = Double Drawn (voll bis unten), "tapered" = natürlich auslaufend. Fehlt = nicht bekannt. */
   ends?: "full" | "tapered";

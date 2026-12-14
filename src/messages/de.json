@@ -35,7 +35,7 @@
     "craft": "Handwerk",
     "story": "Geschichte",
     "consultation": "Beratung",
-    "about": "Über Andréia",
+    "about": "Über Andrea",
     "contact": "Kontakt",
     "wigs": "Perücken & Topper",
     "topper": "Topper",
@@ -73,7 +73,7 @@
     "line1": "Wie neu *geboren.*",
     "line2": "Mehr Länge. *Mehr Fülle.*",
     "line3": "Mehr *Sie selbst.*",
-    "lead": "Mehr Länge, mehr Fülle, ganz Sie selbst: Extensions aus Echthaar, dazu Topper und Perücken, die Andréia in Iserlohn von Hand fertigt – jedes ein Unikat. Farbe und Menge stimmt sie persönlich mit Ihnen ab, bevor Ihr Auftrag bestätigt wird.",
+    "lead": "Mehr Länge, mehr Fülle, ganz Sie selbst: Extensions aus Echthaar, dazu Topper und Perücken, die Andrea in Iserlohn von Hand fertigt – jedes ein Unikat. Farbe und Menge stimmt sie persönlich mit Ihnen ab, bevor Ihr Auftrag bestätigt wird.",
     "chapters": "Kapitel des Films",
     "ch1": "Glut",
     "ch2": "Phönix",
@@ -82,8 +82,8 @@
     "play": "Bewegung fortsetzen",
     "replay": "Noch einmal ansehen",
     "trust": [
-      "Echthaar, handgefertigt von Andréia",
-      "Persönliche Beratung durch Andréia",
+      "Echthaar, handgefertigt von Andrea",
+      "Persönliche Beratung durch Andrea",
       "Bezahlung erst nach ihrer Bestätigung",
       "Versand mit {carrier}, auch international"
     ],
@@ -240,12 +240,12 @@
     },
     "hand": {
       "kicker": "Die Frau hinter der Manufaktur",
-      "title": "Andréia kennt Haarverlust aus eigener Erfahrung.",
-      "lead": "Seit sie 19 ist, arbeitet Andréia mit Haar, angefangen in Rio de Janeiro. Sie kennt Haarverlust aus eigener Erfahrung und trägt selbst ein Haarteil, das sie selbst gefertigt hat. Deshalb gilt bei ihr: Es muss echt sein, und es muss sich im Alltag bewähren.",
+      "title": "Andrea kennt Haarverlust aus eigener Erfahrung.",
+      "lead": "Seit sie 19 ist, arbeitet Andrea mit Haar, angefangen in Rio de Janeiro. Sie kennt Haarverlust aus eigener Erfahrung und trägt selbst ein Haarteil, das sie selbst gefertigt hat. Deshalb gilt bei ihr: Es muss echt sein, und es muss sich im Alltag bewähren.",
       "quote": "„Wenn die Haare wieder da sind, ist man ein anderer Mensch. Man ist wie neu geboren.“",
-      "by": "Andréia, Gründerin der HaarManufaktur",
-      "cta": "Andréias Geschichte lesen",
-      "visitTitle": "Treffen Sie Andréia im Atelier",
+      "by": "Andrea, Gründerin der HaarManufaktur",
+      "cta": "Andreas Geschichte lesen",
+      "visitTitle": "Treffen Sie Andrea im Atelier",
       "visitCta": "Termin per WhatsApp vereinbaren",
       "imageAlt": "Eine Frau vor einem goldgerahmten Spiegel, die ihr Haar berührt",
       "phoenix": "Ihr Zeichen ist der Phönix. Er steht für Vorher und Nachher."
@@ -311,7 +311,7 @@
     },
     "close": {
       "title": "Wie neu *geboren.*",
-      "lead": "Unsicher, was zu Ihnen passt? Schreiben Sie Andréia, gern mit einem Foto Ihres Haares bei Tageslicht. Oder kommen Sie ins Atelier nach Iserlohn.",
+      "lead": "Unsicher, was zu Ihnen passt? Schreiben Sie Andrea, gern mit einem Foto Ihres Haares bei Tageslicht. Oder kommen Sie ins Atelier nach Iserlohn.",
       "imageAlt": "Phönixflügel aus goldenen Haarsträhnen, die aus Glut aufsteigen"
     },
     "need": {
@@ -382,7 +382,7 @@
   },
   "product": {
     "waMessage": {
-      "greeting": "Hallo Andréia, ich interessiere mich für dieses Stück:",
+      "greeting": "Hallo Andrea, ich interessiere mich für dieses Stück:",
       "length": "Länge {value}",
       "base": "Basis {value}",
       "height": "Meine Körpergröße: {value} cm",
@@ -465,7 +465,7 @@
     "compareTitleStaged": "Bearbeitetes Bild und Originalfoto",
     "compareLabelStaged": "Vergleich verschieben: links bearbeitetes Bild, rechts unbearbeitetes Originalfoto",
     "manufacturer": "Hergestellt von {name}, {address}, {email}",
-    "handmade": "Handgefertigt von Andréia in {city}",
+    "handmade": "Handgefertigt von Andrea in {city}",
     "captionAtelier": "Echtes Foto aus dem Atelier, nur Licht und Weißabgleich angepasst.",
     "captionFilm": "Film aus dem Atelier: echte Aufnahme, gekürzt und ohne Ton.",
     "atelierAlt": "{name}, {subtitle}: echtes Foto aus dem Atelier, Bild {index}",
@@ -492,7 +492,7 @@
   },
   "collection": {
     "title": "Die Kollektion",
-    "lead": "Handgefertigt von Andréia in Iserlohn. Jedes Haarteil gibt es nur einmal, Extensions in Packungen.",
+    "lead": "Handgefertigt von Andrea in Iserlohn. Jedes Haarteil gibt es nur einmal, Extensions in Packungen.",
     "available": "{count, plural, =0 {Kein Stück verfügbar} one {# Stück verfügbar} other {# Stücke verfügbar}}",
     "all": "Alle",
     "filterLabel": "Nach Kategorie filtern",
@@ -666,7 +666,7 @@
     "healthNote": "Bitte keine Gesundheitsdaten angeben (zum Beispiel Diagnosen oder Behandlungen). Für die Auswahl genügen Haarfarbe, Länge und Wunsch.",
     "photoNote": "Fotos lassen sich hier nicht anhängen. Ein Foto Ihres Haares bei Tageslicht senden Sie nach der Anfrage per WhatsApp oder E-Mail.",
     "privacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen. Meine Angaben werden nur zur Beantwortung meiner Anfrage verwendet.",
-    "telegramConsent": "Optional: Meine Anfrage darf zusätzlich über den Messenger Telegram an Andréia weitergeleitet werden, damit sie schneller antworten kann. Telegram sitzt außerhalb der EU; meine Daten sind dort möglicherweise nicht gleichwertig geschützt (Einzelheiten in der <link>Datenschutzerklärung</link>). Ich kann diese Einwilligung jederzeit widerrufen.",
+    "telegramConsent": "Optional: Meine Anfrage darf zusätzlich über den Messenger Telegram an Andrea weitergeleitet werden, damit sie schneller antworten kann. Telegram sitzt außerhalb der EU; meine Daten sind dort möglicherweise nicht gleichwertig geschützt (Einzelheiten in der <link>Datenschutzerklärung</link>). Ich kann diese Einwilligung jederzeit widerrufen.",
     "submit": "Anfrage senden",
     "doneKicker": "Anfrage gesendet",
     "doneTitle": "Danke. Sie erhalten eine persönliche Antwort.",
@@ -689,28 +689,28 @@
     "countryHint": "Für Länder außerhalb der EU erhalten Sie Versandkosten und Lieferzeit, bevor Sie bestellen."
   },
   "about": {
-    "metaTitle": "Über Andréia Pereira Da Costa",
-    "metaDescription": "Andréia arbeitet seit ihrem 19. Lebensjahr mit Haar, zuerst in Rio de Janeiro. Heute fertigt sie in Iserlohn Extensions, Topper und Perücken aus Echthaar.",
-    "kicker": "Über Andréia",
+    "metaTitle": "Über Andrea Pereira Da Costa",
+    "metaDescription": "Andrea arbeitet seit ihrem 19. Lebensjahr mit Haar, zuerst in Rio de Janeiro. Heute fertigt sie in Iserlohn Extensions, Topper und Perücken aus Echthaar.",
+    "kicker": "Über Andrea",
     "title": "Es ist nicht nur Haar. *Es ist viel mehr.*",
-    "lead": "Die Geschichte von Andréia Pereira Da Costa: von Rio de Janeiro in ein Atelier in Iserlohn.",
+    "lead": "Die Geschichte von Andrea Pereira Da Costa: von Rio de Janeiro in ein Atelier in Iserlohn.",
     "chaptersLabel": "Sieben Kapitel",
     "chapters": [
       {
         "label": "Rio de Janeiro",
         "title": "Mit 19 *beginnt es.*",
-        "text": "In Rio de Janeiro fängt Andréia an, mit Haar zu arbeiten, und bleibt viele Jahre dabei. In Brasilien hat Haar einen hohen Stellenwert. Menschen legen viel Wert darauf, weil es mehr ist als Schönheit.",
+        "text": "In Rio de Janeiro fängt Andrea an, mit Haar zu arbeiten, und bleibt viele Jahre dabei. In Brasilien hat Haar einen hohen Stellenwert. Menschen legen viel Wert darauf, weil es mehr ist als Schönheit.",
         "quote": "„Haare zeigen, wer du innen bist, von innen nach außen.“"
       },
       {
         "label": "Neuanfang",
         "title": "Ein neues Land. *Eine neue Sprache.*",
-        "text": "Andréia zieht nach Deutschland. Weil sie anfangs kaum Deutsch spricht, arbeitet sie viele Jahre in der Pflege, mit Menschen mit Behinderung. Dort lernt sie, Menschen mit Geduld und Würde zu begegnen. Das prägt bis heute, wie sie berät."
+        "text": "Andrea zieht nach Deutschland. Weil sie anfangs kaum Deutsch spricht, arbeitet sie viele Jahre in der Pflege, mit Menschen mit Behinderung. Dort lernt sie, Menschen mit Geduld und Würde zu begegnen. Das prägt bis heute, wie sie berät."
       },
       {
         "label": "Selbst betroffen",
         "title": "Sie weiß, *wie es sich anfühlt.*",
-        "text": "Andréia kennt Haarverlust aus eigener Erfahrung. Sie trägt selbst ein Haarteil, das sie selbst gefertigt hat. Wer zu ihr kommt, spricht mit jemandem, der den Blick in den Spiegel kennt.",
+        "text": "Andrea kennt Haarverlust aus eigener Erfahrung. Sie trägt selbst ein Haarteil, das sie selbst gefertigt hat. Wer zu ihr kommt, spricht mit jemandem, der den Blick in den Spiegel kennt.",
         "quote": "„Ich weiß ganz genau, was Haar für einen Menschen bedeutet, weil ich es selbst erlebt habe.“"
       },
       {
@@ -721,7 +721,7 @@
       {
         "label": "Das Atelier",
         "title": "Zurück *zum Haar.*",
-        "text": "Vor rund drei Jahren gründet Andréia ihr eigenes Atelier in Iserlohn und kehrt zu ihrem Handwerk zurück: Extensions, Topper, Perücken und Haarsysteme aus Echthaar, auch nach Maß.",
+        "text": "Vor rund drei Jahren gründet Andrea ihr eigenes Atelier in Iserlohn und kehrt zu ihrem Handwerk zurück: Extensions, Topper, Perücken und Haarsysteme aus Echthaar, auch nach Maß.",
         "quote": "„Am glücklichsten bin ich in meinem Atelier, wenn ich meine Stücke fertige.“"
       },
       {
@@ -733,11 +733,11 @@
       {
         "label": "Antrieb",
         "title": "Für *jede und jeden.*",
-        "text": "Andréia möchte Menschen helfen, die sich so fühlen, wie sie sich selbst einmal gefühlt hat. Für jede Haarfarbe, jede Struktur, jede Herkunft: blond, brünett, rot, schwarz, glatt, wellig, lockig, kraus. Niemand soll denken: Das ist nicht für mich.",
+        "text": "Andrea möchte Menschen helfen, die sich so fühlen, wie sie sich selbst einmal gefühlt hat. Für jede Haarfarbe, jede Struktur, jede Herkunft: blond, brünett, rot, schwarz, glatt, wellig, lockig, kraus. Niemand soll denken: Das ist nicht für mich.",
         "quote": "„Mir ist wichtig, dass ich den Menschen helfe. Dann ist mein Gewissen ruhig.“"
       }
     ],
-    "quoteBy": "Andréia",
+    "quoteBy": "Andrea",
     "colorsLabel": "Haar in vielen Tönen, aus dem Atelier",
     "trustTitle": "Worauf Sie sich *verlassen können.*",
     "trust": [
@@ -747,11 +747,11 @@
       },
       {
         "title": "Persönlich bestätigt",
-        "text": "Sie bezahlen gleich per QR-Code oder erst, wenn Andréia Ihre Bestellung geprüft und bestätigt hat."
+        "text": "Sie bezahlen gleich per QR-Code oder erst, wenn Andrea Ihre Bestellung geprüft und bestätigt hat."
       },
       {
         "title": "Nach Maß, wenn nötig",
-        "text": "Was es nicht fertig gibt, fertigt Andréia im Atelier an. Lieferzeit: {custom} Werktage."
+        "text": "Was es nicht fertig gibt, fertigt Andrea im Atelier an. Lieferzeit: {custom} Werktage."
       },
       {
         "title": "Versand mit {carrier}",
@@ -759,7 +759,7 @@
       }
     ],
     "visitTitle": "Kommen Sie *ins Atelier.*",
-    "visitLead": "Oder schreiben Sie Andréia per WhatsApp, gern mit einem Foto Ihres Haars bei Tageslicht. Sie antwortet persönlich.",
+    "visitLead": "Oder schreiben Sie Andrea per WhatsApp, gern mit einem Foto Ihres Haars bei Tageslicht. Sie antwortet persönlich.",
     "visitCta": "Termin per WhatsApp vereinbaren",
     "visitForm": "Anfrage per Formular",
     "hoursLabel": "Öffnungszeiten",
@@ -770,12 +770,12 @@
     "imageAlt": "Phönixflügel aus goldenen Haarsträhnen vor dunklem Grund",
     "craftAlt": "Hände, die mit einer feinen Nadel einzelne Haare in eine dünne Basis einarbeiten",
     "mirrorAlt": "Eine Frau vor einem goldgerahmten Spiegel, die lächelnd ihr Haar berührt",
-    "portraitAlt": "Andréia Pereira Da Costa sitzt in einem schwarzen Friseurstuhl, hinter ihr ein Bild mit Olivenzweigen",
+    "portraitAlt": "Andrea Pereira Da Costa sitzt in einem schwarzen Friseurstuhl, hinter ihr ein Bild mit Olivenzweigen",
     "schemaJobTitle": "Gründerin und Inhaberin"
   },
   "consult": {
     "kicker": "Private Beratung",
-    "title": "Treffen Sie Andréia im Atelier",
+    "title": "Treffen Sie Andrea im Atelier",
     "lead": "Sie sind sich nicht sicher, was Sie suchen? Vereinbaren Sie einen persönlichen Termin und erleben Sie Texturen, Farben und Passformen in Ruhe.",
     "cta": "Beratung vereinbaren"
   },
@@ -808,10 +808,10 @@
     "range": "{from} bis {to}"
   },
   "footer": {
-    "claim": "Echthaar-Extensions, Perücken und Topper aus dem Atelier von Andréia in Iserlohn. Auf Wunsch nach Maß gefertigt.",
+    "claim": "Echthaar-Extensions, Perücken und Topper aus dem Atelier von Andrea in Iserlohn. Auf Wunsch nach Maß gefertigt.",
     "collection": "Kollektion",
     "atelier": "Atelier",
-    "story": "Andréias Geschichte",
+    "story": "Andreas Geschichte",
     "faq": "Häufige Fragen",
     "custom": "Maßanfertigung",
     "service": "Service",
@@ -946,7 +946,7 @@
     "returns": "14 Tage Widerrufsrecht ab Erhalt der Ware, ohne Angabe von Gründen. Ausnahmen (z. B. Maßanfertigungen) stehen in der <link>Widerrufsbelehrung</link>.",
     "shipping": "Versand nach Deutschland {de}, ab {free} Warenwert kostenlos. In die EU {eu}.",
     "delivery": "Lieferzeit innerhalb Deutschlands: ab Lager {from} bis {to} Werktage mit {carrier}, Maßanfertigungen {mFrom} bis {mTo} Werktage.",
-    "contact": "Persönliche Ansprechpartnerin: Andréia, Telefon <tel>{phone}</tel>",
+    "contact": "Persönliche Ansprechpartnerin: Andrea, Telefon <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, Beratung nach Terminabsprache",
     "payLater": "Bezahlt wird erst nach dem Absenden: gleich per QR-Code oder PayPal oder in Ruhe nach Andreas Bestätigung, spätestens 7 Tage danach. Ist ein Stück nicht verfügbar, gibt es Ihr Geld umgehend zurück.",
     "world": "Versand weltweit: Für Länder außerhalb der EU nennen wir Ihnen die Versandkosten auf Anfrage, bevor Sie bestellen. Dort können Zoll und Einfuhrabgaben anfallen."
@@ -1661,7 +1661,7 @@
     "askText": "Senden Sie ein Foto Ihres Haares bei Tageslicht. Sie erhalten eine ehrliche Empfehlung, bevor Sie bestellen.",
     "askForm": "Anfrage senden",
     "updated": "Stand: {date}",
-    "source": "<label>Text:</label> <link>Andréia Pereira Da Costa</link>, <place>Atelier Andrea’s Fashion Hair, Iserlohn.</place>",
+    "source": "<label>Text:</label> <link>Andrea Pereira Da Costa</link>, <place>Atelier Andrea’s Fashion Hair, Iserlohn.</place>",
     "crumb": "Ratgeber",
     "topics": {
       "clip-in-extensions": {

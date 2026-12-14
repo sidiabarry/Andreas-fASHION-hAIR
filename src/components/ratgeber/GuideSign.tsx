@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 
 /**
  * Signatur der Autorin unter dem Text, den sie verantwortet (Vorgabe J, 3.8): Gold-Haarlinie, Phönix, Beschriftung,
- * Name als Link auf „Über Andréia“, Atelier und Ort, darunter der Stand. Im Dokument bleibt es ein Satz (`guide.source`):
+ * Name als Link auf „Über Andrea“, Atelier und Ort, darunter der Stand. Im Dokument bleibt es ein Satz (`guide.source`):
  * Komma und Leerzeichen zwischen den drei Stufen stehen im Text, sind aber nicht zu sehen. Kein Porträt, kein Zitat.
  * Das sichtbare Datum ist dasselbe wie Article.dateModified.
  */
