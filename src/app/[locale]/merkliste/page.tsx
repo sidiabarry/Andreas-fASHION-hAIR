@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { WishlistView } from "@/components/cart/WishlistView";
+import { CategoryWays } from "@/components/product/CategoryWays";
 import { products } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -26,7 +27,7 @@ export default async function WishlistPage({ params }: PageProps<"/[locale]/merk
           {t("lead")}
         </p>
         <div className="af-cartview af-wishlist__wrap">
-          <WishlistView soldSlugs={soldSlugs} />
+          <WishlistView emptyExtra={<CategoryWays id="wishlist-ways" />} soldSlugs={soldSlugs} />
         </div>
       </div>
     </main>

@@ -392,6 +392,7 @@
     "flagCustom": "Made to measure",
     "flagUnique": "One of a kind",
     "imageAlt": "{name}, {subtitle}: product photo, lighting and background edited with AI",
+    "imageAltPlain": "{name}, {subtitle}",
     "originalAlt": "{name}, {subtitle}: unedited photo from the atelier, image {index}",
     "showImage": "Show image {index} of {total}",
     "soldMsg": "This piece has already found its home.",

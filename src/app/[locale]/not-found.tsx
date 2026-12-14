@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
 import { Logo } from "@/components/Logo";
+import { CategoryWays } from "@/components/product/CategoryWays";
 import { Link } from "@/i18n/navigation";
 
 /** 404: ruhiges Elfenbein-Blatt mit dem Phönix, ein Hauptweg (Kollektion), darunter die übrigen Wege des Hauses. */
@@ -26,6 +27,9 @@ export default async function NotFound() {
             <Link className="af-cta-line" href="/extensions">
               {t("notFound.extensions")}
             </Link>
+          </div>
+          <div className="af-lost__cards">
+            <CategoryWays id="lost-ways" />
           </div>
           <ul className="af-lost__ways">
             <li>

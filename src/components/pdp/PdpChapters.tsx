@@ -156,11 +156,14 @@ function Technique({ method, t }: { method: MethodId; t: T }) {
 }
 
 /** 3.5 Merkblatt: Eigenschaften und Pflege auf einer Tafel, ohne doppelte Einträge. */
-function Sheet({ specs, care, t }: { specs: string[]; care: string[]; t: T }) {
-  const lists = [
+function sheetLists(specs: string[], care: string[], t: T) {
+  return [
     { id: "pd-specs-title", items: withoutContained(specs), title: t("pdp.specsTitle") },
     { id: "pd-care-title", items: withoutContained(care), title: t("product.copy.care") },
   ].filter((list) => list.items.length);
+}
+
+function Sheet({ lists }: { lists: ReturnType<typeof sheetLists> }) {
   if (!lists.length) return null;
   return (
     <div className="pd-chapter pd-grid pd-sheet">
@@ -276,6 +279,10 @@ export async function PdpDetails({
   const t = await getTranslations({ locale });
   const isExtension = product.category === "extensions";
   const [plain, ...rest] = starParts(t("pdp.chapterTitle"));
+  // Hat das Merkblatt nur eine Liste und folgt gleich darauf „Häufige Fragen“, stehen beide ab 1081 px nebeneinander (sonst bliebe das rechte Drittel der Tafel leer)
+  const lists = sheetLists(text.specs, copy?.care ?? [], t);
+  const paired = lists.length === 1 && !product.ends;
+  const questions = <Questions faq={faq} t={t} trust={trust} />;
   return (
     <section aria-labelledby="pd-title" className="pd">
       <header className="pd-head pd-grid">
@@ -288,9 +295,18 @@ export async function PdpDetails({
       <About copy={copy} product={product} t={t} text={text} />
       <Gains copy={copy} t={t} />
       {isExtension && method ? <Technique method={method} t={t} /> : null}
-      <Sheet care={copy?.care ?? []} specs={text.specs} t={t} />
-      {product.ends ? <EndsCompare ends={product.ends} locale={locale} /> : null}
-      <Questions faq={faq} t={t} trust={trust} />
+      {paired ? (
+        <div className="pd-pair">
+          <Sheet lists={lists} />
+          {questions}
+        </div>
+      ) : (
+        <>
+          <Sheet lists={lists} />
+          {product.ends ? <EndsCompare ends={product.ends} locale={locale} /> : null}
+          {questions}
+        </>
+      )}
       {isExtension ? <Colors product={`${text.name}, ${text.subtitle}`} swatches={swatches} t={t} /> : null}
       <OpenDetailsOnWide keepOpen selector=".pd [data-wide-open]" />
       <OpenDetailsOnWide selector=".pd-faq__trust" />

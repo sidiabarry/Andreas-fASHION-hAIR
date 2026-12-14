@@ -11,7 +11,7 @@
 .kf-text { font-family: var(--af-sans); font-size: 1rem; line-height: 1.6; color: var(--af-muted); }
 
 /* ---------- 3.1 Kategorie-Zeile ---------- */
-.kf-cats { position: relative; border-bottom: 1px solid var(--af-line); timeline-scope: --kf-cats; }
+.kf-cats { position: relative; border-bottom: 1px solid var(--af-line); }
 /* Kopf und Kategorien gehören zusammen: das Band beginnt nur mit dem weichen Übergang, ohne Zusatzabstand */
 .af-zone-fade-top:has(> .af-wrap > .kf-cats) { --af-zone-pad: 4px; }
 .kf-cats__list { position: relative; display: flex; gap: 20px; margin: 0 -6px; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
@@ -28,8 +28,12 @@
 @starting-style { .kf-cat[aria-current="page"]::after { transform: scaleX(0); } }
 .kf-cat:focus-visible { outline-offset: -2px; border-radius: 2px; }
 
-/* Weicher Auslauf rechts, solange Inhalt folgt (nur wenn die Zeile überläuft) */
-.kf-cats::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 32px; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--af-bg) 0%, transparent), var(--af-bg) 88%); opacity: 0; }
+/* Wischleisten am Handy (Kategorien, gewählte Filter, Lichtvorschau): weicher Kantenverlauf per Maske, nur auf der Seite,
+   zu der noch gewischt werden kann. Der Innenabstand am Ende ist breiter als der Verlauf, das letzte Element liegt am Ende ganz frei. */
+@property --kf-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --kf-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes kf-fade-l { from { --kf-fade-l: 0px; } to { --kf-fade-l: 36px; } }
+@keyframes kf-fade-r { from { --kf-fade-r: 36px; } to { --kf-fade-r: 0px; } }
 
 /* ---------- 3.2 Leiste „Verfeinern und Ergebnis“ ---------- */
 .kf-shop { position: relative; }
@@ -213,18 +217,28 @@ html[data-kf-lock], html[data-kf-lock] body { overflow: hidden; }
 @media (max-width: 760px) {
   .kf-shop .af-grid { gap: 40px 12px; }
   .af-gridpause .af-strip { margin-inline: -24px; }
-  .kf-cats__list { gap: 12px; margin-inline: -24px; padding-inline: 18px; scroll-padding-inline: 18px; }
+  .kf-cats__list { gap: 12px; margin-inline: -24px; padding-inline: 18px 48px; scroll-padding-inline: 18px; }
   .kf-cat { font-size: 1.25rem; }
-  .kf-cats::after { right: -24px; width: 64px; opacity: 1; }
 }
-/* Mit Unterstützung zeigt sich der Auslauf nur, solange rechts noch etwas folgt */
-@supports (animation-timeline: scroll()) {
-  .kf-cats__list { scroll-timeline: --kf-cats x; }
-  .kf-cats::after { opacity: 0; animation: kf-tail linear both; animation-timeline: --kf-cats; }
+/* Die drei Wischleisten (nur dort, wo sie wirklich wischen: bis 900 px, Kategorien bis 760 px) */
+@media (max-width: 900px) {
+  .kf-chips__in, .kf-tools__right { padding-inline-end: 48px; }
+  .kf-chips__in, .kf-tools__right, .kf-cats__list { --kf-fade-r: 36px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--kf-fade-r)), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - var(--kf-fade-r)), transparent); }
 }
-@keyframes kf-tail {
-  0%, 88% { opacity: 1; }
-  100% { opacity: 0; }
+@media (min-width: 761px) { .kf-cats__list { -webkit-mask-image: none; mask-image: none; } }
+/* Mit Scroll-Zeitleisten: Verlauf links nach den ersten Pixeln, rechts bis kurz vor dem Ende; ohne Überlauf bleibt es unsichtbar */
+@supports (animation-timeline: scroll(self inline)) {
+  @media (max-width: 900px) {
+    .kf-chips__in, .kf-tools__right, .kf-cats__list {
+      --kf-fade-r: 0px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--kf-fade-l), #000 calc(100% - var(--kf-fade-r)), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 var(--kf-fade-l), #000 calc(100% - var(--kf-fade-r)), transparent);
+      animation: kf-fade-l linear both, kf-fade-r linear both;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range: 0px 40px, calc(100% - 40px) 100%;
+    }
+  }
+  @media (min-width: 761px) { .kf-cats__list { -webkit-mask-image: none; mask-image: none; animation: none; } }
 }
 
 /* ---------- Zugänglichkeit ---------- */

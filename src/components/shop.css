@@ -100,7 +100,9 @@
 @media (hover: none) { .af-gal__nav { display: none; } }
 .af-gal__tools { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
 .af-gal__tools .af-zoombtn { position: static; }
-.af-gal__tools .af-zoombtn[aria-pressed="true"] { background: var(--af-ink); border-color: var(--af-ink); color: var(--af-bg); }
+.af-gal__tools .af-zoombtn[aria-pressed="true"], .af-gal__tools .af-zoombtn[data-on] { background: var(--af-ink); border-color: var(--af-ink); color: var(--af-bg); }
+/* Die Hover-Lupe braucht einen Zeiger mit Schweben; auf Touch bleibt das Vollbild mit Zoom */
+@media (hover: none), (pointer: coarse) { .af-gal__tools .af-gal__tool--loupe { display: none; } }
 .af-gal__caption { margin: 10px 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--af-muted); }
 .af-gal__caption[data-kind="video"] { color: var(--af-ink); }
 .af-thumb { position: relative; }
@@ -632,3 +634,8 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
   .af-body .af-ship__bar i { background: CanvasText; }
   .af-body .af-sum { border-top-color: CanvasText; }
 }
+
+/* Kartenbilder: feine, einheitliche Haarlinie innen am Rand. Helle Bilder (weißer Grund) laufen so nicht ohne Kante in den Papiergrund,
+   dunkle bleiben unverändert; das Bild selbst wird nicht verändert (Farbtreue). */
+.af-card__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(30, 24, 19, 0.12); }
+@media (forced-colors: active) { .af-card__media::after { box-shadow: inset 0 0 0 1px CanvasText; } }

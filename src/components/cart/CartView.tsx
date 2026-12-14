@@ -18,11 +18,14 @@ export function CartView({
   checkoutOpen,
   contact,
   priceNote,
+  emptyExtra,
 }: {
   checkoutOpen: boolean;
   contact: { phone: string; phoneHref: string; email: string; whatsapp: string | null };
   /** Pflichtangaben zum Preis (§ 19 UStG, Versandkosten), serverseitig gerendert */
   priceNote?: ReactNode;
+  /** Server-Inhalt unter dem leeren Zustand (Bildkarten der Bereiche) */
+  emptyExtra?: ReactNode;
 }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
@@ -70,6 +73,7 @@ export function CartView({
         <p aria-live="polite" className="af-sr">
           {announce}
         </p>
+        {emptyExtra}
       </div>
     );
   }

@@ -1,0 +1,51 @@
+/* Bildkarten „Wonach suchen Sie?“ in leeren Zuständen (Warenkorb, Merkliste, 404). Ruhig: Haarlinie, flache Ecken, kein Schatten.
+   Handy: wischbare Leiste mit Kantenverlauf nur dort, wohin noch gewischt werden kann. Bewegung nur transform. */
+.aw { width: 100%; display: grid; gap: 20px; text-align: left; }
+.aw__label { margin: 0; }
+.aw__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.aw__card { display: grid; gap: 6px; align-content: start; color: var(--af-ink); }
+.aw__img { position: relative; display: block; aspect-ratio: 4 / 5; margin-bottom: 8px; overflow: hidden; background: var(--af-surface); outline: 1px solid var(--af-rule); outline-offset: -1px; }
+.aw__img img { object-fit: cover; }
+.aw__note { position: absolute; left: 10px; bottom: 8px; z-index: 1; font-size: 0.75rem; line-height: 1.2; color: var(--af-ivory); text-shadow: 0 1px 6px rgba(14, 10, 8, 0.7); }
+.aw__cat { font-family: var(--af-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.005em; }
+.aw__need { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 1rem; line-height: 1.4; color: var(--af-muted); transition: color var(--af-dur) var(--af-ease); }
+.aw__need svg { flex: none; transition: transform var(--af-dur) var(--af-ease); }
+.aw__card:hover .aw__need, .aw__card:focus-visible .aw__need { color: var(--af-ink); }
+.aw__card:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="paused"]) .aw__img img { transition: transform 0.9s var(--af-ease); }
+  html:not([data-motion="paused"]) .aw__card:hover .aw__img img { transform: scale(1.04); }
+  html:not([data-motion="paused"]) .aw__card:hover .aw__need svg { transform: translateX(4px); }
+}
+@media (max-width: 1080px) { .aw__list { gap: 18px; } .aw__cat { font-size: 1.3rem; } }
+@media (max-width: 760px) {
+  .aw { --aw-bleed: 24px; margin-inline: calc(var(--aw-bleed) * -1); width: auto; }
+  .aw__label { padding-inline: var(--aw-bleed); }
+  .aw__list { display: flex; gap: 14px; padding-inline: var(--aw-bleed) calc(var(--aw-bleed) + 36px); scroll-padding-inline: var(--aw-bleed); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .aw__list::-webkit-scrollbar { display: none; }
+  .aw__list > li { flex: none; width: min(56vw, 232px); scroll-snap-align: start; }
+  .aw__list { --aw-fade-r: 36px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--aw-fade-r)), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - var(--aw-fade-r)), transparent); }
+}
+@property --aw-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --aw-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes aw-fade-l { from { --aw-fade-l: 0px; } to { --aw-fade-l: 36px; } }
+@keyframes aw-fade-r { from { --aw-fade-r: 36px; } to { --aw-fade-r: 0px; } }
+@supports (animation-timeline: scroll(self inline)) {
+  @media (max-width: 760px) {
+    .aw__list {
+      --aw-fade-r: 0px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--aw-fade-l), #000 calc(100% - var(--aw-fade-r)), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 var(--aw-fade-l), #000 calc(100% - var(--aw-fade-r)), transparent);
+      animation: aw-fade-l linear both, aw-fade-r linear both;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range: 0px 40px, calc(100% - 40px) 100%;
+    }
+  }
+}
+@media (forced-colors: active) { .aw__img { outline-color: CanvasText; } }
+
+.af-empty > .aw { margin-top: 32px; }
+/* 404: die Karten brauchen mehr Breite als die Textspalte (640 px) und stehen mittig */
+.af-lost__body:has(.af-lost__cards) { max-width: min(1100px, 100%); }
+.af-lost__body:has(.af-lost__cards) > :not(.af-lost__cards, .af-lost__ways) { max-width: 640px; }
+.af-lost__cards { width: 100%; margin-top: clamp(32px, 5vw, 56px); }

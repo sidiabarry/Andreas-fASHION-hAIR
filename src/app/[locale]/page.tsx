@@ -12,7 +12,7 @@ import { Bridge, Close, Concerns } from "@/components/home/scenes/Story";
 import { homeValues, openingHours, whatsappHref } from "@/components/home/values";
 import { JsonLd } from "@/components/JsonLd";
 import { PriceNote } from "@/components/product/PriceNote";
-import { byCategory, getProductById, imageKindOf, isUnique, productText, products, unitInfo, VISIBLE_CATEGORY_IDS, type CategoryId, type Product } from "@/data/catalog";
+import { byCategory, getProductById, imageAltKey, imageKindOf, isUnique, productText, products, unitInfo, VISIBLE_CATEGORY_IDS, type CategoryId, type Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
@@ -108,7 +108,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     const staged = imageKindOf(p) === "staged";
     return [
       {
-        alt: tp(staged ? "imageAltStaged" : "imageAlt", { name: text.name, subtitle: text.subtitle }),
+        alt: tp(imageAltKey(p), { name: text.name, subtitle: text.subtitle }),
         category: t(`categories.${pick.category}.label`),
         color: text.subtitle,
         feature: pick.vNote ? t("home.pieces.vNote") : (text.specs[pick.spec ?? -1] ?? ""),

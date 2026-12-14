@@ -392,6 +392,7 @@
     "flagCustom": "Sob medida",
     "flagUnique": "Peça única",
     "imageAlt": "{name}, {subtitle}: foto do produto, luz e fundo editados com IA",
+    "imageAltPlain": "{name}, {subtitle}",
     "originalAlt": "{name}, {subtitle}: foto original do ateliê, sem edição, imagem {index}",
     "showImage": "Mostrar imagem {index} de {total}",
     "soldMsg": "Esta peça já encontrou o seu lar.",
