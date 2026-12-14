@@ -15,8 +15,8 @@ import { siteUrl } from "./seo";
 const DAY = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const SCHEMA = "https://schema.org";
 
-/** Name der Inhaberin mit Akzent, wie sichtbar auf „Über Andrea“ (about.lead); im Impressum ohne Akzent (company.ownerFullName). */
-export const FOUNDER_NAME = "Andréia Pereira Da Costa";
+/** Name der Inhaberin, wie sie auf der Seite heißt („Andrea“); der amtliche Name steht in company.ownerFullName (Impressum, alternateName). */
+export const FOUNDER_NAME = "Andrea Pereira Da Costa";
 /** Schreibweise ohne Apostroph wie in der Domain (so wird der Name oft gesucht). */
 export const FORMER_NAME = "Andreas Fashion Hair";
 /** Gesetzliche Widerrufsfrist in Tagen ab Erhalt der Ware (Widerrufsbelehrung). */
