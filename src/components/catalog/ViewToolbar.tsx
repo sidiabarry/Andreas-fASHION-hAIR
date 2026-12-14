@@ -6,10 +6,10 @@ import { useCatalogTools } from "./CatalogTools";
 import type { LightMode } from "./CatalogTools";
 
 /**
- * Werkzeuge bei den Bildern (Strang G, 3.3): KI-Hinweis (Pflicht) links, Lichtvorschau (Modul 5) als
+ * Werkzeuge bei den Bildern (Strang G, 3.3): KI-Hinweis links (nur wenn inszenierte Bilder im Raster sind), Lichtvorschau (Modul 5) als
  * ruhige Textknöpfe rechts, daneben der Farbabgleich (`children`). Feste Höhe, damit beim Filtern nichts springt.
  */
-export function ViewToolbar({ note, children }: { note: string; children?: React.ReactNode }) {
+export function ViewToolbar({ note, children }: { note?: string | null; children?: React.ReactNode }) {
   const t = useTranslations("cat");
   const { light, setLight } = useCatalogTools();
   const lights: { id: LightMode; label: string }[] = [
@@ -19,7 +19,7 @@ export function ViewToolbar({ note, children }: { note: string; children?: React
   ];
   return (
     <div aria-label={t("toolsLabel")} className="kf-tools" role="group">
-      <p className="kf-tools__note">{note}</p>
+      {note ? <p className="kf-tools__note">{note}</p> : <span aria-hidden="true" />}
       <div className="kf-tools__right">
         <div aria-label={t("lightLabel")} className="kf-light" role="group" title={t("lightNote")}>
           <span aria-hidden="true" className="kf-micro">

@@ -2105,7 +2105,11 @@
       "#271e19",
       "#726256"
     ],
-    "ends": "tapered"
+    "ends": "tapered",
+    "video": {
+      "poster": "/assets/video/428-film-v2-poster.jpg",
+      "src": "/assets/video/428-film-v2.mp4"
+    }
   },
   {
     "id": 429,
@@ -2420,11 +2424,7 @@
       "#0c0705",
       "#1c1512",
       "#766a61"
-    ],
-    "video": {
-      "poster": "/assets/video/432-film-v2-poster.jpg",
-      "src": "/assets/video/432-film-v2.mp4"
-    }
+    ]
   },
   {
     "id": 433,
@@ -2678,8 +2678,8 @@
   },
   {
     "id": 436,
-    "slug": "tape-in-extensions-55-cm-dunkelbraun-glatt-436",
-    "name": "Tape-in-Extensions 55 cm",
+    "slug": "invisible-tape-55-cm-dunkelbraun-glatt-436",
+    "name": "Invisible Tape 55 cm",
     "subtitle": "Dunkelbraun, glatt",
     "category": "extensions",
     "priceCents": 12000,
@@ -2688,7 +2688,7 @@
     "base": "",
     "color": "Dunkelbraun",
     "texture": "Glatt",
-    "description": "Tape-in-Extensions aus Echthaar in Dunkelbraun, 55 cm lang und glatt. Das Haar sitzt auf flachen Klebestreifen, die eine Fachfrau nah am Ansatz an feinen Strähnen des eigenen Haares einarbeitet. Eine Packung enthält 50 g.",
+    "description": "Invisible-Tape-Extensions aus Echthaar in Dunkelbraun, 55 cm lang und glatt. Die Tapes fügen sich bei fachgerechter Einarbeitung unauffällig ins eigene Haar ein. Eine Packung enthält 50 g.",
     "specs": [
       "Echthaar",
       "Haarlänge 55 cm",
@@ -2709,14 +2709,14 @@
     "imageKind": "staged",
     "secondImage": "/assets/products/436-2.webp",
     "headline": "Dunkelbraun und 55 cm lang, glatt bis in die Spitzen",
-    "story": "Dunkelbraunes Echthaar, 55 cm lang und glatt. Es sitzt auf Tapes, flachen Klebestreifen, die Ihre Friseurin nah am Ansatz an feinen Strähnen Ihres eigenen Haares einsetzt. So bekommt Ihr Haar mehr Länge und mehr Fülle, und die Tapes liegen flach am Kopf. Eine Packung enthält 50 g.",
+    "story": "Dunkelbraunes Echthaar, 55 cm lang und glatt. Es sitzt auf Invisible Tapes, dünnen, flachen Klebestreifen, die Ihre Friseurin nah am Ansatz an feinen Strähnen Ihres eigenen Haares einsetzt. So bekommt Ihr Haar mehr Länge und mehr Fülle, und die Tapes liegen dicht am Kopf. Eine Packung enthält 50 g.",
     "benefits": [
       "55 cm, glatt → Ihr Haar bekommt sichtbar mehr Länge, die ruhig und gerade fällt.",
-      "Flache Klebestreifen → Die Tapes liegen dicht am Kopf und tragen nicht auf.",
+      "Dünner, flacher Klebestreifen → Die Tapes liegen dicht am Kopf, auch wenn Sie den Scheitel wechseln oder das Haar zurückstreichen.",
       "Echthaar → Sie föhnen, glätten und locken es wie Ihr eigenes Haar, in den Längen und mit Hitzeschutz."
     ],
-    "howItWorks": "Bei der Tape-In-Methode sitzt das Haar auf einem flachen Klebestreifen. Ihre Friseurin teilt eine feine Strähne Ihres eigenen Haares ab und setzt die Tapes nah am Ansatz von oben und unten daran, sodass Ihre Strähne dazwischen liegt. Einarbeiten, Nachsetzen und Entfernen übernimmt eine Friseurin oder Extension-Fachfrau.",
-    "goodFor": "Für dunkelbraunes Haar, das mehr Länge oder mehr Dichte bekommen soll, und für alle, die ein glattes, ruhiges Haarbild mögen.",
+    "howItWorks": "Invisible Tape ist eine Variante der Tape-In-Methode. Das Haar sitzt auf einem Klebestreifen, der nah am Ansatz an feinen Strähnen Ihres eigenen Haares befestigt wird. Bei Invisible Tape ist dieser Streifen dünner und flacher als beim klassischen Tape, und das Haar ist bis an seine Kante eingesetzt. Einarbeiten, Nachsetzen und Entfernen übernimmt eine Friseurin oder Extension-Fachfrau.",
+    "goodFor": "Für dunkelbraunes Haar, das mehr Länge oder mehr Dichte bekommen soll, und für alle, die ein glattes, ruhiges Haarbild mögen. Invisible Tape wird oft bei feinem Haar gewählt und dann, wenn der Scheitel gewechselt oder das Haar gern hochgesteckt wird.",
     "care": [
       "Die ersten 48 Stunden nach dem Einsetzen nicht waschen.",
       "Sulfatfreies Shampoo verwenden; keine Spülung und kein Öl an die Tapes geben.",
@@ -2725,7 +2725,7 @@
     "faq": [
       {
         "q": "Sieht man die Tapes?",
-        "a": "Die Tapes sind flach und liegen dicht am Kopf. Bei fachgerechter Einarbeitung sitzen sie unter Ihrem eigenen Haar."
+        "a": "Die Tapes sind dünn und flach und liegen dicht am Kopf. Bei fachgerechter Einarbeitung fügen sie sich unauffällig in Ihr eigenes Haar ein."
       },
       {
         "q": "Passt die Farbe zu meinem Haar?",

@@ -46,8 +46,8 @@
         ["WA0210", 3.4, 4.7, 0.3]
       ]
     },
-    "432": {
-      "name": "Invisible Tape 44 cm",
+    "428": {
+      "name": "Butterfly Weft 50 cm",
       "scenes": [
         ["WA0227", 44.0, 46.0],
         ["WA0227", 4.9, 7.1, 0.4],
@@ -77,7 +77,7 @@
       ]
     },
     "436": {
-      "name": "Tape-in 55 cm Dunkelbraun",
+      "name": "Invisible Tape 55 cm Dunkelbraun",
       "scenes": [
         ["WA0018", 4.0, 6.2, 0.3],
         ["WA0017", 8.3, 10.4, 0.3],

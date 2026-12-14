@@ -117,6 +117,21 @@ Inhaberin: **Andreia Pereira Da Costa**, Einzelunternehmen, Geschäftsbezeichnun
 - **Impressum:** für eine Kleinunternehmerin ohne USt-IdNr. korrekt (§ 5 Abs. 1 Nr. 6 DDG „sofern vorhanden“). Offen nur, ob eine USt-IdNr. oder Wirtschafts-IdNr. erteilt wurde (Bescheid des BZSt); dann eintragen.
 - **Rohfotos WA0015/17/18, WA0034–38:** nicht verwendet. 0015/17/18: Farbe = 423/424/428, Befestigung verdeckt. 0034–38: Haar wie 426, aber mehrere Teile mit Clips; 426 ist „1 Tresse, 50 g“ → Abbildung würde mehr zeigen als geliefert. Auffällig: Auch die 426-Fotos WA0013/14/39 zeigen Clips an der Borte, die Beschreibung nennt Befestigung mit Ringen – mit der Inhaberin klären.
 
+## 4e. KI-Hinweise neu geordnet (14.12.2026, Entscheidung des Inhabers)
+
+Grundlage: Echtes Produkt vor KI-Hintergrund gilt überwiegend als nicht kennzeichnungspflichtig (Graubereich), solange das
+Stück unverändert bleibt und keine falsche Nutzungssituation vorgetäuscht wird. Der Inhaber hat sich für diese Lesart entschieden.
+
+- **Nur Licht/Hintergrund bearbeitet (`imageKindOf` = `relit`: Topper, Perücken, Pony, Männer 21):** kein sichtbarer Hinweis mehr
+  in Galerie, Produktkapiteln, Kollektion und „Über Andréia“. Der Alt-Text nennt die Bearbeitung weiter (`product.imageAlt`).
+- **Inszeniert (`staged`, alle Extensions):** sichtbarer Hinweis bleibt – Galerie (`product.imageNoteStaged`), Kapitelbild,
+  Kollektion nur wenn inszenierte Bilder im Raster sind (`collection.imageNote`, jetzt Extensions-bezogen), „Über Andréia“
+  (Farbtöne mit Extensions), Startseiten-Karte am Handy (`hero.thumbNote`, klein unten links im Bild).
+- **KI-erzeugtes Titelbild (Person):** „Symbolbild · mit KI erstellt“ bleibt, klein unten links im Bild, ohne eigenen Hintergrund.
+  Im Demo-Modus liegt das Demo-Schild am Handy zeitweise darüber; ohne Demo-Modus frei.
+- **AGB § 10** (de/en/es/pt) an diese Praxis angepasst: Hinweis am Bild nur bei inszenierten Extensions, sonst Alt-Text.
+- Offen für die anwaltliche Prüfung (Abschnitt 5): ob die Graubereich-Lesart für die relit-Bilder trägt.
+
 ## 5. Von Anwalt prüfen lassen (mit Begründung)
 
 1. **Mehrere Waren, getrennte Lieferung:** Die Belehrung kombiniert Gestaltungshinweis 1 b und 1 c in einem Satz. Das ist verbreitete Praxis, weicht aber vom reinen Muster ab (Verlust der Gesetzlichkeitsfiktion möglich). Alternative: Lieferung immer in einer Sendung und nur 1 b verwenden.

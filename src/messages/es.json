@@ -63,6 +63,7 @@
   },
   "hero": {
     "aiNote": "Imagen ilustrativa · creada con IA",
+    "thumbNote": "Imagen editada con IA",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "Como *volver a nacer.*",
     "line2": "Más largo. *Más volumen.*",
@@ -128,7 +129,7 @@
       "cta": "Ver todas las extensiones",
       "salon": "Para salones y peluqueros: consultar cantidades",
       "view": "Ver {name}, {color}",
-      "imageNote": "Imágenes editadas con IA.",
+      "imageNote": "Imágenes editadas con IA: forma, volumen y disposición escenificados.",
       "galleryLabel": "Extensiones en el taller"
     },
     "near": {
@@ -505,7 +506,8 @@
       "mittel": "de 31 a 45 cm",
       "lang": "desde 46 cm"
     },
-    "imageNote": "Imágenes de producto editadas con IA.",
+    "imageNote": "Imágenes editadas con IA: forma, volumen y disposición escenificados.",
+    "imageNoteSome": "Algunas imágenes editadas con IA: forma, volumen y disposición escenificados.",
     "refine": "Afinar",
     "filterButton": "Filtros",
     "remove": "Quitar {label}",

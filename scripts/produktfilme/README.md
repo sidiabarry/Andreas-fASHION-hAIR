@@ -7,12 +7,12 @@ Nicht Teil des Shop-Builds, eigene Abhängigkeiten (`npm install` in diesem Ordn
 | --- | --- | --- | --- |
 | `422-film-v2.mp4` | V-Toupet 46 cm | WA0047 + WA0048 (27.11.2026) | 7: Fall des Haars → Basis mit Clips → Clip → Aufsetzen → Clip schließen → Scheitel → fertiger Look |
 | `425-film-v2.mp4` | Genius Weft 55 cm Goldblond Ombré | WA0260 (29.11.2026) | 5 |
-| `436-film-v2.mp4` | Tape-in 55 cm Dunkelbraun | WA0017 + WA0018 (04.12.2026) | 4: Tapes nah → ganze Länge → Schwung → ruhig hängend |
+| `436-film-v2.mp4` | Invisible Tape 55 cm Dunkelbraun | WA0017 + WA0018 (04.12.2026) | 4: Tapes nah → ganze Länge → Schwung → ruhig hängend |
 | `426-film-v2.mp4` | Tressenband lockig 45 cm | WA0046 (27.11.2026) | 3: Locken in Bewegung → dünnes Band → Gesamtansicht |
 | `429-film-v2.mp4` | Clip-in 27 cm wellig | WA0196 (29.11.2026) | 4 |
 | `430-film-v2.mp4` | Clip-in 29 cm leicht gewellt | WA0205 (29.11.2026) | 3 |
 | `431-film-v2.mp4` | Clip-in 55 cm kupferbraun lockig | WA0210 (29.11.2026) | 3 |
-| `432-film-v2.mp4` | Invisible Tape 44 cm | WA0227 (29.11.2026) | 5 |
+| `428-film-v2.mp4` | Butterfly Weft 50 cm Naturdunkelbraun | WA0227 (29.11.2026) | 5 (bis 14.12.2026 irrtümlich als 432 Invisible Tape geführt) |
 | `433-film-v2.mp4` | Butterfly Weft 55 cm | WA0042 (27.11.) + WA0235 (29.11.2026) | 5 |
 
 Zeiten der Szenen: `src/films.json` (einzige Schnittliste, auch von `prepare.py` gelesen). Alle Filme 576 × 1024, 30 fps,

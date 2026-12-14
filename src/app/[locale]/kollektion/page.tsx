@@ -17,7 +17,7 @@ import { ViewToolbar } from "@/components/catalog/ViewToolbar";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SortSelect } from "@/components/product/SortSelect";
-import { CATEGORY_IDS, isCategoryId, productText, products, VISIBLE_CATEGORY_IDS } from "@/data/catalog";
+import { CATEGORY_IDS, imageKindOf, isCategoryId, productText, products, VISIBLE_CATEGORY_IDS } from "@/data/catalog";
 import { CustomStrip } from "@/components/product/CustomStrip";
 import type { CategoryId, Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
@@ -129,6 +129,8 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   const length = parseLengthBand(query.laenge);
   const sold = await soldSlugs();
   const list = sortProducts(filterProducts(products, { category, color, length, method }), sort, sold);
+  // KI-Hinweis über dem Raster nur, wenn inszenierte Bilder (Form, Fülle, Anordnung) darin sind
+  const stagedCount = list.filter((p) => imageKindOf(p) === "staged").length;
   const open = list.filter((p) => !p.sold && !sold.has(p.slug)).length;
   const state = { farbe: color, kategorie: category, laenge: length, methode: method, sortierung: sort !== "empfehlung" ? sort : null };
   const hrefFor = (change: Partial<typeof state>) => {
@@ -240,7 +242,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           />
           <div className="af-wrap">
             <CatalogTools>
-              <ViewToolbar note={t("collection.imageNote")}>{!category || category === "extensions" || category === "pflege" ? null : <ColorMatcher swatches={swatches} />}</ViewToolbar>
+              <ViewToolbar note={stagedCount === 0 ? null : t(stagedCount === list.length ? "collection.imageNote" : "collection.imageNoteSome")}>{!category || category === "extensions" || category === "pflege" ? null : <ColorMatcher swatches={swatches} />}</ViewToolbar>
               {list.length ? (
                 <>
                   {stage ? <p className="af-mono af-stagenote">{t(`cat.stage${stage === "spot" ? "Spot" : stage === "duel" ? "Duel" : "Trio"}`)}</p> : null}

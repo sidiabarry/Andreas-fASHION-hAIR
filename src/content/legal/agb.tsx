@@ -225,8 +225,9 @@ export default function Page({ company: c }: { company: Company }) {
             angeben.
           </li>
           <li>
-            Die Produktbilder im Shop sind mit KI bearbeitet, vor allem Licht und Hintergrund; bei den
-            Extensions sind Form, Fülle und Anordnung inszeniert. Der Hinweis steht jeweils am Bild. Echte
+            Die Produktbilder im Shop sind mit KI bearbeitet, vor allem Licht und Hintergrund; das Stück
+            selbst bleibt dabei unverändert, der Alternativtext des Bildes nennt die Bearbeitung. Bei den
+            Extensions sind Form, Fülle und Anordnung inszeniert; darauf weist ein Hinweis am Bild hin. Echte
             Aufnahmen und Filme aus dem Atelier sind als solche gekennzeichnet.
           </li>
         </ol>

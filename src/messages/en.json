@@ -63,6 +63,7 @@
   },
   "hero": {
     "aiNote": "Illustrative image · made with AI",
+    "thumbNote": "Image edited with AI",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "As if *reborn.*",
     "line2": "More length. *More fullness.*",
@@ -128,7 +129,7 @@
       "cta": "View all extensions",
       "salon": "For salons and hairdressers: request quantities",
       "view": "View {name}, {color}",
-      "imageNote": "Images edited with AI.",
+      "imageNote": "Images edited with AI: shape, volume and arrangement staged.",
       "galleryLabel": "Extensions in the atelier"
     },
     "near": {
@@ -505,7 +506,8 @@
       "mittel": "31 to 45 cm",
       "lang": "46 cm and longer"
     },
-    "imageNote": "Product images edited with AI.",
+    "imageNote": "Images edited with AI: shape, volume and arrangement staged.",
+    "imageNoteSome": "Some images edited with AI: shape, volume and arrangement staged.",
     "refine": "Refine",
     "filterButton": "Filters",
     "remove": "Remove {label}",

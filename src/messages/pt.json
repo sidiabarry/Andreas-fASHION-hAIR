@@ -63,6 +63,7 @@
   },
   "hero": {
     "aiNote": "Imagem ilustrativa · criada com IA",
+    "thumbNote": "Imagem editada com IA",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "Como *renascer.*",
     "line2": "Mais comprimento. *Mais volume.*",
@@ -128,7 +129,7 @@
       "cta": "Ver todas as extensões",
       "salon": "Para salões e cabeleireiros: solicitar quantidades",
       "view": "Ver {name}, {color}",
-      "imageNote": "Imagens editadas com IA.",
+      "imageNote": "Imagens editadas com IA: forma, volume e disposição encenados.",
       "galleryLabel": "Extensões no ateliê"
     },
     "near": {
@@ -505,7 +506,8 @@
       "mittel": "31 a 45 cm",
       "lang": "a partir de 46 cm"
     },
-    "imageNote": "Imagens dos produtos editadas com IA.",
+    "imageNote": "Imagens editadas com IA: forma, volume e disposição encenados.",
+    "imageNoteSome": "Algumas imagens editadas com IA: forma, volume e disposição encenados.",
     "refine": "Refinar",
     "filterButton": "Filtros",
     "remove": "Remover {label}",

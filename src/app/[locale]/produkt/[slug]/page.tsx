@@ -95,7 +95,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     if (item.kind === "original") return { alt: t("product.originalAlt", { ...name, index: ++counters.original }), label, src: item.src };
     return {
       alt: t(kind === "staged" ? "product.imageAltStaged" : "product.imageAlt", { ...name, index: ++counters.studio }),
-      caption: kind ? t(kind === "staged" ? "product.imageNoteStaged" : "product.imageNoteRelit") : undefined,
+      // Sichtbarer Hinweis nur bei inszenierten Bildern; reine Licht- und Hintergrundbearbeitung (Stück unverändert) nennt der Alt-Text
+      caption: kind === "staged" ? t("product.imageNoteStaged") : undefined,
       label,
       src: item.src,
     };

@@ -17,7 +17,7 @@ import { TopperChapter } from "@/components/home/scenes/TopperChapter";
 import { homeValues, openingHours, whatsappHref } from "@/components/home/values";
 import { JsonLd } from "@/components/JsonLd";
 import { PriceNote } from "@/components/product/PriceNote";
-import { byCategory, getProductById, isUnique, productText, products, unitInfo, VISIBLE_CATEGORY_IDS, type CategoryId, type Product } from "@/data/catalog";
+import { byCategory, getProductById, imageKindOf, isUnique, productText, products, unitInfo, VISIBLE_CATEGORY_IDS, type CategoryId, type Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
@@ -60,6 +60,21 @@ const NEEDS: CategoryId[] = ["topper", "peruecken", "pony", "maenner"];
 
 const byIds = (ids: number[]) => ids.map((id) => getProductById(id)).filter((p): p is Product => Boolean(p));
 
+/**
+ * Bildkarten der Bedarfe am Handy: je Bereich ein echtes Stück aus dem Katalog (nur Licht und Hintergrund bearbeitet,
+ * das Stück selbst unverändert), für Extensions ein Standbild aus einem echten Atelier-Film (Tresse 431).
+ */
+/** Startseiten-Karten am Handy: je Bereich ein ruhiges Stück. Extensions: Nahaufnahme auf der dunklen Markenkarte (Invisible Tape 432). */
+const COVER_NEED_PIECES: Partial<Record<CategoryId, number>> = { extensions: 432, maenner: 21, peruecken: 417, pony: 407, topper: 414 };
+function coverNeed(id: CategoryId): { image: string | null; staged: boolean } {
+  const pick = COVER_NEED_PIECES[id];
+  const piece = (pick ? getProductById(pick) : undefined) ?? byCategory(id)[0];
+  if (!piece) return { image: null, staged: false };
+  const image = id === "extensions" ? (piece.secondImage ?? piece.image) : piece.image;
+  // Inszenierte Bilder (Form, Fülle, Anordnung) tragen einen kleinen KI-Hinweis im Bild
+  return { image, staged: imageKindOf(piece) === "staged" };
+}
+
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale: raw } = await params;
   const locale = raw as Locale;
@@ -92,13 +107,14 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const uniqueOpen = products.filter((p) => isUnique(p) && !p.sold && !sold.has(p.slug)).length;
   const cover: CoverTexts = {
     aiNote: t("hero.aiNote"),
+    thumbNote: t("hero.thumbNote"),
     ask: whatsappHref ? { href: whatsappHref, label: t("product.askWhatsappShort"), note: whatsappNote } : null,
     ctaCustom: t("hero.ctaCustom"),
     ctaExtensions: t("hero.ctaExtensions"),
     kicker: t("hero.kicker"),
     lead: t("hero.lead"),
     live: t("hero.liveCount", { count: uniqueOpen }),
-    needs: VISIBLE_CATEGORY_IDS.map((id) => ({ id, label: t(`categories.${id}.label`), need: t(`categories.${id}.need`) })),
+    needs: VISIBLE_CATEGORY_IDS.map((id) => ({ id, ...coverNeed(id), label: t(`categories.${id}.label`), need: t(`categories.${id}.need`) })),
     needsLabel: t("hero.needsLabel"),
     title: t("hero.line1"),
   };

@@ -1,4 +1,4 @@
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 
 import { Arrow } from "@/components/Arrow";
 import { company } from "@/config/company";
@@ -18,8 +18,11 @@ export type CoverTexts = {
   ctaExtensions: string;
   ctaCustom: string;
   needsLabel: string;
-  needs: { id: CategoryId; label: string; need: string }[];
+  /** image: Bildkarte am Handy (dekorativ, der Linktext trägt die Bedeutung); am Desktop nicht geladen */
+  needs: { id: CategoryId; image?: string | null; label: string; need: string; staged?: boolean }[];
   aiNote: string;
+  /** Kleiner Hinweis im Kartenbild, wenn das Bild inszeniert ist */
+  thumbNote: string;
   /** Ruhiger Frageweg am Handy statt „Maßanfertigung anfragen“ (eine Hauptaktion, ein Nebenweg) */
   ask?: { href: string; label: string; note: string } | null;
 };
@@ -45,8 +48,9 @@ export function HeroCover({ t }: { t: CoverTexts }) {
           <img className="af-cover__img" {...wide} />
         </picture>
         <span aria-hidden="true" className="af-cover__scrim" />
-        <p className="af-cover__note">{t.aiNote}</p>
       </div>
+      {/* KI-Hinweis: nur kleiner Text unten links im Bild, ohne eigenen Hintergrund */}
+      <p className="af-cover__note">{t.aiNote}</p>
 
       <div className="af-cover__copy">
         {/* Am Handy: Kopf oben auf dem Bild, Titelzeile und Knopf unten auf dem Bild, Versprechen darunter auf Elfenbein.
@@ -90,6 +94,12 @@ export function HeroCover({ t }: { t: CoverTexts }) {
           {t.needs.map((need, i) => (
             <li key={need.id}>
               <Link href={need.id === "extensions" ? "/extensions" : { pathname: "/kollektion", query: { kategorie: need.id } }}>
+                {need.image ? (
+                  <span aria-hidden="true" className="af-cover__thumb">
+                    <Image alt="" fill loading="lazy" quality={70} sizes="(max-width: 759px) 64vw, (max-aspect-ratio: 9/10) 34vw, 1px" src={need.image} />
+                    {need.staged ? <span className="af-cover__thumbnote">{t.thumbNote}</span> : null}
+                  </span>
+                ) : null}
                 <span aria-hidden="true" className="af-cover__no">
                   {String(i + 1).padStart(2, "0")}
                 </span>

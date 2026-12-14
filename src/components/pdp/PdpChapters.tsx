@@ -40,10 +40,10 @@ function Fold({ title, children }: { title: string; children: React.ReactNode })
 }
 
 /** Bild für „Über dieses Stück“: Technik-Nahaufnahme (secondImage), sonst das erste Atelierfoto, sonst keins. */
-function aboutImage(product: Product, t: T): { src: string; caption: string } | null {
+function aboutImage(product: Product, t: T): { src: string; caption: string | null } | null {
   const kind = imageKindOf(product);
-  // Das Zweitbild ist ein bearbeitetes Studiobild und braucht seinen KI-Hinweis (wie in der Galerie)
-  if (product.secondImage && kind) return { caption: t(kind === "staged" ? "product.imageNoteStaged" : "product.imageNoteRelit"), src: product.secondImage };
+  // Das Zweitbild ist ein bearbeitetes Studiobild: sichtbarer KI-Hinweis nur, wenn Form und Anordnung inszeniert sind (wie in der Galerie)
+  if (product.secondImage && kind) return { caption: kind === "staged" ? t("product.imageNoteStaged") : null, src: product.secondImage };
   const atelier = product.atelierImages?.[0];
   if (atelier) return { caption: t("product.captionAtelier"), src: atelier };
   return null;
@@ -69,7 +69,7 @@ function About({ product, text, copy, t }: { product: Product; text: ProductText
           <div className="pd-frame__img">
             <Image alt={t("pdp.aboutImageAlt", { name: text.name, subtitle: text.subtitle })} fill sizes="(max-width: 760px) 100vw, (max-width: 1080px) 46vw, 504px" src={image.src} />
           </div>
-          <figcaption className="pd-micro">{image.caption}</figcaption>
+          {image.caption ? <figcaption className="pd-micro">{image.caption}</figcaption> : null}
         </figure>
       ) : null}
       <div className="pd-about__copy">

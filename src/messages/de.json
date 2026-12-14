@@ -63,6 +63,7 @@
   },
   "hero": {
     "aiNote": "Symbolbild · mit KI erstellt",
+    "thumbNote": "Bild mit KI bearbeitet",
     "kicker": "HaarManufaktur · Iserlohn",
     "line1": "Wie neu *geboren.*",
     "line2": "Mehr Länge. *Mehr Fülle.*",
@@ -128,7 +129,7 @@
       "cta": "Alle Extensions ansehen",
       "salon": "Für Salons und Friseure: Mengen anfragen",
       "view": "{name}, {color} ansehen",
-      "imageNote": "Bilder mit KI bearbeitet.",
+      "imageNote": "Bilder mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
       "galleryLabel": "Extensions im Atelier"
     },
     "near": {
@@ -505,7 +506,8 @@
       "mittel": "31 bis 45 cm",
       "lang": "ab 46 cm"
     },
-    "imageNote": "Produktbilder mit KI bearbeitet.",
+    "imageNote": "Bilder mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
+    "imageNoteSome": "Einzelne Bilder mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
     "refine": "Verfeinern",
     "filterButton": "Filter",
     "remove": "{label} entfernen",

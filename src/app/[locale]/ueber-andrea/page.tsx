@@ -13,7 +13,7 @@ import { homeValues, openingHours, whatsappHref } from "@/components/home/values
 import { Words } from "@/components/home/Words";
 import { Logo } from "@/components/Logo";
 import { company } from "@/config/company";
-import { getProductById, productText } from "@/data/catalog";
+import { getProductById, imageKindOf, productText } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { aboutPageJsonLd, breadcrumbJsonLd, FOUNDER_NAME } from "@/lib/jsonld";
@@ -49,7 +49,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
   const trust = (t.raw("trust") as unknown[]).map((_, i) => ({ text: t(`trust.${i}.text`, v), title: t(`trust.${i}.title`, v) }));
   const colors = COLOR_IDS.map((id) => getProductById(id))
     .filter((p) => p !== undefined)
-    .map((p) => ({ image: imageOf(p.id, p.image), name: productText(p, locale).subtitle, restyled: p.restyled, slug: p.slug }));
+    .map((p) => ({ image: imageOf(p.id, p.image), name: productText(p, locale).subtitle, slug: p.slug, staged: imageKindOf(p) === "staged" }));
   const a = company.address;
   const symbol = th("symbolImage");
   const wa = whatsappHref;
@@ -219,8 +219,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
                 </li>
               ))}
             </ul>
-            {/* KI-Hinweis wie in Kollektion und Startseite: beim ersten Zeigen bearbeiteter Produktfotos, gut lesbar */}
-            {colors.some((c) => c.restyled) ? <p className="aa-tones__note">{tcol("imageNote")}</p> : null}
+            {/* KI-Hinweis nur für inszenierte Bilder (Extensions: Form, Fülle, Anordnung); nur Licht/Hintergrund braucht keinen sichtbaren Hinweis */}
+            {colors.some((c) => c.staged) ? <p className="aa-tones__note">{tcol(colors.every((c) => c.staged) ? "imageNote" : "imageNoteSome")}</p> : null}
           </div>
         </div>
       </section>
