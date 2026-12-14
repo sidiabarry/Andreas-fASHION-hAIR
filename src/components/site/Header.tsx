@@ -81,12 +81,23 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [mega]);
+  // Wie das Panel offen ist: per Zeigen (hover) oder per Klick angeheftet (click). Ein Klick auf den Pfeil, nachdem das
+  // Zeigen es geöffnet hat, heftet es an, statt es wieder zu schließen; angeheftet schließt es nicht beim Wegzeigen.
+  const megaVia = useRef<"hover" | "click" | null>(null);
+  useEffect(() => {
+    if (!mega) megaVia.current = null;
+  }, [mega]);
   const megaOpen = () => {
     window.clearTimeout(megaTimer.current);
-    megaTimer.current = window.setTimeout(() => setMega(true), 90);
+    if (megaVia.current === "click") return;
+    megaTimer.current = window.setTimeout(() => {
+      megaVia.current = "hover";
+      setMega(true);
+    }, 90);
   };
   const megaClose = () => {
     window.clearTimeout(megaTimer.current);
+    if (megaVia.current === "click") return;
     megaTimer.current = window.setTimeout(() => setMega(false), 200);
   };
 
@@ -164,7 +175,15 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
                 {t("nav.extensions")}
               </Link>
               {methods.length ? (
-                <button aria-controls="af-mega-panel" aria-expanded={mega} aria-label={t("ext.mega.toggle")} className="af-mega__btn" onClick={() => setMega((v) => !v)} type="button">
+                <button aria-controls="af-mega-panel" aria-expanded={mega} aria-label={t("ext.mega.toggle")} className="af-mega__btn" onClick={() => {
+                    window.clearTimeout(megaTimer.current);
+                    if (mega && megaVia.current === "hover") {
+                      megaVia.current = "click";
+                      return;
+                    }
+                    megaVia.current = mega ? null : "click";
+                    setMega(!mega);
+                  }} type="button">
                   <Chevron />
                 </button>
               ) : null}
