@@ -30,7 +30,7 @@ export type CoverTexts = {
 };
 
 /**
- * Titelseite im Stil eines Modemagazins: randloses Studiobild vor heller Leinenwand, links der Schriftzug „ANDRÉIA’S / FASHION HAIR“
+ * Titelseite im Stil eines Modemagazins: randloses Studiobild vor heller Leinenwand, links der Schriftzug „ANDREA’S / FASHION HAIR“
  * (H1, als Pfad gesetzt) als ruhige Signatur, darunter groß die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf.
  * Danach „Wonach suchen Sie?“ mit allen Bereichen: im Querformat als Leiste unter dem Bild noch im ersten Bildschirm,
  * am Handy und Tablet hochkant als Bildkarten zum Wischen. Am Handy steht das ganze Bild wie ein Kampagnenmotiv: der

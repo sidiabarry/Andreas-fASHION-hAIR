@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/kontakt"
 }
 
 /**
- * Kontakt: Andréias Porträt (dasselbe unbearbeitete Foto wie auf „Über Andréia“) steht neben der Überschrift, am Handy
+ * Kontakt: Andreas Porträt (dasselbe unbearbeitete Foto wie auf „Über Andrea“) steht neben der Überschrift, am Handy
  * als Absenderzeile darüber. So ist klar, mit wem man schreibt. Name und Rolle sind vorhandene Angaben
  * (FOUNDER_NAME, about.schemaJobTitle); kein neuer Text.
  */

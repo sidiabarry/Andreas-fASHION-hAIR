@@ -35,7 +35,7 @@
     "craft": "Ofício",
     "story": "História",
     "consultation": "Atendimento",
-    "about": "Sobre a Andréia",
+    "about": "Sobre a Andrea",
     "contact": "Contato",
     "wigs": "Perucas e toppers",
     "topper": "Toppers",
@@ -73,7 +73,7 @@
     "line1": "Como *renascer.*",
     "line2": "Mais comprimento. *Mais volume.*",
     "line3": "Mais *você.*",
-    "lead": "Mais comprimento, mais volume, totalmente você: extensões de cabelo humano e também toppers e perucas que a Andréia faz à mão em Iserlohn – cada peça é única. Cor e quantidade, ela combina pessoalmente com você antes de confirmar o seu pedido.",
+    "lead": "Mais comprimento, mais volume, totalmente você: extensões de cabelo humano e também toppers e perucas que a Andrea faz à mão em Iserlohn – cada peça é única. Cor e quantidade, ela combina pessoalmente com você antes de confirmar o seu pedido.",
     "chapters": "Capítulos do filme",
     "ch1": "Brasa",
     "ch2": "Fênix",
@@ -82,8 +82,8 @@
     "play": "Retomar a animação",
     "replay": "Ver de novo",
     "trust": [
-      "Cabelo humano, feito à mão pela Andréia",
-      "Atendimento personalizado com a Andréia",
+      "Cabelo humano, feito à mão pela Andrea",
+      "Atendimento personalizado com a Andrea",
       "Pagamento só após a confirmação dela",
       "Envio por {carrier}, também para o exterior"
     ],
@@ -240,12 +240,12 @@
     },
     "hand": {
       "kicker": "A mulher por trás do ateliê",
-      "title": "A Andréia conhece a perda de cabelo por experiência própria.",
-      "lead": "A Andréia trabalha com cabelo desde os 19 anos; começou no Rio de Janeiro. Ela conhece a perda de cabelo por experiência própria e usa uma peça capilar que ela mesma fez. Por isso, para ela vale uma regra: precisa ser autêntico e precisa funcionar no dia a dia.",
+      "title": "A Andrea conhece a perda de cabelo por experiência própria.",
+      "lead": "A Andrea trabalha com cabelo desde os 19 anos; começou no Rio de Janeiro. Ela conhece a perda de cabelo por experiência própria e usa uma peça capilar que ela mesma fez. Por isso, para ela vale uma regra: precisa ser autêntico e precisa funcionar no dia a dia.",
       "quote": "“Quando o cabelo está de volta, a gente se torna outra pessoa. É como nascer de novo.”",
-      "by": "Andréia, fundadora da HaarManufaktur",
-      "cta": "Ler a história da Andréia",
-      "visitTitle": "Conheça a Andréia no ateliê",
+      "by": "Andrea, fundadora da HaarManufaktur",
+      "cta": "Ler a história da Andrea",
+      "visitTitle": "Conheça a Andrea no ateliê",
       "visitCta": "Agendar um horário pelo WhatsApp",
       "imageAlt": "Uma mulher diante de um espelho com moldura dourada, tocando o cabelo",
       "phoenix": "O símbolo dela é a fênix. Ela representa o antes e o depois."
@@ -311,7 +311,7 @@
     },
     "close": {
       "title": "Como *renascer.*",
-      "lead": "Não sabe o que combina com você? Escreva para a Andréia, de preferência com uma foto do seu cabelo com luz natural. Ou venha ao ateliê em Iserlohn.",
+      "lead": "Não sabe o que combina com você? Escreva para a Andrea, de preferência com uma foto do seu cabelo com luz natural. Ou venha ao ateliê em Iserlohn.",
       "imageAlt": "Asas de fênix feitas de mechas de cabelo douradas, que se erguem das brasas"
     },
     "need": {
@@ -382,7 +382,7 @@
   },
   "product": {
     "waMessage": {
-      "greeting": "Olá, Andréia! Tenho interesse nesta peça:",
+      "greeting": "Olá, Andrea! Tenho interesse nesta peça:",
       "length": "Comprimento {value}",
       "base": "Base {value}",
       "height": "Minha altura: {value} cm",
@@ -465,7 +465,7 @@
     "compareTitleStaged": "Imagem editada e foto original",
     "compareLabelStaged": "Mover a comparação: à esquerda, imagem editada; à direita, foto original sem edição",
     "manufacturer": "Fabricado por {name}, {address}, {email}",
-    "handmade": "Feito à mão pela Andréia em {city}",
+    "handmade": "Feito à mão pela Andrea em {city}",
     "captionAtelier": "Foto real do ateliê; apenas a luz e o balanço de branco foram ajustados.",
     "captionFilm": "Vídeo do ateliê: gravação real, encurtada e sem som.",
     "atelierAlt": "{name}, {subtitle}: foto real do ateliê, imagem {index}",
@@ -492,7 +492,7 @@
   },
   "collection": {
     "title": "A coleção",
-    "lead": "Feita à mão pela Andréia em Iserlohn. Cada peça capilar é única; as extensões vêm em pacotes.",
+    "lead": "Feita à mão pela Andrea em Iserlohn. Cada peça capilar é única; as extensões vêm em pacotes.",
     "available": "{count, plural, =0 {Nenhuma peça disponível} one {# peça disponível} other {# peças disponíveis}}",
     "all": "Todas",
     "filterLabel": "Filtrar por categoria",
@@ -652,11 +652,11 @@
     "healthNote": "Por favor, não informe dados de saúde (por exemplo, diagnósticos ou tratamentos). Para a escolha, bastam a cor do cabelo, o comprimento e o que você deseja.",
     "photoNote": "Não é possível anexar fotos aqui. Depois da solicitação, envie uma foto do seu cabelo à luz do dia pelo WhatsApp ou por e-mail.",
     "privacy": "Li a <link>Política de Privacidade</link>. Meus dados serão usados apenas para responder à minha solicitação.",
-    "telegramConsent": "Opcional: a minha consulta também pode ser encaminhada à Andréia pelo aplicativo de mensagens Telegram, para que ela possa responder mais rápido. O Telegram tem sede fora da UE; lá, os meus dados talvez não tenham uma proteção equivalente (detalhes na <link>Política de Privacidade</link>). Posso revogar este consentimento a qualquer momento.",
+    "telegramConsent": "Opcional: a minha consulta também pode ser encaminhada à Andrea pelo aplicativo de mensagens Telegram, para que ela possa responder mais rápido. O Telegram tem sede fora da UE; lá, os meus dados talvez não tenham uma proteção equivalente (detalhes na <link>Política de Privacidade</link>). Posso revogar este consentimento a qualquer momento.",
     "submit": "Enviar solicitação",
     "doneKicker": "Solicitação enviada",
     "doneTitle": "Obrigado. Você receberá uma resposta pessoal.",
-    "doneLead": "A Andréia lê pessoalmente cada mensagem e responde por e-mail.",
+    "doneLead": "A Andrea lê pessoalmente cada mensagem e responde por e-mail.",
     "doneDemo": "Modo de visualização: esta solicitação não foi enviada, apenas salva para teste.",
     "failed": "Não foi possível enviar a solicitação. Tente novamente ou escreva diretamente para {email}.",
     "unavailableTitle": "O formulário está indisponível no momento.",
@@ -676,8 +676,8 @@
   },
   "about": {
     "metaTitle": "Sobre a Andréia Pereira Da Costa",
-    "metaDescription": "A Andréia trabalha com cabelo desde os 19 anos, primeiro no Rio de Janeiro. Hoje ela faz em Iserlohn extensões, toppers e perucas de cabelo humano.",
-    "kicker": "Sobre a Andréia",
+    "metaDescription": "A Andrea trabalha com cabelo desde os 19 anos, primeiro no Rio de Janeiro. Hoje ela faz em Iserlohn extensões, toppers e perucas de cabelo humano.",
+    "kicker": "Sobre a Andrea",
     "title": "Não é só cabelo. *É muito mais.*",
     "lead": "A história de Andréia Pereira Da Costa: do Rio de Janeiro a um ateliê em Iserlohn.",
     "chaptersLabel": "Sete capítulos",
@@ -685,18 +685,18 @@
       {
         "label": "Rio de Janeiro",
         "title": "Aos 19, *tudo começa.*",
-        "text": "No Rio de Janeiro, a Andréia começa a trabalhar com cabelo e segue nesse ofício por muitos anos. No Brasil, o cabelo tem um grande valor. As pessoas dão muita importância a ele, porque é mais do que beleza.",
+        "text": "No Rio de Janeiro, a Andrea começa a trabalhar com cabelo e segue nesse ofício por muitos anos. No Brasil, o cabelo tem um grande valor. As pessoas dão muita importância a ele, porque é mais do que beleza.",
         "quote": "“O cabelo mostra quem você é por dentro, de dentro para fora.”"
       },
       {
         "label": "Recomeço",
         "title": "Um novo país. *Uma nova língua.*",
-        "text": "A Andréia se muda para a Alemanha. Como no início quase não fala alemão, trabalha por muitos anos na área de cuidados, com pessoas com deficiência. Lá, aprende a lidar com as pessoas com paciência e dignidade. Isso marca até hoje a forma como ela atende."
+        "text": "A Andrea se muda para a Alemanha. Como no início quase não fala alemão, trabalha por muitos anos na área de cuidados, com pessoas com deficiência. Lá, aprende a lidar com as pessoas com paciência e dignidade. Isso marca até hoje a forma como ela atende."
       },
       {
         "label": "Vivência própria",
         "title": "Ela sabe *como é.*",
-        "text": "A Andréia conhece a perda de cabelo por experiência própria. Ela mesma usa uma peça capilar, que ela mesma confeccionou. Quem a procura conversa com alguém que conhece o olhar no espelho.",
+        "text": "A Andrea conhece a perda de cabelo por experiência própria. Ela mesma usa uma peça capilar, que ela mesma confeccionou. Quem a procura conversa com alguém que conhece o olhar no espelho.",
         "quote": "“Sei muito bem o que o cabelo significa para uma pessoa, porque eu mesma vivi isso.”"
       },
       {
@@ -707,7 +707,7 @@
       {
         "label": "O ateliê",
         "title": "De volta *ao cabelo.*",
-        "text": "Há cerca de três anos, a Andréia abre o próprio ateliê em Iserlohn e volta ao seu ofício: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
+        "text": "Há cerca de três anos, a Andrea abre o próprio ateliê em Iserlohn e volta ao seu ofício: extensões, toppers, perucas e próteses capilares de cabelo humano, também sob medida.",
         "quote": "“Sou mais feliz no meu ateliê, quando estou confeccionando as minhas peças.”"
       },
       {
@@ -719,11 +719,11 @@
       {
         "label": "O que a move",
         "title": "Para *todas e todos.*",
-        "text": "A Andréia quer ajudar pessoas que se sentem como ela mesma já se sentiu um dia. Para toda cor de cabelo, toda textura, toda origem: loiro, castanho, ruivo, preto, liso, ondulado, cacheado, crespo. Ninguém deve pensar: isso não é para mim.",
+        "text": "A Andrea quer ajudar pessoas que se sentem como ela mesma já se sentiu um dia. Para toda cor de cabelo, toda textura, toda origem: loiro, castanho, ruivo, preto, liso, ondulado, cacheado, crespo. Ninguém deve pensar: isso não é para mim.",
         "quote": "“Para mim, o importante é ajudar as pessoas. Assim fico com a consciência tranquila.”"
       }
     ],
-    "quoteBy": "Andréia",
+    "quoteBy": "Andrea",
     "colorsLabel": "Cabelo em muitos tons, direto do ateliê",
     "trustTitle": "Com o que você *pode contar.*",
     "trust": [
@@ -733,11 +733,11 @@
       },
       {
         "title": "Confirmado pessoalmente",
-        "text": "Você paga na hora por QR Code ou só depois que a Andréia verificar e confirmar o seu pedido."
+        "text": "Você paga na hora por QR Code ou só depois que a Andrea verificar e confirmar o seu pedido."
       },
       {
         "title": "Sob medida, quando necessário",
-        "text": "O que não existe pronto, a Andréia confecciona no ateliê. Prazo de entrega: {custom} dias úteis."
+        "text": "O que não existe pronto, a Andrea confecciona no ateliê. Prazo de entrega: {custom} dias úteis."
       },
       {
         "title": "Envio com {carrier}",
@@ -745,7 +745,7 @@
       }
     ],
     "visitTitle": "Visite *o ateliê.*",
-    "visitLead": "Ou escreva para a Andréia pelo WhatsApp, de preferência com uma foto do seu cabelo à luz do dia. Ela responde pessoalmente.",
+    "visitLead": "Ou escreva para a Andrea pelo WhatsApp, de preferência com uma foto do seu cabelo à luz do dia. Ela responde pessoalmente.",
     "visitCta": "Agendar horário pelo WhatsApp",
     "visitForm": "Solicitação pelo formulário",
     "hoursLabel": "Horário de funcionamento",
@@ -761,7 +761,7 @@
   },
   "consult": {
     "kicker": "Atendimento privado",
-    "title": "Encontre a Andréia no ateliê",
+    "title": "Encontre a Andrea no ateliê",
     "lead": "Não tem certeza do que procura? Agende um horário pessoal e conheça com calma texturas, cores e ajustes.",
     "cta": "Agendar atendimento"
   },
@@ -794,10 +794,10 @@
     "range": "{from} a {to}"
   },
   "footer": {
-    "claim": "Extensões de cabelo humano, perucas e toppers do ateliê da Andréia em Iserlohn. Se você desejar, feitos sob medida.",
+    "claim": "Extensões de cabelo humano, perucas e toppers do ateliê da Andrea em Iserlohn. Se você desejar, feitos sob medida.",
     "collection": "Coleção",
     "atelier": "Ateliê",
-    "story": "A história da Andréia",
+    "story": "A história da Andrea",
     "faq": "Perguntas frequentes",
     "custom": "Sob medida",
     "service": "Ajuda",
@@ -930,7 +930,7 @@
     "returns": "14 dias de direito de arrependimento a partir do recebimento da mercadoria, sem necessidade de justificativa. As exceções (por exemplo, peças sob medida) constam nas <link>informações sobre o direito de arrependimento</link>.",
     "shipping": "Envio para a Alemanha: {de}, grátis a partir de {free} em compras. Para a UE: {eu}.",
     "delivery": "Prazo de entrega dentro da Alemanha: itens em estoque, de {from} a {to} dias úteis via {carrier}; peças sob medida, de {mFrom} a {mTo} dias úteis.",
-    "contact": "Contato pessoal: Andréia, telefone <tel>{phone}</tel>",
+    "contact": "Contato pessoal: Andrea, telefone <tel>{phone}</tel>",
     "atelier": "Ateliê em {city}, atendimento com hora marcada",
     "payLater": "Pagamento: na hora, pelo QR code, ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se preferir, também por PayPal. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
     "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio mediante solicitação, antes de você fazer o pedido. Nesses casos, pode haver taxas alfandegárias e impostos de importação."

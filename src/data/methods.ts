@@ -40,7 +40,7 @@ export type MethodShowcase = {
   products: Product[];
 };
 
-/** Technik → Bilder und Packungen aus dem Katalog. Sobald Andréia eine Packung ergänzt, erscheint sie hier von selbst. */
+/** Technik → Bilder und Packungen aus dem Katalog. Sobald Andrea eine Packung ergänzt, erscheint sie hier von selbst. */
 export function methodShowcases(isAvailable: (product: Product) => boolean): MethodShowcase[] {
   const packs = byCategory("extensions").filter(isAvailable);
   return METHOD_IDS.map((id) => {

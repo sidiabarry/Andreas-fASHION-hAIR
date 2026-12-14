@@ -284,7 +284,7 @@ async function checkSpecial() {
       .map((tag) => attr(tag, "alt"))
       .filter(Boolean);
     // Seit der Shopanalyse (14.12.2026) zeigt die Startseite drei ausgewählte Stücke statt ganzer Kapitel; die Bildchen
-    // unter „Wonach suchen Sie?“ sind dekorativ (der Linktext trägt die Bedeutung). Beschrieben: Stücke, Andréia, Szenen.
+    // unter „Wonach suchen Sie?“ sind dekorativ (der Linktext trägt die Bedeutung). Beschrieben: Stücke, Andrea, Szenen.
     if (alts.length < 6) fail("/de", `nur ${alts.length} Bilder mit Alt-Text`);
     const twice = alts.filter((alt, i) => alts.indexOf(alt) !== i);
     if (twice.length) fail("/de", `Alt-Text doppelt: „${twice[0]}“`);

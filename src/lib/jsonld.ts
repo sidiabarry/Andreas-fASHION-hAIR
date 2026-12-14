@@ -15,7 +15,7 @@ import { siteUrl } from "./seo";
 const DAY = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const SCHEMA = "https://schema.org";
 
-/** Name der Inhaberin mit Akzent, wie sichtbar auf „Über Andréia“ (about.lead); im Impressum ohne Akzent (company.ownerFullName). */
+/** Name der Inhaberin mit Akzent, wie sichtbar auf „Über Andrea“ (about.lead); im Impressum ohne Akzent (company.ownerFullName). */
 export const FOUNDER_NAME = "Andréia Pereira Da Costa";
 /** Schreibweise ohne Apostroph wie in der Domain (so wird der Name oft gesucht). */
 export const FORMER_NAME = "Andreas Fashion Hair";
@@ -273,7 +273,7 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
   };
 }
 
-/** „Über Andréia“: Seite und Person. Keine Angaben mit Gesundheitsbezug, kein Foto (Bilder der Seite sind Symbolbilder). */
+/** „Über Andrea“: Seite und Person. Keine Angaben mit Gesundheitsbezug, kein Foto (Bilder der Seite sind Symbolbilder). */
 export function aboutPageJsonLd(input: { locale: Locale; url: string; name: string; description: string; jobTitle: string; image?: string | null }) {
   return {
     "@context": SCHEMA,
@@ -334,7 +334,7 @@ export function guideArticleJsonLd(input: {
       name: input.term,
       url: input.url,
     },
-    // Verfasserin: Andréia (Freigabe als Autorin am 2.12.2026); dieselbe Person wie auf „Über Andréia“ (@id)
+    // Verfasserin: Andrea (Freigabe als Autorin am 2.12.2026); dieselbe Person wie auf „Über Andrea“ (@id)
     author: { "@type": "Person", "@id": ids.founder(), name: FOUNDER_NAME, url: `${siteUrl()}/${input.locale}/ueber-andrea` },
     dateModified: input.modified,
     datePublished: input.published,

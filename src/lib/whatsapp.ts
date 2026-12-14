@@ -1,5 +1,5 @@
 /**
- * WhatsApp-Nachricht an Andréia mit Kontext (Modul 19). Es wird nichts gesendet: der Link öffnet
+ * WhatsApp-Nachricht an Andrea mit Kontext (Modul 19). Es wird nichts gesendet: der Link öffnet
  * WhatsApp mit vorausgefülltem Text, Absenden macht die Kundin selbst. Die Nachricht steht in der Sprache
  * der Kundin (Wunsch der Inhaberin, 4.12.2026); die Bausteine kommen aus `product.waMessage`.
  */
@@ -13,7 +13,7 @@ export type WhatsAppLabels = {
 
 /** Deutsche Bausteine als Rückfall (Tests, Server ohne Übersetzung). */
 export const GERMAN_LABELS: WhatsAppLabels = {
-  greeting: "Hallo Andréia, ich interessiere mich für dieses Stück:",
+  greeting: "Hallo Andrea, ich interessiere mich für dieses Stück:",
   length: (value) => `Länge ${value}`,
   base: (value) => `Basis ${value}`,
   height: (value) => `Meine Körpergröße: ${value} cm`,

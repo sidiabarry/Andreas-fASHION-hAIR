@@ -177,7 +177,7 @@ export async function placeOrder(rawLocale: string, raw: unknown): Promise<Place
           "",
         ].join("\n");
 
-  // Zahlungsangaben direkt in die Eingangsbestätigung: gleich bezahlen oder nach Andréias Bestätigung
+  // Zahlungsangaben direkt in die Eingangsbestätigung: gleich bezahlen oder nach Andreas Bestätigung
   const tp = await getTranslations({ locale, namespace: "pay" });
   const payBlock = company.bank
     ? [
@@ -300,7 +300,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
   // Bezugsstück (?ref= von der Produktseite): Nummer, Name und Preis nur aus dem Katalog; unbekannte Nummern entfallen
   const refProduct = input.ref === null ? undefined : getProductById(input.ref);
   const reference = refProduct ? `Nr. ${refProduct.id}, ${refProduct.name}, ${refProduct.subtitle}, ${formatPrice(refProduct.priceCents)}` : "";
-  // Auswahl der Maßanfertigung mit deutscher Beschriftung (Andréia liest Deutsch), Werte nur aus den festen Listen
+  // Auswahl der Maßanfertigung mit deutscher Beschriftung (Andrea liest Deutsch), Werte nur aus den festen Listen
   const tc = await getTranslations({ locale: "de", namespace: "custom" });
   const system = input.system ? tc(methodFor(input.system) ? `methods.${input.system}` : `systems.${input.system}`) : "";
   const structure = input.structure ? tc(`structures.${input.structure}`) : "";
@@ -366,7 +366,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
       mode.mail && owner ? sendMail(inquiryMail) : Promise.resolve<MailStatus>("nicht_konfiguriert"),
       sendTelegram(...telegramMessage),
     ]);
-    // Zugestellt, wenn Andréia alle Angaben hat: per E-Mail, per Telegram mit Einwilligung, oder gespeichert plus Telegram-Hinweis.
+    // Zugestellt, wenn Andrea alle Angaben hat: per E-Mail, per Telegram mit Einwilligung, oder gespeichert plus Telegram-Hinweis.
     const reached = mailStatus === "gesendet" || (telegramStatus === "gesendet" && (input.telegram || stored));
     if (!reached && !mode.demo) return { error: "failed", status: "error" };
   }
@@ -460,7 +460,7 @@ export async function sendWithdrawal(_prev: FormState, data: FormData): Promise<
         text: `Eingang: ${de.date}, ${de.time} Uhr\nSprache: ${locale}\n\n${content}`,
         to: owner,
       });
-      // In Production muss die Erklärung Andréia sicher erreichen, sonst Fehler anzeigen (kein stiller Verlust).
+      // In Production muss die Erklärung Andrea sicher erreichen, sonst Fehler anzeigen (kein stiller Verlust).
       if (ownerStatus !== "gesendet" && !mode.demo) return { error: "failed", status: "error" };
     } else if (!mode.demo) {
       return { error: "unavailable", status: "error" };
@@ -501,7 +501,7 @@ function telegramNotice(subject: string, lines: string[]): [string, string] {
   return [subject, [...lines.filter(Boolean), "Einzelheiten in der E-Mail und in der Datenbank."].join("\n")];
 }
 
-/** Nachricht an Andréia: E-Mail mit allen Angaben und, falls eingerichtet, zusätzlich eine Telegram-Kurzmeldung. Status = E-Mail-Status. */
+/** Nachricht an Andrea: E-Mail mit allen Angaben und, falls eingerichtet, zusätzlich eine Telegram-Kurzmeldung. Status = E-Mail-Status. */
 async function sendOwner(mail: { notice: [string, string]; replyTo?: string; subject: string; text: string; to: string }): Promise<MailStatus> {
   const { notice, ...rest } = mail;
   const [status] = await Promise.all([sendMail(rest), sendTelegram(...notice)]);

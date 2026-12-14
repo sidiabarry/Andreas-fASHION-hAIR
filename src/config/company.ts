@@ -54,7 +54,7 @@ export type Company = {
   /** Versanddienstleister */
   shippingCarrier: string | null;
   /**
-   * Zahlungswege. Leer = noch nicht festgelegt (Kasse bestellt ohne Zahlung, Andréia meldet sich).
+   * Zahlungswege. Leer = noch nicht festgelegt (Kasse bestellt ohne Zahlung, Andrea meldet sich).
    * Vorgemerkt laut Inhaberin: "paypal" (PayPal ist vorhanden), später Ratenzahlung über PayPal.
    */
   paymentMethods: string[];

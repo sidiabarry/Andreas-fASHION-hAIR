@@ -35,7 +35,7 @@
     "craft": "Craft",
     "story": "Story",
     "consultation": "Consultation",
-    "about": "About Andréia",
+    "about": "About Andrea",
     "contact": "Contact",
     "wigs": "Wigs & toppers",
     "topper": "Toppers",
@@ -73,7 +73,7 @@
     "line1": "As if *reborn.*",
     "line2": "More length. *More fullness.*",
     "line3": "More *you.*",
-    "lead": "More length, more fullness, entirely you: human-hair extensions, plus toppers and wigs that Andréia makes by hand in Iserlohn – each one unique. She personally agrees colour and quantity with you before your order is confirmed.",
+    "lead": "More length, more fullness, entirely you: human-hair extensions, plus toppers and wigs that Andrea makes by hand in Iserlohn – each one unique. She personally agrees colour and quantity with you before your order is confirmed.",
     "chapters": "Chapters of the film",
     "ch1": "Embers",
     "ch2": "Phoenix",
@@ -82,8 +82,8 @@
     "play": "Resume motion",
     "replay": "Watch again",
     "trust": [
-      "Human hair, handmade by Andréia",
-      "Personal advice from Andréia",
+      "Human hair, handmade by Andrea",
+      "Personal advice from Andrea",
       "Payment only after her confirmation",
       "Shipping with {carrier}, also international"
     ],
@@ -240,12 +240,12 @@
     },
     "hand": {
       "kicker": "The woman behind the atelier",
-      "title": "Andréia knows hair loss from her own experience.",
-      "lead": "Andréia has worked with hair since she was 19, starting in Rio de Janeiro. She knows hair loss from her own experience and wears a hairpiece she made herself. That is why her rule is: it has to be real, and it has to hold up in everyday life.",
+      "title": "Andrea knows hair loss from her own experience.",
+      "lead": "Andrea has worked with hair since she was 19, starting in Rio de Janeiro. She knows hair loss from her own experience and wears a hairpiece she made herself. That is why her rule is: it has to be real, and it has to hold up in everyday life.",
       "quote": "“When the hair is back, you are a different person. You are as if reborn.”",
-      "by": "Andréia, founder of the HaarManufaktur",
-      "cta": "Read Andréia's story",
-      "visitTitle": "Meet Andréia in the atelier",
+      "by": "Andrea, founder of the HaarManufaktur",
+      "cta": "Read Andrea's story",
+      "visitTitle": "Meet Andrea in the atelier",
       "visitCta": "Book a visit via WhatsApp",
       "imageAlt": "A woman in front of a gold-framed mirror, touching her hair",
       "phoenix": "Her sign is the phoenix. It stands for before and after."
@@ -311,7 +311,7 @@
     },
     "close": {
       "title": "As if *reborn.*",
-      "lead": "Not sure what suits you? Write to Andréia, ideally with a photo of your hair in daylight. Or visit the atelier in Iserlohn.",
+      "lead": "Not sure what suits you? Write to Andrea, ideally with a photo of your hair in daylight. Or visit the atelier in Iserlohn.",
       "imageAlt": "Phoenix wings of golden strands of hair rising from embers"
     },
     "need": {
@@ -382,7 +382,7 @@
   },
   "product": {
     "waMessage": {
-      "greeting": "Hello Andréia, I'm interested in this piece:",
+      "greeting": "Hello Andrea, I'm interested in this piece:",
       "length": "Length {value}",
       "base": "Base {value}",
       "height": "My height: {value} cm",
@@ -465,7 +465,7 @@
     "compareTitleStaged": "Edited image and original photo",
     "compareLabelStaged": "Move the comparison: edited image on the left, unedited original photo on the right",
     "manufacturer": "Made by {name}, {address}, {email}",
-    "handmade": "Handmade by Andréia in {city}",
+    "handmade": "Handmade by Andrea in {city}",
     "captionAtelier": "Real photo from the atelier, only light and white balance adjusted.",
     "captionFilm": "Film from the atelier: real footage, shortened and without sound.",
     "atelierAlt": "{name}, {subtitle}: real photo from the atelier, image {index}",
@@ -492,7 +492,7 @@
   },
   "collection": {
     "title": "The collection",
-    "lead": "Handmade by Andréia in Iserlohn. Every hairpiece exists only once, extensions come in packs.",
+    "lead": "Handmade by Andrea in Iserlohn. Every hairpiece exists only once, extensions come in packs.",
     "available": "{count, plural, =0 {No piece available} one {# piece available} other {# pieces available}}",
     "all": "All",
     "filterLabel": "Filter by category",
@@ -652,7 +652,7 @@
     "healthNote": "Please do not share any health information (for example diagnoses or treatments). Hair colour, length and your wishes are enough for choosing.",
     "photoNote": "Photos cannot be attached here. You can send a photo of your hair in daylight after your enquiry, via WhatsApp or by email.",
     "privacy": "I have read the <link>privacy policy</link>. My details will only be used to answer my enquiry.",
-    "telegramConsent": "Optional: my enquiry may also be forwarded to Andréia via the Telegram messenger so that she can reply sooner. Telegram is based outside the EU; my data may not be protected to an equivalent standard there (details in the <link>privacy policy</link>). I can withdraw this consent at any time.",
+    "telegramConsent": "Optional: my enquiry may also be forwarded to Andrea via the Telegram messenger so that she can reply sooner. Telegram is based outside the EU; my data may not be protected to an equivalent standard there (details in the <link>privacy policy</link>). I can withdraw this consent at any time.",
     "submit": "Send enquiry",
     "doneKicker": "Enquiry sent",
     "doneTitle": "Thank you. You'll receive a personal reply.",
@@ -676,8 +676,8 @@
   },
   "about": {
     "metaTitle": "About Andréia Pereira Da Costa",
-    "metaDescription": "Andréia has worked with hair since she was 19, first in Rio de Janeiro. Today she makes human hair extensions, toppers and wigs in Iserlohn.",
-    "kicker": "About Andréia",
+    "metaDescription": "Andrea has worked with hair since she was 19, first in Rio de Janeiro. Today she makes human hair extensions, toppers and wigs in Iserlohn.",
+    "kicker": "About Andrea",
     "title": "It's not just hair. *It's so much more.*",
     "lead": "The story of Andréia Pereira Da Costa: from Rio de Janeiro to an atelier in Iserlohn.",
     "chaptersLabel": "Seven chapters",
@@ -685,18 +685,18 @@
       {
         "label": "Rio de Janeiro",
         "title": "It begins *at 19.*",
-        "text": "In Rio de Janeiro, Andréia starts working with hair and stays with it for many years. In Brazil, hair matters a great deal. People care about it because it is more than beauty.",
+        "text": "In Rio de Janeiro, Andrea starts working with hair and stays with it for many years. In Brazil, hair matters a great deal. People care about it because it is more than beauty.",
         "quote": "“Hair shows who you are inside, from the inside out.”"
       },
       {
         "label": "A new start",
         "title": "A new country. *A new language.*",
-        "text": "Andréia moves to Germany. Because she hardly speaks German at first, she works in care for many years, with people with disabilities. There she learns to meet people with patience and dignity. It still shapes how she advises today."
+        "text": "Andrea moves to Germany. Because she hardly speaks German at first, she works in care for many years, with people with disabilities. There she learns to meet people with patience and dignity. It still shapes how she advises today."
       },
       {
         "label": "Her own experience",
         "title": "She knows *how it feels.*",
-        "text": "Andréia knows hair loss from her own experience. She wears a hairpiece she made herself. Whoever comes to her talks to someone who knows that look in the mirror.",
+        "text": "Andrea knows hair loss from her own experience. She wears a hairpiece she made herself. Whoever comes to her talks to someone who knows that look in the mirror.",
         "quote": "“I know exactly what hair means to a person, because I have lived it myself.”"
       },
       {
@@ -707,7 +707,7 @@
       {
         "label": "The atelier",
         "title": "Back *to hair.*",
-        "text": "About three years ago, Andréia founded her own atelier in Iserlohn and returned to her craft: extensions, toppers, wigs and hair systems in human hair, also made to measure.",
+        "text": "About three years ago, Andrea founded her own atelier in Iserlohn and returned to her craft: extensions, toppers, wigs and hair systems in human hair, also made to measure.",
         "quote": "“I am happiest in my atelier, when I am making my pieces.”"
       },
       {
@@ -719,11 +719,11 @@
       {
         "label": "What drives her",
         "title": "For *everyone.*",
-        "text": "Andréia wants to help people who feel the way she once felt. For every hair colour, every texture, every background: blonde, brunette, red, black, straight, wavy, curly, coily. Nobody should think: this isn't for me.",
+        "text": "Andrea wants to help people who feel the way she once felt. For every hair colour, every texture, every background: blonde, brunette, red, black, straight, wavy, curly, coily. Nobody should think: this isn't for me.",
         "quote": "“It matters to me that I help people. Then my conscience is at peace.”"
       }
     ],
-    "quoteBy": "Andréia",
+    "quoteBy": "Andrea",
     "colorsLabel": "Hair in many shades, from the atelier",
     "trustTitle": "What you can *rely on.*",
     "trust": [
@@ -733,11 +733,11 @@
       },
       {
         "title": "Confirmed in person",
-        "text": "You pay straight away by QR code or only once Andréia has checked and confirmed your order."
+        "text": "You pay straight away by QR code or only once Andrea has checked and confirmed your order."
       },
       {
         "title": "Made to measure if needed",
-        "text": "What doesn't exist ready-made, Andréia makes in the atelier. Delivery time: {custom} working days."
+        "text": "What doesn't exist ready-made, Andrea makes in the atelier. Delivery time: {custom} working days."
       },
       {
         "title": "Shipping with {carrier}",
@@ -745,7 +745,7 @@
       }
     ],
     "visitTitle": "Come *to the atelier.*",
-    "visitLead": "Or write to Andréia on WhatsApp, ideally with a photo of your hair in daylight. She replies in person.",
+    "visitLead": "Or write to Andrea on WhatsApp, ideally with a photo of your hair in daylight. She replies in person.",
     "visitCta": "Book a visit via WhatsApp",
     "visitForm": "Send a request",
     "hoursLabel": "Opening hours",
@@ -761,7 +761,7 @@
   },
   "consult": {
     "kicker": "Private consultation",
-    "title": "Meet Andréia in the atelier",
+    "title": "Meet Andrea in the atelier",
     "lead": "Not sure what you are looking for? Arrange a personal appointment and experience textures, colours and fits at your own pace.",
     "cta": "Arrange a consultation"
   },
@@ -794,10 +794,10 @@
     "range": "{from} to {to}"
   },
   "footer": {
-    "claim": "Human-hair extensions, wigs and toppers from Andréia’s atelier in Iserlohn. Made to measure on request.",
+    "claim": "Human-hair extensions, wigs and toppers from Andrea’s atelier in Iserlohn. Made to measure on request.",
     "collection": "Collection",
     "atelier": "Atelier",
-    "story": "Andréia's story",
+    "story": "Andrea's story",
     "faq": "Frequently asked questions",
     "custom": "Made to measure",
     "service": "Service",
@@ -930,7 +930,7 @@
     "returns": "14-day right of withdrawal from receipt of the goods, without giving reasons. Exceptions (e.g. made-to-measure pieces) are listed in the <link>cancellation policy</link>.",
     "shipping": "Shipping to Germany {de}, free from {free} order value. To the EU {eu}.",
     "delivery": "Delivery time within Germany: in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
-    "contact": "Your personal contact: Andréia, phone <tel>{phone}</tel>",
+    "contact": "Your personal contact: Andrea, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",
     "payLater": "Payment: straight away by QR code or after our order confirmation, no later than 7 days after it. PayPal is also possible on request. If a piece isn't available, you get your money back immediately.",
     "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs on request, before you order. Customs duties and import taxes may apply there."

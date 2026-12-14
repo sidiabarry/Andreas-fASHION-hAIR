@@ -1,5 +1,5 @@
 /*
- * Startseite und „Über Andréia“ – Gestaltung nach „Atelier Royal“ (docs/DESIGN-ROYAL.md), Bereich home-design.
+ * Startseite und „Über Andrea“ – Gestaltung nach „Atelier Royal“ (docs/DESIGN-ROYAL.md), Bereich home-design.
  * Wird nur von diesen beiden Seiten importiert. Tokens aus globals.css (--af-*); eigene Werte sind auf `.home` begrenzt.
  * Grammatik des Titelblatts: flach, Elfenbein/Tinte, Haarlinien statt Kästen, Ecken 0 (Bilder, Bänder) bzw. 2 px
  * (Knöpfe), keine Schatten, kein Glas, Gold nur als Licht (Ziffern, kursive Betonung, feine Linie).
@@ -15,7 +15,7 @@
   background: var(--af-bg);
 }
 .home .af-wrap { width: min(1312px, calc(100% - 2 * var(--h-gutter))); }
-/* Sprungziele (#geschichte, #stuecke, #fragen, Kapitel auf „Über Andréia“) nicht unter die feste Kopfzeile schieben */
+/* Sprungziele (#geschichte, #stuecke, #fragen, Kapitel auf „Über Andrea“) nicht unter die feste Kopfzeile schieben */
 .home section[id] { scroll-margin-top: calc(var(--af-nav-h, 72px) + 16px); }
 @media (max-width: 1080px) { .home { --h-section: 96px; } }
 @media (max-width: 760px) { .home { --h-section: 72px; } }
@@ -293,7 +293,7 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 @media (max-width: 760px) {
   .real__stage, .concerns__grid, .bs__grid, .cm__head, .pk__head { display: flex; flex-direction: column; align-items: stretch; }
 
-  /* Andréia: Porträt groß und fast randlos (8 px Sand ringsum) vor dem Text */
+  /* Andrea: Porträt groß und fast randlos (8 px Sand ringsum) vor dem Text */
   .ab { padding-top: 8px; }
   .ab__grid { display: block; }
   .ab__media { width: auto; margin-inline: calc(8px - var(--h-gutter)); }

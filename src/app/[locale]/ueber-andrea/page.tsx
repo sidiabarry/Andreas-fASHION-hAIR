@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/ueber-an
 /** „Für jede Haarfarbe“: echte Stücke aus dem Atelier, hell bis dunkel, glatt bis lockig. */
 const COLOR_IDS = [427, 425, 422, 287, 426, 415, 58, 424];
 const imageOf = (id: number, fallback: string) => getProductById(id)?.image ?? fallback;
-/** Echtes Foto von Andréia (vom Inhaber bereitgestellt, unbearbeitet). */
+/** Echtes Foto von Andrea (vom Inhaber bereitgestellt, unbearbeitet). */
 const PORTRAIT = "/assets/content/andreia.jpg";
 
 type Chapter = { label: string; title: string; text: string; quote?: string };
@@ -91,7 +91,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
       />
       <Reveal />
 
-      {/* Eröffnung: Andréia selbst, echtes Foto ohne Retusche (Vertrauen durch Belege, besucher.md Regel 8) */}
+      {/* Eröffnung: Andrea selbst, echtes Foto ohne Retusche (Vertrauen durch Belege, besucher.md Regel 8) */}
       <section aria-labelledby="about-title" className="aa-open">
         <div className="af-wrap aa-open__grid">
           <div className="aa-open__in">
