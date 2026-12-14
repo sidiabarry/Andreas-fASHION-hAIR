@@ -71,7 +71,7 @@
 .xe-hero { hyphens: auto; }
 .xe :is(.xt-text, .xt-lead, .xe-fine, .xf__lead, .xf__note, .af-faq details p) { hyphens: auto; }
 .xe [id] { scroll-margin-top: calc(var(--af-nav-h) + 24px); }
-.xe .xd-legend { font-size: 0.7rem; }
+.xe .xd-legend { font-size: 0.75rem; }
 
 .xt-sec { padding-block: var(--xt-gap); }
 .xt-sec + .xt-sec { padding-top: 0; }

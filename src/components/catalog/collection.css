@@ -12,6 +12,8 @@
 
 /* ---------- 3.1 Kategorie-Zeile ---------- */
 .kf-cats { position: relative; border-bottom: 1px solid var(--af-line); timeline-scope: --kf-cats; }
+/* Kopf und Kategorien gehören zusammen: das Band beginnt nur mit dem weichen Übergang, ohne Zusatzabstand */
+.af-zone-fade-top:has(> .af-wrap > .kf-cats) { --af-zone-pad: 4px; }
 .kf-cats__list { position: relative; display: flex; gap: 20px; margin: 0 -6px; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
 .kf-cats__list::-webkit-scrollbar { display: none; }
 .kf-cats__list > li { flex: none; scroll-snap-align: start; }
@@ -213,7 +215,7 @@ html[data-kf-lock], html[data-kf-lock] body { overflow: hidden; }
   .af-gridpause .af-strip { margin-inline: -24px; }
   .kf-cats__list { gap: 12px; margin-inline: -24px; padding-inline: 18px; scroll-padding-inline: 18px; }
   .kf-cat { font-size: 1.25rem; }
-  .kf-cats::after { right: -24px; opacity: 1; }
+  .kf-cats::after { right: -24px; width: 64px; opacity: 1; }
 }
 /* Mit Unterstützung zeigt sich der Auslauf nur, solange rechts noch etwas folgt */
 @supports (animation-timeline: scroll()) {

@@ -116,7 +116,7 @@
 /* ---------- 3.4 Die Technik dahinter ---------- */
 .pd-tech { row-gap: 36px; align-items: center; }
 .pd .pd-tech__plate { width: 100%; max-width: 420px; justify-self: center; }
-.pd-tech .xd-legend { font-size: 0.7rem; }
+.pd-tech .xd-legend { font-size: 0.75rem; }
 .pd-tech__copy { display: grid; gap: 20px; align-content: center; }
 .pd-facts { margin: 8px 0 0; padding: 0; border-bottom: 1px solid var(--af-line); }
 .pd-facts > div { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--af-line); }

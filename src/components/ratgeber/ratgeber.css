@@ -15,7 +15,7 @@
 }
 .rg [id] { scroll-margin-top: calc(var(--af-nav-h) + 24px); }
 .rg :focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
-.rg .xd-legend { font-size: 0.7rem; }
+.rg .xd-legend { font-size: 0.75rem; }
 
 /* ---------- Schrift ---------- */
 .rg-eyebrow { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }

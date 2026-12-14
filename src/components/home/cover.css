@@ -185,7 +185,7 @@
   .af-cover__mast svg { filter: drop-shadow(0 1px 16px rgba(20, 14, 9, 0.25)); }
   .af-cover__kicker { order: 1; font-size: 0.75rem; letter-spacing: 0.24em; color: var(--cv-ivory); text-shadow: none; }
   .af-cover__kicker::before { display: none; }
-  .af-cover__head { top: 0; height: var(--cv-stage); justify-content: flex-end; gap: 16px; padding: 0 var(--cv-pad) 32px; color: var(--cv-ivory); }
+  .af-cover__head { top: 0; height: var(--cv-stage); justify-content: flex-end; gap: 16px; padding: 0 var(--cv-pad) 52px; color: var(--cv-ivory); }
   .af-cover__title { font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1; text-align: center; color: var(--cv-ivory); text-shadow: 0 1px 18px rgba(14, 10, 8, 0.35); }
   .af-cover__title em { color: #f1d9a6; }
   .af-cover__actions { flex-direction: column; align-items: center; gap: 4px; margin: 0; }
