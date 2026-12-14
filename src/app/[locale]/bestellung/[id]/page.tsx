@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { legalFor } from "@/content/legal-registry";
 
+import Image from "next/image";
+
 import { Arrow } from "@/components/Arrow";
 import { BankTransfer } from "@/components/cart/BankTransfer";
 import { Logo } from "@/components/Logo";
 import { toLegalCompany } from "@/config/legal-company";
+import { company } from "@/config/company";
+import { deliveryParams, zoneForCountry } from "@/config/shipping";
 import { getProduct, productText } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -15,6 +19,8 @@ import { fillTemplate } from "@/server/mail";
 import { siteMode } from "@/server/mode";
 import { tokenMatches } from "@/server/security";
 import { store } from "@/server/db";
+
+import "@/components/cart/checkout.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/bestellung/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
@@ -50,14 +56,15 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
   const legal = legalFor(locale);
   const texts = legal.checkoutTextsFor(toLegalCompany());
   const first = order.customer.name.split(" ")[0];
+  const delivery = deliveryParams();
   const countryName = new Intl.DisplayNames([locale], { type: "region" }).of(order.customer.country) ?? order.customer.country;
 
   return (
-    <main className="af-page af-zone-light" data-zone="light">
+    <main className="af-page af-zone-light af-orderpage" data-zone="light">
       <div className="af-wrap" style={{ maxWidth: 860 }}>
         <Logo size={64} variant="mark" />
-        <p className="af-mono" style={{ marginTop: 28 }}>
-          {t("order.number", { id: order.id })}
+        <p className="af-mono" style={{ hyphens: "manual", marginTop: 28 }}>
+          {t.rich("order.number", { id: order.id, n: (chunks) => <span className="af-nowrap">{chunks}</span> })}
         </p>
         <h1 className="af-h1 af-shop-title" style={{ marginTop: 16 }}>
           {t("order.thanks", { name: first })}
@@ -69,19 +76,33 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
           {order.mailCustomer === "gesendet" ? t("order.mailSent") : t("order.mailNotSent")}
         </p>
 
-        <BankTransfer locale={locale} orderId={order.id} totalCents={order.totalCents} />
+        <ol aria-label={t("order.stepsLabel")} className="af-orderflow">
+          <li data-done="">
+            <b>{t("order.step1Title")}</b>
+            <span>{t("order.step1Text")}</span>
+          </li>
+          <li>
+            <b>{t("order.step2Title")}</b>
+            <span>{t("order.step2Text")}</span>
+          </li>
+          <li>
+            <b>{t("order.step3Title")}</b>
+            <span>{t("order.step3Text", zoneForCountry(order.customer.country).id === "de" ? { from: delivery.from, to: delivery.to } : { from: delivery.euFrom, to: delivery.euTo })}</span>
+          </li>
+        </ol>
 
-        <section aria-label={t("checkout.items")} className="af-sum" style={{ marginTop: 36, position: "static" }}>
+        <section aria-label={t("checkout.items")} className="af-sum" style={{ marginTop: 32, position: "static" }}>
           {order.lines.map((line) => {
             const product = getProduct(line.slug);
             const name = product ? `${productText(product, locale).name}, ${productText(product, locale).subtitle}` : line.name;
             return (
-              <div className="af-sum__row" key={line.slug}>
-                <span>
+              <div className="af-ksum__line" key={line.slug}>
+                {product ? <Image alt="" className="af-ksum__img" height={72} sizes="56px" src={product.image} width={56} /> : <span />}
+                <span className="af-ksum__name">
                   {line.quantity > 1 ? `${line.quantity} × ` : ""}
                   {name}
                 </span>
-                <span>{formatPrice(line.totalCents, locale)}</span>
+                <span className="af-ksum__price">{formatPrice(line.totalCents, locale)}</span>
               </div>
             );
           })}
@@ -98,6 +119,8 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
           </p>
         </section>
 
+        <BankTransfer locale={locale} orderId={order.id} totalCents={order.totalCents} />
+
         <section aria-labelledby="widerruf-title" className="af-review" style={{ marginTop: 28 }}>
           <h2 className="af-h3" id="widerruf-title">
             {t("order.withdrawTitle")}
@@ -106,6 +129,21 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
           <Link className="af-cta-line" href={{ pathname: "/widerruf/erklaeren", query: { bestellung: order.id } }} style={{ justifySelf: "start" }}>
             {legal.lang === locale ? texts.withdrawalButtonLabel : t("footer.withdraw")}
           </Link>
+        </section>
+
+        <section aria-labelledby="order-contact" className="af-review" style={{ marginTop: 28 }}>
+          <h2 className="af-h3" id="order-contact">
+            {t("order.contactTitle")}
+          </h2>
+          <p className="af-note">
+            <a className="af-link" href={`tel:${company.phoneHref}`}>
+              {company.phone}
+            </a>
+            {" · "}
+            <a className="af-link" href={`mailto:${company.email}`}>
+              {company.email}
+            </a>
+          </p>
         </section>
 
         <p className="af-note" style={{ marginTop: 22 }}>

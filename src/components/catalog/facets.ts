@@ -29,7 +29,7 @@ export function carryOver(list: Product[], category: CategoryId | null, picks: P
 
 /**
  * Optionen einer Filtergruppe: alle, die es in der Kategorie gibt (Reihenfolge wie `ids`), und ob sie zusammen
- * mit den übrigen gewählten Filtern noch Stücke ergeben (`reachable`). Zahlen werden nicht angezeigt.
+ * mit den übrigen gewählten Filtern noch Stücke ergeben (`reachable`), und wie viele (`count`).
  */
 export function facetOptions<T extends string>(
   list: Product[],
@@ -38,8 +38,9 @@ export function facetOptions<T extends string>(
   pick: keyof Picks,
   ids: readonly T[],
   of: (p: Product) => T | null,
-): { id: T; reachable: boolean }[] {
+): { id: T; reachable: boolean; count: number }[] {
   const inCategory = filterProducts(list, { ...NO_PICKS, category });
-  const reachable = new Set(facetCounts(filterProducts(list, { category, ...picks, [pick]: null }), ids, of).map((o) => o.id));
-  return facetCounts(inCategory, ids, of).map((o) => ({ id: o.id, reachable: reachable.has(o.id) }));
+  const reachable = new Map(facetCounts(filterProducts(list, { category, ...picks, [pick]: null }), ids, of).map((o) => [o.id, o.count] as const));
+  // `count`: Stücke, die diese Option zusammen mit den übrigen gewählten Filtern zeigt (0 = nicht erreichbar)
+  return facetCounts(inCategory, ids, of).map((o) => ({ count: reachable.get(o.id) ?? 0, id: o.id, reachable: reachable.has(o.id) }));
 }

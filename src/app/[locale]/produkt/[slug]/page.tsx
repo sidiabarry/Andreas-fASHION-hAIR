@@ -122,7 +122,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     ...(ownFaq.length === 0 && hair ? [{ a: t("objections.colorA"), q: t("objections.colorQ") }] : []),
     ...(ownFaq.length === 0 && hair ? [{ a: hasClips ? t("objections.holdClips") : t("objections.holdOther"), q: t("objections.holdQ") }] : []),
     ...(ownFaq.length === 0 && hair ? [{ a: product.base ? t("objections.fitBase", { base: product.base }) : t("objections.fitNoBase"), q: t("objections.fitQ") }] : []),
-    ...(isExtension ? [{ a: t("objections.packA"), q: t("objections.packQ") }] : []),
+    // Die Frage nach der Packungsmenge steht oft schon im eigenen FAQ des Stücks: dann nicht doppelt
+    ...(isExtension && !ownFaq.some((item) => /\b\d+\s?g\b|pack|embalagem|pacote|paquete/i.test(item.q)) ? [{ a: t("objections.packA"), q: t("objections.packQ") }] : []),
   ];
   const base = siteUrl();
   const pageUrl = `${base}/${locale}/produkt/${product.slug}`;
@@ -221,7 +222,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                       </Fragment>
                     ))}
                 </h1>
-                <p className="af-lead pdp-sub">{tieUnits(text.subtitle)}</p>
+                {/* Untertitel nur, wenn er etwas Neues sagt (nicht schon im Namen steht) */}
+                {text.subtitle.trim() && !text.name.toLowerCase().includes(text.subtitle.trim().toLowerCase()) ? <p className="af-lead pdp-sub">{tieUnits(text.subtitle)}</p> : null}
                 {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
               </div>
 

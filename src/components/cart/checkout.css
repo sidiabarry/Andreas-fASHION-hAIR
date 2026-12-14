@@ -74,3 +74,30 @@
 .af-ksum__name { display: grid; gap: 2px; min-width: 0; font-size: 0.9375rem; line-height: 1.35; overflow-wrap: anywhere; }
 .af-ksum__name small { font-size: 0.8125rem; }
 .af-ksum__price { font-variant-numeric: tabular-nums lining-nums; font-weight: 500; white-space: nowrap; }
+
+/* Fehlerzusammenfassung: Liste mit Sprungmarken zu den Feldern */
+.af-msg__list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.af-msg__list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Warenkorb-Fenster: „Zur Kasse“ bleibt am unteren Rand stehen, auch mit mehreren Stücken */
+.af-drawer__actions { position: sticky; bottom: 0; z-index: 1; margin-inline: calc(-1 * clamp(20px, 5vw, 32px)); padding: 12px clamp(20px, 5vw, 32px) max(16px, env(safe-area-inset-bottom)); background: var(--af-bg); border-top: 1px solid var(--af-rule, var(--af-line)); }
+.af-drawer .af-unique { white-space: normal; }
+/* Mengenfeld im Warenkorb: Ziffer nicht abschneiden */
+.af-body .af-qty select.af-ui-field { padding-block: 0; }
+/* Silbentrennung nur bei langen Wörtern; Bestellnummern und Preise nie trennen */
+.af-checkout, .af-cartview, .af-cart { hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+.af-nowrap, .af-sum__row, .af-card__price { hyphens: manual; }
+.af-nowrap { white-space: nowrap; }
+
+/* Merkliste: Aktion (Warenkorb oder ähnliches Stück anfragen) neben dem Entfernen */
+.af-wishlist__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+
+/* Bestätigung: drei Schritte statt Fließtext; Positionen mit Bild wie in der Kasse */
+.af-orderflow { list-style: none; counter-reset: of; display: grid; gap: 0; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--af-rule); }
+.af-orderflow li { counter-increment: of; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--af-rule); }
+.af-orderflow li::before { content: counter(of); grid-row: span 2; display: grid; place-items: center; align-self: start; width: 28px; height: 28px; border: 1px solid var(--af-ink); font-family: var(--af-mono); font-size: 0.8125rem; }
+.af-orderflow li[data-done]::before { content: "\2713"; background: var(--af-ink); color: var(--af-bg); }
+.af-orderflow b { font-weight: 600; }
+.af-orderflow span { color: var(--af-muted); font-size: 0.9375rem; line-height: 1.5; }
+.af-sum .af-ksum__line + .af-ksum__line { margin-top: 14px; }
+.af-orderpage { hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }

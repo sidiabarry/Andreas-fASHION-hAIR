@@ -407,7 +407,7 @@
     "specs": "Details",
     "safetyTitle": "Safety information",
     "safetyPending": "The manufacturer's safety information will be added here. Until then, please read the details on the packaging and feel free to ask us beforehand.",
-    "more": "Still available.",
+    "more": "Also in the atelier.",
     "wishAdd": "Save to wishlist",
     "wishRemove": "Remove from wishlist",
     "wishSaved": "Saved",
@@ -534,11 +534,13 @@
     "done": "Done",
     "unavailableOption": "Not available in this selection",
     "metaTitle": "Human hair extensions, toppers and wigs",
-    "metaDescription": "Every piece from the atelier in Iserlohn: human hair extensions, toppers, wigs, fringes and hair systems. Each hairpiece exists once, extensions come in packs."
+    "metaDescription": "Every piece from the atelier in Iserlohn: human hair extensions, toppers, wigs, fringes and hair systems. Each hairpiece exists once, extensions come in packs.",
+    "resultsShort": "{count, plural, one {# piece} other {# pieces}}",
+    "showResults": "{count, plural, one {Show # piece} other {Show # pieces}}"
   },
   "cart": {
     "title": "Your bag",
-    "lead": "You're not paying anything yet. Your piece is first checked and confirmed personally.",
+    "lead": "You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it.",
     "empty": "Nothing in it yet. Your piece may already be finished and waiting in the atelier.",
     "unique": "One of a kind: exists only once",
     "quantity": "Quantity",
@@ -553,7 +555,11 @@
     "storageNote": "Your bag is only stored on this device (in your browser), not with us.",
     "inquiryTitle": "Ordering by enquiry for now",
     "inquiryLead": "The online checkout is closed right now. Send your selection as an enquiry, or get in touch directly by phone, email or WhatsApp. You only pay once your piece is confirmed.",
-    "inquiryCta": "Send selection as an enquiry"
+    "inquiryCta": "Send selection as an enquiry",
+    "total": "Total",
+    "shippingDe": "Shipping to Germany",
+    "totalDe": "Total incl. shipping to Germany",
+    "shippingOther": "EU: shipping {eu}, calculated for your country at checkout. Worldwide: we give you the costs on request before you order (customs duties and import taxes possible)."
   },
   "checkout": {
     "title": "Checkout",
@@ -577,7 +583,7 @@
     "deliveryTimeEu": "We will tell you the delivery time abroad before the contract is concluded. Shipped with {carrier}.",
     "deliveryCustom": "Made-to-measure pieces need {mFrom} to {mTo} working days.",
     "payment": "Payment",
-    "paymentText": "Nothing is debited automatically. After sending, you transfer conveniently by QR code in your banking app, straight away or after our order confirmation, no later than 7 days after it. PayPal is also possible on request.",
+    "paymentText": "Nothing is debited automatically. You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it.",
     "total": "Total",
     "shippingFree": "free",
     "consentsLegend": "Agreement",
@@ -591,9 +597,9 @@
   },
   "order": {
     "metaTitle": "Your order",
-    "number": "Order number {id}",
-    "thanks": "Thank you, {name}. Your order has been received.",
-    "lead": "Your piece is now checked by hand once more; you'll receive a message at {email}. You can pay right here or after our order confirmation by email.",
+    "number": "Order number <n>{id}</n>",
+    "thanks": "Your order has arrived, {name}.",
+    "lead": "Your piece is now checked by hand once more; you’ll receive a message at {email}. You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it.",
     "mailSent": "A confirmation of receipt is on its way to your e-mail address.",
     "mailNotSent": "The confirmation email couldn't be sent just now. Your order is saved nonetheless, and you'll receive a personal message.",
     "notFound": "We cannot find this order.",
@@ -602,7 +608,15 @@
     "withdrawTitle": "Withdrawal",
     "withdrawText": "You can withdraw from your contract here at any time within the statutory period:",
     "careCta": "See more pieces",
-    "print": "You can print this page or save it as a PDF."
+    "print": "You can print this page or save it as a PDF.",
+    "stepsLabel": "What happens next",
+    "step1Title": "Order received",
+    "step1Text": "A confirmation of receipt is on its way to your email address.",
+    "step2Title": "Andrea checks it personally",
+    "step2Text": "She will get in touch with you by email.",
+    "step3Title": "Shipped with DHL",
+    "step3Text": "Delivery in {from} to {to} business days, for advance payment and PayPal from the day after your payment arrives.",
+    "contactTitle": "Questions about your order?"
   },
   "inquiry": {
     "metaTitle": "Consultation and enquiry",
@@ -901,7 +915,9 @@
     "invalid": "This entry is not valid.",
     "empty": "Your bag is empty.",
     "bot": "The form was sent too quickly. Please try again.",
-    "summary": "{count, plural, one {One field still needs} other {# fields still need}} your attention."
+    "summary": "{count, plural, one {One field still needs} other {# fields still need}} your attention.",
+    "postalCodeDe": "German postcodes have five digits.",
+    "phoneVideo": "We need your mobile number for the video."
   },
   "mail": {
     "greeting": "Hello {name},",
@@ -932,7 +948,7 @@
     "delivery": "Delivery time within Germany: in-stock pieces {from} to {to} working days with {carrier}, made-to-measure pieces {mFrom} to {mTo} working days.",
     "contact": "Your personal contact: Andréia, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",
-    "payLater": "Payment: straight away by QR code or after our order confirmation, no later than 7 days after it. PayPal is also possible on request. If a piece isn't available, you get your money back immediately.",
+    "payLater": "You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it. If a piece isn’t available, you get your money back immediately.",
     "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs on request, before you order. Customs duties and import taxes may apply there."
   },
   "objections": {
@@ -989,7 +1005,7 @@
     "stepOf": "Step {n} of {total} · {name}",
     "brief": "Order total incl. shipping",
     "undecidedTitle": "Still unsure?",
-    "undecided": "Send your selection as an enquiry or write via WhatsApp. You only pay after the personal confirmation.",
+    "undecided": "Send your selection as an enquiry or write via WhatsApp. An enquiry doesn’t buy anything yet.",
     "undecidedCta": "Send as enquiry",
     "fieldsMissing": "Please fill in the marked fields.",
     "backToCart": "Back to bag",
@@ -1170,8 +1186,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyLabel": "Copy {label}",
-    "instant": "With an instant transfer, the money usually reaches the atelier within seconds.",
-    "when": "You can pay now or after our order confirmation, no later than 7 days after it. If a piece is unexpectedly unavailable, you get your money back immediately.",
+    "when": "You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it. If a piece isn’t available, you get your money back immediately.",
     "paypal": "Prefer PayPal? One click takes you to PayPal with the amount and order number already filled in.",
     "mailTitle": "How to pay (now or after our order confirmation):",
     "mailQr": "QR code for your banking app: {url}",
@@ -1247,7 +1262,7 @@
     "film": "Film",
     "benefitsTitle": "What it means for you",
     "assureTitle": "Order with confidence",
-    "assurePay": "Pay now or after the order confirmation",
+    "assurePay": "Pay only after sending: now, or after Andrea’s confirmation",
     "assureReturn": "<link>14-day right of withdrawal</link>",
     "assureShip": "Delivery in Germany in {from}–{to} working days",
     "techKicker": "The technique behind it",

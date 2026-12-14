@@ -51,7 +51,22 @@ export function WishlistView({ soldSlugs, emptyExtra }: { soldSlugs: string[]; e
             <p className="af-note">{tieUnits(product.subtitle)}</p>
             {product.unit ? <p className="af-note">{unitText(t, product.unit, locale)}</p> : null}
             {sold.has(product.slug) ? <p className="af-note af-wishlist__sold">{t("wishlist.sold")}</p> : null}
-            <WishlistButton slug={product.slug} />
+            <div className="af-wishlist__actions">
+              {sold.has(product.slug) ? (
+                <Link className="af-chip" href={{ pathname: "/anfrage", query: { ref: /-(\d+)$/.exec(product.slug)?.[1] ?? "", thema: "massanfertigung" } }}>
+                  {t("product.similar")}
+                </Link>
+              ) : cart.has(product.slug) && product.unique ? (
+                <Link className="af-chip" href="/warenkorb">
+                  {t("product.toCart")}
+                </Link>
+              ) : (
+                <button className="af-chip" onClick={() => cart.add(product.slug)} type="button">
+                  {t("product.addToCart")}
+                </button>
+              )}
+              <WishlistButton slug={product.slug} />
+            </div>
           </div>
           <span className="af-card__price">{formatPrice(product.priceCents, locale)}</span>
         </li>

@@ -149,7 +149,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   };
   const hidden = compact({ farbe: color, kategorie: category, laenge: length, methode: method });
   const showMethod = !category || category === "extensions";
-  /** Eine Filtergruppe: Optionen, die es in der Kategorie gibt; als Link nur, was mit den übrigen gewählten Filtern Stücke ergibt. Keine Zahlen. */
+  /** Eine Filtergruppe: Optionen, die es in der Kategorie gibt; als Link nur, was mit den übrigen gewählten Filtern Stücke ergibt, mit Trefferzahl. */
   const facet = <T extends string>(key: "methode" | "farbe" | "laenge", pick: keyof Picks, label: string, ids: readonly T[], of: (p: Product) => T | null, value: T | null, name: (id: T) => string): FilterGroup => ({
     anyHref: hrefFor({ [key]: null }),
     key,
@@ -158,6 +158,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
       href: o.reachable || value === o.id ? hrefFor({ [key]: o.id }) : null,
       id: o.id,
       label: name(o.id),
+      count: o.count,
       selected: value === o.id,
     })),
     selected: value ? name(value) : null,
@@ -184,8 +185,22 @@ export default async function CollectionPage({ params, searchParams }: PageProps
     return { base: parseBaseCm(p.base), image: p.image, lengthCm: parseLengthCm(p.length), name: text.name, price: formatPrice(p.priceCents, locale), slug: p.slug, subtitle: text.subtitle };
   });
 
+  // Einleitung: am Handy unter dem Raster (die ersten Stücke stehen im ersten Bildschirm), sonst über der Kategorie-Zeile
+  const intro = (
+    <>
+      <p className="af-lead">{category === "extensions" ? t("collection.leadExtensions") : category ? t(`categories.${category}.caption`) : t("collection.lead")}</p>
+      {category === "extensions" || !category ? (
+        <p className="kf-intro__link">
+          <Link className="af-cta-line" href="/extensions">
+            {t("collection.hubLink")}
+          </Link>
+        </p>
+      ) : null}
+    </>
+  );
+
   return (
-    <main className="af-page af-page--zoned" data-zone="light">
+    <main className="af-page af-page--zoned af-page--kollektion" data-zone="light">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: t("common.home"), path: `/${locale}` },
@@ -193,18 +208,9 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           ...(category ? [{ name: t(`categories.${category}.label`), path: `/${locale}/kollektion?kategorie=${category}` }] : []),
         ])}
       />
-      <div className="af-wrap">
+      <div className="af-wrap kf-head">
         <h1 className="af-h1 af-shop-title">{category ? t(`categories.${category}.label`) : t("collection.title")}</h1>
-        <p className="af-lead" style={{ marginTop: 22 }}>
-          {category === "extensions" ? t("collection.leadExtensions") : category ? t(`categories.${category}.caption`) : t("collection.lead")}
-        </p>
-        {category === "extensions" || !category ? (
-          <p style={{ marginTop: 18 }}>
-            <Link className="af-cta-line" href="/extensions">
-              {t("collection.hubLink")}
-            </Link>
-          </p>
-        ) : null}
+        <div className="kf-intro kf-intro--top">{intro}</div>
       </div>
       <div className="af-zone-light af-zone-fade-top af-zone-band">
         <div className="af-wrap">
@@ -227,6 +233,8 @@ export default async function CollectionPage({ params, searchParams }: PageProps
             groups={groups}
             resetHref={filtered ? hrefFor({ farbe: null, laenge: null, methode: null }) : null}
             results={t("collection.results", { count: list.length })}
+            resultsShort={t("collection.resultsShort", { count: list.length })}
+            showResults={t("collection.showResults", { count: list.length })}
             sort={
               <SortSelect
                 action={getPathname({ href: "/kollektion", locale })}
@@ -272,7 +280,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
               )}
               <CompareBar items={compareItems} />
             </CatalogTools>
-            <p className="kf-sold">{t("collection.soldHint")}</p>
+            {open !== list.length ? <p className="kf-sold">{t("collection.soldHint")}</p> : null}
           </div>
         </div>
         {stage || !pauseInGrid ? (
@@ -282,6 +290,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
             </div>
           </div>
         ) : null}
+        <div className="af-wrap kf-intro kf-intro--end">{intro}</div>
         <FilterEnhance stateKey={stateKey} />
       </div>
     </main>

@@ -124,7 +124,7 @@
 .af-pdp__info .pdp-plate { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 16px; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--pdp-rule); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
 .pdp-plate__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0; }
 .pdp-plate__price { font-family: var(--af-sans); font-size: 1.5rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.005em; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
-.pdp-seal { font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: var(--af-muted); }
+.pdp-seal { font-family: var(--af-mono); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: var(--af-muted); }
 /* Einheit und Grundpreis rechts neben dem Preis (PAngV: unmittelbare Nähe), Steuer- und Versandhinweis darunter über die volle Breite */
 .af-pdp__info .pdp-plate small { display: contents; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
 .af-pdp__info .pdp-plate .af-unitrow { grid-column: 2; justify-self: end; display: grid; justify-items: end; gap: 0; font-size: 0.8125rem; line-height: 1.45; text-align: right; color: var(--af-ink); }
@@ -251,6 +251,11 @@
   /* Galerie randlos: volle Bildschirmbreite, 4:5; Vorschaubilder entfallen (Zähler und Wischen genügen) */
   .af-pdp .af-pdp__gallery { gap: 0; margin-inline: calc((100% - 100vw) / 2); }
   .af-pdp__gallery > .af-pdp__thumbs { display: none; }
+  /* Höhe der Galerie begrenzen: Name und Preis erscheinen im ersten Bildschirm (iPhone-Safari 664 px, kleine Geräte 667 px) */
+  .af-gal__track { aspect-ratio: auto; height: min(125vw, 52svh); }
+  .af-gal__slide img { object-position: 50% 35%; }
+  /* Das WhatsApp-Symbol neben dem Kaufknopf entfällt: „Fragen zu Farbe oder Passform?“ darunter und die Kaufleiste führen dorthin */
+  .af-buyrow__main > .af-ask-icon { display: none; }
   .af-pdp__gallery > .af-gal__caption { margin: 6px 24px 0; }
 
   /* Kaufbereich: Name, Preis und Knopf zuerst; Überzeile und Leitsatz danach */
@@ -512,8 +517,12 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
   .af-sticky__price { font-family: var(--af-sans); font-size: 1rem; font-weight: 500; line-height: 1.2; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
   .af-sticky .af-sticky__unit { margin: 0; font-size: 0.75rem; line-height: 1.3; color: var(--af-muted); }
   .af-sticky .af-ask-icon { margin-left: auto; }
+  /* Gleiche Schreibweise wie der Hauptknopf (Versalien, gesperrt), Preis und Einheit höchstens in zwei Zeilen */
+  .af-body .af-sticky__btn { font-family: var(--af-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; justify-content: center; text-align: center; }
+  .af-sticky .af-sticky__unit { text-wrap: balance; }
   .af-page--pdp { padding-bottom: 96px; }
 }
+@media (max-width: 359px) { .af-sticky .af-ask-icon { display: none; } }
 @media (max-width: 480px) {
   /* Kaufleiste flach halten: auf schmalen Handys ohne Produktnamen; Preis und Grundpreis bleiben vollständig (PAngV) */
   .af-sticky__name { display: none; }

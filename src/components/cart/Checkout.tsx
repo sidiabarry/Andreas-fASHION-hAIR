@@ -4,7 +4,7 @@ import { appendVideoRequest } from "@/lib/video-note";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import type { FormEvent, ReactNode } from "react";
+import type { FocusEvent, FormEvent, ReactNode } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { useCart } from "@/components/cart/CartProvider";
@@ -56,13 +56,17 @@ function linked(template: string, links: CheckoutLegal["links"]): ReactNode[] {
   });
 }
 
-function validate(values: Values): Record<string, string> {
+function validate(values: Values, video = false): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const key of REQUIRED) if (!values[key].trim()) errors[key] = "required";
   if (values.name.trim() && values.name.trim().length < 2) errors.name = "tooShort";
   if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = "email";
   if (values.postalCode.trim() && !/^[A-Za-z0-9 -]{3,12}$/.test(values.postalCode.trim())) errors.postalCode = "postalCode";
   if (values.phone.trim() && !/^[+0-9 ()/.-]{5,40}$/.test(values.phone.trim())) errors.phone = "phone";
+  // Deutsche Postleitzahlen haben genau fünf Ziffern
+  if (values.country === "DE" && values.postalCode.trim() && !/^\d{5}$/.test(values.postalCode.trim())) errors.postalCode = "postalCodeDe";
+  // Das Video kommt per WhatsApp: ohne Handynummer kann es nicht ankommen
+  if (video && !values.phone.trim()) errors.phone = "phoneVideo";
   if (!ORDER_COUNTRIES.includes(values.country)) errors.country = "country";
   return errors;
 }
@@ -96,6 +100,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
+  const [missing, setMissing] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
   const [video, setVideo] = useState(false);
   const [meta, setMeta] = useState<{ key: string; startedAt: number } | null>(() => ({ key: crypto.randomUUID(), startedAt: Date.now() }));
@@ -149,11 +154,24 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
     if (errors[key]) setErrors((current) => Object.fromEntries(Object.entries(current).filter(([k]) => k !== key)));
   };
   const err = (key: string) => (errors[key] ? t(`errors.${errors[key]}`) : null);
-  const detailsComplete = Object.keys(validate(values)).length === 0;
+  const detailsComplete = Object.keys(validate(values, video)).length === 0;
+  // Beim Verlassen eines Feldes prüfen, sobald etwas eingegeben wurde (leere Felder meldet erst das Absenden)
+  const checkOnBlur = (event: FocusEvent<HTMLFormElement>) => {
+    const key = (event.target as unknown as HTMLInputElement).name as keyof Values;
+    if (!(key in values) || !values[key].trim()) return;
+    const found = validate(values, video);
+    setErrors((current) => {
+      const next = { ...current };
+      if (found[key]) next[key] = found[key];
+      else delete next[key];
+      return next;
+    });
+  };
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const found = validate(values);
+    const found = validate(values, video);
     setErrors(found);
+    setMissing(Object.keys(found));
     if (Object.keys(found).length) {
       setMessage(t("errors.summary", { count: Object.keys(found).length }));
       focusAlert();
@@ -162,6 +180,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
     if (!meta) return;
     const website = String(new FormData(event.currentTarget).get("website") ?? "");
     setMessage(null);
+    setMissing([]);
     startTransition(async () => {
       const result = await placeOrder(locale, {
         ...values,
@@ -189,6 +208,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
         setMessage(t("checkout.unavailable", { names }));
       } else if (result.error === "invalid" && result.fields) {
         setErrors(result.fields);
+        setMissing(Object.keys(result.fields));
         setMessage(t("checkout.fixErrors"));
       } else if (result.error === "rate") {
         setMessage(t("checkout.rateLimited"));
@@ -208,7 +228,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
   };
 
   return (
-    <form className="af-checkout" noValidate onSubmit={submit}>
+    <form className="af-checkout" noValidate onBlur={checkOnBlur} onSubmit={submit}>
       {/* Handy: eine kompakte Zeile; die Liste bleibt für Screenreader (aria-current) und ab Tablet sichtbar */}
       <ol aria-label={t("checkout.progress")} className="af-steps-nav">
         <li aria-current={!detailsComplete ? "step" : undefined}>1 · {t("checkoutx.progressDetails")}</li>
@@ -221,6 +241,19 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
       {message ? (
         <div className="af-msg" data-kind="error" ref={summary} role="alert" tabIndex={-1}>
           {message}
+          {missing.length ? (
+            <ul className="af-msg__list">
+              {missing.map((key) => (
+                <li key={key}>
+                  <a className="af-link" href={`#f-${key}`} onClick={(event) => { event.preventDefault(); const el = document.getElementById(`f-${key}`); el?.focus(); el?.scrollIntoView({ block: "center" }); }}>
+                    {t(`checkout.${key}`)}
+                  </a>
+                  {": "}
+                  {t(`errors.${errors[key] ?? "invalid"}`)}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       ) : null}
       <Honeypot />
@@ -252,7 +285,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
             </Field>
             <div className="af-form__two">
               <Field error={err("postalCode")} label={t("checkout.postalCode")} name="postalCode" required requiredLabel={t("common.required")}>
-                {(p) => <input {...p} className="af-ui-field" autoComplete="postal-code" maxLength={12} onChange={set("postalCode")} value={values.postalCode} />}
+                {(p) => <input {...p} className="af-ui-field" autoComplete="postal-code" inputMode={values.country === "DE" ? "numeric" : "text"} maxLength={12} onChange={set("postalCode")} value={values.postalCode} />}
               </Field>
               <Field error={err("city")} label={t("checkout.city")} name="city" required requiredLabel={t("common.required")}>
                 {(p) => <input {...p} className="af-ui-field" autoComplete="address-level2" maxLength={120} onChange={set("city")} value={values.city} />}
@@ -291,8 +324,9 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
           </fieldset>
         </div>
 
-        {/* Pflichthinweise und EU-Gewährleistung stehen vor der Übersicht: im Lesefluss vor dem Knopf, ohne die
-            Übersicht (Gesamtpreis, Versand, Stücke) vom Knopf zu trennen (§ 312j BGB). Am Desktop links unter dem Formular. */}
+        {/* AGB-, Widerrufs- und Datenschutzhinweis, Pflichthinweise und EU-Gewährleistung stehen vor der Übersicht: im
+            Lesefluss vor dem Knopf. Zwischen Gesamtsumme und Bestellknopf steht nichts (§ 312j Abs. 2 BGB, Entscheidung
+            der Inhaberin). Am Desktop links unter dem Formular, die Übersicht läuft daneben mit. */}
         <div className="af-checkout__notes">
           {legal.notes.length ? (
             <section aria-label={legal.notesTitle}>
@@ -313,6 +347,12 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
               {legal.warranty}
             </p>
           ) : null}
+          <fieldset className="af-fieldset af-checkout__consents">
+            <legend className="af-sr">{t("checkout.consentsLegend")}</legend>
+            <p className="af-note">{linked(t.raw("checkout.agbNotice") as string, legal.links)}</p>
+            <p className="af-note">{linked(legal.withdrawalNote, legal.links)}</p>
+            <p className="af-note">{linked(legal.privacyNote, legal.links)}</p>
+          </fieldset>
         </div>
 
         <div className="af-sum af-checkout__summary" ref={pinSummary}>
@@ -331,14 +371,6 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
               </li>
             ))}
           </ul>
-          <div className="af-sum__row">
-            <span>{t("cart.shipping")}</span>
-            <span>{shipping === 0 ? t("checkout.shippingFree") : formatPrice(shipping, locale)}</span>
-          </div>
-          <div className="af-sum__row af-sum__total">
-            <span>{t("checkout.total")}</span>
-            <span>{formatPrice(total, locale)}</span>
-          </div>
           <dl className="af-review__dl">
             <dt>{t("checkout.deliveryTime")}</dt>
             <dd>
@@ -348,12 +380,14 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
             <dt>{t("checkout.payment")}</dt>
             <dd>{t("checkout.paymentText")}</dd>
           </dl>
-          <fieldset className="af-fieldset">
-            <legend className="af-sr">{t("checkout.consentsLegend")}</legend>
-            <p className="af-note">{linked(t.raw("checkout.agbNotice") as string, legal.links)}</p>
-            <p className="af-note">{linked(legal.withdrawalNote, legal.links)}</p>
-            <p className="af-note">{linked(legal.privacyNote, legal.links)}</p>
-          </fieldset>
+          <div className="af-sum__row">
+            <span>{t("cart.shipping")}</span>
+            <span>{shipping === 0 ? t("checkout.shippingFree") : formatPrice(shipping, locale)}</span>
+          </div>
+          <div className="af-sum__row af-sum__total">
+            <span>{t("checkout.total")}</span>
+            <span>{formatPrice(total, locale)}</span>
+          </div>
           <button aria-busy={pending} className="af-cta-band af-glass af-glass--gold" disabled={pending || !meta} type="submit">
             {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
             {pending ? t("common.sending") : legal.buyButton}

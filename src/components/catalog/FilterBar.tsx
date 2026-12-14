@@ -11,6 +11,8 @@ export type FilterOption = {
   /** null: mit den übrigen gewählten Filtern kein Stück, deshalb kein Link. */
   href: Href | null;
   selected: boolean;
+  /** Stücke dieser Option mit den übrigen gewählten Filtern; fehlt bei „Alle“. */
+  count?: number;
 };
 
 export type FilterGroup = {
@@ -34,6 +36,8 @@ export async function FilterBar({
   resetHref,
   currentHref,
   results,
+  resultsShort,
+  showResults,
   available,
   stateKey,
   sort,
@@ -44,6 +48,10 @@ export async function FilterBar({
   /** Aktuelle Adresse: „Fertig“ im Blatt (ohne JavaScript lädt sie die Seite neu, mit schließt es nur). */
   currentHref: Href;
   results: string;
+  /** Kurzform für die schmale Zeile: „62 Stücke“. */
+  resultsShort: string;
+  /** Beschriftung des Knopfes im Blatt: „9 Stücke zeigen“. */
+  showResults: string;
   /** „59 Stücke verfügbar“, nur wenn verkaufte Stücke in der Auswahl sind. */
   available: string | null;
   stateKey: string;
@@ -66,16 +74,18 @@ export async function FilterBar({
     </>
   );
 
-  const option = (entry: { id: string; label: string; href: Href | null; selected: boolean }, className: string) =>
+  const option = (entry: { id: string; label: string; href: Href | null; selected: boolean; count?: number }, className: string) =>
     entry.href ? (
       <Link aria-current={entry.selected ? "true" : undefined} className={className} href={entry.href} scroll={false}>
         <Check />
         <span>{entry.label}</span>
+        {entry.count ? <span className="kf-opt__n">{entry.count}</span> : null}
       </Link>
     ) : (
       <span aria-disabled="true" className={className} role="link" title={t("unavailableOption")}>
         <Check />
         <span>{entry.label}</span>
+        <span className="kf-opt__n">0</span>
       </span>
     );
 
@@ -133,7 +143,7 @@ export async function FilterBar({
             ) : null}
 
             {groups.length ? (
-              <details className="kf-sheet" key={`sheet|${stateKey}`}>
+              <details className="kf-sheet">
                 <summary className="kf-sheet__btn">
                   <FilterIcon />
                   <span>{t("filterButton")}</span>
@@ -168,7 +178,7 @@ export async function FilterBar({
                       <span />
                     )}
                     <Link className="kf-done" data-kf-done="" href={currentHref} scroll={false}>
-                      {t("done")}
+                      {showResults}
                     </Link>
                   </div>
                 </div>
@@ -186,7 +196,8 @@ export async function FilterBar({
       <div className="kf-chips">
         <div className="af-wrap kf-chips__in">
           <p aria-live="polite" className="kf-count">
-            {count}
+            <span className="kf-count__short">{resultsShort}</span>
+            <span className="af-sr kf-count__full">{count}</span>
           </p>
           {chosen.map((group) => (
             <Link aria-label={t("remove", { label: group.selected ?? "" })} className="kf-chip" href={group.anyHref} key={group.key} scroll={false}>
@@ -194,6 +205,11 @@ export async function FilterBar({
               <Cross />
             </Link>
           ))}
+          {chosen.length > 1 && resetHref ? (
+            <Link className="kf-reset kf-reset--chips" href={resetHref} scroll={false}>
+              {t("reset")}
+            </Link>
+          ) : null}
         </div>
       </div>
     </>

@@ -31,7 +31,7 @@ export default async function CartPage({ params }: PageProps<"/[locale]/warenkor
           checkoutOpen={siteMode().checkoutOpen}
           emptyExtra={<CategoryWays id="cart-ways" />}
           contact={{ email: company.email, phone: company.phone, phoneHref: company.phoneHref, whatsapp: company.social.whatsapp }}
-          priceNote={<PriceNote locale={locale as Locale} />}
+          priceNote={<PriceNote locale={locale as Locale} noShipping />}
         />
         </div>
       </div>

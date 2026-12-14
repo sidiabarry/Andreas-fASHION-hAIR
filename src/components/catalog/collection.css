@@ -254,3 +254,43 @@ html[data-kf-lock], html[data-kf-lock] body { overflow: hidden; }
 html[data-motion="paused"] :is(.kf-cat, .kf-drop, .kf-drop__sum, .kf-drop__panel, .kf-drop__x, .kf-chev, .kf-opt, .kf-sheet__panel, .kf-sheet__scrim, .kf-light__btn, .kf-reset, .kf-matcher),
 html[data-motion="paused"] .kf-cat::after,
 html[data-motion="paused"] .kf-light__btn::after { transition: none; }
+
+/* ---------- Runde 4: erste Stücke im ersten Bildschirm, Trefferzahlen ---------- */
+/* Trefferzahl an der Option (Tafel und Blatt); ohne Treffer 0, gedämpft */
+.kf-opt__n { margin-left: auto; padding-left: 12px; font-size: 0.875rem; font-variant-numeric: tabular-nums lining-nums; color: var(--af-muted); text-decoration: none; }
+.kf-opt[aria-disabled="true"] > .kf-opt__n { text-decoration: none; }
+.kf-reset--chips { margin-left: 4px; }
+.kf-count__short { white-space: nowrap; }
+.kf-intro p { margin: 0; }
+.kf-intro--end { display: none; margin-top: 40px; }
+.kf-intro__link { margin-top: 18px !important; }
+@media (min-width: 761px) {
+  /* Das Stück beginnt nah unter der Kopfzeile: erste Reihe schon im ersten Bildschirm */
+  .af-body .af-page--kollektion { padding-top: calc(var(--af-nav-h) + clamp(24px, 3vw, 40px)); }
+  .af-body .af-page--kollektion .af-shop-title { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+  .kf-intro--top .af-lead { margin-top: 12px; }
+  .kf-intro--top .kf-intro__link { margin-top: 8px !important; }
+  .af-body .af-page--kollektion .kf-tools { margin-top: 8px; }
+  .af-body .af-page--kollektion .kf-shop .af-grid { margin-top: 12px; }
+}
+@media (max-width: 760px) {
+  /* Einleitung und Link zu den Extensions stehen am Handy unter dem Raster */
+  .kf-intro--top { display: none; }
+  .kf-intro--end { display: block; }
+  .af-body .af-page--kollektion { padding-top: calc(var(--af-nav-h) + 20px); }
+  .af-body .af-page--kollektion .af-shop-title { font-size: 1.875rem; line-height: 1.1; }
+  .kf-chips__in { height: 48px; padding-block: 2px; }
+  .af-body .af-page--kollektion .kf-tools { margin-top: 0; min-height: 0; }
+  .kf-tools__note { font-size: 0.8125rem; line-height: 1.35; }
+}
+/* Silbentrennung: nur bei langen Wörtern, nie bei Preisen und Codes */
+.kf-shop, .kf-intro { hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+@media (min-width: 901px) {
+  /* Name und Einleitung nebeneinander: spart eine ganze Zeile über den Stücken */
+  .kf-head { display: grid; grid-template-columns: auto minmax(0, 48ch); align-items: end; justify-content: space-between; column-gap: clamp(32px, 6vw, 96px); }
+  .kf-head .kf-intro--top .af-lead { margin-top: 0; font-size: 1.0625rem; }
+  .kf-head .kf-intro--top .kf-intro__link { margin-top: 6px !important; }
+}
+.kf-done { padding-inline: 20px; white-space: nowrap; flex: 1 1 auto; max-width: 240px; }
+/* Dialog „Eigenhaar abgleichen“: der Titel läuft nicht unter den Schließen-Knopf */
+.kf-matcher-dialog .af-h3, .af-modal .af-h3 { padding-right: 56px; }

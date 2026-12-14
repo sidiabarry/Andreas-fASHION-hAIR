@@ -57,7 +57,6 @@ export async function BankTransfer({ locale, orderId, totalCents }: { locale: Lo
         </dl>
       </div>
       <ul className="af-pay__notes">
-        <li>{t("instant")}</li>
         <li>{t("when")}</li>
       </ul>
       {paypalUrl ? (

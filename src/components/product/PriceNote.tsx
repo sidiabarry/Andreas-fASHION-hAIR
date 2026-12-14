@@ -13,7 +13,7 @@ import { formatPrice } from "@/lib/money";
  * Mit `priceCents` (Produktseite) steht statt „zzgl. Versandkosten“ eine Zeile mit den echten Beträgen aus
  * `config/shipping.ts`: Deutschland (für diesen Preis, 0,00 € ab der Frei-Grenze) und EU, mit Link zu Versand und Zahlung.
  */
-export async function PriceNote({ locale, unit, split = false, priceCents }: { locale: Locale; unit?: UnitInfo | null; split?: boolean; priceCents?: number }) {
+export async function PriceNote({ locale, unit, split = false, priceCents, noShipping = false }: { locale: Locale; unit?: UnitInfo | null; split?: boolean; priceCents?: number; /** Warenkorb: Versand steht dort in der Summe, kein „zzgl. Versandkosten“ */ noShipping?: boolean }) {
   const t = await getTranslations({ locale, namespace: "price" });
   const tp = await getTranslations({ locale, namespace: "product" });
   const key = vatNoteKey(company);
@@ -39,7 +39,7 @@ export async function PriceNote({ locale, unit, split = false, priceCents }: { l
       <span className="af-vatnote">
         {/* Nach dem ganzen Satz zu § 19 UStG beginnt der Versandhinweis neu (en/es/pt groß; de bleibt „zzgl.“) */}
         {t(key ?? "unknownVat")}
-        {deCents === null ? (
+        {deCents === null && !noShipping ? (
           <> {t.rich(key === "smallBusiness" ? "plusShippingStart" : "plusShipping", { link: (chunks) => <Link className="af-link" href="/versand-und-zahlung">{chunks}</Link> })}</>
         ) : null}
       </span>

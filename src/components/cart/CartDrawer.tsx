@@ -74,6 +74,9 @@ export function CartDrawer({ checkoutOpen }: { checkoutOpen: boolean }) {
                 </p>
                 {product.unit ? <p className="af-note">{unitText(t, product.unit, locale)}</p> : null}
                 {product.unique ? <p className="af-unique">{t("cart.unique")}</p> : null}
+                <button aria-label={t("cart.removeLabel", { name: product.name })} className="af-line__remove" onClick={() => cart.remove(product.slug)} type="button">
+                  {t("cart.remove")}
+                </button>
               </div>
               <span className="af-card__price">{formatPrice(product.priceCents * quantity, locale)}</span>
             </li>

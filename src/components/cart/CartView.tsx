@@ -78,7 +78,10 @@ export function CartView({
       </div>
     );
   }
+  // Die Warenkorbseite rechnet mit Versand nach Deutschland (Regeln aus config/shipping.ts); die Kasse rechnet je nach Land
   const shipping = shippingCents("DE", cart.subtotalCents) ?? 0;
+  const total = cart.subtotalCents + shipping;
+  const euCents = shippingCents("FR", cart.subtotalCents);
 
   return (
     <div className="af-cart">
@@ -140,12 +143,16 @@ export function CartView({
           <span>{formatPrice(cart.subtotalCents, locale)}</span>
         </div>
         <div className="af-sum__row">
-          <span>{t("cart.shipping")}</span>
+          <span>{t("cart.shippingDe")}</span>
           <span>{shipping === 0 ? t("checkout.shippingFree") : formatPrice(shipping, locale)}</span>
         </div>
+        <div className="af-sum__row af-sum__total">
+          <span>{t("cart.totalDe")}</span>
+          <span>{formatPrice(total, locale)}</span>
+        </div>
         {priceNote ? <div className="af-sum__vat">{priceNote}</div> : null}
-        <ShippingProgress subtotalCents={cart.subtotalCents} />
-        <p className="af-note">{t("cart.shippingFrom")}</p>
+        <ShippingProgress hideWhenFree subtotalCents={cart.subtotalCents} />
+        <p className="af-note">{t("cart.shippingOther", { eu: euCents === null ? "" : formatPrice(euCents, locale) })}</p>
         {checkoutOpen ? (
           <div ref={ctaRef}>
             <Link className="af-cta-band af-glass af-glass--gold" href="/kasse">
@@ -178,13 +185,12 @@ export function CartView({
             </p>
           </div>
         )}
-        <p className="af-note">{t("cart.lead")}</p>
       </aside>
 
-      <div aria-hidden={!barVisible} aria-label={t("cart.subtotal")} className="af-sticky af-zone-light af-cartbar" data-visible={barVisible} inert={!barVisible} role="region">
+      <div aria-hidden={!barVisible} aria-label={t("cart.total")} className="af-sticky af-zone-light af-cartbar" data-visible={barVisible} inert={!barVisible} role="region">
         <div className="af-sticky__info">
-          <span className="af-cartbar__label">{t("cart.subtotal")}</span>
-          <span className="af-sticky__price">{formatPrice(cart.subtotalCents, locale)}</span>
+          <span className="af-cartbar__label">{t("cart.total")}</span>
+          <span className="af-sticky__price">{formatPrice(total, locale)}</span>
         </div>
         <Link className="af-sticky__btn af-glass af-glass--gold" href={checkoutOpen ? "/kasse" : { pathname: "/anfrage", query: { thema: "bestellung" } }}>
           {checkoutOpen ? t("cart.toCheckout") : t("cart.inquiryCta")}

@@ -9,8 +9,9 @@ import { Link } from "@/i18n/navigation";
 import { tieUnits } from "@/lib/tieUnits";
 
 /**
- * Feste Kaufleiste bis 900 px: erscheint erst, wenn der Hauptknopf nach oben aus dem Bild gescrollt ist, und
- * verschwindet wieder, sobald die Fußzeile kommt. So stehen nie zwei Kaufknöpfe im selben Bildschirm und die Leiste
+ * Feste Kaufleiste bis 900 px: steht, solange der Hauptknopf nicht im Bild ist (also schon im ersten Bildschirm, wo
+ * Preis und Kaufweg sonst unter der Galerie liegen, und wieder, wenn er nach oben wegrollt). Sie verschwindet, sobald
+ * der Knopf sichtbar wird oder die Fußzeile kommt. So stehen nie zwei Kaufknöpfe im selben Bildschirm und die Leiste
  * liegt nie über der Fußzeile (Atelier Royal). Beobachtet das Element mit der Kennung `buy-anchor` und `.af-foot`.
  */
 export function StickyBuyBar({ slug, unique, price, unitLine, name, available, ask }: { slug: string; unique: boolean; price: string; unitLine?: string; name: string; available: boolean; /** Ruhiger Nebenweg (WhatsApp-Symbol), Regel 1/2 in besucher.md */ ask?: ReactNode }) {
@@ -21,8 +22,8 @@ export function StickyBuyBar({ slug, unique, price, unitLine, name, available, a
   useEffect(() => {
     const anchor = document.getElementById("buy-anchor");
     if (!anchor || !("IntersectionObserver" in window)) return;
-    // Oben verdeckt die Kopfzeile (72 px): Der Knopf gilt als vorbei, sobald er ganz darüber liegt
-    const observer = new IntersectionObserver(([entry]) => setPassed(!entry.isIntersecting && entry.boundingClientRect.top < 72), { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
+    // Oben verdeckt die Kopfzeile (72 px), unten die Leiste selbst (etwa 76 px): Was dahinter liegt, zählt nicht als sichtbar
+    const observer = new IntersectionObserver(([entry]) => setPassed(!entry.isIntersecting), { rootMargin: "-72px 0px -76px 0px", threshold: 0 });
     observer.observe(anchor);
     const foot = document.querySelector(".af-foot");
     const footWatch = new IntersectionObserver(([entry]) => setFooter(entry.isIntersecting), { threshold: 0 });

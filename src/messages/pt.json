@@ -407,7 +407,7 @@
     "specs": "Características",
     "safetyTitle": "Instruções de segurança",
     "safetyPending": "As instruções de segurança do fabricante serão incluídas aqui. Até lá, leia as informações da embalagem e, se quiser, fale conosco antes.",
-    "more": "Também disponíveis.",
+    "more": "Também no ateliê.",
     "wishAdd": "Adicionar aos favoritos",
     "wishRemove": "Remover dos favoritos",
     "wishSaved": "Salvo nos favoritos",
@@ -534,11 +534,13 @@
     "done": "Pronto",
     "unavailableOption": "Indisponível nesta seleção",
     "metaTitle": "Mega hair, toppers e perucas de cabelo humano",
-    "metaDescription": "Todas as peças do ateliê em Iserlohn: extensões de cabelo humano, toppers, perucas, franjas e próteses capilares. Cada peça capilar é única."
+    "metaDescription": "Todas as peças do ateliê em Iserlohn: extensões de cabelo humano, toppers, perucas, franjas e próteses capilares. Cada peça capilar é única.",
+    "resultsShort": "{count, plural, one {# peça} other {# peças}}",
+    "showResults": "{count, plural, one {Ver # peça} other {Ver # peças}}"
   },
   "cart": {
     "title": "Sua sacola",
-    "lead": "Por enquanto, você não paga nada. Primeiro, sua peça é verificada e confirmada pessoalmente.",
+    "lead": "O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela.",
     "empty": "Ainda não há nada aqui. Talvez sua peça já esteja pronta, esperando por você no ateliê.",
     "unique": "Peça única: existe apenas uma",
     "quantity": "Quantidade",
@@ -553,7 +555,11 @@
     "storageNote": "Sua sacola fica salva apenas neste dispositivo (no navegador), e não conosco.",
     "inquiryTitle": "No momento, pedidos apenas por solicitação",
     "inquiryLead": "A finalização de compra on-line está suspensa no momento. Envie sua seleção como solicitação ou entre em contato diretamente por telefone, e-mail ou WhatsApp. Você só paga quando sua peça estiver confirmada.",
-    "inquiryCta": "Enviar seleção como solicitação"
+    "inquiryCta": "Enviar seleção como solicitação",
+    "total": "Total",
+    "shippingDe": "Envio para a Alemanha",
+    "totalDe": "Total com envio para a Alemanha",
+    "shippingOther": "UE: envio {eu}, calculado no checkout conforme o seu país. Demais países: informamos os custos mediante solicitação, antes do seu pedido (pode haver taxas alfandegárias e impostos de importação)."
   },
   "checkout": {
     "title": "Finalizar compra",
@@ -577,7 +583,7 @@
     "deliveryTimeEu": "O prazo de entrega para o exterior é informado antes da celebração do contrato. Envio via {carrier}.",
     "deliveryCustom": "Peças sob medida levam de {mFrom} a {mTo} dias úteis.",
     "payment": "Pagamento",
-    "paymentText": "Nada é debitado automaticamente. Depois de enviar o pedido, você faz a transferência com facilidade pelo QR code no aplicativo do seu banco, na hora ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se preferir, também por PayPal.",
+    "paymentText": "Nada é debitado automaticamente. O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela.",
     "total": "Total",
     "shippingFree": "grátis",
     "consentsLegend": "Consentimento",
@@ -591,9 +597,9 @@
   },
   "order": {
     "metaTitle": "Seu pedido",
-    "number": "Pedido nº {id}",
-    "thanks": "Obrigado, {name}. Recebemos o seu pedido.",
-    "lead": "Agora sua peça será verificada mais uma vez, à mão; você receberá uma mensagem em {email}. Você pode pagar aqui mesmo ou após a nossa confirmação de aceitação.",
+    "number": "Número do pedido <n>{id}</n>",
+    "thanks": "Seu pedido chegou, {name}.",
+    "lead": "Agora sua peça será verificada mais uma vez, à mão; você receberá uma mensagem em {email}. O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela.",
     "mailSent": "Uma confirmação de recebimento está a caminho do seu e-mail.",
     "mailNotSent": "Não foi possível enviar a confirmação de recebimento por e-mail neste momento. Mesmo assim, seu pedido está salvo, e você receberá uma mensagem pessoal.",
     "notFound": "Não encontramos este pedido.",
@@ -602,7 +608,15 @@
     "withdrawTitle": "Direito de arrependimento",
     "withdrawText": "Você pode desistir do seu contrato aqui, a qualquer momento, dentro do prazo legal:",
     "careCta": "Ver outras peças",
-    "print": "Você pode imprimir esta página ou salvá-la como PDF."
+    "print": "Você pode imprimir esta página ou salvá-la como PDF.",
+    "stepsLabel": "O que acontece agora",
+    "step1Title": "Pedido recebido",
+    "step1Text": "Uma confirmação de recebimento está a caminho do seu e-mail.",
+    "step2Title": "Andrea verifica pessoalmente",
+    "step2Text": "Ela entra em contato com você por e-mail.",
+    "step3Title": "Envio via DHL",
+    "step3Text": "Entrega em {from} a {to} dias úteis; no pagamento antecipado e no PayPal, a partir do dia seguinte ao recebimento do pagamento.",
+    "contactTitle": "Dúvidas sobre o seu pedido?"
   },
   "inquiry": {
     "metaTitle": "Atendimento e solicitação",
@@ -901,7 +915,9 @@
     "invalid": "Esta informação é inválida.",
     "empty": "Sua sacola está vazia.",
     "bot": "O formulário foi enviado rápido demais. Tente novamente.",
-    "summary": "{count, plural, one {Um campo ainda precisa} other {# campos ainda precisam}} da sua atenção."
+    "summary": "{count, plural, one {Um campo ainda precisa} other {# campos ainda precisam}} da sua atenção.",
+    "postalCodeDe": "Os códigos postais alemães têm cinco dígitos.",
+    "phoneVideo": "Para o vídeo, precisamos do seu número de celular."
   },
   "mail": {
     "greeting": "Olá, {name},",
@@ -932,7 +948,7 @@
     "delivery": "Prazo de entrega dentro da Alemanha: itens em estoque, de {from} a {to} dias úteis via {carrier}; peças sob medida, de {mFrom} a {mTo} dias úteis.",
     "contact": "Contato pessoal: Andréia, telefone <tel>{phone}</tel>",
     "atelier": "Ateliê em {city}, atendimento com hora marcada",
-    "payLater": "Pagamento: na hora, pelo QR code, ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se preferir, também por PayPal. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "payLater": "O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
     "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio mediante solicitação, antes de você fazer o pedido. Nesses casos, pode haver taxas alfandegárias e impostos de importação."
   },
   "objections": {
@@ -989,7 +1005,7 @@
     "stepOf": "Etapa {n} de {total} · {name}",
     "brief": "Total do pedido com envio",
     "undecidedTitle": "Ainda em dúvida?",
-    "undecided": "Envie sua seleção como solicitação ou escreva pelo WhatsApp. Você só paga após a confirmação pessoal.",
+    "undecided": "Envie sua seleção como solicitação ou escreva pelo WhatsApp. Uma solicitação ainda não compra nada.",
     "undecidedCta": "Enviar como solicitação",
     "fieldsMissing": "Preencha os campos destacados.",
     "backToCart": "Voltar para a sacola",
@@ -1170,8 +1186,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyLabel": "Copiar {label}",
-    "instant": "Com uma transferência instantânea, o dinheiro costuma chegar ao ateliê em segundos.",
-    "when": "Você pode pagar agora ou após a nossa confirmação de aceitação, no máximo 7 dias depois dela. Se, contra todas as expectativas, uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
+    "when": "O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
     "paypal": "Prefere PayPal? Com um clique, você vai para o PayPal, com o valor e o número do pedido já preenchidos.",
     "mailTitle": "Como pagar (agora ou após a nossa confirmação de aceitação):",
     "mailQr": "QR code para o aplicativo do seu banco: {url}",
@@ -1247,7 +1262,7 @@
     "film": "Vídeo",
     "benefitsTitle": "O que você ganha",
     "assureTitle": "Compra segura",
-    "assurePay": "Pague agora ou após a confirmação de aceitação",
+    "assurePay": "Pagamento só após o envio: na hora ou após a confirmação da Andrea",
     "assureReturn": "<link>14 dias de direito de arrependimento</link>",
     "assureShip": "Entrega na Alemanha em {from}–{to} dias úteis",
     "techKicker": "A técnica por trás",

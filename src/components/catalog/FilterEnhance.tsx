@@ -8,6 +8,7 @@ import { useEffect } from "react";
  * - Escape und Klick außerhalb schließen Aufklapper und Blatt, der Fokus kehrt zum Auslöser zurück;
  * - nur ein Aufklapper zugleich offen (Ersatz für `<details name>` in älteren Browsern);
  * - im Blatt bleibt der Fokus im Blatt, die Seite dahinter scrollt nicht, „Fertig“ schließt ohne Seitenwechsel;
+ * - das Blatt bleibt nach einer Wahl offen (Trefferzahlen an den Optionen, „N Stücke zeigen“ schließt);
  * - nach einem Filterwechsel weiter unten auf der Seite beginnt die Ansicht wieder bei der Kategorie-Zeile;
  * - am Handy rollt die Kategorie-Zeile den gewählten Eintrag ins Bild.
  */
@@ -23,7 +24,9 @@ let returnFocus: string | null = null;
 function returnTarget(link: Element): string | null {
   const drop = link.closest<HTMLElement>(".kf-drop");
   if (drop?.dataset.group) return `.kf-drop[data-group="${drop.dataset.group}"] summary`;
-  if (link.closest(".kf-sheet, .kf-chips")) return ".kf-sheet > summary";
+  // Im Blatt bleibt das Element selbst bestehen (das Blatt bleibt offen), der Fokus geht nicht verloren
+  if (link.closest(".kf-sheet")) return null;
+  if (link.closest(".kf-chips")) return ".kf-sheet > summary";
   if (link.closest(".kf-cats")) return '.kf-cats [aria-current="page"]';
   if (link.closest(".kf-refine")) return ".kf-drop summary";
   return null;
@@ -169,6 +172,8 @@ export function FilterEnhance({ stateKey }: { stateKey: string }) {
       document.querySelector<HTMLElement>(returnFocus)?.focus({ preventScroll: true });
     }
     returnFocus = null;
+    // Bei offenem Blatt bleibt alles, wie es ist: die Kundin wählt weiter und sieht die Trefferzahl wachsen oder schrumpfen
+    if (openSheet()) return;
     // Filter weiter unten gewechselt: Ansicht beginnt wieder bei der Kategorie-Zeile
     const anchor = document.querySelector<HTMLElement>(".kf-cats");
     if (anchor) {
