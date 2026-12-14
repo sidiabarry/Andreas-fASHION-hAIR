@@ -102,6 +102,12 @@ export function imageKindOf(product: Pick<Product, "restyled" | "imageKind">): I
   return product.restyled ? (product.imageKind ?? "relit") : null;
 }
 
+/** Schlüssel (Namensraum `product`) für den Alt-Text des Hauptbilds: KI-Angabe nur, wo das Bild wirklich bearbeitet ist. */
+export function imageAltKey(product: Pick<Product, "restyled" | "imageKind">): "imageAlt" | "imageAltStaged" | "imageAltPlain" {
+  const kind = imageKindOf(product);
+  return kind === "staged" ? "imageAltStaged" : kind === "relit" ? "imageAlt" : "imageAltPlain";
+}
+
 export type GalleryItem = { src: string; kind: "studio" | "original" | "atelier" | "video"; poster?: string };
 
 /**

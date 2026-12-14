@@ -187,8 +187,8 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
           {isVideo ? (
             <button
               aria-label={paused || still ? labels.play : labels.pause}
-              aria-pressed={!(paused || still)}
               className="af-zoombtn af-gal__tool"
+              data-on={paused || still ? undefined : ""}
               onClick={() => {
                 const video = videos.current.get(index);
                 if (!video) return;
@@ -218,8 +218,8 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
               {labels.loupe ? (
                 <button
                   aria-label={loupe ? labels.loupeOff : labels.loupe}
-                  aria-pressed={loupe}
                   className="af-zoombtn af-gal__tool af-gal__tool--loupe"
+                  data-on={loupe ? "" : undefined}
                   onClick={() => {
                     setLoupe((on) => !on);
                     setLens(null);
@@ -242,8 +242,8 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
                 type="button"
               >
                 <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-                  <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.6" />
-                  <path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" strokeWidth="1.6" />
+                  {/* Vollbild: vier Ecken nach außen, bewusst keine Lupe (die Lupe ist das Werkzeug daneben) */}
+                  <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" strokeLinecap="square" strokeWidth="1.6" />
                 </svg>
               </button>
             </>

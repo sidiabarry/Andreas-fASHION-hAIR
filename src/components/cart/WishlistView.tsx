@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { useCart } from "@/components/cart/CartProvider";
@@ -16,7 +16,7 @@ import { formatPrice } from "@/lib/money";
 const noop = () => () => {};
 
 /** Merkliste: Stücke aus dem localStorage, Daten aus dem Katalog (wie Warenkorb). Verkaufte Stücke bleiben sichtbar, mit Hinweis. */
-export function WishlistView({ soldSlugs }: { soldSlugs: string[] }) {
+export function WishlistView({ soldSlugs, emptyExtra }: { soldSlugs: string[]; emptyExtra?: ReactNode }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const cart = useCart();
@@ -33,6 +33,7 @@ export function WishlistView({ soldSlugs }: { soldSlugs: string[] }) {
         <Link className="af-cta-gold af-glass af-glass--gold" href="/kollektion">
           {t("hero.ctaCollection")} <Arrow />
         </Link>
+        {emptyExtra}
       </div>
     );
   }

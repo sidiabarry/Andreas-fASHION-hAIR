@@ -392,6 +392,7 @@
     "flagCustom": "Nach Maß",
     "flagUnique": "Einzelstück",
     "imageAlt": "{name}, {subtitle}: Produktfoto, Licht und Hintergrund mit KI bearbeitet",
+    "imageAltPlain": "{name}, {subtitle}",
     "originalAlt": "{name}, {subtitle}: unbearbeitete Aufnahme aus dem Atelier, Bild {index}",
     "showImage": "Bild {index} von {total} zeigen",
     "soldMsg": "Dieses Stück hat bereits sein Zuhause gefunden.",

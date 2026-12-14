@@ -13,7 +13,7 @@ import { GuideFrame } from "@/components/ratgeber/GuideFrame";
 import { GuidePieces } from "@/components/ratgeber/GuidePieces";
 import { GuideSign } from "@/components/ratgeber/GuideSign";
 import { ROMAN } from "@/components/ratgeber/shared";
-import { byCategory, imageKindOf, productText } from "@/data/catalog";
+import { byCategory, imageAltKey, imageKindOf, productText } from "@/data/catalog";
 import type { Product } from "@/data/catalog";
 import { GUIDE_PUBLISHED, GUIDE_TOPICS, GUIDE_UPDATED, guideTopic } from "@/data/guide";
 import { METHOD_FACTS, methodShowcases } from "@/data/methods";
@@ -68,7 +68,7 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
   const showcase = method ? (methodShowcases(available).find((s) => s.id === method) ?? null) : null;
   const lead = method ? (showcase?.image ? (showcase.products.find((p) => p.image === showcase.image) ?? null) : null) : (pieces[0] ?? null);
   const leadAlt = lead
-    ? t(imageKindOf(lead) === "staged" ? "product.imageAltStaged" : "product.imageAlt", { name: productText(lead, locale).name, subtitle: productText(lead, locale).subtitle })
+    ? t(`product.${imageAltKey(lead)}`, { name: productText(lead, locale).name, subtitle: productText(lead, locale).subtitle })
     : "";
   // Inszenierte Extensions-Bilder tragen den sichtbaren KI-Hinweis am Bild (docs/COMPLIANCE.md 4e)
   const leadNote = lead && imageKindOf(lead) === "staged" ? t("product.imageNoteStaged") : null;

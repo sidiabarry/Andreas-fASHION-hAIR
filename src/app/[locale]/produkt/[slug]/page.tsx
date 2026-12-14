@@ -27,7 +27,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { company } from "@/config/company";
 import { deliveryParams } from "@/config/shipping";
 import { unitText } from "@/components/cart/unitText";
-import { byCategory, galleryImages, getProduct, imageKindOf, isUnique, movedProduct, productCopy, productText, unitInfo } from "@/data/catalog";
+import { byCategory, galleryImages, getProduct, imageAltKey, imageKindOf, isUnique, movedProduct, productCopy, productText, unitInfo } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/jsonld";
@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     if (item.kind === "atelier") return { alt: t("product.atelierAlt", { ...name, index: ++counters.atelier }), caption: t("product.captionAtelier"), label, src: item.src };
     if (item.kind === "original") return { alt: t("product.originalAlt", { ...name, index: ++counters.original }), label, src: item.src };
     return {
-      alt: t(kind === "staged" ? "product.imageAltStaged" : "product.imageAlt", { ...name, index: ++counters.studio }),
+      alt: t(`product.${imageAltKey(product)}`, { ...name, index: ++counters.studio }),
       // Sichtbarer Hinweis nur bei inszenierten Bildern; reine Licht- und Hintergrundbearbeitung (Stück unverändert) nennt der Alt-Text
       caption: kind === "staged" ? t("product.imageNoteStaged") : undefined,
       label,

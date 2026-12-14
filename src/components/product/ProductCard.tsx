@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { CardMedia } from "@/components/catalog/CardMedia";
-import { imageKindOf, isUnique, unitInfo, productText } from "@/data/catalog";
+import { imageAltKey, isUnique, unitInfo, productText } from "@/data/catalog";
 import type { Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -18,7 +18,7 @@ export async function ProductCard({ product, locale, sold, priority }: { product
   return (
     <Link className="af-card af-rise" data-sold={isSold} href={`/produkt/${product.slug}`}>
       <CardMedia
-        alt={t(imageKindOf(product) === "staged" ? "imageAltStaged" : "imageAlt", { name: text.name, subtitle: text.subtitle })}
+        alt={t(imageAltKey(product), { name: text.name, subtitle: text.subtitle })}
         matchLabel={tc.raw("matchBadge") as string}
         priority={priority}
         slug={product.slug}

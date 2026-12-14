@@ -142,6 +142,19 @@
 }
 @media (min-width: 1081px) { .pd .pd-sheet__plate[data-cols="1"] { grid-column: 1 / span 8; } }
 
+/* Merkblatt mit einer Liste neben „Häufige Fragen“ (ab 1081 px): Tafel 5, Fragen 7 von 12 Spalten, oben bündig.
+   Darunter bleibt alles untereinander, die Kapitel behalten ihre Abstände (Hülle ohne eigene Box). */
+.pd-pair { display: contents; }
+@media (min-width: 1081px) {
+  .pd-pair { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; margin-top: var(--pd-chapter); }
+  .pd-pair > .pd-chapter { margin-top: 0; }
+  .pd-pair > .pd-sheet { grid-column: 1 / span 5; grid-template-columns: minmax(0, 1fr); }
+  .pd-pair .pd-sheet__plate[data-cols="1"] { grid-column: 1 / -1; }
+  .pd-pair > .pd-faq { grid-column: 7 / span 6; grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .pd .pd-pair > .pd-faq > * { grid-column: 1 / -1; }
+  .pd .pd-pair .pd-faq__title { padding-top: 0; }
+}
+
 /* ---------- 3.6 Wie die Spitzen fallen ---------- */
 .pd-ends { row-gap: 32px; align-items: start; }
 .pd-ends__copy { display: grid; gap: 16px; align-content: start; }
