@@ -3,6 +3,14 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 14.12.2026, nachts (Runde 3: Teilen, Sprachen)
+
+- **Vorschaubilder für geteilte Links:** Das alte dunkle `og.png` zeigte noch „ANDREA'S“ und nur Deutsch; es ist entfernt. Jede Sprache hat ein eigenes Bild im Look des Titelbilds (`public/assets/og/site-<sprache>.jpg`: Spitzmarke, Schriftzug, „Wie neu geboren.“, die vier Wege, KI-Hinweis), erzeugt mit `scripts/og-karten.mjs` aus der laufenden Seite (Texte und Schriften von dort). Das Gesicht steht knapp rechts der Mitte, damit es auch im quadratischen WhatsApp-Ausschnitt bleibt. `meta.ogAlt` beschreibt das neue Bild in vier Sprachen.
+- **Produktvorschauen:** `scripts/produktbilder/og.py` setzt die Studiowand des Fotos nahtlos fort (robuste Wandkurve je Zeile, breiter Übergang nur auf glatter Wand, Haar bleibt deckend, Körnung der Aufnahme) statt Kasten auf Elfenbein; alle 61 Bilder neu, 25–84 KB.
+- **JSON-LD:** Bild des Geschäfts ist das echte Foto von Andréia (`/assets/og/andreia.jpg`), nicht das KI-Symbolbild. **Manifest:** Hintergrund- und Themenfarbe hell (`#fbf7f1`) wie die Seite.
+- **Spanisch:** Erstes Kapitel von „Über Andréia“ (Río de Janeiro) war noch Deutsch, jetzt übersetzt. Abgleich aller Schlüssel en/es/pt gegen Deutsch: keine weiteren Reste.
+- **Live:** `dpl_6pLNQsWFxU4hMRETmoJhFX5KskY1`; SEO-Prüfung live 356 Adressen, 0 Fehler.
+
 ## Stand 14.12.2026, abends (Award-Audit Runde 2)
 
 Alle Seiten am Handy und Desktop gesichtet (ganze Seiten, echte Bildschirme), Mängel nach Wirkung behoben.
