@@ -32,13 +32,11 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
         })}
       />
       <div className="af-wrap">
-        <p className="af-mono">{t("contact.kicker")}</p>
-        <h1 className="af-h1" style={{ marginTop: 18 }}>
-          {t("contact.title")}
-        </h1>
-        <p className="af-lead" style={{ marginTop: 22 }}>
-          {t("contact.lead")}
-        </p>
+        <header className="af-pagehead">
+          <p className="af-mono">{t("contact.kicker")}</p>
+          <h1 className="af-h1">{t("contact.title")}</h1>
+          <p className="af-lead">{t("contact.lead")}</p>
+        </header>
         <div className="af-contact">
           <div>
             <h2>{t("contact.studio")}</h2>
@@ -57,7 +55,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
             {company.social.whatsapp ? (
               <>
                 <h2>WhatsApp</h2>
-                <p style={{ margin: 0 }}>
+                <p className="af-contact__wa">
                   <a className="af-chip" href={company.social.whatsapp} rel="noopener noreferrer" target="_blank">
                     <span>{t("contact.whatsapp")}</span>
                     <span className="af-sr"> {t("common.newTab")}</span>
@@ -66,14 +64,20 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
                 <p className="af-note">{t("contact.whatsappNote")}</p>
               </>
             ) : null}
-            <h2 style={company.social.whatsapp ? { marginTop: 22 } : undefined}>{t("contact.phone")}</h2>
-            <p style={{ margin: 0 }}>
-              <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
-            </p>
-            <h2 style={{ marginTop: 22 }}>{t("contact.email")}</h2>
-            <p style={{ margin: 0 }}>
-              <a href={`mailto:${company.email}`}>{company.email}</a>
-            </p>
+            <dl className="af-contact__lines">
+              <div>
+                <dt>{t("contact.phone")}</dt>
+                <dd>
+                  <a href={`tel:${company.phoneHref}`}>{company.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>{t("contact.email")}</dt>
+                <dd>
+                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                </dd>
+              </div>
+            </dl>
           </div>
           <div>
             <h2>{t("contact.hours")}</h2>
@@ -87,12 +91,14 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
             </dl>
           </div>
         </div>
-        <section aria-labelledby="write-title" className="af-review" style={{ marginTop: 44 }}>
-          <h2 className="af-h3" id="write-title">
-            {t("contact.formTitle")}
-          </h2>
-          <p className="af-text">{t("contact.formLead")}</p>
-          <Link className="af-cta-gold af-glass af-glass--gold" href="/anfrage" style={{ justifySelf: "start" }}>
+        <section aria-labelledby="write-title" className="af-contact__write">
+          <div>
+            <h2 className="af-h2" id="write-title">
+              {t("contact.formTitle")}
+            </h2>
+            <p className="af-text">{t("contact.formLead")}</p>
+          </div>
+          <Link className="af-cta-gold" href="/anfrage">
             {t("contact.formCta")} <Arrow />
           </Link>
         </section>

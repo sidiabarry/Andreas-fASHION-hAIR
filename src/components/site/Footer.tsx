@@ -35,30 +35,31 @@ export async function Footer({ demo }: { demo: boolean }) {
   return (
     <footer className="af-foot">
       <div className="af-wrap">
+        {/* Kolophon: Phönix mit Namenszug mittig, darunter der Satz des Hauses und die sozialen Wege */}
+        <div className="af-foot__colophon">
+          <Link className="af-homelink" href="/">
+            <Logo claim size={52} stacked />
+            <span className="af-sr"> – {t("common.home")}</span>
+          </Link>
+          <p className="af-text">{t("footer.claim")}</p>
+          {social.length ? (
+            <>
+              <ul aria-label={t("footer.social")} className="af-social">
+                {social.map((key) => (
+                  <li key={key}>
+                    <a aria-label={`${t(`footer.${key}`)} ${t("common.newTab")}`} href={company.social[key] ?? undefined} rel="noopener noreferrer" target="_blank">
+                      <svg aria-hidden="true" viewBox="0 0 24 24">
+                        {icons[key]}
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="af-note">{t("footer.socialNote")}</p>
+            </>
+          ) : null}
+        </div>
         <div className="af-foot__grid">
-          <div className="af-stack">
-            <Link className="af-homelink" href="/">
-              <Logo claim size={44} />
-              <span className="af-sr"> – {t("common.home")}</span>
-            </Link>
-            <p className="af-text">{t("footer.claim")}</p>
-            {social.length ? (
-              <>
-                <ul aria-label={t("footer.social")} className="af-social">
-                  {social.map((key) => (
-                    <li key={key}>
-                      <a aria-label={`${t(`footer.${key}`)} ${t("common.newTab")}`} href={company.social[key] ?? undefined} rel="noopener noreferrer" target="_blank">
-                        <svg aria-hidden="true" viewBox="0 0 24 24">
-                          {icons[key]}
-                        </svg>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <p className="af-note">{t("footer.socialNote")}</p>
-              </>
-            ) : null}
-          </div>
           <div>
             <h2 className="af-foot__h">{t("footer.collection")}</h2>
             <ul>
@@ -97,9 +98,9 @@ export async function Footer({ demo }: { demo: boolean }) {
                 <Link href="/kontakt">{t("nav.contact")}</Link>
               </li>
             </ul>
-            <h2 className="af-foot__h" style={{ marginTop: 28 }}>
-              {t("footer.service")}
-            </h2>
+          </div>
+          <div>
+            <h2 className="af-foot__h">{t("footer.service")}</h2>
             <ul>
               <li>
                 <Link href="/versand-und-zahlung">{t("footer.shipping")}</Link>
@@ -112,9 +113,7 @@ export async function Footer({ demo }: { demo: boolean }) {
           <div>
             <h2 className="af-foot__h">{t("footer.newsTitle")}</h2>
             {demo ? <NewsletterForm /> : <p className="af-note">{t("footer.newsNote")}</p>}
-            <h2 className="af-foot__h" style={{ marginTop: 28 }}>
-              {t("locale.label")}
-            </h2>
+            <h2 className="af-foot__h af-foot__h--next">{t("locale.label")}</h2>
             <LocaleSwitcher id="locale-foot" />
           </div>
         </div>
