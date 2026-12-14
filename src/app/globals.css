@@ -1311,9 +1311,9 @@ html[data-motion="paused"] .af-body .af-glass:active { transform: none; }
   background: var(--af-bg);
   color: var(--af-ink);
 }
-/* Titelbild (Elfenbein auf Foto): die Medaille füllt sich in Tinte */
-.af-body :where(.af-cover .af-cover__primary) > .af-arrow { border-color: color-mix(in srgb, #1e1813 30%, transparent); }
-.af-body :where(.af-cover .af-cover__primary):is(:hover, :focus-visible) > .af-arrow { border-color: #1e1813; background: #1e1813; color: var(--af-ivory); }
+/* Titelbild (Tinte auf heller Wand): die Medaille füllt sich mit der Papierfarbe */
+.af-body :where(.af-cover .af-cover__primary) > .af-arrow { border-color: color-mix(in srgb, #fbf7f1 34%, transparent); }
+.af-body :where(.af-cover .af-cover__primary):is(:hover, :focus-visible) > .af-arrow { border-color: #fbf7f1; background: #fbf7f1; color: #1e1813; }
 /* Sekundär (Linie): Medaille in Tinte; beim Hover läuft sie über die ganze Pille aus */
 .af-body :is(.af-cta-frame, .h-btn:not(.h-btn--gold, .af-cover__primary)):has(> .af-arrow) {
   position: relative;

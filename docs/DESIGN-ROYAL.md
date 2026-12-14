@@ -58,7 +58,8 @@ Pfeil-Medaille. Ausnahme: Zeilen-Auswahl mit Radio (Maßanfertigung `.mf-choice`
 **Knöpfe – genau drei Arten.**
 1. *Primär* (`.af-cta-gold`, `.h-btn--gold`, `.af-glass--gold`, `.af-cta-band`, `.af-cta-add`, `.af-sticky__btn`,
    `.af-sheet__btn--gold`): Tinte, Schrift Elfenbein, 52 px hoch, Pille, Hover tiefer.
-   Auf Fotos invertiert (Elfenbein `#f7f0e5`, Tinte) – wie im Titelblatt.
+   Auf dunklen Fotos invertiert (Elfenbein `#f7f0e5`, Tinte). Das Titelbild hat seit 14.12.2026 eine helle
+   Leinenwand: dort steht die normale Tinten-Pille, die Medaille füllt sich beim Hover in Papierfarbe.
 2. *Sekundär* (`.af-glass` als Knopf, `.h-btn`, `.af-sheet__btn`): 1 px Tinte-Rahmen, transparent, gleiche Maße.
    **Pfeil-Medaille:** Steht ein Pfeil (`<Arrow />`, Klasse `.af-arrow`) im Knopf, sitzt er in einem 40-px-Kreis mit
    6 px Luft zum Pillenende (konzentrisch). Primär: Haarlinie in Papierfarbe, Hover füllt die Medaille Elfenbein.

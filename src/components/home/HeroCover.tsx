@@ -28,23 +28,24 @@ export type CoverTexts = {
 };
 
 /**
- * Titelseite im Stil eines Modemagazins: randloses Bild im Fensterlicht, links der Schriftzug „ANDRÉIA’S / FASHION HAIR“
+ * Titelseite im Stil eines Modemagazins: randloses Studiobild vor heller Leinenwand, links der Schriftzug „ANDRÉIA’S / FASHION HAIR“
  * (H1, als Pfad gesetzt), darunter die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf. Im Querformat steht
- * die Titelseite allein (keine Leiste darunter). Am Handy steht der Schriftzug über dem Kopf, Text und Knopf folgen darunter,
+ * die Titelseite allein (keine Leiste darunter). Am Handy steht der Schriftzug über dem Kopf, das Bild läuft unten ins Papier
+ * aus, Text und Knopf stehen darauf,
  * danach die Bedarfe als Bildkarten „Wonach suchen Sie?“ (im Querformat per CSS ausgeblendet, Bilder dort nicht geladen).
  * Kein Film, kein Client-JavaScript: das Bild ist sofort fertig (LCP), die Bewegung ist ein einmaliges ruhiges Ankommen.
  */
 export function HeroCover({ t }: { t: CoverTexts }) {
   // Art Direction: Quer- und Hochformat haben je einen eigenen Ausschnitt, geladen wird nur einer
   const common = { alt: "", priority: true, quality: 80, sizes: "100vw" } as const;
-  const wide = getImageProps({ ...common, height: 1125, src: "/assets/world/hero-cover.jpg", width: 2000 }).props;
-  const tall = getImageProps({ ...common, height: 1790, src: "/assets/world/hero-cover-mobile.jpg", width: 1080 }).props;
+  const wide = getImageProps({ ...common, height: 1712, src: "/assets/world/hero-wand.jpg", width: 3676 }).props;
+  const tall = getImageProps({ ...common, height: 3644, src: "/assets/world/hero-wand-mobile.jpg", width: 2244 }).props;
 
   return (
     <section aria-labelledby="hero-title" className="af-cover">
       <div className="af-cover__stage">
         <picture>
-          <source height={1790} media={COVER_PORTRAIT} sizes={tall.sizes} srcSet={tall.srcSet} width={1080} />
+          <source height={3644} media={COVER_PORTRAIT} sizes={tall.sizes} srcSet={tall.srcSet} width={2244} />
           {/* eslint-disable-next-line jsx-a11y/alt-text -- optimiert über getImageProps, alt="" (Stimmungsbild, der Hinweis steht daneben) */}
           <img className="af-cover__img" {...wide} />
         </picture>
@@ -54,7 +55,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
       <p className="af-cover__note">{t.aiNote}</p>
 
       <div className="af-cover__copy">
-        {/* Am Handy: Kopf oben auf dem Bild, Titelzeile und Knopf unten auf dem Bild, Versprechen darunter auf Elfenbein.
+        {/* Am Handy: Kopf oben auf der Wand, Titelzeile und Knopf auf dem Papier am Bildende, Versprechen darunter.
             Am Desktop sind beide Gruppen display: contents und alles steht in einer Spalte (Reihenfolge per order). */}
         <div className="af-cover__top">
           <p className="af-cover__kicker">{t.kicker}</p>
