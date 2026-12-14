@@ -245,7 +245,7 @@
 .xt-facts { grid-column: 8 / 13; margin: 0; border-top: 1px solid color-mix(in srgb, var(--af-gold) 62%, transparent); border-bottom: 1px solid var(--xt-rule); }
 .xt-facts > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: baseline; gap: 16px; padding: 15px 0 16px; }
 .xt-facts > div + div { border-top: 1px solid var(--xt-rule); }
-.xt-facts dt { hyphens: manual; }
+.xt-facts dt { font-size: 0.75rem; letter-spacing: 0.14em; hyphens: manual; }
 .xt-facts dd { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.45; color: var(--af-ink); text-wrap: pretty; }
 .xt-more { grid-column: 1 / -1; margin-top: clamp(40px, 4.5vw, 64px); }
 /* Atelierkarte: Elfenbein-Karton mit Goldrand und innerer Haarlinie (gleiches Passepartout wie .xe-plate) */
@@ -274,7 +274,8 @@
 .xt-packs__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; margin: 0; padding: 0; list-style: none; }
 .xt-packs__list li:nth-child(n + 5) { border-top: 1px solid var(--xt-rule); }
 .xt-pack { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 72px; padding: 16px 0; color: var(--af-ink); }
-.xt-pack__img { display: block; width: 72px; overflow: hidden; aspect-ratio: 3 / 4; background: var(--af-surface); }
+/* Kleines Passepartout: Elfenbein-Rand mit Haarlinie, damit Fotos mit verschiedenem Hintergrund ruhig nebeneinander stehen */
+.xt-pack__img { display: block; width: 72px; overflow: hidden; aspect-ratio: 3 / 4; padding: 4px; border: 1px solid var(--xt-rule); background: var(--xt-paper); }
 .xt-pack__img img { transition: transform 900ms var(--af-ease); }
 .xt-pack:is(:hover, :focus-visible) .xt-pack__img img { transform: scale(1.03); }
 .xt-pack__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
