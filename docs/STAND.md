@@ -14,7 +14,8 @@ Alle Seiten am Handy und Desktop gesichtet (ganze Seiten, echte Bildschirme), M�
 - **Titelbild am Desktop höher (Wunsch des Inhabers):** Ab 1100 px und 16:10 füllt das Bild den ersten Bildschirm bis auf die Kopfzeile „Wonach suchen Sie?“; die Bereiche beginnen genau an der Unterkante. Das Bild wird nicht vergrößert, es zeigt mehr Schulter, Kleid und Haar (bei 1811 × 820 rund 100 px mehr). Fast quadratische Fenster und Tablets wie bisher.
 - **Warmer Studiogrund:** Zwölf gelieferte Bilder (422, 423, 424, 426, 427-2) standen auf reinweißem Grund; nur die Grundfläche ist jetzt Elfenbein wie bei den übrigen Extensions, Haar unverändert (`scripts/produktbilder/grund-elfenbein.py`, README Punkt 6).
 - **Geprüft:** `npm run verify` (115 Tests), Build, axe auf 20 Seiten × 2 Größen ohne Verstoß, kein Überlauf, Sichtprüfung 390/768/1440 und acht Desktop-Fenstergrößen.
-- **Risiko:** `src/components/home/i18n/*.mjs` sind veraltet (rund 85 Schlüssel weichen von `src/messages/*.json` ab, `pt.mjs` fehlt). `apply.mjs` nicht ausführen, bis die Quellen neu erzeugt sind.
+- **Live:** `dpl_D7SqCBCfgLBonn23upFZVG6FFeUc` auf andreasfashionhair.com; SEO-Prüfung live 356 Adressen, 0 Fehler; getönte Bilder werden live frisch optimiert ausgeliefert.
+- **Risiko:** `src/components/home/i18n/*.mjs` sind veraltet (rund 85 Schlüssel weichen von `src/messages/*.json` ab, `pt.mjs` fehlt). `apply.mjs` ist deshalb gesperrt (nur mit `--force`); Texte direkt in den JSON pflegen.
 - **Offen (Inhaberin):** Bedeutung von „(R)“ in Produkt 420; zweites Porträt, damit Start-, Über- und Kontaktseite nicht dasselbe Foto zeigen; darf auf der Kontaktseite stehen, dass sie Nachrichten selbst beantwortet?
 
 ## Stand 14.12.2026 (Atelier Royal, live)

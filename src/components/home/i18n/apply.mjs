@@ -5,6 +5,13 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+// Gesperrt seit 14.12.2026: Die Quellen hier sind veraltet (rund 85 Schlüssel weichen ab, pt fehlt). Die Texte werden
+// direkt in src/messages/<lang>.json gepflegt; ein Lauf würde aktuelle Texte überschreiben. Siehe docs/STAND.md.
+if (!process.argv.includes("--force")) {
+  console.error("apply.mjs ist gesperrt: Die Quellen sind veraltet, src/messages/*.json ist maßgeblich (docs/STAND.md).");
+  process.exit(1);
+}
+
 const here = dirname(fileURLToPath(import.meta.url));
 const messagesDir = join(here, "../../../messages");
 
