@@ -7,7 +7,7 @@ import { methodOf } from "@/lib/collection";
 
 const TEXTURES: Record<string, "glatt" | "leichtGewellt" | "wellig" | "lockig"> = { glatt: "glatt", "leicht gewellt": "leichtGewellt", lockig: "lockig", wellig: "wellig" };
 
-/** Eigenschaften auf einen Blick: Methode, Länge, Gewicht, Struktur, Basis. Nur, was der Katalog wirklich kennt. */
+/** Eigenschaften auf einen Blick (Definitionsliste): Methode, Länge, Gewicht, Struktur, Basis. Nur, was der Katalog wirklich kennt. */
 export async function SpecChips({ product, locale, extra = [], hideMethod = false }: { product: Product; locale: Locale; extra?: { key: string; label: string; value: string }[]; hideMethod?: boolean }) {
   const t = await getTranslations({ locale, namespace: "product.spec" });
   const te = await getTranslations({ locale, namespace: "extensions" });
@@ -33,14 +33,15 @@ export async function SpecChips({ product, locale, extra = [], hideMethod = fals
     ...extra,
   ];
   if (!items.length) return null;
+  // Ruhige Definitionsliste mit Haarlinien (Atelier Royal): Begriff links, Wert rechts, ohne Zeichen und Kästen
   return (
-    <ul aria-label={t("title")} className="af-chips">
+    <dl aria-label={t("title")} className="pdp-specs">
       {items.map((item) => (
-        <li data-key={item.key} key={item.key}>
-          <span>{item.label}</span>
-          <b>{item.value}</b>
-        </li>
+        <div data-key={item.key} key={item.key}>
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 }

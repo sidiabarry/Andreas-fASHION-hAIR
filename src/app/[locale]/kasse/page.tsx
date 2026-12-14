@@ -48,7 +48,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[locale]/kass
   return (
     <main className="af-page af-zone-light" data-zone="light">
       <div className="af-wrap">
-        <h1 className="af-h1">{t("checkout.title")}</h1>
+        <h1 className="af-h1 af-shop-title">{t("checkout.title")}</h1>
         {mode.checkoutOpen ? (
           <div className="af-cartview">
           <Checkout carrier={company.shippingCarrier ?? ""} legal={checkoutLegal} whatsapp={company.social.whatsapp} />

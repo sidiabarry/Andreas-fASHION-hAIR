@@ -4,13 +4,13 @@
  */
 
 /* Streifen „Maßanfertigung“ */
-.af-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(48px, 7vw, 96px); padding: clamp(24px, 4vw, 44px); border: 1px solid var(--af-line); border-radius: var(--af-radius-l); background: linear-gradient(135deg, var(--af-surface), color-mix(in srgb, var(--af-gold) 7%, var(--af-surface))); }
+.af-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(48px, 7vw, 96px); padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 64px); border: 0; border-radius: 0; background: var(--af-surface); }
+.af-body .af-zone-light .af-strip { background: var(--af-surface); }
+.af-strip .af-h3 { font-family: var(--af-display); font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: 0; }
 .af-strip > div { max-width: 56ch; }
 .af-strip .af-cta-frame { flex: none; }
 
 /* Produktseite */
-.af-headline { margin: 14px 0 0; font-size: 1.1rem; color: var(--af-gold-light); letter-spacing: -0.01em; }
-.af-handmade { margin: 12px 0 0; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--af-gold-light); }
 .af-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .af-chips li { display: grid; gap: 2px; padding: 8px 14px; border: 1px solid var(--af-line); border-radius: var(--af-radius-s); background: var(--af-surface); min-height: 44px; }
 .af-chips span { font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--af-muted); }
@@ -80,89 +80,106 @@
 .af-choice:focus-within { outline: 2px solid var(--af-gold-light); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .af-wizard__bar i, .af-choice, .af-pill { transition: none; } }
 
-/* ===== Produktgalerie: wischbare Bühne, Film, Beschriftung je Bild ===== */
-.af-gal { position: relative; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--af-line); }
-.af-gal__track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 3 / 4; }
+/* ===== Produktgalerie (Atelier Royal): randlose Bühne 4:5, wischbar, Film, Beschriftung je Bild =====
+ * Ecke 0, kein Rahmen, kein Glas. Werkzeuge als flache 44-px-Kreise in Elfenbein, Zähler als 2-px-Marke. */
+.af-gal { position: relative; overflow: hidden; border-radius: 0; background: var(--af-surface); }
+.af-gal__track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 4 / 5; }
 .af-gal__track::-webkit-scrollbar { display: none; }
 .af-gal__track:focus-visible { outline: 2px solid var(--af-focus); outline-offset: -4px; }
-.af-gal__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: #fff; }
-.af-gal__slide img, .af-gal__video { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.af-gal__video { object-fit: cover; }
+.af-gal__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: var(--af-surface); }
+.af-gal__slide img, .af-gal__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .af-gal__slide[data-lens] { cursor: none; touch-action: none; }
-.af-gal__count { position: absolute; left: 14px; top: 14px; margin: 0; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--af-bg) 80%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--af-ink); pointer-events: none; }
-.af-gal__nav { position: absolute; top: 50%; display: grid; place-items: center; width: var(--af-touch); height: var(--af-touch); margin-top: calc(var(--af-touch) / -2); border: 1px solid color-mix(in srgb, var(--af-ink) 18%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--af-bg) 78%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--af-ink); opacity: 0; transition: opacity 0.35s var(--af-ease), border-color 0.35s var(--af-ease); cursor: pointer; }
-.af-gal__nav--prev { left: 12px; }
-.af-gal__nav--next { right: 12px; }
+.af-gal__count { position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 6px 10px; border-radius: 2px; background: var(--af-bg); font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.16em; font-variant-numeric: tabular-nums; color: var(--af-ink); pointer-events: none; }
+.af-gal[data-count="1"] .af-gal__count { display: none; }
+.af-gal__nav { position: absolute; top: 50%; display: grid; place-items: center; width: var(--af-touch); height: var(--af-touch); margin-top: calc(var(--af-touch) / -2); border: 1px solid var(--af-rule, rgba(30, 24, 19, 0.14)); border-radius: 50%; background: var(--af-bg); color: var(--af-ink); opacity: 0; transition: opacity 0.35s var(--af-ease), border-color 0.35s var(--af-ease); cursor: pointer; }
+.af-gal__nav--prev { left: 16px; }
+.af-gal__nav--next { right: 16px; }
 .af-gal:hover .af-gal__nav, .af-gal__nav:focus-visible { opacity: 1; }
-.af-gal__nav:hover { border-color: var(--af-gold); color: var(--af-gold); }
+.af-gal__nav:hover { border-color: var(--af-ink); }
 @media (hover: none) { .af-gal__nav { display: none; } }
-.af-gal__tools { position: absolute; right: 14px; bottom: 14px; display: flex; gap: 8px; }
+.af-gal__tools { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
 .af-gal__tools .af-zoombtn { position: static; }
-.af-gal__caption { margin: 2px 4px 0; font-size: 0.7rem; line-height: 1.4; letter-spacing: 0.01em; color: var(--af-muted); }
+.af-gal__tools .af-zoombtn[aria-pressed="true"] { background: var(--af-ink); border-color: var(--af-ink); color: var(--af-bg); }
+.af-gal__caption { margin: 10px 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--af-muted); }
 .af-gal__caption[data-kind="video"] { color: var(--af-ink); }
-.af-gal__caption[data-kind="video"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #c0392b; vertical-align: 1px; }
-.af-thumb { position: relative; background: #fff; }
-.af-thumb img { object-fit: contain; }
-.af-thumb[data-video] img { object-fit: cover; }
-.af-thumb__film { position: absolute; left: 4px; right: 4px; bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 0; border-radius: 999px; background: color-mix(in srgb, var(--af-night) 78%, transparent); color: #fff; font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.af-thumb { position: relative; }
+.af-thumb img { object-fit: cover; }
+.af-thumb__film { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 0; border-radius: 0; background: var(--af-ink); color: var(--af-bg); font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.af-pdp__thumbs { gap: 8px; }
 
-/* ===== Produktseite: Methode, Farbe, Vorteile, Sicherheit ===== */
-.pdp-eyebrow { color: var(--af-gold-light); }
-.pdp-color { display: grid; gap: 6px; padding: 12px 16px; border: 1px solid var(--af-line); border-radius: var(--af-radius); background: var(--af-raise); }
+/* ===== Produktseite: Kaufspalte (Atelier Royal) =====
+ * Vorbild Maison Alaïa: das Stück allein, daneben eine ruhige, flache Spalte. Name in der Display-Serife, Untertitel
+ * gedämpft, Preis in Tinte (Geist 500, Tabellenziffern), ein Primärknopf, darunter Vertrauenszeilen als schlichte Liste.
+ * Gliederung nur über Haarlinien, keine Kästen, keine Zeichen in Kästchen. */
+.af-pdp__info { --pdp-rule: var(--af-rule, color-mix(in srgb, var(--af-ink) 14%, transparent)); }
+.af-pdp__info .pdp-head > .af-mono { font-size: 0.6875rem; letter-spacing: 0.2em; color: var(--af-muted); }
+.pdp-title { margin: 14px 0 0; font-family: var(--af-display); font-weight: 500; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.06; letter-spacing: -0.01em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
+.af-pdp__info .pdp-sub { margin: 8px 0 0; max-width: 40ch; font-family: var(--af-sans); font-size: 1rem; line-height: 1.5; color: var(--af-muted); }
+.af-headline { margin: 18px 0 0; max-width: 34ch; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: 1.3125rem; line-height: 1.3; letter-spacing: 0; color: var(--af-ink); hyphens: manual; text-wrap: balance; }
+
+/* Preis: flach unter dem Namen, Einzelstück als Textzeile rechts, Pflichtangaben darunter (PAngV) */
+.af-pdp__info .pdp-plate { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 16px; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--pdp-rule); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.pdp-plate__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0; }
+.pdp-plate__price { font-family: var(--af-sans); font-size: 1.5rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.005em; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
+.pdp-seal { font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: var(--af-muted); }
+/* Einheit und Grundpreis rechts neben dem Preis (PAngV: unmittelbare Nähe), Steuer- und Versandhinweis darunter über die volle Breite */
+.af-pdp__info .pdp-plate small { display: contents; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
+.af-pdp__info .pdp-plate .af-unitrow { grid-column: 2; justify-self: end; display: grid; justify-items: end; gap: 0; font-size: 0.8125rem; line-height: 1.45; text-align: right; color: var(--af-ink); }
+.af-pdp__info .pdp-plate .af-unitrow > span + span { font-weight: 400; color: var(--af-muted); }
+.af-pdp__info .pdp-plate .af-vatnote { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
+.af-pdp__info .pdp-plate:not(:has(.af-unitrow)) .pdp-plate__top { grid-column: 1 / -1; justify-content: space-between; }
+.af-unitrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
+.af-vatnote { display: block; }
+
+/* Merkmale als Definitionsliste mit Haarlinien */
+.pdp-specs { margin: 0; border-bottom: 1px solid var(--pdp-rule); }
+.pdp-specs > div { display: grid; grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--pdp-rule); }
+.pdp-specs dt { font-size: 0.875rem; line-height: 1.4; color: var(--af-muted); }
+.pdp-specs dd { margin: 0; font-size: 0.9375rem; line-height: 1.4; color: var(--af-ink); hyphens: manual; }
+
+/* Farbe: echte Strähne als Farbmuster (Kreis), Name, Hinweis zur Bildschirmdarstellung */
+.pdp-color { display: grid; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
 .pdp-color__row { display: flex; align-items: center; gap: 14px; }
-.pdp-color__swatch { flex: none; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--af-raise), 0 0 0 3px var(--af-gold); }
+.pdp-color__swatch { flex: none; overflow: hidden; width: 40px; height: 40px; border-radius: 50%; background: var(--af-surface); box-shadow: 0 0 0 1px var(--pdp-rule); }
 .pdp-color__swatch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(2.2); }
 .pdp-color__name { display: grid; gap: 2px; margin: 0; }
-.pdp-color__name span { font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--af-muted); }
-.pdp-color__name b { font-weight: 550; line-height: 1.3; }
-.pdp-color__more { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; font-size: 0.9rem; font-weight: 500; color: var(--af-ink); background: linear-gradient(color-mix(in srgb, var(--af-gold) 60%, transparent) 0 0) no-repeat 0 calc(100% - 6px) / 100% 1px; transition: color 0.3s var(--af-ease), gap 0.3s var(--af-ease); }
-.pdp-color__more:hover { color: var(--af-gold); gap: 12px; }
-.pdp-color__note { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--af-muted); }
-.pdp-story { color: var(--af-ink); }
-.pdp-benefits ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.pdp-benefits li { position: relative; display: grid; gap: 2px; padding-left: 30px; line-height: 1.45; }
-.pdp-benefits li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--af-gold-fill) 22%, transparent); }
-.pdp-benefits li::after { content: ""; position: absolute; left: 6px; top: 8px; width: 8px; height: 4px; border-left: 1.8px solid var(--af-gold); border-bottom: 1.8px solid var(--af-gold); transform: rotate(-45deg); }
-.pdp-benefits b { font-weight: 600; }
-.pdp-benefits span { color: var(--af-muted); font-size: 0.95rem; }
-.af-buyrow { display: grid; gap: 14px; }
-.pdp-assure { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
-.pdp-assure li { position: relative; padding-left: 24px; font-size: 0.84rem; line-height: 1.45; color: var(--af-muted); white-space: nowrap; }
+.pdp-color__name span { font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
+.pdp-color__name b { font-weight: 500; line-height: 1.3; }
+.pdp-color__more { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; font-size: 0.9375rem; color: var(--af-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--af-ink); transition: text-decoration-color 0.3s var(--af-ease); }
+.pdp-color__more:hover { text-decoration-color: var(--af-gold); }
+.pdp-color__note { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
+
+/* Kurzvorteile: eine Zeile je Punkt, feine Goldlinie statt Häkchen im Kreis */
+.pdp-quick { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pdp-quick li { position: relative; padding-left: 26px; font-size: 0.9375rem; line-height: 1.45; color: var(--af-ink); }
+.pdp-quick li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 14px; height: 1px; background: var(--af-gold); }
+
+/* Kaufzeile: ein Primärknopf (gemeinsame Klasse), daneben WhatsApp als 52-px-Kreis; darunter Vertrauenszeilen */
+.af-buyrow { display: grid; gap: 16px; }
+.af-buyrow__main { display: flex; align-items: stretch; gap: 8px; }
+.af-buyrow__main > :first-child { flex: 1 1 auto; min-width: 0; }
+.af-pdp__info .af-cta-add > span:last-child { font-variant-numeric: tabular-nums lining-nums; }
+.pdp-assure { display: grid; margin: 0; padding: 0; list-style: none; }
+.pdp-assure li { padding: 10px 0; border-top: 1px solid var(--pdp-rule); font-size: 0.875rem; line-height: 1.5; color: var(--af-muted); }
 /* Link „14 Tage Widerrufsrecht“: Trefferfläche 44 px hoch, ohne die Zeile zu verschieben */
-.pdp-assure a { display: inline-block; padding-block: 13px; margin-block: -13px; }
-.pdp-assure li::before { content: ""; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; background: var(--af-gold); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.pdp-assure li[data-icon="pay"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 6h18v12H3zM3 10h18M7 15h4'/%3E%3C/svg%3E"); }
-.pdp-assure li[data-icon="return"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3'/%3E%3C/svg%3E"); }
-.pdp-assure li[data-icon="ship"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01'/%3E%3C/svg%3E"); }
+.pdp-assure a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+.pdp-assure li:first-child { color: var(--af-ink); }
 
-/* Die Technik dahinter */
-.pdp-tech { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(40px, 6vw, 88px); }
-.pdp-tech__media { position: relative; padding-bottom: 10%; }
-.pdp-tech__img { position: relative; width: 84%; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--af-radius-xl); background: #fff; box-shadow: var(--af-shadow-l); }
-.pdp-tech__img img { object-fit: cover; }
-.pdp-tech__diagram { position: absolute; right: 0; bottom: 0; width: 66%; margin: 0; padding: 10px 12px 6px; border: 1px solid var(--af-line); border-radius: 18px; background: color-mix(in srgb, var(--af-raise) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--af-shadow); }
-.pdp-tech__copy { display: grid; justify-items: start; gap: 12px; }
-.pdp-tech__copy .af-h2 { margin: 0; }
-.pdp-tech__tag { margin: 0; font-family: var(--af-display); font-size: clamp(1.3rem, 2vw, 1.7rem); font-style: italic; line-height: 1.25; }
-.pdp-tech__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; width: 100%; margin: 6px 0 4px; overflow: hidden; border: 1px solid var(--af-line); border-radius: 16px; background: var(--af-line); }
-.pdp-tech__facts > div { padding: 12px 14px; background: var(--af-raise); }
-.pdp-tech__facts dt { font-family: var(--af-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--af-muted); }
-.pdp-tech__facts dd { margin: 4px 0 0; font-weight: 550; line-height: 1.35; }
+/* Beratung, Merkliste, Teilen: eine ruhige Zeile mit Haarlinie */
+.pdp-consult { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px 0 0; border: 0; border-top: 1px solid var(--pdp-rule); border-radius: 0; background: none; }
+.pdp-consult > p { margin: 0; font-size: 0.9375rem; color: var(--af-ink); }
+.pdp-consult__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdp-ask { display: none; }
+.pdp-maker { font-size: 0.8125rem; color: var(--af-muted); }
+.af-safety { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--pdp-rule); }
+.af-safety h2 { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.25rem; }
+.af-only { gap: 0; font-size: 0.9375rem; }
+.af-only::before { display: none; }
 
-/* Ihre Farbe ist nicht dabei? */
-.pdp-colors { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-block: clamp(16px, 3vw, 40px); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--af-line); border-radius: var(--af-radius-xl); background: linear-gradient(135deg, var(--af-raise), color-mix(in srgb, var(--af-cream) 70%, var(--af-raise))); box-shadow: var(--af-shadow-s); }
-.pdp-colors__fan { position: relative; display: flex; width: 220px; height: 200px; margin: 0; padding: 0; list-style: none; }
-.pdp-colors__fan li { position: absolute; left: 50%; bottom: 0; width: 64px; height: 180px; margin-left: -32px; overflow: hidden; border: 3px solid var(--af-raise); border-radius: 999px; background: #fff; box-shadow: var(--af-shadow-s); transform-origin: 50% 100%; transform: rotate(calc((var(--i) - 2) * 14deg)); }
-.pdp-colors__fan img { object-fit: cover; object-position: 50% 45%; }
-.pdp-colors__copy { display: grid; justify-items: start; gap: 12px; }
-.pdp-colors__copy .af-h3 { margin: 0; }
-.pdp-colors__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 6px; }
-@media (max-width: 760px) {
-  .pdp-tech, .pdp-colors { grid-template-columns: 1fr; }
-  .pdp-colors__fan { width: 100%; height: 170px; }
-  .pdp-colors__fan li { width: 54px; height: 150px; margin-left: -27px; }
-  .pdp-tech__facts { grid-template-columns: 1fr; }
-}
+/* Merk-Knopf: 2-px-Marke mit Haarlinie wie die übrigen Auswahl-Marken; gemerkt: Herz gefüllt, Rahmen Tinte */
+.af-body .af-wish { min-height: var(--af-touch); padding: 8px 16px; border-radius: 2px; border: 1px solid var(--af-field-line); background: transparent; color: var(--af-ink); font-size: 0.9375rem; line-height: 1.3; }
+.af-body .af-wish[aria-pressed="true"] { border-color: var(--af-ink); }
+.af-body .af-wish:hover { border-color: var(--af-ink); }
 
 /* ===== Technik-Illustration (Extensions-Seite und Produktseite) ===== */
 .xd { display: block; width: 100%; height: auto; }
@@ -170,120 +187,82 @@
 .xd-legend li { display: inline-flex; align-items: baseline; gap: 7px; }
 .xd-legend b { font-family: var(--af-display); font-size: 1.02rem; font-weight: 500; letter-spacing: 0.06em; text-transform: none; color: var(--af-gold); }
 
-/* ===== Produktseite in drei Ebenen: Kurzvorteile, Beratung in einer Zeile, Details auf Abruf ===== */
-.pdp-quick { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
-.pdp-quick li { position: relative; padding-left: 28px; font-weight: 550; line-height: 1.35; }
-.pdp-quick li::before { content: ""; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; background: color-mix(in srgb, var(--af-gold-fill) 24%, transparent); }
-.pdp-quick li::after { content: ""; position: absolute; left: 6px; top: 6px; width: 7px; height: 4px; border-left: 1.8px solid var(--af-gold); border-bottom: 1.8px solid var(--af-gold); transform: rotate(-45deg); }
-.pdp-consult { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 14px; border: 1px solid var(--af-line); border-radius: var(--af-radius); background: var(--af-surface); }
-.pdp-consult > p { margin: 0; font-size: 0.92rem; font-weight: 550; }
-.pdp-consult__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* ===== Produktseite: Anordnung je Breite (Atelier Royal) =====
+ * Das DOM bleibt in jeder Breite gleich; nur die Darstellung ordnet. Desktop: Name, Preis, Knopf, Vertrauenszeilen
+ * zuerst. Handy: Galerie randlos über die volle Breite, darunter Name, Preis und Knopf; Kaufleiste erst, wenn der Knopf
+ * nach oben aus dem Bild ist (StickyBuyBar). */
 .pdp-details { margin-top: clamp(36px, 5vw, 72px); }
-.pdp-details > h2 { margin-bottom: 4px; }
-@media (min-width: 901px) {
-  /* Desktop: alle Bereiche offen, ruhig in zwei Spalten, damit die Tiefe nicht wieder zur langen Wand wird */
-  .af-faq.pdp-details { max-width: none; columns: 2; column-gap: clamp(40px, 6vw, 96px); }
-  .pdp-details > h2 { column-span: all; }
-  .pdp-details > details { break-inside: avoid; }
-  .pdp-details summary { font-size: 1.12rem; }
-}
-.pdp-details__body { display: grid; gap: 10px; padding: 0 0 22px; color: var(--af-muted); }
-.pdp-details__body p { margin: 0; padding: 0; max-width: 64ch; }
-.pdp-details__body h4 { margin: 8px 0 0; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: var(--af-ink); }
-.pdp-details__list { display: grid; gap: 8px; margin: 0; padding: 0 0 0 18px; }
-.pdp-details__list b { color: var(--af-ink); font-weight: 600; }
-.pdp-details__faq { display: grid; gap: 14px; margin: 0; }
-.pdp-details__faq dt { font-weight: 600; color: var(--af-ink); }
-.pdp-details__faq dd { margin: 4px 0 0; }
 .pdp-details__body .af-trust { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
 .pdp-details__body .af-trust > h2 { display: none; }
-.pdp-maker { font-size: 0.74rem; }
 
-/* Handy: Kaufknopf näher an die Entscheidung – Brotkrume einzeilig, kleinere Vorschaubilder, ruhigere Merkmale */
-@media (max-width: 760px) {
-  .af-crumb--pdp { margin-bottom: 14px; }
-  .af-crumb--pdp li[aria-current] { display: none; }
-  .af-pdp__gallery { gap: 10px; }
-  .af-pdp__thumbs { gap: 8px; }
-  .af-pdp__thumbs .af-thumb { width: 58px; height: 74px; border-radius: 10px; }
-  .af-thumb__film { left: 3px; right: 3px; bottom: 3px; padding: 2px 0; font-size: 0.7rem; }
-  .af-pdp__info .af-chips li { min-height: 0; padding: 6px 12px; }
-  .af-pdp__info .af-chips b { font-size: 0.9rem; }
-  .pdp-consult { padding: 12px; }
-  .pdp-consult__actions { display: grid; grid-template-columns: 1fr; width: 100%; }
-  .pdp-consult__actions > * { justify-content: center; }
+@media (min-width: 761px) {
+  /* Werkzeuge oben rechts: unten links liegt am Desktop das Vorschau-Schild, unten rechts die Bildkante zur Kaufspalte */
+  .af-gal__tools { top: 16px; bottom: auto; }
+  /* Das Stück beginnt nah unter der Kopfzeile (Maison Alaïa), nicht nach einer leeren Bühne */
+  .af-page.af-page--pdp { padding-top: calc(var(--af-nav-h) + clamp(24px, 3vw, 40px)); }
+  .af-crumb--pdp { margin-bottom: 20px; }
+  .af-pdp__info > * { order: 2; }
+  .af-pdp__info > :first-child, .af-pdp__info > .af-pdp__price, .af-pdp__info > .af-only, .af-pdp__info > .af-msg { order: 0; }
+  .af-pdp__info > .af-buyrow, .af-pdp__info > .af-cta-band { order: 1; }
+  .pdp-word { white-space: nowrap; }
 }
-@media (max-width: 480px) {
-  /* Kaufleiste flach halten: auf schmalen Handys ohne Produktnamen (steht direkt darüber); Preis und Grundpreis bleiben vollständig (PAngV) */
-  .af-sticky__name { display: none; }
-}
-
-/* ===== Produktseite am Handy: der erste Bildschirm entscheidet (1.12.2026) =====
- * Ohne Scrollen (360×780 bis 430×932): Hauptbild, Name, Untertitel, Preiskarte mit Grundpreis, Kaufknopf.
- * Das Bild bleibt 3:4 und unbeschnitten, wird über Breite und Bildschirmhöhe begrenzt; die übrigen Bilder stehen
- * als Spalte daneben (wischen geht weiter). Danach WhatsApp, Überzeile mit Leitsatz, Merkmal-Tafel, Farbe, Vorteile.
- * Nur die Darstellung wechselt die Reihenfolge, das DOM bleibt wie am Desktop. Desktop und Tablet unverändert. */
-.af-pdp__info .pdp-title { margin-top: 14px; }
-.af-pdp__info .pdp-sub { margin-top: 10px; }
-.pdp-ask { display: none; }
-@media (max-width: 760px) {
-  .af-page.af-page--pdp { padding-top: calc(var(--af-nav-h) + 12px); }
-  .pdp-top { display: flex; flex-direction: column; }
-  .pdp-top > .af-crumb--pdp { order: 1; margin: 18px 0 0; }
-  .pdp-top > .af-crumb--pdp :is(li, a) { min-height: var(--af-touch); }
-
-  /* Galerie: Bild (3:4) und Vorschaubilder-Spalte nebeneinander, KI-Hinweis darunter über die ganze Breite */
-  .af-pdp .af-pdp__gallery {
-    /* Bildhöhe höchstens Bildschirmhöhe minus Kopfzeile, Name, Preiskarte und Knopf (--pdp-rest); nie schmaler als 210 px */
-    --pdp-rest: 460px;
-    --pdp-thumb: 54px;
-    --pdp-fit: max(210px, calc((100svh - var(--pdp-rest)) * 0.75));
-    /* Mitte: Bild, 10 px Luft, Vorschaubilder; außen gleich breite Ränder; der KI-Hinweis nutzt die ganze Breite */
-    grid-template-columns: minmax(0, 1fr) min(calc(100% - var(--pdp-thumb) - 10px), var(--pdp-fit)) 10px var(--pdp-thumb) minmax(0, 1fr);
-    gap: 8px 0;
-  }
-  .af-pdp .af-pdp__gallery:not(:has(.af-pdp__thumbs)) { grid-template-columns: minmax(0, 1fr) min(100%, var(--pdp-fit)) minmax(0, 1fr); }
-  .af-pdp__gallery > .af-gal { grid-area: 1 / 2; border-radius: 20px; }
-  .af-pdp__gallery > .af-gal__caption { grid-column: 1 / -1; min-width: 0; margin: 0; letter-spacing: 0; }
-  .af-pdp__gallery > .af-pdp__thumbs { grid-area: 1 / 4; flex-direction: column; flex-wrap: nowrap; gap: 8px; contain: size; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; scroll-snap-type: y proximity; }
+@media (min-width: 901px) {
+  /* Desktop: Die Galerie passt ganz in den Bildschirm (Bild 4:5 und Vorschaubilder) und bleibt beim Lesen stehen;
+     die Kaufspalte daneben läuft normal. So entsteht unter dem Bild keine leere Fläche. */
+  .af-body .af-pdp { --img-w: clamp(320px, calc((100svh - var(--af-nav-h) - 150px) * 0.8), 640px); --gal-w: var(--img-w); grid-template-columns: minmax(0, var(--gal-w)) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 112px); }
+  .af-body .af-pdp:has(.af-pdp__thumbs) { --gal-w: calc(var(--img-w) + 84px); }
+  .af-pdp .af-pdp__gallery { position: sticky; top: calc(var(--af-nav-h) + 24px); }
+  /* Vorschaubilder als schmale Spalte links neben dem Bild: das ganze Stück steht im ersten Bildschirm */
+  .af-pdp .af-pdp__gallery:has(.af-pdp__thumbs) { grid-template-columns: 72px minmax(0, 1fr); grid-template-areas: "thumbs stage" ". caption"; column-gap: 12px; row-gap: 0; }
+  .af-pdp__gallery:has(.af-pdp__thumbs) > .af-gal { grid-area: stage; }
+  .af-pdp__gallery:has(.af-pdp__thumbs) > .af-gal__caption { grid-area: caption; }
+  .af-pdp__gallery > .af-pdp__thumbs { grid-area: thumbs; flex-direction: column; flex-wrap: nowrap; align-self: start; max-height: calc(var(--img-w) * 1.25); overflow-y: auto; scrollbar-width: none; }
   .af-pdp__gallery > .af-pdp__thumbs::-webkit-scrollbar { display: none; }
-  .af-pdp__thumbs .af-thumb { flex: none; width: var(--pdp-thumb); height: calc(var(--pdp-thumb) * 4 / 3); scroll-snap-align: start; }
+  .af-pdp__thumbs .af-thumb { flex: none; }
+  /* Mit Vorschaubildern ist der Zähler doppelt */
+  .af-pdp__gallery:has(.af-pdp__thumbs) .af-gal__count { display: none; }
+  .af-body .af-pdp__info { position: static; max-width: 34rem; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  /* Tablet: zwei Spalten, damit Name, Preis und Knopf neben dem Bild stehen (statt unter einer bildschirmhohen Galerie) */
+  .af-body .af-pdp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .pdp-title { font-size: 2rem; }
+}
 
-  /* Kaufbereich: Name, Preis und Knopf zuerst; Abstände knapper, Glas und Schrift wie bisher */
-  .af-wrap .af-pdp { gap: 8px; }
-  .af-body .af-pdp__info.af-zone-light { gap: 12px; padding-top: 12px; }
+@media (max-width: 760px) {
+  .af-page.af-page--pdp { padding-top: var(--af-nav-h); }
+  .pdp-top { display: flex; flex-direction: column; }
+  .pdp-top > .af-crumb--pdp { order: 1; margin: 24px 0 0; }
+  .pdp-top > .af-crumb--pdp :is(li, a) { min-height: var(--af-touch); }
+  .af-crumb--pdp li[aria-current] { display: none; }
+
+  /* Galerie randlos: volle Bildschirmbreite, 4:5; Vorschaubilder entfallen (Zähler und Wischen genügen) */
+  .af-pdp .af-pdp__gallery { gap: 0; margin-inline: calc((100% - 100vw) / 2); }
+  .af-pdp__gallery > .af-pdp__thumbs { display: none; }
+  .af-pdp__gallery > .af-gal__caption { margin: 6px 24px 0; }
+
+  /* Kaufbereich: Name, Preis und Knopf zuerst; Überzeile und Leitsatz danach */
+  .af-wrap .af-pdp { gap: 16px; }
+  .af-body .af-pdp__info.af-zone-light { gap: 14px; }
   .af-pdp__info > *, .pdp-head > * { order: 5; }
   .pdp-head { display: contents; }
   .pdp-head > .pdp-title, .pdp-head > .pdp-sub { order: 1; }
-  .af-pdp__info .pdp-title { margin-top: 0; font-size: clamp(1.6rem, 7.2vw, 1.9rem); line-height: 1.08; }
-  .af-pdp__info .pdp-sub { margin-top: -6px; line-height: 1.38; }
+  .af-pdp__info .pdp-title { margin-top: 0; font-size: 1.875rem; line-height: 1.06; }
+  .af-pdp__info .pdp-sub { margin-top: -10px; line-height: 1.4; }
   .af-pdp__info > :is(.af-pdp__price, .af-only, .af-msg) { order: 2; }
   .af-pdp__info > :is(.af-buyrow, .af-cta-band, .pdp-ask) { order: 3; }
-  .pdp-head > :first-child, .pdp-head > .af-headline, .af-pdp__info > .af-daily { order: 4; }
-  .pdp-head > :first-child { margin-top: 14px; }
+  .pdp-head > :first-child, .pdp-head > .af-headline { order: 4; }
+  .pdp-head > :first-child { margin-top: 12px; }
   .af-pdp__info .pdp-head > .af-headline { margin-top: -6px; }
-  .af-pdp__info .pdp-plate { gap: 9px; padding: 13px 16px 11px; }
-  .af-pdp__info .pdp-plate__price { font-size: 1.9rem; }
-  .af-pdp__info .pdp-plate small { padding-top: 9px; gap: 5px; }
-  .af-pdp__info .af-buyrow { gap: 12px; }
-  .af-pdp__info .af-cta-add { height: 56px; }
+  .af-pdp__info .pdp-plate { padding-top: 12px; gap: 4px 12px; }
+  .af-pdp__info .pdp-plate__price { font-size: 1.375rem; }
 
   /* Ruhiger Nebenweg unter dem Kaufknopf; die Beratungszeile weiter unten behält Merkliste und Teilen */
-  .pdp-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 14px; border-top: 1px solid rgba(140, 94, 6, 0.18); }
-  .pdp-ask > p { margin: 0; font-size: 0.95rem; font-weight: 550; }
+  .pdp-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 12px; border-top: 1px solid var(--pdp-rule); }
+  .pdp-ask > p { margin: 0; font-size: 0.9375rem; }
   .pdp-consult > p, .pdp-consult__actions > :first-child { display: none; }
-}
-/* Schmale Handys: Name, Untertitel und Steuerhinweis brechen öfter um (besonders auf Portugiesisch und Spanisch) */
-@media (max-width: 380px) { .af-pdp .af-pdp__gallery { --pdp-rest: 492px; } }
-/* Tablet (761–900 px): Die Kaufleiste steht hier von Anfang an unten. Der Galerieblock wird höchstens so breit,
- * dass Bild (3:4), Lupen und KI-Hinweis im ersten Bildschirm über der Leiste liegen; die Galerie selbst bleibt,
- * wie sie ist. --pdp-rest-t: Kopfzeile und Brotkrume (180), KI-Hinweis (48), Leiste mit Rand (87), Luft. */
-@media (min-width: 761px) and (max-width: 900px) {
-  .af-pdp .af-pdp__gallery {
-    --pdp-rest-t: 330px;
-    width: min(100%, max(300px, calc((100svh - var(--pdp-rest-t)) * 0.75)));
-    justify-self: center;
-  }
+  .pdp-consult__actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pdp-consult__actions > * { justify-content: center; }
 }
 
 /* ===== Illustrationen der Produktseite: Länge, Scheitel, Gewicht ===== */
@@ -301,10 +280,10 @@
 .af-weight__label { display: inline-flex; align-items: center; gap: 10px; color: var(--af-ink); }
 .af-weight__row[data-k="this"] .af-weight__label svg { color: var(--af-gold); }
 .af-weight__row[data-k="phone"] .af-weight__label svg { color: var(--af-muted); }
-.af-weight__track { position: relative; display: block; height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--af-line) 60%, transparent); overflow: hidden; }
-.af-weight__track i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #d6ad6d, var(--af-gold-fill)); }
-.af-weight__row[data-k="phone"] .af-weight__track i { background: linear-gradient(90deg, #cbbfb3, #a99b8d); }
-.af-weight__row b { justify-self: end; font-family: var(--af-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.af-weight__track { position: relative; display: block; height: 6px; border-radius: 0; background: var(--af-rule, var(--af-line)); overflow: hidden; }
+.af-weight__track i { position: absolute; inset: 0 auto 0 0; border-radius: 0; background: var(--af-ink); }
+.af-weight__row[data-k="phone"] .af-weight__track i { background: var(--af-muted); }
+.af-weight__row b { justify-self: end; font-family: var(--af-sans); font-weight: 500; font-variant-numeric: tabular-nums; }
 .af-weight__scale { display: grid; grid-template-columns: minmax(150px, auto) minmax(0, 1fr) 72px; gap: 14px; }
 .af-weight__ticks { display: flex; justify-content: space-between; border-top: 1px solid var(--af-line); padding-top: 6px; font-family: var(--af-mono); font-size: 0.7rem; color: var(--af-muted); }
 .af-weight__ticks em { font-style: normal; }
@@ -501,118 +480,41 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
 .af-body .af-imgnote { color: var(--af-muted); font-size: 0.8125rem !important; opacity: 1; }
 /* Startseite unter der Extensions-Schiene: KI-Hinweis und § 19/Versand (PriceNote als <small>, nicht weiter verkleinert) */
 .af-body .xc__fine p { color: var(--af-muted); font-size: 0.875rem !important; opacity: 1; }
-
-/* Produktseite Desktop: Kaufknopf direkt unter Preis und Grundpreis (im ersten Bildschirm, Baymard); Merkmale, Farbe und
- * Vorteile folgen. Name höchstens zwei Zeilen. Handy unverändert (dort trägt die feste Kaufleiste). */
-@media (min-width: 901px) {
-  .af-pdp__info > * { order: 2; }
-  .af-pdp__info > :first-child, .af-pdp__info > .af-pdp__price, .af-pdp__info > .af-daily, .af-pdp__info > .af-only, .af-pdp__info > .af-msg { order: 0; }
-  .af-pdp__info > .af-buyrow, .af-pdp__info > .af-cta-band { order: 1; }
-  .af-pdp__info .af-h2 { font-size: clamp(2rem, 2.9vw, 2.9rem); }
-}
 .af-headline { hyphens: manual; text-wrap: balance; }
-@media (min-width: 901px) { .pdp-word { white-space: nowrap; } }
 
-/* ======================================================================
- * Kaufbereich im Atelier-Glas (29.11.2026)
- * Idee: die Karteikarte des Ateliers unter Glas. Ein leiser Goldschimmer im Grund, darauf zwei Glasflächen:
- * die Preiskarte (Preis, Einzelstück-Siegel, Einheit links, Grundpreis rechts) und die Merkmal-Tafel
- * (gleich breite Felder mit Haarlinien statt loser Kästchen). Am Handy schwebt die Kaufleiste als Glaskapsel.
- * Lesbarkeit geht vor: Schrift liegt auf fast deckendem Glas; ohne Transparenz, bei „mehr Kontrast“ und
- * in erzwungenen Farben werden die Flächen deckend.
- * ====================================================================== */
-.af-body .af-pdp__info.af-zone-light {
-  background-image:
-    radial-gradient(62% 30% at 6% 0%, rgba(240, 196, 90, 0.2), transparent 72%),
-    radial-gradient(46% 26% at 100% 12%, rgba(214, 160, 130, 0.13), transparent 74%),
-    radial-gradient(70% 30% at 72% 52%, rgba(240, 196, 90, 0.09), transparent 72%);
-  background-repeat: no-repeat;
-}
-.af-pdp__info .pdp-eyebrow { display: flex; align-items: center; gap: 10px; }
-.af-pdp__info .pdp-eyebrow::before { content: ""; flex: none; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--af-gold)); }
-.af-pdp__info .af-headline { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: 1.36rem; line-height: 1.26; letter-spacing: 0; }
-
-/* Preiskarte */
-.af-pdp__info .pdp-plate {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  gap: 12px;
-  padding: 18px 20px 16px;
-  border-radius: 24px;
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.52) 62%, rgba(255, 252, 246, 0.62));
-  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(140, 94, 6, 0.16), 0 1px 1px rgba(28, 24, 21, 0.04), 0 22px 40px -30px rgba(74, 52, 28, 0.55);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
-}
-@supports (corner-shape: squircle) { .af-pdp__info .pdp-plate, .af-pdp__info .af-chips { border-radius: 30px; corner-shape: squircle; } }
-.af-pdp__info .pdp-plate::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; corner-shape: inherit; pointer-events: none; background: radial-gradient(120% 90% at 16% -24%, rgba(255, 255, 255, 0.95), transparent 56%), linear-gradient(90deg, transparent 12%, rgba(140, 94, 6, 0.3) 50%, transparent 88%) bottom / 100% 1px no-repeat; }
-.pdp-plate__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
-.pdp-plate__price { font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums lining-nums; }
-.pdp-seal { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 7px 12px 7px 10px; border-radius: 999px; font-family: var(--af-mono); font-size: 0.7rem; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--af-gold-light); background: rgba(255, 255, 255, 0.66); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(140, 94, 6, 0.3); }
-.pdp-seal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--af-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--af-gold) 24%, transparent); }
-.af-pdp__info .pdp-plate small { display: grid; gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid rgba(140, 94, 6, 0.18); font-size: 0.86rem; line-height: 1.45; color: var(--af-muted); }
-.af-unitrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
-.af-unitrow > span + span { font-weight: 550; }
-.af-vatnote { display: block; }
-
-/* Merkmal-Tafel: gleich breite Felder, Haarlinien in Gold, Zeichen je Merkmal */
-.af-pdp__info .af-chips { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border-radius: 24px; background: rgba(140, 94, 6, 0.2); box-shadow: 0 0 0 1px rgba(140, 94, 6, 0.16), 0 22px 40px -32px rgba(74, 52, 28, 0.5); }
-.af-pdp__info .af-chips::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 70% at 14% -30%, rgba(255, 255, 255, 0.7), transparent 55%); mix-blend-mode: soft-light; }
-.af-pdp__info .af-chips li { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 3px 10px; min-height: 0; padding: 13px 14px; border: 0; border-radius: 0; background: linear-gradient(180deg, #fffefb, #fcf8f2); }
-.af-pdp__info .af-chips li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.af-pdp__info .af-chips li::before { content: ""; grid-row: 1 / span 2; width: 18px; height: 18px; background: var(--af-gold-light); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.af-pdp__info .af-chips li > span { grid-column: 2; }
-.af-pdp__info .af-chips li > b { grid-column: 2; font-size: 0.95rem; line-height: 1.25; }
-.af-chips li { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 9-7 9-7-9z'/%3E%3C/svg%3E"); }
-.af-chips li[data-key="length"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17 17 4l3 3L7 20zM8.5 12.5 10 14M11 10l1.5 1.5M13.5 7.5 15 9'/%3E%3C/svg%3E"); }
-.af-chips li[data-key="weight"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.9 2.9 0 0 0 5 0zM19 7l-2.5 6a2.9 2.9 0 0 0 5 0z'/%3E%3C/svg%3E"); }
-.af-chips li[data-key="texture"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 7c3-3 6 3 9 0s6 3 9 0M3 12c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0'/%3E%3C/svg%3E"); }
-.af-chips li[data-key="base"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M5 5h14v14H5zM5 12h14M12 5v14'/%3E%3C/svg%3E"); }
-.af-chips li[data-key="who"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0'/%3E%3C/svg%3E"); }
-.af-chips li[data-key="wear"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'/%3E%3C/svg%3E"); }
-
-/* Kaufleiste am Handy: schwebende Glaskapsel mit Abstand zum Rand */
+/* ===== Kaufleiste bis 900 px (Atelier Royal): flache Ebene in Elfenbein mit Haarlinie, Name in der Display-Serife,
+ * Preis in Tinte, ein Primärknopf. Erscheint erst, wenn der Kaufknopf oben aus dem Bild ist, und geht vor der
+ * Fußzeile wieder (StickyBuyBar). Darunter bleibt Platz, damit sie nie Inhalt verdeckt. ===== */
 @media (max-width: 900px) {
-  .af-body .af-sticky.af-zone-light {
-    left: max(10px, env(safe-area-inset-left));
-    right: max(10px, env(safe-area-inset-right));
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    gap: 12px;
-    padding: 9px 9px 9px 18px;
-    border: 0;
-    border-radius: 30px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(253, 249, 243, 0.88));
-    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(140, 94, 6, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 0 1px rgba(140, 94, 6, 0.22), 0 2px 6px rgba(28, 24, 21, 0.08), 0 18px 40px -16px rgba(28, 24, 21, 0.5);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    backdrop-filter: blur(22px) saturate(180%);
-    transform: translateY(calc(100% + 44px));
-  }
-  .af-body .af-sticky.af-zone-light[data-visible="true"] { transform: none; }
-  .af-sticky__info .af-card__price { font-family: var(--af-sans); font-size: 1.12rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
-  .af-sticky .af-sticky__unit { margin: 0; font-size: 0.78rem; line-height: 1.3; color: #4e433a; }
+  .af-sticky__info { display: grid; gap: 2px; min-width: 0; }
+  .af-sticky__price { font-family: var(--af-sans); font-size: 1rem; font-weight: 500; line-height: 1.2; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .af-sticky .af-sticky__unit { margin: 0; font-size: 0.75rem; line-height: 1.3; color: var(--af-muted); }
   .af-sticky .af-ask-icon { margin-left: auto; }
-  .af-body .af-sticky .af-sticky__btn { --g-r: 999px; min-height: 50px; padding: 0 22px; border-radius: 999px; corner-shape: round; }
-  body:has(.af-sticky[data-visible="true"]) .af-foot { padding-bottom: 136px; }
+  .af-page--pdp { padding-bottom: 96px; }
+  /* Vorschau-Schild (nur Demo, unten links): Die Leiste lässt ihm links Platz, damit nichts übereinander liegt */
+  body:has(.af-demo) .af-sticky { padding-left: calc(min(360px, 100vw - 24px) + 28px); }
 }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .af-pdp__info .pdp-plate, .af-body .af-sticky.af-zone-light { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .af-body .af-pdp__info.af-zone-light { background-image: none; }
+@media (max-width: 760px) {
+  body:has(.af-demo) .af-sticky { padding-left: 84px; }
+  body:has(.af-sticky[data-visible="true"]) .af-demo { bottom: calc(20px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) {
+  /* Produktseite am Handy: Vorschau-Schild (nur Demo) oben auf dem Bild, scrollt mit; so liegt es nie auf Kaufknopf oder Leiste */
+  body:has(.af-page--pdp) .af-demo { position: absolute; top: calc(var(--af-nav-h) + 12px); bottom: auto; left: 12px; }
+}
+@media (max-width: 480px) {
+  /* Kaufleiste flach halten: auf schmalen Handys ohne Produktnamen; Preis und Grundpreis bleiben vollständig (PAngV) */
+  .af-sticky__name { display: none; }
 }
 @media (forced-colors: active) {
-  .af-pdp__info .pdp-plate, .af-pdp__info .af-chips, .af-body .af-sticky.af-zone-light, .pdp-seal { border: 1px solid CanvasText; box-shadow: none; }
-  .af-pdp__info .af-chips li::before { background: CanvasText; }
+  .af-sticky { border-top: 1px solid CanvasText; }
 }
-@media (max-width: 420px) { .af-pdp__info .pdp-eyebrow::before { display: none; } }
 
 /* „Wie die Spitzen fallen“: natürlich auslaufend neben Double Drawn, zwei Glaskarten mit Federzeichnung */
 .af-ends { display: grid; gap: 12px; margin-top: clamp(28px, 4vw, 48px); max-width: 720px; }
 .af-ends__grid { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.af-ends__grid li { position: relative; display: grid; align-content: start; gap: 8px; padding: 16px 16px 18px; border-radius: 24px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 253, 249, 0.6)); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(140, 94, 6, 0.14), 0 22px 40px -32px rgba(74, 52, 28, 0.5); }
-.af-ends__grid li[data-this] { box-shadow: inset 0 1px 0 #fff, 0 0 0 1.5px var(--af-gold), 0 26px 44px -30px rgba(200, 136, 10, 0.55); }
+.af-ends__grid li { position: relative; display: grid; align-content: start; gap: 8px; padding: 16px 0 18px; border-radius: 0; background: none; border-top: 1px solid var(--af-rule, var(--af-line)); }
+.af-ends__grid li[data-this] { border-top: 1px solid var(--af-ink); }
 .af-ends__art { width: 100%; height: auto; max-height: 250px; }
 .af-ends__hair { stroke: var(--af-ink); stroke-width: 1.5; stroke-linecap: round; opacity: 0.82; }
 .af-ends__band { fill: var(--af-ink); }
@@ -620,13 +522,96 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
 .af-ends__label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
 .af-ends__label b { font-weight: 600; }
 .af-ends__text { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--af-muted); }
-@media (max-width: 420px) { .af-ends__grid { gap: 10px; } .af-ends__grid li { padding: 12px 12px 14px; border-radius: 20px; } .af-ends__text { font-size: 0.86rem; } }
+@media (max-width: 420px) { .af-ends__grid { gap: 12px; } .af-ends__text { font-size: 0.875rem; } }
 @media (forced-colors: active) { .af-ends__grid li { border: 1px solid CanvasText; } .af-ends__grid li[data-this] { border-width: 3px; } }
 
 /* Ruhiger Nebenweg „Per WhatsApp fragen“ als Symbol neben dem Kaufknopf und in der Kaufleiste (besucher.md, Regel 1 und 2) */
-.af-ask-icon { flex: none; display: inline-grid; place-items: center; width: 50px; min-height: 50px; border-radius: 999px; border: 1px solid var(--af-line); background: #fff; color: var(--af-ink); transition: border-color 0.3s, color 0.3s; }
-.af-ask-icon:hover { border-color: var(--af-gold); }
-.af-ask-icon:focus-visible { outline: 2px solid var(--af-gold); outline-offset: 2px; }
-.af-buyrow__main { display: flex; align-items: stretch; gap: 10px; }
-.af-buyrow__main > :first-child { flex: 1 1 auto; min-width: 0; }
+.af-ask-icon { flex: none; display: inline-grid; place-items: center; width: 52px; min-height: 52px; border-radius: 50%; border: 1px solid var(--af-rule, color-mix(in srgb, var(--af-ink) 14%, transparent)); background: transparent; color: var(--af-ink); transition: border-color 0.3s var(--af-ease); }
+.af-ask-icon:hover { border-color: var(--af-ink); }
+.af-ask-icon:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 2px; }
 @media (forced-colors: active) { .af-ask-icon { border: 1px solid CanvasText; } }
+
+/* ======================================================================
+ * Atelier Royal – Warenkorb, Schublade, Kasse, Bestellung, Merkliste, Kollektion (14.12.2026, docs/DESIGN-ROYAL.md)
+ * Flach auf Elfenbein, Gliederung über Haarlinien, Titel in der Display-Serife, Preise in Tinte (Geist 500,
+ * Tabellenziffern), Bilder mit Ecke 0. Kosten und Vertrauen stehen direkt am Kaufknopf. Knöpfe und Felder kommen aus
+ * den gemeinsamen Klassen (.af-cta-band, .af-cta-gold, .af-ui-field); hier nur Anordnung und Flächen.
+ * ====================================================================== */
+.af-body { --af-shop-rule: var(--af-rule, color-mix(in srgb, var(--af-ink) 14%, transparent)); }
+.af-body .af-shop-title { font-family: var(--af-display); font-weight: 500; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; hyphens: manual; }
+.af-body :is(.af-cart, .af-checkout, .af-drawer, .af-review, .af-pay, .af-empty, .af-recent, .af-modal) .af-h3 { font-family: var(--af-display); font-weight: 500; font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; }
+
+/* Positionen (Warenkorb, Merkliste): Bild 4:5 mit Ecke 0, Name in der Serife, Preis rechts in Tinte */
+.af-body .af-lines:not(.af-wishlist) { border-top: 1px solid var(--af-shop-rule); }
+.af-body .af-line { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--af-shop-rule); }
+.af-body .af-line img { width: 96px; height: 120px; border-radius: 0; }
+.af-body .af-line > div > a b, .af-body .af-drawer__line b { font-family: var(--af-display); font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+.af-body .af-line .af-note, .af-body .af-drawer__line .af-note { margin: 4px 0 0; font-size: 0.875rem; color: var(--af-muted); }
+.af-body :is(.af-line, .af-drawer__line, .af-sum, .af-sticky) .af-card__price { font-size: 1rem; }
+.af-line__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 12px; }
+.af-body .af-line button.af-line__remove { min-height: 44px; font-size: 0.875rem; color: var(--af-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.af-body .af-line button.af-line__remove:hover { color: var(--af-ink); text-decoration-color: var(--af-gold); }
+.af-body .af-unique { gap: 0; margin: 8px 0 0; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
+.af-body .af-unique::before { display: none; }
+
+/* Zusammenfassung: keine Karte, eine Spalte mit Haarlinien; Summe in Tinte, Knopf direkt darunter */
+.af-body .af-sum, .af-body .af-zone-light .af-sum { gap: 16px; padding: 24px 0 0; border: 0; border-top: 1px solid var(--af-ink); border-radius: 0; background: none; box-shadow: none; top: calc(var(--af-nav-h) + 32px); }
+.af-body .af-sum > .af-h3 { margin: 0; }
+.af-body .af-sum__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 0.9375rem; font-variant-numeric: tabular-nums lining-nums; }
+.af-body .af-sum__row > span:last-child { white-space: nowrap; }
+.af-body .af-sum .af-lines .af-sum__row { padding: 12px 0; border-bottom: 1px solid var(--af-shop-rule); }
+.af-body .af-sum .af-lines .af-sum__row:first-child { border-top: 1px solid var(--af-shop-rule); }
+.af-body .af-sum__total { padding-top: 14px; border-top: 1px solid var(--af-shop-rule); font-size: 1.125rem; font-weight: 500; }
+.af-body .af-sum__vat { font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
+.af-body .af-sum .af-note { font-size: 0.875rem; line-height: 1.55; }
+.af-body .af-checkout__summary .af-review__dl { padding-top: 4px; }
+.af-body .af-review__dl dt { margin-top: 12px; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
+.af-body .af-review__dl dd { margin-top: 4px; font-size: 0.9375rem; line-height: 1.5; }
+.af-body .af-sum h3.af-mono { margin: 8px 0 4px; font-size: 0.6875rem; letter-spacing: 0.2em; }
+.af-body .af-zone-light .af-review { background: none; border: 0; border-block: 1px solid var(--af-shop-rule); }
+
+/* Versand-Fortschritt: Haarlinie, gefüllt in Tinte (kein Goldband) */
+.af-body .af-ship__bar { height: 2px; border-radius: 0; background: var(--af-shop-rule); }
+.af-body .af-ship__bar i { border-radius: 0; background: var(--af-ink); }
+.af-body .af-ship__box { font-size: 0.8125rem; }
+.af-body .af-ship__box svg { color: var(--af-ink); }
+
+/* Kasse: Schritte als ruhige Zeile, aktiver Schritt in Tinte mit Unterstrich; Abschnitte mit Haarlinie */
+.af-body .af-steps-nav { gap: 8px 28px; margin-top: 28px; font-size: 0.6875rem; letter-spacing: 0.2em; }
+.af-body .af-steps-nav > li { display: inline-flex; align-items: center; min-height: 32px; }
+.af-body .af-steps-nav [aria-current="step"] { color: var(--af-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* Haarlinie unter dem vorigen Abschnitt (eine Linie über der Legende würde die Legende durchschneiden) */
+.af-body .af-checkout .af-fieldset:has(+ .af-fieldset) { padding-bottom: 36px; border-bottom: 1px solid var(--af-shop-rule); }
+.af-body .af-checkout .af-fieldset + .af-fieldset { margin-top: 36px; }
+.af-body .af-checkout .af-fieldset legend.af-h3 { margin-bottom: 20px; }
+.af-body .af-checkout__grid { gap: clamp(32px, 6vw, 112px); margin-top: 40px; }
+.af-body .af-warranty { border-radius: 0; }
+
+/* Schublade: Elfenbein, eine Haarlinie, Titel in der Serife */
+.af-body .af-drawer__head { padding-bottom: 12px; border-bottom: 1px solid var(--af-shop-rule); }
+.af-body .af-drawer .af-sum__row.af-sum__total { padding-top: 16px; border-top: 0; }
+.af-body .af-drawer__links { gap: 8px 24px; }
+.af-body .af-drawer__suggest .af-mono { margin: 0 0 4px; font-size: 0.6875rem; letter-spacing: 0.2em; }
+
+/* Merkliste */
+.af-body .af-wishlist { border-top: 1px solid var(--af-shop-rule); }
+.af-body .af-wishlist__sold { color: var(--af-muted); font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+/* Zuletzt angesehen, Vergleich: Bilder ohne Rundung */
+.af-body .af-recent img, .af-body .af-compare2__col img { border-radius: 0; }
+.af-body .af-recent img { width: 120px; height: 150px; }
+.af-body .af-recent .af-card__name { margin-top: 8px; font-size: 1rem; }
+.af-body .af-compare2__col dl div { border-top-color: var(--af-shop-rule); }
+
+/* Leerer Warenkorb, Bestellung nicht gefunden */
+.af-body .af-empty { gap: 24px; padding: 48px 0; }
+
+@media (max-width: 760px) {
+  .af-body .af-line { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+  .af-body .af-line img { width: 80px; height: 100px; }
+  .af-body .af-line .af-card__price { grid-column: 2; }
+}
+@media (forced-colors: active) {
+  .af-body .af-ship__bar i { background: CanvasText; }
+  .af-body .af-sum { border-top-color: CanvasText; }
+}

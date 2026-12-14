@@ -13,7 +13,8 @@ export async function ProductCard({ product, locale, sold, priority }: { product
   const text = productText(product, locale);
   const isSold = product.sold || Boolean(sold);
   const unit = unitInfo(product);
-  const flag = isSold ? t("flagSold") : product.madeToOrder ? t("flagCustom") : isUnique(product) ? t("flagUnique") : null;
+  // „Verkauft“ ist das einzige Overlay auf dem Bild; Einzelstück und Maßanfertigung stehen als ruhige Textzeile beim Preis
+  const tag = isSold ? null : product.madeToOrder ? t("flagCustom") : isUnique(product) ? t("flagUnique") : null;
   return (
     <Link className="af-card af-rise" data-sold={isSold} href={`/produkt/${product.slug}`}>
       <CardMedia
@@ -23,16 +24,13 @@ export async function ProductCard({ product, locale, sold, priority }: { product
         slug={product.slug}
         src={product.image}
       >
-        {flag ? (
-          <span className="af-card__flag af-glass af-glass--badge" data-sold={isSold}>
-            {flag}
+        {isSold ? (
+          <span className="af-card__flag" data-sold="true">
+            {t("flagSold")}
           </span>
         ) : null}
       </CardMedia>
-      <div className="af-card__row">
-        <span className="af-card__name">{text.name.replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")}</span>
-        <span className="af-card__price">{formatPrice(product.priceCents, locale)}</span>
-      </div>
+      <span className="af-card__name">{text.name.replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")}</span>
       <p className="af-card__sub">{text.subtitle}</p>
       {unit ? (
         <p className="af-card__sub">
@@ -47,6 +45,10 @@ export async function ProductCard({ product, locale, sold, priority }: { product
           ) : null}
         </p>
       ) : null}
+      <p className="af-card__row">
+        <span className="af-card__price">{formatPrice(product.priceCents, locale)}</span>
+        {tag ? <span className="af-card__tag">{tag}</span> : null}
+      </p>
     </Link>
   );
 }

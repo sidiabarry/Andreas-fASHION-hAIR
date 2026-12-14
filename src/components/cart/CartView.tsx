@@ -36,9 +36,25 @@ export function CartView({
     const anchor = ctaRef.current;
     if (!hasItems || !anchor || !("IntersectionObserver" in window)) return;
     // Oben verdeckt die Kopfzeile (72 px), unten zählt ein nur angeschnittener Knopf nicht als sichtbar
-    const observer = new IntersectionObserver(([entry]) => setBarVisible(!entry.isIntersecting), { rootMargin: "-72px 0px -56px 0px", threshold: 0 });
+    // Nie über der Fußzeile: sobald sie kommt, tritt die Leiste zurück
+    let ctaSeen = true;
+    let footSeen = false;
+    const update = () => setBarVisible(!ctaSeen && !footSeen);
+    const observer = new IntersectionObserver(([entry]) => {
+      ctaSeen = entry.isIntersecting;
+      update();
+    }, { rootMargin: "-72px 0px -56px 0px", threshold: 0 });
     observer.observe(anchor);
-    return () => observer.disconnect();
+    const foot = document.querySelector(".af-foot");
+    const footWatch = new IntersectionObserver(([entry]) => {
+      footSeen = entry.isIntersecting;
+      update();
+    }, { threshold: 0 });
+    if (foot) footWatch.observe(foot);
+    return () => {
+      observer.disconnect();
+      footWatch.disconnect();
+    };
   }, [hasItems]);
 
   if (!cart.ready) {
@@ -163,9 +179,9 @@ export function CartView({
       <div aria-hidden={!barVisible} aria-label={t("cart.subtotal")} className="af-sticky af-zone-light af-cartbar" data-visible={barVisible} inert={!barVisible} role="region">
         <div className="af-sticky__info">
           <span className="af-cartbar__label">{t("cart.subtotal")}</span>
-          <span className="af-card__price">{formatPrice(cart.subtotalCents, locale)}</span>
+          <span className="af-sticky__price">{formatPrice(cart.subtotalCents, locale)}</span>
         </div>
-        <Link className="af-sticky__btn af-glass af-glass--gold af-glass--lens af-glass--caps" href={checkoutOpen ? "/kasse" : { pathname: "/anfrage", query: { thema: "bestellung" } }}>
+        <Link className="af-sticky__btn af-glass af-glass--gold" href={checkoutOpen ? "/kasse" : { pathname: "/anfrage", query: { thema: "bestellung" } }}>
           {checkoutOpen ? t("cart.toCheckout") : t("cart.inquiryCta")}
         </Link>
       </div>

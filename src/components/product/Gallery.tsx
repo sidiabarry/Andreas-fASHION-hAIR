@@ -152,7 +152,7 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
                   }}
                 />
               ) : (
-                <Image alt={shot.alt} fetchPriority={i === 0 ? "high" : undefined} height={1600} priority={i === 0} sizes="(max-width: 760px) calc(100vw - 120px), (max-width: 900px) calc(100vw - 48px), 640px" src={shot.src} width={1200} />
+                <Image alt={shot.alt} fetchPriority={i === 0 ? "high" : undefined} height={1600} priority={i === 0} sizes="(max-width: 760px) 100vw, (max-width: 900px) 50vw, 720px" src={shot.src} width={1200} />
               )}
               {i === index && lens && !shot.video ? (
                 <span aria-hidden="true" className="af-loupe" style={{ left: lens.x - 80, top: lens.y - 80 }}>
@@ -261,7 +261,7 @@ export function Gallery({ shots, labels }: { shots: GalleryShot[]; labels: Label
         <div className="af-pdp__thumbs" ref={thumbs}>
           {shots.map((shot, i) => (
             <button aria-label={shot.label} aria-pressed={i === index} className="af-thumb" data-video={shot.video ? "" : undefined} key={shot.src} onClick={() => go(i)} type="button">
-              <Image alt="" height={108} sizes="84px" src={shot.video ? shot.video.poster : shot.src} width={84} />
+              <Image alt="" height={90} sizes="72px" src={shot.video ? shot.video.poster : shot.src} width={72} />
               {shot.video ? (
                 <span aria-hidden="true" className="af-thumb__film">
                   <svg height="10" viewBox="0 0 24 24" width="10">
