@@ -1,11 +1,13 @@
 /*
  * Titelseite (HeroCover) – Bereich home-design.
- * Modemagazin: randloses Studiobild vor heller Leinenwand, links auf der freien Wand der Schriftzug (H1) in Tinte mit
- * Titelzeile, Versprechen und Hauptknopf; im Querformat ohne Leiste darunter (die Titelseite steht allein).
+ * Modemagazin: randloses Studiobild vor heller Leinenwand. Links auf der freien Wand der Schriftzug (H1) als ruhige
+ * Signatur, darunter groß die Titelzeile, das Versprechen und der Hauptknopf. Im Querformat steht unter dem Bild noch im
+ * ersten Bildschirm die Leiste „Wonach suchen Sie?“ mit allen Bereichen (Bildchen, Bereich, Bedarf).
  * Weil die Wand hell ist, steht alles in Tinte ohne Abdunkeln; Gold nur als tiefes Altgold (4,9 : 1 auf der Wand).
  * Der Hauptknopf ist die Tinten-Pille mit Medaille wie überall auf der Seite.
- * Hochformat (Handy, Tablet hochkant): Schriftzug über dem Kopf auf der verlängerten Wand, das Bild läuft unten in das
- * Papier aus, darauf Titelzeile und Hauptknopf im ersten Bildschirm. Kein JavaScript; das Bild kommt einmal ruhig an.
+ * Handy: das ganze Bild ohne Auslauf, der Schriftzug steht oben auf der verlängerten Wand; Titelzeile, Knopf und
+ * Versprechen folgen darunter auf dem Papier. Tablet hochkant: das Bild läuft unten in das Papier aus.
+ * Kein JavaScript; das Bild kommt einmal ruhig an.
  */
 .af-cover {
   --cv-ivory: #f7f0e5;
@@ -18,23 +20,23 @@
   --cv-gold: #6e4a05;
   --cv-paper: #fbf7f1;
   --cv-pad: max(20px, 5.75vw);
-  /* Querformat: füllt den ersten Bildschirm bis zur Unterkante (keine Leiste, kein leerer Streifen darunter);
+  /* Querformat: Bild und Leiste füllen zusammen den ersten Bildschirm bis zur Unterkante;
      höchstens 3:2, damit der Ausschnitt das Gesicht nicht anschneidet */
   --cv-h: max(620px, min(calc(100svh - var(--af-nav-h)), 66.7vw));
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-top: var(--af-nav-h);
-  height: var(--cv-h);
+  min-height: var(--cv-h);
   display: grid;
   grid-template-columns: var(--cv-pad) minmax(0, 1fr) var(--cv-pad);
-  grid-template-rows: minmax(0, 1fr);
-  background: var(--cv-wall);
+  grid-template-rows: minmax(480px, 1fr) auto;
+  background: var(--af-bg);
   color: var(--cv-ink);
 }
 
 /* ---------- Bild ---------- */
-.af-cover__stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.af-cover__stage { position: relative; grid-column: 1 / -1; grid-row: 1; z-index: -1; overflow: hidden; background: var(--cv-wall); }
 .af-cover__stage picture { display: contents; }
 .af-cover__img {
   position: absolute;
@@ -83,7 +85,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(12px, 2.1svh, 22px);
-  width: min(100%, clamp(330px, 40vw, 660px));
+  width: min(100%, clamp(340px, 42vw, 680px));
   padding-block: clamp(18px, 3svh, 36px);
 }
 .af-cover__top,
@@ -106,15 +108,16 @@
   hyphens: none;
 }
 .af-cover__kicker::before { content: ""; width: 34px; height: 1px; background: var(--cv-gold); flex: none; }
-.af-cover__mast { margin: 0 0 clamp(2px, 0.9svh, 12px); width: min(100%, 38vw, 98svh, 640px); line-height: 0; }
+/* Der Schriftzug ist die Signatur der Titelseite, nicht ihr größtes Element: Titelzeile und Versprechen führen */
+.af-cover__mast { margin: 0 0 clamp(0px, 0.6svh, 8px); width: min(100%, 26vw, 60svh, 430px); line-height: 0; }
 .af-cover__mast svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--cv-ink); }
 .af-cover__title {
   margin: 0;
   font-family: var(--af-display);
   font-weight: 500;
-  font-size: clamp(1.9rem, min(3vw, 5.4svh), 3.3rem);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.5rem, min(4.5vw, 8.2svh), 4.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   color: var(--cv-ink);
   text-wrap: balance;
   hyphens: none;
@@ -122,11 +125,12 @@
 .af-cover__title em { font-style: italic; color: var(--cv-gold); }
 .af-cover__lead {
   margin: 0;
-  max-width: 40ch;
-  font-size: clamp(1rem, 1.08vw, 1.12rem);
+  max-width: 46ch;
+  font-size: clamp(1.03rem, 1.18vw, 1.22rem);
   line-height: 1.55;
   color: var(--cv-soft);
   text-wrap: pretty;
+  hyphens: manual;
 }
 .af-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 2px; }
 .af-cover .af-cover__primary {
@@ -146,20 +150,176 @@
 .af-cover .af-cover__copy .h-link:hover { text-decoration-color: var(--cv-gold); }
 .af-cover .af-cover__ask { display: none; }
 
-/* Bedarfe: nur am Handy und Tablet hochkant als Bildkarten (siehe unten); im Querformat steht die Titelseite allein */
-.af-cover__lines { display: none; }
+/* ---------- Querformat: Leiste „Wonach suchen Sie?“ unter dem Bild ----------
+ * Ein ruhiges Inhaltsverzeichnis auf dem Papier, noch im ersten Bildschirm: oben links die Frage, rechts der Bestand,
+ * darunter alle Bereiche nebeneinander (so viele Spalten wie Bereiche), je Bereich ein Bildchen, Nummer, Bereich und
+ * Bedarf. Feine Linien trennen die Bereiche. Unter 1100 px stehen die Bereiche in Reihen zu drei.
+ */
+@media (min-width: 760px) and (min-aspect-ratio: 901/1000) {
+  .af-cover {
+    --cv-thumb: clamp(48px, 4.2vw, 64px);
+  }
+  .af-cover__lines {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 24px;
+    row-gap: clamp(8px, 1.4svh, 14px);
+    padding: clamp(14px, 2.2svh, 22px) var(--cv-pad) clamp(16px, 2.4svh, 24px);
+    color: var(--af-ink);
+    background: var(--af-bg);
+  }
+  .af-cover__lineslabel {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-family: var(--af-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.5vw, 1.55rem);
+    line-height: 1.1;
+    hyphens: none;
+  }
+  .af-cover__live {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-family: var(--af-mono);
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--af-muted);
+    hyphens: none;
+  }
+  .af-cover__lines ul {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .af-cover__lines li { min-width: 0; border-left: 1px solid var(--af-rule); }
+  .af-cover__lines li:first-child { border-left: 0; }
+  .af-cover__lines a {
+    display: grid;
+    grid-template-columns: var(--cv-thumb) auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 5px;
+    height: 100%;
+    min-height: 56px;
+    padding: 6px clamp(12px, 1.3vw, 20px);
+    color: var(--af-ink);
+    text-decoration: none;
+    transition: background-color 0.4s var(--af-ease);
+  }
+  .af-cover__lines li:first-child a { padding-left: 0; }
+  .af-cover__lines a:hover { background: color-mix(in srgb, var(--af-ink) 3.5%, transparent); }
+  .af-cover__lines a:focus-visible { outline: 2px solid var(--af-gold); outline-offset: 2px; }
+  .af-cover__thumb {
+    position: relative;
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: var(--cv-thumb);
+    aspect-ratio: 4 / 5;
+    margin-right: 6px;
+    overflow: hidden;
+    background: #191512;
+  }
+  .af-cover__thumb img { object-fit: cover; transition: transform 0.9s var(--af-ease); }
+  .af-cover__lines a:is(:hover, :focus-visible) .af-cover__thumb img { transform: scale(1.07); }
+  /* KI-Hinweis im Bildchen: zu klein für den ganzen Satz, daher das Kürzel (der ganze Satz steht am Handy) */
+  .af-cover__thumbnote {
+    position: absolute;
+    left: 4px;
+    bottom: 3px;
+    z-index: 1;
+    font-family: var(--af-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--cv-ivory);
+    text-shadow: 0 1px 4px rgba(14, 10, 8, 0.85);
+  }
+  .af-cover__thumbnote-long { display: none; }
+  .af-cover__no {
+    grid-column: 2;
+    grid-row: 1;
+    font-family: var(--af-display);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: var(--af-muted);
+  }
+  .af-cover__cat {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 0;
+    font-family: var(--af-mono);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--af-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    hyphens: none;
+  }
+  .af-cover__need {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--af-display);
+    font-weight: 500;
+    font-size: clamp(1.02rem, 1.14vw, 1.18rem);
+    line-height: 1.14;
+    text-wrap: balance;
+    hyphens: manual;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.4s var(--af-ease);
+  }
+  .af-cover__lines a:is(:hover, :focus-visible) .af-cover__need { text-decoration-color: color-mix(in srgb, var(--af-gold) 70%, transparent); }
+  .af-cover__need svg { flex: none; width: 15px; height: auto; color: var(--af-gold); transition: transform 0.4s var(--af-ease); }
+  .af-cover__lines a:is(:hover, :focus-visible) .af-cover__need svg { transform: translateX(3px); }
+}
+/* Schmale Querformate (Tablet quer, kleine Laptops): das Bild behält den ganzen ersten Bildschirm, die Leiste folgt
+   direkt darunter mit Reihen zu drei Bereichen */
+@media (min-width: 760px) and (max-width: 1099px) and (min-aspect-ratio: 901/1000) {
+  .af-cover { min-height: 0; grid-template-rows: minmax(var(--cv-h), auto) auto; }
+  .af-cover__lines ul { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+  .af-cover__lines li:nth-child(3n + 1) { border-left: 0; }
+  .af-cover__lines li:nth-child(3n + 1) a { padding-left: 0; }
+}
 
 /* Niedrige Querformate: ruhiger stapeln */
 @media (max-height: 760px) and (min-aspect-ratio: 9/10) and (min-width: 760px) {
   .af-cover__copy { gap: 10px; }
   .af-cover__lead { font-size: 0.98rem; line-height: 1.5; }
-  .af-cover__primary { min-height: 50px; }
+  .af-cover .af-cover__primary { min-height: 50px; }
 }
 
 /* ---------- Hochformat (Handy, Tablet hochkant): Titelblatt ----------
  * Das Hochformat ist oben um freie Wand verlängert: dort steht der Schriftzug in Tinte über dem Kopf, darunter die
- * Ortszeile. Unten läuft das Bild weich in das Papier aus; auf dem Papier stehen Titelzeile, Tinten-Pille und Frageweg,
- * so liegt keine Schrift auf Haar oder Kleid. Der KI-Hinweis steht klein unter dem Frageweg.
+ * Ortszeile. Tablet hochkant: unten läuft das Bild weich in das Papier aus; auf dem Papier stehen Titelzeile,
+ * Tinten-Pille und Frageweg, so liegt keine Schrift auf Haar oder Kleid. Handy: das ganze Bild (siehe unten).
  */
 @media (max-width: 759px), (max-aspect-ratio: 9/10) {
   .af-cover {
@@ -170,6 +330,7 @@
     --cv-fade: clamp(84px, 13svh, 140px);
     display: block;
     height: auto;
+    min-height: 0;
     padding-bottom: 8px;
     color: var(--af-ink);
     background: var(--af-bg);
@@ -290,6 +451,7 @@
   .af-cover__lines a:hover .af-cover__thumb img { transform: scale(1.03); }
   /* KI-Hinweis im Kartenbild: wie im Titelbild nur kleiner Text unten links, ohne eigenen Hintergrund */
   .af-cover__thumbnote { position: absolute; left: 12px; bottom: 10px; z-index: 1; font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.02em; color: var(--cv-ivory); text-shadow: 0 1px 6px rgba(14, 10, 8, 0.7); }
+  .af-cover__thumbnote-short { display: none; }
   .af-cover__no { position: relative; z-index: 1; grid-column: 1; grid-row: 1; padding: 12px 14px; font-family: var(--af-display); font-style: italic; font-size: 1.15rem; line-height: 1; color: var(--cv-ivory); }
   .af-cover__cat {
     grid-column: 1 / -1;
@@ -320,17 +482,32 @@
   }
   .af-cover__need svg { flex: none; opacity: 0.85; color: var(--af-gold); }
 }
-/* Sehr kleine Handys (SE): Cover passt in den Bildschirm, Knopf bleibt einzeilig */
+/* ---------- Handy hochkant: das ganze Bild ----------
+ * Das Bild steht in voller Höhe und Breite, ohne Auslauf und ohne Schrift auf Haar oder Kleid: oben auf der freien
+ * Wand der Schriftzug, unter dem Bild klein der KI-Hinweis als Bildzeile, danach auf dem Papier Titelzeile, Knopf,
+ * Frageweg und Versprechen. Das Bild ist etwas höher als der Bildschirm; die Titelzeile beginnt an der Unterkante.
+ */
+@media (max-width: 599px) and (max-aspect-ratio: 9/10) {
+  .af-cover { --cv-mast: min(64vw, 380px); padding-bottom: 8px; }
+  .af-cover__stage { height: auto; aspect-ratio: 2244 / 3644; }
+  .af-cover__img { object-position: 50% 0%; transform-origin: 34% 34%; }
+  .af-cover__top { top: clamp(16px, 5.6vw, 30px); gap: 10px; }
+  .af-cover__head { position: static; gap: 16px; padding: 30px var(--cv-pad) 0; background: none; }
+  .af-cover__head::before { content: none; }
+  .af-cover__note { position: static; margin: 8px var(--cv-pad) 0; }
+  .af-cover__lead { padding-top: 36px; }
+}
+/* Sehr kleine Handys (SE): Knopf bleibt einzeilig */
 @media (max-width: 359px) {
-  .af-cover { --cv-pad: 18px; --cv-stage: clamp(470px, calc(100svh - var(--af-nav-h)), 190vw); --cv-fade: 60px; }
+  .af-cover { --cv-pad: 18px; }
   .af-cover__kicker { letter-spacing: 0.16em; }
   .af-cover__title { font-size: 1.95rem; }
-  .af-cover__head { gap: 12px; padding-bottom: 40px; }
+  .af-cover__head { gap: 12px; }
   .af-cover .af-cover__primary { padding: 0 20px; letter-spacing: 0.1em; }
 }
 /* Tablet hochkant: großzügigere Ränder, Bedarfe in zwei Spalten */
 @media (min-width: 600px) and (max-aspect-ratio: 9/10) {
-  .af-cover { --cv-pad: 6vw; --cv-mast: min(66vw, 540px); --cv-fade: clamp(140px, 16svh, 200px); }
+  .af-cover { --cv-pad: 6vw; --cv-mast: min(54vw, 440px); --cv-fade: clamp(140px, 16svh, 200px); }
   /* Breiter als das Bild: oben etwas Wand abgeben, damit Kopf und Schultern über dem Auslauf bleiben */
   .af-cover__img { object-position: 16% 22%; }
   .af-cover__title { font-size: clamp(3rem, 7vw, 4rem); }
@@ -341,8 +518,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .af-cover__img { animation: none; }
-  .af-cover .af-cover__primary svg { transition: none; }
-  .af-cover__lines a:hover .af-cover__thumb img { transform: none; }
+  .af-cover .af-cover__primary svg,
+  .af-cover__thumb img,
+  .af-cover__need svg { transition: none; }
+  .af-cover__lines a:is(:hover, :focus-visible) :is(.af-cover__thumb img, .af-cover__need svg) { transform: none; }
 }
 html[data-motion="paused"] .af-cover__img { animation: none; }
 @media (forced-colors: active) {

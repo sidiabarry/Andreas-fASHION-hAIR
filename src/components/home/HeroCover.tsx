@@ -21,18 +21,19 @@ export type CoverTexts = {
   /** Bildkarten nur am Handy/Tablet hochkant; image ist dekorativ, der Linktext trägt die Bedeutung */
   needs: { id: CategoryId; image?: string | null; label: string; need: string; staged?: boolean }[];
   aiNote: string;
-  /** Kleiner Hinweis im Kartenbild, wenn das Bild inszeniert ist */
+  /** Kleiner Hinweis im Kartenbild, wenn das Bild inszeniert ist; thumbNoteShort ist das Kürzel für die kleinen Bildchen der Leiste am Desktop */
   thumbNote: string;
+  thumbNoteShort: string;
   /** Ruhiger Frageweg am Handy statt „Maßanfertigung anfragen“ (eine Hauptaktion, ein Nebenweg) */
   ask?: { href: string; label: string; note: string } | null;
 };
 
 /**
  * Titelseite im Stil eines Modemagazins: randloses Studiobild vor heller Leinenwand, links der Schriftzug „ANDRÉIA’S / FASHION HAIR“
- * (H1, als Pfad gesetzt), darunter die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf. Im Querformat steht
- * die Titelseite allein (keine Leiste darunter). Am Handy steht der Schriftzug über dem Kopf, das Bild läuft unten ins Papier
- * aus, Text und Knopf stehen darauf,
- * danach die Bedarfe als Bildkarten „Wonach suchen Sie?“ (im Querformat per CSS ausgeblendet, Bilder dort nicht geladen).
+ * (H1, als Pfad gesetzt) als ruhige Signatur, darunter groß die Titelzeile „Wie neu geboren.“, Versprechen und Hauptknopf.
+ * Danach „Wonach suchen Sie?“ mit allen Bereichen: im Querformat als Leiste unter dem Bild noch im ersten Bildschirm,
+ * am Handy und Tablet hochkant als Bildkarten zum Wischen. Am Handy steht das ganze Bild, der Schriftzug oben auf der
+ * freien Wand, Titelzeile und Knopf darunter auf dem Papier; am Tablet hochkant läuft das Bild unten ins Papier aus.
  * Kein Film, kein Client-JavaScript: das Bild ist sofort fertig (LCP), die Bewegung ist ein einmaliges ruhiges Ankommen.
  */
 export function HeroCover({ t }: { t: CoverTexts }) {
@@ -55,7 +56,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
       <p className="af-cover__note">{t.aiNote}</p>
 
       <div className="af-cover__copy">
-        {/* Am Handy: Kopf oben auf der Wand, Titelzeile und Knopf auf dem Papier am Bildende, Versprechen darunter.
+        {/* Am Handy: Kopf oben auf der Wand, Titelzeile und Knopf auf dem Papier unter dem Bild, Versprechen darunter.
             Am Desktop sind beide Gruppen display: contents und alles steht in einer Spalte (Reihenfolge per order). */}
         <div className="af-cover__top">
           <p className="af-cover__kicker">{t.kicker}</p>
@@ -95,8 +96,13 @@ export function HeroCover({ t }: { t: CoverTexts }) {
               <Link href={need.id === "extensions" ? "/extensions" : { pathname: "/kollektion", query: { kategorie: need.id } }}>
                 {need.image ? (
                   <span aria-hidden="true" className="af-cover__thumb">
-                    <Image alt="" fill loading="lazy" quality={70} sizes="(max-width: 759px) 64vw, (max-aspect-ratio: 9/10) 34vw, 1px" src={need.image} />
-                    {need.staged ? <span className="af-cover__thumbnote">{t.thumbNote}</span> : null}
+                    <Image alt="" fill loading="lazy" quality={70} sizes="(max-width: 759px) 64vw, (max-aspect-ratio: 9/10) 34vw, 64px" src={need.image} />
+                    {need.staged ? (
+                      <span className="af-cover__thumbnote">
+                        <span className="af-cover__thumbnote-long">{t.thumbNote}</span>
+                        <span className="af-cover__thumbnote-short">{t.thumbNoteShort}</span>
+                      </span>
+                    ) : null}
                   </span>
                 ) : null}
                 <span aria-hidden="true" className="af-cover__no">
