@@ -18,7 +18,7 @@
 .rg .xd-legend { font-size: 0.7rem; }
 
 /* ---------- Schrift ---------- */
-.rg-eyebrow { margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+.rg-eyebrow { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .rg-title--page { margin: 0; font-family: var(--af-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .rg-title--page em { font-style: italic; color: var(--af-gold); }
 .rg-title { margin: 0; font-family: var(--af-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
@@ -29,7 +29,7 @@
 .rg-q { font-family: var(--af-display); font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; color: var(--af-ink); hyphens: manual; }
 .rg-text { margin: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.65; color: var(--af-ink); text-wrap: pretty; }
 .rg-small { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--af-muted); }
-.rg-micro { margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+.rg-micro { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .rg-num { font-family: var(--af-display); font-style: italic; font-weight: 500; line-height: 1; color: var(--af-gold); }
 .rg-nowrap { white-space: nowrap; }
 
@@ -42,7 +42,7 @@
 .rg-link svg { flex: none; color: var(--af-ink); transition: transform var(--af-dur) var(--af-ease); }
 .rg-link:is(:hover, :focus-visible) svg { transform: translateX(4px); }
 /* rg-pill: „Auf Anfrage“ als 2-px-Tag mit Haarlinie (keine Pille) */
-.rg-pill { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--rg-rule); border-radius: 2px; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); hyphens: none; }
+.rg-pill { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--rg-rule); border-radius: 2px; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); hyphens: none; }
 /* Links im Satz (Versandkosten im Preishinweis): Zielfläche 44 px hoch, ohne die Zeile zu verschieben */
 .rg small .af-link { padding-block: 13px; }
 
@@ -66,7 +66,7 @@
 /* ---------- Themenseite: Kopf ---------- */
 .rg-top { display: block; }
 .rg-hero { min-width: 0; }
-.rg .rg-crumb { margin: 0 0 var(--af-space-4); font-family: var(--af-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; line-height: 1.4; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+.rg .rg-crumb { margin: 0 0 var(--af-space-4); font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; line-height: 1.4; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .rg .rg-crumb ol { gap: 0 10px; }
 .rg .rg-crumb li, .rg .rg-crumb a { min-height: 44px; }
 .rg .rg-crumb a { display: inline-flex; align-items: center; }
@@ -116,7 +116,7 @@
 .rg-sign__body { display: grid; gap: var(--af-space-2); min-width: 0; }
 /* Komma und Leerzeichen zwischen den Stufen bleiben im Text, sind aber nicht zu sehen; Größen deshalb in rem */
 .rg-sign__by { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0; font-size: 0; line-height: 0; }
-.rg-sign__label { flex: 0 0 100%; font-size: 0.7rem; line-height: 1.4; }
+.rg-sign__label { flex: 0 0 100%; font-size: 0.75rem; line-height: 1.4; }
 .rg-sign__name { font: italic 500 clamp(1.35rem, 2.2vw, 2rem) / 1.2 var(--af-display); color: var(--af-ink); text-decoration: underline 1px var(--af-gold); text-underline-offset: 0.2em; white-space: nowrap; padding-block: 10px; }
 .rg-sign__name:is(:hover, :focus-visible) { color: var(--af-gold); }
 .rg-sign__place { flex: 0 0 100%; font-size: 0.93rem; line-height: 1.5; }
@@ -241,7 +241,7 @@
 .rg-jump { min-width: 0; max-width: 100%; }
 /* Sprungleiste: Wörter mit Unterstrich-Anzeige (keine Pillen); Zeigen: Unterstrich Gold */
 .rg-jump ul { display: flex; flex-wrap: wrap; gap: 0 var(--af-space-5); margin: 0; padding: 0; list-style: none; }
-.rg-jump a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, var(--af-ink) 35%, transparent); text-underline-offset: 6px; hyphens: none; transition: text-decoration-color var(--af-dur) var(--af-ease); }
+.rg-jump a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, var(--af-ink) 35%, transparent); text-underline-offset: 6px; hyphens: none; transition: text-decoration-color var(--af-dur) var(--af-ease); }
 .rg-jump a:hover { text-decoration-color: var(--af-gold); }
 .rg-jump .rg-num { display: none; }
 
@@ -396,7 +396,7 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
 @media (max-width: 1080px) {
   .rg-jump--list ul { flex-direction: row; gap: 0 var(--af-space-5); border-top: 0; }
   .rg-jump--list li { border-bottom: 0; }
-  .rg-jump--list a { gap: 10px; min-height: 44px; padding: 4px 0; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, var(--af-ink) 35%, transparent); text-underline-offset: 6px; }
+  .rg-jump--list a { gap: 10px; min-height: 44px; padding: 4px 0; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, var(--af-ink) 35%, transparent); text-underline-offset: 6px; }
   .rg-jump--list .rg-num { display: none; }
   .rg-jump--list ul, .rg-jump--pills ul { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: -6px -24px; padding: 6px 24px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
   .rg-jump ul::-webkit-scrollbar { display: none; }

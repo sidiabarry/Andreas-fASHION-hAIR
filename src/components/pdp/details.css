@@ -21,7 +21,7 @@
 .pd-head + .pd-chapter { margin-top: var(--pd-head); }
 
 /* ---------- Schrift (Werte der Leitlinie) ---------- */
-.pd-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
+.pd-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--af-mono); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
 .pd-title { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.022em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .pd-title em { font-style: italic; color: var(--af-gold); }
 .pd-title--m { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.04; }
@@ -30,7 +30,7 @@
 .pd-lead { margin: 0; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.25; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .pd-text-l { margin: 0; max-width: 52ch; font-family: var(--af-sans); font-size: clamp(1.06rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; hyphens: auto; }
 .pd-text { margin: 0; max-width: 62ch; font-family: var(--af-sans); font-size: 1rem; line-height: 1.6; color: var(--af-muted); text-wrap: pretty; hyphens: auto; }
-.pd-micro { margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; line-height: 1.55; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
+.pd-micro { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; line-height: 1.55; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: manual; }
 .pd-num { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: 1.6rem; line-height: 1; color: var(--af-gold); }
 @media (max-width: 760px) { .pd-row { font-size: 1.15rem; } }
 

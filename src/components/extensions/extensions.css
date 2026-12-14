@@ -12,7 +12,9 @@
 .xe-fine--end { margin: 8px auto 0; text-align: center; }
 
 /* ---------- 1 Kopf: Text links, Atelierfilm im geraden Passepartout rechts ---------- */
-.xe-hero { position: relative; padding-bottom: clamp(56px, 8vw, 112px); }
+.xe-hero { position: relative; padding-bottom: clamp(48px, 6vw, 88px); }
+/* Direkt nach dem Kopf kein doppelter Abstand (Kopf unten + Abschnitt oben ergaben rund 240 px Leere) */
+.xe-hero + .xt-sec { padding-top: clamp(32px, 4vw, 56px); }
 .xe-hero__grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); grid-template-areas: ". stage" "copy stage" "proof stage" ". stage"; grid-template-rows: 1fr auto auto 1fr; gap: 0 clamp(36px, 5vw, 92px); align-items: center; }
 .xe-hero__copy { grid-area: copy; }
 .xe-hero__copy .af-lead { max-width: 52ch; }
@@ -25,6 +27,8 @@
 /* Zusagen als ruhige Liste mit Haarlinien, ohne Ikonen */
 .xe-proof { grid-area: proof; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 40px 0 0; padding: 0; list-style: none; }
 .xe-proof li { padding: 14px 0; border-top: 1px solid var(--af-rule, var(--af-line)); font-size: 0.9375rem; line-height: 1.45; color: var(--af-ink); text-wrap: pretty; }
+/* Unten geschlossen wie der Steckbrief: Haarlinie unter der letzten Reihe */
+.xe-proof li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--af-rule, var(--af-line)); }
 
 .xe-hero__stage { grid-area: stage; display: grid; justify-items: center; gap: 20px; }
 /* Passepartout: Elfenbein-Karton, Haarlinie außen, Bild randlos (Ecke 0). Der Film trägt einen eigenen Rand mit Ziffernleiste;
@@ -34,7 +38,7 @@
 .xe-hero__frame img { object-fit: cover; }
 .xe-hero__frame :is(img, video) { transform: scale(1.3); transform-origin: 50% 40%; }
 .xe-hero__cap { display: grid; justify-items: center; gap: 4px; margin: 0; text-align: center; }
-.xe-hero__cap > span { font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
+.xe-hero__cap > span { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
 .xe-hero__piece { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--af-ink); border-bottom: 1px solid var(--af-ink); transition: gap var(--af-dur) var(--af-ease), border-color var(--af-dur) var(--af-ease); }
 .xe-hero__piece:is(:hover, :focus-visible) { gap: 16px; border-color: var(--af-gold); }
 .xe-hero__piece em { font-family: var(--af-display); font-size: 1.3rem; font-style: italic; }
@@ -49,6 +53,7 @@
 }
 @media (max-width: 640px) {
   .xe-proof { grid-template-columns: minmax(0, 1fr); }
+  .xe-proof li:nth-last-child(2) { border-bottom: 0; }
   /* Kaufweg am Handy: Knopf, darunter der Textlink mit „ab“-Preis auf eigener Zeile */
   .xe-hero__cta { flex-direction: column; align-items: flex-start; gap: 20px; }
   .xe-hero__cta > .af-cta-line { flex-wrap: wrap; row-gap: 2px; }
@@ -74,7 +79,7 @@
 .xt-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 
 /* ---------- Schrift ---------- */
-.xt-eyebrow { margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
+.xt-eyebrow { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
 .xt-title { margin: 0; font-family: var(--af-display); font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; color: var(--af-ink); }
 .xt-title em { font-style: italic; color: var(--af-gold); }
 .xt-eyebrow + .xt-title { margin-top: 16px; }
@@ -84,11 +89,11 @@
 .xt-lead { margin: 0; max-width: 52ch; font-size: clamp(1.06rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; }
 .xt-text { margin: 0; max-width: 62ch; font-size: 1rem; line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
 .xt-text--ink { color: var(--af-ink); }
-.xt-micro { margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 500; line-height: 1.45; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
+.xt-micro { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.45; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
 .xt-num { font-family: var(--af-display); font-style: italic; font-weight: 500; line-height: 1; color: var(--af-gold); }
 .xt-nowrap { white-space: nowrap; }
 /* „Auf Anfrage“ als 2-px-Tag mit Haarlinie (keine Pille) */
-.xt-pill { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--xt-rule); border-radius: 2px; font-family: var(--af-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); }
+.xt-pill { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--xt-rule); border-radius: 2px; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.3; text-transform: uppercase; white-space: nowrap; color: var(--af-ink); }
 
 /* Unterstrich-Link: Linie wächst in Gold, Pfeil rückt 4 px (nur transform) */
 .xt-link { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding-block: 6px; font-size: 1rem; color: var(--af-ink); }
@@ -152,7 +157,7 @@
 @keyframes xf-in { from { opacity: 0; transform: translateY(16px); } }
 .xf__legend { float: left; width: 100%; margin: 0; padding: 0; }
 .xf__legend + * { clear: both; }
-.xf__step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
+.xf__step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
 .xf__step i { display: flex; gap: 6px; }
 .xf__step b { width: 28px; height: 1px; background: color-mix(in srgb, var(--af-ink) 22%, transparent); }
 .xf__step b[data-on] { background: var(--af-ink); }
@@ -179,11 +184,11 @@
 .xf__img.xf__plate { display: grid; align-content: center; padding: 6px; border-radius: 2px; background: var(--xt-paper); box-shadow: inset 0 0 0 3px var(--xt-paper), inset 0 0 0 4px color-mix(in srgb, var(--af-ink) 16%, transparent); }
 .xf__img.xf__plate img { height: auto; object-fit: contain; }
 .xf__body { display: grid; align-content: start; gap: 4px; min-width: 0; }
-.xf__badge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
+.xf__badge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
 .xf__name { margin: 2px 0 0; font-family: var(--af-display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
 .xf__tag { margin: 0; font-family: var(--af-display); font-size: 1.12rem; font-style: italic; line-height: 1.3; }
 .xf__best { margin: 6px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--af-muted); }
-.xf__best span { margin-right: 4px; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.xf__best span { margin-right: 4px; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .xf__ctas { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 6px; }
 .xf__note { margin: 16px 0 0; font-size: 0.93rem; line-height: 1.5; color: var(--af-muted); }
 .xf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }

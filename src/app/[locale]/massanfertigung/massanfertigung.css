@@ -30,7 +30,7 @@
 .mf .mf-wiz { gap: 28px; }
 .mf-wiz__head { gap: 14px; }
 .mf-wiz__meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.mf-wiz__meta .af-mono { flex: none; margin: 0; white-space: nowrap; font-size: 0.6875rem; letter-spacing: 0.2em; color: var(--af-muted); }
+.mf-wiz__meta .af-mono { flex: none; margin: 0; white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--af-muted); }
 .mf-wiz__steps { display: flex; flex: 0 1 auto; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .mf-wiz__steps li { flex: 0 1 28px; min-width: 10px; height: 1px; background: color-mix(in srgb, var(--af-ink) 22%, transparent); }
 .mf-wiz__steps li[data-on] { background: var(--af-ink); }

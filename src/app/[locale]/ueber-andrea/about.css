@@ -4,12 +4,12 @@
  */
 .about .aa-ch { position: relative; padding-block: var(--h-section); }
 .aa-copy { display: grid; gap: 24px; justify-items: start; }
-.aa-label { display: flex; align-items: center; gap: 14px; margin: 0; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+.aa-label { display: flex; align-items: center; gap: 14px; margin: 0; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .aa-label span { color: var(--af-gold); }
 .aa-label::after { content: ""; width: 48px; height: 1px; background: color-mix(in srgb, var(--af-ink) 28%, transparent); }
 .aa-quote { display: grid; gap: 10px; margin: 8px 0 0; padding-left: 22px; border-left: 1px solid var(--af-gold); }
 .aa-quote blockquote { margin: 0; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; color: var(--af-ink); text-wrap: pretty; }
-.aa-quote figcaption { font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
+.aa-quote figcaption { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
 .aa-quote--big { padding: 0; border: 0; justify-items: center; text-align: center; }
 .aa-quote--big blockquote { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.2; max-width: 26ch; text-wrap: balance; }
 
@@ -24,14 +24,14 @@
 .aa-portrait__frame img { object-fit: cover; object-position: 50% 30%; }
 .aa-portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 18px 0 0; }
 .aa-portrait__name { font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.1; }
-.aa-portrait__role { font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
+.aa-portrait__role { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 
 /* Kapitelverzeichnis: nummerierter Index mit Haarlinien (zwei Spalten), keine Pillen */
 .aa-index { width: 100%; max-width: 560px; margin-top: 16px; }
 .aa-index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; }
 .aa-index li { border-top: 1px solid var(--h-rule); }
 .aa-index a { display: flex; align-items: baseline; gap: 14px; min-height: 48px; padding: 13px 0 12px; font-size: 0.9375rem; line-height: 1.35; color: var(--af-ink); text-decoration: none; transition: color 0.3s var(--af-ease); }
-.aa-index a span { flex: none; width: 22px; font-family: var(--af-mono); font-size: 0.6875rem; letter-spacing: 0.12em; color: var(--af-gold); }
+.aa-index a span { flex: none; width: 22px; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--af-gold); }
 .aa-index a:hover { color: var(--af-gold); }
 .aa-index a:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 2px; }
 
@@ -50,7 +50,7 @@
 .aa-split__media { grid-column: 1 / span 5; position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: var(--af-surface); }
 .aa-split__media img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; }
 .aa-split .aa-copy { grid-column: 7 / -1; }
-.aa-split__media figcaption, .aa-band__media figcaption { position: absolute; left: 14px; bottom: 12px; z-index: 2; font-size: 0.6875rem; letter-spacing: 0.02em; color: #f7f0e5; text-shadow: 0 1px 6px rgba(14, 10, 8, 0.7); }
+.aa-split__media figcaption, .aa-band__media figcaption { position: absolute; left: 14px; bottom: 12px; z-index: 2; font-size: 0.75rem; letter-spacing: 0.02em; color: #f7f0e5; text-shadow: 0 1px 6px rgba(14, 10, 8, 0.7); }
 
 /* 4 Haltung: großer Satz, Text versetzt rechts */
 .aa-statement { display: grid; gap: 28px; max-width: 1040px; }
