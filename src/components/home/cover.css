@@ -483,12 +483,29 @@
   .af-cover__need svg { flex: none; opacity: 0.85; color: var(--af-gold); }
 }
 /* ---------- Handy hochkant: das ganze Bild ----------
- * Das Bild steht in voller Höhe und Breite, ohne Auslauf und ohne Schrift auf Haar oder Kleid: oben auf der freien
- * Wand der Schriftzug, unter dem Bild klein der KI-Hinweis als Bildzeile, danach auf dem Papier Titelzeile, Knopf,
- * Frageweg und Versprechen. Das Bild ist etwas höher als der Bildschirm; die Titelzeile beginnt an der Unterkante.
+ * Das Bild steht in voller Höhe und Breite, ohne Auslauf: oben auf der freien Wand der Schriftzug, unten im Bild der
+ * Hauptknopf (Tinten-Pille mit hellem Haarstrich, damit sie auch vor dunklem Haar als Form steht). Er sitzt kurz über
+ * der Bildkante, auf kurzen Bildschirmen so weit höher, dass er immer im ersten Bildschirm bleibt. Unter dem Bild klein
+ * der KI-Hinweis als Bildzeile, danach auf dem Papier Titelzeile, Frageweg und Versprechen.
  */
 @media (max-width: 599px) and (max-aspect-ratio: 9/10) {
-  .af-cover { --cv-mast: min(64vw, 380px); padding-bottom: 8px; }
+  .af-cover {
+    --cv-mast: min(64vw, 380px);
+    /* Abstand der Pillen-Oberkante von der Bild- bzw. Bildschirmunterkante (Pille 52 px + Luft) */
+    --cv-cta-lift: 88px;
+    container-type: inline-size;
+    padding-bottom: 8px;
+  }
+  .af-cover .af-cover__primary {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    /* Bildhöhe = Breite × 3644 / 2244; ohne Containereinheiten gilt die Fensterbreite */
+    top: min(calc(100vw * 3644 / 2244 - var(--cv-cta-lift)), calc(100svh - var(--af-nav-h) - var(--cv-cta-lift)));
+    top: min(calc(100cqi * 3644 / 2244 - var(--cv-cta-lift)), calc(100svh - var(--af-nav-h) - var(--cv-cta-lift)));
+    translate: -50% 0;
+    box-shadow: 0 0 0 1px rgba(251, 247, 241, 0.4), 0 14px 34px rgba(14, 10, 8, 0.3);
+  }
   .af-cover__stage { height: auto; aspect-ratio: 2244 / 3644; }
   .af-cover__img { object-position: 50% 0%; transform-origin: 34% 34%; }
   .af-cover__top { top: clamp(16px, 5.6vw, 30px); gap: 10px; }

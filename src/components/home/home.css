@@ -332,6 +332,16 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 
   .close { min-height: 0; }
   .close__media::after { background: linear-gradient(0deg, rgba(22, 17, 13, 0.94) 0%, rgba(22, 17, 13, 0.82) 46%, rgba(22, 17, 13, 0.18) 100%); }
+  /* Läuft der Phönix aus Haar (Canvas), ist das Standbild samt Verlauf ausgeblendet: dieser Schleier bleibt und hält die
+     Schrift lesbar, die Flügel oben bleiben frei (liegt über dem Canvas, unter dem Text) */
+  .close::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(22, 17, 13, 0.9) 0%, rgba(22, 17, 13, 0.82) 50%, rgba(22, 17, 13, 0.4) 62%, rgba(22, 17, 13, 0) 78%);
+  }
   .close__in { padding-block: 38vh 64px; }
   .close__note { left: auto; right: var(--h-gutter); top: 14px; bottom: auto; }
 }
