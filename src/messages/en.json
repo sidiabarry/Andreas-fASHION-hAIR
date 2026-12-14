@@ -991,7 +991,11 @@
     "undecidedTitle": "Still unsure?",
     "undecided": "Send your selection as an enquiry or write via WhatsApp. You only pay after the personal confirmation.",
     "undecidedCta": "Send as enquiry",
-    "fieldsMissing": "Please fill in the marked fields."
+    "fieldsMissing": "Please fill in the marked fields.",
+    "backToCart": "Back to bag",
+    "help": "Help",
+    "helpPhone": "Phone",
+    "helpEmail": "Email"
   },
   "extensions": {
     "title": "Extensions",

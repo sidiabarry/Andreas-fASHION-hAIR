@@ -14,6 +14,7 @@ import type { MethodId } from "@/lib/collection";
 
 import "../shop.css";
 
+import { CheckoutBar } from "./CheckoutBar";
 import { LocaleLinks, PrefsMenu, UnitSegment } from "./MenuPrefs";
 
 export type NavMethod = { id: MethodId; image: string | null; onRequest: boolean };
@@ -137,6 +138,9 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
   const name = (id: MethodId) => t(`ext.methods.${id}.name`);
   const headline = t("ext.mega.headline");
   const [hMain, hEm] = headline.split("*").filter(Boolean);
+
+  // Kasse: abgeschlossener Bereich ohne Navigation (Hooks oben laufen unverändert weiter)
+  if (pathname === "/kasse") return <CheckoutBar whatsapp={whatsapp} />;
 
   return (
     <>

@@ -2,6 +2,7 @@
 
 import { appendVideoRequest } from "@/lib/video-note";
 import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { FormEvent, ReactNode } from "react";
 
@@ -17,6 +18,8 @@ import { formatPrice } from "@/lib/money";
 import { placeOrder } from "@/server/actions";
 import { track } from "@/lib/funnel-client";
 import { tieUnits } from "@/lib/tieUnits";
+
+import "./checkout.css";
 
 export type CheckoutLegal = {
   buyButton: string;
@@ -265,36 +268,21 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
               </label>
             </div>
           </fieldset>
-          <aside aria-labelledby="undecided-title" className="af-review">
-            <h2 className="af-h3" id="undecided-title">
-              {t("checkoutx.undecidedTitle")}
-            </h2>
-            <p className="af-note">{t("checkoutx.undecided")}</p>
-            <div className="af-hero-actions" style={{ marginTop: 0 }}>
-              <Link className="af-cta-line" href={{ pathname: "/anfrage", query: { thema: "bestellung" } }}>
-                {t("checkoutx.undecidedCta")}
-              </Link>
-              {whatsapp ? (
-                <a className="af-chip" href={whatsapp} rel="noopener noreferrer" target="_blank">
-                  {t("product.askWhatsappShort")}
-                  <span className="af-sr"> {t("common.newTab")}</span>
-                </a>
-              ) : null}
-            </div>
-          </aside>
         </div>
 
         <div className="af-sum af-checkout__summary">
           <h2 className="af-h3">{t("checkoutx.summaryTitle")}</h2>
-          <ul className="af-lines" aria-label={t("checkout.items")}>
+          <ul className="af-lines af-ksum__lines" aria-label={t("checkout.items")}>
             {cart.items.map(({ product, quantity }) => (
-              <li className="af-sum__row" key={product.slug}>
-                <span>
+              <li className="af-ksum__line" key={product.slug}>
+                <Image alt="" className="af-ksum__img" height={72} sizes="56px" src={product.image} width={56} />
+                <span className="af-ksum__name">
                   {quantity > 1 ? `${quantity} × ` : ""}
-                  {tieUnits(`${product.name}, ${product.subtitle}`)}
-                  {product.unit ? <small className="af-note" style={{ display: "block" }}>{unitText(t, product.unit, locale)}</small> : null}
+                  {tieUnits(product.name)}
+                  <small className="af-note">{tieUnits(product.subtitle)}</small>
+                  {product.unit ? <small className="af-note">{unitText(t, product.unit, locale)}</small> : null}
                 </span>
-                <span>{formatPrice(product.priceCents * quantity, locale)}</span>
+                <span className="af-ksum__price">{formatPrice(product.priceCents * quantity, locale)}</span>
               </li>
             ))}
           </ul>
@@ -315,6 +303,19 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
             <dt>{t("checkout.payment")}</dt>
             <dd>{t("checkout.paymentText")}</dd>
           </dl>
+          <fieldset className="af-fieldset">
+            <legend className="af-sr">{t("checkout.consentsLegend")}</legend>
+            <p className="af-note">{linked(t.raw("checkout.agbNotice") as string, legal.links)}</p>
+            <p className="af-note">{linked(legal.withdrawalNote, legal.links)}</p>
+            <p className="af-note">{linked(legal.privacyNote, legal.links)}</p>
+          </fieldset>
+          <button aria-busy={pending} className="af-cta-band af-glass af-glass--gold" disabled={pending || !meta} type="submit">
+            {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
+            {pending ? t("common.sending") : legal.buyButton}
+          </button>
+        </div>
+
+        <div className="af-checkout__notes">
           {legal.notes.length ? (
             <section aria-label={legal.notesTitle}>
               <h3 className="af-mono">{legal.notesTitle}</h3>
@@ -334,16 +335,26 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
               {legal.warranty}
             </p>
           ) : null}
-          <fieldset className="af-fieldset">
-            <legend className="af-sr">{t("checkout.consentsLegend")}</legend>
-            <p className="af-note">{linked(t.raw("checkout.agbNotice") as string, legal.links)}</p>
-            <p className="af-note">{linked(legal.withdrawalNote, legal.links)}</p>
-            <p className="af-note">{linked(legal.privacyNote, legal.links)}</p>
-          </fieldset>
-          <button aria-busy={pending} className="af-cta-band af-glass af-glass--gold" disabled={pending || !meta} type="submit">
-            {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
-            {pending ? t("common.sending") : legal.buyButton}
-          </button>
+        </div>
+
+        <div className="af-checkout__undecided">
+          <aside aria-labelledby="undecided-title" className="af-review">
+            <h2 className="af-h3" id="undecided-title">
+              {t("checkoutx.undecidedTitle")}
+            </h2>
+            <p className="af-note">{t("checkoutx.undecided")}</p>
+            <div className="af-hero-actions" style={{ marginTop: 0 }}>
+              <Link className="af-cta-line" href={{ pathname: "/anfrage", query: { thema: "bestellung" } }}>
+                {t("checkoutx.undecidedCta")}
+              </Link>
+              {whatsapp ? (
+                <a className="af-chip" href={whatsapp} rel="noopener noreferrer" target="_blank">
+                  {t("product.askWhatsappShort")}
+                  <span className="af-sr"> {t("common.newTab")}</span>
+                </a>
+              ) : null}
+            </div>
+          </aside>
         </div>
       </div>
     </form>
