@@ -1,0 +1,11 @@
+/*
+ * Bezugsstück einer Anfrage (?ref= von der Produktseite): kleines Bild im 3:4-Rahmen, darüber „Ihre Anfrage zu“,
+ * Name mit Farbe und Nummer. Atelier Royal: Haarlinien, Ecke 0, keine Schatten. Kein eigener Außenabstand:
+ * den gibt der umgebende Stapel (Anfrage: af-stack, Maßanfertigung: mf-intro).
+ */
+.af-ref { display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--af-rule, var(--af-line)); border-bottom: 1px solid var(--af-rule, var(--af-line)); }
+.af-ref__img { display: block; overflow: hidden; aspect-ratio: 3 / 4; background: var(--af-surface); }
+.af-ref__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.af-ref__txt { display: grid; gap: 6px; margin: 0; min-width: 0; }
+.af-ref__kicker { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
+.af-ref__name { font-family: var(--af-display); font-size: 1.25rem; font-weight: 500; line-height: 1.25; color: var(--af-ink); hyphens: manual; text-wrap: balance; }

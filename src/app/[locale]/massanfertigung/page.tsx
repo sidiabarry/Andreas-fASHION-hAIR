@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { InquiryReference, inquiryReference } from "@/components/forms/InquiryReference";
 import { ContactLinks } from "@/components/site/ContactLinks";
 import { company } from "@/config/company";
 import { deliveryParams } from "@/config/shipping";
@@ -31,7 +32,9 @@ export default async function CustomPage({ params, searchParams }: PageProps<"/[
   setRequestLocale(locale);
   const query = await searchParams;
   const t = await getTranslations({ locale });
-  const product = typeof query.produkt === "string" ? query.produkt.slice(0, 120) : "";
+  // Bezugsstück von der Produktseite (?ref=Katalognummer); ohne gültige Nummer gilt der bisherige Freitext ?produkt=
+  const reference = inquiryReference(query.ref);
+  const product = reference ? "" : typeof query.produkt === "string" ? query.produkt.slice(0, 120) : "";
   const mode = siteMode();
   const available = mode.demo || mode.inquiry;
 
@@ -50,11 +53,21 @@ export default async function CustomPage({ params, searchParams }: PageProps<"/[
           <p className="af-mono mf-kicker">{t("custom.kicker")}</p>
           <h1 className="mf-title">{t("custom.title")}</h1>
           <p className="mf-lead">{t("custom.lead")}</p>
+          {reference ? <InquiryReference locale={locale} product={reference.product} /> : null}
           {product ? <p className="af-only mf-only">{t("inquiry.about", { product })}</p> : null}
         </header>
         <div className="mf-form">
           {available ? (
-            <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice} fixedTopic ownerEmail={company.email} product={product} topic="massanfertigung" wizard />
+            <InquiryForm
+              b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice}
+              fixedTopic
+              initialSystem={reference?.system}
+              ownerEmail={company.email}
+              product={product}
+              reference={reference?.product.id}
+              topic="massanfertigung"
+              wizard
+            />
           ) : (
             <div className="af-msg" data-kind="info" role="status">
               <h2 className="af-h3">{t("inquiry.unavailableTitle")}</h2>

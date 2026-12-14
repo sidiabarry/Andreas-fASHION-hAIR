@@ -1,9 +1,11 @@
 import { CATEGORY_IDS } from "@/data/catalog";
 import type { CategoryId, Product } from "@/data/catalog";
+import { METHOD_IDS } from "@/lib/hair-options";
+import type { MethodId } from "@/lib/hair-options";
 
-/** Extensions-Methoden (Reihenfolge wie auf der Extensions-Seite). */
-export const METHOD_IDS = ["clip", "thin", "genius", "butterfly", "invisible", "tape", "keratin"] as const;
-export type MethodId = (typeof METHOD_IDS)[number];
+/** Extensions-Methoden (Reihenfolge wie auf der Extensions-Seite). Quelle: hair-options, gemeinsam mit Finder und Formularen. */
+export { METHOD_IDS };
+export type { MethodId };
 
 export const COLOR_GROUP_IDS = ["blond", "braun", "kupfer", "schwarz", "grau", "andere"] as const;
 export type ColorGroupId = (typeof COLOR_GROUP_IDS)[number];

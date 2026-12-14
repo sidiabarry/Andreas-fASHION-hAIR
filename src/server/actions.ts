@@ -6,9 +6,10 @@ import { getTranslations } from "next-intl/server";
 import { company } from "@/config/company";
 import { toLegalCompany } from "@/config/legal-company";
 import { germanLegal, legalFor } from "@/content/legal-registry";
-import { getProduct, productText } from "@/data/catalog";
+import { getProduct, getProductById, productText } from "@/data/catalog";
 import { isLocale } from "@/i18n/locales";
 import type { Locale } from "@/i18n/locales";
+import { customSummary, methodFor } from "@/lib/custom-request";
 import { formatPrice } from "@/lib/money";
 import { appendVideoRequest } from "@/lib/video-note";
 import { formatIban, paypalCheckoutUrl } from "@/lib/payment";
@@ -266,6 +267,14 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
     telegram: data.get("telegram") === "on",
     topic: formValue(data, "topic"),
     website: formValue(data, "website"),
+    // Maßanfertigung (Assistent) und Bezugsstück
+    area: data.getAll("area").filter((value) => typeof value === "string"),
+    base: formValue(data, "base"),
+    fullness: formValue(data, "fullness"),
+    head: formValue(data, "head"),
+    ref: formValue(data, "ref"),
+    structure: formValue(data, "structure"),
+    system: formValue(data, "system"),
   });
   if (!parsed.success) {
     const fields = fieldErrors(parsed.error);
@@ -288,6 +297,15 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
     .filter((product) => product !== undefined)
     .map((product) => `- ${product.name}, ${product.subtitle} (${product.slug}): ${formatPrice(product.priceCents)}`);
 
+  // Bezugsstück (?ref= von der Produktseite): Nummer, Name und Preis nur aus dem Katalog; unbekannte Nummern entfallen
+  const refProduct = input.ref === null ? undefined : getProductById(input.ref);
+  const reference = refProduct ? `Nr. ${refProduct.id}, ${refProduct.name}, ${refProduct.subtitle}, ${formatPrice(refProduct.priceCents)}` : "";
+  // Auswahl der Maßanfertigung mit deutscher Beschriftung (Andréia liest Deutsch), Werte nur aus den festen Listen
+  const tc = await getTranslations({ locale: "de", namespace: "custom" });
+  const system = input.system ? tc(methodFor(input.system) ? `methods.${input.system}` : `systems.${input.system}`) : "";
+  const structure = input.structure ? tc(`structures.${input.structure}`) : "";
+  const product = customSummary({ base: [reference, input.product].filter(Boolean).join(" · "), structure, system }, { structure: "Struktur", system: "System" });
+
   const now = new Date();
   // Demo: im Speicher; Livebetrieb mit Datenbank: dauerhaft (Fehler dort blockieren den Mailversand nie)
   const stored = mode.demo || getStore().kind === "supabase";
@@ -300,7 +318,7 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
       message: input.telegram ? `${input.message}\n\n[Weiterleitung per Telegram: eingewilligt am ${now.toISOString()}]` : input.message,
       name: input.name,
       phone: input.phone,
-      product: input.product,
+      product,
       topic: input.topic,
     }).catch(() => undefined);
   }
@@ -312,12 +330,19 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
       text: [
         `Thema: ${input.topic}`,
         `Sprache: ${locale}`,
+        refProduct ? `Bezug: ${reference} (${company.siteUrl}/de/produkt/${refProduct.slug})` : "",
         input.product ? `Stück: ${input.product}` : "",
         input.company ? `Salon/Firma: ${input.company}` : "",
         input.country ? `Lieferland: ${input.country}` : "",
-        input.method ? `Methode: ${input.method}` : "",
+        system && !input.method ? `System: ${system}` : "",
+        input.method ? `Methode: ${input.method === "unsure" ? "unsicher" : tc(`methods.${input.method}`)}` : "",
         input.length ? `Wunschlänge: ${input.length}` : "",
         input.color ? `Haarfarbe: ${input.color}` : "",
+        structure ? `Struktur: ${structure}` : "",
+        input.area.length ? `Abdecken: ${input.area.map((area) => tc(`areas.${area}`)).join(", ")}` : "",
+        input.base ? `Basisgröße: ${input.base}` : "",
+        input.head ? `Kopfumfang: ${input.head}` : "",
+        input.fullness ? `Fülle: ${tc(`fullness.${input.fullness}`)}` : "",
         input.amount ? `Menge: ${input.amount}` : "",
         selection.length ? `Auswahl:\n${selection.join("\n")}` : "",
         "",

@@ -6,6 +6,8 @@ import { z } from "zod";
 
 import { ORDER_COUNTRIES } from "../config/shipping";
 import { MAX_LINES, MAX_QUANTITY } from "./cart";
+import { CUSTOM_STRUCTURES, CUSTOM_SYSTEMS, parseRef } from "./custom-request";
+import { FULLNESS_LEVELS, HAIR_AREAS, METHOD_IDS } from "./hair-options";
 
 const text = (min: number, max: number) =>
   z
@@ -78,11 +80,21 @@ export const inquirySchema = z.object({
   topic: z.enum(INQUIRY_TOPICS, "invalid"),
   // Freiwillig: ganze Anfrage zusätzlich per Telegram an die Inhaberin (Art. 6 Abs. 1 lit. a, Art. 49 Abs. 1 lit. a DSGVO)
   telegram: z.boolean().optional().default(false),
-  // Extensions
-  method: z.enum(["", "butterfly", "genius", "invisible", "tape", "keratin", "clip", "unsure"], "invalid").optional().default(""),
+  // Extensions (Techniken aus der gemeinsamen Liste, auch das extra dünne Tressenband)
+  method: z.enum(["", ...METHOD_IDS, "unsure"], "invalid").optional().default(""),
   length: optionalText(60),
   color: optionalText(80),
   amount: optionalText(80),
+  // Maßanfertigung: Auswahlfelder aus festen Listen. Ein fremder Wert wird verworfen statt die ganze Anfrage abzulehnen
+  // (die Felder liegen in ausgeblendeten Schritten, ein Fehler dort wäre für die Kundin nicht sichtbar).
+  system: z.enum(["", ...CUSTOM_SYSTEMS]).optional().default("").catch(""),
+  structure: z.enum(["", ...CUSTOM_STRUCTURES]).optional().default("").catch(""),
+  fullness: z.enum(["", ...FULLNESS_LEVELS]).optional().default("").catch(""),
+  area: z.array(z.enum(HAIR_AREAS)).max(HAIR_AREAS.length).optional().default([]).catch([]),
+  base: optionalText(40),
+  head: optionalText(40),
+  // Bezugsstück (?ref= von der Produktseite): nur eine Katalognummer, sonst null; der Server schlägt sie im Katalog nach
+  ref: z.unknown().optional().transform(parseRef),
   // Salon (B2B)
   company: optionalText(120),
   // Bestellanfrage (z. B. Versand außerhalb der EU)
