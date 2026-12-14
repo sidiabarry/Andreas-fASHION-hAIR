@@ -642,12 +642,14 @@
       }
     },
     "about": "Su pregunta se refiere a: {product}",
+    "reference": "Su consulta sobre",
     "selection": "Su selección",
     "name": "Su nombre",
     "email": "Correo electrónico",
     "phone": "Teléfono o WhatsApp",
     "message": "Su mensaje",
     "healthNote": "Por favor, no indique datos de salud (por ejemplo, diagnósticos o tratamientos). Para elegir bastan el color, el largo y sus deseos.",
+    "photoNote": "Aquí no se pueden adjuntar fotos. Una foto de su cabello con luz natural la puede enviar después de la consulta, por WhatsApp o por correo electrónico.",
     "privacy": "He leído la <link>política de privacidad</link>. Mis datos solo se usarán para responder a mi consulta.",
     "telegramConsent": "Opcional: mi consulta puede reenviarse además a Andréia a través del servicio de mensajería Telegram, para que pueda responder antes. Telegram tiene su sede fuera de la UE; allí es posible que mis datos no tengan una protección equivalente (detalles en la <link>política de privacidad</link>). Puedo retirar este consentimiento en cualquier momento.",
     "submit": "Enviar consulta",
@@ -1029,7 +1031,7 @@
       },
       "photo": {
         "title": "Enviar una foto",
-        "text": "Lo más fácil por WhatsApp; si no, con una consulta."
+        "text": "Por WhatsApp o por correo electrónico. En el formulario, describa primero su deseo sin foto."
       },
       "answer": {
         "title": "Una recomendación sincera",
@@ -1075,22 +1077,55 @@
       },
       "color": {
         "title": "¿Qué color?",
-        "hint": "Describa el tono con sus propias palabras. Una foto de su cabello con luz natural la puede enviar después de la consulta por WhatsApp o como respuesta al correo.",
+        "hint": "Describa el tono con sus propias palabras.",
         "label": "Color del cabello"
       },
       "structure": {
         "title": "¿Qué estructura?",
-        "hint": "Liso, ondulado o rizado."
+        "hint": "Elija la estructura que debe tener la pieza. Si tiene dudas, elija la última opción."
       },
       "amount": {
-        "title": "¿Qué cantidad?",
-        "hint": "Por ejemplo, el número de paquetes o los gramos. Si no lo sabe, deje el campo vacío; recibirá asesoría personal.",
-        "label": "Cantidad"
+        "title": "¿Qué volumen, qué medidas?"
       },
       "contact": {
         "title": "¿Adónde debe ir la respuesta?",
         "hint": "Con esta consulta todavía no compra nada. Recibirá una propuesta con precio fijo."
       }
+    },
+    "amount": {
+      "fullness": {
+        "title": "¿Cuánto volumen desea?",
+        "hint": "En comparación con su propio cabello. Cuántos paquetes necesita para ello lo sabrá en la respuesta personal.",
+        "label": "Paquetes o gramos, si ya lo sabe"
+      },
+      "area": {
+        "title": "¿Qué zona desea cubrir?",
+        "hint": "Puede elegir varias. Si tiene dudas, deje la selección vacía; recibirá asesoría personal.",
+        "label": "Tamaño de la base",
+        "baseHint": "Medidas en cm, si las conoce, por ejemplo 13 × 10."
+      },
+      "head": {
+        "title": "¿Cuál es su contorno de cabeza?",
+        "hint": "Mida una vez alrededor de la cabeza con una cinta métrica. Si no lo conoce, deje el campo vacío; recibirá asesoría personal.",
+        "label": "Contorno de cabeza en cm"
+      },
+      "free": {
+        "title": "¿Qué volumen, qué medidas?",
+        "hint": "Por ejemplo, más volumen en la coronilla o el contorno de cabeza para una peluca. Si no lo sabe, deje el campo vacío; recibirá asesoría personal.",
+        "label": "Volumen o medidas"
+      }
+    },
+    "fullness": {
+      "natural": "Como mi propio cabello",
+      "more": "Algo más de volumen",
+      "much": "Mucho más volumen",
+      "unsure": "Tengo dudas"
+    },
+    "areas": {
+      "scheitel": "Raya",
+      "oberkopf": "Coronilla",
+      "haaransatz": "Nacimiento del cabello en la frente",
+      "hinterkopf": "Parte posterior y remolino"
     },
     "systems": {
       "topper": "Topper",
@@ -1112,6 +1147,7 @@
       "glatt": "Liso",
       "wellig": "Ondulado",
       "lockig": "Rizado",
+      "kraus": "Muy rizado",
       "unsure": "Todavía no lo sé"
     }
   },
@@ -1280,7 +1316,7 @@
     "hero": {
       "kicker": "Extensiones · cabello natural · hechas a mano en Iserlohn",
       "title": "Su cabello. *Solo más largo y con más volumen.*",
-      "lead": "Más largo, más volumen y la sensación de volver a ser plenamente usted. El cabello natural más fino, trabajado a mano en siete técnicas. Tres preguntas le llevan a la técnica que va con su cabello y su día a día; todo lo demás se aclara en una asesoría personal.",
+      "lead": "Más largo, más volumen y la sensación de volver a ser plenamente usted. El cabello natural más fino, trabajado a mano en siete técnicas. Cuatro preguntas le llevan a la técnica que va con su cabello y su día a día; todo lo demás se aclara en una asesoría personal.",
       "ctaFinder": "Encontrar mi técnica",
       "ctaShop": "Disponible ya",
       "priceFrom": "desde {price} el paquete",
@@ -1304,18 +1340,19 @@
     },
     "finder": {
       "kicker": "Buscador de técnicas",
-      "title": "Tres preguntas para su *técnica ideal*",
+      "title": "Cuatro preguntas para su *técnica ideal*",
       "lead": "Una orientación sincera en medio minuto. La recomendación definitiva la recibe en persona antes de pedir.",
-      "step": "Pregunta {n} de 3",
+      "step": "Pregunta {n} de {total}",
       "back": "Atrás",
       "restart": "Empezar de nuevo",
       "q1": "¿Quién colocará las extensiones?",
       "q1a": "Yo misma, cuando quiera",
       "q1b": "Mi peluquera, para el día a día",
-      "q2": "¿Cómo es su cabello?",
+      "q2": "¿Qué grosor tiene su cabello?",
       "q2a": "Más bien fino o escaso",
       "q2b": "Medio a grueso",
-      "q2c": "Rizado",
+      "qStructure": "¿Qué estructura tiene su cabello?",
+      "unsure": "Tengo dudas",
       "q3": "¿Qué es lo más importante para usted?",
       "q3a": "Largo para ocasiones especiales",
       "q3b": "Volumen que dura",
@@ -1579,7 +1616,7 @@
     "note": "Imágenes de producto editadas con IA, colores comparados con fotos sin editar del taller. Vídeos: grabaciones reales del taller. Tape-in y queratina: a petición, representadas con dibujos.",
     "mega": {
       "title": "Extensiones",
-      "text": "Siete técnicas en cabello natural fino, hechas a mano en Iserlohn. Encuentre la suya en tres preguntas.",
+      "text": "Siete técnicas en cabello natural fino, hechas a mano en Iserlohn. Encuentre la suya en cuatro preguntas.",
       "finder": "Iniciar el buscador de técnicas",
       "all": "Ver todas las extensiones",
       "toggle": "Mostrar técnicas",

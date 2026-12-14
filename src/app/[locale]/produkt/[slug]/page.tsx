@@ -254,7 +254,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
               <QuickBenefits items={quick} locale={locale} />
 
               {isSold ? (
-                <Link className="af-cta-band af-glass af-glass--gold" href={{ pathname: "/anfrage", query: { produkt: `${text.name}, ${text.subtitle}`, thema: "massanfertigung" } }}>
+                <Link className="af-cta-band af-glass af-glass--gold" href={{ pathname: "/anfrage", query: { ref: String(product.id), thema: "massanfertigung" } }}>
                   {t("product.similar")} <Arrow />
                 </Link>
               ) : (
@@ -349,7 +349,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       <div className="af-zone-light af-zone-fade-top af-zone-band af-pdp__after">
         <div className="af-wrap">
           {hair && !isExtension ? <PartingCompass colors={product.swatch ?? null} extraAlt="" extraImage={null} /> : null}
-          {hair && !isExtension ? <CustomStrip product={`${text.name}, ${text.subtitle}`} /> : null}
+          {hair && !isExtension ? <CustomStrip refId={product.id} /> : null}
           <RecentlyViewed exclude={product.slug} />
           {more.length > 0 ? (
             <section aria-labelledby="more-title" className="pd-more">

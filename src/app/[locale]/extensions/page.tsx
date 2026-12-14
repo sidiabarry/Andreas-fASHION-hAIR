@@ -23,6 +23,7 @@ import { METHOD_FACTS, methodShowcases } from "@/data/methods";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { methodOf, type MethodId } from "@/lib/collection";
+import { HAIR_STRUCTURES } from "@/lib/hair-options";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
 import { clip, extensionsFromPrice, pageMetadata } from "@/lib/seo";
@@ -296,13 +297,19 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
               confirm: t("ext.finder.confirm"),
               questions: [
                 { legend: t("ext.finder.q1"), options: [{ label: t("ext.finder.q1a"), value: "self" }, { label: t("ext.finder.q1b"), value: "pro" }] },
+                // Haarstärke und Struktur getrennt (Haar kann fein und lockig sein), je mit „Ich bin unsicher“
                 {
                   legend: t("ext.finder.q2"),
                   options: [
                     { label: t("ext.finder.q2a"), value: "fine" },
                     { label: t("ext.finder.q2b"), value: "medium" },
-                    { label: t("ext.finder.q2c"), value: "curly" },
+                    { label: t("ext.finder.unsure"), value: "unsure" },
                   ],
+                },
+                {
+                  legend: t("ext.finder.qStructure"),
+                  // Struktur aus der gemeinsamen Liste, Beschriftung wie in der Maßanfertigung
+                  options: [...HAIR_STRUCTURES.map((value) => ({ label: t(`custom.structures.${value}`), value })), { label: t("ext.finder.unsure"), value: "unsure" }],
                 },
                 {
                   legend: t("ext.finder.q3"),
@@ -500,8 +507,8 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
         })}
       </div>
 
-      {/* 5 · Vergleich: Tabelle auf einer Tafel, nur Haarlinien */}
-      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare">
+      {/* 5 · Vergleich: Tabelle auf einer Tafel, nur Haarlinien. Sprungziel #vergleich (Startseite, Menü), wie #finder und #packungen */}
+      <section aria-labelledby="xe-compare-title" className="xt-sec xt-compare" id="vergleich">
         <div className="af-wrap">
           <header className="xt-head xt-head--stack">
             <p className="xt-eyebrow">{t("ext.compare.kicker")}</p>

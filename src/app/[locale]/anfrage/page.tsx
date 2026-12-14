@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { InquiryReference, inquiryReference } from "@/components/forms/InquiryReference";
 import { ContactLinks } from "@/components/site/ContactLinks";
 import { company } from "@/config/company";
 import { toLegalCompany } from "@/config/legal-company";
@@ -24,7 +25,9 @@ export default async function InquiryPage({ params, searchParams }: PageProps<"/
   const query = await searchParams;
   const t = await getTranslations({ locale, namespace: "inquiry" });
   const topic: InquiryTopic = INQUIRY_TOPICS.includes(query.thema as InquiryTopic) ? (query.thema as InquiryTopic) : "beratung";
-  const product = typeof query.produkt === "string" ? query.produkt.slice(0, 160) : "";
+  // Bezugsstück von der Produktseite (?ref=Katalognummer); ohne gültige Nummer gilt der bisherige Freitext ?produkt=
+  const reference = inquiryReference(query.ref);
+  const product = reference ? "" : typeof query.produkt === "string" ? query.produkt.slice(0, 160) : "";
   const mode = siteMode();
   const available = mode.demo || mode.inquiry;
 
@@ -35,12 +38,13 @@ export default async function InquiryPage({ params, searchParams }: PageProps<"/
           <p className="af-mono">{t("kicker")}</p>
           <h1 className="af-h2">{t(`intro.${topic}.title`)}</h1>
           <p className="af-lead">{t(`intro.${topic}.lead`)}</p>
+          {reference ? <InquiryReference locale={locale as Locale} product={reference.product} /> : null}
           {product ? <p className="af-only">{t("about", { product })}</p> : null}
           <h2 className="af-h3">{t("contactAlt")}</h2>
           <ContactLinks />
         </div>
         {available ? (
-          <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice} ownerEmail={company.email} product={product} topic={topic} />
+          <InquiryForm b2bNotice={legalFor(locale).checkoutTextsFor(toLegalCompany()).b2bNotice} ownerEmail={company.email} product={product} reference={reference?.product.id} topic={topic} />
         ) : (
           <div className="af-msg" data-kind="info" role="status">
             <h2 className="af-h3">{t("unavailableTitle")}</h2>

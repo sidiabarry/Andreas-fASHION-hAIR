@@ -642,12 +642,14 @@
       }
     },
     "about": "Ihre Frage bezieht sich auf: {product}",
+    "reference": "Ihre Anfrage zu",
     "selection": "Ihre Auswahl",
     "name": "Ihr Name",
     "email": "E-Mail",
     "phone": "Telefon oder WhatsApp",
     "message": "Ihre Nachricht",
     "healthNote": "Bitte keine Gesundheitsdaten angeben (zum Beispiel Diagnosen oder Behandlungen). Für die Auswahl genügen Haarfarbe, Länge und Wunsch.",
+    "photoNote": "Fotos lassen sich hier nicht anhängen. Ein Foto Ihres Haares bei Tageslicht senden Sie nach der Anfrage per WhatsApp oder E-Mail.",
     "privacy": "Ich habe die <link>Datenschutzerklärung</link> gelesen. Meine Angaben werden nur zur Beantwortung meiner Anfrage verwendet.",
     "telegramConsent": "Optional: Meine Anfrage darf zusätzlich über den Messenger Telegram an Andréia weitergeleitet werden, damit sie schneller antworten kann. Telegram sitzt außerhalb der EU; meine Daten sind dort möglicherweise nicht gleichwertig geschützt (Einzelheiten in der <link>Datenschutzerklärung</link>). Ich kann diese Einwilligung jederzeit widerrufen.",
     "submit": "Anfrage senden",
@@ -1029,7 +1031,7 @@
       },
       "photo": {
         "title": "Foto senden",
-        "text": "Am einfachsten per WhatsApp, sonst über eine Anfrage."
+        "text": "Per WhatsApp oder E-Mail. Im Formular beschreiben Sie Ihren Wunsch zunächst ohne Foto."
       },
       "answer": {
         "title": "Ehrliche Empfehlung",
@@ -1075,22 +1077,55 @@
       },
       "color": {
         "title": "Welche Farbe?",
-        "hint": "Beschreiben Sie den Ton in eigenen Worten. Ein Foto Ihres Haares bei Tageslicht senden Sie nach der Anfrage per WhatsApp oder als Antwort auf die E-Mail.",
+        "hint": "Beschreiben Sie den Ton in eigenen Worten.",
         "label": "Haarfarbe"
       },
       "structure": {
         "title": "Welche Struktur?",
-        "hint": "Glatt, wellig oder lockig."
+        "hint": "Wählen Sie die Struktur, die das Stück haben soll. Wenn Sie unsicher sind, wählen Sie die letzte Option."
       },
       "amount": {
-        "title": "Welche Menge?",
-        "hint": "Zum Beispiel Anzahl der Packungen oder Gramm. Wenn Sie es nicht wissen, lassen Sie das Feld leer; Sie werden persönlich beraten.",
-        "label": "Menge"
+        "title": "Welche Fülle, welche Maße?"
       },
       "contact": {
         "title": "Wohin darf die Antwort gehen?",
         "hint": "Mit dieser Anfrage kaufen Sie noch nichts. Sie erhalten einen Vorschlag mit festem Preis."
       }
+    },
+    "amount": {
+      "fullness": {
+        "title": "Wie viel Fülle wünschen Sie sich?",
+        "hint": "Gemessen an Ihrem eigenen Haar. Wie viele Packungen Sie dafür brauchen, erfahren Sie in der persönlichen Antwort.",
+        "label": "Packungen oder Gramm, falls Sie es schon wissen"
+      },
+      "area": {
+        "title": "Welche Stelle möchten Sie abdecken?",
+        "hint": "Mehrere Angaben sind möglich. Wenn Sie unsicher sind, lassen Sie die Auswahl leer; Sie werden persönlich beraten.",
+        "label": "Basisgröße",
+        "baseHint": "Maße in cm, falls Sie sie kennen, zum Beispiel 13 × 10."
+      },
+      "head": {
+        "title": "Wie groß ist Ihr Kopfumfang?",
+        "hint": "Mit einem Maßband einmal rund um den Kopf messen. Wenn Sie ihn nicht kennen, lassen Sie das Feld leer; Sie werden persönlich beraten.",
+        "label": "Kopfumfang in cm"
+      },
+      "free": {
+        "title": "Welche Fülle, welche Maße?",
+        "hint": "Zum Beispiel mehr Fülle am Oberkopf oder der Kopfumfang für eine Perücke. Wenn Sie es nicht wissen, lassen Sie das Feld leer; Sie werden persönlich beraten.",
+        "label": "Fülle oder Maße"
+      }
+    },
+    "fullness": {
+      "natural": "So voll wie mein eigenes Haar",
+      "more": "Etwas voller",
+      "much": "Deutlich voller",
+      "unsure": "Ich bin unsicher"
+    },
+    "areas": {
+      "scheitel": "Scheitel",
+      "oberkopf": "Oberkopf",
+      "haaransatz": "Haaransatz an der Stirn",
+      "hinterkopf": "Hinterkopf und Wirbel"
     },
     "systems": {
       "topper": "Topper",
@@ -1112,6 +1147,7 @@
       "glatt": "Glatt",
       "wellig": "Wellig",
       "lockig": "Lockig",
+      "kraus": "Kraus",
       "unsure": "Ich weiß es noch nicht"
     }
   },
@@ -1280,7 +1316,7 @@
     "hero": {
       "kicker": "Extensions · Echthaar · handgefertigt in Iserlohn",
       "title": "Ihr Haar. *Nur länger und voller.*",
-      "lead": "Mehr Länge, mehr Fülle und das Gefühl, wieder ganz Sie selbst zu sein. Feinstes Echthaar, in sieben Techniken von Hand verarbeitet. In drei Fragen finden Sie die Technik, die zu Ihrem Haar und Ihrem Alltag passt; alles Weitere klärt eine persönliche Beratung.",
+      "lead": "Mehr Länge, mehr Fülle und das Gefühl, wieder ganz Sie selbst zu sein. Feinstes Echthaar, in sieben Techniken von Hand verarbeitet. In vier Fragen finden Sie die Technik, die zu Ihrem Haar und Ihrem Alltag passt; alles Weitere klärt eine persönliche Beratung.",
       "ctaFinder": "Passende Technik finden",
       "ctaShop": "Sofort bestellbar",
       "priceFrom": "ab {price} je Packung",
@@ -1304,18 +1340,19 @@
     },
     "finder": {
       "kicker": "Technik-Finder",
-      "title": "In drei Fragen zur *passenden Technik*",
+      "title": "In vier Fragen zur *passenden Technik*",
       "lead": "Eine ehrliche Orientierung in einer halben Minute. Die endgültige Empfehlung erhalten Sie persönlich, bevor Sie bestellen.",
-      "step": "Frage {n} von 3",
+      "step": "Frage {n} von {total}",
       "back": "Zurück",
       "restart": "Neu starten",
       "q1": "Wer soll die Extensions einsetzen?",
       "q1a": "Ich selbst, wann ich möchte",
       "q1b": "Meine Friseurin, für jeden Tag",
-      "q2": "Wie ist Ihr Haar?",
+      "q2": "Wie kräftig ist Ihr Haar?",
       "q2a": "Eher fein oder dünn",
       "q2b": "Mittel bis kräftig",
-      "q2c": "Lockig",
+      "qStructure": "Welche Struktur hat Ihr Haar?",
+      "unsure": "Ich bin unsicher",
       "q3": "Was ist Ihnen am wichtigsten?",
       "q3a": "Länge für besondere Anlässe",
       "q3b": "Fülle, die bleibt",
@@ -1579,7 +1616,7 @@
     "note": "Produktbilder mit KI bearbeitet, Farben mit Rohfotos aus dem Atelier abgeglichen. Filme: echte Aufnahmen aus dem Atelier. Tape-In und Keratin-Bondings: auf Anfrage, als Zeichnung dargestellt.",
     "mega": {
       "title": "Extensions",
-      "text": "Sieben Techniken aus feinem Echthaar, handgefertigt in Iserlohn. Ihre finden Sie in drei Fragen.",
+      "text": "Sieben Techniken aus feinem Echthaar, handgefertigt in Iserlohn. Ihre finden Sie in vier Fragen.",
       "finder": "Technik-Finder starten",
       "all": "Alle Extensions ansehen",
       "toggle": "Techniken anzeigen",

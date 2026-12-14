@@ -3,8 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { Arrow } from "@/components/Arrow";
 import { Link } from "@/i18n/navigation";
 
-/** „Maßanfertigung“ als ruhiger Streifen: immer sichtbar, nie laut. `product` nimmt den Produktnamen mit in die Anfrage. */
-export async function CustomStrip({ product }: { product?: string }) {
+/**
+ * „Maßanfertigung“ als ruhiger Streifen: immer sichtbar, nie laut. `refId` nimmt die Katalognummer des Stücks mit
+ * (?ref=); die Anfrage zeigt Name, Nummer und Bild daraus und schickt den Bezug mit.
+ */
+export async function CustomStrip({ refId }: { refId?: number }) {
   const t = await getTranslations("custom.strip");
   return (
     <aside aria-labelledby="custom-strip-title" className="af-strip">
@@ -15,7 +18,7 @@ export async function CustomStrip({ product }: { product?: string }) {
         </h2>
         <p className="af-text">{t("text")}</p>
       </div>
-      <Link className="af-cta-frame" href={product ? { pathname: "/massanfertigung", query: { produkt: product } } : "/massanfertigung"}>
+      <Link className="af-cta-frame" href={refId ? { pathname: "/massanfertigung", query: { ref: String(refId) } } : "/massanfertigung"}>
         {t("cta")} <Arrow />
       </Link>
     </aside>

@@ -51,6 +51,13 @@
 .mf .mf-choice:hover input { border-color: var(--af-ink); }
 .mf .mf-choice:focus-within { outline: 0; }
 .mf .mf-choice:has(input:focus-visible) { outline: 2px solid var(--af-focus); outline-offset: 2px; }
+/* Mehrfachwahl (Stellen in Schritt 5): Kästchen mit Haken wie im Fundament, damit sie sich von den Kreisen unterscheidet */
+.mf .mf-choice input[type="checkbox"] { border-radius: 2px; }
+.mf .mf-choice input[type="checkbox"]::after { width: 10px; height: 6px; border: 1.5px solid var(--af-bg); border-top: 0; border-right: 0; border-radius: 0; background: none; transform: translateY(-1px) rotate(-45deg) scale(0); }
+.mf .mf-choice input[type="checkbox"]:checked { background: var(--af-ink); }
+.mf .mf-choice input[type="checkbox"]:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+/* Schritt 5: Auswahl und Zusatzfeld mit Abstand */
+.mf .mf-amount:not([hidden]) { display: grid; gap: 28px; }
 
 .mf-wiz__nav { padding-top: 8px; }
 .mf-wiz__nav .af-cta-gold { min-width: 160px; justify-content: center; }

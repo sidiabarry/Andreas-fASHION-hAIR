@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 
-import type { MethodId } from "@/lib/collection";
 import { rankMethods, type FinderAnswer } from "@/lib/finder";
+import type { MethodId } from "@/lib/hair-options";
 
 import { MethodDiagram } from "./MethodDiagram";
 
@@ -27,9 +27,10 @@ type Labels = {
   onRequest: string;
 };
 
-const KEYS = ["who", "hair", "goal"] as const;
+/** Reihenfolge der Fragen; `labels.questions` liefert sie in derselben Reihenfolge (Haarstärke und Struktur getrennt). */
+const KEYS = ["who", "thickness", "structure", "goal"] as const;
 
-/** Drei Fragen, eine ehrliche Empfehlung. Ergebnis verlinkt auf die Technik, die Packungen und die persönliche Bestätigung. */
+/** Vier Fragen, eine ehrliche Empfehlung. Ergebnis verlinkt auf die Technik, die Packungen und die persönliche Bestätigung. */
 export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmExternal }: { labels: Labels; methods: FinderMethod[]; inShop: MethodId[]; confirmHref: string; confirmExternal: boolean }) {
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState<Partial<FinderAnswer>>({});
@@ -40,6 +41,16 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
   const byId = new Map(methods.map((m) => [m.id, m]));
 
   const focusBox = () => requestAnimationFrame(() => box.current?.querySelector<HTMLElement>("input:checked, input, h3")?.focus());
+
+  /** Antwort merken und kurz danach weiter. Feste Zielfrage statt „+1“: ein Doppelklick überspringt keine Frage. */
+  const choose = (key: (typeof KEYS)[number], value: string) => {
+    setAnswer((prev) => ({ ...prev, [key]: value }));
+    const next = step + 1;
+    window.setTimeout(() => {
+      setStep(next);
+      focusBox();
+    }, 220);
+  };
 
   return (
     <div className="xf" ref={box}>
@@ -108,7 +119,7 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
         <fieldset className="xf__q" key={step}>
           <legend className="xf__legend">
             <span className="xf__step">
-              <span>{labels.step.replace("{n}", String(step + 1))}</span>
+              <span>{labels.step.replace("{n}", String(step + 1)).replace("{total}", String(KEYS.length))}</span>
               <i aria-hidden="true">
                 {KEYS.map((key, i) => (
                   <b data-on={i <= step || undefined} key={key} />
@@ -126,13 +137,18 @@ export function TechniqueFinder({ labels, methods, inShop, confirmHref, confirmE
                   <input
                     checked={checked}
                     name={`${id}-${key}`}
-                    onChange={() => {
-                      setAnswer((prev) => ({ ...prev, [key]: option.value }));
-                      // Wer selbst einsetzt, braucht die Haarfrage nicht für die Empfehlung – trotzdem alle Fragen stellen (ruhiger Ablauf)
-                      window.setTimeout(() => {
-                        setStep((s) => s + 1);
-                        focusBox();
-                      }, 220);
+                    // Wer selbst einsetzt, braucht die Haarfragen nicht für die Empfehlung – trotzdem alle Fragen stellen (ruhiger Ablauf)
+                    onChange={() => choose(key, option.value)}
+                    // Nach „Zurück“ ist die frühere Antwort schon gewählt; ein erneuter Klick bestätigt sie
+                    onClick={() => {
+                      if (checked) choose(key, option.value);
+                    }}
+                    // … ebenso Leertaste oder Enter (auf einer schon gewählten Option löst der Browser keinen Klick aus)
+                    onKeyDown={(event) => {
+                      if (checked && (event.key === " " || event.key === "Enter")) {
+                        event.preventDefault();
+                        choose(key, option.value);
+                      }
                     }}
                     type="radio"
                     value={option.value}

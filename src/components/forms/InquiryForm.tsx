@@ -12,12 +12,36 @@ import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
 import { unitText } from "@/components/cart/unitText";
+import type { CustomSystem } from "@/lib/custom-request";
+import { METHOD_IDS } from "@/lib/hair-options";
 import { INQUIRY_TOPICS } from "@/lib/validation";
 import type { InquiryTopic } from "@/lib/validation";
 import { sendInquiry } from "@/server/actions";
 import type { FormState } from "@/server/actions";
 
-export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotice, fixedTopic = false, wizard = false }: { topic: InquiryTopic; product: string; ownerEmail: string; b2bNotice: string; fixedTopic?: boolean; wizard?: boolean }) {
+/**
+ * Anfrage (alle Themen) bzw. mit `wizard` die Maßanfertigung in sechs Schritten. `reference` ist die schon geprüfte
+ * Katalognummer des Bezugsstücks (?ref=), `initialSystem` die daraus abgeleitete Vorauswahl im Assistenten.
+ */
+export function InquiryForm({
+  topic: initialTopic,
+  product,
+  ownerEmail,
+  b2bNotice,
+  fixedTopic = false,
+  wizard = false,
+  reference,
+  initialSystem,
+}: {
+  topic: InquiryTopic;
+  product: string;
+  ownerEmail: string;
+  b2bNotice: string;
+  fixedTopic?: boolean;
+  wizard?: boolean;
+  reference?: number;
+  initialSystem?: CustomSystem | "";
+}) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const cart = useCart();
@@ -72,7 +96,15 @@ export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotic
     <Field error={err("phone")} label={t("inquiry.phone")} name="phone" optionalLabel={t("common.optional")}>
       {(p) => <input {...p} className="af-ui-field" autoComplete="tel" inputMode="tel" maxLength={40} type="tel" />}
     </Field>
-    <Field error={err("message")} hint={t("inquiry.healthNote")} label={t("inquiry.message")} name="message" required requiredLabel={t("common.required")}>
+    {/* Fotos kann das Formular nicht annehmen: Hinweis am Farbfeld, wo es eines gibt (Extensions, Assistent), sonst hier */}
+    <Field
+      error={err("message")}
+      hint={wizard || topic === "extensions" || topic === "salon" ? t("inquiry.healthNote") : `${t("inquiry.photoNote")} ${t("inquiry.healthNote")}`}
+      label={t("inquiry.message")}
+      name="message"
+      required
+      requiredLabel={t("common.required")}
+    >
       {(p) => <textarea {...p} className="af-ui-field" maxLength={1600} placeholder={t(`inquiry.intro.${topic}.hint`)} />}
     </Field>
     <div className="af-check">
@@ -101,7 +133,7 @@ export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotic
   );
 
   if (wizard) {
-    return <CustomWizard action={action} alertRef={alertRef} contact={contact} errorText={errorText} initialProduct={product} pending={pending} locale={locale} />;
+    return <CustomWizard action={action} alertRef={alertRef} contact={contact} errorText={errorText} initialProduct={product} initialSystem={initialSystem} locale={locale} pending={pending} reference={reference} />;
   }
 
   return (
@@ -114,6 +146,7 @@ export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotic
       <input name="locale" type="hidden" value={locale} />
       <StartedAt />
       <input name="product" type="hidden" value={product} />
+      {reference ? <input name="ref" type="hidden" value={reference} /> : null}
       <input name="items" type="hidden" value={selection.map((item) => item.product.slug).join(",")} />
       <Honeypot />
       {fixedTopic ? (
@@ -147,7 +180,8 @@ export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotic
             {(p) => (
               <select {...p} className="af-ui-field af-ui-select" defaultValue="">
                 <option value="">–</option>
-                {(["butterfly", "genius", "invisible", "tape", "keratin", "clip"] as const).map((m) => (
+                {/* Alle Techniken aus der gemeinsamen Liste (wie Assistent und Finder), auch das extra dünne Tressenband */}
+                {METHOD_IDS.map((m) => (
                   <option key={m} value={m}>
                     {t(`extensions.${m}`)}
                   </option>
@@ -160,7 +194,8 @@ export function InquiryForm({ topic: initialTopic, product, ownerEmail, b2bNotic
             <Field error={err("length")} label={t("inquiry.length")} name="length" optionalLabel={t("common.optional")}>
               {(p) => <input {...p} className="af-ui-field" maxLength={60} />}
             </Field>
-            <Field error={err("color")} label={t("inquiry.color")} name="color" optionalLabel={t("common.optional")}>
+            {/* Fotos kann das Formular nicht annehmen: derselbe Hinweis wie im Farbschritt der Maßanfertigung */}
+            <Field error={err("color")} hint={t("inquiry.photoNote")} label={t("inquiry.color")} name="color" optionalLabel={t("common.optional")}>
               {(p) => <input {...p} className="af-ui-field" maxLength={80} />}
             </Field>
           </div>

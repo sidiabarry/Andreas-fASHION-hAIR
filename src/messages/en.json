@@ -642,12 +642,14 @@
       }
     },
     "about": "Your question is about: {product}",
+    "reference": "Your enquiry about",
     "selection": "Your selection",
     "name": "Your name",
     "email": "E-mail",
     "phone": "Phone or WhatsApp",
     "message": "Your message",
     "healthNote": "Please do not share any health information (for example diagnoses or treatments). Hair colour, length and your wishes are enough for choosing.",
+    "photoNote": "Photos cannot be attached here. You can send a photo of your hair in daylight after your enquiry, via WhatsApp or by email.",
     "privacy": "I have read the <link>privacy policy</link>. My details will only be used to answer my enquiry.",
     "telegramConsent": "Optional: my enquiry may also be forwarded to Andréia via the Telegram messenger so that she can reply sooner. Telegram is based outside the EU; my data may not be protected to an equivalent standard there (details in the <link>privacy policy</link>). I can withdraw this consent at any time.",
     "submit": "Send enquiry",
@@ -1029,7 +1031,7 @@
       },
       "photo": {
         "title": "Send a photo",
-        "text": "Easiest via WhatsApp, otherwise with an enquiry."
+        "text": "Via WhatsApp or by email. In the form, you first describe your wish without a photo."
       },
       "answer": {
         "title": "An honest recommendation",
@@ -1075,22 +1077,55 @@
       },
       "color": {
         "title": "Which colour?",
-        "hint": "Describe the shade in your own words. You can send a photo of your hair in daylight after the enquiry via WhatsApp or as a reply to the email.",
+        "hint": "Describe the shade in your own words.",
         "label": "Hair colour"
       },
       "structure": {
         "title": "Which texture?",
-        "hint": "Straight, wavy or curly."
+        "hint": "Choose the texture the piece should have. If you are unsure, pick the last option."
       },
       "amount": {
-        "title": "Which amount?",
-        "hint": "For example the number of packs or grams. If you don't know, leave the field empty; you'll be advised personally.",
-        "label": "Amount"
+        "title": "How full, what size?"
       },
       "contact": {
         "title": "Where should the reply go?",
         "hint": "With this enquiry you're not buying anything yet. You'll receive a proposal with a fixed price."
       }
+    },
+    "amount": {
+      "fullness": {
+        "title": "How much fullness would you like?",
+        "hint": "Compared with your own hair. You'll find out how many packs you need for this in the personal reply.",
+        "label": "Packs or grams, if you already know"
+      },
+      "area": {
+        "title": "Which area would you like to cover?",
+        "hint": "You can choose more than one. If you are unsure, leave the selection empty; you'll be advised personally.",
+        "label": "Base size",
+        "baseHint": "Measurements in cm, if you know them, for example 13 × 10."
+      },
+      "head": {
+        "title": "What is your head circumference?",
+        "hint": "Measure once around your head with a tape measure. If you don't know it, leave the field empty; you'll be advised personally.",
+        "label": "Head circumference in cm"
+      },
+      "free": {
+        "title": "How full, what size?",
+        "hint": "For example more fullness on top, or the head circumference for a wig. If you don't know, leave the field empty; you'll be advised personally.",
+        "label": "Fullness or measurements"
+      }
+    },
+    "fullness": {
+      "natural": "As full as my own hair",
+      "more": "A little fuller",
+      "much": "Noticeably fuller",
+      "unsure": "I'm not sure"
+    },
+    "areas": {
+      "scheitel": "Parting",
+      "oberkopf": "Top of the head",
+      "haaransatz": "Front hairline",
+      "hinterkopf": "Back of the head and whorl"
     },
     "systems": {
       "topper": "Topper",
@@ -1112,6 +1147,7 @@
       "glatt": "Straight",
       "wellig": "Wavy",
       "lockig": "Curly",
+      "kraus": "Coily",
       "unsure": "I do not know yet"
     }
   },
@@ -1280,7 +1316,7 @@
     "hero": {
       "kicker": "Extensions · human hair · handmade in Iserlohn",
       "title": "Your hair. *Just longer and fuller.*",
-      "lead": "More length, more fullness, and the feeling of being entirely yourself again. The finest human hair, worked by hand in seven techniques. Three questions lead you to the technique that suits your hair and your everyday life; everything else is settled in a personal consultation.",
+      "lead": "More length, more fullness, and the feeling of being entirely yourself again. The finest human hair, worked by hand in seven techniques. Four questions lead you to the technique that suits your hair and your everyday life; everything else is settled in a personal consultation.",
       "ctaFinder": "Find your technique",
       "ctaShop": "Ready to order",
       "priceFrom": "from {price} per pack",
@@ -1304,18 +1340,19 @@
     },
     "finder": {
       "kicker": "Technique finder",
-      "title": "Three questions to your *perfect technique*",
+      "title": "Four questions to your *perfect technique*",
       "lead": "Honest guidance in half a minute. You receive the final recommendation personally before you order.",
-      "step": "Question {n} of 3",
+      "step": "Question {n} of {total}",
       "back": "Back",
       "restart": "Start again",
       "q1": "Who should put the extensions in?",
       "q1a": "Me, whenever I like",
       "q1b": "My hairdresser, for every day",
-      "q2": "What is your hair like?",
+      "q2": "How fine or thick is your hair?",
       "q2a": "Rather fine or thin",
       "q2b": "Medium to thick",
-      "q2c": "Curly",
+      "qStructure": "What is your hair's texture?",
+      "unsure": "I'm not sure",
       "q3": "What matters most to you?",
       "q3a": "Length for special occasions",
       "q3b": "Fullness that lasts",
@@ -1579,7 +1616,7 @@
     "note": "Product images edited with AI, colours checked against raw photos from the atelier. Films: real footage from the atelier. Tape-in and keratin bonds: on request, shown as drawings.",
     "mega": {
       "title": "Extensions",
-      "text": "Seven techniques in fine human hair, handmade in Iserlohn. Find yours in three questions.",
+      "text": "Seven techniques in fine human hair, handmade in Iserlohn. Find yours in four questions.",
       "finder": "Start the technique finder",
       "all": "View all extensions",
       "toggle": "Show techniques",
