@@ -16,6 +16,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
 import { placeOrder } from "@/server/actions";
 import { track } from "@/lib/funnel-client";
+import { tieUnits } from "@/lib/tieUnits";
 
 export type CheckoutLegal = {
   buyButton: string;
@@ -290,7 +291,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
               <li className="af-sum__row" key={product.slug}>
                 <span>
                   {quantity > 1 ? `${quantity} × ` : ""}
-                  {product.name}, {product.subtitle}
+                  {tieUnits(`${product.name}, ${product.subtitle}`)}
                   {product.unit ? <small className="af-note" style={{ display: "block" }}>{unitText(t, product.unit, locale)}</small> : null}
                 </span>
                 <span>{formatPrice(product.priceCents * quantity, locale)}</span>

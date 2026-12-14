@@ -6,6 +6,7 @@ import type { Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
+import { tieUnits } from "@/lib/tieUnits";
 
 export async function ProductCard({ product, locale, sold, priority }: { product: Product; locale: Locale; sold?: boolean; priority?: boolean }) {
   const t = await getTranslations({ locale, namespace: "product" });
@@ -30,8 +31,8 @@ export async function ProductCard({ product, locale, sold, priority }: { product
           </span>
         ) : null}
       </CardMedia>
-      <span className="af-card__name">{text.name.replace(/(\d+) (cm|g|ml)\b/g, "$1\u00a0$2")}</span>
-      <p className="af-card__sub">{text.subtitle}</p>
+      <span className="af-card__name">{tieUnits(text.name)}</span>
+      <p className="af-card__sub">{tieUnits(text.subtitle)}</p>
       {/* Preis und Grundpreis als Gruppe; Länge steht im Namen, Farbton, Struktur und Teilezahl im Untertitel (kein Doppel) */}
       <div className="af-card__buy">
         <p className="af-card__row">
