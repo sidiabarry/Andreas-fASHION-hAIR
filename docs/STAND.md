@@ -3,6 +3,20 @@
 Aktueller Stand, offene Punkte und Arbeitsweise: **`docs/UEBERGABE.md`** (21.11.2026).
 Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
+## Stand 14.12.2026, abends (Award-Audit Runde 2)
+
+Alle Seiten am Handy und Desktop gesichtet (ganze Seiten, echte Bildschirme), Mängel nach Wirkung behoben.
+
+- **Herren 241 und 238:** Statt der portugiesischen Werbeflyer eigene Produktbilder (`public/assets/products/241.jpg`, `238.jpg`, `restyled: false`, `originals: []` wie 422–428). 241: das Haarsystem aus dem Flyer freigestellt (ohne Siegel, ohne KI) auf dunklem Atelierhintergrund; 238 (Maßanfertigung): die Linienzeichnung `bedarf-maenner.svg` hell auf Dunkel, ehrlich als Zeichnung.
+- **Shop (Runde 2 B):** Galerie mit eigenem Vollbild-Symbol (vier Ecken) statt zweiter Lupe, Lupe nur mit Maus; Merkblatt und Fragen am Desktop nebeneinander; Wischleisten laufen an den Rändern weich aus; leerer Warenkorb, leere Merkliste und 404 zeigen die Bereichskarten (`CategoryWays`); feine Kante an allen Kartenbildern; neutraler Alt-Text für unbearbeitete Bilder (`product.imageAltPlain`).
+- **Zahl und Einheit nie getrennt:** `tieUnits()` (`src/lib/tieUnits.ts`, Test `tests/unit/tie-units.test.ts`) setzt geschützte Leerzeichen in Karte, Produktseite, Warenkorb-Fenster, Warenkorb, Kasse, Merkliste, Sticky-Leiste und Grundpreis. Daten, JSON-LD und Meta unverändert.
+- **Startseite und Kontakt (Runde 2 A):** Andréia als redaktionelle Doppelseite (großes Porträt 4:5, Zitat groß in der Antiqua); „Welche Technik passt zu Ihnen?“ zeigt die Kupferstich-Tafel der gewählten Methode im Passepartout statt eines Fotos mit Weißfläche; „Ausgewählte Stücke“ mit leisen Textlinks statt drei Pillen; Kontaktseite mit Porträt, Name und „Gründerin und Inhaberin“. Keine neuen Texte.
+- **Titelbild am Desktop höher (Wunsch des Inhabers):** Ab 1100 px und 16:10 füllt das Bild den ersten Bildschirm bis auf die Kopfzeile „Wonach suchen Sie?“; die Bereiche beginnen genau an der Unterkante. Das Bild wird nicht vergrößert, es zeigt mehr Schulter, Kleid und Haar (bei 1811 × 820 rund 100 px mehr). Fast quadratische Fenster und Tablets wie bisher.
+- **Warmer Studiogrund:** Zwölf gelieferte Bilder (422, 423, 424, 426, 427-2) standen auf reinweißem Grund; nur die Grundfläche ist jetzt Elfenbein wie bei den übrigen Extensions, Haar unverändert (`scripts/produktbilder/grund-elfenbein.py`, README Punkt 6).
+- **Geprüft:** `npm run verify` (115 Tests), Build, axe auf 20 Seiten × 2 Größen ohne Verstoß, kein Überlauf, Sichtprüfung 390/768/1440 und acht Desktop-Fenstergrößen.
+- **Risiko:** `src/components/home/i18n/*.mjs` sind veraltet (rund 85 Schlüssel weichen von `src/messages/*.json` ab, `pt.mjs` fehlt). `apply.mjs` nicht ausführen, bis die Quellen neu erzeugt sind.
+- **Offen (Inhaberin):** Bedeutung von „(R)“ in Produkt 420; zweites Porträt, damit Start-, Über- und Kontaktseite nicht dasselbe Foto zeigen; darf auf der Kontaktseite stehen, dass sie Nachrichten selbst beantwortet?
+
 ## Stand 14.12.2026 (Atelier Royal, live)
 
 Gestaltungssystem: `docs/DESIGN-ROYAL.md`. Ganze Seite in vier Bereichen umgestellt (Fundament/Rahmen, Shop, Startseite + Über Andréia, Inhaltsseiten), vorhandene Elemente recycelt; Notizen der Agenten lagen in den Worktrees unter `.coordination/findings/{fundament,shop,home,inhalte}-royal.md`.
