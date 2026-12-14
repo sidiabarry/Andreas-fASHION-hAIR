@@ -59,7 +59,8 @@ export function organizationJsonLd(input: { description: string; slogan: string;
     description: input.description,
     email: company.email,
     founder: { "@type": "Person", "@id": ids.founder(), name: FOUNDER_NAME, url: input.aboutUrl },
-    image: `${base}/og.png`,
+    // Echtes Foto der Inhaberin im Atelier; das Titelbild der Startseite ist ein KI-Symbolbild und zeigt nicht das Geschäft
+    image: `${base}/assets/og/andreia.jpg`,
     logo: `${base}/icon-512.png`,
     name: company.brandName,
     openingHoursSpecification: company.openingHours

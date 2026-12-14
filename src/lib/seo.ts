@@ -11,7 +11,7 @@ import es from "../messages/es.json";
 import pt from "../messages/pt.json";
 import { formatPrice } from "./money";
 
-/** Alternativtext des Standard-Vorschaubilds /og.png je Sprache (geteilte Links, Bildersuche). */
+/** Alternativtext des Standard-Vorschaubilds je Sprache (geteilte Links, Bildersuche); Bild: /assets/og/site-<sprache>.jpg. */
 const OG_ALT: Record<Locale, string> = { de: de.meta.ogAlt, en: en.meta.ogAlt, es: es.meta.ogAlt, pt: pt.meta.ogAlt };
 
 export function siteUrl(): string {
@@ -46,7 +46,7 @@ export function pageMetadata(input: {
   title?: string;
   description?: string;
   noindex?: boolean;
-  /** Vorschaubild im Querformat 1200 × 630 (Standard: /og.png mit Alternativtext aus `meta.ogAlt`). */
+  /** Vorschaubild im Querformat 1200 × 630 (Standard: /assets/og/site-<sprache>.jpg aus scripts/og-karten.mjs, Alternativtext aus `meta.ogAlt`). */
   image?: string;
   imageAlt?: string;
 }): Metadata {
@@ -56,7 +56,7 @@ export function pageMetadata(input: {
     openGraph: {
       alternateLocale: LOCALES.filter((l) => l !== input.locale).map((l) => LOCALE_TAGS[l].replace("-", "_")),
       description: input.description,
-      images: [{ alt: input.imageAlt ?? (input.image ? undefined : OG_ALT[input.locale]), height: 630, url: input.image ?? "/og.png", width: 1200 }],
+      images: [{ alt: input.imageAlt ?? (input.image ? undefined : OG_ALT[input.locale]), height: 630, url: input.image ?? `/assets/og/site-${input.locale}.jpg`, width: 1200 }],
       locale: LOCALE_TAGS[input.locale].replace("-", "_"),
       siteName: company.brandName,
       title: input.title,

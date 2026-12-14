@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    background_color: "#100e0d",
+    background_color: "#fbf7f1",
     description: "Echthaar-Extensions, Topper, Perücken und Haarsysteme aus dem Atelier in Iserlohn.",
     display: "browser",
     icons: [
@@ -14,6 +14,6 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Andréia's Fashion Hair",
     short_name: "Andréia's",
     start_url: "/",
-    theme_color: "#100e0d",
+    theme_color: "#fbf7f1",
   };
 }
