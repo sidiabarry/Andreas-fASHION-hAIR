@@ -17,6 +17,15 @@ import { LocaleLinks, PrefsMenu, UnitSegment } from "./MenuPrefs";
 
 export type NavMethod = { id: MethodId; image: string | null; onRequest: boolean };
 
+/** Kapitelziffern im Handy-Menü (römisch, wie in den Kapiteln der Seiten) */
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
+
+const WhatsAppGlyph = () => (
+  <svg aria-hidden="true" fill="currentColor" height="18" viewBox="0 0 24 24" width="18">
+    <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.6 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5Zm0 1.6a6.9 6.9 0 1 1-3.6 12.8l-.3-.2-2.4.6.6-2.3-.2-.3A6.9 6.9 0 0 1 12 5.1Zm-3 3.2c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5Z" />
+  </svg>
+);
+
 const Chevron = ({ dir = "down" }: { dir?: "down" | "right" | "left" }) => (
   <svg aria-hidden="true" className="af-chev" data-dir={dir} fill="none" height="12" viewBox="0 0 12 12" width="12">
     <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.3" />
@@ -37,6 +46,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
   const [open, setOpen] = useState(false);
   const [level, setLevel] = useState<"main" | "ext">("main");
   const [mega, setMega] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const megaTimer = useRef<number | undefined>(undefined);
   const menuButton = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -51,6 +61,14 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
     setLevel("main");
     setMega(false);
   }
+
+  // Haarlinie unter der Kopfzeile erst, wenn die Seite darunter läuft
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Extensions-Panel: Escape schließt
   useEffect(() => {
@@ -120,7 +138,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
 
   return (
     <>
-      <header className="af-nav" data-sheet={open || undefined}>
+      <header className="af-nav" data-scrolled={scrolled || undefined} data-sheet={open || undefined}>
         <div className="af-wrap af-nav__in">
           <Link className="af-homelink" href="/">
             <Logo claim priority size={40} />
@@ -195,7 +213,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
                 <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.9 3.8 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.4 0 5.5 3.4 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4Z" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </Link>
-            <Link aria-label={t("common.cartWithCount", { count })} className="af-bag af-glass af-glass--lens" href="/warenkorb">
+            <Link aria-label={t("common.cartWithCount", { count })} className="af-bag af-glass" data-count={count} href="/warenkorb">
               <svg aria-hidden="true" className="af-bag__icon" fill="none" height="19" viewBox="0 0 24 24" width="19">
                 <path d="M5.4 8.6h13.2l-1 11a1.7 1.7 0 0 1-1.7 1.5H8.1a1.7 1.7 0 0 1-1.7-1.5l-1-11Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
                 <path d="M9 8.6V7.2a3 3 0 0 1 6 0v1.4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
@@ -236,7 +254,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
             <ol className="af-sheet__list">
               <li style={{ "--i": 0 } as React.CSSProperties}>
                 <button aria-expanded={level === "ext"} className="af-sheet__item" data-autofocus="" onClick={() => setLevel("ext")} type="button">
-                  <i>01</i>
+                  <i aria-hidden="true">{ROMAN[0]}</i>
                   <span>
                     <b>{t("nav.extensions")}</b>
                     <small>{t("nav.desc.extensions")}</small>
@@ -247,7 +265,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
               {primary.map((item, i) => (
                 <li key={item.key} style={{ "--i": i + 1 } as React.CSSProperties}>
                   <Link aria-current={typeof item.href === "string" ? current(item.href) : undefined} className="af-sheet__item" href={item.href}>
-                    <i>{String(i + 2).padStart(2, "0")}</i>
+                    <i aria-hidden="true">{ROMAN[i + 1]}</i>
                     <span>
                       <b>{item.label}</b>
                       <small>{item.desc}</small>
@@ -261,15 +279,16 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
               <p className="af-sheet__consulttitle">{t("nav.consultTitle")}</p>
               <p className="af-sheet__consulttext">{t("nav.consultText")}</p>
               <div className="af-sheet__consultcta">
+                <Link className="af-sheet__btn af-sheet__btn--gold" href="/anfrage">
+                  {t("nav.consultRequest")}
+                </Link>
                 {whatsapp ? (
-                  <a className="af-sheet__btn af-sheet__btn--gold" href={whatsapp} rel="noopener noreferrer" target="_blank">
+                  <a className="af-sheet__btn" href={whatsapp} rel="noopener noreferrer" target="_blank">
+                    <WhatsAppGlyph />
                     {t("nav.consultWhatsapp")}
                     <span className="af-sr"> {t("common.newTab")}</span>
                   </a>
                 ) : null}
-                <Link className="af-sheet__btn" href="/anfrage">
-                  {t("nav.consultRequest")}
-                </Link>
               </div>
             </aside>
 

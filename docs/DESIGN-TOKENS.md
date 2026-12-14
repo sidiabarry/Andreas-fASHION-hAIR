@@ -43,7 +43,7 @@ Alle mit `latin-ext` (Polnisch, Türkisch).
 
 ## Maße
 
-`--af-radius-s|…|xl` (12/16/22/28 px), `--af-space-1…9` (4–96 px), `--af-section` (Abschnittsabstand), `--af-nav-h` (72 px, fixierte Kopfleiste), `--af-touch` (44 px Mindestzielgröße), `--af-wrap` (Inhaltsbreite).
+Seit „Atelier Royal“ (14.12.2026, siehe unten): `--af-radius-s` / `--af-radius` 2 px (Knöpfe, Felder, Tags), `--af-radius-l` / `--af-radius-xl` 0 (Bilder, Karten, Bänder). `--af-space-1…9` (4–96 px), `--af-section` clamp(72 px, 9vw, 128 px), `--af-gutter` clamp(24 px, 4vw, 64 px), `--af-wrap` min(1240 px, 100 % − 2 × Randabstand), `--af-measure` 62ch (Lesemaß), `--af-btn-h` 52 px (Knöpfe, Felder), `--af-nav-h` (72 px, fixierte Kopfleiste), `--af-touch` (44 px Mindestzielgröße).
 
 ## Lichtatelier (hell, seit 21.11.2026)
 
@@ -56,9 +56,35 @@ Der Auftraggeber wollte die Seite durchgehend hell („hell ist fröhlicher und 
 | `--af-gold` | `#8c5e06` | Gold als **Text und Linie** (5,3:1) |
 | `--af-gold-fill` + `--af-on-gold` | `#e8ae23` + `#1e1813` | Gold als **Fläche**, Schrift immer dunkel (8,8:1) |
 | `--af-cream` / `--af-blush` | `#f8eed9` / `#f7e4d8` | warme Lichtschimmer |
-| `--af-shadow-s/-/-l` | warme Schatten | Karten, Kacheln, Bilder |
+| `--af-shadow-s/-/-l` | überholt, siehe Atelier Royal | – |
 | `--af-focus` | `#1e1813` | Fokusring |
 
-- **Glas:** `.af-glass` ist Elfenbein-Glas, `.af-glass--gold` goldgetöntes Glas mit leuchtender Lichtkante und dunkler Schrift (Hauptknöpfe), gewählte Filter dunkles Glas. Plaketten auf Bildern sind Elfenbein-Glas.
+- **Glas:** überholt – seit Atelier Royal flach (siehe unten).
 - **Dunkle Inseln** nur, wo Text auf einem Foto steht: `.af-ondark` (Film-Kachel, Maßanfertigungs-Kachel im Hero) und die gerahmte Abschlusskarte `.close` der Startseite.
 - **Hero „Schaufenster“** (`HeroShowcase.tsx`, `.af-hx*`): Versprechen mit Live-Zahl echter Einzelstücke und Einstiegen nach Bedarf, der Film „Wie neu geboren“ als eine 15-s-Datei (`public/assets/world/journey*.mp4`, quadratisch zugeschnitten) mit Kapitelstrichen und Pause-Knopf, Extensions mit Preis und Grundpreis im Wechsel, Kachel Maßanfertigung.
+
+## Atelier Royal (seit 14.12.2026, verbindlich: `docs/DESIGN-ROYAL.md`)
+
+Ersetzt die Glas- und Schattenwelt des Lichtateliers. Namen bleiben, Werte sind neu.
+
+| Token | Wert | Verwendung |
+| --- | --- | --- |
+| `--af-rule` | `rgba(30,24,19,.14)` | Haarlinien (Abschnitte, Listen, Kopfzeile beim Scrollen) |
+| `--af-rule-strong` | `rgba(30,24,19,.28)` | Unterstriche, Tag-Rahmen, Social-Kreise |
+| `--af-ink-deep` | `#0d0a08` | Primärknopf beim Überfahren |
+| `--af-ivory` | `#f7f0e5` | Primärknopf auf Fotos (`.af-ondark`, umgekehrt) |
+| `--af-shadow-s` / `--af-shadow` | `0 0 #0000` | **kein Schatten** (gültiger Nullwert, auch in Listen) |
+| `--af-shadow-l` | Haarlinie + weicher Fallschatten | nur schwebende Ebenen (Mega-Panel, Sprachmenü, Einstellungen) |
+
+In `.af-ondark` und `.af-zone-dark` sind `--af-rule`/`--af-rule-strong` hell umdefiniert.
+
+**Knöpfe – genau drei Arten** (Geist 600, 0.8125rem, Versalien .14em, 52 px, Ecke 2 px):
+
+1. **Primär** (Tinte, Schrift Elfenbein; Pfeil gleitet 4 px): `.af-cta-gold`, `.af-cta-band`, `.af-cta-add`, `.af-glass--gold`, `.h-btn--gold`, `.af-sheet__btn--gold`, `.af-mega__cta`. Auf Fotos (`.af-ondark`) umgekehrt: Elfenbein `#f7f0e5`, Schrift Tinte.
+2. **Sekundär** (1 px Tinte, durchsichtig): `.af-glass`, `.h-btn`, `.af-cta-frame`, `.af-chip`, `.af-sheet__btn`, `.af-seg-btn`. WhatsApp ist Sekundär mit Tinten-Glyphe, nie grün.
+3. **Textlink** (1 px Unterstrich, 4 px Abstand, Gold beim Überfahren): `.af-cta-line`, `.af-link`, `.af-mega__all`, `.af-sheet__all`.
+
+**Auswahl:** unterstrichenes Wort (`.af-tab`) oder 2-px-Tag (`.af-pill`, `.af-choice`, `.af-chips`); aktiv = Tinte; Ziel ≥ 44 px.
+**Glas abgeschafft:** `.af-glass*` sind flach (kein backdrop-filter, kein Verlauf, kein Glanz). `.af-glass--badge` = Elfenbein-Plakette mit Mono-Schrift.
+**Felder:** 52 px, 2 px Ecke, 1 px `--af-field-line`, Fokus Tinte + Ring, Beschriftung darüber, Fehler mit 3-px-Balken links.
+**Demo-Hinweis:** senkrechtes Schild im linken Randabstand (19 px), Erklärtext nur für Screenreader/`title`.

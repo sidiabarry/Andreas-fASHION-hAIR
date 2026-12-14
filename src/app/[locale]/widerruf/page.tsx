@@ -26,14 +26,14 @@ export default async function WithdrawalPolicyPage({ params }: PageProps<"/[loca
   return (
     <LegalPage fields={["ownerFullName"]} locale={locale as Locale} page="widerruf" title={t("withdrawal")}>
       <JsonLd data={returnPolicyPageJsonLd(locale as Locale)} />
-      <div className="af-hero-actions" style={{ marginTop: 36 }}>
-        <Link className="af-cta-gold af-glass af-glass--gold" href="/widerruf/erklaeren">
+      <div className="af-legal__action">
+        <Link className="af-cta-gold" href="/widerruf/erklaeren">
           {t("withdrawCta")} <Arrow />
         </Link>
       </div>
       {muster.lines.length ? (
-        <section aria-labelledby="muster-title" className="af-prose af-review" lang={legal.lang} style={{ marginTop: 44 }}>
-          <h2 id="muster-title" style={{ marginTop: 0 }}>
+        <section aria-labelledby="muster-title" className="af-prose af-legal__muster" lang={legal.lang}>
+          <h2 id="muster-title">
             {muster.title}
           </h2>
           {muster.lines.map((line) => (

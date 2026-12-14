@@ -21,10 +21,10 @@ export function NewsletterForm() {
       <input name="locale" type="hidden" value={locale} />
       <StartedAt />
       <Honeypot />
+      <label className="af-news__label" htmlFor="nl-email">
+        {t("newsletter.email")}
+      </label>
       <div className="af-news">
-        <label className="af-sr" htmlFor="nl-email">
-          {t("newsletter.email")}
-        </label>
         <input autoComplete="email" className="af-ui-field" id="nl-email" name="email" required type="email" />
         <button aria-busy={pending} disabled={pending} type="submit">
           {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}

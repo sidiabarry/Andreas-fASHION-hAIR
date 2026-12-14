@@ -1,28 +1,46 @@
 import { getTranslations } from "next-intl/server";
 
 import { Arrow } from "@/components/Arrow";
-import { HairStage } from "@/components/fx/HairStage";
+import { Logo } from "@/components/Logo";
 import { Link } from "@/i18n/navigation";
 
-/** 404: ruhige dunkle Bühne, das Haar der Startseite ordnet sich leise im Hintergrund. */
+/** 404: ruhiges Elfenbein-Blatt mit dem Phönix, ein Hauptweg (Kollektion), darunter die übrigen Wege des Hauses. */
 export default async function NotFound() {
-  const t = await getTranslations("notFound");
+  const t = await getTranslations();
   return (
-    <main className="af-lost">
-      <title>{t("metaTitle")}</title>
+    <main className="af-lost af-zone-light" data-zone="light">
+      <title>{t("notFound.metaTitle")}</title>
       <meta content="noindex" name="robots" />
-      <HairStage mscale={0.8} mx={0.5} my={0.22} scale={0.75} x={0.72} y={0.45} />
       <div className="af-wrap">
         <div className="af-lost__body">
-          <p className="af-mono">{t("kicker")}</p>
-          <h1 className="af-h1">{t("title")}</h1>
-          <p className="af-lead">{t("lead")}</p>
+          <span className="af-lost__crest">
+            <Logo size={76} variant="mark" />
+          </span>
+          <p className="af-mono">{t("notFound.kicker")}</p>
+          <h1 className="af-h1">{t("notFound.title")}</h1>
+          <p className="af-lead">{t("notFound.lead")}</p>
           <div className="af-lost__links">
-            <Link className="af-cta-gold af-glass af-glass--gold" data-magnetic="" href="/kollektion">
-              {t("cta")} <Arrow />
+            <Link className="af-cta-gold" href="/kollektion">
+              {t("notFound.cta")} <Arrow />
             </Link>
-            <Link href="/extensions">{t("extensions")}</Link>
+            <Link className="af-cta-line" href="/extensions">
+              {t("notFound.extensions")}
+            </Link>
           </div>
+          <ul className="af-lost__ways">
+            <li>
+              <Link href="/">{t("common.home")}</Link>
+            </li>
+            <li>
+              <Link href="/massanfertigung">{t("nav.custom")}</Link>
+            </li>
+            <li>
+              <Link href="/ueber-andrea">{t("nav.about")}</Link>
+            </li>
+            <li>
+              <Link href="/kontakt">{t("nav.contact")}</Link>
+            </li>
+          </ul>
         </div>
       </div>
     </main>
