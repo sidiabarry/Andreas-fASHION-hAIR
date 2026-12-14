@@ -67,6 +67,27 @@ function validate(values: Values): Record<string, string> {
   return errors;
 }
 
+/**
+ * Am Desktop läuft die Übersicht mit (CSS: sticky ab 961 px). Ist sie höher als der Bildschirm, wird `top` negativ:
+ * Der obere Teil rollt weg, der Bestellknopf bleibt unten im Blick. Am Handy steht sie still, der Wert bleibt ungenutzt.
+ */
+function pinSummary(element: HTMLDivElement | null) {
+  if (!element) return;
+  const update = () => {
+    const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--af-nav-h")) || 72;
+    const top = Math.min(nav + 24, window.innerHeight - element.offsetHeight - 24);
+    element.style.setProperty("--ksum-top", `${Math.round(top)}px`);
+  };
+  update();
+  const observer = new ResizeObserver(update);
+  observer.observe(element);
+  window.addEventListener("resize", update);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("resize", update);
+  };
+}
+
 export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; carrier: string; whatsapp: string | null }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
@@ -294,7 +315,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
           ) : null}
         </div>
 
-        <div className="af-sum af-checkout__summary">
+        <div className="af-sum af-checkout__summary" ref={pinSummary}>
           <h2 className="af-h3">{t("checkoutx.summaryTitle")}</h2>
           <ul className="af-lines af-ksum__lines" aria-label={t("checkout.items")}>
             {cart.items.map(({ product, quantity }) => (
