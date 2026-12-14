@@ -5,8 +5,10 @@ import { company } from "@/config/company";
 import { VISIBLE_CATEGORY_IDS } from "@/data/catalog";
 import { Link } from "@/i18n/navigation";
 
+import "../cart/checkout.css";
 import "../shop.css";
 
+import { FooterGate } from "./FooterGate";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -32,7 +34,25 @@ export async function Footer({ demo }: { demo: boolean }) {
   const year = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", year: "numeric" }).format(new Date());
   const social = (["instagram", "facebook", "whatsapp"] as const).filter((key) => company.social[key]);
 
-  return (
+  const legalLinks = (
+    <nav aria-label={t("footer.legal")} className="af-foot__legal">
+      <Link href="/impressum">{t("footer.imprint")}</Link>
+      <Link href="/datenschutz">{t("footer.privacy")}</Link>
+      <Link href="/agb">{t("footer.terms")}</Link>
+      <Link href="/widerruf">{t("footer.withdrawal")}</Link>
+      <Link href="/widerruf/erklaeren">{t("footer.withdraw")}</Link>
+    </nav>
+  );
+  const lean = (
+    <footer className="af-foot af-foot--lean">
+      <div className="af-wrap af-foot__base">
+        <span>© {year} Andréia&apos;s Fashion Hair</span>
+        {legalLinks}
+      </div>
+    </footer>
+  );
+
+  const full = (
     <footer className="af-foot">
       <div className="af-wrap">
         {/* Kolophon: Phönix mit Namenszug mittig, darunter der Satz des Hauses und die sozialen Wege */}
@@ -119,13 +139,7 @@ export async function Footer({ demo }: { demo: boolean }) {
         </div>
         <div className="af-foot__base">
           <span>© {year} Andréia&apos;s Fashion Hair</span>
-          <nav aria-label={t("footer.legal")} className="af-foot__legal">
-            <Link href="/impressum">{t("footer.imprint")}</Link>
-            <Link href="/datenschutz">{t("footer.privacy")}</Link>
-            <Link href="/agb">{t("footer.terms")}</Link>
-            <Link href="/widerruf">{t("footer.withdrawal")}</Link>
-            <Link href="/widerruf/erklaeren">{t("footer.withdraw")}</Link>
-          </nav>
+          {legalLinks}
           <span>
             {company.madeInGermany ? t("footer.madeIn") : null}
             {company.madeInGermany && company.shippingCarrier ? " · " : null}
@@ -135,4 +149,6 @@ export async function Footer({ demo }: { demo: boolean }) {
       </div>
     </footer>
   );
+
+  return <FooterGate full={full} lean={lean} />;
 }

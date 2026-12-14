@@ -991,7 +991,11 @@
     "undecidedTitle": "Ainda em dúvida?",
     "undecided": "Envie sua seleção como solicitação ou escreva pelo WhatsApp. Você só paga após a confirmação pessoal.",
     "undecidedCta": "Enviar como solicitação",
-    "fieldsMissing": "Preencha os campos destacados."
+    "fieldsMissing": "Preencha os campos destacados.",
+    "backToCart": "Voltar para a sacola",
+    "help": "Ajuda",
+    "helpPhone": "Telefone",
+    "helpEmail": "E-mail"
   },
   "extensions": {
     "title": "Extensões",

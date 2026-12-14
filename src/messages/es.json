@@ -991,7 +991,11 @@
     "undecidedTitle": "¿Todavía no está segura?",
     "undecided": "Envíe su selección como consulta o escriba por WhatsApp. Solo paga tras la confirmación personal.",
     "undecidedCta": "Enviar como consulta",
-    "fieldsMissing": "Rellene los campos marcados."
+    "fieldsMissing": "Rellene los campos marcados.",
+    "backToCart": "Volver a la cesta",
+    "help": "Ayuda",
+    "helpPhone": "Teléfono",
+    "helpEmail": "Correo electrónico"
   },
   "extensions": {
     "title": "Extensiones",

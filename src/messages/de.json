@@ -991,7 +991,11 @@
     "undecidedTitle": "Noch unsicher?",
     "undecided": "Senden Sie Ihre Auswahl als Anfrage oder schreiben Sie per WhatsApp. Sie bezahlen erst nach der persönlichen Bestätigung.",
     "undecidedCta": "Als Anfrage senden",
-    "fieldsMissing": "Bitte füllen Sie die markierten Felder aus."
+    "fieldsMissing": "Bitte füllen Sie die markierten Felder aus.",
+    "backToCart": "Zurück zum Warenkorb",
+    "help": "Hilfe",
+    "helpPhone": "Telefon",
+    "helpEmail": "E-Mail"
   },
   "extensions": {
     "title": "Extensions",
