@@ -209,7 +209,8 @@ body.af-body {
  * 1 Primär  (.af-cta-gold, .af-cta-band, .af-cta-add, .af-glass--gold, .h-btn--gold, .af-sheet__btn--gold): Tinte, Schrift Elfenbein.
  * 2 Sekundär (.af-glass, .h-btn, .af-cta-frame, .af-chip, .af-sheet__btn): 1 px Tinte, durchsichtig.
  * 3 Textlink (.af-cta-line): 1 px Unterstrich mit 4 px Abstand, Pfeil; Hover Unterstrich Gold.
- * Alle: 52 px hoch, 2 px Ecke, Geist 600 0.8125rem in gesperrten Versalien; der Pfeil gleitet 4 px. Auf Fotos (.af-ondark) invertiert. */
+ * Alle: 52 px hoch, Pille (--af-pill), Geist 600 0.8125rem in gesperrten Versalien; der Pfeil sitzt in einer 40-px-Medaille
+ * (Regeln: „Atelier Royal: runde Knöpfe“ am Dateiende). Auf Fotos (.af-ondark) invertiert. */
 .af-cta-gold, .af-cta-band, .af-cta-add, .af-cta-frame {
   position: relative;
   display: inline-flex;
@@ -1205,7 +1206,7 @@ html[data-motion="paused"] .af-body .af-glass:active { transform: none; }
 
 /* ===== Atelier Royal: Rahmen-Ergänzungen (14.12.2026) ===== */
 /* Startseiten-Knöpfe .h-btn: nur die Haut (Geometrie bleibt in home.css). Sekundär = Linie, --gold = Tinte. */
-.af-body .h-btn:not(.af-cover__primary) { min-height: var(--af-btn-h); border: 1px solid var(--af-ink); border-radius: 2px; background: transparent; color: var(--af-ink); box-shadow: none; font-family: var(--af-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.af-body .h-btn:not(.af-cover__primary) { min-height: var(--af-btn-h); border: 1px solid var(--af-ink); border-radius: var(--af-pill); background: transparent; color: var(--af-ink); box-shadow: none; font-family: var(--af-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .af-body .h-btn:not(.af-cover__primary):hover { transform: none; background: color-mix(in srgb, var(--af-ink) 6%, transparent); }
 .af-body .h-btn--gold, .af-body .h-btn--gold:not(.af-glass) { border-color: var(--af-ink); background: var(--af-ink); color: var(--af-bg); box-shadow: none; }
 .af-body .h-btn--gold:hover, .af-body .h-btn--gold:not(.af-glass):hover { border-color: var(--af-ink-deep); background: var(--af-ink-deep); color: var(--af-bg); }
@@ -1246,3 +1247,122 @@ html[data-motion="paused"] .af-body .af-glass:active { transform: none; }
 }
 .af-news__label { margin-top: 6px; font-size: 0.8125rem; font-weight: 500; color: var(--af-ink); }
 .af-news__label + .af-news { margin-top: -4px; }
+
+/* ======================================================================
+ * Atelier Royal: runde Knöpfe (14.12.2026)
+ * Alles, was man drückt oder wählt, ist eine Pille; Bilder, Karten, Tafeln und Eingabefelder bleiben eckig.
+ * Der Pfeil sitzt in einer Medaille (40 px, Haarlinie), die mit 6 px Luft im Ende der Pille steht – das Echo
+ * der goldenen Siegel und der Lupe. Hover: Primär füllt die Medaille in Elfenbein; Sekundär lässt die
+ * Tinten-Medaille über die ganze Pille auslaufen; der Pfeil läuft einmal hindurch.
+ * Ohne Bewegung (prefers-reduced-motion, Pause-Schalter) bleibt nur der Farbwechsel.
+ * ====================================================================== */
+:root { --af-pill: 999px; --af-medal: 40px; }
+
+/* 1 Form */
+.af-body :is(
+  .af-cta-gold, .af-cta-band, .af-cta-add, .af-cta-frame, .h-btn, .af-sticky__btn, .af-sheet__btn, .af-mega__cta,
+  .af-news button, .af-toast a, .af-pay__copy, .af-demos button, .dock__wa, .af-skip, .af-bag, .af-menu, .af-locale summary,
+  .af-wish, .af-chip, .af-pill, .af-choice:not(.mf-choice), .af-seg, .af-seg :is(a, button), .af-seg-btn, .af-unit, .af-unit span,
+  .kf-done, .kf-sort__apply, .kf-sheet__btn, .kf-chip, .kf-drop, .kf-drop__sum, .kf-badge,
+  .xt-pill, .rg-pill, .af-mega__badge, .af-sheet__badge, .af-glass--badge, .af-gal__count, .af-compare__tag,
+  .af-chips li, .af-methods li, .af-demo, .af-wizard__bar
+) { border-radius: var(--af-pill); }
+.af-body .af-prefs__panel .af-seg[data-full] { border-radius: 0; }
+.af-body .af-prefs__panel .af-seg[data-full] a { border-radius: var(--af-pill); padding-inline: 18px 16px; }
+/* Pillen brauchen an den Rundungen etwas mehr Luft als Ecken */
+.af-body :is(.af-pill, .af-wish, .kf-chip, .af-choice:not(.mf-choice), .af-seg-btn, .af-pay__copy, .af-demos button) { padding-inline: 20px; }
+.af-body .af-demos button { padding-left: 10px; }
+.af-body .af-chips li { padding-inline: 20px; }
+.af-body :is(.kf-drop__sum) { padding-inline: 20px 16px; }
+.af-body .kf-sheet__btn { padding-inline: 18px 20px; }
+.af-body :is(.af-glass--badge, .af-gal__count, .af-compare__tag, .af-mega__badge, .af-sheet__badge, .xt-pill, .rg-pill) { padding-inline: 12px; }
+
+/* 2 Medaille: Knöpfe mit Pfeil. Farben nur über Tokens (--af-ink/--af-bg), damit dunkle Zonen sie umkehren. */
+.af-body :is(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-mega__cta):has(> .af-arrow) {
+  gap: 18px;
+  padding-block: 6px;
+  padding-right: calc((var(--af-btn-h) - var(--af-medal)) / 2);
+}
+.af-body .af-nav__links .af-mega__cta:has(> .af-arrow) { padding-left: 24px; }
+.af-body :where(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-mega__cta) > .af-arrow {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--af-medal);
+  height: var(--af-medal);
+  padding: 13px 11px;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+  transition: background-color 0.45s var(--af-ease), border-color 0.45s var(--af-ease), color 0.45s var(--af-ease);
+}
+/* Die Medaille steht still; nur der Pfeil darin bewegt sich */
+.af-body :is(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-nav__links .af-mega__cta):is(:hover, :focus-visible) > .af-arrow { transform: none; }
+@keyframes af-arrow-run {
+  0% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(10px); opacity: 0; }
+  43% { transform: translateX(-10px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.af-body :where(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-mega__cta):is(:hover, :focus-visible) > .af-arrow path { animation: af-arrow-run 0.75s var(--af-ease) both; }
+/* Primär (Tinte): die Medaille füllt sich mit der Papierfarbe */
+.af-body :where(.af-cta-gold:not(.af-glass:not(.af-glass--gold)), .af-cta-band, .h-btn--gold, .af-mega__cta):is(:hover, :focus-visible) > .af-arrow {
+  border-color: var(--af-bg);
+  background: var(--af-bg);
+  color: var(--af-ink);
+}
+/* Titelbild (Elfenbein auf Foto): die Medaille füllt sich in Tinte */
+.af-body :where(.af-cover .af-cover__primary) > .af-arrow { border-color: color-mix(in srgb, #1e1813 30%, transparent); }
+.af-body :where(.af-cover .af-cover__primary):is(:hover, :focus-visible) > .af-arrow { border-color: #1e1813; background: #1e1813; color: var(--af-ivory); }
+/* Sekundär (Linie): Medaille in Tinte; beim Hover läuft sie über die ganze Pille aus */
+.af-body :is(.af-cta-frame, .h-btn:not(.h-btn--gold, .af-cover__primary)):has(> .af-arrow) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s var(--af-ease) 0.08s, border-color 0.3s var(--af-ease);
+}
+.af-body :is(.af-cta-frame, .h-btn:not(.h-btn--gold, .af-cover__primary)):has(> .af-arrow)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--af-ink);
+  clip-path: circle(calc(var(--af-medal) / 2) at calc(100% - var(--af-medal) / 2 - (var(--af-btn-h) - var(--af-medal)) / 2) 50%);
+  transition: clip-path 0.7s var(--af-ease);
+}
+.af-body :is(.af-cta-frame, .h-btn:not(.h-btn--gold, .af-cover__primary)):has(> .af-arrow):is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--af-bg);
+}
+.af-body :is(.af-cta-frame, .h-btn:not(.h-btn--gold, .af-cover__primary)):has(> .af-arrow):is(:hover, :focus-visible)::before {
+  clip-path: circle(640px at calc(100% - var(--af-medal) / 2 - (var(--af-btn-h) - var(--af-medal)) / 2) 50%);
+}
+.af-body :where(.af-cta-frame, .h-btn:not(.h-btn--gold, .af-cover__primary)) > .af-arrow { border-color: transparent; color: var(--af-bg); }
+/* Breite Bänder (Kasse, Warenkorb): Text mittig, Medaille am Ende; ein leerer Platzhalter hält die Mitte */
+.af-body .af-cta-band:has(> .af-arrow) { justify-content: space-between; padding-inline: calc((56px - var(--af-medal)) / 2); }
+.af-body .af-cta-band:has(> .af-arrow)::before { content: ""; display: block; flex: none; width: var(--af-medal); height: 1px; }
+
+/* Mega-Menü: schmale Einleitungsspalte – Knopf darf zweizeilig werden, Marke bleibt einzeilig */
+.af-body .af-mega__in { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); }
+.af-body .af-nav__links .af-mega__cta:has(> .af-arrow) { max-width: 100%; white-space: normal; gap: 14px; padding-left: 22px; letter-spacing: 0.12em; text-align: left; }
+.af-body .af-mega__badge { padding: 3px 10px; letter-spacing: 0.08em; white-space: nowrap; }
+
+/* 3 Newsletter: Feld und Knopf in einer gemeinsamen Pille */
+.af-body .af-news { gap: 0; padding: 5px; border: 1px solid var(--af-field-line); border-radius: var(--af-pill); transition: border-color 0.3s var(--af-ease), box-shadow 0.3s var(--af-ease); }
+.af-body .af-news:hover { border-color: var(--af-ink); }
+.af-body .af-news:focus-within { border-color: var(--af-ink); box-shadow: inset 0 0 0 1px var(--af-ink); }
+.af-body .af-news input.af-ui-field { height: 42px; padding-inline: 16px 10px; border: 0; border-radius: var(--af-pill); background: transparent; }
+.af-body .af-news button { height: 42px; padding-inline: 22px; border-color: var(--af-ink); background: var(--af-ink); color: var(--af-bg); }
+.af-body .af-news button:hover { border-color: var(--af-ink-deep); background: var(--af-ink-deep); color: var(--af-bg); }
+
+/* Ohne Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  .af-body :is(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-mega__cta) > .af-arrow path { animation: none !important; }
+  .af-body :is(.af-cta-frame, .h-btn)::before { transition: none !important; }
+}
+html[data-motion="paused"] .af-body :is(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-mega__cta) > .af-arrow path { animation: none !important; }
+html[data-motion="paused"] .af-body :is(.af-cta-frame, .h-btn)::before { transition: none !important; }
+@media (forced-colors: active) {
+  .af-body :is(.af-cta-gold, .af-cta-band, .af-cta-frame, .h-btn, .af-mega__cta) > .af-arrow { border-color: ButtonText; background: none; color: ButtonText; }
+  .af-body :is(.af-cta-frame, .h-btn)::before { display: none; }
+}

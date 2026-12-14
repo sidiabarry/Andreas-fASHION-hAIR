@@ -7,12 +7,14 @@ Arbeitsnotizen der Agenten: `docs/arbeitsnotizen/`.
 
 Gestaltungssystem: `docs/DESIGN-ROYAL.md`. Ganze Seite in vier Bereichen umgestellt (Fundament/Rahmen, Shop, Startseite + Über Andréia, Inhaltsseiten), vorhandene Elemente recycelt; Notizen der Agenten lagen in den Worktrees unter `.coordination/findings/{fundament,shop,home,inhalte}-royal.md`.
 
-- **Grammatik:** flach in Elfenbein mit Haarlinien (`--af-rule`), Ecken 0 (Bilder, Bänder) bzw. 2 px (Knöpfe, Felder), keine Schatten außer schwebenden Ebenen, kein Glas. Genau drei Knopfarten (Primär Tinte, Sekundär Haarlinie, Textlink); `.af-glass*`-Klassen bleiben als Namen, sehen aber so aus.
+- **Grammatik:** flach in Elfenbein mit Haarlinien (`--af-rule`), Ecken 0 (Bilder, Bänder, Karten), 2 px nur für Felder, Pille für alles Drückbare (Wunsch der Inhaberin, siehe unten), keine Schatten außer schwebenden Ebenen, kein Glas. Genau drei Knopfarten (Primär Tinte, Sekundär Haarlinie, Textlink); `.af-glass*`-Klassen bleiben als Namen, sehen aber so aus.
 - **Entfernt:** eigener Mauszeiger, Neigung, Magnet-Knöpfe, Glas-Lichtbrechung (`GlassDefs`), Partikelfeld der Startseite (`AtelierField`, `engine`, `shapes`) und das WebGL-Feld der Goldnaht (jetzt feine Linie). Die Lupe der Produktgalerie bleibt (`FxUi`).
 - **Startseite:** Leiste unter der Desktop-Titelseite entfernt (Wunsch des Inhabers); Handy rund 20 % kürzer, Desktop rund 17 %.
 - **Produktseite:** Galerie randlos am Handy, Kaufleiste erst nach dem eigenen Kaufknopf, Merkliste/Teilen als ruhige Nebenwege. Unbelegtes Rechenbeispiel „2 Jahre Tragedauer“ entfernt (`pdp.daily`).
 - **DEMO-Schild:** senkrecht im linken Rand, überdeckt nichts; alle `:has(.af-demo)`-Umwege entfernt.
 - **Extensions-Kapitel, Textband:** „So funktioniert es“ als Leittext in der Display-Schrift mit goldener Initiale, daneben der Steckbrief als Tabelle (Beschriftung links, Wert rechts), darunter die Atelierkarte im Passepartout der Tafel: Vorteile mit Goldsiegel, „Gut zu wissen“ daneben (Handy: zugeklappt, Siegel links).
+- **Runde Knöpfe:** Alle Knöpfe, Auswahl-Marken, Filter, Segmente und Bild-Tags sind Pillen (`--af-pill`). Pfeile (`<Arrow />`, `.af-arrow`) sitzen in einer 40-px-Medaille: Primär füllt sie beim Hover in Papierfarbe, Sekundär lässt die Tinten-Medaille über die ganze Pille auslaufen; der Pfeil läuft einmal hindurch (ohne Bewegung nur Farbwechsel). Kassen-/Warenkorb-Bänder mit Text mittig und Medaille am Ende, Newsletter als gemeinsame Pille, Mega-Menü-Knopf darf zweizeilig werden (es). Regeln am Ende von `globals.css`.
+- **Lesbarkeit:** kleine Versal-Beschriftungen site-weit von 11 auf 12 px; Extensions-Kopf ohne doppelten Abstand.
 - **Live:** Produktion auf andreasfashionhair.com seit 14.12.2026 (zuerst `dpl_GYazhA46…`, Bildbeschreibungen der Startseite in `dpl_4Ec5oeA4…`); SEO-Prüfung live 356 Adressen, 0 Fehler; IndexNow gemeldet.
 - **Offen:** Frage an Andréia, wie lange ein Topper im Alltag hält (erst dann wieder eine Rechnung pro Tag); ungenutzte Message-Schlüssel (ribbon, compass, steps, color.fan, QuickAdd, `ext.labels.film`, `home.ext.view`) können aufgeräumt werden.
 

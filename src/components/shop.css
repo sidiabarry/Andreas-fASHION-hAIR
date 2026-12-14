@@ -336,7 +336,7 @@
 .af-mega__title em { display: block; font-style: italic; color: var(--af-gold); }
 .af-mega__text { margin: 0; max-width: 34ch; font-size: 0.9375rem; line-height: 1.6; color: var(--af-muted); hyphens: manual; }
 /* Primärknopf (Tinte) */
-.af-body .af-nav__links .af-mega__cta { display: inline-flex; align-items: center; gap: 12px; min-height: var(--af-btn-h); margin-top: 8px; padding: 0 24px; border: 1px solid var(--af-ink); border-radius: 2px; background: var(--af-ink); color: var(--af-bg); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 0.35s var(--af-ease); }
+.af-body .af-nav__links .af-mega__cta { display: inline-flex; align-items: center; gap: 12px; min-height: var(--af-btn-h); margin-top: 8px; padding: 0 24px; border: 1px solid var(--af-ink); border-radius: var(--af-pill); background: var(--af-ink); color: var(--af-bg); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 0.35s var(--af-ease); }
 .af-body .af-nav__links .af-mega__cta:hover { background: var(--af-ink-deep); color: var(--af-bg); }
 .af-body .af-nav__links .af-mega__cta .af-chev { transition: transform 0.5s var(--af-ease); }
 .af-body .af-nav__links .af-mega__cta:hover .af-chev { transform: rotate(-90deg) translateY(4px); }

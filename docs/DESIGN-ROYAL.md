@@ -14,7 +14,7 @@ recyceln“). Zuerst wird die Haut vorhandener Klassen umgestellt, Markup nur do
 | Aesop | Text als Material, Serifen, viel Raum, jedes Bauteil gleich sorgfältig. |
 | Hermès | Handwerk als Erzählung, Zeichnung statt Stockfoto – bei uns: Kupferstich-Tafeln, Technik-Skizzen. |
 | Byredo | Wenig Text je Bildschirm, große Marke, Warenkorb immer greifbar. |
-| Unser **Titelblatt** (Handy-Startseite, vom Inhaber gewählt) | Flach, Elfenbein/Tinte, 2-px-Ecke, gesperrte Versalien auf Knöpfen. **Das ist die Grammatik für alles.** |
+| Unser **Titelblatt** (Handy-Startseite, vom Inhaber gewählt) | Flach, Elfenbein/Tinte, Pillen-Knöpfe mit Pfeil-Medaille, gesperrte Versalien. **Das ist die Grammatik für alles.** |
 
 Ältere Referenzliste: `docs/REFERENZEN.md`.
 
@@ -28,7 +28,7 @@ Bedarfs-Einstieg „Wonach suchen Sie?“ · Scheitel-Kompass, Höhen-Simulator,
 ## Anti-KI-Liste (gilt überall)
 
 Verboten: Glas mit Glanz, Spiegellicht, Verlauf oder leuchtender Kante · Gold als Knopffläche · Glow-Schatten ·
-Schatten unter Karten · Karten in Karten · Pillen (999 px) für Tabs, Filter, Chips, Badges · mehr als zwei Eckenradien ·
+Schatten unter Karten · Karten in Karten · Pillen auf Karten, Bildern oder Feldern · mehr als zwei Eckenradien ·
 Icon-in-Kästchen-Raster als Merkmalsliste · grüne Punkte als Deko · Mono-Kicker mit Goldpunkt · mehr als ein Kicker je
 Abschnitt · zentrierter Fließtext über drei Zeilen · Glitzer-/Partikelstreifen als Schmuck · dieselbe Abschnittsform
 zweimal hintereinander · doppelte Kaufknöpfe im selben Bildschirm · Elemente, die sich überlagern.
@@ -38,8 +38,10 @@ zweimal hintereinander · doppelte Kaufknöpfe im selben Bildschirm · Elemente,
 **Flächen.** Elfenbein `--af-bg`. Sand `--af-surface` nur für ganze Bänder oder Bildgründe. Keine weißen Karten.
 Gliederung über Haarlinien `--af-rule` (Tinte 14 %), nicht über Kästen.
 
-**Ecken.** `0` für Bilder, Bänder, Tafeln, Karten. `2px` für Knöpfe, Felder, Tags. Kreis nur für 44-px-Icon-Knöpfe,
-Farbmuster und Menü-Medaillons.
+**Ecken.** Genau zwei Formen (Entscheid der Inhaberin, 14.12.2026: „runde Knöpfe“). `0` für Bilder, Bänder, Tafeln,
+Karten; `2px` nur für Eingabefelder. **Pille** (`--af-pill`, 999 px) für alles, was man drückt oder wählt: Knöpfe,
+Auswahl-Marken, Filter, Segmente, Tags auf Bildern. Kreis für Icon-Knöpfe, Farbmuster, Menü-Medaillons und die
+Pfeil-Medaille. Ausnahme: Zeilen-Auswahl mit Radio (Maßanfertigung `.mf-choice`) bleibt eine Linie ohne Rundung.
 
 **Schatten.** Keine. Nur schwebende Ebenen (Menü, Schublade, Dialog, Sticky-Leiste): `--af-shadow-l`.
 
@@ -55,14 +57,20 @@ Farbmuster und Menü-Medaillons.
 
 **Knöpfe – genau drei Arten.**
 1. *Primär* (`.af-cta-gold`, `.h-btn--gold`, `.af-glass--gold`, `.af-cta-band`, `.af-cta-add`, `.af-sticky__btn`,
-   `.af-sheet__btn--gold`): Tinte, Schrift Elfenbein, 52 px hoch, 2 px Ecke, Hover tiefer, Pfeil gleitet 4 px.
+   `.af-sheet__btn--gold`): Tinte, Schrift Elfenbein, 52 px hoch, Pille, Hover tiefer.
    Auf Fotos invertiert (Elfenbein `#f7f0e5`, Tinte) – wie im Titelblatt.
 2. *Sekundär* (`.af-glass` als Knopf, `.h-btn`, `.af-sheet__btn`): 1 px Tinte-Rahmen, transparent, gleiche Maße.
+   **Pfeil-Medaille:** Steht ein Pfeil (`<Arrow />`, Klasse `.af-arrow`) im Knopf, sitzt er in einem 40-px-Kreis mit
+   6 px Luft zum Pillenende (konzentrisch). Primär: Haarlinie in Papierfarbe, Hover füllt die Medaille Elfenbein.
+   Sekundär: Medaille in Tinte, Hover lässt sie über die ganze Pille auslaufen (`clip-path`), Schrift wird Papier.
+   Der Pfeil läuft einmal hindurch (hinaus, von links herein). Breite Bänder: Text mittig, Medaille am Ende.
+   Ohne Bewegung nur Farbwechsel. Farben ausschließlich über `--af-ink`/`--af-bg`, damit dunkle Zonen umkehren.
+   Newsletter: Feld und Knopf in einer gemeinsamen Pille.
 3. *Textlink* (`.af-cta-line`): 1 px Unterstrich mit 4 px Abstand, Pfeil; Hover: Unterstrich Gold.
    WhatsApp ist ein Sekundärknopf mit Glyphe in Tinte – kein Grün.
 
 **Auswahl** (`.af-pill`, `.af-tab`, `.af-chip`, `.kf-chip`, `.xt-pill`, `.rg-pill`, Tabs): Wort mit Unterstrich-Anzeige
-(aktiv 1 px Tinte, Hover Gold) oder 2-px-Tag mit Haarlinie, aktiv Tinte gefüllt. Mindesthöhe 44 px.
+(aktiv 1 px Tinte, Hover Gold) oder Pille mit Haarlinie, aktiv Tinte gefüllt, 20 px Innenabstand. Mindesthöhe 44 px.
 
 **Felder.** 52 px, 2 px Ecke, 1 px `--af-field-line`, Fokus 1 px Tinte + Fokusring. Label über dem Feld.
 

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
+import { Arrow } from "@/components/Arrow";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/cart/CartProvider";
 import { useLocalList, WISHLIST_KEY } from "@/components/cart/useLocalList";
@@ -173,7 +174,7 @@ export function Header({ methods = [], whatsapp = null }: { methods?: NavMethod[
                       </p>
                       <p className="af-mega__text">{t("ext.mega.text")}</p>
                       <Link className="af-mega__cta" href={{ hash: "finder", pathname: "/extensions" }}>
-                        {t("ext.mega.finder")} <Chevron dir="right" />
+                        {t("ext.mega.finder")} <Arrow />
                       </Link>
                       <Link className="af-mega__all" href="/extensions">
                         {t("ext.mega.all")}
