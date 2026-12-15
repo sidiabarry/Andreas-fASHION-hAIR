@@ -56,9 +56,11 @@ export function Logo({ variant = "lockup", claim = false, size = 40, stacked = f
         {claim ? (
           <span className="af-logo__claim">
             {/* Niedrige Priorität: Am Handy ist der Claim im Kopf ausgeblendet und darf dem Titelbild keine Leitung nehmen. */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- Vektor, wird nicht optimiert */}
+            <span className="af-sr">{" HaarManufaktur"}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- Vektor; das Wort steht als Text daneben (kein doppelter Alt-Text) */}
             <img
-              alt="HaarManufaktur"
+              alt=""
+              aria-hidden="true"
               className="af-logo__claim-art"
               decoding="async"
               fetchPriority="low"
