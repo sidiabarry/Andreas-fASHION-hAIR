@@ -100,6 +100,7 @@
 .af-cover__title { order: 2; }
 .af-cover__lead { order: 3; }
 .af-cover__actions { order: 4; }
+.af-cover__price { order: 5; }
 .af-cover__kicker {
   display: flex;
   align-items: center;
@@ -154,6 +155,20 @@
 }
 .af-cover .af-cover__copy .h-link:hover { text-decoration-color: var(--cv-gold); }
 .af-cover .af-cover__ask { display: none; }
+/* Preiszeile (PAngV): dezent unter dem Hauptknopf, kein Band; Grundpreis und USt-/Versandhinweis direkt daneben */
+.af-cover__price {
+  margin: -4px 0 0;
+  max-width: 52ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--cv-muted);
+  font-variant-numeric: tabular-nums;
+}
+.af-cover__price p { margin: 0; color: var(--cv-ink); }
+.af-cover__base { white-space: nowrap; }
+.af-cover__price small { display: block; font-size: 0.8125rem; }
+.af-cover__price .af-vatnote { display: block; }
+.af-cover__price .af-link { color: inherit; }
 
 /* ---------- Querformat: Leiste „Wonach suchen Sie?“ unter dem Bild ----------
  * Ein ruhiges Inhaltsverzeichnis auf dem Papier, noch im ersten Bildschirm: oben links die Frage, rechts der Bestand,
@@ -417,6 +432,10 @@
     text-shadow: none;
     text-wrap: pretty;
   }
+  /* Preiszeile auf dem Papier unter dem Bild, vor dem Versprechen; nichts liegt auf dem Bild */
+  .af-cover__price { margin: 0; padding: 44px var(--cv-pad) 0; max-width: calc(var(--af-measure) + 2 * var(--cv-pad)); color: var(--af-muted); }
+  .af-cover__price p { font-size: 0.9375rem; color: var(--af-ink); }
+  .af-cover__price + .af-cover__lead { padding-top: 14px; }
   /* Bedarfe als Bildkarten zum Wischen: echtes Stück, Nummer im Bild, darunter Bereich und Bedarf */
   .af-cover__lines { display: flex; flex-direction: column; margin: 44px 0 0; padding: 0 0 12px; color: var(--af-ink); }
   .af-cover__lineslabel {
@@ -579,7 +598,9 @@
   .af-cover .af-cover__copy .af-cover__ask:hover { text-decoration-color: var(--cv-champagne); }
   .af-cover .af-cover__copy .af-cover__ask:focus-visible { outline: 2px solid var(--cv-paper); outline-offset: 2px; }
   .af-cover__note { position: static; margin: 8px var(--cv-pad) 0; }
-  .af-cover__lead { padding-top: 28px; }
+  .af-cover__lead,
+  .af-cover__price { padding-top: 28px; }
+  .af-cover__price + .af-cover__lead { padding-top: 14px; }
   /* Systemeinstellung „mehr Kontrast“: das Abendlicht wird unter der Schrift deutlich dunkler, die Linie voll */
   @media (prefers-contrast: more) {
     .af-cover__scrim {

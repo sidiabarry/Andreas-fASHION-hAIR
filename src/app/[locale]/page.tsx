@@ -17,7 +17,7 @@ import type { Locale } from "@/i18n/locales";
 import type { MethodId } from "@/lib/collection";
 import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { formatPrice } from "@/lib/money";
-import { catalogPriceRange, pageMetadata, siteUrl } from "@/lib/seo";
+import { catalogPriceRange, extensionsFromPrice, pageMetadata, siteUrl } from "@/lib/seo";
 import { soldSlugs } from "@/server/sold";
 
 import "@/components/home/home.css";
@@ -122,6 +122,27 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
   // Titelseite: Live-Zahl echter Einzelstücke, Bedarfe als Titelzeilen, ehrlicher KI-Hinweis zum Bild
   const uniqueOpen = products.filter((p) => isUnique(p) && !p.sold && !sold.has(p.slug)).length;
+  // Preis im ersten Bildschirm: niedrigster echter Packungspreis der Extensions (serverseitig aus dem Katalog), daneben
+  // Packungsgröße und Grundpreis genau dieser Packung (§ 4 PAngV gilt auch für Werbung mit Preisen), USt-Hinweis und
+  // „zzgl. Versandkosten“ über PriceNote wie überall auf der Seite (§ 5b Abs. 1 Nr. 3 UWG, Aufforderung zum Kauf)
+  const fromPrice = extensionsFromPrice(sold, locale);
+  const fromPack = fromPrice
+    ? byCategory("extensions")
+        .filter((p) => !p.sold && !sold.has(p.slug))
+        .reduce<Product | null>((min, p) => (!min || p.priceCents < min.priceCents ? p : min), null)
+    : null;
+  const fromUnit = fromPack ? unitInfo(fromPack) : null;
+  const price: CoverTexts["price"] = fromPrice
+    ? {
+        base: fromUnit
+          ? [fromUnit.kind === "set" ? tp("setSize", { grams: fromUnit.grams, pieces: fromUnit.parts }) : tp("spec.packValue", { grams: fromUnit.grams }), fromUnit.baseCents ? tp("unitPrice", { amount: formatPrice(fromUnit.baseCents, locale) }) : null]
+              .filter(Boolean)
+              .join("\u00a0· ")
+          : null,
+        line: t("hero.priceFrom", { price: fromPrice }),
+        note: <PriceNote locale={locale} />,
+      }
+    : null;
   const cover: CoverTexts = {
     aiNote: t("hero.aiNote"),
     thumbNote: t("hero.thumbNote"),
@@ -134,6 +155,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     live: t("hero.liveCount", { count: uniqueOpen }),
     needs: VISIBLE_CATEGORY_IDS.map((id) => ({ id, ...coverNeed(id), label: t(`categories.${id}.label`), need: t(`categories.${id}.need`) })),
     needsLabel: t("hero.needsLabel"),
+    price,
     title: t("hero.line1"),
   };
 

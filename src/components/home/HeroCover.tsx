@@ -1,4 +1,5 @@
 import Image, { getImageProps } from "next/image";
+import type { ReactNode } from "react";
 import { preload } from "react-dom";
 
 import { Arrow } from "@/components/Arrow";
@@ -27,6 +28,12 @@ export type CoverTexts = {
   thumbNoteShort: string;
   /** Ruhiger Frageweg am Handy statt „Maßanfertigung anfragen“ (eine Hauptaktion, ein Nebenweg) */
   ask?: { href: string; label: string; note: string } | null;
+  /**
+   * Preiszeile im ersten Bildschirm (PAngV): „Extensions aus Echthaar ab …“, `base` = Packungsgröße und Grundpreis der
+   * günstigsten Packung, `note` = USt-Hinweis und „zzgl. Versandkosten“ (PriceNote). Desktop unter dem Hauptknopf,
+   * Handy als erste Zeile unter dem Bild über dem Versprechen. null, wenn keine Packung lieferbar ist.
+   */
+  price?: { line: string; base: string | null; note: ReactNode } | null;
 };
 
 /**
@@ -93,6 +100,15 @@ export function HeroCover({ t }: { t: CoverTexts }) {
             ) : null}
           </div>
         </div>
+        {t.price ? (
+          <div className="af-cover__price">
+            <p>
+              {t.price.line}
+              {t.price.base ? <span className="af-cover__base">{` (${t.price.base})`}</span> : null}
+            </p>
+            {t.price.note}
+          </div>
+        ) : null}
         <p className="af-cover__lead">{t.lead}</p>
       </div>
 
