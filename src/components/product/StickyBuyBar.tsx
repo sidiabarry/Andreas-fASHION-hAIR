@@ -40,7 +40,16 @@ export function StickyBuyBar({ slug, unique, price, unitLine, name, available, a
       <div className="af-sticky__info">
         <span className="af-sticky__name">{tieUnits(name)}</span>
         <span className="af-sticky__price">{price}</span>
-        {unitLine ? <span className="af-note af-sticky__unit">{unitLine}</span> : null}
+        {/* Packungsgröße und Grundpreis als zwei Teile: schmal bleibt nur der Grundpreis (eine Zeile), breit steht der Trenner per CSS dazwischen */}
+        {unitLine ? (
+          <span className="af-note af-sticky__unit">
+            {unitLine.split(" · ").map((part, i, all) => (
+              <span className={i === all.length - 1 ? "af-sticky__base" : "af-sticky__size"} key={part}>
+                {part}
+              </span>
+            ))}
+          </span>
+        ) : null}
       </div>
       {ask}
       {!available ? null : inCart ? (

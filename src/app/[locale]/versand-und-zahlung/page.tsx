@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { JsonLd } from "@/components/JsonLd";
+import { ShippingGlance } from "@/components/product/ShippingGlance";
 import { LegalPage } from "@/components/site/LegalPage";
 import { company } from "@/config/company";
 import type { Locale } from "@/i18n/locales";
@@ -23,6 +24,7 @@ export default async function VersandUndZahlungPage({ params }: PageProps<"/[loc
     <LegalPage
       page="versand-zahlung"
       fields={[]}
+      intro={<ShippingGlance locale={locale as Locale} />}
       locale={locale as Locale}
       title={t("shipping")}
     >

@@ -10,7 +10,8 @@ import { CustomStrip } from "@/components/product/CustomStrip";
 import { SpecChips } from "@/components/product/SpecChips";
 import { Gallery, type GalleryShot } from "@/components/product/Gallery";
 import { AskWhatsApp } from "@/components/pdp/AskWhatsApp";
-import { Assurance, ColorRow, PdpDetails, QuickBenefits } from "@/components/pdp/PdpBlocks";
+import { repeatsSubtitle } from "@/components/pdp/listText";
+import { Assurance, ColorRow, localizedColor, PdpDetails, QuickBenefits } from "@/components/pdp/PdpBlocks";
 import "@/components/pdp/details.css";
 import { METHOD_FACTS } from "@/data/methods";
 import { MicroHelpers } from "@/components/pdp/MicroHelpers";
@@ -224,7 +225,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 </h1>
                 {/* Untertitel nur, wenn er etwas Neues sagt (nicht schon im Namen steht) */}
                 {text.subtitle.trim() && !text.name.toLowerCase().includes(text.subtitle.trim().toLowerCase()) ? <p className="af-lead pdp-sub">{tieUnits(text.subtitle)}</p> : null}
-                {copy?.headline ? <p className="af-headline">{copy.headline}</p> : null}
+                {/* Schlagzeile nur, wenn sie mehr sagt als Untertitel und Eigenschaften */}
+                {copy?.headline && !repeatsSubtitle(copy.headline, text.subtitle) ? <p className="af-headline">{copy.headline}</p> : null}
               </div>
 
               {/* Preis flach unter dem Namen: Betrag, echte Knappheit als Textzeile, darunter Einheit, Grundpreis, Steuer und Versand (PAngV) */}
@@ -242,7 +244,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
                 ) : null}
               </div>
 
-              <SpecChips extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />
+              <SpecChips colorKnown={Boolean(localizedColor(product, text))} extra={extraChips} hideMethod={Boolean(method)} locale={locale} product={product} />
               {hair ? <ColorRow isExtension={isExtension} locale={locale} product={product} text={text} /> : null}
               {hair && !isExtension ? <MicroHelpers base={baseCm} clips={hasClips} colors={product.swatch ?? null} lengthCm={lengthCm} /> : null}
 

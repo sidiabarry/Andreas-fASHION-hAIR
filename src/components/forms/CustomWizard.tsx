@@ -1,18 +1,23 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 
 import { Field } from "@/components/forms/Field";
 import { Honeypot } from "@/components/forms/Honeypot";
 import { StartedAt } from "@/components/forms/StartedAt";
 import { amountKindFor, CUSTOM_STRUCTURES, CUSTOM_SYSTEMS, methodFor } from "@/lib/custom-request";
+import { METHOD_IDS } from "@/lib/hair-options";
 import type { CustomStructure, CustomSystem } from "@/lib/custom-request";
 import { FULLNESS_LEVELS, HAIR_AREAS } from "@/lib/hair-options";
 import type { Fullness, HairArea } from "@/lib/hair-options";
 
 const STEPS = ["system", "length", "color", "structure", "amount", "contact"] as const;
+
+/** Schnellwahl für Länge und Farbe: setzt nur den Text im Feld (der Server bekommt wie bisher das Freitextfeld). Schlüssel zu `custom.quick.*`. */
+const LENGTH_CHIPS = ["lengthShort", "lengthMid", "lengthLong", "unsure"] as const;
+const COLOR_CHIPS = ["blond", "brown", "copper", "grey", "black"] as const;
 
 /**
  * Maßanfertigung in sechs Schritten. Alle Schritte bleiben im Formular (nur ausgeblendet),
@@ -51,13 +56,36 @@ export function CustomWizard({
   const [structure, setStructure] = useState<CustomStructure | "">("");
   const [fullness, setFullness] = useState<Fullness | "">("");
   const [areas, setAreas] = useState<HairArea[]>([]);
+  const [length, setLength] = useState("");
+  const [color, setColor] = useState("");
+  const [summary, setSummary] = useState<{ label: string; step: number; value: string }[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
   const last = step === STEPS.length - 1;
   const kind = amountKindFor(system);
   // Titel und Hinweis: in Schritt 5 je Produktart, sonst je Schritt
   const head = STEPS[step] === "amount" ? `amount.${kind}` : `steps.${STEPS[step]}`;
 
+  // „Ihre Angaben“ vor dem Senden: liest, was in den Schritten gewählt oder getippt wurde (nur Nichtleeres)
+  const collect = () => {
+    const form = formRef.current;
+    if (!form) return [];
+    const typed = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? "";
+    const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.closest("label")?.textContent?.trim() ?? "";
+    const areaList = [...form.querySelectorAll<HTMLInputElement>('input[name="area"]:checked')].map((input) => input.closest("label")?.textContent?.trim() ?? "").join(", ");
+    const amount = [picked("fullness"), areaList, typed("amount"), typed("base"), typed("head")].filter(Boolean).join(", ");
+    return [
+      { label: t("summary.system"), step: 0, value: picked("system") },
+      { label: t("summary.length"), step: 1, value: typed("length") },
+      { label: t("summary.color"), step: 2, value: typed("color") },
+      { label: t("summary.structure"), step: 3, value: picked("structure") },
+      { label: t("summary.amount"), step: 4, value: amount },
+    ].filter((row) => row.value);
+  };
+
   const go = (next: number) => {
-    setStep(Math.min(STEPS.length - 1, Math.max(0, next)));
+    const target = Math.min(STEPS.length - 1, Math.max(0, next));
+    if (target === STEPS.length - 1) setSummary(collect());
+    setStep(target);
     document.getElementById(`${id}-title`)?.focus();
   };
 
@@ -72,11 +100,26 @@ export function CustomWizard({
     </div>
   );
 
+  // Schnellwahl als Tasten mit Haarlinie (keine Pflicht): ein Druck trägt den Text ins Feld darunter ein, tippen geht weiter
+  const quick = (group: string, keys: readonly string[], value: string, set: (v: string) => void) => (
+    <div aria-label={t(`quick.${group}`)} className="mf-quick" role="group">
+      {keys.map((key) => {
+        const label = t(`quick.${key}`);
+        return (
+          <button aria-pressed={value === label} className="mf-quick__btn" key={key} onClick={() => set(value === label ? "" : label)} type="button">
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <form
       action={action}
       className="af-form af-wizard mf-wiz"
       noValidate
+      ref={formRef}
       onKeyDown={(event) => {
         // Enter in einem Textfeld geht zum nächsten Schritt statt abzusenden
         if (event.key === "Enter" && !last && (event.target as HTMLElement).tagName === "INPUT" && (event.target as HTMLInputElement).type === "text") {
@@ -116,16 +159,30 @@ export function CustomWizard({
         <p className="af-note mf-wiz__hint">{t(`${head}.hint`)}</p>
       </div>
 
-      <div hidden={step !== 0}>{choice("system", CUSTOM_SYSTEMS, system, setSystem, (v) => (v === "topper" || v === "peruecke" || v === "pony" || v === "haarsystem" || v === "unsure" ? t(`systems.${v}`) : t(`methods.${v}`)))}</div>
+      <div className="mf-groups" hidden={step !== 0}>
+        {/* Zwölf Möglichkeiten in drei Gruppen: Extensions nach Methode, Haarteile, „weiß ich noch nicht“ */}
+        {[
+          { id: "extensions", ids: CUSTOM_SYSTEMS.filter((v) => (METHOD_IDS as readonly string[]).includes(v)) },
+          { id: "pieces", ids: CUSTOM_SYSTEMS.filter((v) => v === "topper" || v === "peruecke" || v === "pony" || v === "haarsystem") },
+          { id: "other", ids: CUSTOM_SYSTEMS.filter((v) => v === "unsure") },
+        ].map((group) => (
+          <div className="mf-group" key={group.id} role="group" aria-label={group.id === "other" ? undefined : t(`groups.${group.id}`)} aria-labelledby={group.id === "other" ? `${id}-title` : undefined}>
+            {group.id === "other" ? null : <p className="af-mono mf-group__title">{t(`groups.${group.id}`)}</p>}
+            {choice("system", group.ids, system, setSystem, (v) => (v === "topper" || v === "peruecke" || v === "pony" || v === "haarsystem" || v === "unsure" ? t(`systems.${v}`) : t(`methods.${v}`)))}
+          </div>
+        ))}
+      </div>
       <div hidden={step !== 1}>
+        {quick("lengthChips", LENGTH_CHIPS, length, setLength)}
         <Field label={t("steps.length.label")} name="length" optionalLabel={t("optional")}>
-          {(p) => <input {...p} className="af-ui-field" maxLength={60} />}
+          {(p) => <input {...p} className="af-ui-field" maxLength={60} onChange={(event) => setLength(event.target.value)} value={length} />}
         </Field>
       </div>
       <div hidden={step !== 2}>
         {/* Fotos kann das Formular nicht annehmen: derselbe Hinweis wie im Extensions-Formular */}
+        {quick("colorChips", COLOR_CHIPS, color, setColor)}
         <Field hint={ti("photoNote")} label={t("steps.color.label")} name="color" optionalLabel={t("optional")}>
-          {(p) => <input {...p} className="af-ui-field" maxLength={80} />}
+          {(p) => <input {...p} className="af-ui-field" maxLength={80} onChange={(event) => setColor(event.target.value)} value={color} />}
         </Field>
       </div>
       <div hidden={step !== 3}>{choice("structure", CUSTOM_STRUCTURES, structure, setStructure, (v) => t(`structures.${v}`))}</div>
@@ -172,12 +229,33 @@ export function CustomWizard({
           </Field>
         )}
       </div>
+      {last && summary.length ? (
+        <section aria-labelledby={`${id}-summary`} className="mf-summary">
+          <h3 className="af-mono" id={`${id}-summary`}>
+            {t("summary.title")}
+          </h3>
+          <dl>
+            {summary.map((row) => (
+              <div key={row.step}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+                <dd>
+                  <button className="af-link" onClick={() => go(row.step)} type="button">
+                    {t("summary.change")}
+                    <span className="af-sr"> ({row.label})</span>
+                  </button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
       <div className="af-form" hidden={!last}>
         {contact}
       </div>
 
       {!last ? (
-        <div className="af-wizard__nav mf-wiz__nav">
+        <div className="af-wizard__nav mf-wiz__nav" data-sticky="true">
           {step > 0 ? (
             <button className="af-cta-line" onClick={() => go(step - 1)} type="button">
               {t("back")}

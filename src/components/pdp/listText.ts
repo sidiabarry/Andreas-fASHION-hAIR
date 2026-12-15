@@ -70,3 +70,24 @@ export function colorFromSpecs(specs: readonly string[]): string | null {
   }
   return null;
 }
+
+/**
+ * Merkblatt ohne Doppelung zur Eigenschaftenliste: Ein kurzer Eintrag („Haarlänge 55 cm“, „50 g je Packung“) entfällt,
+ * wenn er außer dem Begriff nur einen Wert nennt, der oben schon steht. Längere Einträge bleiben immer stehen.
+ */
+export function withoutShown(items: readonly string[], shown: readonly (string | null | undefined)[]): string[] {
+  const values = shown.map((value) => value?.trim().replace(/\s+/g, " ").toLocaleLowerCase()).filter((value): value is string => Boolean(value));
+  return items.filter((item) => {
+    const own = item.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+    return !values.some((value) => containsWords(own, value) && own.length <= value.length + 14);
+  });
+}
+
+/** Sagt die Schlagzeile nur, was Untertitel (Farbe, Struktur) schon nennt? Dann entfällt sie. */
+export function repeatsSubtitle(headline: string, subtitle: string): boolean {
+  const words = (text: string) => text.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4);
+  const sub = words(subtitle);
+  if (!sub.length) return false;
+  const head = new Set(words(headline));
+  return sub.every((word) => head.has(word));
+}

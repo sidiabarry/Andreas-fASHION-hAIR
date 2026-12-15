@@ -451,7 +451,8 @@
         "leichtGewellt": "Ligeramente ondulado",
         "wellig": "Ondulado",
         "lockig": "Rizado"
-      }
+      },
+      "onRequest": "Bajo consulta"
     },
     "copy": {
       "title": "La pieza en detalle",
@@ -542,7 +543,7 @@
     "title": "Su cesta",
     "lead": "Se paga solo después de enviar el pedido: enseguida con código QR o PayPal, o con calma tras la confirmación de Andrea, como máximo 7 días después.",
     "empty": "Todavía está vacía. Quizá su pieza ya esté terminada y le espere en el taller.",
-    "unique": "Pieza única: solo existe una vez",
+    "unique": "Pieza única",
     "quantity": "Cantidad",
     "quantityFor": "Cantidad de {name}",
     "remove": "Quitar",
@@ -949,7 +950,9 @@
     "contact": "Su persona de contacto: Andrea, teléfono <tel>{phone}</tel>",
     "atelier": "Taller en {city}, asesoramiento con cita previa",
     "payLater": "Se paga solo después de enviar el pedido: enseguida con código QR o PayPal, o con calma tras la confirmación de Andrea, como máximo 7 días después. Si una pieza no está disponible, recibe su dinero de vuelta de inmediato.",
-    "world": "Envíos a todo el mundo: para países fuera de la UE le indicamos los gastos de envío previa consulta, antes de que haga el pedido. Allí pueden aplicarse aranceles e impuestos de importación."
+    "world": "Envíos a todo el mundo: para países fuera de la UE le indicamos los gastos de envío previa consulta, antes de que haga el pedido. Allí pueden aplicarse aranceles e impuestos de importación.",
+    "glance": "De un vistazo",
+    "returnSteps": "Devolución en tres pasos"
   },
   "objections": {
     "title": "Lo que querrá saber antes de comprar",
@@ -1084,7 +1087,7 @@
       "kicker": "A medida",
       "title": "¿No encuentra su color o su largo?",
       "text": "Hecho a medida en el taller: sistema, largo, color, textura y cantidad exactamente como usted desee.",
-      "cta": "Solicitar una pieza a medida"
+      "cta": "Pedir a medida"
     },
     "steps": {
       "system": {
@@ -1170,6 +1173,32 @@
       "lockig": "Rizado",
       "kraus": "Muy rizado",
       "unsure": "Todavía no lo sé"
+    },
+    "groups": {
+      "extensions": "Extensiones por método",
+      "pieces": "Piezas capilares"
+    },
+    "quick": {
+      "lengthChips": "Elegir un largo",
+      "colorChips": "Elegir una familia de color",
+      "lengthShort": "hasta 30 cm",
+      "lengthMid": "de 31 a 45 cm",
+      "lengthLong": "desde 46 cm",
+      "unsure": "Todavía no lo sé",
+      "blond": "Rubio",
+      "brown": "Castaño",
+      "copper": "Cobre y rojizo",
+      "grey": "Gris",
+      "black": "Negro"
+    },
+    "summary": {
+      "title": "Sus datos",
+      "change": "Cambiar",
+      "system": "Sistema",
+      "length": "Largo",
+      "color": "Color",
+      "structure": "Estructura",
+      "amount": "Volumen y medidas"
     }
   },
   "pay": {

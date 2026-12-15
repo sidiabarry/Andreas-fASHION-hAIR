@@ -451,7 +451,8 @@
         "leichtGewellt": "Levemente ondulado",
         "wellig": "Ondulado",
         "lockig": "Cacheado"
-      }
+      },
+      "onRequest": "Sob consulta"
     },
     "copy": {
       "title": "A peça em detalhes",
@@ -542,7 +543,7 @@
     "title": "Sua sacola",
     "lead": "O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela.",
     "empty": "Ainda não há nada aqui. Talvez sua peça já esteja pronta, esperando por você no ateliê.",
-    "unique": "Peça única: existe apenas uma",
+    "unique": "Peça única",
     "quantity": "Quantidade",
     "quantityFor": "Quantidade de {name}",
     "remove": "Remover",
@@ -949,7 +950,9 @@
     "contact": "Contato pessoal: Andrea, telefone <tel>{phone}</tel>",
     "atelier": "Ateliê em {city}, atendimento com hora marcada",
     "payLater": "O pagamento só acontece depois de enviar o pedido: na hora, por QR code ou PayPal, ou com calma após a confirmação da Andrea, no máximo 7 dias depois dela. Se uma peça não estiver disponível, o seu dinheiro é devolvido imediatamente.",
-    "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio mediante solicitação, antes de você fazer o pedido. Nesses casos, pode haver taxas alfandegárias e impostos de importação."
+    "world": "Envio para o mundo todo: para países fora da UE, informamos os custos de envio mediante solicitação, antes de você fazer o pedido. Nesses casos, pode haver taxas alfandegárias e impostos de importação.",
+    "glance": "Em resumo",
+    "returnSteps": "Devolução em três passos"
   },
   "objections": {
     "title": "O que você quer saber antes da compra",
@@ -1084,7 +1087,7 @@
       "kicker": "Sob medida",
       "title": "Não encontrou a sua cor ou o seu comprimento?",
       "text": "Feito sob medida no ateliê: tipo de peça, comprimento, cor, textura e quantidade, do jeito que você deseja.",
-      "cta": "Solicitar peça sob medida"
+      "cta": "Pedir sob medida"
     },
     "steps": {
       "system": {
@@ -1170,6 +1173,32 @@
       "lockig": "Cacheado",
       "kraus": "Crespo",
       "unsure": "Ainda não sei"
+    },
+    "groups": {
+      "extensions": "Extensões por método",
+      "pieces": "Peças capilares"
+    },
+    "quick": {
+      "lengthChips": "Escolher um comprimento",
+      "colorChips": "Escolher uma família de cor",
+      "lengthShort": "até 30 cm",
+      "lengthMid": "de 31 a 45 cm",
+      "lengthLong": "a partir de 46 cm",
+      "unsure": "Ainda não sei",
+      "blond": "Loiro",
+      "brown": "Castanho",
+      "copper": "Cobre e ruivo",
+      "grey": "Grisalho",
+      "black": "Preto"
+    },
+    "summary": {
+      "title": "Seus dados",
+      "change": "Alterar",
+      "system": "Sistema",
+      "length": "Comprimento",
+      "color": "Cor",
+      "structure": "Textura",
+      "amount": "Volume e medidas"
     }
   },
   "pay": {

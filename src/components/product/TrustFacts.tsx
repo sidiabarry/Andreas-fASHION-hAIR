@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
 
 /** Vertrauensangaben direkt am Preis. Alles aus company.ts / shipping.ts abgeleitet, nichts doppelt hartkodiert. */
-export async function TrustFacts({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+export async function TrustFacts({ locale, compact = false, title }: { locale: Locale; compact?: boolean; /** Eigene Überschrift (z. B. „Auf einen Blick“ auf der Versandseite) */ title?: string }) {
   const t = await getTranslations({ locale, namespace: "trust" });
   const de = SHIPPING_ZONES.de;
   const eu = SHIPPING_ZONES.eu;
@@ -32,7 +32,7 @@ export async function TrustFacts({ locale, compact = false }: { locale: Locale; 
   ];
   return (
     <section aria-label={t("title")} className="af-trust">
-      <h2 className="af-mono">{t("title")}</h2>
+      <h2 className="af-mono">{title ?? t("title")}</h2>
       <ul>
         {items.map((item) => (
           <li data-icon={item.icon} key={item.icon}>

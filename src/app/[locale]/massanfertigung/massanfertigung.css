@@ -76,3 +76,28 @@
   .mf .mf-choice > span, .mf .mf-choice input::after { transition: none; }
 }
 html[data-motion="paused"] .mf :is(.mf-choice > span, .mf-choice input::after) { transition: none; }
+
+/* Schritt 1 in Gruppen, Schnellwahl für Länge und Farbe, Übersicht vor dem Senden */
+.mf .mf-groups { display: grid; gap: 28px; }
+.mf .mf-group { display: grid; gap: 10px; }
+.mf .mf-group__title { margin: 0; }
+.mf-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.mf-quick__btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--af-field-line); border-radius: 2px; background: transparent; color: var(--af-ink); font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.mf-quick__btn:hover { border-color: var(--af-ink); }
+.mf-quick__btn[aria-pressed="true"] { border-color: var(--af-ink); background: var(--af-ink); color: var(--af-bg); }
+.mf-quick__btn:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 2px; }
+.mf-summary { display: grid; gap: 12px; }
+.mf-summary h3 { margin: 0; }
+.mf-summary dl { display: grid; margin: 0; border-top: 1px solid var(--mf-rule); }
+.mf-summary dl > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--mf-rule); }
+.mf-summary dt { color: var(--af-muted); font-size: 0.9375rem; }
+.mf-summary dd { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.mf-summary .af-link { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+@media (max-width: 560px) {
+  .mf-summary dl > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .mf-summary dt { grid-column: 1 / -1; }
+}
+/* Handy: „Weiter“ bleibt erreichbar, auch wenn die Liste länger als der Bildschirm ist */
+@media (max-width: 980px) {
+  .mf-wiz__nav[data-sticky="true"] { position: sticky; bottom: 0; z-index: 5; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); background: var(--af-bg); border-top: 1px solid var(--mf-rule); }
+}

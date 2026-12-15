@@ -4,10 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { Arrow } from "@/components/Arrow";
 import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagram";
 import { EndsCompare } from "@/components/pdp/EndsCompare";
-import { roman, splitBenefit, starParts, withoutContained } from "@/components/pdp/listText";
+import { roman, splitBenefit, starParts, withoutContained, withoutShown } from "@/components/pdp/listText";
+import { localizedColor } from "@/components/pdp/PdpBlocks";
 import { OpenDetailsOnWide } from "@/components/pdp/OpenDetailsOnWide";
 import { company } from "@/config/company";
-import { imageKindOf, type Product, type ProductCopy, type ProductText } from "@/data/catalog";
+import { imageKindOf, unitInfo, type Product, type ProductCopy, type ProductText } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import type { MethodId } from "@/lib/collection";
@@ -156,9 +157,9 @@ function Technique({ method, t }: { method: MethodId; t: T }) {
 }
 
 /** 3.5 Merkblatt: Eigenschaften und Pflege auf einer Tafel, ohne doppelte Einträge. */
-function sheetLists(specs: string[], care: string[], t: T) {
+function sheetLists(specs: string[], care: string[], t: T, shown: (string | null)[] = []) {
   return [
-    { id: "pd-specs-title", items: withoutContained(specs), title: t("pdp.specsTitle") },
+    { id: "pd-specs-title", items: withoutShown(withoutContained(specs), shown), title: t("pdp.specsTitle") },
     { id: "pd-care-title", items: withoutContained(care), title: t("product.copy.care") },
   ].filter((list) => list.items.length);
 }
@@ -280,7 +281,13 @@ export async function PdpDetails({
   const isExtension = product.category === "extensions";
   const [plain, ...rest] = starParts(t("pdp.chapterTitle"));
   // Hat das Merkblatt nur eine Liste und folgt gleich darauf „Häufige Fragen“, stehen beide ab 1081 px nebeneinander (sonst bliebe das rechte Drittel der Tafel leer)
-  const lists = sheetLists(text.specs, copy?.care ?? [], t);
+  // Was die Eigenschaften oben schon nennen (Länge, Packung, Struktur, Farbe), steht auf dem Merkblatt nicht noch einmal
+  const cm = Number.parseInt(product.length, 10);
+  const unit = unitInfo(product);
+  const textures: Record<string, string> = { glatt: "glatt", "leicht gewellt": "leichtGewellt", lockig: "lockig", wellig: "wellig" };
+  const textureKey = textures[product.texture.toLowerCase()];
+  const shown = [cm > 0 ? `${cm} cm` : null, unit ? `${unit.grams} g` : null, textureKey ? t(`product.spec.textures.${textureKey}`) : null, localizedColor(product, text) || null];
+  const lists = sheetLists(text.specs, copy?.care ?? [], t, shown);
   const paired = lists.length === 1 && !product.ends;
   const questions = <Questions faq={faq} t={t} trust={trust} />;
   return (
