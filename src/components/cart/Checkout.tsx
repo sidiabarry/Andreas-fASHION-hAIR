@@ -330,7 +330,7 @@ export function Checkout({ legal, carrier, whatsapp }: { legal: CheckoutLegal; c
         <div className="af-checkout__notes">
           {legal.notes.length ? (
             <section aria-label={legal.notesTitle}>
-              <h3 className="af-mono">{legal.notesTitle}</h3>
+              <h2 className="af-mono">{legal.notesTitle}</h2>
               {legal.notesPreface ? <p className="af-note">{legal.notesPreface}</p> : null}
               <ul className="af-note" lang={legal.notesLang} style={{ margin: 0, paddingLeft: 20 }}>
                 {legal.notes.map((note) => (

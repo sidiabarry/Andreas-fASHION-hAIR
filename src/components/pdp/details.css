@@ -230,8 +230,8 @@
 
 /* ---------- Bewegung ---------- */
 @keyframes pd-rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(16px); } /* nur Bewegung, nie unsichtbar: Vorschau, Screenshots und Lesemodi zeigen den Inhalt immer */
+  to { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="paused"]) .pd-plus::after { transition: transform 360ms var(--af-ease); }

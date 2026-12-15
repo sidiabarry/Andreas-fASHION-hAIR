@@ -126,10 +126,10 @@
 .pdp-plate__price { font-family: var(--af-sans); font-size: 1.5rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.005em; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
 .pdp-seal { font-family: var(--af-mono); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: var(--af-muted); }
 /* Einheit und Grundpreis rechts neben dem Preis (PAngV: unmittelbare Nähe), Steuer- und Versandhinweis darunter über die volle Breite */
-.af-pdp__info .pdp-plate small { display: contents; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
-.af-pdp__info .pdp-plate .af-unitrow { grid-column: 2; justify-self: end; display: grid; justify-items: end; gap: 0; font-size: 0.8125rem; line-height: 1.45; text-align: right; color: var(--af-ink); }
+.af-pdp__info .pdp-plate small { display: contents; font-size: 0.9375rem; line-height: 1.5; color: var(--af-muted); }
+.af-pdp__info .pdp-plate .af-unitrow { grid-column: 2; justify-self: end; display: grid; justify-items: end; gap: 0; font-size: 0.9375rem; line-height: 1.45; text-align: right; color: var(--af-ink); }
 .af-pdp__info .pdp-plate .af-unitrow > span + span { font-weight: 400; color: var(--af-muted); }
-.af-pdp__info .pdp-plate .af-vatnote { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
+.af-pdp__info .pdp-plate .af-vatnote { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); }
 .af-pdp__info .pdp-plate:not(:has(.af-unitrow)) .pdp-plate__top { grid-column: 1 / -1; justify-content: space-between; }
 .af-unitrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; color: var(--af-ink); font-variant-numeric: tabular-nums lining-nums; }
 .af-vatnote { display: block; }
@@ -139,8 +139,8 @@
 /* „Einzelstück“ / „Nach Maß“ auf der Karte: leises Mono-Etikett, damit es den Preis nicht übertönt */
 .af-card__tag { font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .af-card__unit { margin: 2px 0 0; color: var(--af-muted); font-size: 0.875rem; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
-.af-pdp__info .pdp-plate .af-shipline { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
-.af-pdp__info .pdp-plate .pdp-videonote { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
+.af-pdp__info .pdp-plate .af-shipline { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); }
+.af-pdp__info .pdp-plate .pdp-videonote { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--af-muted); }
 
 /* Merkmale als Definitionsliste mit Haarlinien */
 .pdp-specs { margin: 0; border-bottom: 1px solid var(--pdp-rule); }
@@ -594,7 +594,7 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
 .af-body .af-checkout__summary .af-review__dl { padding-top: 4px; }
 .af-body .af-review__dl dt { margin-top: 12px; font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); }
 .af-body .af-review__dl dd { margin-top: 4px; font-size: 0.9375rem; line-height: 1.5; }
-.af-body .af-sum h3.af-mono { margin: 8px 0 4px; font-size: 0.75rem; letter-spacing: 0.2em; }
+.af-body .af-sum :is(h2,h3).af-mono { margin: 8px 0 4px; font-size: 0.75rem; letter-spacing: 0.2em; }
 .af-body .af-zone-light .af-review { background: none; border: 0; border-block: 1px solid var(--af-shop-rule); }
 
 /* Versand-Fortschritt: Haarlinie, gefüllt in Tinte (kein Goldband) */
