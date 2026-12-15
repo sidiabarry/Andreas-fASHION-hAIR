@@ -14,7 +14,7 @@
   overflow-x: clip;
   background: var(--af-bg);
 }
-.home .af-wrap { width: min(1312px, calc(100% - 2 * var(--h-gutter))); }
+.home .af-wrap { width: var(--af-wrap); }
 /* Sprungziele (#geschichte, #stuecke, #fragen, Kapitel auf „Über Andrea“) nicht unter die feste Kopfzeile schieben */
 .home section[id] { scroll-margin-top: calc(var(--af-nav-h, 72px) + 16px); }
 @media (max-width: 1080px) { .home { --h-section: 96px; } }
@@ -26,9 +26,9 @@
 .h-title--xl { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.04; }
 .h-title em, .w-em { font-style: italic; color: var(--af-gold); }
 .h-subtitle { margin: 0; font-family: var(--af-display); font-weight: 500; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.005em; color: var(--af-ink); }
-.h-lead { margin: 0; max-width: 62ch; font-size: clamp(1rem, 0.3vw + 0.95rem, 1.125rem); line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
-.h-text { margin: 0; max-width: 62ch; color: var(--af-muted); line-height: 1.65; text-wrap: pretty; }
-.h-note { margin: 0; max-width: 52ch; font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
+.h-lead { margin: 0; max-width: var(--af-measure); font-size: clamp(1rem, 0.3vw + 0.95rem, 1.125rem); line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
+.h-text { margin: 0; max-width: var(--af-measure); color: var(--af-muted); line-height: 1.65; text-wrap: pretty; }
+.h-note { margin: 0; max-width: var(--af-measure); font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
 
 /* Wort-für-Wort-Eintritt (Words.tsx): Wörter liegen fertig im HTML, CSS bewegt sie einmal */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
@@ -59,6 +59,7 @@
   letter-spacing: 0.14em;
   text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
   hyphens: none;
   transition: background-color 0.3s var(--af-ease), color 0.3s var(--af-ease), border-color 0.3s var(--af-ease);
 }
@@ -141,7 +142,7 @@
 .pk__unit { font-size: 0.8125rem; font-weight: 400; color: var(--af-muted); }
 .pk__feature { margin: 10px 0 0; max-width: 40ch; font-size: 0.9375rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
 .pk__more { justify-self: start; margin-top: 14px; font-size: 0.9375rem; }
-.pk__fine { display: grid; gap: 6px; margin-top: 40px; max-width: 72ch; font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); }
+.pk__fine { display: grid; gap: 6px; margin-top: 40px; max-width: var(--af-measure); font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); }
 .pk__fine p { margin: 0; }
 .pk__fine small { font-size: inherit; }
 .pk__fine .h-link { min-height: 44px; font-size: 0.9375rem; }
@@ -173,7 +174,7 @@
 .real__no { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.16em; color: var(--af-muted); }
 .real__label { font-family: var(--af-display); font-weight: 500; font-size: 1.5rem; line-height: 1.15; color: var(--af-muted); transition: color 0.4s var(--af-ease); }
 [data-on] .real__label { color: var(--af-ink); }
-.real__text { margin: 0 0 0 40px; max-width: 52ch; font-size: 0.9375rem; line-height: 1.6; color: var(--af-muted); }
+.real__text { margin: 0 0 0 40px; max-width: var(--af-measure); font-size: 0.9375rem; line-height: 1.6; color: var(--af-muted); }
 
 /* ---------- Farbe und Menge: Sandband, drei Schritte nebeneinander ---------- */
 .cm { padding-block: var(--h-section); background: var(--af-surface); }
@@ -219,7 +220,7 @@
 .concerns__plus::after { transform: rotate(90deg); }
 .concerns__item[open] .concerns__plus::after { transform: rotate(0deg); }
 .concerns__item summary:hover .concerns__plus::before, .concerns__item summary:hover .concerns__plus::after { background: var(--af-gold); }
-.concerns__item p { margin: 0; padding: 0 48px 28px 0; max-width: 62ch; line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
+.concerns__item p { margin: 0; padding: 0 48px 28px 0; max-width: var(--af-measure); line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
 
 /* ---------- Abschluss: dunkles Band über die ganze Breite, Phönix aus Haar ---------- */
 .close {
@@ -253,17 +254,26 @@
 .close__visit { display: grid; gap: 2px; margin: 8px 0 0; padding-top: 20px; border-top: 1px solid var(--h-rule); font-size: 0.9375rem; line-height: 1.6; color: var(--af-muted); }
 .close__visit-title { font-family: var(--af-display); font-size: 1.25rem; font-weight: 500; color: var(--af-ink); }
 
-/* ---------- Dock (WhatsApp + Bewegung): schwebende Ebene, darum als einzige mit Schatten ---------- */
+/* ---------- Dock (nur WhatsApp): schwebende Ebene, darum als einzige mit Schatten ---------- */
 .dock { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 55; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.5s var(--af-ease), transform 0.5s var(--af-ease); }
 .dock[data-shown] { opacity: 1; transform: none; pointer-events: auto; }
-.dock__wa, .dock__motion { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--af-ink); background: var(--af-bg); color: var(--af-ink); box-shadow: var(--af-shadow-l); }
-.dock__wa { gap: 10px; padding: 0 18px 0 16px; border-radius: 2px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.dock__wa { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px 0 16px; border: 1px solid var(--af-ink); border-radius: 2px; background: var(--af-bg); color: var(--af-ink); box-shadow: var(--af-shadow-l); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .dock__wa:hover { background: var(--af-ink); color: var(--af-bg); }
 .dock__wa { transition: opacity 0.4s var(--af-ease), transform 0.4s var(--af-ease), background-color 0.3s var(--af-ease), color 0.3s var(--af-ease); }
 .dock__wa[data-quiet] { opacity: 0; transform: translateX(12px); pointer-events: none; }
-.dock__motion { width: 48px; padding: 0; border-radius: 50%; cursor: pointer; }
-.dock__motion:hover { background: color-mix(in srgb, var(--af-ink) 8%, var(--af-bg)); }
-.dock__wa:focus-visible, .dock__motion:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+.dock__wa:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+
+/* ---------- Pause-Schalter am bewegten Element (fx/MotionSwitch, WCAG 2.2.2) ----------
+ * Runder 44-px-Knopf in der Ecke des Films, der Tafel bzw. der Szene mit Haar-Simulation: Elfenbein mit Tinte, gedrückt
+ * (pausiert) und beim Darüberfahren invertiert. Bei „Bewegung reduzieren“ steht alles still: dann kein Knopf. */
+.af-motion { position: absolute; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(30, 24, 19, 0.18); border-radius: 50%; background: #f7f0e5; color: #1e1813; cursor: pointer; transition: background-color 0.3s var(--af-ease), color 0.3s var(--af-ease); }
+.af-motion:hover, .af-motion[aria-pressed="true"] { border-color: #f7f0e5; background: #1e1813; color: #f7f0e5; }
+.af-body .af-motion:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
+.af-motion--corner { top: 12px; right: 12px; }
+.af-motion--stage { top: calc(var(--af-nav-h, 72px) + 16px); right: var(--h-gutter); }
+/* Ohne laufende Simulation (kein WebGL, noch nicht geladen) steht ein Standbild: dann kein Knopf */
+:not(:has(> .af-fx-hair[data-live])) > .af-motion--stage { display: none; }
+@media (prefers-reduced-motion: reduce) { .af-motion { display: none; } }
 
 /* ---------- Bewegung anhalten ---------- */
 html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, html[data-motion="paused"] .home *::after { animation-play-state: paused !important; }
@@ -368,12 +378,26 @@ html[data-motion="paused"] .home *, html[data-motion="paused"] .home *::before, 
 }
 @media (max-width: 520px) {
   .h-btn { padding: 0 20px; letter-spacing: 0.1em; }
-  .bs__steps li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 16px 18px; }
-  .bs__steps span { grid-row: auto; padding-top: 0; }
+}
+/* Unter 360 px darf eine Pille ausnahmsweise zweizeilig werden, dann über die volle Breite statt mit Überlauf */
+@media (max-width: 359px) {
+  .h-btn { width: 100%; white-space: normal; }
+}
+/* Maßanfertigung am Handy: eine Spalte, Fließtext 16 px (statt zwei Spalten à 25 Zeichen in 14 px) */
+@media (max-width: 559px) {
+  .bs__steps { grid-template-columns: minmax(0, 1fr); }
+  .bs__steps li { padding-block: 18px 20px; }
   .bs__steps h3 { font-size: 1.25rem; }
-  .bs__steps p { font-size: 0.875rem; }
+  .bs__steps p { font-size: 1rem; line-height: 1.6; }
+}
+/* Farbabgleich unter 900 px: eine Spalte, Nummer links neben Titel und Text (statt drei Spalten à 23 Zeichen) */
+@media (max-width: 900px) {
+  .cm__steps { grid-template-columns: minmax(0, 1fr); }
+  .cm__steps li, .cm__steps li + li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 0; padding: 22px 0 24px; border-left: 0; }
+  .cm__steps li + li { border-top: 1px solid var(--h-rule); }
+  .cm__no { grid-row: span 2; padding-top: 0.45em; }
 }
 @media (forced-colors: active) {
-  .h-btn, .dock__wa, .dock__motion { border: 1px solid ButtonText; }
+  .h-btn, .dock__wa, .af-motion { border: 1px solid ButtonText; }
   .methods__bar > span { background: Highlight; }
 }

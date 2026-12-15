@@ -198,6 +198,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         t={{
           cta: t("home.near.cta"),
           finder: t("home.near.finder"),
+          pause: t("hero.pause"),
           kicker: t("home.near.kicker"),
           lead: t("home.near.lead"),
           legend: { ext: t("ext.labels.legendExt"), fix: t("ext.labels.legendFix"), own: t("ext.labels.legendOwn") },
@@ -229,6 +230,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           imageAlt: t("home.custom.imageAlt"),
           kicker: t("home.custom.kicker"),
           lead: t("home.custom.lead"),
+          pause: t("hero.pause"),
           steps: items("home.custom.steps", ["title", "text"]),
           stepsLabel: t("home.custom.stepsLabel"),
           time: t("home.custom.time", v),
@@ -246,6 +248,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           form: t("about.visitForm"),
           imageAlt: t("home.close.imageAlt"),
           lead: t("home.close.lead"),
+          pause: t("hero.pause"),
           title: t("home.close.title"),
           visitTitle: t("home.hand.visitTitle"),
         }}
@@ -253,7 +256,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         whatsappNote={whatsappNote}
       />
 
-      <Dock after=".af-cover" label={t("home.dock")} note={whatsappNote} pause={t("hero.pause")} play={t("hero.play")} whatsapp={whatsappHref} />
+      <Dock after=".af-cover" label={t("home.dock")} note={whatsappNote} whatsapp={whatsappHref} />
     </main>
   );
 }

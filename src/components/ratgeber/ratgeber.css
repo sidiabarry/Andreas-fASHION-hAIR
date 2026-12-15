@@ -22,12 +22,12 @@
 .rg-title--page { margin: 0; font-family: var(--af-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .rg-title--page em { font-style: italic; color: var(--af-gold); }
 .rg-title { margin: 0; font-family: var(--af-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
-.rg-answer, .rg-lead { margin: 0; max-width: 52ch; font-size: clamp(1.0625rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; }
+.rg-answer, .rg-lead { margin: 0; max-width: var(--af-measure); font-size: clamp(1.0625rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; }
 .rg-h2 { margin: 0; font-family: var(--af-display); font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.018em; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .rg-h3 { margin: 0; font-family: var(--af-display); font-size: clamp(1.4rem, 1.9vw, 1.75rem); font-weight: 500; line-height: 1.1; letter-spacing: 0; color: var(--af-ink); text-wrap: balance; hyphens: manual; }
 .rg-row { margin: 0; font-family: var(--af-display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; letter-spacing: 0; color: var(--af-ink); hyphens: manual; }
-.rg-q { font-family: var(--af-display); font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; color: var(--af-ink); hyphens: manual; }
-.rg-text { margin: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.65; color: var(--af-ink); text-wrap: pretty; }
+.rg-q { font-family: var(--af-display); font-size: clamp(1.375rem, 1.6vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: 0; color: var(--af-ink); hyphens: manual; }
+.rg-text { margin: 0; max-width: var(--af-measure); font-size: 1.0625rem; line-height: 1.65; color: var(--af-ink); text-wrap: pretty; }
 .rg-small { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--af-muted); }
 .rg-micro { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .rg-num { font-family: var(--af-display); font-style: italic; font-weight: 500; line-height: 1; color: var(--af-gold); }
@@ -178,7 +178,7 @@
 .rg-ask__copy { grid-column: 1 / span 6; display: grid; justify-items: start; gap: var(--af-space-4); min-width: 0; }
 .rg-ask__copy .rg-h2 { margin-top: var(--af-space-2); }
 .rg-ask__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--af-space-4) var(--af-space-6); margin-top: var(--af-space-4); }
-.rg-ask__copy > .rg-small { max-width: 52ch; }
+.rg-ask__copy > .rg-small { max-width: var(--af-measure); }
 .rg-steps { grid-column: 8 / -1; align-self: center; display: grid; gap: var(--af-space-5); margin: 0; padding: 0; list-style: none; }
 .rg-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--af-space-3); row-gap: 4px; }
 .rg-steps .rg-num { grid-row: span 2; font-size: 1.6rem; }
@@ -211,7 +211,7 @@
 .rg-entry__link:focus-visible::after { outline: 2px solid var(--af-focus); outline-offset: 3px; }
 .rg-entry > svg { grid-area: end; color: var(--af-ink); transition: transform var(--af-dur) var(--af-ease); }
 .rg-entry__text { grid-area: text; }
-.rg-entry__meta { grid-area: meta; }
+.rg-entry__meta { grid-area: meta; max-width: var(--af-measure); }
 .rg-entry:is(:hover, :focus-within) .rg-entry__name { color: var(--af-gold); }
 .rg-entry:is(:hover, :focus-within) > svg { transform: translateX(4px); }
 
@@ -315,7 +315,7 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
 .rg-faq .af-faq summary { min-height: 64px; padding: 10px 0; gap: var(--af-space-4); font: inherit; letter-spacing: 0; }
 .rg-faq .af-faq summary .rg-plus { width: 44px; height: 44px; }
 .rg-faq .af-faq summary .rg-plus::before, .rg-faq .af-faq summary .rg-plus::after { top: 21.5px; left: 15px; }
-.rg-faq .af-faq details p { max-width: 62ch; padding: 0 0 var(--af-space-5); font-size: 1.0625rem; line-height: 1.6; color: var(--af-ink); }
+.rg-faq .af-faq details p { max-width: var(--af-measure); padding: 0 0 var(--af-space-5); font-size: 1.0625rem; line-height: 1.6; color: var(--af-ink); }
 .rg-group__way { margin-top: var(--af-space-4); }
 /* Senkrechte Sprungliste mit Goldziffern */
 .rg-jump--list ul { flex-direction: column; flex-wrap: nowrap; gap: 0; border-top: 1px solid var(--rg-rule); }
@@ -410,7 +410,7 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
   .rg :is(.rg-text, .rg-answer, .rg-lead) { hyphens: auto; }
   .rg-title { font-size: clamp(1.9rem, 8.4vw, 2.3rem); }
   .rg-row { font-size: 1.2rem; }
-  .rg-q { font-size: 1.2rem; }
+  .rg-q { font-size: 1.3125rem; }
   /* Bildpaar als Wischleiste bis an den Bildschirmrand */
   .rg-pair { display: flex; gap: 12px; margin: var(--af-space-5) -24px -32px; padding: 8px 24px 40px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
   .rg-pair::-webkit-scrollbar { display: none; }

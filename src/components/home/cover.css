@@ -23,7 +23,8 @@
   /* Am Handy auf dem Abendlicht im Bild: hellere Pille beim Darüberfahren, Champagner wie auf allen dunklen Flächen */
   --cv-paper-hi: #fffaf1;
   --cv-champagne: #f3dfb3;
-  --cv-pad: max(20px, 5.75vw);
+  /* Textkante = Kante von Kopfzeile und Inhalt (bei 1440 px x 64, darüber die breite Kante des Kopfs) */
+  --cv-pad: max(20px, calc((100% - var(--af-wrap-wide)) / 2));
   /* Querformat: Bild und Leiste füllen zusammen den ersten Bildschirm bis zur Unterkante;
      höchstens 3:2, damit der Ausschnitt das Gesicht nicht anschneidet */
   --cv-h: max(620px, min(calc(100svh - var(--af-nav-h)), 66.7vw));
@@ -196,7 +197,7 @@
     grid-row: 1;
     margin: 0;
     font-family: var(--af-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.45;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -232,7 +233,7 @@
   }
   .af-cover__lines li:first-child a { padding-left: 0; }
   .af-cover__lines a:hover { background: color-mix(in srgb, var(--af-ink) 3.5%, transparent); }
-  .af-cover__lines a:focus-visible { outline: 2px solid var(--af-gold); outline-offset: 2px; }
+  .af-cover__lines a:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
   .af-cover__thumb {
     position: relative;
     display: block;
@@ -276,7 +277,7 @@
     grid-row: 1;
     min-width: 0;
     font-family: var(--af-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.2;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -403,16 +404,16 @@
   .af-cover__actions [data-has-ask] { display: none; }
   /* KI-Hinweis: klein unter dem Frageweg, über dem Papier */
   .af-cover__note { position: absolute; top: calc(var(--cv-stage) - 26px); left: var(--cv-pad); z-index: 2; margin: 0; color: var(--af-muted); }
-  /* Darunter auf Elfenbein: das Versprechen als ruhiger Vorspann in der Buchschrift */
+  /* Darunter auf Elfenbein: das Versprechen als ruhiger Vorspann, eine Stimme mit dem Desktop (Geist 17 px wie .h-lead) */
   .af-cover__lead {
     margin: 0;
     padding: 44px var(--cv-pad) 0;
-    max-width: 32ch;
-    font-family: var(--af-display);
-    font-weight: 500;
-    font-size: 1.375rem;
-    line-height: 1.4;
-    color: var(--af-ink);
+    max-width: calc(var(--af-measure) + 2 * var(--cv-pad));
+    font-family: var(--af-sans);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--af-muted);
     text-shadow: none;
     text-wrap: pretty;
   }
@@ -465,7 +466,7 @@
     color: var(--af-ink);
     text-decoration: none;
   }
-  .af-cover__lines a:focus-visible { outline: 2px solid var(--af-gold); outline-offset: 3px; }
+  .af-cover__lines a:focus-visible { outline: 2px solid var(--af-focus); outline-offset: 3px; }
   .af-cover__thumb { position: relative; display: block; grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; margin-bottom: 10px; overflow: hidden; background: #191512; }
   .af-cover__thumb img { object-fit: cover; transition: transform 0.9s var(--af-ease); }
   .af-cover__lines a:hover .af-cover__thumb img { transform: scale(1.03); }
@@ -477,7 +478,7 @@
     grid-column: 1 / -1;
     grid-row: 2;
     font-family: var(--af-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--af-muted);
@@ -564,7 +565,8 @@
   }
   .af-cover__title em { color: var(--cv-champagne); }
   .af-cover__actions { gap: 0; }
-  .af-cover .af-cover__primary { border-color: var(--cv-paper); background: var(--cv-paper); color: var(--cv-ink); box-shadow: 0 14px 34px rgba(14, 10, 8, 0.26); }
+  /* Flach wie alle Pillen: kein Schatten, die Elfenbein-Kontur trägt die Pille auf dem Abendlicht */
+  .af-cover .af-cover__primary { border-color: var(--cv-paper); background: var(--cv-paper); color: var(--cv-ink); box-shadow: none; }
   .af-cover .af-cover__primary:hover { border-color: var(--cv-paper-hi); background: var(--cv-paper-hi); color: var(--cv-ink); }
   .af-cover .af-cover__primary:focus-visible { outline-color: var(--cv-paper); }
   .af-body .af-cover .af-cover__primary > .af-arrow { border-color: rgba(30, 24, 19, 0.28); color: var(--cv-ink); }
@@ -607,8 +609,7 @@
   /* Breiter als das Bild: oben etwas Wand abgeben, damit Kopf und Schultern über dem Auslauf bleiben */
   .af-cover__img { object-position: 16% 22%; }
   .af-cover__title { font-size: clamp(3rem, 7vw, 4rem); }
-  .af-cover__lead { max-width: 40ch; }
-  .af-cover__lead { font-size: 1.625rem; }
+  .af-cover__lead { font-size: 1.125rem; }
   .af-cover__lines li { flex-basis: min(34vw, 300px); }
 }
 

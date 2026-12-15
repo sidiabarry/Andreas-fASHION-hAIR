@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { isPaused, onMotionChange, prefersReducedMotion } from "./motion";
+import { MotionSwitch } from "./MotionSwitch";
 
 /**
  * Bühne für die Haar-Simulation (fx/hair/engine.ts). Lädt die Engine erst, wenn die Szene in die
@@ -10,10 +11,12 @@ import { isPaused, onMotionChange, prefersReducedMotion } from "./motion";
  * stehen; bei reduzierter Bewegung oder Pause zeigt sie ein einziges ruhiges Bild des Phönix.
  * Betritt die Szene den Bildschirm, ordnet sich das Haar vom Vorhang zum Phönix; beim Verlassen
  * fällt es zurück.
+ * `pause`: Beschriftung des Pause-Schalters (WCAG 2.2.2). Er steht vor der Bühne in der Szene und ist nur sichtbar,
+ * solange die Simulation läuft (`data-live`, CSS); ohne WebGL bleibt das Standbild und kein Knopf.
  */
-type Props = { x?: number; y?: number; scale?: number; mx?: number; my?: number; mscale?: number; className?: string };
+type Props = { x?: number; y?: number; scale?: number; mx?: number; my?: number; mscale?: number; className?: string; pause?: string };
 
-export function HairStage({ x = 0.64, y = 0.42, scale = 1, mx = 0.5, my = 0.3, mscale = 1.05, className }: Props) {
+export function HairStage({ x = 0.64, y = 0.42, scale = 1, mx = 0.5, my = 0.3, mscale = 1.05, className, pause }: Props) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -150,5 +153,10 @@ export function HairStage({ x = 0.64, y = 0.42, scale = 1, mx = 0.5, my = 0.3, m
     };
   }, [x, y, scale, mx, my, mscale]);
 
-  return <div aria-hidden="true" className={`af-fx-hair${className ? ` ${className}` : ""}`} ref={host} />;
+  return (
+    <>
+      {pause ? <MotionSwitch className="af-motion--stage" label={pause} /> : null}
+      <div aria-hidden="true" className={`af-fx-hair${className ? ` ${className}` : ""}`} ref={host} />
+    </>
+  );
 }

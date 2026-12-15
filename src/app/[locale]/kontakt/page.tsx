@@ -57,19 +57,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
           </figure>
         </div>
         <div className="af-contact">
-          <div>
-            <h2>{t("contact.studio")}</h2>
-            <address style={{ fontStyle: "normal" }}>
-              {company.brandName}
-              <br />
-              {company.address.street}
-              <br />
-              {company.address.postalCode} {company.address.city}
-              <br />
-              {company.address.country === "Deutschland" ? t("contact.countryGermany") : company.address.country}
-            </address>
-          </div>
-          {/* WhatsApp zuerst und als Knopf (natürlicher nächster Schritt), Telefon und E-Mail als ruhige Zeilen */}
+          {/* Die Wege zuerst (am Handy noch im ersten Bildschirm): WhatsApp als Knopf, Telefon und E-Mail als ruhige Zeilen; danach Atelier und Zeiten */}
           <div className="af-contact__ways">
             {company.social.whatsapp ? (
               <>
@@ -97,6 +85,18 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
                 </dd>
               </div>
             </dl>
+          </div>
+          <div>
+            <h2>{t("contact.studio")}</h2>
+            <address style={{ fontStyle: "normal" }}>
+              {company.brandName}
+              <br />
+              {company.address.street}
+              <br />
+              {company.address.postalCode} {company.address.city}
+              <br />
+              {company.address.country === "Deutschland" ? t("contact.countryGermany") : company.address.country}
+            </address>
           </div>
           <div>
             <h2>{t("contact.hours")}</h2>

@@ -8,7 +8,7 @@
 /* H1 nach System: Display aufrecht, Betonung kursiv in Gold auf eigener Zeile (wie Cartier: aufrecht + kursiv) */
 .xe-display { margin: 20px 0 24px; font-family: var(--af-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; color: var(--af-ink); text-wrap: balance; }
 .xe-display em { display: block; font-style: italic; color: var(--af-gold); }
-.xe-fine { max-width: 62ch; margin: 22px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--af-muted); }
+.xe-fine { max-width: var(--af-measure); margin: 22px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--af-muted); }
 .xe-fine--end { margin: 8px auto 0; text-align: center; }
 
 /* ---------- 1 Kopf: Text links, Atelierfilm im geraden Passepartout rechts ---------- */
@@ -17,12 +17,12 @@
 .xe-hero + .xt-sec { padding-top: clamp(32px, 4vw, 56px); }
 .xe-hero__grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); grid-template-areas: ". stage" "copy stage" "proof stage" ". stage"; grid-template-rows: 1fr auto auto 1fr; gap: 0 clamp(36px, 5vw, 92px); align-items: center; }
 .xe-hero__copy { grid-area: copy; }
-.xe-hero__copy .af-lead { max-width: 52ch; }
+.xe-hero__copy .af-lead { max-width: var(--af-measure); }
 .xe-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 36px; }
 /* „ab“-Preis mit Grundpreis: Pflichtangabe, deshalb gut lesbar in der Textschrift (keine Mono-Versalien) */
 .xe-hero__from { margin-left: 10px; font-family: var(--af-sans); font-size: 0.875rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; color: var(--af-muted); font-variant-numeric: tabular-nums; }
 /* Ruhiger Nebenweg: früh fragen statt erst nach den sieben Kapiteln */
-.xe-hero__ask { margin: 16px 0 0; font-size: 1rem; line-height: 1.5; color: var(--af-muted); }
+.xe-hero__ask { margin: 16px 0 0; max-width: var(--af-measure); font-size: 1rem; line-height: 1.5; color: var(--af-muted); }
 .xe-hero__ask a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Zusagen als ruhige Liste mit Haarlinien, ohne Ikonen */
 .xe-proof { grid-area: proof; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 40px 0 0; padding: 0; list-style: none; }
@@ -86,8 +86,8 @@
 .xt-h3 { margin: 0; font-family: var(--af-display); font-size: clamp(1.4rem, 1.9vw, 1.75rem); font-weight: 500; line-height: 1.1; }
 .xt-row { font-family: var(--af-display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
 .xt-tag { margin: 0; font-family: var(--af-display); font-size: clamp(1.35rem, 2.1vw, 1.85rem); font-style: italic; line-height: 1.25; color: var(--af-ink); text-wrap: balance; }
-.xt-lead { margin: 0; max-width: 52ch; font-size: clamp(1.06rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; }
-.xt-text { margin: 0; max-width: 62ch; font-size: 1rem; line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
+.xt-lead { margin: 0; max-width: var(--af-measure); font-size: clamp(1.06rem, 1.35vw, 1.24rem); line-height: 1.6; color: var(--af-ink); text-wrap: pretty; }
+.xt-text { margin: 0; max-width: var(--af-measure); font-size: 1rem; line-height: 1.65; color: var(--af-muted); text-wrap: pretty; }
 .xt-text--ink { color: var(--af-ink); }
 .xt-micro { margin: 0; font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.45; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
 .xt-num { font-family: var(--af-display); font-style: italic; font-weight: 500; line-height: 1; color: var(--af-gold); }
@@ -361,7 +361,7 @@
 .xe-faq .af-faq summary { min-height: 64px; padding: 10px 0; font-family: var(--af-display); font-size: 1.3rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
 .xe-faq .af-faq summary i { width: 44px; height: 44px; }
 .xe-faq .af-faq summary i::before, .xe-faq .af-faq summary i::after { top: 21.5px; left: 15px; background: var(--af-ink); }
-.xe-faq .af-faq details p { max-width: 62ch; padding-bottom: 28px; font-size: 1rem; line-height: 1.65; color: var(--af-ink); }
+.xe-faq .af-faq details p { max-width: var(--af-measure); padding-bottom: 28px; font-size: 1rem; line-height: 1.65; color: var(--af-ink); }
 
 /* ---------- Erscheinen je Kapitel: einmal 24 px von unten über 600 ms, danach sichtbar ----------
    Grundzustand ist sichtbar. Erst wenn ein Kapitel beim Bildlauf den Bildschirm erreicht, setzt GoldSeamMount

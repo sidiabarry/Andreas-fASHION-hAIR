@@ -75,11 +75,16 @@
   --af-space-9: 96px;
   --af-section: clamp(72px, 9vw, 128px);
   --af-gutter: clamp(24px, 4vw, 64px);
-  --af-measure: 62ch;
+  /* Lesemaß: `ch` ist die Ziffer „0“ (in Geist ≈ 0,66 em) – 42ch ergeben bei 17–18 px rund 60 Zeichen je Zeile */
+  --af-measure: 42ch;
   --af-btn-h: 52px;
   --af-nav-h: 72px;
   --af-touch: 44px;
-  --af-wrap: min(1240px, calc(100% - 2 * var(--af-gutter)));
+  /* Eine linke Kante für alle Seiten (Inhalt, Startseite, Fuß); Kopf und Titelbild dürfen erst über 1440 px breiter werden */
+  --af-container: 1312px;
+  --af-container-wide: 1560px;
+  --af-wrap: min(var(--af-container), calc(100% - 2 * var(--af-gutter)));
+  --af-wrap-wide: max(var(--af-wrap), min(var(--af-container-wide), calc(100% - 128px)));
   /* Farbzonen (Hybrid): feste Werte beider Bühnen, damit Zonen sie unabhängig vom Kontext setzen können */
   --af-stage: #fbf7f1;
   --af-gold-stage: #8c5e06;
@@ -106,6 +111,10 @@ body.af-body {
   text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
   hyphens: auto;
+  /* Kurze Wörter nie trennen (mind. 10 Zeichen, je Seite mind. 4): kein „so-bald“, „kom-men“, „Je-des“ */
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+  hyphenate-limit-chars: 10 4 4;
 }
 /* Ohne Spezifität (:where), damit jede ausdrückliche Randfarbe einer Komponente gewinnt – unabhängig von der Ladereihenfolge. */
 :where(.af-body) *, :where(.af-body) *::before, :where(.af-body) *::after { box-sizing: border-box; border-color: var(--af-line); }
@@ -131,7 +140,7 @@ body.af-body {
 .af-h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.01em; }
 .af-h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; }
 :is(.af-h1, .af-h2, .af-h3) em { font-style: italic; color: var(--af-gold); }
-.af-lead { font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.6; color: var(--af-muted); max-width: 52ch; margin: 0; text-wrap: pretty; }
+.af-lead { font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.6; color: var(--af-muted); max-width: var(--af-measure); margin: 0; text-wrap: pretty; }
 .af-text { color: var(--af-muted); max-width: var(--af-measure); margin: 0; line-height: 1.65; }
 .af-mono { font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--af-muted); margin: 0; hyphens: none; }
 .af-gold { color: var(--af-gold); }
@@ -503,9 +512,9 @@ body.af-body {
 .af-contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--af-rule); }
 .af-contact > div { padding: 28px 32px 8px 0; border-radius: 0; background: none; }
 .af-contact > div + div { padding-left: 32px; border-left: 1px solid var(--af-rule); }
-/* 861–1180 px: Atelier und Wege nebeneinander, Öffnungszeiten darunter über die volle Breite */
+/* 861–1180 px: Wege und Atelier nebeneinander, Öffnungszeiten darunter über die volle Breite */
 @media (min-width: 861px) and (max-width: 1180px) {
-  .af-contact { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .af-contact { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
   .af-contact > div:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--af-rule); }
 }
 @media (max-width: 860px) {
@@ -957,7 +966,11 @@ html[data-motion="paused"] .af-body .af-glass:active { transform: none; }
 .af-ondark .af-cta-line:hover { text-decoration-color: var(--af-gold); }
 
 /* Kopfzeile so breit wie das Schaufenster */
-.af-nav .af-wrap { width: min(1560px, calc(100% - 2 * var(--af-gutter))); }
+.af-nav .af-wrap { width: var(--af-wrap-wide); }
+/* Bis 1560 px steht der Kopf auf der Inhaltskante (bei 1440 px x 64): Menüabstände etwas enger, damit Wortmarke und
+   Menü nie zusammenstoßen (vorher 20 px, teils Überlappung); die Marke selbst schrumpft nie */
+.af-nav .af-logo { flex: none; }
+@media (min-width: 1321px) and (max-width: 1560px) { .af-body .af-nav .af-nav__links { gap: clamp(18px, 1.45vw, 26px); } }
 
 /* ---------- Fußzeile: Kolophon am Handy ---------- */
 .af-body .af-foot ul.af-social { display: flex; gap: 12px; justify-content: center; margin-top: 4px; }

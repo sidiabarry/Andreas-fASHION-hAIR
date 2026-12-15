@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Arrow } from "@/components/Arrow";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
+import { MotionSwitch } from "@/components/fx/MotionSwitch";
 import { Link } from "@/i18n/navigation";
 
 import { Chapter } from "../Chapter";
@@ -17,6 +18,7 @@ type BespokeTexts = {
   time: string;
   cta: string;
   imageAlt: string;
+  pause: string;
 };
 
 /**
@@ -32,6 +34,7 @@ export function Bespoke({ t, symbolImage }: { t: BespokeTexts; symbolImage: stri
           <div className="bs__frame">
             <Image alt={t.imageAlt} fill sizes="(max-width: 900px) 100vw, 1240px" src="/assets/world/craft-poster.jpg" />
             <AmbientVideo desktop="/assets/world/craft.mp4" mobile="/assets/world/craft-mobile.mp4" />
+            <MotionSwitch className="af-motion--corner" label={t.pause} />
           </div>
           <figcaption>{symbolImage}</figcaption>
         </figure>

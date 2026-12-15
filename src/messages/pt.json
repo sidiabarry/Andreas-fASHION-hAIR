@@ -73,7 +73,7 @@
     "line1": "Como *renascer.*",
     "line2": "Mais comprimento. *Mais volume.*",
     "line3": "Mais *você.*",
-    "lead": "Mais comprimento, mais volume, totalmente você: extensões de cabelo humano e também toppers e perucas que a Andrea faz à mão em Iserlohn – cada peça é única. Cor e quantidade, ela combina pessoalmente com você antes de confirmar o seu pedido.",
+    "lead": "Mais comprimento, mais volume, totalmente você: extensões de cabelo humano e também toppers e perucas que a Andrea faz à mão em Iserlohn – cada peça é única. Cor e quantidade, ela combina pessoalmente com você antes de confirmar o seu pedido.",
     "chapters": "Capítulos do filme",
     "ch1": "Brasa",
     "ch2": "Fênix",
@@ -288,7 +288,7 @@
         }
       ],
       "returnsLink": "Direito de arrependimento em detalhes",
-      "cta": "Receber atendimento personalizado",
+      "cta": "Atendimento personalizado",
       "all": "Todas as perguntas e respostas"
     },
     "steps": {
@@ -760,7 +760,7 @@
     ],
     "visitTitle": "Visite *o ateliê.*",
     "visitLead": "Ou escreva para a Andrea pelo WhatsApp, de preferência com uma foto do seu cabelo à luz do dia. Ela responde pessoalmente.",
-    "visitCta": "Agendar horário pelo WhatsApp",
+    "visitCta": "Agendar pelo WhatsApp",
     "visitForm": "Solicitação pelo formulário",
     "hoursLabel": "Horário de funcionamento",
     "closed": "fechado",

@@ -85,7 +85,7 @@ export function Concerns({ t }: { t: ConcernTexts }) {
   );
 }
 
-type CloseTexts = { title: string; lead: string; imageAlt: string; cta: string; form: string; visitTitle: string };
+type CloseTexts = { title: string; lead: string; imageAlt: string; cta: string; form: string; visitTitle: string; pause: string };
 
 /**
  * Abschluss „Wie neu geboren“ als dunkles Band: Haar fällt als Vorhang und ordnet sich zum Phönix (WebGL, nur im Bild
@@ -96,7 +96,7 @@ export function Close({ t, symbolImage, hours, whatsapp, whatsappNote }: { t: Cl
   const a = company.address;
   return (
     <section aria-labelledby="close-title" className="close">
-      <HairStage my={0.3} mscale={0.95} scale={0.7} x={0.7} y={0.56} />
+      <HairStage my={0.3} mscale={0.95} pause={t.pause} scale={0.7} x={0.7} y={0.56} />
       <div className="close__media">
         <Image alt={t.imageAlt} fill sizes="100vw" src="/assets/content/phoenix.jpg" />
         <span className="close__note">{symbolImage}</span>

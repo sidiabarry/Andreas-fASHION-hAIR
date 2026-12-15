@@ -43,7 +43,7 @@ Alle mit `latin-ext` (Polnisch, Türkisch).
 
 ## Maße
 
-Seit „Atelier Royal“ (14.12.2026, siehe unten): `--af-radius-s` / `--af-radius` 2 px (Knöpfe, Felder, Tags), `--af-radius-l` / `--af-radius-xl` 0 (Bilder, Karten, Bänder). `--af-space-1…9` (4–96 px), `--af-section` clamp(72 px, 9vw, 128 px), `--af-gutter` clamp(24 px, 4vw, 64 px), `--af-wrap` min(1240 px, 100 % − 2 × Randabstand), `--af-measure` 62ch (Lesemaß), `--af-btn-h` 52 px (Knöpfe, Felder), `--af-nav-h` (72 px, fixierte Kopfleiste), `--af-touch` (44 px Mindestzielgröße).
+Seit „Atelier Royal“ (14.12.2026, siehe unten): `--af-radius-s` / `--af-radius` 2 px (Knöpfe, Felder, Tags), `--af-radius-l` / `--af-radius-xl` 0 (Bilder, Karten, Bänder). `--af-space-1…9` (4–96 px), `--af-section` clamp(72 px, 9vw, 128 px), `--af-gutter` clamp(24 px, 4vw, 64 px), `--af-container` 1312 px und `--af-wrap` min(`--af-container`, 100 % − 2 × Randabstand) – eine linke Kante für Inhalt, Startseite und Fuß (bei 1440 px x 64), `--af-container-wide` 1560 px und `--af-wrap-wide` (Kopfzeile und Titelbild: bis 1440 px auf der Inhaltskante, darüber breiter), `--af-measure` 42ch (Lesemaß für Fließtext: `ch` ist die Ziffer „0“, in Geist ≈ 0,66 em, ergibt bei 17–18 px rund 60 Zeichen je Zeile; nie feste `62ch`/`52ch` oder px-Breiten für Absätze), `--af-btn-h` 52 px (Knöpfe, Felder), `--af-nav-h` (72 px, fixierte Kopfleiste), `--af-touch` (44 px Mindestzielgröße).
 
 ## Lichtatelier (hell, seit 21.11.2026)
 
@@ -88,3 +88,12 @@ In `.af-ondark` und `.af-zone-dark` sind `--af-rule`/`--af-rule-strong` hell umd
 **Glas abgeschafft:** `.af-glass*` sind flach (kein backdrop-filter, kein Verlauf, kein Glanz). `.af-glass--badge` = Elfenbein-Plakette mit Mono-Schrift.
 **Felder:** 52 px, 2 px Ecke, 1 px `--af-field-line`, Fokus Tinte + Ring, Beschriftung darüber, Fehler mit 3-px-Balken links.
 **Demo-Hinweis:** senkrechtes Schild im linken Randabstand (19 px), Erklärtext nur für Screenreader/`title`.
+
+## Runde 4 (15.12.2026): Kante, Lesemaß, Trennung, Pause
+
+- **Eine Kante:** Inhalte nutzen `.af-wrap` (`--af-wrap`), Kopf `--af-wrap-wide`, Titelbild `--cv-pad` = (100 % − `--af-wrap-wide`) / 2. Keine eigenen Containerbreiten pro Seite.
+- **Lesemaß:** Fließtext `max-width: var(--af-measure)`; Display-Absätze in Cormorant behalten ihr eigenes Maß.
+- **Silbentrennung:** `body` trennt automatisch, aber nur Wörter ab 10 Zeichen mit mindestens 4 Zeichen je Seite (`hyphenate-limit-chars: 10 4 4`). Vor einem Gedankenstrich steht ein geschütztes Leerzeichen.
+- **Pillen** (`.h-btn`) bleiben einzeilig (`white-space: nowrap`); nur unter 360 px dürfen sie umbrechen und laufen dann über die volle Breite. Beschriftungen entsprechend kurz halten.
+- **Pause-Schalter** (WCAG 2.2.2) sitzen am bewegten Element (`fx/MotionSwitch`, Klasse `.af-motion`, 44 px, aria-pressed), nicht schwebend über Inhalt. Sie schalten den globalen Zustand `html[data-motion="paused"]`; bei `prefers-reduced-motion` sind sie ausgeblendet, weil sich dann nichts bewegt.
+

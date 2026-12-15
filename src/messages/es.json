@@ -162,7 +162,7 @@
       "shotAlt": "{name}, {color}: imagen de detalle",
       "progress": "Imagen {index} de {total}",
       "cta": "Comparar métodos",
-      "finder": "Iniciar el buscador de técnicas"
+      "finder": "Buscador de técnicas"
     },
     "color": {
       "kicker": "Ajuste de color personal",
@@ -235,7 +235,7 @@
         }
       ],
       "time": "Plazo de entrega en Alemania: {custom} días laborables, una vez recibidos todos los datos y su pago.",
-      "cta": "Solicitar una pieza a medida",
+      "cta": "Pedir pieza a medida",
       "imageAlt": "Manos que introducen cabellos uno a uno en una base fina con una aguja fina"
     },
     "hand": {
@@ -288,7 +288,7 @@
         }
       ],
       "returnsLink": "El desistimiento en detalle",
-      "cta": "Recibir asesoramiento personal",
+      "cta": "Asesoramiento personal",
       "all": "Todas las preguntas y respuestas"
     },
     "steps": {
@@ -760,7 +760,7 @@
     ],
     "visitTitle": "Venga *al taller.*",
     "visitLead": "O escriba a Andrea por WhatsApp, si quiere con una foto de su cabello con luz natural. Ella responde personalmente.",
-    "visitCta": "Concertar una cita por WhatsApp",
+    "visitCta": "Pedir cita por WhatsApp",
     "visitForm": "Consulta por formulario",
     "hoursLabel": "Horario",
     "closed": "cerrado",

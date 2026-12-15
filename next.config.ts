@@ -52,7 +52,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 80],
-    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
+    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920, 2560, 3840],
     imageSizes: [64, 96, 128, 256, 384],
   },
   async headers() {

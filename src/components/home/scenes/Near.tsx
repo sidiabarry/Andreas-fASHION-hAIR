@@ -12,7 +12,7 @@ import { Words } from "../Words";
  * selbst, hält bei Zeiger, Fokus und mit dem Pause-Schalter. Die ausführliche Hilfe steht auf der Extensions-Seite:
  * ein Hauptknopf zum Technik-Finder (#finder), ein Textlink zum Methodenvergleich (#vergleich).
  */
-type NearTexts = { kicker: string; title: string; lead: string; cta: string; finder: string; legend: { own: string; fix: string; ext: string } };
+type NearTexts = { kicker: string; title: string; lead: string; cta: string; finder: string; pause: string; legend: { own: string; fix: string; ext: string } };
 
 export function Near({ t, shots, progress }: { t: NearTexts; shots: Shot[]; progress: string[] }) {
   return (
@@ -39,6 +39,7 @@ export function Near({ t, shots, progress }: { t: NearTexts; shots: Shot[]; prog
             </div>
           }
           legend={<MethodLegend ext={t.legend.ext} fix={t.legend.fix} own={t.legend.own} />}
+          pause={t.pause}
           progress={progress}
           shots={shots}
         />

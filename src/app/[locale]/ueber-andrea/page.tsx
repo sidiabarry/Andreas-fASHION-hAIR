@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Arrow } from "@/components/Arrow";
 import { AmbientVideo } from "@/components/fx/AmbientVideo";
 import { HairStage } from "@/components/fx/HairStage";
+import { MotionSwitch } from "@/components/fx/MotionSwitch";
 import { JsonLd } from "@/components/JsonLd";
 import { Dock } from "@/components/home/Dock";
 import { Reveal } from "@/components/home/Reveal";
@@ -175,6 +176,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
         <figure className="aa-band__media">
           <Image alt={t("craftAlt")} fill sizes="100vw" src="/assets/world/craft-poster.jpg" />
           <AmbientVideo desktop="/assets/world/craft.mp4" mobile="/assets/world/craft-mobile.mp4" />
+          <MotionSwitch className="af-motion--corner" label={thero("pause")} />
           <figcaption>{symbol}</figcaption>
         </figure>
         <div className="af-wrap aa-band">
@@ -186,9 +188,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
         </div>
       </section>
 
-      {/* 6 Der Phönix: Zeichen in der Mitte, Partikel formen ihn nach */}
+      {/* 6 Der Phönix: Partikel formen ihn rechts nach, der Text steht links auf einer Kante */}
       <section aria-labelledby="kapitel-6-title" className="aa-ch aa-ch--phoenix" id="kapitel-6">
-        <HairStage mscale={0.9} my={0.26} scale={0.62} x={0.5} y={0.36} />
+        <HairStage mscale={0.9} my={0.26} pause={thero("pause")} scale={0.52} x={0.65} y={0.4} />
         <div className="af-wrap aa-phoenix">
           <div className="aa-phoenix__mark h-in">
             <Logo label="" size={148} variant="mark" />
@@ -242,9 +244,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
         </div>
       </section>
 
+      {/* Abschluss: ein Abschnitt, zwei Wege nebeneinander – ins Atelier (Hauptknopf) oder direkt zum Stück */}
       <section aria-labelledby="visit-title" className="aa-visit">
         <div className="af-wrap aa-visit__grid">
-          <div className="aa-copy">
+          <div className="aa-copy aa-visit__way">
             <h2 className="h-title h-in" id="visit-title">
               <Words text={t("visitTitle")} />
             </h2>
@@ -260,36 +263,33 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/ueber-a
                 {t("visitForm")}
               </Link>
             </div>
+            <address className="aa-address h-in">
+              <span className="h-micro">{tm("siteName")}</span>
+              <span>
+                {a.street}, {a.postalCode} {a.city}
+              </span>
+              <span className="h-micro">{t("hoursLabel")}</span>
+              <span>{openingHours(locale)}</span>
+            </address>
           </div>
-          <address className="aa-address h-in">
-            <span className="h-micro">{tm("siteName")}</span>
-            <span>
-              {a.street}, {a.postalCode} {a.city}
-            </span>
-            <span className="h-micro">{t("hoursLabel")}</span>
-            <span>{openingHours(locale)}</span>
-          </address>
-        </div>
-      </section>
-
-      <section aria-labelledby="next-title" className="aa-next">
-        <div className="af-wrap aa-next__in">
-          <Logo label="" size={44} variant="mark" />
-          <h2 className="h-title h-in" id="next-title">
-            <Words text={t("nextTitle")} />
-          </h2>
-          <div className="aa-actions aa-actions--center h-in">
-            <Link className="h-btn h-btn--gold" href="/extensions">
-              <span>{t("nextExtensions")}</span> <Arrow />
-            </Link>
-            <Link className="h-link" href="/massanfertigung">
-              {t("nextCustom")}
-            </Link>
+          <div className="aa-visit__next">
+            <Logo label="" size={44} variant="mark" />
+            <h2 className="h-title h-in" id="next-title">
+              <Words text={t("nextTitle")} />
+            </h2>
+            <div className="aa-actions h-in">
+              <Link className="h-btn" href="/extensions">
+                <span>{t("nextExtensions")}</span> <Arrow />
+              </Link>
+              <Link className="h-link" href="/massanfertigung">
+                {t("nextCustom")}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <Dock after=".aa-open" label={th("dock")} note={waNote} pause={thero("pause")} play={thero("play")} whatsapp={wa} />
+      <Dock after=".aa-open" label={th("dock")} note={waNote} whatsapp={wa} />
     </main>
   );
 }

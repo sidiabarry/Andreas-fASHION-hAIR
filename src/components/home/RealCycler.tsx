@@ -3,6 +3,8 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
+import { MotionSwitch } from "@/components/fx/MotionSwitch";
+
 import { useCycle } from "./useCycle";
 
 export type Shot = { src: string; alt: string; label: string; text: string; focus: string };
@@ -13,9 +15,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Langsame Kamerafahrten über die Tafeln der Methoden (Kupferstich-SVG, im Passepartout auf Papier). Rechts das
  * Register: Methode als Wort, darunter eine Haarlinie, die sich als Fortschritt füllt, und der Satz zur gewählten
  * Methode. Jede Zeile ist zugleich Sprungmarke. `head`, `more` und `legend` (Schlüssel I–III unter der Tafel) kommen
- * vom Server und stehen in der rechten Spalte bzw. im Passepartout.
+ * vom Server und stehen in der rechten Spalte bzw. im Passepartout. `pause`: Pause-Schalter in der Ecke der Tafel
+ * (WCAG 2.2.2), hält Kamerafahrt und Wechsel an.
  */
-export function RealCycler({ shots, progress, head, more, legend }: { shots: Shot[]; progress: string[]; head?: ReactNode; more?: ReactNode; legend?: ReactNode }) {
+export function RealCycler({ shots, progress, head, more, legend, pause }: { shots: Shot[]; progress: string[]; head?: ReactNode; more?: ReactNode; legend?: ReactNode; pause?: string }) {
   const { index, ref, running, select } = useCycle<HTMLDivElement>(shots.length, 6200);
   return (
     <div className="real__stage" data-running={running || undefined} ref={ref}>
@@ -27,6 +30,7 @@ export function RealCycler({ shots, progress, head, more, legend }: { shots: Sho
               <Image alt={i === index ? shot.alt : ""} aria-hidden={i !== index || undefined} fill sizes="(max-width: 900px) 100vw, 42vw" src={shot.src} unoptimized={shot.src.endsWith(".svg")} />
             </div>
           ))}
+          {pause ? <MotionSwitch className="af-motion--corner" label={pause} /> : null}
         </div>
         {legend ? <figcaption className="real__legend">{legend}</figcaption> : null}
       </figure>

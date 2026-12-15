@@ -10,8 +10,8 @@
 .aa-quote { display: grid; gap: 10px; margin: 8px 0 0; padding-left: 22px; border-left: 1px solid var(--af-gold); }
 .aa-quote blockquote { margin: 0; font-family: var(--af-display); font-style: italic; font-weight: 500; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.3; color: var(--af-ink); text-wrap: pretty; hyphens: manual; }
 .aa-quote figcaption { font-family: var(--af-mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--af-muted); }
-.aa-quote--big { padding: 0; border: 0; justify-items: center; text-align: center; }
-.aa-quote--big blockquote { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.2; max-width: 26ch; text-wrap: balance; }
+.aa-quote--big { padding: 0; border: 0; justify-items: start; text-align: left; }
+.aa-quote--big blockquote { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.2; max-width: 22ch; text-indent: -0.4em; text-wrap: balance; }
 
 /* Eröffnung: Text links, Andreas echtes Porträt rechts im Passepartout (Haarlinie mit Abstand); am Handy zuerst ihr Gesicht */
 .aa-open { position: relative; padding-top: var(--af-nav-h); overflow: hidden; }
@@ -19,7 +19,8 @@
 .aa-open__in { grid-column: 1 / span 6; display: grid; gap: 24px; justify-items: start; }
 /* Kursiver Teil des Titels („Es ist viel mehr.“) beginnt eine eigene Zeile */
 .aa-open__in .h-title .w-em { display: block; }
-.aa-portrait { grid-column: 8 / -1; display: grid; gap: 16px; justify-self: end; width: min(100%, 500px); margin: 0; }
+/* Die Haarlinie um das Porträt (12 px Abstand) endet genau an der Rasterkante: Rahmen um ihren Abstand eingerückt */
+.aa-portrait { grid-column: 8 / -1; display: grid; gap: 16px; justify-self: end; width: min(calc(100% - 12px), 500px); margin: 12px 12px 0 0; }
 .aa-portrait__frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--af-surface); outline: 1px solid var(--h-rule); outline-offset: 12px; }
 .aa-portrait__frame img { object-fit: cover; object-position: 50% 30%; }
 .aa-portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 18px 0 0; }
@@ -55,7 +56,7 @@
 /* 4 Haltung: großer Satz, Text versetzt rechts */
 .aa-statement { display: grid; gap: 28px; max-width: 1040px; }
 .aa-statement .h-title { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.04; }
-.aa-statement .h-lead { margin-left: auto; max-width: 48ch; }
+.aa-statement .h-lead { margin-left: auto; max-width: var(--af-measure); }
 
 /* 5 Werkstatt: Film links bis an den Rand, Text rechts auf Elfenbein (harte Kante, kein Schleier) */
 .aa-ch--band { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; min-height: 80svh; padding-block: 0 !important; overflow: hidden; }
@@ -64,13 +65,13 @@
 .about .aa-band { display: grid; width: auto; margin: 0; padding: var(--h-section) var(--h-gutter) var(--h-section) clamp(32px, 5vw, 80px); }
 .aa-band .aa-copy { max-width: 480px; }
 
-/* 6 Phönix */
+/* 6 Phönix: der Text links auf der Rasterkante, die Simulation formt den Phönix rechts (eine Achse) */
 .aa-ch--phoenix { display: grid; align-items: end; min-height: max(720px, 100svh); isolation: isolate; overflow: hidden; }
-.aa-phoenix { position: relative; display: grid; gap: 24px; justify-items: center; max-width: 900px; padding-top: 32svh; text-align: center; }
+.aa-phoenix { position: relative; display: grid; gap: 24px; justify-items: start; padding-top: 32svh; text-align: left; }
 .aa-ch--phoenix .af-fx-hair { z-index: -1; }
 .aa-ch--phoenix .af-fx-hair[data-live] + .aa-phoenix .aa-phoenix__mark { opacity: 0; }
 .aa-phoenix .aa-label::after { display: none; }
-.aa-phoenix .h-lead { max-width: 56ch; text-align: left; }
+.aa-phoenix .h-lead { max-width: var(--af-measure); }
 
 /* 7 Farben: Sandband, Farbtöne als randlose 3:4-Kacheln, Name darunter */
 .aa-ch--colors { background: var(--af-surface); }
@@ -98,13 +99,14 @@ html[data-motion="paused"] .aa-tones__img img { transition: none; }
 .aa-trust__grid dd { margin: 10px 0 0; color: var(--af-muted); line-height: 1.6; }
 .aa-visit { padding-block: var(--h-section); background: var(--af-surface); }
 .aa-visit__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--h-gap); row-gap: 40px; align-items: end; }
-.aa-visit .aa-copy { grid-column: 1 / span 7; }
-.aa-address { grid-column: 9 / -1; display: grid; gap: 6px; padding: 24px 0 0; border-top: 1px solid var(--h-rule); font-style: normal; line-height: 1.6; }
+.aa-visit__grid { align-items: stretch; }
+.aa-visit__way { grid-column: 1 / span 6; }
+.aa-address { display: grid; gap: 6px; width: 100%; max-width: 440px; margin-top: 16px; padding: 24px 0 0; border-top: 1px solid var(--h-rule); font-style: normal; line-height: 1.6; }
 .aa-address .h-micro + span { margin-bottom: 12px; }
 .aa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
-.aa-actions--center { justify-content: center; }
-.aa-next { padding-block: var(--h-section); }
-.aa-next__in { display: grid; gap: 28px; justify-items: center; text-align: center; }
+/* Zweiter Weg im selben Abschnitt: direkt zum Stück, durch eine Haarlinie getrennt, ohne zweiten Hauptknopf */
+.aa-visit__next { grid-column: 8 / -1; display: grid; gap: 24px; align-content: center; justify-items: start; padding-left: clamp(24px, 3vw, 48px); border-left: 1px solid var(--h-rule); }
+.aa-visit__next .h-title { font-size: clamp(1.75rem, 2.6vw, 2.5rem); }
 
 @media (max-width: 900px) {
   .aa-open__grid, .aa-numeral, .aa-split, .aa-colors, .aa-visit__grid { display: flex; flex-direction: column; align-items: stretch; }
@@ -128,7 +130,9 @@ html[data-motion="paused"] .aa-tones__img img { transition: none; }
   .aa-trust__grid > div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--h-rule); }
   .aa-trust__grid > div:nth-child(n + 3) { border-top: 1px solid var(--h-rule); }
   .aa-visit__grid { align-items: flex-start; }
-  .aa-address { width: 100%; }
+  .aa-visit__next { width: 100%; padding: 40px 0 0; border-left: 0; border-top: 1px solid var(--h-rule); }
+  .aa-portrait { width: 100%; margin: 0; }
+  .aa-quote--big blockquote { text-indent: 0; }
 }
 @media (max-width: 359px) {
   .aa-tones { grid-template-columns: repeat(2, minmax(0, 1fr)); }

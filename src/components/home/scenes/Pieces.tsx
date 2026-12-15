@@ -3,6 +3,7 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { Arrow } from "@/components/Arrow";
 import { Link } from "@/i18n/navigation";
+import { tieUnits } from "@/lib/tieUnits";
 
 import { Chapter } from "../Chapter";
 import { Words } from "../Words";
@@ -59,14 +60,14 @@ export function Pieces({ t, pieces, priceNote }: { t: PiecesTexts; pieces: Picke
               </div>
               <p className="pk__cat">{p.category}</p>
               <h3 className="pk__name">
-                <Link href={`/produkt/${p.slug}`}>{p.name}</Link>
+                <Link href={`/produkt/${p.slug}`}>{tieUnits(p.name)}</Link>
               </h3>
-              <p className="pk__color">{p.color}</p>
+              <p className="pk__color">{tieUnits(p.color)}</p>
               <p className="pk__price">
                 <span>{p.price}</span>
-                {p.unit ? <span className="pk__unit">{p.unit}</span> : null}
+                {p.unit ? <span className="pk__unit">{tieUnits(p.unit)}</span> : null}
               </p>
-              <p className="pk__feature">{p.feature}</p>
+              <p className="pk__feature">{tieUnits(p.feature)}</p>
               {/* leiser Textlink statt drei gleicher Knöpfe; Zielfläche 44 px über .h-link */}
               <Link className="h-link pk__more" href={p.more.href}>
                 {p.more.label} <Arrow />
