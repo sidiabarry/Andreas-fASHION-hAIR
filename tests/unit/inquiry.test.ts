@@ -10,7 +10,6 @@ const valid = {
   email: "kundin@example.org",
   message: "Ich hätte gern einen Topper.",
   name: "Test Kundin",
-  privacy: true,
   startedAt: Date.now() - 10_000,
   topic: "massanfertigung",
 };

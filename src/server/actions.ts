@@ -261,7 +261,6 @@ export async function sendInquiry(_prev: FormState, data: FormData): Promise<For
     country: formValue(data, "country"),
     length: formValue(data, "length"),
     method: formValue(data, "method"),
-    privacy: data.get("privacy") === "on",
     product: formValue(data, "product"),
     startedAt: formValue(data, "startedAt"),
     telegram: data.get("telegram") === "on",

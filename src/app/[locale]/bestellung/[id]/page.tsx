@@ -70,7 +70,12 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
           {t("order.thanks", { name: first })}
         </h1>
         <p className="af-lead" style={{ marginTop: 24 }}>
-          {legal.lang === locale ? fillTemplate(texts.confirmationNotice, { name: first, orderNo: order.id }) : t("order.lead", { email: order.customer.email })}
+          {legal.lang === locale
+            ? // Bestellnummer nie am Bindestrich umbrechen; normaler Bindestrich bleibt, damit sie sich kopieren lässt (Verwendungszweck)
+              fillTemplate(texts.confirmationNotice, { name: first })
+                .split("{orderNo}")
+                .flatMap((part, i) => (i === 0 ? [part] : [<span className="af-nowrap" key={i}>{order.id}</span>, part]))
+            : t("order.lead", { email: order.customer.email })}
         </p>
         <p className="af-msg" data-kind={order.mailCustomer === "gesendet" ? "ok" : "info"} role="status" style={{ marginTop: 22 }}>
           {order.mailCustomer === "gesendet" ? t("order.mailSent") : t("order.mailNotSent")}

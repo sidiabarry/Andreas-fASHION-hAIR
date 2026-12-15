@@ -107,24 +107,19 @@ export function InquiryForm({
     >
       {(p) => <textarea {...p} className="af-ui-field" maxLength={1600} placeholder={t(`inquiry.intro.${topic}.hint`)} />}
     </Field>
-    <div className="af-check">
-      <input aria-describedby={fields.privacy ? "privacy-error" : undefined} className="af-ui-check" aria-invalid={fields.privacy ? true : undefined} id="privacy" name="privacy" required type="checkbox" />
-      <label htmlFor="privacy">
-        {t.rich("inquiry.privacy", { link: (chunks) => <Link href="/datenschutz" target="_blank">{chunks}</Link> })}
-      </label>
-    </div>
-    {fields.privacy ? (
-      <p className="af-field__error" id="privacy-error">
-        {t("errors.privacy")}
-      </p>
-    ) : null}
-    {/* Freiwillig, nicht vorausgewählt: ganze Anfrage zusätzlich per Telegram (Datenschutzerklärung, Abschnitt Telegram) */}
+    {/* Freiwillig, nicht vorausgewählt: ganze Anfrage zusätzlich per Telegram (Datenschutzerklärung, Abschnitt Telegram).
+        Einzige echte Einwilligung im Formular (Art. 6 Abs. 1 lit. a, Art. 49 Abs. 1 lit. a DSGVO). */}
     <div className="af-check">
       <input className="af-ui-check" id="telegram-consent" name="telegram" type="checkbox" />
       <label htmlFor="telegram-consent">
         {t.rich("inquiry.telegramConsent", { link: (chunks) => <Link href="/datenschutz#telegram" target="_blank">{chunks}</Link> })}
       </label>
     </div>
+    {/* Kein Pflicht-Häkchen zum Datenschutz: Grundlage ist Art. 6 Abs. 1 lit. b/f DSGVO, keine Einwilligung. Die Information
+        nach Art. 13 DSGVO genügt als Hinweis mit Link, wie in der Kasse (docs/COMPLIANCE.md, Anfrageformular). */}
+    <p className="af-note">
+      {t.rich("inquiry.privacyNote", { link: (chunks) => <Link className="af-link" href="/datenschutz#anfragen" target="_blank">{chunks}</Link> })}
+    </p>
     <button aria-busy={pending} className="af-cta-band" disabled={pending} type="submit">
       {pending ? <span aria-hidden="true" className="af-ui-loading" /> : null}
       {pending ? t("common.sending") : t("inquiry.submit")}

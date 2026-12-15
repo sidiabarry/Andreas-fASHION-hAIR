@@ -291,9 +291,8 @@ async function flow() {
   await c.fill("#f-name", "Erika Mustermann");
   await c.fill("#f-email", "erika@example.org");
   await c.fill("#f-message", "Ich suche einen Topper in Mittelbraun.");
-  await c.check("#privacy");
   await c.click('form button[type="submit"]');
-  check(await c.waitForSelector("text=Danke. Andrea meldet sich bei Ihnen.").then(() => true).catch(() => false), "Anfrage gesendet (Demo)");
+  check(await c.waitForSelector("text=Danke. Sie erhalten eine persönliche Antwort.").then(() => true).catch(() => false), "Anfrage gesendet (Demo)");
   await browser.close();
 }
 
