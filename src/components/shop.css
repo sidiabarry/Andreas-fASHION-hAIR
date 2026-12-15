@@ -136,6 +136,8 @@
 .af-shipline { display: block; }
 .af-card__buy { margin-top: 10px; }
 .af-card__buy .af-card__row { margin-top: 0; }
+/* „Einzelstück“ / „Nach Maß“ auf der Karte: leises Mono-Etikett, damit es den Preis nicht übertönt */
+.af-card__tag { font-family: var(--af-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--af-muted); hyphens: none; }
 .af-card__unit { margin: 2px 0 0; color: var(--af-muted); font-size: 0.875rem; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
 .af-pdp__info .pdp-plate .af-shipline { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
 .af-pdp__info .pdp-plate .pdp-videonote { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--af-muted); }
@@ -519,13 +521,17 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
   .af-sticky .af-ask-icon { margin-left: auto; }
   /* Gleiche Schreibweise wie der Hauptknopf (Versalien, gesperrt), Preis und Einheit höchstens in zwei Zeilen */
   .af-body .af-sticky__btn { font-family: var(--af-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; justify-content: center; text-align: center; }
-  .af-sticky .af-sticky__unit { text-wrap: balance; }
+  .af-sticky .af-sticky__unit { display: flex; flex-wrap: wrap; column-gap: 0; }
+  .af-sticky__unit > span { white-space: nowrap; }
+  .af-sticky__size:not(:last-child)::after { content: "\00a0·\00a0"; }
   .af-page--pdp { padding-bottom: 96px; }
 }
 @media (max-width: 359px) { .af-sticky .af-ask-icon { display: none; } }
 @media (max-width: 480px) {
   /* Kaufleiste flach halten: auf schmalen Handys ohne Produktnamen; Preis und Grundpreis bleiben vollständig (PAngV) */
   .af-sticky__name { display: none; }
+  /* Schmal: nur der Grundpreis unter dem Preis, in einer Zeile (die Packungsgröße steht oben am Preis der Seite) */
+  .af-sticky__size:not(:last-child) { display: none; }
 }
 @media (forced-colors: active) {
   .af-sticky { border-top: 1px solid CanvasText; }
@@ -649,3 +655,21 @@ html[data-motion="paused"] .af-body .af-sheet .af-sheet__pane[data-pane] { trans
    dunkle bleiben unverändert; das Bild selbst wird nicht verändert (Farbtreue). */
 .af-card__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(30, 24, 19, 0.12); }
 @media (forced-colors: active) { .af-card__media::after { box-shadow: inset 0 0 0 1px CanvasText; } }
+
+/* Hauptknopf der Produktseite: beim Überfahren zusätzlich eine Haarlinie in Gold (der Farbwechsel allein ist kaum zu sehen) */
+.af-pdp__info .af-cta-add:hover { box-shadow: inset 0 -2px 0 var(--af-gold-light); }
+
+/* Dreierbühne am Handy: das erste Stück steht allein oben, die beiden anderen darunter nebeneinander (keine leere Zelle) */
+@media (max-width: 760px) {
+  .af-grid--trio > :first-child { grid-column: 1 / -1; }
+}
+
+/* Versand und Zahlung: Überblick vor dem Rechtstext, in Lesebreite, mit Abstand zum Text darunter */
+.af-glance { display: grid; gap: 28px; max-width: var(--af-measure); margin-bottom: 40px; }
+.af-glance .af-trust { margin: 0; }
+.af-glance .af-modal__steps { margin-top: 12px; }
+
+/* Vorschaubilder: nur das Bild wird abgedunkelt, nicht die Film-Marke (Kontrast der Beschriftung bleibt voll) */
+.af-body .af-thumb { opacity: 1; }
+.af-body .af-thumb img { opacity: 0.62; transition: opacity 0.3s var(--af-ease); }
+.af-body .af-thumb[aria-pressed="true"] img, .af-body .af-thumb:hover img { opacity: 1; }

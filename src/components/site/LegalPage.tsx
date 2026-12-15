@@ -16,6 +16,8 @@ type Props = {
   /** Pflichtfelder, die für diese Seite relevant sind */
   fields?: string[];
   children?: ReactNode;
+  /** Kurzüberblick vor dem Rechtstext (z. B. „Auf einen Blick“ bei Versand und Zahlung) */
+  intro?: ReactNode;
 };
 
 /** Die Rechtsseiten untereinander, in der Reihenfolge der Fußzeile (Beschriftungen aus `footer.*`). */
@@ -35,7 +37,7 @@ const LEGAL_WAYS = [
  * Gestaltung (Atelier Royal): links Titel und die übrigen Rechtsseiten (am Desktop stehend), rechts der Text in
  * Lesesatz mit höchstens 62 Zeichen, Zwischentitel in Display mit Haarlinie.
  */
-export async function LegalPage({ locale, title, page, fields = [], children }: Props) {
+export async function LegalPage({ locale, title, page, fields = [], children, intro }: Props) {
   const t = await getTranslations({ locale, namespace: "legal" });
   const tf = await getTranslations({ locale, namespace: "footer" });
   const mode = siteMode();
@@ -79,6 +81,7 @@ export async function LegalPage({ locale, title, page, fields = [], children }: 
               </ul>
             </div>
           ) : null}
+          {intro}
           <div className="af-prose" lang={legal.lang}>
             <Content company={toLegalCompany(undefined, legal.lang)} />
           </div>

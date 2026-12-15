@@ -452,7 +452,8 @@
         "leichtGewellt": "Leicht gewellt",
         "wellig": "Wellig",
         "lockig": "Lockig"
-      }
+      },
+      "onRequest": "Auf Anfrage"
     },
     "copy": {
       "title": "Das Stück im Detail",
@@ -543,7 +544,7 @@
     "title": "Ihr Warenkorb",
     "lead": "Bezahlt wird erst nach dem Absenden: gleich per QR-Code oder PayPal oder in Ruhe nach Andreas Bestätigung, spätestens 7 Tage danach.",
     "empty": "Noch liegt nichts darin. Ihr Stück ist vielleicht schon fertig und wartet im Atelier.",
-    "unique": "Einzelstück: gibt es nur einmal",
+    "unique": "Einzelstück",
     "quantity": "Menge",
     "quantityFor": "Menge für {name}",
     "remove": "Entfernen",
@@ -950,7 +951,9 @@
     "contact": "Persönliche Ansprechpartnerin: Andrea, Telefon <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, Beratung nach Terminabsprache",
     "payLater": "Bezahlt wird erst nach dem Absenden: gleich per QR-Code oder PayPal oder in Ruhe nach Andreas Bestätigung, spätestens 7 Tage danach. Ist ein Stück nicht verfügbar, gibt es Ihr Geld umgehend zurück.",
-    "world": "Versand weltweit: Für Länder außerhalb der EU nennen wir Ihnen die Versandkosten auf Anfrage, bevor Sie bestellen. Dort können Zoll und Einfuhrabgaben anfallen."
+    "world": "Versand weltweit: Für Länder außerhalb der EU nennen wir Ihnen die Versandkosten auf Anfrage, bevor Sie bestellen. Dort können Zoll und Einfuhrabgaben anfallen.",
+    "glance": "Auf einen Blick",
+    "returnSteps": "Rückgabe in drei Schritten"
   },
   "objections": {
     "title": "Was Sie vor dem Kauf wissen möchten",
@@ -1085,7 +1088,7 @@
       "kicker": "Maßanfertigung",
       "title": "Ihre Farbe oder Länge ist nicht dabei?",
       "text": "Im Atelier nach Maß gefertigt: System, Länge, Farbe, Struktur und Menge ganz nach Ihrem Wunsch.",
-      "cta": "Maßanfertigung anfragen"
+      "cta": "Nach Maß anfragen"
     },
     "steps": {
       "system": {
@@ -1171,6 +1174,32 @@
       "lockig": "Lockig",
       "kraus": "Kraus",
       "unsure": "Ich weiß es noch nicht"
+    },
+    "groups": {
+      "extensions": "Extensions nach Methode",
+      "pieces": "Haarteile"
+    },
+    "quick": {
+      "lengthChips": "Länge schnell wählen",
+      "colorChips": "Farbfamilie schnell wählen",
+      "lengthShort": "bis 30 cm",
+      "lengthMid": "31 bis 45 cm",
+      "lengthLong": "ab 46 cm",
+      "unsure": "Weiß ich noch nicht",
+      "blond": "Blond",
+      "brown": "Braun",
+      "copper": "Kupfer und Rot",
+      "grey": "Grau",
+      "black": "Schwarz"
+    },
+    "summary": {
+      "title": "Ihre Angaben",
+      "change": "Ändern",
+      "system": "System",
+      "length": "Länge",
+      "color": "Farbe",
+      "structure": "Struktur",
+      "amount": "Fülle und Maße"
     }
   },
   "pay": {

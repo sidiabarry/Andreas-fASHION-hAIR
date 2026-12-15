@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { colorFromSpecs, roman, splitBenefit, starParts, withoutContained } from "@/components/pdp/listText";
+import { colorFromSpecs, repeatsSubtitle, roman, splitBenefit, starParts, withoutContained, withoutShown } from "@/components/pdp/listText";
 import { getProduct, productCopy, products, productText } from "@/data/catalog";
 
 test("Merkblatt: Eintrag entfällt, wenn er ganz in einem anderen steht", () => {
@@ -55,4 +55,18 @@ test("Farbe: jedes Produkt mit deutscher Farbzeile hat sie auch in en, es und pt
       assert.ok(colorFromSpecs(productText(product, locale).specs), `${product.id} ${locale}: keine Farbzeile erkannt`);
     }
   }
+});
+
+test("Merkblatt: Werte, die schon in den Eigenschaften stehen, entfallen; längere Einträge bleiben", () => {
+  const shown = ["55 cm", "50 g", "Glatt", "Dunkelbraun"];
+  assert.deepEqual(withoutShown(["Echthaar", "Haarlänge 55 cm", "Farbe: Dunkelbraun", "Struktur: Glatt", "50 g je Packung"], shown), ["Echthaar"]);
+  // Länger als Begriff plus Wert: bleibt (neue Aussage)
+  assert.deepEqual(withoutShown(["Haarlänge 55 cm, am Ansatz dichter"], shown), ["Haarlänge 55 cm, am Ansatz dichter"]);
+  assert.deepEqual(withoutShown(["Echthaar"], [null, ""]), ["Echthaar"]);
+});
+
+test("Schlagzeile entfällt, wenn sie nur den Untertitel wiederholt", () => {
+  assert.equal(repeatsSubtitle("Dunkelbraun und 55 cm lang, glatt bis in die Spitzen", "Dunkelbraun, glatt"), true);
+  assert.equal(repeatsSubtitle("Ein Topper, der wie eigenes Haar fällt", "Blond mit Reflexen"), false);
+  assert.equal(repeatsSubtitle("Irgendetwas", ""), false);
 });

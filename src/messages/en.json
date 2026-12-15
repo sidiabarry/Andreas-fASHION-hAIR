@@ -452,7 +452,8 @@
         "leichtGewellt": "Slightly wavy",
         "wellig": "Wavy",
         "lockig": "Curly"
-      }
+      },
+      "onRequest": "On request"
     },
     "copy": {
       "title": "The piece in detail",
@@ -543,7 +544,7 @@
     "title": "Your bag",
     "lead": "You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it.",
     "empty": "Nothing in it yet. Your piece may already be finished and waiting in the atelier.",
-    "unique": "One of a kind: exists only once",
+    "unique": "One of a kind",
     "quantity": "Quantity",
     "quantityFor": "Quantity for {name}",
     "remove": "Remove",
@@ -950,7 +951,9 @@
     "contact": "Your personal contact: Andrea, phone <tel>{phone}</tel>",
     "atelier": "Atelier in {city}, consultations by appointment",
     "payLater": "You pay only after sending your order: straight away by QR code or PayPal, or at your own pace after Andrea’s confirmation, no later than 7 days after it. If a piece isn’t available, you get your money back immediately.",
-    "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs on request, before you order. Customs duties and import taxes may apply there."
+    "world": "Worldwide shipping: for countries outside the EU we tell you the shipping costs on request, before you order. Customs duties and import taxes may apply there.",
+    "glance": "At a glance",
+    "returnSteps": "Returns in three steps"
   },
   "objections": {
     "title": "What you would like to know before buying",
@@ -1085,7 +1088,7 @@
       "kicker": "Made to measure",
       "title": "Your colour or length is not here?",
       "text": "Made to measure in the atelier: system, length, colour, texture and quantity exactly as you wish.",
-      "cta": "Request made-to-measure"
+      "cta": "Ask for custom work"
     },
     "steps": {
       "system": {
@@ -1171,6 +1174,32 @@
       "lockig": "Curly",
       "kraus": "Coily",
       "unsure": "I do not know yet"
+    },
+    "groups": {
+      "extensions": "Extensions by method",
+      "pieces": "Hair pieces"
+    },
+    "quick": {
+      "lengthChips": "Pick a length",
+      "colorChips": "Pick a colour family",
+      "lengthShort": "up to 30 cm",
+      "lengthMid": "31 to 45 cm",
+      "lengthLong": "from 46 cm",
+      "unsure": "Not sure yet",
+      "blond": "Blond",
+      "brown": "Brown",
+      "copper": "Copper and red",
+      "grey": "Grey",
+      "black": "Black"
+    },
+    "summary": {
+      "title": "Your details",
+      "change": "Change",
+      "system": "System",
+      "length": "Length",
+      "color": "Colour",
+      "structure": "Texture",
+      "amount": "Fullness and size"
     }
   },
   "pay": {
