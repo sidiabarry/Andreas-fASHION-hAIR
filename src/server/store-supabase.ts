@@ -132,6 +132,11 @@ export function createSupabaseStore(): Store {
       if (error) throw new Error("store:getOrder");
       return data ? toRecord(data as OrderRow) : null;
     },
+    async ordersWithFailedOwnerMail() {
+      const { data, error } = await db().from("orders").select(ORDER_SELECT).eq("mail_owner", "fehlgeschlagen").order("created_at", { ascending: true }).limit(50);
+      if (error) throw new Error("store:ordersWithFailedOwnerMail");
+      return (data as OrderRow[]).map(toRecord);
+    },
     async setOrderMail(id, mail) {
       const patch: Record<string, MailStatus> = {};
       if (mail.customer) patch.mail_customer = mail.customer;

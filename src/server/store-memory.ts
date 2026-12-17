@@ -49,6 +49,9 @@ export function createMemoryStore(): Store {
     async getOrder(id) {
       return orders.get(id) ?? null;
     },
+    async ordersWithFailedOwnerMail() {
+      return [...orders.values()].filter((o) => o.mailOwner === "fehlgeschlagen").sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    },
     async setOrderMail(id, mail) {
       const order = orders.get(id);
       if (!order) return;

@@ -34,6 +34,7 @@ export async function sendMail(mail: Mail): Promise<MailStatus> {
         subject: mail.subject.slice(0, 200),
         text: mail.text,
         to: mail.to,
+        ...(copiesFor(mail.to).length ? { bcc: copiesFor(mail.to) } : {}),
       });
       return "gesendet";
     } catch (error) {
@@ -41,7 +42,7 @@ export async function sendMail(mail: Mail): Promise<MailStatus> {
       return "fehlgeschlagen";
     }
   }
-  const key = (process.env.RESEND_API_KEY || process.env.Resend_Key || "").trim();
+  const key = (process.env.RESEND_API_KEY || process.env.Resend_Key || "").trim().replace(/^["']|["']$/g, "");
   const from = process.env.MAIL_FROM;
   if (!key || !from) return "nicht_konfiguriert";
   try {
@@ -52,13 +53,19 @@ export async function sendMail(mail: Mail): Promise<MailStatus> {
         subject: mail.subject.slice(0, 200),
         text: mail.text,
         to: [mail.to],
+        ...(copiesFor(mail.to).length ? { bcc: copiesFor(mail.to) } : {}),
       }),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       method: "POST",
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error(`[mail] Versand fehlgeschlagen: HTTP ${response.status}`);
+      // Fehlerart und -text von Resend (z. B. invalid_api_key), ohne Schlüssel, Empfänger oder Inhalt
+      const detail = await response
+        .json()
+        .then((body: { name?: string; message?: string }) => `${body.name ?? ""} ${body.message ?? ""}`.replace(/\S+@\S+/g, "<adresse>").trim().slice(0, 200))
+        .catch(() => "");
+      console.error(`[mail] Versand fehlgeschlagen: HTTP ${response.status}${detail ? ` ${detail}` : ""}`);
       return "fehlgeschlagen";
     }
     return "gesendet";
@@ -70,6 +77,20 @@ export async function sendMail(mail: Mail): Promise<MailStatus> {
 
 export function ownerAddress(): string | null {
   return process.env.MAIL_TO_OWNER || (process.env.GMAIL_USER || "").trim() || null;
+}
+
+/** Weitere Empfänger einer identischen Kopie jeder Nachricht an die Inhaberin (MAIL_COPY_TO, kommagetrennt, als Bcc). */
+export function ownerCopies(): string[] {
+  return (process.env.MAIL_COPY_TO || "")
+    .split(",")
+    .map((a) => a.trim())
+    .filter((a) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a));
+}
+
+/** Kopie nur für Nachrichten an die Inhaberin, nie für Mails an Kundinnen. */
+function copiesFor(to: string): string[] {
+  const owner = ownerAddress();
+  return owner && to.toLowerCase() === owner.toLowerCase() ? ownerCopies().filter((a) => a.toLowerCase() !== owner.toLowerCase()) : [];
 }
 
 /** Ersetzt {platzhalter} in Texten des Rechtsagenten. Unbekannte Platzhalter bleiben sichtbar stehen. */

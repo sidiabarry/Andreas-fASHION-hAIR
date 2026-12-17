@@ -24,6 +24,7 @@ import {
 } from "@/lib/validation";
 
 import { fillTemplate, ownerAddress, sendMail, sendTelegram } from "./mail";
+import { ownerOrderMail } from "./order-mail";
 import { siteMode } from "./mode";
 import { clientIp, hashIp, hashToken, newOrderId, newToken } from "./security";
 import type { MailStatus } from "./store";
@@ -207,25 +208,9 @@ export async function placeOrder(rawLocale: string, raw: unknown): Promise<Place
         notice: telegramNotice(`Neue Bestellung ${order.id}${mode.demo ? " (DEMO)" : ""}`, [
           ...order.lines.map((l) => `${l.quantity} × ${l.name}`),
           `Gesamt: ${formatPrice(order.totalCents)}`,
+          mailCustomer === "fehlgeschlagen" ? "⚠️ Die Bestätigung an die Kundin konnte nicht gesendet werden. Bitte selbst bestätigen." : "",
         ]),
-        replyTo: order.customer.email,
-        subject: `Neue Bestellung ${order.id}${mode.demo ? " (DEMO)" : ""}`,
-        text: [
-          `Bestellung ${order.id} vom ${berlinDateTime(new Date(order.createdAt), "de").date}, ${berlinDateTime(new Date(order.createdAt), "de").time} Uhr`,
-          `Sprache: ${locale}`,
-          "",
-          order.lines.map((l) => `- ${l.quantity} x ${l.name} (${l.slug}): ${formatPrice(l.totalCents)}`).join("\n"),
-          `Versand: ${formatPrice(order.shippingCents)}`,
-          `Gesamt: ${formatPrice(order.totalCents)}`,
-          "",
-          `Kundin: ${order.customer.name}`,
-          `E-Mail: ${order.customer.email}`,
-          `Telefon: ${order.customer.phone || "–"}`,
-          `Adresse: ${address}`,
-          `Nachricht: ${order.customer.note || "–"}`,
-          "",
-          "Bitte Verfügbarkeit prüfen und per Auftragsbestätigung annehmen oder ablehnen.",
-        ].join("\n"),
+        ...ownerOrderMail(order, { demo: mode.demo }),
         to: owner,
       });
     }
@@ -503,6 +488,9 @@ function telegramNotice(subject: string, lines: string[]): [string, string] {
 /** Nachricht an Andrea: E-Mail mit allen Angaben und, falls eingerichtet, zusätzlich eine Telegram-Kurzmeldung. Status = E-Mail-Status. */
 async function sendOwner(mail: { notice: [string, string]; replyTo?: string; subject: string; text: string; to: string }): Promise<MailStatus> {
   const { notice, ...rest } = mail;
-  const [status] = await Promise.all([sendMail(rest), sendTelegram(...notice)]);
+  const status = await sendMail(rest);
+  // Erst die E-Mail, dann Telegram: Schlägt die E-Mail fehl, steht das gleich in der Kurzmeldung.
+  const [subject, text] = notice;
+  await sendTelegram(subject, status === "fehlgeschlagen" ? `${text}\n⚠️ Die E-Mail mit allen Angaben konnte nicht gesendet werden. Die Angaben stehen in der Datenbank.` : text);
   return status;
 }

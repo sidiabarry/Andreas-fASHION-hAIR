@@ -77,6 +77,8 @@ export interface Store {
    */
   placeOrder(order: NewOrder): Promise<PlaceOrderResult>;
   getOrder(id: string): Promise<OrderRecord | null>;
+  /** Bestellungen, deren E-Mail an die Inhaberin fehlgeschlagen ist (zum Nachsenden), älteste zuerst. */
+  ordersWithFailedOwnerMail(): Promise<OrderRecord[]>;
   setOrderMail(id: string, mail: { customer?: MailStatus; owner?: MailStatus }): Promise<void>;
   /** Storniert eine Bestellung und gibt ihre Einzelstücke wieder frei. */
   cancelOrder(id: string): Promise<boolean>;
