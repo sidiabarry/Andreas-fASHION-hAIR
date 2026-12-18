@@ -44,3 +44,37 @@ Gemeinsam genutzt (nur ergänzen, nie umbenennen): Tokens in `globals.css` (`doc
 - Gezielt lesen: erst `Grep`/`Glob`, dann `Read` mit `offset/limit`. Nie lesen: `package-lock.json`, `.next/`, Fotos in `public/assets/originals/`, übersetzte Rechtstexte, wenn Deutsch reicht.
 - Befehlsausgaben kürzen (`| tail -20`, `grep -E "error|fail"`). Screenshots für eigene Prüfung mit `deviceScaleFactor: 1`.
 - Unabhängige Aufgaben parallel starten; nie zwei Agenten auf dieselben Dateien.
+
+## Freigaben und Livegang
+- **Ein Push auf diesen Branch kann live gehen.** Laut Deployment-Metadaten vom 17.12. wurde der Stand dieses Branches als Production auf `andreasfashionhair.com` ausgeliefert. [BITTE BESTÄTIGEN: Ist das so gewollt?]
+- Darum: Der Orchestrator pusht, merged in `main` und öffnet Pull Requests **nur nach ausdrücklicher Freigabe von Sidia**.
+- Keine Testdaten und keine Testbestellungen in Production. Tests nur im Demo-Modus (`AFH_DEMO=1`).
+- Keine Secrets in Chat, Code, Notizen oder Commits. Nach einem Key-Wechsel prüfen, dass der neue Wert an **allen** Stellen steht (Vercel, ggf. Supabase, lokale Datei).
+- Die Nachsende-Route `/api/intern/mail-nachsenden` ist durch `MAIL_RESEND_TOKEN` geschützt. Token nach Gebrauch in Vercel löschen.
+
+## Mail und Benachrichtigungen (Namen, keine Werte)
+`RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO_OWNER`, `MAIL_COPY_TO` (identische Kopie an Sidia), `MAIL_RESEND_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+`MAIL_COPY_TO` und `MAIL_RESEND_TOKEN` fehlen noch in `.env.example`. [ERGÄNZEN]
+Absender-Domain für Kundenmails: [OFFEN: `andreasfashionhair.com` oder `bpagentics.com`? Im Code steht sie nicht, sie kommt aus `MAIL_FROM` in Vercel.]
+
+## Entscheidungen, die feststehen (aus Docs und Sessions)
+- Live-Domain: `andreasfashionhair.com` (in Vercel seit 30.11.). Die `.de`-Domain ist laut Inhaberin erledigt.
+- Sprachen: de, en, es, pt (pt-BR). fr ist nicht mehr freigeschaltet. Bei neuen Sprachen `latin-ext` in `src/app/fonts.ts` wieder ergänzen.
+- Schriften: Geist, Geist Mono, Cormorant Garamond. Der Claim „HaarManufaktur" ist ein Vektor, Pinyon Script wird nicht mehr geladen.
+- Name: überall „Andrea's Fashion Hair" (typografischer Apostroph), die Person heißt „Andrea". Nur Impressum und `ownerFullName` führen den rechtlichen Namen.
+- Kasse in Production bleibt geschlossen, bis die Zahlungswege geklärt sind (`docs/CHECKLISTE-LAUNCH.md`).
+- Fragen an Andrea (Rücksendekosten, Stückzahl in der Telegram-Kurzmeldung, Preis in der Pille u.a.) stehen in `docs/STAND.md`. Nicht selbst beantworten.
+
+## Abnahme bei Design-Änderungen
+1. Mobil: Angebot, Preis und CTA im ersten Bildschirm.
+2. Ein Fremder versteht in 10 Sekunden, was angeboten wird und was er tun soll.
+3. Kein Element aus der Anti-AI-Liste.
+4. `npm run verify`, Build und axe ohne Verstoß, Ergebnis nennen statt behaupten.
+
+**Anti-AI-Liste:** [BITTE ERGÄNZEN: drei konkrete Merkmale, die für Sidia „nach KI" aussehen, plus ein Gegenbeispiel-Link.]
+
+## Glossar
+Resend (Mail), Supabase (Datenbank), Vercel (Hosting), Telegram-Bot (Meldung bei Bestellung/Anfrage), Orchestrator (Hauptsitzung), Worktree (isolierte Arbeitskopie eines Agenten), Einzelstück (jedes Stück gibt es einmal).
+
+## Übergabe
+Aktueller Stand und offene Punkte: `docs/UEBERGABE.md` und `docs/STAND.md`. Am Ende jeder Session beide aktualisieren.
