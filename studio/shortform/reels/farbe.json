@@ -17,8 +17,9 @@
    "in": 80.2,
    "out": 82.7,
    "haar": {
-    "datei": "h1.mkv",
-    "start": 79.3
+    "datei": "k19.mkv",
+    "start": 79.3,
+    "person": true
    },
    "farbe": {
     "dauer": 11,
@@ -87,8 +88,9 @@
    "in": 87.36,
    "out": 90.26,
    "haar": {
-    "datei": "h2.mkv",
-    "start": 86.6
+    "datei": "k20.mkv",
+    "start": 86.6,
+    "person": true
    },
    "farbe": {
     "dauer": 8,

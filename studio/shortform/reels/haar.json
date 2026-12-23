@@ -19,8 +19,9 @@
    "out": 82.05,
    "stumm": true,
    "haar": {
-    "datei": "h1.mkv",
-    "start": 79.3
+    "datei": "k19.mkv",
+    "start": 79.3,
+    "person": true
    }
   },
   {

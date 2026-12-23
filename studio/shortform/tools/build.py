@@ -12,6 +12,7 @@ import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from look import Look, upscale, straehnen, smooth, W, H
 from frei import Frei
+import zwickel
 cv2.setNumThreads(1)
 FPS = 30
 spec = json.load(open(sys.argv[1])); src, pub = sys.argv[2], sys.argv[3]
@@ -53,7 +54,7 @@ def paper(o, a):
     p = p + glow * 5 - (1 - glow) * 5
     return cv2.resize(np.clip(p, 0, 255), (W, H), interpolation=cv2.INTER_CUBIC)
 
-def bilder(c, f0, n, nur=None):
+def bilder(c, f0, n, nur=None, nur_maske=False):
     """Je Bild: fertiges Bild in Endgroesse und Freistellung in Quellgroesse. nur = Liste einzelner Bilder (fuer die Probe)."""
     w = list(range(n)) if nur is None else nur; off = lambda x: f0 - round(x['start'] * FPS)
     hol = lambda it: [x for k, x in enumerate(it) if k in w]
@@ -74,17 +75,43 @@ def bilder(c, f0, n, nur=None):
                 a, b = q(o_, k), q(u_, k); r = a + (a - b) / np.linalg.norm(a - b) * 17
                 cv2.line(h, tuple(int(v) for v in r), tuple(int(v) for v in a * .35 + b * .65), 255, 33, cv2.LINE_AA)
             HM[i] = h
+    if c.get('ohne'):                                                                 # Vieleck, in dem kein Haar liegt (Moebelkante neben dem Arm)
+        raum = cv2.imread(src + '/platte.png').astype(np.float32)
+        zu = cv2.fillPoly(np.zeros_like(M[0]), [np.array(c['ohne'], np.int32)], 255); HM = [h if h is None else np.minimum(h, 255 - zu) for h in HM]
     A0 = [frei(f, m, h, p) / 255 for f, m, h, p in zip(F, M, HM, PM)]
+    def ohne(f, a, h, r):
+        """Im gesperrten Vieleck faellt weg, was dem leeren Raum gleicht oder weder Haut noch schwarze Kleidung ist."""
+        if not c.get('ohne'): return a
+        g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); lum, rot = g @ np.array([.114, .587, .299], np.float32), g[..., 2] - g[..., 1]
+        gleich = np.abs(g - cv2.GaussianBlur(raum, (0, 0), 1.6)).max(2) < 30; weg = (zu > 0) & (lum > 50) & (rot < 24) & (gleich | (lum > 150) & (rot < 12))
+        ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)); nah = lambda x, k: cv2.dilate(x, ell(k)) > 0
+        if r is not None:
+            hand = cv2.morphologyEx(((r > 127) & (cv2.medianBlur(gleich.astype(np.uint8), 15) == 0)).astype(np.uint8), cv2.MORPH_OPEN, ell(9)); _, l, st, _ = cv2.connectedComponentsWithStats(hand)
+            hand = np.isin(l, [k for k in range(1, len(st)) if st[k, 4] > 700]).astype(np.uint8); weg &= ~nah(hand, 5)   # die Hand selbst bleibt immer stehen
+            daumen = nah((h > .5).astype(np.uint8), 41) & nah(hand, 41) & ~gleich & (lum > 50)                          # liegt zwischen Haar und Hand, fehlt in beiden Masken
+            daumen = cv2.morphologyEx(daumen.astype(np.uint8), cv2.MORPH_OPEN, ell(5)); a = np.maximum(a, smooth(cv2.GaussianBlur(daumen.astype(np.float32), (0, 0), 1.4), .3, .7))
+        weg = cv2.dilate(cv2.morphologyEx(weg.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((5, 5), np.uint8)).astype(np.float32)
+        a = a * (1 - smooth(cv2.GaussianBlur(weg, (0, 0), 1.2), .25, .75))
+        b = cv2.morphologyEx((a > .35).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))); _, l, st, _ = cv2.connectedComponentsWithStats(b)
+        gut = cv2.GaussianBlur(cv2.dilate(np.isin(l, [k for k in range(1, len(st)) if st[k, 4] > 900]).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1)
+        a = np.where(zu > 0, a * gut, a).astype(np.float32); _, l, st, _ = cv2.connectedComponentsWithStats((a < .5).astype(np.uint8), connectivity=4)      # Splitter weg, kleine Loecher zu
+        loch = np.isin(l, [k for k in range(1, len(st)) if st[k, 4] < 900]) & (zu > 0)
+        return np.maximum(a, cv2.GaussianBlur(cv2.dilate(loch.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .8))
     voll = lambda a, h: a * 255 if h is None else np.maximum(a * 255, h)
+    def fertig(f, a, h8, r, k):
+        h = 0 if h8 is None else h8.astype(np.float32) / 255
+        if h8 is not None: a = np.maximum(a, smooth(h, .35, .75))
+        if r is not None: a = np.maximum(a, smooth(r.astype(np.float32) / 255, .35, .75))
+        a = ohne(f, a, h, r)
+        return a if h8 is None else zwickel.weg(f, a, h8, frei, c, k)
+    if nur_maske:
+        for k, f, a, h8, r in zip(w, F, A0, HM, AM): yield None, fertig(f, a, h8, r, k), None
+        return
     look.eichen(F, [voll(a, h) for a, h in zip(A0, HM)])
     for j, f, a, h8, r in zip(w, F, A0, HM, AM):
         o = look(f, voll(a, h8), h8)
-        if h8 is not None:
-            h = h8.astype(np.float32) / 255
-            if fx is not None: o = fx(o, h, j)
-            a = np.maximum(a, smooth(h, .35, .75))
-        if r is not None: a = np.maximum(a, smooth(r.astype(np.float32) / 255, .35, .75))
-        ab = look.ab
+        if h8 is not None and fx is not None: o = fx(o, h8.astype(np.float32) / 255, j)
+        a = fertig(f, a, h8, r, j); ab = look.ab
         if fx is not None and fx.bunt is not None:          # simulierte Farbe bekommt keine goldenen Originalstraehnen
             q = look.w > .5; ab = ab + ((np.median(ab[q], 0) if q.any() else 0) - ab) * fx.bunt[..., None]
         yield straehnen(upscale(o), look.w, ab), a, o
@@ -92,17 +119,21 @@ def bilder(c, f0, n, nur=None):
 def freistellung(a): return smooth(cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC), .07, .93)
 
 def schneide(job):
-    i, c, start, f0, n = job
-    vb, vp = pipe(f'{seg}/{i:02d}-bg.mp4', 13), pipe(f'{seg}/{i:02d}-paper.mp4', 15)
-    for j, (O, a, o) in enumerate(bilder(c, f0, n)):
+    i, c, start, f0, n = job; schnell = bool(os.environ.get('MASKE'))        # MASKE=1 erneuert nur Freistellung und Papier, die Farbe kommt aus dem letzten Bau
+    alt = clip(f'{seg}/{i:02d}-bg.mp4', 0, n) if schnell else None
+    vb, vp = None if schnell else pipe(f'{seg}/{i:02d}-bg.mp4', 13), pipe(f'{seg}/{i:02d}-paper.mp4', 15)
+    for j, (O, a, o) in enumerate(bilder(c, f0, n, nur_maske=schnell)):
         A = freistellung(a)
-        vb.stdin.write(O.astype(np.uint8).tobytes()); vp.stdin.write(paper(o, a).astype(np.uint8).tobytes())
+        if schnell: O = o = next(alt).astype(np.float32)
+        else: vb.stdin.write(O.astype(np.uint8).tobytes())
+        vp.stdin.write(paper(o, a).astype(np.uint8).tobytes())
         small = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
         sh = cv2.GaussianBlur(cv2.warpAffine(small, np.float32([[1, 0, 5], [0, 1, 8]]), (W // 4, H // 4), borderMode=cv2.BORDER_REPLICATE), (0, 0), 9)
         sh = cv2.resize(sh, (W, H), interpolation=cv2.INTER_LINEAR) * .24 * (1 - A)
         al = A + sh; rgb = (O * A[..., None] + SH * sh[..., None]) / (al[..., None] + 1e-4)
         cv2.imwrite(f'{out}/fg/{start + j:04d}.webp', np.dstack([rgb, al * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
-    for v in (vb, vp): v.stdin.close(); v.wait()
+    for v in (vb, vp):
+        if v: v.stdin.close(); v.wait()
     return f"{c['id']} {n}"
 
 def probe(job):

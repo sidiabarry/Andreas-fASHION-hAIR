@@ -140,8 +140,8 @@ export const Joker: React.FC = () => {
             <KarteZwei />
             {f >= S.schoen - 1 && f < S.loesung + 10 ? (
               <Feld x={70} y={262} w={620}>
-                <Line align="left" size={136} out={S.loesung - 4} weg={6} words={[{t: 'Trotzdem', at: w('trotzdem')}]} />
-                <Line align="left" size={244} weight={600} out={S.loesung - 4} weg={6} lead={0.86} words={[{t: 'schön.', at: w('schön'), it: true, gold: true}]} />
+                <Line align="left" size={126} out={S.loesung - 4} weg={6} words={[{t: 'Trotzdem', at: w('trotzdem')}]} />
+                <Line align="left" size={222} weight={600} out={S.loesung - 4} weg={6} lead={0.86} words={[{t: 'schön.', at: w('schön'), it: true, gold: true}]} />
               </Feld>
             ) : null}
             {/* V. Loesung */}

@@ -106,6 +106,12 @@ class Look:
 
 # Aus den Atelierfotos im Massstab des Videos gemessen: Straehnenkontrast L* 6 bis 8 (Video nach der Korrektur rund 3);
 # je Einheit L* heller verliert eine Straehne 0,13 a* und 0,10 b*. Dunkle Straehnen sind also karamellig, helle blass.
+def weit(x, s, q=4):
+    """Grosse Unschaerfe auf einem Viertel der Aufloesung: gleiches Ergebnis, ein Bruchteil der Zeit."""
+    h, b = x.shape[:2]; k = cv2.resize(x, ((b + q - 1) // q, (h + q - 1) // q), interpolation=cv2.INTER_AREA)
+    return cv2.resize(cv2.GaussianBlur(k, (0, 0), s / q), (b, h), interpolation=cv2.INTER_LINEAR)
+
+
 def straehnen(O, w, ab=None, kraft=1.5, lang=15, da=-.13, db=-.10, farbe=4.4):
     """Holt die Straehnen aus dem hochskalierten Bild zurueck: mittelt entlang der Haarrichtung (nimmt Kompressionsbloecke weg)
     und staerkt den Kontrast quer dazu. Es entsteht nichts, was nicht im Bild steckt.
@@ -123,20 +129,23 @@ def straehnen(O, w, ab=None, kraft=1.5, lang=15, da=-.13, db=-.10, farbe=4.4):
     koh = np.sqrt((J[0] - J[1]) ** 2 + 4 * J[2] ** 2) / (J[0] + J[1] + 1e-3)                                    # 1 = klare Richtung
     c2, s2, koh = (cv2.resize(cv2.GaussianBlur(v, (0, 0), 2), (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR) for v in (np.cos(2 * th), np.sin(2 * th), koh))
     th = .5 * np.arctan2(s2, c2); vx, vy = np.cos(th).astype(np.float32), np.sin(th).astype(np.float32)
-    band = cv2.GaussianBlur(L, (0, 0), .9) - cv2.GaussianBlur(L, (0, 0), 9)
+    band = cv2.GaussianBlur(L, (0, 0), .9) - weit(L, 9)
     yy, xx = np.mgrid[0:L.shape[0], 0:L.shape[1]].astype(np.float32); summe, n = np.zeros_like(L), 0
     for t in np.linspace(-lang, lang, 11).tolist():
         g = float(np.exp(-(t / (.62 * lang)) ** 2)); summe += g * cv2.remap(band, xx + vx * t, yy + vy * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n += g
     zug = summe / n; d = zug * smooth(koh, .25, .7)
     d = kraft * 9 * np.tanh(d / 9) * q
-    L2 = np.clip(L + d, 0, 97); quer = (L + d) - cv2.GaussianBlur(L, (0, 0), 9)
+    L2 = np.clip(L + d, 0, 97); quer = (L + d) - weit(L, 9)
     A2, B2 = lab[..., 1] + da * quer * q, lab[..., 2] + db * quer * q
     if ab is not None:
-        r = cv2.resize(ab, (O.shape[1], O.shape[0]), interpolation=cv2.INTER_CUBIC)[y0:y1, x0:x1]; e = q[..., None]
-        g1, g2 = (cv2.GaussianBlur(np.dstack([r * e, e]), (0, 0), sg) for sg in (3, 20)); r = g1[..., :2] / (g1[..., 2:] + .02) - g2[..., :2] / (g2[..., 2:] + .02)
-        su, n = np.zeros_like(r), 0
-        for t in np.linspace(-36, 36, 9).tolist():
-            g = float(np.exp(-(t / 24) ** 2)); su += g * cv2.remap(r, xx + vx * t, yy + vy * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n += g
+        # die Farbe ist im Video ohnehin grob: auf halber Aufloesung entlang der Haarrichtung sammeln
+        hb, hh = (L.shape[1] + 1) // 2, (L.shape[0] + 1) // 2; halb = lambda x, i=cv2.INTER_AREA: cv2.resize(x, (hb, hh), interpolation=i)
+        r = halb(cv2.resize(ab, (O.shape[1], O.shape[0]), interpolation=cv2.INTER_CUBIC)[y0:y1, x0:x1]); e = halb(q)[..., None]; er = np.dstack([r * e, e])
+        g1, g2 = cv2.GaussianBlur(er, (0, 0), 1.5), weit(er, 10, 2); r = g1[..., :2] / (g1[..., 2:] + .02) - g2[..., :2] / (g2[..., 2:] + .02)
+        th2 = .5 * np.arctan2(halb(s2), halb(c2)); ux, uy = np.cos(th2).astype(np.float32), np.sin(th2).astype(np.float32); y2, x2 = np.mgrid[0:hh, 0:hb].astype(np.float32); su, n = np.zeros_like(r), 0
+        for t in np.linspace(-18, 18, 9).tolist():
+            g = float(np.exp(-(t / 12) ** 2)); su += g * cv2.remap(r, x2 + ux * t, y2 + uy * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n += g
+        su = cv2.resize(su, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR)
         gold = .37 * su[..., 0] / n + .93 * su[..., 1] / n                # nur die Achse aschig <-> golden (Atelierfoto: 0,8/20 bis 5,2/31), rosa-gruene Abweichung ist Kompressionsrauschen
         gold = farbe * gold; gold = np.where(gold > 0, 10 * np.tanh(gold / 10), 4.5 * np.tanh(gold / 4.5)) * smooth(koh, .25, .7) * q      # Grenzen = 5. und 95. Perzentil im Atelierfoto
         A2 = A2 + .40 * gold; B2 = B2 + gold
