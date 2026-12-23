@@ -10,7 +10,7 @@ und src/data/<id>.json mit Schnittpunkten und Wortzeiten in Reel-Frames.
 import sys, os, json, subprocess, glob
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from look import Look, upscale, smooth, W, H
+from look import Look, upscale, straehnen, smooth, W, H
 from frei import Frei
 cv2.setNumThreads(1)
 FPS = 30
@@ -19,11 +19,12 @@ out = f"{pub}/{spec['id']}"; seg = out + '/seg'; os.makedirs(out + '/fg', exist_
 CREAM = np.array([241, 247, 251], np.float32); SH = np.array([28, 42, 60], np.float32)
 
 def clip(path, f0, n, gray=False):
-    c = cv2.VideoCapture(path); c.set(cv2.CAP_PROP_POS_FRAMES, f0)
+    c = cv2.VideoCapture(path); c.set(cv2.CAP_PROP_POS_FRAMES, f0); letzt = None
     for _ in range(n):
         ok, f = c.read()
-        if not ok: raise SystemExit(f'{path}: Frame fehlt')
-        yield f[..., 0] if gray else f
+        if ok: letzt = f
+        elif letzt is None: raise SystemExit(f'{path}: Frame fehlt')          # hinter dem Filmende bleibt das letzte Bild stehen (nur unter der Blende)
+        yield letzt[..., 0] if gray else letzt
 
 def matte(f0, n):
     """Personenmaske aus den Teilstuecken in <quelle>/matte (Name = Startsekunde)."""
@@ -52,24 +53,49 @@ def paper(o, a):
     p = p + glow * 5 - (1 - glow) * 5
     return cv2.resize(np.clip(p, 0, 255), (W, H), interpolation=cv2.INTER_CUBIC)
 
-def schneide(job):
-    i, c, start, f0, n = job
-    look = Look(); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra = c.get('haar'); vb, vp = pipe(f'{seg}/{i:02d}-bg.mp4', 13), pipe(f'{seg}/{i:02d}-paper.mp4', 15)
-    ex = clip(f"{src}/{extra['datei']}", f0 - round(extra['start'] * FPS), n, True) if extra else None
-    arm = clip(f"{src}/{c['arm']['datei']}", f0 - round(c['arm']['start'] * FPS), n, True) if c.get('arm') else None      # Hand, die der Freistellung fehlt
-    fx = None
+def bilder(c, f0, n, nur=None):
+    """Je Bild: fertiges Bild in Endgroesse und Freistellung in Quellgroesse. nur = Liste einzelner Bilder (fuer die Probe)."""
+    w = list(range(n)) if nur is None else nur; off = lambda x: f0 - round(x['start'] * FPS)
+    hol = lambda it: [x for k, x in enumerate(it) if k in w]
+    look = Look(); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
     if c.get('farbe'):
         from haircolor import HairColor
         fx = HairColor(c['farbe'])
-    for j, (f, m) in enumerate(zip(clip(src + '/base30.mp4', f0, n), matte(f0, n))):
-        h8 = next(ex) if ex is not None else None
-        a = frei(f, m, h8) / 255; o = look(f, a * 255 if h8 is None else np.maximum(a * 255, h8))
-        if ex is not None:
+    F, M = hol(clip(src + '/base30.mp4', f0, n)), hol(matte(f0, n)); leer = [None] * len(w)
+    HM = hol(clip(f"{src}/{extra['datei']}", off(extra), n, True)) if extra else leer
+    PM = hol(clip(f"{src}/{extra['person'] if isinstance(extra['person'], str) else extra['datei'][:-4] + 'p.mkv'}", off(extra), n, True)) if extra and extra.get('person') else leer
+    AM = hol(clip(f"{src}/{arm['datei']}", off(arm), n, True)) if arm else leer      # Hand, die der Freistellung fehlt
+    if extra and off(extra) == 0 and w[:2] == [0, 1]: HM[0], PM[0] = HM[1], PM[1]          # das erste Bild der Verfolgung ist nur grob
+    if extra and extra.get('spitzen'):                                                # die beiden oberen Spitzen der V-Montur samt Clips gehoeren zum Haarteil
+        t = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../src/data/spur-v-topper.json'))['back']; q = lambda n, k: np.array(t['pts'][n][min(len(t['pts'][n]) - 1, max(0, f0 + k - t['start']))]) * .5333
+        for i, k in enumerate(w):
+            h = HM[i].copy()
+            for o_, u_, vz in (('c1', 'c4', -1), ('c3', 'c5', 1)):
+                a, b = q(o_, k), q(u_, k); r = a + (a - b) / np.linalg.norm(a - b) * 17
+                cv2.line(h, tuple(int(v) for v in r), tuple(int(v) for v in a * .35 + b * .65), 255, 33, cv2.LINE_AA)
+            HM[i] = h
+    A0 = [frei(f, m, h, p) / 255 for f, m, h, p in zip(F, M, HM, PM)]
+    voll = lambda a, h: a * 255 if h is None else np.maximum(a * 255, h)
+    look.eichen(F, [voll(a, h) for a, h in zip(A0, HM)])
+    for j, f, a, h8, r in zip(w, F, A0, HM, AM):
+        o = look(f, voll(a, h8), h8)
+        if h8 is not None:
             h = h8.astype(np.float32) / 255
             if fx is not None: o = fx(o, h, j)
             a = np.maximum(a, smooth(h, .35, .75))
-        if arm is not None: a = np.maximum(a, smooth(next(arm).astype(np.float32) / 255, .35, .75))
-        O = upscale(o); A = smooth(cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC), .07, .93)
+        if r is not None: a = np.maximum(a, smooth(r.astype(np.float32) / 255, .35, .75))
+        ab = look.ab
+        if fx is not None and fx.bunt is not None:          # simulierte Farbe bekommt keine goldenen Originalstraehnen
+            q = look.w > .5; ab = ab + ((np.median(ab[q], 0) if q.any() else 0) - ab) * fx.bunt[..., None]
+        yield straehnen(upscale(o), look.w, ab), a, o
+
+def freistellung(a): return smooth(cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC), .07, .93)
+
+def schneide(job):
+    i, c, start, f0, n = job
+    vb, vp = pipe(f'{seg}/{i:02d}-bg.mp4', 13), pipe(f'{seg}/{i:02d}-paper.mp4', 15)
+    for j, (O, a, o) in enumerate(bilder(c, f0, n)):
+        A = freistellung(a)
         vb.stdin.write(O.astype(np.uint8).tobytes()); vp.stdin.write(paper(o, a).astype(np.uint8).tobytes())
         small = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
         sh = cv2.GaussianBlur(cv2.warpAffine(small, np.float32([[1, 0, 5], [0, 1, 8]]), (W // 4, H // 4), borderMode=cv2.BORDER_REPLICATE), (0, 0), 9)
@@ -79,6 +105,15 @@ def schneide(job):
     for v in (vb, vp): v.stdin.close(); v.wait()
     return f"{c['id']} {n}"
 
+def probe(job):
+    """Drei Bilder je Schnitt: oben auf Papier (Farbe), unten auf Pink (Freistellung)."""
+    i, c, start, f0, n = job; R = []
+    ks = sorted({1, n // 2, n - 2})
+    for k, (O, a, _) in zip(ks, bilder(c, f0, n, ks)):
+        A = freistellung(a)[..., None]; z = [np.clip(O * A + np.array(g, np.float32) * (1 - A), 0, 255).astype(np.uint8)[340:] for g in ((230, 240, 247), (200, 120, 220))]
+        t = np.vstack(z); cv2.putText(t, f"{c['id']} {(f0 + k) / FPS:.2f}", (16, 60), 0, 2, (0, 0, 0), 4); R.append(cv2.resize(t, None, fx=.24, fy=.24, interpolation=cv2.INTER_AREA))
+    return i, np.hstack(R)
+
 jobs, cuts, k = [], [], 0
 for ci, c in enumerate(spec['cuts']):
     f0, n = round(c['in'] * FPS), round(c['out'] * FPS) - round(c['in'] * FPS)
@@ -87,6 +122,11 @@ for ci, c in enumerate(spec['cuts']):
 if __name__ == '__main__' and not os.environ.get('NUR_META'):
     from multiprocessing import Pool
     nur = os.environ.get('NUR', '').split(',') if os.environ.get('NUR') else None      # NUR=hook,joker baut nur diese Schnitte neu
+    if os.environ.get('PROBE'):                                                         # PROBE=bild.jpg zeigt nur drei Bilder je Schnitt
+        with Pool(int(os.environ.get('KERNE', 3))) as pool: R = [r for _, r in sorted(pool.imap_unordered(probe, [j for j in jobs if not nur or j[1]['id'] in nur]), key=lambda x: x[0])]
+        while len(R) % 4: R.append(np.zeros_like(R[0]))
+        R = [r if r.shape[1] == R[0].shape[1] else cv2.copyMakeBorder(r, 0, 0, 0, R[0].shape[1] - r.shape[1], cv2.BORDER_CONSTANT) for r in R]
+        cv2.imwrite(os.environ['PROBE'], np.vstack([np.hstack(R[i:i + 4]) for i in range(0, len(R), 4)])); sys.exit()
     with Pool(int(os.environ.get('KERNE', 3))) as pool:
         for r in pool.imap_unordered(schneide, sorted([j for j in jobs if not nur or j[1]['id'] in nur], key=lambda j: -j[4])): print(spec['id'], r, flush=True)
     for w in ('bg', 'paper'):

@@ -1,36 +1,214 @@
 {
-  "id": "farbe",
-  "titel": "Nicht deine Farbe?",
-  "cuts": [
-    {"id": "frage",   "in": 78.16, "out": 79.50},
-    {"id": "fluss",   "in": 80.20, "out": 82.70, "haar": {"datei": "h1.mkv", "start": 79.3},
-      "farbe": {"dauer": 11, "keys": [[0, "original"], [5, "schoko"], [31, "kupfer"], [56, "original"]]}},
-    {"id": "mass",    "in": 82.70, "out": 83.00},
-    {"id": "laenger", "in": 83.46, "out": 84.46},
-    {"id": "kuerzer", "in": 84.62, "out": 85.34},
-    {"id": "locken",  "in": 85.90, "out": 86.88},
-    {"id": "farben",  "in": 87.36, "out": 90.26, "haar": {"datei": "h2.mkv", "start": 86.6},
-      "farbe": {"dauer": 8, "keys": [[0, "original"], [15, "schwarz"], [44, "blau"], [66, "original"]]}},
-    {"id": "wunsch",  "in": 91.96, "out": 94.00}
-  ],
-  "abspann": 110,
-  "nachlauf": 16,
-  "stimme_db": 3.8,
-  "musik": {"datei": "bossa", "ab": 4.29, "db": -7, "duck": -9},
-  "ton": [
-    {"s": "seide", "f": 0, "db": -15},
-    {"s": "glanz", "cut": "fluss", "plus": 5, "db": -14},
-    {"s": "seide", "cut": "fluss", "plus": 5, "db": -12},
-    {"s": "seide", "cut": "fluss", "plus": 31, "db": -12},
-    {"s": "seide", "cut": "fluss", "plus": 56, "db": -13},
-    {"s": "wusch-kurz", "wort": "länger", "db": -14},
-    {"s": "clip3", "wort": "kürzer", "plus": 5, "db": -8},
-    {"s": "karte", "wort": "kürzer", "plus": 5, "db": -12},
-    {"s": "glanz", "wort": "lockige", "db": -16},
-    {"s": "tief", "wort": "schwarz", "db": -11},
-    {"s": "seide", "wort": "blau", "db": -11},
-    {"s": "seide", "cut": "farben", "plus": 66, "db": -13},
-    {"s": "wusch", "ende": -9, "db": -12},
-    {"s": "marke", "ende": 10, "db": -6}
-  ]
+ "id": "farbe",
+ "titel": "Nicht deine Farbe?",
+ "cuts": [
+  {
+   "id": "frage",
+   "in": 78.16,
+   "out": 79.5,
+   "haar": {
+    "datei": "k8.mkv",
+    "start": 78.16,
+    "person": true
+   }
+  },
+  {
+   "id": "fluss",
+   "in": 80.2,
+   "out": 82.7,
+   "haar": {
+    "datei": "h1.mkv",
+    "start": 79.3
+   },
+   "farbe": {
+    "dauer": 11,
+    "keys": [
+     [
+      0,
+      "original"
+     ],
+     [
+      5,
+      "schoko"
+     ],
+     [
+      31,
+      "kupfer"
+     ],
+     [
+      56,
+      "original"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mass",
+   "in": 82.7,
+   "out": 83.0,
+   "haar": {
+    "datei": "k7.mkv",
+    "start": 82.7,
+    "person": true
+   }
+  },
+  {
+   "id": "laenger",
+   "in": 83.46,
+   "out": 84.46,
+   "haar": {
+    "datei": "k7.mkv",
+    "start": 82.7,
+    "person": true
+   }
+  },
+  {
+   "id": "kuerzer",
+   "in": 84.62,
+   "out": 85.34,
+   "haar": {
+    "datei": "k13.mkv",
+    "start": 84.62,
+    "person": true
+   }
+  },
+  {
+   "id": "locken",
+   "in": 85.9,
+   "out": 86.88,
+   "haar": {
+    "datei": "k9.mkv",
+    "start": 85.9,
+    "person": true
+   }
+  },
+  {
+   "id": "farben",
+   "in": 87.36,
+   "out": 90.26,
+   "haar": {
+    "datei": "h2.mkv",
+    "start": 86.6
+   },
+   "farbe": {
+    "dauer": 8,
+    "keys": [
+     [
+      0,
+      "original"
+     ],
+     [
+      15,
+      "schwarz"
+     ],
+     [
+      44,
+      "blau"
+     ],
+     [
+      66,
+      "original"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wunsch",
+   "in": 91.96,
+   "out": 94.0,
+   "haar": {
+    "datei": "k14.mkv",
+    "start": 91.96,
+    "person": true
+   }
+  }
+ ],
+ "abspann": 110,
+ "nachlauf": 16,
+ "stimme_db": 3.8,
+ "musik": {
+  "datei": "bossa",
+  "ab": 4.29,
+  "db": -7,
+  "duck": -9
+ },
+ "ton": [
+  {
+   "s": "seide",
+   "f": 0,
+   "db": -15
+  },
+  {
+   "s": "glanz",
+   "cut": "fluss",
+   "plus": 5,
+   "db": -14
+  },
+  {
+   "s": "seide",
+   "cut": "fluss",
+   "plus": 5,
+   "db": -12
+  },
+  {
+   "s": "seide",
+   "cut": "fluss",
+   "plus": 31,
+   "db": -12
+  },
+  {
+   "s": "seide",
+   "cut": "fluss",
+   "plus": 56,
+   "db": -13
+  },
+  {
+   "s": "wusch-kurz",
+   "wort": "länger",
+   "db": -14
+  },
+  {
+   "s": "clip3",
+   "wort": "kürzer",
+   "plus": 5,
+   "db": -8
+  },
+  {
+   "s": "karte",
+   "wort": "kürzer",
+   "plus": 5,
+   "db": -12
+  },
+  {
+   "s": "glanz",
+   "wort": "lockige",
+   "db": -16
+  },
+  {
+   "s": "tief",
+   "wort": "schwarz",
+   "db": -11
+  },
+  {
+   "s": "seide",
+   "wort": "blau",
+   "db": -11
+  },
+  {
+   "s": "seide",
+   "cut": "farben",
+   "plus": 66,
+   "db": -13
+  },
+  {
+   "s": "wusch",
+   "ende": -9,
+   "db": -12
+  },
+  {
+   "s": "marke",
+   "ende": 10,
+   "db": -6
+  }
+ ]
 }

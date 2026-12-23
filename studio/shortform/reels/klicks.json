@@ -1,144 +1,185 @@
 {
-  "id": "klicks",
-  "titel": "Fünf Klicks",
-  "cuts": [
-    {
-      "id": "zeig",
-      "in": 8.2,
-      "out": 11.3
-    },
-    {
-      "id": "minuten",
-      "in": 20.02,
-      "out": 23.84
-    },
-    {
-      "id": "nach",
-      "in": 24.02,
-      "out": 24.44
-    },
-    {
-      "id": "wunsch",
-      "in": 24.8,
-      "out": 25.44
-    },
-    {
-      "id": "wirklich",
-      "in": 27.7,
-      "out": 28.2
-    },
-    {
-      "id": "einfach",
-      "in": 28.46,
-      "out": 30.14
-    },
-    {
-      "id": "sehr",
-      "in": 30.42,
-      "out": 31.3
-    },
-    {
-      "id": "ueberzeugt",
-      "in": 130.86,
-      "out": 133.44
-    }
-  ],
-  "abspann": 96,
-  "nachlauf": 16,
-  "stimme_db": 3.8,
-  "musik": {
-    "datei": "bossa-melodie",
-    "ab": 0,
-    "db": -7,
-    "duck": -9
+ "id": "klicks",
+ "titel": "Fünf Klicks",
+ "cuts": [
+  {
+   "id": "zeig",
+   "in": 8.2,
+   "out": 11.3,
+   "haar": {
+    "datei": "k1.mkv",
+    "start": 8.2,
+    "person": true,
+    "spitzen": true
+   }
   },
-  "ton": [
-    {
-      "s": "seide",
-      "f": 0,
-      "db": -15
-    },
-    {
-      "s": "clip1",
-      "f": 32,
-      "db": -7
-    },
-    {
-      "s": "clip2",
-      "f": 38,
-      "db": -7
-    },
-    {
-      "s": "clip3",
-      "f": 44,
-      "db": -7
-    },
-    {
-      "s": "clip4",
-      "f": 50,
-      "db": -7
-    },
-    {
-      "s": "clip5",
-      "f": 56,
-      "db": -6
-    },
-    {
-      "s": "wusch-kurz",
-      "cut": "minuten",
-      "plus": -3,
-      "db": -14
-    },
-    {
-      "s": "seide",
-      "wort": "Verlängerung",
-      "plus": 4,
-      "db": -13
-    },
-    {
-      "s": "tief",
-      "wort": "Verdichtung",
-      "plus": 2,
-      "db": -12
-    },
-    {
-      "s": "seide",
-      "cut": "nach",
-      "db": -15
-    },
-    {
-      "s": "clip1",
-      "cut": "wirklich",
-      "plus": 1,
-      "db": -12
-    },
-    {
-      "s": "clip3",
-      "cut": "einfach",
-      "plus": 8,
-      "db": -12
-    },
-    {
-      "s": "clip5",
-      "cut": "sehr",
-      "plus": 1,
-      "db": -11
-    },
-    {
-      "s": "glanz",
-      "cut": "sehr",
-      "plus": 4,
-      "db": -15
-    },
-    {
-      "s": "wusch",
-      "ende": -9,
-      "db": -12
-    },
-    {
-      "s": "marke",
-      "ende": 10,
-      "db": -6
-    }
-  ]
+  {
+   "id": "minuten",
+   "in": 20.02,
+   "out": 23.84,
+   "haar": {
+    "datei": "k4.mkv",
+    "start": 20.02,
+    "person": true
+   }
+  },
+  {
+   "id": "nach",
+   "in": 24.02,
+   "out": 24.44,
+   "haar": {
+    "datei": "k4.mkv",
+    "start": 20.02,
+    "person": true
+   }
+  },
+  {
+   "id": "wunsch",
+   "in": 24.8,
+   "out": 25.44,
+   "haar": {
+    "datei": "k4.mkv",
+    "start": 20.02,
+    "person": true
+   }
+  },
+  {
+   "id": "wirklich",
+   "in": 27.7,
+   "out": 28.2,
+   "haar": {
+    "datei": "k5.mkv",
+    "start": 27.7,
+    "person": true
+   }
+  },
+  {
+   "id": "einfach",
+   "in": 28.46,
+   "out": 30.14,
+   "haar": {
+    "datei": "k5.mkv",
+    "start": 27.7,
+    "person": true
+   }
+  },
+  {
+   "id": "sehr",
+   "in": 30.42,
+   "out": 31.3,
+   "haar": {
+    "datei": "k2.mkv",
+    "start": 30.42,
+    "person": true
+   }
+  },
+  {
+   "id": "ueberzeugt",
+   "in": 130.86,
+   "out": 133.44,
+   "haar": {
+    "datei": "k6.mkv",
+    "start": 130.86,
+    "person": true
+   }
+  }
+ ],
+ "abspann": 96,
+ "nachlauf": 16,
+ "stimme_db": 3.8,
+ "musik": {
+  "datei": "bossa-melodie",
+  "ab": 0,
+  "db": -7,
+  "duck": -9
+ },
+ "ton": [
+  {
+   "s": "seide",
+   "f": 0,
+   "db": -15
+  },
+  {
+   "s": "clip1",
+   "f": 32,
+   "db": -7
+  },
+  {
+   "s": "clip2",
+   "f": 38,
+   "db": -7
+  },
+  {
+   "s": "clip3",
+   "f": 44,
+   "db": -7
+  },
+  {
+   "s": "clip4",
+   "f": 50,
+   "db": -7
+  },
+  {
+   "s": "clip5",
+   "f": 56,
+   "db": -6
+  },
+  {
+   "s": "wusch-kurz",
+   "cut": "minuten",
+   "plus": -3,
+   "db": -14
+  },
+  {
+   "s": "seide",
+   "wort": "Verlängerung",
+   "plus": 4,
+   "db": -13
+  },
+  {
+   "s": "tief",
+   "wort": "Verdichtung",
+   "plus": 2,
+   "db": -12
+  },
+  {
+   "s": "seide",
+   "cut": "nach",
+   "db": -15
+  },
+  {
+   "s": "clip1",
+   "cut": "wirklich",
+   "plus": 1,
+   "db": -12
+  },
+  {
+   "s": "clip3",
+   "cut": "einfach",
+   "plus": 8,
+   "db": -12
+  },
+  {
+   "s": "clip5",
+   "cut": "sehr",
+   "plus": 1,
+   "db": -11
+  },
+  {
+   "s": "glanz",
+   "cut": "sehr",
+   "plus": 4,
+   "db": -15
+  },
+  {
+   "s": "wusch",
+   "ende": -9,
+   "db": -12
+  },
+  {
+   "s": "marke",
+   "ende": 10,
+   "db": -6
+  }
+ ]
 }

@@ -15,7 +15,7 @@ export const HAAR_FRAMES = M.frames + M.abspann;
 
 /** Taktgitter: 112 Schlaege pro Minute, ein Takt = 64,3 Frames. Jede Szene ist genau ein Takt. */
 const TAKT = 64.286, B = (n: number) => Math.round(n * TAKT);
-const LUPE = S.genau + 6, WACHS = B(3) - 15, LINSE = B(3), WORT = B(4), KARTE = B(5) - 9;
+const LUPE = S.genau + 6, FILM0 = LUPE + 14, WACHS = B(3) - 15, LINSE = B(3), WORT = B(4), KARTE = B(5) - 9;
 
 const shots: Record<string, Shot> = {
   frage: {z: [1.0, 1.06], at: [560, 640]},
@@ -91,7 +91,7 @@ export const Haar: React.FC = () => {
         <Papier style={iris < 1 ? {WebkitMaskImage: `radial-gradient(circle ${40 + iris * 2300}px at ${k.x}px ${k.y}px, #000 82%, transparent 100%)`, maskImage: `radial-gradient(circle ${40 + iris * 2300}px at ${k.x}px ${k.y}px, #000 82%, transparent 100%)`} : undefined} />
       ) : null}
       {/* 5. Die Buchstaben bestehen aus dem Haar */}
-      {f >= WORT - 2 ? <Haarbuchstaben t="HAAR" von={LUPE} grund={1262} /> : null}
+      {f >= WORT - 2 ? <Haarbuchstaben t="HAAR" von={FILM0} grund={1262} /> : null}
       {f >= WORT - 2 ? (
         <>
           <Feld y={566}><Line size={176} words={[{t: 'Weil', at: WORT + 1}, {t: 'es', at: WORT + 5}]} /></Feld>
@@ -100,7 +100,7 @@ export const Haar: React.FC = () => {
       ) : null}
       {/* 4. Zweite Beobachtung, durch die Riesenlinse */}
       {f >= LINSE - 4 && f < WORT + 4 ? <Feld y={244}><Vergleich at={LINSE - 2} out={WORT - 5} verb={<Glaenzt at={LINSE + 1} size={146} />} /></Feld> : null}
-      {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={LUPE} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={42 + Math.sin((f - LUPE) / 14) * 5} /> : null}
+      {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={FILM0} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={42 + Math.sin((f - LUPE) / 14) * 5} /> : null}
       <Endkarte at={KARTE} foto="haar" titel="V-Topper" fakten={['Echthaar', '46 cm', '117 Gramm']} zeile="Für mehr Fülle am Oberkopf" preis="490 €" neben={['Einzelstück', 'Versand in DE kostenlos']} />
     </AbsoluteFill>
   );

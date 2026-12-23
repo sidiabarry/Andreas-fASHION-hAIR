@@ -1,6 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Freeze, Img, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {EASE_IO, H, W, mix, ramp} from '../brand';
+import {Licht, Staub} from './Licht';
 
 export type Cut = {id: string; start: number; frames: number; src: number};
 export type Meta = {id: string; fps: number; frames: number; bild: number; abspann: number; cuts: Cut[]; words: {w: string; f0: number; f1: number; cut: string}[]};
@@ -42,12 +43,12 @@ export const Stage: React.FC<{meta: Meta; shots: Record<string, Shot>; hinten?: 
             {v > 0 ? (
               <div style={{position: 'absolute', inset: 0, opacity: v, WebkitMaskImage: mask, maskImage: mask}}>
                 <OffthreadVideo muted src={staticFile(`${meta.id}/paper.mp4`)} style={{width: W, height: H}} />
-                <Img src={staticFile('gemeinsam/licht.webp')} style={{position: 'absolute', left: -210 + f * 0.22, top: -130 + f * 0.08, width: 1500, height: 2300}} />
               </div>
             ) : null}
           </Freeze>
+          {v > 0 ? <div style={{position: 'absolute', inset: 0, opacity: v, WebkitMaskImage: mask, maskImage: mask}}><Licht /></div> : null}
         </AbsoluteFill>
-        <AbsoluteFill>{hinten}</AbsoluteFill>
+        <AbsoluteFill>{hinten}{v > 0.5 ? <Staub seed={meta.id} /> : null}</AbsoluteFill>
         <AbsoluteFill style={move}>
           <Img src={staticFile(`${meta.id}/fg/${String(k).padStart(4, '0')}.webp`)} style={{width: W, height: H}} />
           {vorne}

@@ -101,7 +101,7 @@ export const Joker: React.FC = () => {
             ) : null}
             {f >= w('auch') - 1 && f < S.warum ? (
               <Feld x={70} y={250} w={620}>
-                <Line align="left" size={74} out={S.frau - 5} weg={6} words={[{t: 'Andrea', at: w('auch')}, {t: 'nennt', at: w('auch') + 3}, {t: 'es', at: w('benennen')}, {t: 'ihren', at: w('benennen') + 3}]} />
+                <Line align="left" size={67} out={S.frau - 5} weg={6} words={[{t: 'Andrea', at: w('auch')}, {t: 'nennt', at: w('auch') + 3}, {t: 'es', at: w('benennen')}, {t: 'ihren', at: w('benennen') + 3}]} />
                 <Line align="left" size={270} weight={600} out={S.frau - 4} weg={6} lead={0.88} words={[{t: 'Joker.', at: w('Joker') - 1, it: true, gold: true}]} />
               </Feld>
             ) : null}
@@ -147,14 +147,14 @@ export const Joker: React.FC = () => {
             {/* V. Loesung */}
             {f >= S.loesung && f < S.wirklich + 4 ? (
               <Feld x={0} y={246} w={1016}>
-                <Line align="right" size={150} out={S.wirklich - 4} weg={6} words={[{t: 'Eine', at: w('eine', 1)}]} />
-                <Line align="right" size={214} weight={600} lead={0.86} out={S.wirklich - 3} weg={6} words={[{t: 'Lösung.', at: w('Lösung'), it: true, gold: true}]} />
+                <Line align="right" size={138} out={S.wirklich - 4} weg={6} words={[{t: 'Eine', at: w('eine', 1)}]} />
+                <Line align="right" size={178} weight={600} lead={0.9} out={S.wirklich - 3} weg={6} words={[{t: 'Lösung.', at: w('Lösung'), it: true, gold: true}]} />
               </Feld>
             ) : null}
             {f >= S.wirklich ? (
               <Feld x={0} y={246} w={1016}>
                 <Line align="right" size={138} words={[{t: 'Wirklich', at: w('wirklich')}]} />
-                <Line align="right" size={222} weight={600} lead={0.86} words={[{t: 'schön.', at: w('schön', 1), it: true, gold: true}]} />
+                <Line align="right" size={198} weight={600} lead={0.88} words={[{t: 'schön.', at: w('schön', 1), it: true, gold: true}]} />
               </Feld>
             ) : null}
           </>

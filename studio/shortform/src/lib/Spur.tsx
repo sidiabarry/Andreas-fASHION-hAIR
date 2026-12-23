@@ -17,7 +17,7 @@ export const pt = (seite: 'back' | 'front', n: string, srcFrame: number): P => {
 export const VSpur: React.FC<{seite: 'back' | 'front'; src: number; at: number; dur?: number; out?: number; w?: number}> = ({seite, src, at, dur = 18, out = 1e9, w = 7}) => {
   const f = useCurrentFrame();
   const p = ramp(f, at, dur, EASE_IO), q = ramp(f, out, 10, EASE_IO);
-  if (p <= 0 || q >= 1) return null;
+  if (p <= 0.03 || q >= 1) return null;
   const b = pt(seite, 'vb', src);
   const l = seite === 'back' ? pt('back', 'c1', src) : pt('front', 'vl', src);
   const r = seite === 'back' ? pt('back', 'c3', src) : pt('front', 'vr', src);

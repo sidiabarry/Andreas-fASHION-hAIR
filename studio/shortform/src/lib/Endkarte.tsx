@@ -1,6 +1,7 @@
 import React from 'react';
 import {Img, interpolateColors, staticFile, useCurrentFrame} from 'remotion';
 import {C, EASE, SANS, SERIF, ramp} from '../brand';
+import {Licht, Staub} from './Licht';
 import {Adresse, Kopfzeile, VBlende} from './Marke';
 import {Strand} from './Strand';
 import {foil} from './Type';
@@ -21,11 +22,12 @@ export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode;
   return (
     <VBlende at={at}>
       <div style={{position: 'absolute', inset: 0, background: `radial-gradient(90% 46% at 50% 30%, #ffffff 0%, ${C.paper} 60%, ${C.surface} 100%)`}} />
-      <Img src={staticFile('gemeinsam/licht.webp')} style={{position: 'absolute', left: -210 + f * 0.2, top: -130, width: 1500, height: 2300, opacity: 0.8}} />
+      <Licht deckkraft={0.8} />
       <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '540px 640px', WebkitMaskImage: 'linear-gradient(to bottom,#000 0,#000 1010px,transparent 1262px)', maskImage: 'linear-gradient(to bottom,#000 0,#000 1010px,transparent 1262px)'}}>
         <Img src={staticFile(`gemeinsam/v-topper-${foto}.webp`)} style={{position: 'absolute', left: L.left, top: L.top, width: L.w}} />
         <Strand d={L.v} at={e - 4} dur={18} w={6} hairs={2} spread={4} />
       </div>
+      <Staub seed="ende" n={14} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 236}}><Kopfzeile at={at + 8} /></div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1120, textAlign: 'center'}}>
         <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 158, lineHeight: 1, letterSpacing: '-0.022em', color: C.ink, opacity: t, transform: `translateY(${(1 - t) * 46}px)`}}>{titel}</div>

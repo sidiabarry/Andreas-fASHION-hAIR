@@ -6,7 +6,12 @@
    "id": "frage",
    "in": 23.6,
    "out": 25.74,
-   "stumm": true
+   "stumm": true,
+   "haar": {
+    "datei": "k4.mkv",
+    "start": 20.02,
+    "person": true
+   }
   },
   {
    "id": "schwingt",
@@ -24,8 +29,9 @@
    "out": 64.16,
    "stumm": true,
    "haar": {
-    "datei": "h4.mkv",
-    "start": 61.8
+    "datei": "k17.mkv",
+    "start": 61.8,
+    "person": true
    }
   }
  ],

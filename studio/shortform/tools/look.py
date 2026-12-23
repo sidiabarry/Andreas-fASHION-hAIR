@@ -1,8 +1,10 @@
 """Bildlook: Haarfarbe auf das echte Stueck zuruecksetzen, entbloecken, hochskalieren.
 
-Warum: Im Fensterlicht kippt dunkelblondes Haar in der Handykamera nach Silbergrau.
-Referenz sind die Atelierfotos und Nahfilme aus dem Shop. Gesicht, Zaehne und Augen
-bleiben unangetastet (kleine kuehle Flaechen werden herausgefiltert).
+Warum: Im Fensterlicht kippt dunkelblondes Haar in der Handykamera nach Silbergrau (gemessen b* -1,6 statt rund +20).
+Zielkurve ZIEL: CIELAB (D65), zusammengefuehrt aus vier Messwegen (Atelierfotos, Nahfilm ohne Fensterglanz, Nahfilm und
+Handyvideo ueber die Montur als gemeinsame Referenz), siehe docs/HAARFARBE-422.md. Unsicherheit rund 3 Einheiten b*.
+Eine Kamera misst drei Farben, kein Spektrum: genauer wird es nur mit Graukarte oder Spektralfotometer.
+Gesicht, Zaehne, Augen und Clips bleiben unangetastet.
 """
 import cv2
 import numpy as np
@@ -10,12 +12,22 @@ import numpy as np
 W, H = 1080, 1920
 _L = np.array([.114, .587, .299], np.float32)  # BGR
 
-# Soll-Waerme (R minus B) je Helligkeit, gemessen an Nahfilm und Atelierfoto
-_X = np.array([0, 25, 60, 100, 130, 165, 200, 230, 255], np.float32)
-_Y = np.array([0, 3, 17, 30, 35, 38, 36, 29, 16], np.float32)
-# Helligkeit des Haars: Das Handy belichtet auf dunkle Kleidung, das Haar wird dadurch rund eine halbe Blende zu hell.
-_LX = np.array([0, 50, 90, 130, 165, 190, 210, 230, 255], np.float32)
-_LY = np.array([0, 41, 69, 98, 126, 151, 176, 207, 242], np.float32)
+# b* 21 bei L* 49 ist das Mittel aus gewichtetem Mittelwert (20,2) und Median (21,5) der vier Wege. Der Verlauf ueber die
+# Helligkeit folgt dem Foto: dort faellt neutrales Licht aufs Haar, im Nahfilm sind die Lichter vom Fenster blau ueberzogen.
+#        L*    a*    b*
+ZIEL = [(0, 0.0, 0.0), (10, 4.0, 9.5), (20, 6.4, 17.5), (33, 6.6, 21.4), (42, 5.6, 21.3), (49, 4.8, 21.0), (55, 4.3, 20.6), (65, 3.3, 18.6), (75, 2.4, 15.0), (85, 1.5, 9.8), (93, .7, 5.0), (100, 0, 0)]
+_ZL, _ZA, _ZB = (np.array(v, np.float32) for v in zip(*ZIEL))
+# Helligkeit: Das Handy belichtet auf dunkle Kleidung, das Haar wird dadurch zu hell und zu flach.
+MITTE = 70.0                                                            # rohes L* der Laengen im Mittel aller Szenen
+_VON = np.array([0, 30, 53.4, 62.1, 70.1, 78.3, 86.1, 92, 96, 100], np.float32)
+_NACH = np.array([0, 21, 37.6, 44.6, 50.8, 58.2, 68.5, 79, 88, 98], np.float32)
+_KN = np.linspace(-10, 110, 1201).astype(np.float32)
+
+
+def _lut(x, fx, fy):
+    t = np.interp(_KN, fx, fy).astype(np.float32); t = cv2.GaussianBlur(t[None], (0, 0), 14, borderType=cv2.BORDER_REPLICATE)[0]        # weiche Knicke, sonst Farbstufen
+    i = np.clip((x + 10) * 10, 0, 1199.99); k = i.astype(np.int32); q = i - k
+    return t[k] * (1 - q) + t[k + 1] * q
 
 
 def smooth(x, a, b):
@@ -24,20 +36,21 @@ def smooth(x, a, b):
 
 
 class Look:
-    """look(bild, maske): maske = Freistellung von Person und Haarteil, damit Tuer und Wand unberuehrt bleiben."""
-    def __init__(self, strength=.94, dunkel=1.0):
-        self.s, self.d, self.mem = strength, dunkel, None
+    """look(bild, maske): maske = Freistellung von Person und Haarteil, damit Tuer und Wand unberuehrt bleiben.
+    eichen(bilder, masken) vorab: misst die Haarhelligkeit der ganzen Szene, damit das Teil in jeder Einstellung gleich hell wirkt."""
+    def __init__(self, strength=.97, ausgleich=.8):
+        self.s, self.k = strength, ausgleich
+        self.reset()
 
     def reset(self):
-        self.mem = None
+        self.mem, self.l0, self.n = None, None, 0
 
     @staticmethod
     def _gross(seed):
         big = cv2.morphologyEx(seed.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
         return cv2.GaussianBlur(cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))).astype(np.float32), (0, 0), 5)
 
-    def __call__(self, bgr, m=None):
-        f = bgr.astype(np.float32)
+    def _haar(self, f, m):
         lum = f @ _L
         c = cv2.GaussianBlur(f, (0, 0), 3.2)                         # Farbe steckt im Handyvideo nur in groben Bloecken: fuer die Einordnung glaetten
         warm = c[..., 2] - c[..., 0]
@@ -48,24 +61,91 @@ class Look:
         tuer = 0 if m is not None else smooth(warm, 24, 48)          # ohne Maske waere der goldene Ansatz nicht von der Tuer zu trennen
         seed = (haut < .2) & (lum > 84) & (a > .6) & (warm < 110)
         if m is None: seed &= warm < 24
-        big = self._gross(seed)
+        return lum, c, haut, tuer, a, self._gross(seed)
+
+    def eichen(self, bilder, masken):
+        """Median der rohen Haarhelligkeit je Bild, ueber rund eine halbe Sekunde geglaettet."""
+        l0 = []
+        for f, m in zip(bilder, masken):
+            f = f.astype(np.float32); lum, c, haut, tuer, a, big = self._haar(f, m)
+            q = (big > .75) & (haut < .1) & (a > .9) & (c[..., 2] - c[..., 0] < 26)              # nur Laengen, nicht der goldene Ansatz
+            L = cv2.cvtColor((f / 255)[::2, ::2], cv2.COLOR_BGR2LAB)[..., 0][q[::2, ::2]]
+            l0.append(np.median(L) if len(L) > 250 else np.nan)
+        l0 = np.array(l0, np.float32); ok = np.isfinite(l0)
+        if ok.sum() == 0: self.l0 = np.full(len(l0), MITTE, np.float32); return self.l0
+        l0 = np.interp(np.arange(len(l0)), np.where(ok)[0], l0[ok]).astype(np.float32); p = 24
+        self.l0 = cv2.GaussianBlur(np.pad(l0, p, mode='edge')[None], (0, 0), 9)[0][p:-p]; self.n = 0
+        return self.l0
+
+    def __call__(self, bgr, m=None, haar=None):
+        """haar = Maske des Haarteils (0..255), falls vorhanden: dann wird nur dort gefaerbt. Danach steht in self.w das Gewicht je Pixel."""
+        f = bgr.astype(np.float32)
+        lum, c, haut, tuer, a, big = self._haar(f, m)
         self.mem = big if self.mem is None else .5 * self.mem + .5 * big
         w = smooth(lum, 36, 76) * (1 - haut) * (1 - tuer) * a * smooth(self.mem, .08, .6) * self.s
+        if haar is not None: w = w * smooth(cv2.GaussianBlur(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))).astype(np.float32) / 255, (0, 0), 1.6), .15, .7)
         # Clips bleiben hell: kleine, sehr helle Punkte vom Abdunkeln ausnehmen
         clip = smooth(lum - cv2.GaussianBlur(lum, (0, 0), 9), 20, 44) * smooth(lum, 175, 215)
-        L2 = lum + (np.interp(lum, _LX, _LY).astype(np.float32) - lum) * self.d * (1 - .85 * clip)
-        L2 = np.clip(L2 + .26 * (lum - cv2.GaussianBlur(lum, (0, 0), 5)) * (1 - clip), 0, 255)      # Straehnen etwas klarer
-        gold = np.clip(warm - 14, 0, 70)
-        D = (np.interp(L2, _X, _Y).astype(np.float32) + .24 * gold) * (1 - .55 * clip)
-        r = L2 + .396 * D
-        tgt = np.stack([r - D, r - .505 * D, r], -1)                  # Verhaeltnis wie im Nahfilm: Taupe, nicht Oliv
-        w = w[..., None]
-        f = f * (1 - w) + tgt * w
-        # Gesamtlook: weiche Kurve, Tiefen leicht warm, keine Aufhellung der Haut
+        lab = cv2.cvtColor(f / 255, cv2.COLOR_BGR2LAB); L = lab[..., 0]; cl = cv2.cvtColor(c / 255, cv2.COLOR_BGR2LAB)
+        l0 = MITTE if self.l0 is None else float(self.l0[min(self.n, len(self.l0) - 1)]); self.n += 1
+        g = ((MITTE + 16) / (l0 + 16)) ** self.k                     # Belichtungsabgleich der Szene (in L* genaehert linear im Licht)
+        Ln = (L + 16) * g - 16
+        L2 = _lut(Ln, _VON, _NACH); L2 = L + (L2 - L) * (1 - .85 * clip)
+        # Farbe kommt aus der Zielkurve; vom Rohbild bleibt nur ein Hauch der Waerme am Ansatz
+        gold = np.clip(cl[..., 2] - 6, 0, 24)
+        t = 1 - .55 * clip
+        A2 = (_lut(L2, _ZL, _ZA) + .05 * gold) * t; B2 = (_lut(L2, _ZL, _ZB) + .10 * gold) * t
+        tgt = np.clip(cv2.cvtColor(np.dstack([L2, A2, B2]).astype(np.float32), cv2.COLOR_LAB2BGR), 0, 1) * 255
+        # Gesamtlook fuer alles ausser dem Haar: weiche Kurve, Tiefen leicht warm, keine Aufhellung der Haut
         x = np.clip(f / 255, 0, 1)
         x = x + .034 * np.sin(2 * np.pi * (x - .5))
-        x *= np.array([.985, 1.0, 1.012], np.float32)
-        return np.clip(x * 255, 0, 255)
+        x = x * np.array([.985, 1.0, 1.012], np.float32) * 255
+        self.w = w * (1 - .8 * clip); self.ab = lab[..., 1:]; w = w[..., None]
+        return np.clip(x * (1 - w) + tgt * w, 0, 255)
+
+
+# Aus den Atelierfotos im Massstab des Videos gemessen: Straehnenkontrast L* 6 bis 8 (Video nach der Korrektur rund 3);
+# je Einheit L* heller verliert eine Straehne 0,13 a* und 0,10 b*. Dunkle Straehnen sind also karamellig, helle blass.
+def straehnen(O, w, ab=None, kraft=1.5, lang=15, da=-.13, db=-.10, farbe=4.4):
+    """Holt die Straehnen aus dem hochskalierten Bild zurueck: mittelt entlang der Haarrichtung (nimmt Kompressionsbloecke weg)
+    und staerkt den Kontrast quer dazu. Es entsteht nichts, was nicht im Bild steckt.
+    ab = rohe Farbkanaele: goldene und aschige Straehnen ueberleben im Handyvideo nur mit rund einem Viertel ihres Unterschieds, das wird zurueckgerechnet."""
+    if w.max() < .05: return O
+    W2 = cv2.resize(w, (O.shape[1], O.shape[0]), interpolation=cv2.INTER_LINEAR)
+    ys, xs = np.where(W2 > .02); y0, y1, x0, x1 = max(0, ys.min() - 24), ys.max() + 24, max(0, xs.min() - 24), xs.max() + 24
+    o = O[y0:y1, x0:x1]; q = W2[y0:y1, x0:x1]
+    lab = cv2.cvtColor(o.astype(np.float32) / 255, cv2.COLOR_BGR2LAB); L = lab[..., 0]
+    k = cv2.resize(cv2.GaussianBlur(L, (0, 0), 2.2), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)         # Haarrichtung aus dem Strukturtensor
+    gx, gy = cv2.Sobel(k, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(k, cv2.CV_32F, 0, 1, ksize=3)
+    gw = cv2.resize(q, (k.shape[1], k.shape[0]), interpolation=cv2.INTER_AREA)
+    J = [cv2.GaussianBlur(v * gw, (0, 0), 7) for v in (gx * gx, gy * gy, gx * gy)]
+    th = .5 * np.arctan2(2 * J[2], J[0] - J[1]) + np.pi / 2
+    koh = np.sqrt((J[0] - J[1]) ** 2 + 4 * J[2] ** 2) / (J[0] + J[1] + 1e-3)                                    # 1 = klare Richtung
+    c2, s2, koh = (cv2.resize(cv2.GaussianBlur(v, (0, 0), 2), (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR) for v in (np.cos(2 * th), np.sin(2 * th), koh))
+    th = .5 * np.arctan2(s2, c2); vx, vy = np.cos(th).astype(np.float32), np.sin(th).astype(np.float32)
+    band = cv2.GaussianBlur(L, (0, 0), .9) - cv2.GaussianBlur(L, (0, 0), 9)
+    yy, xx = np.mgrid[0:L.shape[0], 0:L.shape[1]].astype(np.float32); summe, n = np.zeros_like(L), 0
+    for t in np.linspace(-lang, lang, 11).tolist():
+        g = float(np.exp(-(t / (.62 * lang)) ** 2)); summe += g * cv2.remap(band, xx + vx * t, yy + vy * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n += g
+    zug = summe / n; d = zug * smooth(koh, .25, .7)
+    d = kraft * 9 * np.tanh(d / 9) * q
+    L2 = np.clip(L + d, 0, 97); quer = (L + d) - cv2.GaussianBlur(L, (0, 0), 9)
+    A2, B2 = lab[..., 1] + da * quer * q, lab[..., 2] + db * quer * q
+    if ab is not None:
+        r = cv2.resize(ab, (O.shape[1], O.shape[0]), interpolation=cv2.INTER_CUBIC)[y0:y1, x0:x1]; e = q[..., None]
+        g1, g2 = (cv2.GaussianBlur(np.dstack([r * e, e]), (0, 0), sg) for sg in (3, 20)); r = g1[..., :2] / (g1[..., 2:] + .02) - g2[..., :2] / (g2[..., 2:] + .02)
+        su, n = np.zeros_like(r), 0
+        for t in np.linspace(-36, 36, 9).tolist():
+            g = float(np.exp(-(t / 24) ** 2)); su += g * cv2.remap(r, xx + vx * t, yy + vy * t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); n += g
+        gold = .37 * su[..., 0] / n + .93 * su[..., 1] / n                # nur die Achse aschig <-> golden (Atelierfoto: 0,8/20 bis 5,2/31), rosa-gruene Abweichung ist Kompressionsrauschen
+        gold = farbe * gold; gold = np.where(gold > 0, 10 * np.tanh(gold / 10), 4.5 * np.tanh(gold / 4.5)) * smooth(koh, .25, .7) * q      # Grenzen = 5. und 95. Perzentil im Atelierfoto
+        A2 = A2 + .40 * gold; B2 = B2 + gold
+    rand = 1 - smooth(cv2.GaussianBlur(q, (0, 0), 5), .5, .92)          # Mischpixel an der Haarkante: weniger Farbe, sonst entsteht ein Bernsteinrand
+    A2 = A2 * (1 - .45 * rand); B2 = B2 * (1 - .35 * rand)
+    lab2 = np.dstack([L2, A2, B2]).astype(np.float32)
+    aus = np.clip(cv2.cvtColor(lab2, cv2.COLOR_LAB2BGR), 0, 1) * 255; O = O.copy(); e = q[..., None]
+    O[y0:y1, x0:x1] = o * (1 - e) + aus * e
+    return O
 
 
 def upscale(f, w=W, h=H):

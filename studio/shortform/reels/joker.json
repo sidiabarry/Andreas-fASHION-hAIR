@@ -1,178 +1,210 @@
 {
-  "id": "joker",
-  "titel": "Der Joker",
-  "cuts": [
-    {
-      "id": "hook",
-      "in": 9.97,
-      "out": 11.6
-    },
-    {
-      "id": "sache",
-      "in": 31.86,
-      "out": 33.1
-    },
-    {
-      "id": "joker",
-      "in": 34.06,
-      "out": 36.46
-    },
-    {
-      "id": "frau",
-      "in": 38.24,
-      "out": 40.7,
-      "haar": {
-        "datei": "h5.mkv",
-        "start": 38.22
-      }
-    },
-    {
-      "id": "warum",
-      "in": 45.66,
-      "out": 46.34,
-      "haar": {
-        "datei": "h6.mkv",
-        "start": 45.64
-      },
-      "arm": {
-        "datei": "a6.mkv",
-        "start": 45.64
-      }
-    },
-    {
-      "id": "weil",
-      "in": 46.52,
-      "out": 46.94,
-      "haar": {
-        "datei": "h6.mkv",
-        "start": 45.64
-      },
-      "arm": {
-        "datei": "a6.mkv",
-        "start": 45.64
-      }
-    },
-    {
-      "id": "zeit",
-      "in": 47.6,
-      "out": 50.4
-    },
-    {
-      "id": "termine",
-      "in": 50.64,
-      "out": 52.72
-    },
-    {
-      "id": "schoen",
-      "in": 56.8,
-      "out": 58.66,
-      "haar": {
-        "datei": "h3.mkv",
-        "start": 56.8
-      }
-    },
-    {
-      "id": "loesung",
-      "in": 61.84,
-      "out": 63.98,
-      "haar": {
-        "datei": "h4.mkv",
-        "start": 61.8
-      }
-    },
-    {
-      "id": "wirklich",
-      "in": 64.4,
-      "out": 65.66,
-      "haar": {
-        "datei": "h4.mkv",
-        "start": 61.8
-      }
-    }
-  ],
-  "abspann": 100,
-  "musik": {
-    "datei": "bossa",
-    "ab": 0,
-    "db": -7,
-    "duck": -9
+ "id": "joker",
+ "titel": "Der Joker",
+ "cuts": [
+  {
+   "id": "hook",
+   "in": 9.97,
+   "out": 11.6,
+   "haar": {
+    "datei": "k1.mkv",
+    "start": 8.2,
+    "person": true,
+    "spitzen": true
+   }
   },
-  "ton": [
-    {
-      "s": "seide",
-      "f": 0,
-      "db": -15
-    },
-    {
-      "s": "karte",
-      "wort": "auch",
-      "db": -8
-    },
-    {
-      "s": "karte",
-      "wort": "Joker",
-      "plus": -3,
-      "db": -8
-    },
-    {
-      "s": "glanz",
-      "wort": "Joker",
-      "plus": 3,
-      "db": -13
-    },
-    {
-      "s": "clip1",
-      "wort": "Zeit",
-      "db": -15
-    },
-    {
-      "s": "clip2",
-      "wort": "hast",
-      "plus": 1,
-      "db": -15
-    },
-    {
-      "s": "clip3",
-      "wort": "Friseur",
-      "db": -15
-    },
-    {
-      "s": "clip4",
-      "wort": "gehen",
-      "db": -15
-    },
-    {
-      "s": "clip5",
-      "wort": "oder",
-      "db": -15
-    },
-    {
-      "s": "tief",
-      "wort": "Minute",
-      "db": -11
-    },
-    {
-      "s": "karte",
-      "wort": "trotzdem",
-      "plus": 1,
-      "db": -8
-    },
-    {
-      "s": "seide",
-      "cut": "loesung",
-      "db": -15
-    },
-    {
-      "s": "wusch",
-      "ende": -9,
-      "db": -12
-    },
-    {
-      "s": "marke",
-      "ende": 10,
-      "db": -6
-    }
-  ],
-  "nachlauf": 16,
-  "stimme_db": 3.8
+  {
+   "id": "sache",
+   "in": 31.86,
+   "out": 33.1,
+   "haar": {
+    "datei": "k2.mkv",
+    "start": 30.42,
+    "person": true
+   }
+  },
+  {
+   "id": "joker",
+   "in": 34.06,
+   "out": 36.46,
+   "haar": {
+    "datei": "k10.mkv",
+    "start": 34.06,
+    "person": true
+   }
+  },
+  {
+   "id": "frau",
+   "in": 38.24,
+   "out": 40.7,
+   "haar": {
+    "datei": "k18.mkv",
+    "start": 38.22,
+    "person": true
+   }
+  },
+  {
+   "id": "warum",
+   "in": 45.66,
+   "out": 46.34,
+   "haar": {
+    "datei": "k15.mkv",
+    "start": 45.64,
+    "person": true
+   },
+   "arm": {
+    "datei": "a6.mkv",
+    "start": 45.64
+   }
+  },
+  {
+   "id": "weil",
+   "in": 46.52,
+   "out": 46.94,
+   "haar": {
+    "datei": "k15.mkv",
+    "start": 45.64,
+    "person": true
+   },
+   "arm": {
+    "datei": "a6.mkv",
+    "start": 45.64
+   }
+  },
+  {
+   "id": "zeit",
+   "in": 47.6,
+   "out": 50.4,
+   "haar": {
+    "datei": "k11.mkv",
+    "start": 47.6,
+    "person": true
+   }
+  },
+  {
+   "id": "termine",
+   "in": 50.64,
+   "out": 52.72,
+   "haar": {
+    "datei": "k12.mkv",
+    "start": 50.64,
+    "person": true
+   }
+  },
+  {
+   "id": "schoen",
+   "in": 56.8,
+   "out": 58.66,
+   "haar": {
+    "datei": "k16.mkv",
+    "start": 56.8,
+    "person": true
+   }
+  },
+  {
+   "id": "loesung",
+   "in": 61.84,
+   "out": 63.98,
+   "haar": {
+    "datei": "k17.mkv",
+    "start": 61.8,
+    "person": true
+   }
+  },
+  {
+   "id": "wirklich",
+   "in": 64.4,
+   "out": 65.66,
+   "haar": {
+    "datei": "k17.mkv",
+    "start": 61.8,
+    "person": true
+   }
+  }
+ ],
+ "abspann": 100,
+ "musik": {
+  "datei": "bossa",
+  "ab": 0,
+  "db": -7,
+  "duck": -9
+ },
+ "ton": [
+  {
+   "s": "seide",
+   "f": 0,
+   "db": -15
+  },
+  {
+   "s": "karte",
+   "wort": "auch",
+   "db": -8
+  },
+  {
+   "s": "karte",
+   "wort": "Joker",
+   "plus": -3,
+   "db": -8
+  },
+  {
+   "s": "glanz",
+   "wort": "Joker",
+   "plus": 3,
+   "db": -13
+  },
+  {
+   "s": "clip1",
+   "wort": "Zeit",
+   "db": -15
+  },
+  {
+   "s": "clip2",
+   "wort": "hast",
+   "plus": 1,
+   "db": -15
+  },
+  {
+   "s": "clip3",
+   "wort": "Friseur",
+   "db": -15
+  },
+  {
+   "s": "clip4",
+   "wort": "gehen",
+   "db": -15
+  },
+  {
+   "s": "clip5",
+   "wort": "oder",
+   "db": -15
+  },
+  {
+   "s": "tief",
+   "wort": "Minute",
+   "db": -11
+  },
+  {
+   "s": "karte",
+   "wort": "trotzdem",
+   "plus": 1,
+   "db": -8
+  },
+  {
+   "s": "seide",
+   "cut": "loesung",
+   "db": -15
+  },
+  {
+   "s": "wusch",
+   "ende": -9,
+   "db": -12
+  },
+  {
+   "s": "marke",
+   "ende": 10,
+   "db": -6
+  }
+ ],
+ "nachlauf": 16,
+ "stimme_db": 3.8
 }

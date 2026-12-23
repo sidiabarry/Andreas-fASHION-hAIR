@@ -1,9 +1,10 @@
 import React, {useId} from 'react';
-import {AbsoluteFill, Freeze, Img, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Freeze, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {C, H, W} from '../brand';
+import {Licht} from './Licht';
 
-/** Nahfilm des echten Stuecks, fest im Bild verankert. Lupe, Riesenlinse und Buchstaben sind nur verschiedene Fenster auf denselben Film. */
-const FILM = {x: -20, y: 566, w: 1120, h: 1356, frames: 191};
+/** Nahfilm des echten Stuecks (ab Bild 176 blendet das Original auf die Montur ueber), fest im Bild verankert. Lupe, Riesenlinse und Buchstaben sind nur verschiedene Fenster auf denselben Film. */
+const FILM = {x: -20, y: 566, w: 1120, h: 1356, frames: 176};
 export type Kreis = {x: number; y: number; r: number};
 
 export const Nahfilm: React.FC<{von: number}> = ({von}) => {
@@ -17,10 +18,9 @@ export const Nahfilm: React.FC<{von: number}> = ({von}) => {
 
 /** Papierwand ohne Raum dahinter (gleiches Licht wie im Abspann) */
 export const Papier: React.FC<{style?: React.CSSProperties}> = ({style}) => {
-  const f = useCurrentFrame();
   return (
     <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: `radial-gradient(90% 46% at 50% 24%, #ffffff 0%, ${C.paper} 60%, ${C.surface} 100%)`, ...style}}>
-      <Img src={staticFile('gemeinsam/licht.webp')} style={{position: 'absolute', left: -210 + f * 0.2, top: -130, width: 1500, height: 2300, opacity: 0.8}} />
+      <Licht deckkraft={0.8} />
     </div>
   );
 };

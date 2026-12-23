@@ -11,5 +11,10 @@ near = cv2.GaussianBlur(cv2.dilate(big, np.ones((41, 41), np.uint8)).astype(np.f
 inner = cv2.GaussianBlur(cv2.erode(big, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 3)
 a = np.maximum(hair * near, inner)
 sh = np.clip((228 - lum) / 150, 0, .35) * (1 - a) * near
+# Farbe: Das Atelierfoto ist gegen die vier zusammengefuehrten Messwege rund 5,6 Einheiten b* zu gelb und 0,7 a* zu gruen (docs/HAARFARBE-422.md)
+lab = cv2.cvtColor(im / 255, cv2.COLOR_BGR2LAB); L = lab[..., 0]; farbig = np.clip((cv2.GaussianBlur(lab[..., 2], (0, 0), 2) - 6) / 8, 0, 1)
+lab[..., 1] += farbig * np.interp(L, [0, 30, 45, 60, 70, 85, 100], [0, .1, .7, 1.1, 1.8, 1, 0]).astype(np.float32)
+lab[..., 2] += farbig * np.interp(L, [0, 10, 30, 60, 70, 85, 100], [0, -2, -5.6, -5.8, -3.6, -1.5, 0]).astype(np.float32)
+im = np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), 0, 1) * 255
 al = a + sh; rgb = (im * a[..., None] + np.array([40, 60, 84]) * sh[..., None]) / (al[..., None] + 1e-4)
 cv2.imwrite(sys.argv[2], np.dstack([rgb, al * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92])

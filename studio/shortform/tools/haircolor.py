@@ -6,10 +6,10 @@ from look import smooth
 # Farbrampen von tief nach hell (RGB)
 TON = {
     'original': None,
-    'schoko':  [(14, 8, 5), (58, 33, 20), (112, 70, 44), (190, 143, 101)],
-    'kupfer':  [(28, 10, 4), (112, 44, 18), (186, 92, 44), (244, 176, 118)],
-    'schwarz': [(4, 4, 5), (18, 16, 18), (46, 43, 46), (132, 130, 136)],
-    'blau':    [(3, 6, 22), (14, 32, 104), (38, 84, 190), (150, 196, 246)],
+    'schoko':  [(16, 9, 6), (54, 31, 20), (98, 61, 40), (160, 113, 78)],
+    'kupfer':  [(34, 12, 5), (112, 44, 18), (172, 80, 36), (222, 138, 82)],
+    'schwarz': [(5, 5, 6), (18, 16, 18), (42, 39, 42), (112, 110, 116)],
+    'blau':    [(4, 8, 28), (14, 32, 104), (34, 76, 176), (120, 168, 232)],
 }
 
 def guided(I, p, r, eps):
@@ -19,7 +19,7 @@ def guided(I, p, r, eps):
 class HairColor:
     """keys: [[frame, farbe], ...]; jede neue Farbe fliesst in `dauer` Frames vom Ansatz in die Spitzen."""
     def __init__(self, cfg):
-        self.keys = cfg['keys']; self.d = cfg.get('dauer', 9); self.lo = self.hi = None
+        self.keys = cfg['keys']; self.d = cfg.get('dauer', 9); self.lo = self.hi = self.bunt = None
 
     def ton(self, name, f, L):
         if TON[name] is None: return f
@@ -28,7 +28,9 @@ class HairColor:
         return np.stack([np.interp(t, xs, ramp[:, k]) for k in range(3)], -1).astype(np.float32)
 
     def __call__(self, f, h, i):
-        L = (f @ np.array([.114, .587, .299], np.float32)); core = h > .7
+        L = (f @ np.array([.114, .587, .299], np.float32)); core = h > .7; self.bunt = None
+        g = np.clip(h, 0, 1).astype(np.float32); gr = cv2.GaussianBlur(L * g, (0, 0), 46) / (cv2.GaussianBlur(g, (0, 0), 46) + .03)
+        if core.sum() > 500: L = L - .62 * (gr - np.median(L[core])) * g          # grosse Lichtflecken daempfen, Straehnen bleiben: sonst wird die Mitte pfirsichfarben
         if core.sum() > 500:
             lo, hi = np.percentile(L[core], [1.5, 99]); k = .12
             self.lo, self.hi = (lo, hi) if self.lo is None else (self.lo * (1 - k) + lo * k, self.hi * (1 - k) + hi * k)
@@ -36,10 +38,12 @@ class HairColor:
         if cur[1] == 'original' and prev == 'original': return f
         a = guided(L / 255, np.clip(h, 0, 1).astype(np.float32), 13, 6e-4); a = smooth(a, .16, .86) * cv2.dilate((h > .12).astype(np.float32), np.ones((9, 9)))
         warm = f[..., 2] - f[..., 1]; skin = smooth(warm, 24, 38) * (1 - smooth(h, .8, .97)); a = np.clip(a * (1 - skin), 0, 1)[..., None]
-        new = self.ton(cur[1], f, L)
+        new = self.ton(cur[1], f, L); hier = np.full(f.shape[0], float(cur[1] != 'original'), np.float32)
         p = (i - cur[0]) / self.d
         if j and p < 1:
             ys = np.where(core.any(1))[0]; y0, y1 = (ys[0], ys[-1]) if len(ys) else (0, 1); H = f.shape[0]
             edge = y0 - 90 + (y1 - y0 + 240) * (p * p * (3 - 2 * p))
             m = 1 - smooth(np.arange(H, dtype=np.float32), edge - 70, edge + 70); new = self.ton(prev, f, L) * (1 - m[:, None, None]) + new * m[:, None, None]
+            hier = hier * m + float(prev != 'original') * (1 - m)
+        self.bunt = hier[:, None] * a[..., 0]                    # wo gerade simulierte Farbe liegt, fuer die Straehnen danach
         return f * (1 - a) + new * a
