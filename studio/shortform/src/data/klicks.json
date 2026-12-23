@@ -1,0 +1,233 @@
+{
+ "id": "klicks",
+ "fps": 30,
+ "frames": 406,
+ "bild": 422,
+ "abspann": 96,
+ "cuts": [
+  {
+   "id": "zeig",
+   "start": 0,
+   "frames": 93,
+   "src": 246
+  },
+  {
+   "id": "minuten",
+   "start": 93,
+   "frames": 114,
+   "src": 601
+  },
+  {
+   "id": "nach",
+   "start": 207,
+   "frames": 12,
+   "src": 721
+  },
+  {
+   "id": "wunsch",
+   "start": 219,
+   "frames": 19,
+   "src": 744
+  },
+  {
+   "id": "wirklich",
+   "start": 238,
+   "frames": 15,
+   "src": 831
+  },
+  {
+   "id": "einfach",
+   "start": 253,
+   "frames": 50,
+   "src": 854
+  },
+  {
+   "id": "sehr",
+   "start": 303,
+   "frames": 26,
+   "src": 913
+  },
+  {
+   "id": "ueberzeugt",
+   "start": 329,
+   "frames": 77,
+   "src": 3926
+  }
+ ],
+ "words": [
+  {
+   "w": "V-Form",
+   "f0": 8,
+   "f1": 31,
+   "cut": "zeig"
+  },
+  {
+   "w": "Schauen",
+   "f0": 64,
+   "f1": 71,
+   "cut": "zeig"
+  },
+  {
+   "w": "Sie",
+   "f0": 72,
+   "f1": 76,
+   "cut": "zeig"
+  },
+  {
+   "w": "mal",
+   "f0": 77,
+   "f1": 87,
+   "cut": "zeig"
+  },
+  {
+   "w": "man",
+   "f0": 94,
+   "f1": 98,
+   "cut": "minuten"
+  },
+  {
+   "w": "kriegt",
+   "f0": 100,
+   "f1": 107,
+   "cut": "minuten"
+  },
+  {
+   "w": "in",
+   "f0": 107,
+   "f1": 108,
+   "cut": "minuten"
+  },
+  {
+   "w": "ein",
+   "f0": 110,
+   "f1": 118,
+   "cut": "minuten"
+  },
+  {
+   "w": "paar",
+   "f0": 122,
+   "f1": 126,
+   "cut": "minuten"
+  },
+  {
+   "w": "Minuten",
+   "f0": 128,
+   "f1": 140,
+   "cut": "minuten"
+  },
+  {
+   "w": "eine",
+   "f0": 140,
+   "f1": 144,
+   "cut": "minuten"
+  },
+  {
+   "w": "tolle",
+   "f0": 146,
+   "f1": 153,
+   "cut": "minuten"
+  },
+  {
+   "w": "Verlängerung",
+   "f0": 155,
+   "f1": 173,
+   "cut": "minuten"
+  },
+  {
+   "w": "oder",
+   "f0": 177,
+   "f1": 181,
+   "cut": "minuten"
+  },
+  {
+   "w": "Verdichtung",
+   "f0": 184,
+   "f1": 203,
+   "cut": "minuten"
+  },
+  {
+   "w": "je",
+   "f0": 208,
+   "f1": 210,
+   "cut": "nach"
+  },
+  {
+   "w": "nach",
+   "f0": 213,
+   "f1": 218,
+   "cut": "nach"
+  },
+  {
+   "w": "Wunsch",
+   "f0": 221,
+   "f1": 230,
+   "cut": "wunsch"
+  },
+  {
+   "w": "wirklich",
+   "f0": 239,
+   "f1": 253,
+   "cut": "wirklich"
+  },
+  {
+   "w": "sehr",
+   "f0": 254,
+   "f1": 260,
+   "cut": "einfach"
+  },
+  {
+   "w": "einfach",
+   "f0": 261,
+   "f1": 274,
+   "cut": "einfach"
+  },
+  {
+   "w": "einzubringen",
+   "f0": 281,
+   "f1": 300,
+   "cut": "einfach"
+  },
+  {
+   "w": "sehr",
+   "f0": 304,
+   "f1": 312,
+   "cut": "sehr"
+  },
+  {
+   "w": "einfach",
+   "f0": 315,
+   "f1": 326,
+   "cut": "sehr"
+  },
+  {
+   "w": "ich",
+   "f0": 330,
+   "f1": 332,
+   "cut": "ueberzeugt"
+  },
+  {
+   "w": "bin",
+   "f0": 334,
+   "f1": 339,
+   "cut": "ueberzeugt"
+  },
+  {
+   "w": "wirklich",
+   "f0": 343,
+   "f1": 353,
+   "cut": "ueberzeugt"
+  },
+  {
+   "w": "überzeugt",
+   "f0": 355,
+   "f1": 369,
+   "cut": "ueberzeugt"
+  },
+  {
+   "w": "Tschüss",
+   "f0": 391,
+   "f1": 403,
+   "cut": "ueberzeugt"
+  }
+ ]
+}

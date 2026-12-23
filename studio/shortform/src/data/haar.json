@@ -1,0 +1,28 @@
+{
+ "id": "haar",
+ "fps": 30,
+ "frames": 193,
+ "bild": 209,
+ "abspann": 264,
+ "cuts": [
+  {
+   "id": "frage",
+   "start": 0,
+   "frames": 64,
+   "src": 708
+  },
+  {
+   "id": "schwingt",
+   "start": 64,
+   "frames": 65,
+   "src": 2397
+  },
+  {
+   "id": "genau",
+   "start": 129,
+   "frames": 64,
+   "src": 1861
+  }
+ ],
+ "words": []
+}

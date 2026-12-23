@@ -1,0 +1,407 @@
+{
+ "id": "joker",
+ "fps": 30,
+ "frames": 569,
+ "bild": 585,
+ "abspann": 100,
+ "cuts": [
+  {
+   "id": "hook",
+   "start": 0,
+   "frames": 49,
+   "src": 299
+  },
+  {
+   "id": "sache",
+   "start": 49,
+   "frames": 37,
+   "src": 956
+  },
+  {
+   "id": "joker",
+   "start": 86,
+   "frames": 72,
+   "src": 1022
+  },
+  {
+   "id": "frau",
+   "start": 158,
+   "frames": 74,
+   "src": 1147
+  },
+  {
+   "id": "warum",
+   "start": 232,
+   "frames": 20,
+   "src": 1370
+  },
+  {
+   "id": "weil",
+   "start": 252,
+   "frames": 12,
+   "src": 1396
+  },
+  {
+   "id": "zeit",
+   "start": 264,
+   "frames": 84,
+   "src": 1428
+  },
+  {
+   "id": "termine",
+   "start": 348,
+   "frames": 63,
+   "src": 1519
+  },
+  {
+   "id": "schoen",
+   "start": 411,
+   "frames": 56,
+   "src": 1704
+  },
+  {
+   "id": "loesung",
+   "start": 467,
+   "frames": 64,
+   "src": 1855
+  },
+  {
+   "id": "wirklich",
+   "start": 531,
+   "frames": 38,
+   "src": 1932
+  }
+ ],
+ "words": [
+  {
+   "w": "Schauen",
+   "f0": 11,
+   "f1": 18,
+   "cut": "hook"
+  },
+  {
+   "w": "Sie",
+   "f0": 19,
+   "f1": 23,
+   "cut": "hook"
+  },
+  {
+   "w": "mal",
+   "f0": 24,
+   "f1": 34,
+   "cut": "hook"
+  },
+  {
+   "w": "Es",
+   "f0": 51,
+   "f1": 52,
+   "cut": "sache"
+  },
+  {
+   "w": "ist",
+   "f0": 54,
+   "f1": 57,
+   "cut": "sache"
+  },
+  {
+   "w": "eine",
+   "f0": 58,
+   "f1": 63,
+   "cut": "sache"
+  },
+  {
+   "w": "Sache",
+   "f0": 65,
+   "f1": 72,
+   "cut": "sache"
+  },
+  {
+   "w": "die",
+   "f0": 76,
+   "f1": 80,
+   "cut": "sache"
+  },
+  {
+   "w": "man",
+   "f0": 87,
+   "f1": 97,
+   "cut": "joker"
+  },
+  {
+   "w": "auch",
+   "f0": 99,
+   "f1": 102,
+   "cut": "joker"
+  },
+  {
+   "w": "benennen",
+   "f0": 104,
+   "f1": 116,
+   "cut": "joker"
+  },
+  {
+   "w": "kann",
+   "f0": 117,
+   "f1": 126,
+   "cut": "joker"
+  },
+  {
+   "w": "wie",
+   "f0": 132,
+   "f1": 135,
+   "cut": "joker"
+  },
+  {
+   "w": "ein",
+   "f0": 139,
+   "f1": 143,
+   "cut": "joker"
+  },
+  {
+   "w": "Joker",
+   "f0": 145,
+   "f1": 152,
+   "cut": "joker"
+  },
+  {
+   "w": "jede",
+   "f0": 160,
+   "f1": 165,
+   "cut": "frau"
+  },
+  {
+   "w": "moderne",
+   "f0": 168,
+   "f1": 178,
+   "cut": "frau"
+  },
+  {
+   "w": "Frau",
+   "f0": 181,
+   "f1": 187,
+   "cut": "frau"
+  },
+  {
+   "w": "braucht",
+   "f0": 190,
+   "f1": 199,
+   "cut": "frau"
+  },
+  {
+   "w": "so",
+   "f0": 201,
+   "f1": 203,
+   "cut": "frau"
+  },
+  {
+   "w": "ein",
+   "f0": 206,
+   "f1": 210,
+   "cut": "frau"
+  },
+  {
+   "w": "zu",
+   "f0": 215,
+   "f1": 217,
+   "cut": "frau"
+  },
+  {
+   "w": "Hause",
+   "f0": 219,
+   "f1": 229,
+   "cut": "frau"
+  },
+  {
+   "w": "Warum",
+   "f0": 234,
+   "f1": 246,
+   "cut": "warum"
+  },
+  {
+   "w": "Weil",
+   "f0": 253,
+   "f1": 258,
+   "cut": "weil"
+  },
+  {
+   "w": "wenn",
+   "f0": 266,
+   "f1": 270,
+   "cut": "zeit"
+  },
+  {
+   "w": "du",
+   "f0": 271,
+   "f1": 273,
+   "cut": "zeit"
+  },
+  {
+   "w": "keine",
+   "f0": 275,
+   "f1": 282,
+   "cut": "zeit"
+  },
+  {
+   "w": "Zeit",
+   "f0": 285,
+   "f1": 292,
+   "cut": "zeit"
+  },
+  {
+   "w": "hast",
+   "f0": 293,
+   "f1": 297,
+   "cut": "zeit"
+  },
+  {
+   "w": "zum",
+   "f0": 298,
+   "f1": 305,
+   "cut": "zeit"
+  },
+  {
+   "w": "Friseur",
+   "f0": 307,
+   "f1": 320,
+   "cut": "zeit"
+  },
+  {
+   "w": "zu",
+   "f0": 322,
+   "f1": 324,
+   "cut": "zeit"
+  },
+  {
+   "w": "gehen",
+   "f0": 327,
+   "f1": 335,
+   "cut": "zeit"
+  },
+  {
+   "w": "oder",
+   "f0": 337,
+   "f1": 342,
+   "cut": "zeit"
+  },
+  {
+   "w": "keine",
+   "f0": 350,
+   "f1": 356,
+   "cut": "termine"
+  },
+  {
+   "w": "Termine",
+   "f0": 359,
+   "f1": 371,
+   "cut": "termine"
+  },
+  {
+   "w": "in",
+   "f0": 373,
+   "f1": 374,
+   "cut": "termine"
+  },
+  {
+   "w": "der",
+   "f0": 375,
+   "f1": 377,
+   "cut": "termine"
+  },
+  {
+   "w": "letzten",
+   "f0": 378,
+   "f1": 384,
+   "cut": "termine"
+  },
+  {
+   "w": "Minute",
+   "f0": 385,
+   "f1": 396,
+   "cut": "termine"
+  },
+  {
+   "w": "kriege",
+   "f0": 399,
+   "f1": 408,
+   "cut": "termine"
+  },
+  {
+   "w": "aber",
+   "f0": 412,
+   "f1": 417,
+   "cut": "schoen"
+  },
+  {
+   "w": "trotzdem",
+   "f0": 418,
+   "f1": 430,
+   "cut": "schoen"
+  },
+  {
+   "w": "muss",
+   "f0": 431,
+   "f1": 436,
+   "cut": "schoen"
+  },
+  {
+   "w": "es",
+   "f0": 438,
+   "f1": 440,
+   "cut": "schoen"
+  },
+  {
+   "w": "schön",
+   "f0": 441,
+   "f1": 448,
+   "cut": "schoen"
+  },
+  {
+   "w": "sein",
+   "f0": 453,
+   "f1": 462,
+   "cut": "schoen"
+  },
+  {
+   "w": "das",
+   "f0": 469,
+   "f1": 479,
+   "cut": "loesung"
+  },
+  {
+   "w": "ist",
+   "f0": 482,
+   "f1": 487,
+   "cut": "loesung"
+  },
+  {
+   "w": "eine",
+   "f0": 493,
+   "f1": 500,
+   "cut": "loesung"
+  },
+  {
+   "w": "Lösung",
+   "f0": 508,
+   "f1": 527,
+   "cut": "loesung"
+  },
+  {
+   "w": "ist",
+   "f0": 533,
+   "f1": 536,
+   "cut": "wirklich"
+  },
+  {
+   "w": "wirklich",
+   "f0": 540,
+   "f1": 551,
+   "cut": "wirklich"
+  },
+  {
+   "w": "schön",
+   "f0": 554,
+   "f1": 565,
+   "cut": "wirklich"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "haar",
+ "titel": "Ist das echt?",
+ "cuts": [
+  {
+   "id": "frage",
+   "in": 23.6,
+   "out": 25.74,
+   "stumm": true
+  },
+  {
+   "id": "schwingt",
+   "in": 79.9,
+   "out": 82.05,
+   "stumm": true,
+   "haar": {
+    "datei": "h1.mkv",
+    "start": 79.3
+   }
+  },
+  {
+   "id": "genau",
+   "in": 62.02,
+   "out": 64.16,
+   "stumm": true,
+   "haar": {
+    "datei": "h4.mkv",
+    "start": 61.8
+   }
+  }
+ ],
+ "abspann": 264,
+ "nachlauf": 16,
+ "musik": {
+  "datei": "bossa-melodie",
+  "ab": 0,
+  "db": -1.5,
+  "duck": 0,
+  "sofort": true
+ },
+ "ton": [
+  {
+   "s": "seide",
+   "f": 0,
+   "db": -9
+  },
+  {
+   "s": "seide",
+   "cut": "schwingt",
+   "plus": -2,
+   "db": -8
+  },
+  {
+   "s": "seide",
+   "cut": "schwingt",
+   "plus": 30,
+   "db": -11
+  },
+  {
+   "s": "glanz",
+   "cut": "genau",
+   "plus": 6,
+   "db": -14
+  },
+  {
+   "s": "wusch",
+   "ende": -18,
+   "db": -8
+  },
+  {
+   "s": "tief",
+   "ende": -1,
+   "db": -9
+  },
+  {
+   "s": "glanz",
+   "ende": 2,
+   "db": -12
+  },
+  {
+   "s": "seide",
+   "ende": 14,
+   "db": -11
+  },
+  {
+   "s": "wusch-kurz",
+   "ende": 61,
+   "db": -9
+  },
+  {
+   "s": "tief",
+   "ende": 65,
+   "db": -10
+  },
+  {
+   "s": "wusch",
+   "ende": 119,
+   "db": -10
+  },
+  {
+   "s": "marke",
+   "ende": 138,
+   "db": -5
+  }
+ ]
+}

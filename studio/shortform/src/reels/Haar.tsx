@@ -1,0 +1,107 @@
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {C, EASE, EASE_IO, mix, ramp} from '../brand';
+import {Endkarte} from '../lib/Endkarte';
+import {Haarbuchstaben, Kreis, Lupe, Papier} from '../lib/Lupe';
+import {Meta, Shot, Stage} from '../lib/Stage';
+import {Strand} from '../lib/Strand';
+import {Line} from '../lib/Type';
+import {Glaenzt, Schwingt} from '../lib/Woerter';
+import meta from '../data/haar.json';
+
+const M = meta as Meta;
+const S = Object.fromEntries(M.cuts.map((c) => [c.id, c.start])) as Record<string, number>;
+export const HAAR_FRAMES = M.frames + M.abspann;
+
+/** Taktgitter: 112 Schlaege pro Minute, ein Takt = 64,3 Frames. Jede Szene ist genau ein Takt. */
+const TAKT = 64.286, B = (n: number) => Math.round(n * TAKT);
+const LUPE = S.genau + 6, WACHS = B(3) - 15, LINSE = B(3), WORT = B(4), KARTE = B(5) - 9;
+
+const shots: Record<string, Shot> = {
+  frage: {z: [1.0, 1.06], at: [560, 640]},
+  schwingt: {z: [1.02, 1.08], at: [420, 640]},
+  genau: {z: [1.1, 1.14], at: [1080, 640]},
+};
+
+const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNode}> = ({x = 0, y, w: b = 1080, children}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
+);
+
+/** Weg der Lupe: ansetzen, am Haar entlanggleiten, zur Linse werden, sich in die Buchstaben zurueckziehen */
+const kreis = (f: number): Kreis => {
+  const an = ramp(f, LUPE, 15, EASE), zug = ramp(f, LUPE + 11, WACHS - LUPE - 6, EASE_IO), gross = ramp(f, WACHS, 17, EASE_IO), zu = ramp(f, WORT - 1, 17, EASE_IO);
+  const x = mix(1290, 292, an) + Math.sin((f - LUPE) / 11) * 16 * (1 - gross), y = mix(1700, 812, an) + zug * 520;
+  return {x: mix(mix(x, 540, gross), 540, zu), y: mix(mix(y, 1424, gross), 1005, zu), r: mix(mix(196, 792, gross), 0, zu)};
+};
+
+/** Zeile „Es … wie Haar.“: gleicher Platz, nur das Verb wechselt */
+const Vergleich: React.FC<{at: number; out: number; verb: React.ReactNode}> = ({at, out, verb}) => {
+  const f = useCurrentFrame();
+  const weg = ramp(f, out, 7, EASE_IO);
+  return (
+    <div style={{opacity: 1 - weg, transform: `translateY(${-weg * 40}px)`}}>
+      <div style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 26, height: 150}}>
+        <Line size={116} words={[{t: 'Es', at}]} />
+        {verb}
+        <Line size={116} words={[{t: 'wie', at: at + 9}]} />
+      </div>
+      <Line size={296} weight={600} lead={0.8} words={[{t: 'Haar.', at: at + 14, it: true}]} />
+    </div>
+  );
+};
+
+export const Haar: React.FC = () => {
+  const f = useCurrentFrame();
+  const k = kreis(f), iris = ramp(f, WACHS + 2, 16, EASE_IO);
+  return (
+    <AbsoluteFill style={{background: C.paper}}>
+      {iris < 1 ? (
+        <Stage
+          meta={M}
+          shots={shots}
+          hinten={
+            <>
+              {/* 1. Die Frage, die sich jede stellt */}
+              {f < S.schwingt + 4 ? (
+                <>
+                  <Feld y={234}><Line size={158} out={S.schwingt - 5} weg={7} words={[{t: 'Ist', at: -14}, {t: 'das', at: -12}]} lead={0.86} /></Feld>
+                  <Feld x={118} y={344} w={700}><Line align="left" size={404} weight={600} lead={0.8} out={S.schwingt - 4} weg={7} words={[{t: 'echt', at: -9, it: true}]} /></Feld>
+                  <Strand d="M772 446 C764 380 808 342 862 342 C922 342 960 384 958 434 C956 506 858 508 852 588" at={-12} dur={20} out={S.schwingt - 7} outDur={9} w={15} hairs={3} spread={5} />
+                  <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}><circle cx="849" cy="640" r={15 * ramp(f, 3, 9) * (1 - ramp(f, S.schwingt - 7, 6))} fill="#d1941a" /></svg>
+                </>
+              ) : null}
+              {/* 2. Erste Beobachtung */}
+              {f >= S.schwingt && f < S.genau + 4 ? (
+                <Feld y={244}><Vergleich at={S.schwingt + 1} out={S.genau - 6} verb={<Schwingt at={S.schwingt + 4} size={146} />} /></Feld>
+              ) : null}
+              {/* 3. Genauer hinsehen */}
+              {f >= S.genau && f < LINSE ? (
+                <Feld y={246} w={1016}>
+                  <Line align="right" size={138} out={WACHS - 3} weg={7} words={[{t: 'Schau', at: S.genau + 1}]} />
+                  <Line align="right" size={228} weight={600} lead={0.86} out={WACHS - 2} weg={7} words={[{t: 'genau', at: S.genau + 8, it: true, gold: true}]} />
+                  <Line align="right" size={138} out={WACHS - 1} weg={7} words={[{t: 'hin.', at: S.genau + 16}]} />
+                </Feld>
+              ) : null}
+            </>
+          }
+        />
+      ) : null}
+      {/* Papier-Iris hinter der wachsenden Linse */}
+      {iris > 0 && f < WORT + 20 ? (
+        <Papier style={iris < 1 ? {WebkitMaskImage: `radial-gradient(circle ${40 + iris * 2300}px at ${k.x}px ${k.y}px, #000 82%, transparent 100%)`, maskImage: `radial-gradient(circle ${40 + iris * 2300}px at ${k.x}px ${k.y}px, #000 82%, transparent 100%)`} : undefined} />
+      ) : null}
+      {/* 5. Die Buchstaben bestehen aus dem Haar */}
+      {f >= WORT - 2 ? <Haarbuchstaben t="HAAR" von={LUPE} grund={1262} /> : null}
+      {f >= WORT - 2 ? (
+        <>
+          <Feld y={566}><Line size={176} words={[{t: 'Weil', at: WORT + 1}, {t: 'es', at: WORT + 5}]} /></Feld>
+          <Feld y={1290}><Line size={214} weight={600} words={[{t: 'ist.', at: WORT + 32, it: true, gold: true}]} /></Feld>
+        </>
+      ) : null}
+      {/* 4. Zweite Beobachtung, durch die Riesenlinse */}
+      {f >= LINSE - 4 && f < WORT + 4 ? <Feld y={244}><Vergleich at={LINSE - 2} out={WORT - 5} verb={<Glaenzt at={LINSE + 1} size={146} />} /></Feld> : null}
+      {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={LUPE} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={42 + Math.sin((f - LUPE) / 14) * 5} /> : null}
+      <Endkarte at={KARTE} foto="haar" titel="V-Topper" fakten={['Echthaar', '46 cm', '117 Gramm']} zeile="Für mehr Fülle am Oberkopf" preis="490 €" neben={['Einzelstück', 'Versand in DE kostenlos']} />
+    </AbsoluteFill>
+  );
+};
