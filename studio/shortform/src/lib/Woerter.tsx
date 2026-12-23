@@ -77,37 +77,46 @@ export const Farbwort: React.FC<{at: number; dur: number; out: number; size: num
   );
 };
 
-/** schwingt: die Buchstaben haengen an einem Faden und pendeln im Takt der Musik */
+/** schwingt: die Buchstaben haengen an einem Faden und pendeln im Takt der Musik. Jede Drehung schiebt einen Buchstaben zur Seite:
+ *  die mittlere Verschiebung wird abgezogen und der Rand mitgerechnet, damit das Wort seine Nachbarn nie beruehrt. */
 export const Schwingt: React.FC<{at: number; size: number; t?: string; takt?: number}> = ({at, size, t = 'schwingt', takt = 32.14}) => {
-  const f = useCurrentFrame();
-  const p = ramp(f, at, 12, EASE), amp = 15 * Math.exp(-Math.max(0, f - at) / 62) + 2.5;
+  const f = useCurrentFrame(), n = t.length;
+  const p = ramp(f, at, 12, EASE), amp = 11 * Math.exp(-Math.max(0, f - at) / 62) + 2.5;
+  const win = (i: number) => amp * Math.sin((2 * Math.PI * (f - at)) / takt - i * 0.3);
+  const seite = (i: number) => -Math.sin((win(i) * Math.PI) / 180) * size * 0.95;
+  const mitte = Array.from({length: n}, (_, i) => seite(i)).reduce((a, b) => a + b, 0) / n;
   return (
-    <span style={{display: 'inline-flex', opacity: Math.min(1, p * 2)}}>
+    <span style={{display: 'inline-flex', opacity: Math.min(1, p * 2), padding: `0 ${size * 0.17}px`, transform: `translateX(${(-mitte).toFixed(2)}px)`}}>
       {t.split('').map((c, i) => (
-        <span key={i} style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-0.012em', color: C.ink, transformOrigin: '50% -45%', transform: `rotate(${(amp * Math.sin((2 * Math.PI * (f - at)) / takt - i * 0.42)).toFixed(3)}deg) translateY(${(1 - p) * -46}px)`}}>{c}</span>
+        <span key={i} style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-0.004em', color: C.ink, transformOrigin: '50% -45%', transform: `rotate(${win(i).toFixed(3)}deg) translateY(${(1 - p) * -46}px)`}}>{c}</span>
       ))}
     </span>
   );
 };
 
-/** glaenzt: die Punkte auf dem ae sind zwei Lichtreflexe */
+/** glaenzt: ein Lichtreflex auf den Punkten des ae und einer am Wortende. Sie blitzen kurz auf und lassen das Wort lesbar. */
 export const Glaenzt: React.FC<{at: number; size: number}> = ({at, size}) => {
   const f = useCurrentFrame();
   const p = ramp(f, at, 12, EASE);
-  const stern = (dx: number, d: number) => {
-    const t = f - at - d, s = t < 0 ? 0 : 0.62 + 0.38 * Math.cos((2 * Math.PI * t) / 32.14) + 0.7 * Math.exp(-t / 5), k = size * 0.078 * s;
+  const stern = (x: number, y: number, d: number, gross: number) => {
+    const t = f - at - d;
+    if (t < 0) return null;
+    const s = Math.max(0, Math.sin(Math.min(1, t / 7) * Math.PI * 0.5)) * (t < 7 ? 1 : 0.34 + 0.66 * Math.exp(-(t - 7) / 7)) * (1 + 0.16 * Math.sin((2 * Math.PI * t) / 32.14));
     return (
-      <svg key={dx} width={size * 0.5} height={size * 0.5} viewBox="-50 -50 100 100" style={{position: 'absolute', left: size * dx - size * 0.25, top: size * 0.243 - size * 0.25, overflow: 'visible'}}>
-        <g transform={`rotate(${t * 1.1}) scale(${(k / size) * 200})`}><path d="M0 -10 C0.9 -2.6 2.6 -0.9 10 0 C2.6 0.9 0.9 2.6 0 10 C-0.9 2.6 -2.6 0.9 -10 0 C-2.6 -0.9 -0.9 -2.6 0 -10 Z" fill="#d79a1c" /><circle r="2" fill="#fff3cf" /></g>
+      <svg width={size} height={size} viewBox="-50 -50 100 100" style={{position: 'absolute', left: `calc(${x}% - ${size / 2}px)`, top: size * y - size / 2, overflow: 'visible'}}>
+        <g transform={`scale(${(s * gross).toFixed(3)})`}>
+          <path d="M0 -44 C1.1 -9 2.6 -2.6 30 0 C2.6 2.6 1.1 9 0 44 C-1.1 9 -2.6 2.6 -30 0 C-2.6 -2.6 -1.1 -9 0 -44 Z" fill="#d79a1c" />
+          <path d="M0 -22 C0.6 -5 1.6 -1.6 15 0 C1.6 1.6 0.6 5 0 22 C-0.6 5 -1.6 1.6 -15 0 C-1.6 -1.6 -0.6 -5 0 -22 Z" fill="#fff6dc" />
+        </g>
       </svg>
     );
   };
-  const st: React.CSSProperties = {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-0.012em', padding: '0 .04em .1em .02em', display: 'inline-block', ...foil(f, at, 2.4)};
+  const st: React.CSSProperties = {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-0.012em', padding: '0 .06em .1em .02em', display: 'inline-block', ...foil(f, at, 2.4)};
   return (
-    <span style={{display: 'inline-flex', position: 'relative', opacity: p, transform: `translateY(${(1 - p) * 40}px)`}}>
-      <span style={st}>gl</span>
-      <span style={{position: 'relative', display: 'inline-block', marginLeft: '-.06em'}}><span style={st}>a</span>{stern(0.19, 4)}{stern(0.36, 9)}</span>
-      <span style={{...st, marginLeft: '-.06em'}}>nzt</span>
+    <span style={{display: 'inline-block', position: 'relative', opacity: p, transform: `translateY(${(1 - p) * 40}px)`}}>
+      <span style={st}>glänzt</span>
+      {stern(97, 0.2, 5, 0.72)}
+      {stern(4, 0.92, 12, 0.36)}
     </span>
   );
 };

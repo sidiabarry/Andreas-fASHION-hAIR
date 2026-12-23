@@ -1,8 +1,7 @@
 import React from 'react';
 import {Img, interpolateColors, staticFile, useCurrentFrame} from 'remotion';
 import {C, EASE, SANS, SERIF, ramp} from '../brand';
-import {Licht, Staub} from './Licht';
-import {Adresse, Kopfzeile, VBlende} from './Marke';
+import {Adresse, Kopfzeile, Milchglas, VBlende} from './Marke';
 import {Strand} from './Strand';
 import {foil} from './Type';
 
@@ -13,7 +12,7 @@ const LAGE: Record<Foto, {w: number; left: number; top: number; v: string}> = {
   clips: {w: 1040, left: 28, top: 232, v: 'M350 420 C400 470 470 560 520 642 Q532 662 548 642 C606 566 680 500 742 470'},
 };
 
-/** Abspann mit dem echten Atelierfoto. e = Frame, ab dem das Papier das Bild ganz bedeckt */
+/** Abspann mit dem echten Atelierfoto vor dem Atelier hinter Milchglas. e = Frame, ab dem die Karte das Bild ganz bedeckt */
 export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode; fakten: string[]; preis?: string; neben?: [string, string]; zeile?: string; extra?: React.ReactNode}> = ({at, foto, titel, fakten, preis, neben, zeile, extra}) => {
   const f = useCurrentFrame();
   const e = at + 13, L = LAGE[foto];
@@ -21,13 +20,11 @@ export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode;
   const t = ramp(f, e + 1, 15);
   return (
     <VBlende at={at}>
-      <div style={{position: 'absolute', inset: 0, background: `radial-gradient(90% 46% at 50% 30%, #ffffff 0%, ${C.paper} 60%, ${C.surface} 100%)`}} />
-      <Licht deckkraft={0.8} />
+      <Milchglas />
       <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '540px 640px', WebkitMaskImage: 'linear-gradient(to bottom,#000 0,#000 1010px,transparent 1262px)', maskImage: 'linear-gradient(to bottom,#000 0,#000 1010px,transparent 1262px)'}}>
         <Img src={staticFile(`gemeinsam/v-topper-${foto}.webp`)} style={{position: 'absolute', left: L.left, top: L.top, width: L.w}} />
         <Strand d={L.v} at={e - 4} dur={18} w={6} hairs={2} spread={4} />
       </div>
-      <Staub seed="ende" n={14} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 236}}><Kopfzeile at={at + 8} /></div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1120, textAlign: 'center'}}>
         <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 158, lineHeight: 1, letterSpacing: '-0.022em', color: C.ink, opacity: t, transform: `translateY(${(1 - t) * 46}px)`}}>{titel}</div>

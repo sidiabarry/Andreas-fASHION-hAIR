@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, MONO, SANS, ramp} from '../brand';
 import {Endkarte} from '../lib/Endkarte';
-import {Meta, Shot, Stage, cue} from '../lib/Stage';
+import {Meta, Stage, cue} from '../lib/Stage';
 import {Line} from '../lib/Type';
 import {Farbwort, Kuerzer, Laenger, Lockig} from '../lib/Woerter';
 import meta from '../data/farbe.json';
@@ -11,17 +11,6 @@ const M = meta as Meta;
 const S = Object.fromEntries(M.cuts.map((c) => [c.id, c.start])) as Record<string, number>;
 const w = (t: string, n = 0) => cue(M, t, n);
 export const FARBE_FRAMES = M.frames + M.abspann;
-
-const shots: Record<string, Shot> = {
-  frage: {z: [1.0, 1.05], at: [480, 700]},
-  fluss: {z: [1.0, 1.07], at: [560, 760]},
-  mass: {z: [1.07, 1.075], at: [560, 760]},
-  laenger: {z: [1.02, 1.05], at: [420, 640]},
-  kuerzer: {z: [1.05, 1.06], at: [420, 640]},
-  locken: {z: [1.0, 1.03], at: [420, 640]},
-  farben: {z: [1.02, 1.1], at: [560, 760]},
-  wunsch: {z: [1.0, 1.05], at: [420, 700]},
-};
 
 const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNode}> = ({x = 0, y, w: b = 1080, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
@@ -48,7 +37,6 @@ export const Farbe: React.FC = () => {
     <AbsoluteFill>
       <Stage
         meta={M}
-        shots={shots}
         hinten={
           <>
             {f < F + 4 ? (

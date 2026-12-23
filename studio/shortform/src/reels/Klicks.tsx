@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, EASE, EASE_IO, MONO, SERIF, mix, ramp} from '../brand';
 import {Endkarte} from '../lib/Endkarte';
 import {ClipRinge, VSpur} from '../lib/Spur';
-import {Meta, Shot, Stage, cue} from '../lib/Stage';
+import {Meta, Stage, cue} from '../lib/Stage';
 import {Line, Micro, foil} from '../lib/Type';
 import meta from '../data/klicks.json';
 
@@ -12,17 +12,6 @@ const S = Object.fromEntries(M.cuts.map((c) => [c.id, c.start])) as Record<strin
 const w = (t: string, n = 0) => cue(M, t, n);
 export const KLICKS_FRAMES = M.frames + M.abspann;
 const KLICK = [32, 38, 44, 50, 56];
-
-const shots: Record<string, Shot> = {
-  zeig: {z: [1.02, 1.12], at: [500, 900]},
-  minuten: {z: [1.0, 1.04], at: [420, 640]},
-  nach: {z: [1.04, 1.05], at: [420, 640]},
-  wunsch: {z: [1.05, 1.07], at: [420, 640]},
-  wirklich: {z: [1.0, 1.02], at: [420, 640]},
-  einfach: {z: [1.02, 1.06], at: [480, 640]},
-  sehr: {z: [1.12, 1.16], at: [520, 760]},
-  ueberzeugt: {z: [1.0, 1.06], at: [480, 700]},
-};
 
 const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNode}> = ({x = 0, y, w: b = 1080, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
@@ -100,7 +89,6 @@ export const Klicks: React.FC = () => {
     <AbsoluteFill>
       <Stage
         meta={M}
-        shots={shots}
         hinten={
           <>
             {/* I. Haken: Frage, Handlung, Ergebnis */}
@@ -161,10 +149,10 @@ export const Klicks: React.FC = () => {
             ) : null}
             {/* IV. Andrea steht dafuer */}
             {f >= S.ueberzeugt ? (
-              <Feld y={250}>
+              <Feld y={238}>
+                <Micro at={w('überzeugt') + 8} size={27} color={C.goldText} style={{textAlign: 'center', marginBottom: 8, fontFamily: MONO}}>Andrea, Haarmanufaktur Iserlohn</Micro>
                 <Line size={104} words={[{t: '„Ich', at: S.ueberzeugt + 1}, {t: 'bin', at: w('bin')}, {t: 'wirklich', at: w('wirklich', 1)}]} />
-                <Line size={204} weight={600} lead={0.9} words={[{t: 'überzeugt.“', at: w('überzeugt'), it: true, gold: true}]} />
-                <Micro at={w('überzeugt') + 12} size={27} color={C.goldText} style={{textAlign: 'center', marginTop: 16, fontFamily: MONO}}>Andrea, Haarmanufaktur Iserlohn</Micro>
+                <Line size={200} weight={600} lead={0.88} words={[{t: 'überzeugt.“', at: w('überzeugt'), it: true, gold: true}]} />
               </Feld>
             ) : null}
           </>

@@ -1,7 +1,7 @@
 import React, {useId} from 'react';
 import {AbsoluteFill, Freeze, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {C, H, W} from '../brand';
-import {Licht} from './Licht';
+import {Milchglas} from './Marke';
 
 /** Nahfilm des echten Stuecks (ab Bild 176 blendet das Original auf die Montur ueber), fest im Bild verankert. Lupe, Riesenlinse und Buchstaben sind nur verschiedene Fenster auf denselben Film. */
 const FILM = {x: -20, y: 566, w: 1120, h: 1356, frames: 176};
@@ -16,14 +16,8 @@ export const Nahfilm: React.FC<{von: number}> = ({von}) => {
   );
 };
 
-/** Papierwand ohne Raum dahinter (gleiches Licht wie im Abspann) */
-export const Papier: React.FC<{style?: React.CSSProperties}> = ({style}) => {
-  return (
-    <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: `radial-gradient(90% 46% at 50% 24%, #ffffff 0%, ${C.paper} 60%, ${C.surface} 100%)`, ...style}}>
-      <Licht deckkraft={0.8} />
-    </div>
-  );
-};
+/** Grund hinter Lupe und Buchstaben: das Atelier hinter Milchglas (wie im Abspann) */
+export const Papier: React.FC<{style?: React.CSSProperties}> = ({style}) => <Milchglas mitte={24} style={style} />;
 
 /** Lupe aus Messing mit Ebenholzgriff. Zeigt innen den echten Nahfilm. */
 export const Lupe: React.FC<{k: Kreis; von: number; griff?: number; dreh?: number; rand?: number}> = ({k, von, griff = 1, dreh = 42, rand = 20}) => {

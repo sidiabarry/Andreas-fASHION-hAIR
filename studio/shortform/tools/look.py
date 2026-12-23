@@ -39,7 +39,7 @@ class Look:
     """look(bild, maske): maske = Freistellung von Person und Haarteil, damit Tuer und Wand unberuehrt bleiben.
     eichen(bilder, masken) vorab: misst die Haarhelligkeit der ganzen Szene, damit das Teil in jeder Einstellung gleich hell wirkt."""
     def __init__(self, strength=.97, ausgleich=.8):
-        self.s, self.k = strength, ausgleich
+        self.s, self.k, self.streng, self.hand = strength, ausgleich, None, None
         self.reset()
 
     def reset(self):
@@ -50,13 +50,20 @@ class Look:
         big = cv2.morphologyEx(seed.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
         return cv2.GaussianBlur(cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))).astype(np.float32), (0, 0), 5)
 
-    def _haar(self, f, m):
+    def _haar(self, f, m, haar=None):
         lum = f @ _L
         c = cv2.GaussianBlur(f, (0, 0), 3.2)                         # Farbe steckt im Handyvideo nur in groben Bloecken: fuer die Einordnung glaetten
         warm = c[..., 2] - c[..., 0]
         red = c[..., 2] - c[..., 1]
         # Gemessen: Haut (R-G)/(R-B) ab 0,63 aufwaerts, Haar inklusive goldenem Ansatz bis 0,57.
         haut = smooth(red, 15, 24) * smooth(red / np.maximum(warm, 8), .55, .65)
+        if haar is not None:
+            # Im Schatten nimmt das Haar das Rosa der Umgebung an und erfuellt die Regel oben. In der Haarmaske entscheidet deshalb a*:
+            # gemessen in 12 Szenen, Haut ab 10,7 (10. Perzentil), roetliches Haar 5,5 bis 7,5 (Median je Szene bis 7,9).
+            rot = cv2.cvtColor(c / 255, cv2.COLOR_BGR2LAB)[..., 1]; drin = smooth(cv2.GaussianBlur(haar.astype(np.float32) / 255, (0, 0), 1.2), .4, .7)
+            haut = haut * (1 - drin * (1 - smooth(rot, 8.6, 11.4)))
+            self.hand = None if self.streng is None else self.streng * smooth(rot, 4.6, 6.8)      # Felder, in denen ein Handgelenk in der Haarmaske liegt: dort ist das Haar kuehl (a* bis 4)
+            if self.hand is not None: haut = np.maximum(haut, self.hand)
         a = np.ones_like(lum) if m is None else smooth(m.astype(np.float32) / 255, .25, .8)
         tuer = 0 if m is not None else smooth(warm, 24, 48)          # ohne Maske waere der goldene Ansatz nicht von der Tuer zu trennen
         seed = (haut < .2) & (lum > 84) & (a > .6) & (warm < 110)
@@ -80,7 +87,7 @@ class Look:
     def __call__(self, bgr, m=None, haar=None):
         """haar = Maske des Haarteils (0..255), falls vorhanden: dann wird nur dort gefaerbt. Danach steht in self.w das Gewicht je Pixel."""
         f = bgr.astype(np.float32)
-        lum, c, haut, tuer, a, big = self._haar(f, m)
+        lum, c, haut, tuer, a, big = self._haar(f, m, haar)
         self.mem = big if self.mem is None else .5 * self.mem + .5 * big
         w = smooth(lum, 36, 76) * (1 - haut) * (1 - tuer) * a * smooth(self.mem, .08, .6) * self.s
         if haar is not None: w = w * smooth(cv2.GaussianBlur(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))).astype(np.float32) / 255, (0, 0), 1.6), .15, .7)
@@ -158,9 +165,10 @@ def straehnen(O, w, ab=None, kraft=1.5, lang=15, da=-.13, db=-.10, farbe=4.4):
 
 
 def upscale(f, w=W, h=H):
-    """Klassisch (Lanczos + kantenschonende Schaerfe). Bewusst keine KI: Das Haar bleibt gefilmtes Haar."""
+    """Klassisch (Lanczos + zurueckhaltende Schaerfe). Bewusst keine KI: Das Haar bleibt gefilmtes Haar.
+    Mehr Schaerfe macht aus der komprimierten Quelle ein gemaltes Bild mit hellen Saeumen; die fehlende Feinheit traegt das Korn im Master."""
     g = cv2.resize(f, (w, h), interpolation=cv2.INTER_LANCZOS4)
     b1 = cv2.GaussianBlur(g, (0, 0), 1.5)
     b2 = cv2.GaussianBlur(g, (0, 0), 3.4)
-    d = (g - b1) * .75 + (b1 - b2) * .38
-    return np.clip(g + np.clip(d, -20, 20), 0, 255)
+    d = (g - b1) * .48 + (b1 - b2) * .27
+    return np.clip(g + np.clip(d, -13, 13), 0, 255)

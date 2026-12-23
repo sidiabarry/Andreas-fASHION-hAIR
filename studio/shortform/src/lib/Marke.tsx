@@ -1,5 +1,5 @@
 import React, {useId} from 'react';
-import {random, useCurrentFrame} from 'remotion';
+import {Img, random, staticFile, useCurrentFrame} from 'remotion';
 import {C, EASE, EASE_IO, H, MONO, SERIF, W, mix, ramp} from '../brand';
 import {PHOENIX, PHOENIX_CUT} from './phoenixPath';
 import {CLAIM} from './claimPath';
@@ -82,6 +82,14 @@ export const JokerCard: React.FC<{dreh: number; w?: number; glanz?: number; p?: 
  * V-Blende: Das Bild schliesst sich mit einer Papierkante, die denselben V-Ausschnitt hat wie das Haarteil.
  * Der Inhalt (Abspannkarte) sitzt auf dem Papier und faehrt mit hoch.
  */
+/** Das echte Atelier, stark unscharf und aufgehellt: Grund fuer Abspann und Karten. Bleibt ein Raum mit Licht, wird nie eine flache Flaeche. */
+export const Milchglas: React.FC<{mitte?: number; style?: React.CSSProperties}> = ({mitte = 30, style}) => (
+  <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: C.paper, ...style}}>
+    <Img src={staticFile('gemeinsam/raum-weich.jpg')} style={{position: 'absolute', inset: 0, width: W, height: H}} />
+    <div style={{position: 'absolute', inset: 0, background: `radial-gradient(92% 48% at 50% ${mitte}%, rgba(255,255,255,.90) 0%, rgba(251,247,241,.80) 58%, rgba(245,237,227,.66) 100%)`}} />
+  </div>
+);
+
 export const VBlende: React.FC<{at: number; dur?: number; children: React.ReactNode}> = ({at, dur = 22, children}) => {
   const f = useCurrentFrame();
   const p = ramp(f, at, dur, EASE_IO);

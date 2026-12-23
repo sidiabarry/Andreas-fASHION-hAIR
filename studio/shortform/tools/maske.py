@@ -1,8 +1,9 @@
 """Haarteil und Person getrennt verfolgen (SAM2.1 tiny, lokal). Aufruf: maske.py t0 t1 name G "haar+" "haar-" "person+" "person-"
-G = Bildgroesse des Modells (1024 genau, 640 rund dreimal schneller). Schreibt v1/quelle/<name>.mkv (Haar) und <name>p.mkv (Person)."""
+G = Bildgroesse des Modells (1024 genau, 640 rund dreimal schneller). Punkte als "x,y;x,y" in Quellpixeln: + liegt darauf, - liegt daneben.
+QUELLE=<ordner> enthaelt base30.mp4 (Video mit 30 Bildern pro Sekunde). Schreibt dort <name>.mkv (Haar) und <name>p.mkv (Person)."""
 import sys, os, time, torch, numpy as np, cv2
 from transformers import Sam2VideoModel, Sam2VideoProcessor, Sam2VideoConfig
-S = '/tmp/claude-0/s/924437566585/scratchpad/v1/'; t0, t1, out, G = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3], int(sys.argv[4])
+S = os.path.join(os.environ.get('QUELLE', '.'), ''); t0, t1, out, G = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3], int(sys.argv[4])
 pt = lambda s: [[float(v) for v in q.split(',')] for q in s.split(';')] if s else []
 hp, hn, pp, pn = (pt(a) for a in sys.argv[5:9])
 torch.set_num_threads(int(os.environ.get('T', 2))); n = 'facebook/sam2.1-hiera-tiny'
@@ -38,5 +39,4 @@ for v, q_ in zip(V, puffer):
 for e, a in (('', hp), ('p', pp)):
     if a:
         os.replace(S + out + e + '.tmp.mkv', S + out + e + '.mkv')
-        if not os.path.exists(S + 'quelle/' + out + e + '.mkv'): os.symlink(S + out + e + '.mkv', S + 'quelle/' + out + e + '.mkv')
 print('fertig', out, k, flush=True)

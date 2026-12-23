@@ -4,7 +4,7 @@ import {EASE, EASE_IO, mix, ramp} from '../brand';
 import {Endkarte} from '../lib/Endkarte';
 import {JokerCard} from '../lib/Marke';
 import {VSpur} from '../lib/Spur';
-import {Meta, Shot, Stage, cue} from '../lib/Stage';
+import {Meta, Stage, cue} from '../lib/Stage';
 import {Strand} from '../lib/Strand';
 import {Terminbuch} from '../lib/Terminbuch';
 import {Line} from '../lib/Type';
@@ -14,20 +14,6 @@ const M = meta as Meta;
 const S = Object.fromEntries(M.cuts.map((c) => [c.id, c.start])) as Record<string, number>;
 const w = (t: string, n = 0) => cue(M, t, n);
 export const JOKER_FRAMES = M.frames + M.abspann;
-
-const shots: Record<string, Shot> = {
-  hook: {z: [1.04, 1.1], at: [480, 860]},
-  sache: {z: [1.1, 1.13], at: [480, 860]},
-  joker: {z: [1.0, 1.04], at: [400, 640]},
-  frau: {z: [1.08, 1.13], at: [400, 640]},
-  warum: {z: [1.34, 1.4], at: [330, 760]},
-  weil: {z: [1.4, 1.42], at: [330, 760]},
-  zeit: {z: [1.0, 1.04], at: [330, 640]},
-  termine: {z: [1.1, 1.14], at: [360, 640]},
-  schoen: {z: [1.0, 1.05], at: [420, 640]},
-  loesung: {z: [1.0, 1.04], at: [420, 640]},
-  wirklich: {z: [1.08, 1.12], at: [520, 640]},
-};
 
 const Feld: React.FC<{x: number; y: number; w: number; children: React.ReactNode}> = ({x, y, w: b, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
@@ -82,7 +68,6 @@ export const Joker: React.FC = () => {
     <AbsoluteFill>
       <Stage
         meta={M}
-        shots={shots}
         hinten={
           <>
             {/* I. Haken */}
@@ -96,7 +81,7 @@ export const Joker: React.FC = () => {
             {f >= S.sache && f < 100 ? (
               <Feld x={0} y={244} w={1080}>
                 <Line size={176} weight={600} out={w('auch') - 7} weg={7} lead={0.92} words={[{t: 'Echthaar', at: S.sache + 1, gold: true}]} />
-                <Line size={176} out={w('auch') - 6} weg={7} lead={0.92} words={[{t: 'zum', at: w('eine')}, {t: 'Einklipsen.', at: w('Sache') - 2, it: true}]} />
+                <Line size={158} out={w('auch') - 6} weg={7} lead={0.92} words={[{t: 'zum', at: w('eine')}, {t: 'Einklipsen.', at: w('Sache') - 2, it: true}]} />
               </Feld>
             ) : null}
             {f >= w('auch') - 1 && f < S.warum ? (

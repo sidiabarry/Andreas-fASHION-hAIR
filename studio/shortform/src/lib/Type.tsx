@@ -4,15 +4,15 @@ import {C, EASE, EASE_IO, MONO, SERIF, ramp} from '../brand';
 
 /** Goldfolie: Verlauf, dessen Glanz langsam ueber die Buchstaben zieht */
 export const foil = (f: number, from = 0, speed = 1): React.CSSProperties => ({
-  backgroundImage: 'linear-gradient(102deg, #7a4f04 0%, #96660a 26%, #b27a10 41%, #edc45f 50%, #b27a10 59%, #96660a 74%, #7a4f04 100%)',
+  backgroundImage: 'linear-gradient(102deg, #5e3c02 0%, #7a5006 26%, #96680b 41%, #d9aa3f 50%, #96680b 59%, #7a5006 74%, #5e3c02 100%)',     // tiefes Altgold: bleibt vor Tuer UND goldenem Bild lesbar
   backgroundSize: '320% 100%',
   backgroundPosition: `${100 - (((f - from) * speed * 1.15 + 14) % 130)}% 0`,
   WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent', color: 'transparent',
 });
 
-/** Praegedruck: feine Lichtkante unten, als waere die Schrift in den Karton gedrueckt */
-export const PRAEGUNG = '0 2px 0 rgba(255,255,255,.75)';
-export const PRAEGUNG_GOLD = 'drop-shadow(0 1.6px 0 rgba(255,255,255,.8)) drop-shadow(0 3px 4px rgba(110,70,6,.20))';
+/** Lichthof: Die Schrift steht im echten Raum. Ein weicher heller Schein haelt sie vor Tuer, Wand und goldenem Bild lesbar, ohne Kante und ohne Kasten. */
+export const PRAEGUNG = '0 0 30px rgba(255,249,238,.70), 0 0 9px rgba(255,249,238,.55)';
+export const PRAEGUNG_GOLD = 'drop-shadow(0 0 16px rgba(255,249,238,.72)) drop-shadow(0 0 5px rgba(255,249,238,.5)) drop-shadow(0 2px 2px rgba(64,40,4,.22))';
 
 export type Word = {t: string; at: number; gold?: boolean; it?: boolean; s?: number; dx?: number};
 

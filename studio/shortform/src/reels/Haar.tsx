@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, EASE, EASE_IO, mix, ramp} from '../brand';
 import {Endkarte} from '../lib/Endkarte';
 import {Haarbuchstaben, Kreis, Lupe, Papier} from '../lib/Lupe';
-import {Meta, Shot, Stage} from '../lib/Stage';
+import {Meta, Stage} from '../lib/Stage';
 import {Strand} from '../lib/Strand';
 import {Line} from '../lib/Type';
 import {Glaenzt, Schwingt} from '../lib/Woerter';
@@ -16,12 +16,6 @@ export const HAAR_FRAMES = M.frames + M.abspann;
 /** Taktgitter: 112 Schlaege pro Minute, ein Takt = 64,3 Frames. Jede Szene ist genau ein Takt. */
 const TAKT = 64.286, B = (n: number) => Math.round(n * TAKT);
 const LUPE = S.genau + 6, FILM0 = LUPE + 14, WACHS = B(3) - 15, LINSE = B(3), WORT = B(4), KARTE = B(5) - 9;
-
-const shots: Record<string, Shot> = {
-  frage: {z: [1.0, 1.06], at: [560, 640]},
-  schwingt: {z: [1.02, 1.08], at: [420, 640]},
-  genau: {z: [1.1, 1.14], at: [1080, 640]},
-};
 
 const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNode}> = ({x = 0, y, w: b = 1080, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
@@ -58,7 +52,6 @@ export const Haar: React.FC = () => {
       {iris < 1 ? (
         <Stage
           meta={M}
-          shots={shots}
           hinten={
             <>
               {/* 1. Die Frage, die sich jede stellt */}

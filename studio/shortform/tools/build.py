@@ -1,23 +1,56 @@
 """Schnitt + Look + Freistellung fuer ein Reel.
 Aufruf: build.py reels/<id>.json ordner_quelle public [woerter.json]
 
-Erzeugt in public/<id>/:
-  bg.mp4     Bild im korrigierten Look, 1080x1920
-  paper.mp4  derselbe Raum als Papierwand (ohne Person)
-  fg/*.webp  Andrea und Haarteil freigestellt, mit weichem Wandschatten
-und src/data/<id>.json mit Schnittpunkten und Wortzeiten in Reel-Frames.
+Erzeugt in public/<id>/, fertig fuer 1080x1920:
+  raum.mp4   der leere Raum, unscharf wie hinter einer offenen Blende (ohne Person)
+  fg/*.webp  Andrea und Haarteil im Naturlook (tools/natur.py), freigestellt, damit Schrift hinter ihnen stehen kann
+und src/data/<id>.json mit Schnittpunkten, Wortzeiten und der Kamerafahrt je Bild.
+
+Schaerfe: Gerechnet wird in Ebenengroesse 1152x2048 (doppelte Quelle). Bildquelle je Frame ist <quelle>/hoch/NNNNN.png (hochgerechnet,
+tools/hochrechnen.py), sonst die entblockte Quelle klassisch vergroessert. Masken, Haargewichte und Farbstich kommen immer aus der rohen
+Quelle in 576x1024. Die Kamerafahrt ("kamera" je Schnitt in reels/<id>.json: Zoom von/nach, Zielpunkt) wird hier mit Lanczos eingerechnet:
+Der Browser skaliert beim Rendern nur bilinear, das kostet rund ein Viertel der Feinzeichnung. Remotion zeigt die Ebenen deshalb 1:1.
 """
 import sys, os, json, subprocess, glob
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from look import Look, upscale, straehnen, smooth, W, H
+from look import upscale, smooth, W, H
+from natur import Natur, Raum
 from frei import Frei
 import zwickel
 cv2.setNumThreads(1)
 FPS = 30
+LW, LH = 1152, 2048                                     # Ebenengroesse: doppelte Quelle
+
+def bezier(x1, y1, x2, y2):
+    """CSS-Zeitkurve cubic-bezier(x1, y1, x2, y2)"""
+    def f(x):
+        lo, hi = 0., 1.
+        for _ in range(48):
+            u = (lo + hi) / 2
+            if 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u * u * x2 + u ** 3 < x: lo = u
+            else: hi = u
+        return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u * u * y2 + u ** 3
+    return lambda x: 0. if x <= 0 else 1. if x >= 1 else f(x)
+EASE_IO = bezier(.65, 0, .35, 1)
+
+def kamera(f):
+    """Kamera fuer Reel-Bild f: Zoom, Versatz x, Versatz y in Endpixeln (transform: translate(x, y) scale(zoom), Ursprung oben links).
+    Dieselben Werte stehen in src/data/<id>.json, damit Grafik, die am Bild haengt, in Remotion mitfaehrt."""
+    c = next((c for c in reversed(cuts) if f >= c['start']), cuts[0]); k = spec['cuts'][cuts.index(c)].get('kamera', {})
+    z, (ox, oy) = k.get('z', [1, 1.03]), k.get('at', [W / 2, 900]); t = (f - c['start']) / max(1, c['frames'] - 1)
+    s = z[0] + (z[1] - z[0]) * (.5 * EASE_IO(min(1, max(0, t))) + .5 * min(1, t))
+    return round(s, 6), round(ox * (1 - s), 4), round(oy * (1 - s), 4)
+
+def fahrt(bild, f, weich=False):
+    """Legt eine Ebene beliebiger Groesse mit der Kamera von Reel-Bild f auf 1080x1920 (Pixelmitten wie im Browser)."""
+    s, tx, ty = kamera(f); k = s * W / bild.shape[1]
+    M = np.float32([[k, 0, tx + (k - 1) / 2], [0, k, ty + (k - 1) / 2]])
+    return cv2.warpAffine(bild, M, (W, H), flags=cv2.INTER_CUBIC if weich else cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+_Y = np.float32([.114, .587, .299])
 spec = json.load(open(sys.argv[1])); src, pub = sys.argv[2], sys.argv[3]
 out = f"{pub}/{spec['id']}"; seg = out + '/seg'; os.makedirs(out + '/fg', exist_ok=True); os.makedirs(seg, exist_ok=True)
-CREAM = np.array([241, 247, 251], np.float32); SH = np.array([28, 42, 60], np.float32)
+LOOK = {**spec.get('look', {}), **json.loads(os.environ.get('LOOK', '{}'))}            # LOOK='{"farbe": .8}' zum Ausprobieren
 
 def clip(path, f0, n, gray=False):
     c = cv2.VideoCapture(path); c.set(cv2.CAP_PROP_POS_FRAMES, f0); letzt = None
@@ -41,28 +74,23 @@ def pipe(path, crf):
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-g', '12', '-bf', '0', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
         '-vf', 'scale=out_color_matrix=bt709:out_range=tv', path], stdin=subprocess.PIPE)
 
-yy, xx = np.mgrid[0:480, 0:270].astype(np.float32)
-glow = np.exp(-(((xx - 70) / 190) ** 2 + ((yy - 90) / 230) ** 2))[..., None]
+def glatt(G, s=5):
+    """Messwerte je Bild ueber die Zeit glaetten (Spalten einzeln), damit nichts flackert."""
+    if len(G) < 3: return G
+    k = np.exp(-.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2); k /= k.sum()
+    return np.stack([np.convolve(np.pad(G[:, i], 3 * s, mode='edge'), k, mode='valid') for i in range(G.shape[1])], 1).astype(np.float32)
 
-def paper(o, a):
-    s = cv2.resize(o, (270, 480), interpolation=cv2.INTER_AREA); m = cv2.resize(a, (270, 480), interpolation=cv2.INTER_AREA)
-    m = cv2.dilate(m, np.ones((9, 9), np.uint8)); k = (1 - m)[..., None]
-    n = cv2.GaussianBlur(k, (0, 0), 7)[..., None]; w = cv2.GaussianBlur(k, (0, 0), 60)[..., None]
-    near = cv2.GaussianBlur(s * k, (0, 0), 7) / (n + 1e-3); far = cv2.GaussianBlur(s * k, (0, 0), 60) / (w + 1e-3)
-    q = smooth(n, .05, .5); room = near * q + far * (1 - q)
-    p = room * .17 + CREAM * .83
-    p = p + glow * 5 - (1 - glow) * 5
-    return cv2.resize(np.clip(p, 0, 255), (W, H), interpolation=cv2.INTER_CUBIC)
-
-def bilder(c, f0, n, nur=None, nur_maske=False):
-    """Je Bild: fertiges Bild in Endgroesse und Freistellung in Quellgroesse. nur = Liste einzelner Bilder (fuer die Probe)."""
+def bilder(c, f0, n, nur=None):
+    """Je Bild: fertiges Bild in Ebenengroesse, Freistellung in Quellgroesse, leerer Raum unscharf in Quellgroesse.
+    nur = Liste einzelner Bilder (fuer die Probe)."""
     w = list(range(n)) if nur is None else nur; off = lambda x: f0 - round(x['start'] * FPS)
     hol = lambda it: [x for k, x in enumerate(it) if k in w]
-    look = Look(); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
+    look = Natur(**LOOK); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
     if c.get('farbe'):
         from haircolor import HairColor
         fx = HairColor(c['farbe'])
     F, M = hol(clip(src + '/base30.mp4', f0, n)), hol(matte(f0, n)); leer = [None] * len(w)
+    FD = hol(clip(src + '/base30d.mp4', f0, n)) if os.path.exists(src + '/base30d.mp4') else F        # entblockte Quelle fuer das Bild, die rohe fuer die Masken
     HM = hol(clip(f"{src}/{extra['datei']}", off(extra), n, True)) if extra else leer
     PM = hol(clip(f"{src}/{extra['person'] if isinstance(extra['person'], str) else extra['datei'][:-4] + 'p.mkv'}", off(extra), n, True)) if extra and extra.get('person') else leer
     AM = hol(clip(f"{src}/{arm['datei']}", off(arm), n, True)) if arm else leer      # Hand, die der Freistellung fehlt
@@ -104,44 +132,59 @@ def bilder(c, f0, n, nur=None, nur_maske=False):
         if r is not None: a = np.maximum(a, smooth(r.astype(np.float32) / 255, .35, .75))
         a = ohne(f, a, h, r)
         return a if h8 is None else zwickel.weg(f, a, h8, frei, c, k)
-    if nur_maske:
-        for k, f, a, h8, r in zip(w, F, A0, HM, AM): yield None, fertig(f, a, h8, r, k), None
-        return
-    look.eichen(F, [voll(a, h) for a, h in zip(A0, HM)])
-    for j, f, a, h8, r in zip(w, F, A0, HM, AM):
-        o = look(f, voll(a, h8), h8)
-        if h8 is not None and fx is not None: o = fx(o, h8.astype(np.float32) / 255, j)
-        a = fertig(f, a, h8, r, j); ab = look.ab
-        if fx is not None and fx.bunt is not None:          # simulierte Farbe bekommt keine goldenen Originalstraehnen
-            q = look.w > .5; ab = ab + ((np.median(ab[q], 0) if q.any() else 0) - ab) * fx.bunt[..., None]
-        yield straehnen(upscale(o), look.w, ab), a, o
+    tief = Raum(f'{src}/platte.png', float(spec.get('unschaerfe', 5)))                # der leere Raum, unscharf
+    G = np.array([tief.licht(f, voll(a, h).astype(np.uint8)) for f, a, h in zip(F, A0, HM)], np.float32)
+    if nur is None: G = glatt(G)
+    if c.get('haut'):                                                                 # Rechtecke, in denen Hand oder Arm in der Haarmaske liegt
+        look.streng = np.zeros(M[0].shape[:2], np.float32)
+        for x0, y0, x1, y1 in c['haut']: look.streng[y0:y1, x0:x1] = 1
+        look.streng = cv2.GaussianBlur(look.streng, (0, 0), 4)
+    for j, f, fd, a, h8, r, g in zip(w, F, FD, A0, HM, AM, G):
+        O = look(f, voll(a, h8), h8, gross(f0 + j, fd))
+        if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)
+            klein = cv2.resize(O, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA)
+            neu = fx(klein, h8.astype(np.float32) / 255 * (1 if look.hand is None else 1 - look.hand), j)
+            if neu is not klein: O = np.clip(O * cv2.resize((neu + 6) / (klein + 6), (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
+        yield O, fertig(f, a, h8, r, j), tief(g)
 
-def freistellung(a): return smooth(cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC), .07, .93)
+ZEIT = json.load(open(src + '/zeit.json'))['o'] if os.path.exists(src + '/zeit.json') else None      # Arbeitsbild -> Bild der Originaldatei (tools/zuordnung.py)
+
+def gross(k, fd):
+    """Das Bild zum Zeigen in Ebenengroesse: hochgerechnet aus dem Original (tools/hochrechnen.py), wenn es das Bild gibt, sonst klassisch vergroessert."""
+    p = f"{src}/hoch/o{ZEIT[min(k, len(ZEIT) - 1)]:05d}.png" if ZEIT else f'{src}/hoch/{k:05d}.png'
+    if os.path.exists(p):
+        b = cv2.imread(p)
+        return b if b.shape[:2] == (LH, LW) else cv2.resize(b, (LW, LH), interpolation=cv2.INTER_AREA)
+    return upscale(fd.astype(np.float32), LW, LH)
+
+def fuehre(I, p, r, eps):
+    """Kantentreues Glaetten von p entlang der Kanten des Bildes I (guided filter)."""
+    b = lambda x: cv2.boxFilter(x, -1, (r, r)); mI, mp = b(I), b(p); a = (b(I * p) - mI * mp) / (b(I * I) - mI * mI + eps)
+    return b(a) * I + b(mp - a * mI)
+
+def freistellung(a, O=None):
+    """Freistellung in Ebenengroesse. Mit dem fertigen Bild O legt sich die Kante auf die echte Kontur im grossen Bild, statt zwei Pixel breit zu verlaufen."""
+    A = smooth(cv2.resize(a, (LW, LH), interpolation=cv2.INTER_CUBIC), .07, .93)
+    if O is None: return A
+    g = smooth(fuehre(O @ _Y / 255, A, 11, 3e-4), .12, .88)
+    k = cv2.GaussianBlur(cv2.dilate(((A > .03) & (A < .97)).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32), (0, 0), 2)
+    return np.clip(A * (1 - k) + g * k, 0, 1)
 
 def schneide(job):
-    i, c, start, f0, n = job; schnell = bool(os.environ.get('MASKE'))        # MASKE=1 erneuert nur Freistellung und Papier, die Farbe kommt aus dem letzten Bau
-    alt = clip(f'{seg}/{i:02d}-bg.mp4', 0, n) if schnell else None
-    vb, vp = None if schnell else pipe(f'{seg}/{i:02d}-bg.mp4', 13), pipe(f'{seg}/{i:02d}-paper.mp4', 15)
-    for j, (O, a, o) in enumerate(bilder(c, f0, n, nur_maske=schnell)):
-        A = freistellung(a)
-        if schnell: O = o = next(alt).astype(np.float32)
-        else: vb.stdin.write(O.astype(np.uint8).tobytes())
-        vp.stdin.write(paper(o, a).astype(np.uint8).tobytes())
-        small = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
-        sh = cv2.GaussianBlur(cv2.warpAffine(small, np.float32([[1, 0, 5], [0, 1, 8]]), (W // 4, H // 4), borderMode=cv2.BORDER_REPLICATE), (0, 0), 9)
-        sh = cv2.resize(sh, (W, H), interpolation=cv2.INTER_LINEAR) * .24 * (1 - A)
-        al = A + sh; rgb = (O * A[..., None] + SH * sh[..., None]) / (al[..., None] + 1e-4)
-        cv2.imwrite(f'{out}/fg/{start + j:04d}.webp', np.dstack([rgb, al * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
-    for v in (vb, vp):
-        if v: v.stdin.close(); v.wait()
+    i, c, start, f0, n = job; vr = pipe(f'{seg}/{i:02d}-raum.mp4', 15)
+    for j, (O, a, r) in enumerate(bilder(c, f0, n)):
+        A = freistellung(a, O); k = start + j                                        # Farbe und Deckung einzeln durch die Kamera: das Bild ist ueberall gueltig, nichts saeumt
+        vr.stdin.write(fahrt(r, k, weich=True).clip(0, 255).astype(np.uint8).tobytes())
+        cv2.imwrite(f'{out}/fg/{k:04d}.webp', np.dstack([fahrt(O, k), fahrt(A, k) * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 96])
+    vr.stdin.close(); vr.wait()
     return f"{c['id']} {n}"
 
 def probe(job):
-    """Drei Bilder je Schnitt: oben auf Papier (Farbe), unten auf Pink (Freistellung)."""
+    """Drei Bilder je Schnitt: oben vor dem unscharfen Raum, unten auf Pink (Freistellung)."""
     i, c, start, f0, n = job; R = []
     ks = sorted({1, n // 2, n - 2})
-    for k, (O, a, _) in zip(ks, bilder(c, f0, n, ks)):
-        A = freistellung(a)[..., None]; z = [np.clip(O * A + np.array(g, np.float32) * (1 - A), 0, 255).astype(np.uint8)[340:] for g in ((230, 240, 247), (200, 120, 220))]
+    for k, (O, a, r) in zip(ks, bilder(c, f0, n, ks)):
+        A = freistellung(a, O)[..., None]; z = [np.clip(O * A + g * (1 - A), 0, 255).astype(np.uint8)[340:] for g in (cv2.resize(r, (LW, LH), interpolation=cv2.INTER_CUBIC), np.array((200, 120, 220), np.float32))]
         t = np.vstack(z); cv2.putText(t, f"{c['id']} {(f0 + k) / FPS:.2f}", (16, 60), 0, 2, (0, 0, 0), 4); R.append(cv2.resize(t, None, fx=.24, fy=.24, interpolation=cv2.INTER_AREA))
     return i, np.hstack(R)
 
@@ -160,16 +203,16 @@ if __name__ == '__main__' and not os.environ.get('NUR_META'):
         cv2.imwrite(os.environ['PROBE'], np.vstack([np.hstack(R[i:i + 4]) for i in range(0, len(R), 4)])); sys.exit()
     with Pool(int(os.environ.get('KERNE', 3))) as pool:
         for r in pool.imap_unordered(schneide, sorted([j for j in jobs if not nur or j[1]['id'] in nur], key=lambda j: -j[4])): print(spec['id'], r, flush=True)
-    for w in ('bg', 'paper'):
-        open(f'{seg}/{w}.txt', 'w').write(''.join(f"file '{i:02d}-{w}.mp4'\n" for i in range(len(jobs))))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', f'{seg}/{w}.txt', '-c', 'copy', '-movflags', '+faststart', f'{out}/{w}.mp4'], check=True)
+    open(f'{seg}/raum.txt', 'w').write(''.join(f"file '{i:02d}-raum.mp4'\n" for i in range(len(jobs))))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', f'{seg}/raum.txt', '-c', 'copy', '-movflags', '+faststart', f'{out}/raum.mp4'], check=True)
 words = []
 if len(sys.argv) > 4:
     for a, b, w, *_ in json.load(open(sys.argv[4])):
         for c in cuts:
             f = a * FPS - c['src']
             if -2 <= f < c['frames'] - 1: words.append(dict(w=w, f0=max(c['start'], round(c['start'] + f)), f1=round(c['start'] + min(c['frames'], b * FPS - c['src'])), cut=c['id'])); break
-os.makedirs(os.path.dirname(__file__) + '/../src/data', exist_ok=True)
 n0 = cuts[-1]['start'] + cuts[-1]['frames']
-json.dump(dict(id=spec['id'], fps=FPS, frames=n0, bild=n0 + spec.get('nachlauf', 0), abspann=spec.get('abspann', 0), cuts=cuts, words=words), open(os.path.dirname(__file__) + f"/../src/data/{spec['id']}.json", 'w'), ensure_ascii=False, indent=1)
+if __name__ == '__main__':
+    meta = json.dumps(dict(id=spec['id'], fps=FPS, frames=n0, bild=n0 + spec.get('nachlauf', 0), abspann=spec.get('abspann', 0), cuts=cuts, words=words, kamera='@K@'), ensure_ascii=False, indent=1)
+    open(os.path.dirname(__file__) + f"/../src/data/{spec['id']}.json", 'w').write(meta.replace('"@K@"', json.dumps([kamera(f) for f in range(n0 + spec.get('nachlauf', 0))], separators=(',', ':'))))
 print('fertig', spec['id'], n0, 'Frames', '+', spec.get('nachlauf', 0))
