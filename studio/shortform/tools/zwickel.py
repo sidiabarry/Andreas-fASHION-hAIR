@@ -10,6 +10,7 @@ Ausnahme: "Haut", die ganz in einem Rest liegt, ist die Wand im Widerschein des 
 import cv2, numpy as np
 el = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 glatt = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+_T = np.linspace(0, 1, 1025).astype(np.float32); _VOR = lambda y: np.interp(y, glatt(glatt(_T, .07, .93), .12, .88), _T)      # Deckung so vorgeben, dass nach build.freistellung (schaerft Kanten zweimal) genau y herauskommt
 
 def reste(f, a, haar, zone, felder=(), haut=None, blau=None):
     """f Bild, a Deckkraft 0..1, haar Maske 0..255, haut und blau = wo sicher Haut oder Haar steht (Frei.eigen). Gibt die Maske der Reste zurueck (0/1)."""
@@ -279,19 +280,66 @@ def schwarzer_stoff(F, G, frei, roh):
     n, lab, st, _ = cv2.connectedComponentsWithStats((frei.schwarz(F, G) & (roh > .5)).astype(np.uint8), connectivity=8); gross = st[:, 4] > 200; gross[0] = False
     return np.minimum(roh, glatt(cv2.GaussianBlur(cv2.dilate(gross[lab].astype(np.uint8), el(7)).astype(np.float32), (0, 0), 1.0), .3, .7)).astype(np.float32)
 
-def auslauf(f, a, haar, frei, felder, k):
-    """Felder "auslauf" des Schnitts [x0, y0, x1, y1, von, bis, breite]: Dort schwingt Haar so schnell, dass es im Film ueber der Wand verwischt. Im rohen Bild
-    geht es dabei ohne Kante in die Wand ueber. Freigestellt und gefaerbt stuende es als braune Schaufel mit scharfem Rand da. Hier faellt die Deckung des
-    Haars zum offenen Raum hin ueber `breite` Quellpixel weich ab, so lang wie die Bewegungsunschaerfe. Kleidung und Haut behalten ihre Kante."""
+def _weiter(frei, weit=45):
+    """Der leere Raum, ein Stueck ueber den je gesehenen Rand hinaus fortgesetzt, Farbe aus der Umgebung: Zwischen zwei bekannten Stuecken Wand klemmt sonst eine
+    schmale Tasche, in der die Mischung nicht aufzuloesen ist, und genau dort bleibt eine harte Zacke im weichen Haar stehen. Gibt (wo, Farbe) zurueck."""
+    if not hasattr(frei, 'w'):
+        w = frei.v.astype(np.float32); p = frei.p * w[..., None]
+        for s in (4, 12, 36):
+            nb, nw = cv2.GaussianBlur(p, (0, 0), s), cv2.GaussianBlur(w, (0, 0), s); neu = (w < .5) & (nw > .04); p[neu] = nb[neu] / nw[neu][:, None]; w[neu] = 1
+        frei.w = (w > .5) & (cv2.distanceTransform((~frei.v).astype(np.uint8), cv2.DIST_L2, 5) <= weit), p
+    return frei.w
+
+def schwung(f, a, haar, frei, v, felder=(), k=0):
+    """Schwingendes Haar verwischt im Film: An den Spitzen und zwischen den aeusseren Straehnen sieht man Haar und Wand zugleich. Eine Maske kennt dort nur
+    Haar oder nicht Haar und schneidet eine braune Schaufel aus. Weil die Kamera steht, ist der leere Raum dahinter bekannt, und die Mischung laesst sich
+    aufloesen: Bild = Anteil * Haar + (1 - Anteil) * Raum. Der Anteil wird zur Deckung, der Raum wird aus der Farbe herausgerechnet. Haar ist die Haarfarbe
+    aus dem Inneren daneben, es kommt nichts dazu, was nicht gefilmt ist. v = Tempo je Stelle (Umzug.tempo, halbe Groesse): Gerechnet wird nur, wo das Haar
+    schnell ist, und nur so tief ins Haar hinein, wie es sich bewegt. Ruhiges Haar behaelt seine Kante. Sehen Haar und Raum gleich aus, sagt die Mischung
+    nichts: Dort laeuft nur der Umriss aus. Ein Feld "auslauf" (letzte Zahl = Breite in Quellpixeln) sagt von Hand, wie weit, wo der Fluss das Tempo nicht findet.
+    Breite 0 schaltet die Regel dort ab: eine schnelle Hand unter der Haarmaske, deren Hautton dem braunen Blatt dahinter gleicht. Eine negative Breite schaltet
+    nur das Entmischen ab, der Umriss laeuft weiter aus: Haar im Schatten vor gleich heller Wand saehe sonst wie Glas aus. War der Raum hinter dem
+    Haar nie zu sehen, laesst er sich nicht herausrechnen, dann laeuft im Feld nur der Umriss aus.
+    Gibt (Deckung, Zuschlag auf das Bild) zurueck; Zuschlag None = nichts zu tun."""
     z = [q for q in felder if q[4] <= k <= q[5]]
-    if not z or haar is None: return a
-    B = np.zeros(a.shape, np.float32)
-    for x0, y0, x1, y1, _, _, b in z: B[y0:y1, x0:x1] = np.maximum(B[y0:y1, x0:x1], b)
-    B = cv2.GaussianBlur(B, (0, 0), 12); F = f.astype(np.float32); G = frei.abgleich(F, (a * 255).astype(np.uint8)); haut = np.where(frei.v, frei.eigen(F, frei.verhaeltnis(F, G))[0], frei.haut(F, .15, 20))
-    n, lab, st, _ = cv2.connectedComponentsWithStats((frei.schwarz(F, G) | haut).astype(np.uint8), connectivity=8); gross = st[:, 4] > 150; gross[0] = False
-    weich = (cv2.dilate(haar, el(25)) > 90) & (cv2.dilate(gross[lab].astype(np.uint8), el(5)) == 0); weich = cv2.GaussianBlur(weich.astype(np.float32), (0, 0), 1.2)
-    d = cv2.distanceTransform(1 - ((a < .5) & frei.v).astype(np.uint8), cv2.DIST_L2, 5)
-    return (a * (1 - weich * glatt(B, 1, 3) * (1 - glatt(d, 0, np.maximum(B, 1))))).astype(np.float32)
+    if haar is None or (v is None and not z): return a, None
+    raum, leer = _weiter(frei); H, W = a.shape; h = (haar > 127).astype(np.uint8); V = np.zeros(a.shape, np.float32)
+    if z and not raum.all():                                                                                          # im Feld, aber hinter dem Haar ist der leere Raum nie zu sehen gewesen: Herausrechnen geht nicht, der Umriss laeuft trotzdem aus
+        B = np.zeros(a.shape, np.float32)
+        for x0, y0, x1, y1, _, _, b in z: B[y0:y1, x0:x1] = np.maximum(B[y0:y1, x0:x1], b)
+        u = cv2.GaussianBlur(((B > 0) & ~raum & (cv2.dilate(haar, el(5)) > 90)).astype(np.float32), (0, 0), 2)
+        a = (a * _VOR(1 - u * (1 - np.clip(cv2.distanceTransform((a > .5).astype(np.uint8), cv2.DIST_L2, 5) / np.maximum(B, 1), 0, 1)))).astype(np.float32)
+    if v is not None:
+        hs = cv2.erode(cv2.resize(h, (v.shape[1], v.shape[0]), interpolation=cv2.INTER_NEAREST), el(5)).astype(np.float32); n = cv2.GaussianBlur(hs, (0, 0), 6)
+        V = cv2.resize(np.where(n > .02, cv2.GaussianBlur(v * hs, (0, 0), 6) / np.maximum(n, .02), 0), (W, H), interpolation=cv2.INTER_LINEAR)
+    if z:
+        B = np.zeros(a.shape, np.float32)
+        for x0, y0, x1, y1, _, _, b in z: B[y0:y1, x0:x1] = np.maximum(B[y0:y1, x0:x1], 2 * b)
+        V = np.maximum(V, cv2.GaussianBlur(B, (0, 0), 12))
+    schnell = glatt(V, 5, 15)
+    if schnell.max() < .05: return a, None
+    F = f.astype(np.float32); G = frei.abgleich(F, (a * 255).astype(np.uint8)); P = leer * G; haut = np.where(frei.v, frei.eigen(F, frei.verhaeltnis(F, G))[0], frei.haut(F, .15, 20))
+    _, lab, st, _ = cv2.connectedComponentsWithStats((frei.schwarz(F, G) | haut).astype(np.uint8), connectivity=8); gross = st[:, 4] > 150; gross[0] = False
+    nah = (cv2.dilate(haar, el(25)) > 90) & (cv2.dilate(gross[lab].astype(np.uint8), el(5)) == 0)                       # Kleidung und Haut behalten ihre Kante
+    d = cv2.distanceTransform(1 - ((a < .5) & raum).astype(np.uint8), cv2.DIST_L2, 5); weit = np.clip(1.8 * V, 12, 64)
+    w = schnell * (1 - glatt(d, .6 * weit, weit)) * cv2.GaussianBlur((nah & raum).astype(np.float32), (0, 0), 1.2)
+    for x0, y0, x1, y1, _, _, b in z:                                                                                   # Breite 0: hier laeuft nichts aus
+        if b == 0: aus = np.zeros(a.shape, np.float32); aus[y0:y1, x0:x1] = 1; w = w * (1 - cv2.GaussianBlur(aus, (0, 0), 3))
+    if w.max() < .05: return a, None
+    kern = (cv2.erode(h, el(29)) * (d > np.minimum(.8 * V, 40)) * nah).astype(np.float32); mittel = lambda s: (cv2.GaussianBlur(F * kern[..., None], (0, 0), s), cv2.GaussianBlur(kern, (0, 0), s)[..., None])
+    (n1, g1), (n2, g2) = mittel(14), mittel(45); t = glatt(g1, .02, .15); P = cv2.GaussianBlur(P, (0, 0), 2.5)          # weich: feine Linien der Fussleiste ueberleben hinter dem Haar die Kompression nicht
+    D = t * n1 / np.maximum(g1, 1e-3) + (1 - t) * n2 / np.maximum(g2, 1e-3) - P; C = (D * D).sum(-1); roh = ((cv2.GaussianBlur(F, (0, 0), 2) - P) * D).sum(-1) / np.maximum(C, 1)
+    Dc = D - D.mean(-1, keepdims=True); Cc = (Dc * Dc).sum(-1); Fc = cv2.GaussianBlur(F, (0, 0), 2) - P; gc = glatt(np.sqrt(Cc), 15, 30)
+    roh = np.maximum(roh, gc * (Fc * Dc).sum(-1) / np.maximum(Cc, 1) + (1 - gc) * roh)                                  # Schatten im Haar ist dunkler, aber haarfarben: Wo Haar und Raum verschieden bunt sind, zaehlt auch die Farbrichtung allein
+    fremd = cv2.morphologyEx(((roh * np.sqrt(C) < -14) & (F @ _Y < 85) & (a > .5)).astype(np.uint8), cv2.MORPH_OPEN, el(3)); w = w * (1 - cv2.GaussianBlur(cv2.dilate(fremd, el(13)).astype(np.float32), (0, 0), 1.5))     # dunkler als Raum und Haar: keine Mischung aus beiden, sondern Kleidung
+    gut = cv2.GaussianBlur((glatt(np.sqrt(C), 45, 85) * (g2[..., 0] > 1e-3)).astype(np.float32), (0, 0), 3); anteil = np.clip(roh / .94 - .04, 0, 1)
+    for x0, y0, x1, y1, _, _, b in z:                                                                                   # negative Breite: hier wird nichts entmischt, nur der Umriss laeuft aus
+        if b < 0: zu = np.zeros(a.shape, np.float32); zu[y0:y1, x0:x1] = 1; gut = gut * (1 - cv2.GaussianBlur(zu, (0, 0), 3))
+    anteil = 1 - gut * (1 - cv2.morphologyEx(anteil.astype(np.float32), cv2.MORPH_CLOSE, el(5)))                       # einzelne Punkte sind Rauschen, keine Luecken
+    rand = np.clip(d / (gut * np.clip(.5 * V, 1, 5) + (1 - gut) * np.clip(.5 * V, 1, 28)), 0, 1)                        # der Umriss selbst: gemessen genuegen wenige Pixel, sonst laeuft er ueber die halbe Bewegung aus
+    drin = glatt(cv2.GaussianBlur(haar.astype(np.float32) / 255, (0, 0), 1.2), .5, .95)                                 # nur was danach auch Haarfarbe bekommt, wird vom Raum befreit
+    o = w * (1 - anteil); zu = drin * o * anteil / np.maximum(1 - o, .03)                                               # gezeigte Farbe = (Bild - o * Raum) / (1 - o); wo nur Raum ist, bleibt er Raum
+    return (a * _VOR(1 - w * (1 - anteil * rand))).astype(np.float32), cv2.GaussianBlur(np.clip(zu, 0, 1)[..., None] * D, (0, 0), .8).astype(np.float32)
 
 def weg(f, a, haar, frei, c, k=0, m=None):
     """Reste entfernen. Weitere Felder je Schnitt, [x0,y0,x1,y1,von,bis,wert] in Quellpixeln und Bildern des Schnitts (von, bis, wert duerfen fehlen):

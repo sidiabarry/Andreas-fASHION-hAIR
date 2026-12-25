@@ -1,6 +1,6 @@
 # Shortform-Strategie für Andrea's Fashion Hair
 
-Stand: 24. Dezember 2026. Quelle für alle Produktangaben ist der Live-Shop andreasfashionhair.com.
+Stand: 25. Dezember 2026. Quelle für alle Produktangaben ist der Live-Shop andreasfashionhair.com.
 
 **Der Kern:** Jedes Video nimmt genau eine Angst und widerlegt sie mit echtem Haar im Bild.
 
@@ -13,7 +13,7 @@ Wer 490 € für ein Haarteil ausgibt, kauft nach dem Moment, in dem die letzte 
 | „Perücke? So weit bin ich nicht." | Ein kleines Teil in der Hand, das eigene Haar bleibt | Reel 1 „Ihr Joker" | Produktseite | fertig |
 | „Ist das wirklich Echthaar?" | Haar schwingt, fällt, glänzt ganz nah | Reel 4 „Ist das echt?" | Produktseite | fertig |
 | „Das kann ich nicht allein." | Fünf Klicks, dann sitzt es | Reel 2 „Fünf Klicks" | Produktseite | fertig |
-| „Meine Farbe gibt es nicht." | Das echte Haar bleibt, wie es ist. Daneben gezeichnete Mustersträhnen in anderen Farben, dann Farbberatung | Reel 3 „Nicht deine Farbe?" | WhatsApp | fertig |
+| „Meine Farbe gibt es nicht." | Das echte Haar bleibt, wie es ist. Daneben gezeichnete Mustersträhnen in anderen Farben. Die Schlusskarte führt zur Farbberatung | Reel 3 „Nicht deine Farbe?" | WhatsApp | fertig |
 | „Das sieht man doch." | Oberkopf von oben, bei Tageslicht, ein Finger fährt durch den Scheitel | „Von oben" | Produktseite | **drehen, Priorität hoch** |
 | „490 € und dann passt es nicht?" | Andrea filmt das Stück vor dem Versand bei Tageslicht | „Bevor es zu dir reist" | Kasse, Tageslichtvideo | drehen |
 | „Und wenn es jemand mitbekommt?" | Der neutrale Karton geht auf die Reise | „Was außen draufsteht? Nichts." | Produktseite | drehen |
@@ -160,6 +160,8 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 
 **Zu den 99 %:** Kein ehrliches Studio kann 99 % Haltequote als Durchschnitt versprechen. Ein Anbieter nennt für 30-Sekunden-Videos 18 bis 24 % vollständig gesehen als Durchschnitt und mehr als 45 % als Wert der besten 5 %. Nach drei Sekunden sind im Schnitt noch 50 bis 58 % da, bei guten Videos 60 bis 70 % (Anbieterangabe, nicht unabhängig geprüft). Unser Ziel für die ersten Reels: drei von fünf bleiben nach drei Sekunden. Wir bauen so, dass jede Szene die nächste ankündigt, und messen dann.
 
+**Zwei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp. In der Woche von Reel 3 tauschen sie die Plätze. Beide Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`.
+
 **Links messen:** An jeden Link im Profil und in Stories kommt ein Kürzel, zum Beispiel
 `https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=joker`
 
@@ -195,13 +197,13 @@ Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzl
 - **Musik:** Die Musik in den Reels ist selbst erzeugt und frei nutzbar. Trend-Songs dürfen Geschäftskonten meist nicht verwenden.
 - **Einzelstück:** Der Preis und das Wort „Einzelstück" stimmen nur, solange Artikel 422 verfügbar ist. Nach dem Verkauf Schlusskarte auf „Auf Maß" ändern.
 - **Keine Heilversprechen,** keine Aussagen zu Krankenkassen, kein „Bestseller" ohne Zahlen, keine Bewertungen ohne Prüfung.
-- **Fotos von Kundinnen:** Bilder von Haarausfall können Gesundheitsdaten sein. Vor der Farbberatung kurz informieren, ausdrücklich einwilligen lassen, danach löschen.
+- **Fotos von Kundinnen:** Bilder von Haarausfall können Gesundheitsdaten sein. Vor der Farbberatung kurz informieren, ausdrücklich einwilligen lassen, danach löschen. Die Nachricht dafür steht in `REELS-1-BIS-4-TEXTE.md`.
 - **Vorher und Nachher** nur mit schriftlicher Freigabe der gezeigten Person.
 - **KI-Kennzeichnung:** Die Reels zeigen echte Aufnahmen. Vergrößern, Entrauschen, Schärfen und Farbkorrektur gelten nach den Leitlinien der EU-Kommission zu Artikel 50 der KI-Verordnung als übliche Bearbeitung und brauchen keine Kennzeichnung, solange Person und Produkt so gezeigt werden, wie sie sind. Instagram, TikTok und YouTube ziehen die Grenze an derselben Stelle. Wir nennen die Reels trotzdem nirgends „unbearbeitet". Reel 3 zeigt andere Farben nur als gezeichnete Mustersträhnen neben dem echten Haar, das gefilmte Haar wird nicht umgefärbt. Reel 4 zeigt in der Lupe ein echtes Atelierfoto desselben Stücks, im Bild so beschriftet. Eine Kennzeichnung für veränderte Inhalte ist nach unserer Einschätzung bei keinem der vier Reels nötig (im Zweifel prüft das die Kanzlei).
 
 **Wo die Technik schieflegen kann**
 
-- *Verzerrung:* Freistellung und Belichtung arbeiten bei dunkler Haut oft schlechter. Andreas Hautton wird deshalb nie automatisch aufgehellt und in jedem Reel angesehen. Die Spracherkennung verhört sich bei Akzent, jedes Wort wird gegengelesen.
+- *Verzerrung:* Freistellung und Belichtung arbeiten bei dunkler Haut oft schlechter. Andreas Haut wird deshalb nicht gezielt aufgehellt. Über das ganze Bild läuft nur eine leichte Kontrastkurve, die mittlere Helligkeit der Haut bleibt gleich (gemessen über alle 30 Schnitte: L* 52,9 vorher, 53,0 nachher). Angesehen wird sie in jedem Reel. Die Spracherkennung verhört sich bei Akzent, jedes Wort wird gegengelesen.
 - *Verzerrung beim Hochrechnen:* Das Netz, das die Bilder vergrößert, glättet feine Hautstruktur stärker als Kanten. Deshalb wird jedes Reel neben dem Rohbild angesehen, und ein Gesicht wird nie nachgezeichnet.
 - *Veränderung über Zeit:* Plattformen ändern Formate und Sicherheitszonen. Vor jeder neuen Serie ein Testvideo auf dem Handy prüfen.
 - *Mensch entscheidet:* Andrea vergleicht die Haarfarbe im Reel mit dem Stück in der Hand am Fenster und gibt Wortlaut und Bild frei. Erst dann wird gepostet.

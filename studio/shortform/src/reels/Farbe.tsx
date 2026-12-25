@@ -66,7 +66,7 @@ export const Farbe: React.FC = () => {
         }
       />
       <Endkarte at={E - 9} foto="haar" titel={<>Auf <i>Maß.</i></>} fakten={['Farbe', 'Länge', 'Struktur']}
-        extra={<div style={{fontFamily: SANS, fontSize: 38, lineHeight: 1.36, color: C.muted, fontWeight: 480}}><span style={{color: C.ink, fontWeight: 600}}>Gefertigt in 15 bis 20 Werktagen</span><br />Tageslichtvideo vor dem Versand</div>} />
+        extra={<div style={{fontFamily: SANS, fontSize: 38, lineHeight: 1.36, color: C.muted, fontWeight: 480}}><span style={{color: C.ink, fontWeight: 600}}>Farbberatung per WhatsApp</span><br />Gefertigt in 15 bis 20 Werktagen</div>} />
     </AbsoluteFill>
   );
 };

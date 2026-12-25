@@ -7,6 +7,7 @@ wegnimmt, haelt ihn darum immer wieder halb fuer Wand: Uebrig bleiben Sicheln un
 src/data/ohrring.json: "anker" = von Hand gesetzt, je Abschnitt {"von", "bis", "punkte": [[bild, x, y], ...]} in Bildern der Originaldatei und
 Quellpixeln (576 x 1024). "bahn" = das Ergebnis dieses Aufrufs, {bild: [[x, y], ...]}. Weil die Bilder des Originals zaehlen, gilt die Bahn in
 jedem Reel, das dieselbe Stelle zeigt. Neues Video: anker leeren, je Szene zwei bis drei Punkte setzen, aufrufen, Kontrollbild ansehen.
+Ist kein Ohrring zu sehen, bleibt anker leer: Trotzdem aufrufen, sonst gilt die Bahn des alten Videos weiter und stellt dort Wand frei.
 """
 import sys, os, json
 import cv2, numpy as np
@@ -43,7 +44,7 @@ def abschnitt(B, t):
 if __name__ == '__main__':
     ziel = os.path.dirname(os.path.abspath(__file__)) + '/../src/data/ohrring.json'; J = json.load(open(ziel)); noetig = {f for t in J['anker'] for f in range(t['von'], t['bis'] + 1)}
     v = cv2.VideoCapture(sys.argv[1] + '/original.mp4'); B, roh = {}, {}
-    for f in range(max(noetig) + 1):                                                  # der Reihe nach: Springen landet wegen der ungleichen Zeitstempel ein Bild daneben
+    for f in range(max(noetig, default=-1) + 1):                                                  # der Reihe nach: Springen landet wegen der ungleichen Zeitstempel ein Bild daneben
         if not v.grab(): break
         if f in noetig: b = v.retrieve()[1]; roh[f] = b[440:600].copy(); b[:440] = b[600:] = 0; B[f] = cv2.resize(cv2.GaussianBlur(b, (0, 0), .6)[:640], None, fx=G, fy=G, interpolation=cv2.INTER_CUBIC).astype(np.float32)
     bahn = {}
@@ -52,7 +53,7 @@ if __name__ == '__main__':
     zeile = lambda t: '  ' + json.dumps(t, separators=(', ', ': '))
     open(ziel, 'w').write('{\n "anker": [\n' + ',\n'.join(zeile(t) for t in J['anker']) + '\n ],\n "bahn": ' + json.dumps({str(f): bahn[f] for f in sorted(bahn)}, separators=(',', ':')) + '\n}\n')
     print(len(bahn), 'Bilder mit Ohrring aus', len(J['anker']), 'Abschnitten')
-    if len(sys.argv) > 2:
+    if len(sys.argv) > 2 and bahn:
         Z = []
         for f in sorted(bahn)[::4]:
             for x, y in bahn[f]:

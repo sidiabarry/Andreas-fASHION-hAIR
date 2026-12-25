@@ -94,10 +94,19 @@ class Umzug:
         fl = self.fluss[j, q]
         return cv2.remap(m, self.x + fl[..., 0], self.y + fl[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
+    def tempo(self, wahl):
+        """Wie schnell sich das Bild an jeder Stelle bewegt, in Quellpixeln je Bild (Mittel aus dem Fluss zu beiden Nachbarbildern), in halber Groesse."""
+        g = {j: cv2.resize(b, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for j, b in self.grau.items()}; R = []
+        for k in wahl:
+            j = self.J[k]; T = [2 * np.hypot(*cv2.split(self.dis.calc(g[j], g[q], None))) for q in (j - 1, j + 1) if q in g]
+            R.append(np.mean(T, 0).astype(np.float32) if T else None)
+        return R
+
     def __call__(self, lesen, wahl, grob=False):
         """lesen(n) liefert die Masken der Arbeitsbilder ab f0. Ergebnis: die Masken zu den Originalbildern J[k] fuer k in wahl."""
         Mw = list(lesen(len(self.J) + 3))
-        if grob and len(Mw) > 1: Mw[0] = Mw[1]                                # das erste Bild einer Verfolgung ist nur grob
+        if grob and len(Mw) > 1:                                              # das erste Bild einer Verfolgung ist nur grob: die Maske des zweiten, entlang der Bewegung zurueckgezogen
+            i = {INV[j] - self.f0: j for j in self.grau if j in INV}; Mw[0] = self.zieh(Mw[1], i[0], i[1]) if 0 in i and 1 in i else Mw[1]
         da = lambda j: j in INV and 0 <= INV[j] - self.f0 < len(Mw); R = []
         for k in wahl:
             j = self.J[k]
@@ -133,13 +142,14 @@ def bilder(c, f0, n, nur=None):
         HM = zu(lambda m: clip(f"{src}/{extra['datei']}", off(extra), m, True, True), w, off(extra) == 0) if extra else leer
         PM = zu(lambda m: clip(person, off(extra), m, True, True), w, off(extra) == 0) if person else leer
         AM = zu(lambda m: clip(f"{src}/{arm['datei']}", off(arm), m, True, True), w) if arm else leer      # Hand, die der Freistellung fehlt
+        TP = zu.tempo(w) if extra and SCHWUNG else leer
         del Or, zu
     else:                                                                             # ohne Originaldatei: die Bilder der Arbeitskopie
         nr = lambda k: f0 + k; F, M = hol(clip(src + '/base30.mp4', f0, n)), hol(matte(f0, n))
         FD = hol(clip(src + '/base30d.mp4', f0, n)) if os.path.exists(src + '/base30d.mp4') else F        # entblockte Quelle fuer das Bild, die rohe fuer die Masken
         HM = hol(clip(f"{src}/{extra['datei']}", off(extra), n, True)) if extra else leer
         PM = hol(clip(person, off(extra), n, True)) if person else leer
-        AM = hol(clip(f"{src}/{arm['datei']}", off(arm), n, True)) if arm else leer  # Hand, die der Freistellung fehlt
+        AM = hol(clip(f"{src}/{arm['datei']}", off(arm), n, True)) if arm else leer; TP = leer  # Hand, die der Freistellung fehlt
         if extra and off(extra) == 0 and w[:2] == [0, 1]: HM[0], PM[0] = HM[1], PM[1]      # das erste Bild der Verfolgung ist nur grob
     if extra and extra.get('spitzen'):                                                # die beiden oberen Spitzen der V-Montur samt Clips gehoeren zum Haarteil
         t = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../src/data/spur-v-topper.json'))['back']; q = lambda n, k: np.array(t['pts'][n][min(len(t['pts'][n]) - 1, max(0, f0 + k - t['start']))]) * .5333
@@ -149,15 +159,28 @@ def bilder(c, f0, n, nur=None):
                 a, b = q(o_, k), q(u_, k); r = a + (a - b) / np.linalg.norm(a - b) * 17
                 cv2.line(h, tuple(int(v) for v in r), tuple(int(v) for v in a * .35 + b * .65), 255, 33, cv2.LINE_AA)
             HM[i] = h
-    if c.get('ohne'):                                                                 # Vieleck, in dem kein Haar liegt (Moebelkante neben dem Arm)
+    def vieleck(name, k, weich=2):
+        """Feld `name` des Schnitts fuer Bild k, am Rand weich: ein Vieleck an Schluesselbildern [[k, [x, y], ...], ...], alle mit gleich vielen Ecken. Dazwischen wandert es gleichmaessig mit, davor und danach gibt es None.
+        "lampe": Haar, das die Deckenlampe trifft (Natur, "lampe"). "fehlt": Haar, das der verfolgten Maske fehlt. "ohne": Wand, die sie faelschlich mitnimmt.
+        "bleibt": Hier steht das Rohbild, samt der echten Wand darin: Eine Straehne vor gleich heller Wand laeuft so aus, wie sie gefilmt ist."""
+        z = c.get(name) or [[0]]
+        if len(z[0]) < 4 or not z[0][0] <= k <= z[-1][0]: return None
+        i = max(n for n, q in enumerate(z) if q[0] <= k); u, v = z[i], z[min(i + 1, len(z) - 1)]; t = (k - u[0]) / max(v[0] - u[0], 1)
+        d = np.zeros(M[0].shape[:2], np.float32); cv2.fillPoly(d, [np.round((1 - t) * np.float32(u[1:]) + t * np.float32(v[1:])).astype(np.int32)], 1)
+        return cv2.GaussianBlur(d, (0, 0), weich)
+    steht = bool(c.get('ohne')) and not isinstance(c['ohne'][0][1], list); wandert, sanft = 'wand' if c.get('wand') else 'ohne' if c.get('ohne') and not steht else None, c.get('ohne_weich', WAND)      # "wand" = wanderndes "ohne" in einem Schnitt, der schon ein festes hat
+    if steht:                                                                          # Vieleck, in dem kein Haar liegt (Moebelkante neben dem Arm)
         raum = cv2.imread(src + '/platte.png').astype(np.float32)
-        zu = cv2.fillPoly(np.zeros_like(M[0]), [np.array(c['ohne'], np.int32)], 255); HM = [h if h is None else np.minimum(h, 255 - zu) for h in HM]
-    if extra and nur is None and c.get('zimmer') is not False: HM = zwickel.zimmer(F, HM, PM, M, c.get('zimmer', ()))      # was unter der Haarmaske stehendes Zimmer ist, wird nicht wie Haar gefaerbt (braucht die Nachbarbilder). false: in diesem Schnitt aus
+        zu = cv2.fillPoly(np.zeros_like(M[0]), [np.array(c['ohne'], np.int32)], 255); HM = [h if h is None or k < c.get('ohne_ab', 0) else np.minimum(h, 255 - zu) for k, h in zip(w, HM)]
+    if extra and nur is None and c.get('zimmer') is not False:                        # was unter der Haarmaske stehendes Zimmer ist, wird nicht wie Haar gefaerbt (braucht die Nachbarbilder). false: im ganzen Schnitt aus, "zimmer_aus": in diesen Bildern (dort steht die Wandlinie von Hand, "ohne")
+        aus = c.get('zimmer_aus', ()); HM = [h if k in aus else z for k, h, z in zip(w, HM, zwickel.zimmer(F, HM, PM, M, c.get('zimmer', ())))]
+    if c.get('fehlt'):                                                                # Haar, das die Verfolgung verloren hat, kommt zur Haarmaske dazu. Nach `zimmer`: Was von Hand eingetragen ist, nimmt die Raumregel nicht wieder heraus
+        HM = [h if h is None or v is None else np.maximum(h, (v * 255).astype(np.uint8)) for h, v in zip(HM, (vieleck('fehlt', k, 4) for k in w))]
     if ORIGINAL: c = {**c, 'ohren': {k: OHR.get(str(nr(k)), ()) for k in w}}           # wo in diesem Bild ein Ohrring sitzt (zwickel.weg stellt ihn frei)
     A0 = [frei(f, m, h, p) / 255 for f, m, h, p in zip(F, M, HM, PM)]
-    def ohne(f, a, h, r):
+    def ohne(f, a, h, r, k):
         """Im gesperrten Vieleck faellt weg, was dem leeren Raum gleicht oder weder Haut noch schwarze Kleidung ist."""
-        if not c.get('ohne'): return a
+        if not steht or k < c.get('ohne_ab', 0): return a
         g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); lum, rot = g @ np.array([.114, .587, .299], np.float32), g[..., 2] - g[..., 1]
         gleich = np.abs(g - cv2.GaussianBlur(raum, (0, 0), 1.6)).max(2) < 30; sicher = frei.motiv(f, (a * 255).astype(np.uint8)); weg = (zu > 0) & (lum > 50) & (rot < 24) & (gleich | (lum > 150) & (rot < 12)) & ~sicher
         ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)); nah = lambda x, k: cv2.dilate(x, ell(k)) > 0
@@ -173,40 +196,59 @@ def bilder(c, f0, n, nur=None):
         gut = np.maximum(gut, smooth(cv2.GaussianBlur(sicher.astype(np.float32), (0, 0), 1), .2, .6)); a = np.where(zu > 0, a * gut, a).astype(np.float32); _, l, st, _ = cv2.connectedComponentsWithStats((a < .5).astype(np.uint8), connectivity=4)      # Splitter weg, kleine Loecher zu
         loch = np.isin(l, [k for k in range(1, len(st)) if st[k, 4] < 900]) & (zu > 0)
         return np.maximum(a, cv2.GaussianBlur(cv2.dilate(loch.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .8))
+    def wand(f, k):
+        """Wanderndes "ohne": Wand, die im Rohfilm so hellgrau ist wie das Haar daneben und deshalb in der Haarmaske steckt. Alles Helle und Farblose im Vieleck ist Wand; schwarze Kleidung,
+        Leder und Haut bleiben. Wirkt als Letztes auf die fertige Deckung, damit das Haar so allmaehlich in die Wand uebergeht, wie es gefilmt ist ("ohne_weich" = Weichheit des Randes in Quellpixeln)."""
+        v = vieleck(wandert, k, sanft) if wandert else None
+        if v is None: return None
+        g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); return v * smooth(g @ np.array([.114, .587, .299], np.float32), 55, 105) * (1 - smooth(g[..., 2] - g[..., 1], 16, 28))
     voll = lambda a, h: a * 255 if h is None else np.maximum(a * 255, h)
     def fertig(f, a, h8, r, k, g=None, m=None):
         """Deckung ohne geschlossene Spalten, dazu aus zwickel.spalt: die Spalten, die dieses Bild schliessen wuerde, und wo es eine Fuellung zulaesst."""
         h = 0 if h8 is None else h8.astype(np.float32) / 255
         if h8 is not None: a = np.maximum(a, smooth(h, .35, .75))
         if r is not None: a = np.maximum(a, smooth(r.astype(np.float32) / 255, .35, .75))
-        a = ohne(f, a, h, r)
+        a = ohne(f, a, h, r, k)
         if h8 is None: return a, None, None
         a = zwickel.weg(f, a, h8, frei, c, k, m)
         return (a, *zwickel.spalt(f, a, h8, None if g is None else srgb(lin(tief.klar) * g), tief.v)) if SPALT else (a, None, None)
     tief = Raum(f'{src}/platte.png', float(spec.get('unschaerfe', 5)))                # der leere Raum, unscharf
     G = np.array([tief.licht(f, voll(a, h).astype(np.uint8)) for f, a, h in zip(F, A0, HM)], np.float32)
     if nur is None: G = glatt(G)
-    if c.get('haut'):                                                                 # Rechtecke, in denen Hand oder Arm in der Haarmaske liegt
-        look.streng = np.zeros(M[0].shape[:2], np.float32)
-        for x0, y0, x1, y1 in c['haut']: look.streng[y0:y1, x0:x1] = 1
-        look.streng = cv2.GaussianBlur(look.streng, (0, 0), 4)
-    def haarteil(k):
-        """Felder "haarteil" des Schnitts fuer Bild k, am Rand weich, dazu ihre Farbgrenze: Stuecke des Haarteils, die der verfolgten Haarmaske fehlen (Natur._nachtrag)."""
-        z = [q for q in c.get('haarteil', ()) if len(q) < 6 or q[4] <= k <= q[5]]
+    def feld(name, k, weich, wert=None):
+        """Felder `name` des Schnitts fuer Bild k als Karte mit weichem Rand: 1 im Feld, mit `wert` der siebte Eintrag des Feldes (`wert` gilt, wenn er fehlt). Ohne Feld None."""
+        z = [q for q in c.get(name, ()) if len(q) < 6 or q[4] <= k <= q[5]]
         if not z: return None
-        d = np.zeros(M[0].shape[:2], np.float32); g = np.full_like(d, 4)
-        for x0, y0, x1, y1, *t in z: d[y0:y1, x0:x1] = 1; g[y0:y1, x0:x1] = np.maximum(g[y0:y1, x0:x1], t[2] if len(t) > 2 else 4)
-        return cv2.GaussianBlur(d, (0, 0), 3), g
+        d = np.zeros(M[0].shape[:2], np.float32)
+        for x0, y0, x1, y1, *t in z: d[y0:y1, x0:x1] = 1 if wert is None else t[2] if len(t) > 2 else wert
+        return cv2.GaussianBlur(d, (0, 0), weich)
+    def haarteil(k):
+        """Felder "haarteil" des Schnitts fuer Bild k, am Rand weich, dazu ihre Farbgrenze und ob dort auch Fliederfarbenes zaehlt: Stuecke des Haarteils, die der verfolgten Haarmaske fehlen (Natur._nachtrag).
+        Dazu "straehne": dasselbe als Vieleck [von, bis, Farbgrenze, [x, y], ...], fuer eine gezogene Straehne, die schraeg durchs Bild laeuft."""
+        z = [q for q in c.get('haarteil', ()) if len(q) < 6 or q[4] <= k <= q[5]]; vieleck = [q for q in c.get('straehne', ()) if q[0] <= k <= q[1]]
+        if not z and not vieleck: return None
+        d = np.zeros(M[0].shape[:2], np.float32); g = np.full_like(d, 4); b = np.zeros_like(d)
+        for x0, y0, x1, y1, *t in z:
+            d[y0:y1, x0:x1] = 1; g[y0:y1, x0:x1] = np.maximum(g[y0:y1, x0:x1], t[2] if len(t) > 2 else 4)
+            if len(t) > 3 and t[3]: b[y0:y1, x0:x1] = 1
+        for _, _, grenze, *ecken in vieleck:
+            v = cv2.fillPoly(np.zeros(d.shape, np.uint8), [np.array(ecken, np.int32)], 1) > 0; d[v] = b[v] = 1; g[v] = np.maximum(g[v], grenze)
+        return cv2.GaussianBlur(d, (0, 0), 3), g, b
     R = [fertig(f, a, h8, r, j, g, m) for j, f, a, h8, r, g, m in zip(w, F, A0, HM, AM, G, M)]
     SP = [x[1] for x in R] if nur is not None else zwickel.ruhig([x[1] for x in R], [x[2] for x in R], [x[0] for x in R])      # ueber die Zeit beruhigt: keine Spalte, die von Bild zu Bild auf- und zugeht
     R = [x[0] for x in R]
     DW = [None] * len(w) if nur is not None else zwickel.gewicht([zwickel.ring(f, tief.klar, tief.v) for f in F])       # wie frei der Knopf am Sofa steht, ueber den Schnitt beruhigt
-    for j, f, fd, a, h8, g, af, sp, dw in zip(w, F, FD, A0, HM, G, R, SP, DW):
+    for j, f, fd, a, h8, g, af, sp, dw, tp in zip(w, F, FD, A0, HM, G, R, SP, DW, TP):
         m8 = voll(a, h8)
         if sp is not None: af, sp = zwickel.schliesse(af, sp); m8 = np.maximum(m8, sp * 255)   # geschlossene Spalten gehoeren zum Motiv; ob dort Haar steht, entscheidet der Look an der Farbe (Natur._bis_zur_hand)
+        af, zu_ = zwickel.schwung(f, af, h8, frei, tp, c.get('auslauf', ()) if SCHWUNG else (), j)      # im Schwung verwischtes Haar laeuft weich aus; zu_: die Wand aus den Spitzen herausgerechnet
         af = zwickel.dinge(f, af, tief.klar, tief.v, dw)                              # der schwarze Knopf am Sofa gehoert zum Raum, auch wenn Haar oder Stoff daneben liegt
-        af = zwickel.auslauf(f, af, h8, frei, c.get('auslauf', ()), j)                # im schnellen Schwung verwischtes Haar laeuft weich aus (Felder "auslauf")
-        look.dazu = haarteil(j); O = look(f, m8, h8, gross(nr(j), fd))
+        da, wd = vieleck('bleibt', j, 4), wand(f, j)
+        if wd is not None: af = (af * (1 - wd)).astype(np.float32)
+        if da is not None: af, m8 = np.maximum(af, da), np.maximum(m8, da * 255); zu_ = None if zu_ is None else zu_ * (1 - da)[..., None]
+        look.streng, look.dazu = feld('haut', j, 4), haarteil(j)                      # "haut": hier liegt eine Hand oder ein Arm in der Haarmaske oder direkt daneben
+        look.montur, look.lauf, look.lampe = feld('montur', j, 4), feld('verlauf', j, 8, 24), vieleck('lampe', j); look.wand = None if da is None or wd is None else vieleck(wandert, j, sanft)       # "montur": helle Kante der Montur, keine Haut. "verlauf": Haar endet vor gleich grauer Wand
+        O = look(f, m8, h8, gross(nr(j), fd)) if zu_ is None else look(np.clip(f + zu_, 0, 255), m8, h8, np.clip(gross(nr(j), fd) + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255))
         if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)
             klein = cv2.resize(O, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA)
             neu = fx(klein, h8.astype(np.float32) / 255 * (1 if look.hand is None else 1 - look.hand), j, look.w)
@@ -221,6 +263,8 @@ for _w, _j in enumerate(ZEIT or []): INV.setdefault(_j, _w)                     
 _ohr = os.path.dirname(os.path.abspath(__file__)) + '/../src/data/ohrring.json'
 OHR = json.load(open(_ohr))['bahn'] if os.path.exists(_ohr) else {}         # Bild der Originaldatei -> Mittelpunkte der Ohrringe (tools/ohrring.py)
 SPALT = os.environ.get('SPALT', '1') != '0'                                 # schmale Spalten zwischen Haar und Hand schliessen (zwickel.spalt); SPALT=0 = aus
+WAND = float(os.environ.get('WAND', 6))                                     # so weich (Quellpixel) geht das Haargold am Rand eines wandernden "ohne" in die Wand ueber
+SCHWUNG = os.environ.get('SCHWUNG', '1') != '0'                             # verwischte Haarspitzen gehen weich in den Raum ueber (zwickel.schwung); SCHWUNG=0 = aus
 SCHAERFE = json.loads(os.environ.get('SCHAERFE', '[0.8, 0.3, 1.5]'))      # Schaerfe der hochgerechneten Bilder (look.scharf): fein, mittel, Schwelle; [0, 0, 0] = aus
 
 def gross(k, fd):

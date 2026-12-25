@@ -16,10 +16,10 @@ B, H = 576, 1024                                        # Quellgroesse, in der a
 el = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
 
 def deckung(pfad, kam):
-    """Die Deckung einer Ebene, ohne Kamerafahrt zurueck in Quellpixeln."""
+    """Die Deckung einer Ebene, ohne Kamerafahrt zurueck in Quellpixeln. Was die Kamera nicht zeigt, zaehlt als aussen."""
     a = cv2.imread(pfad, cv2.IMREAD_UNCHANGED)[..., 3]; s, tx, ty = kam; z = s * 1080 / B; g = a.shape[1] / 1080
     M = np.float32([[z * g, 0, (tx + (z - 1) / 2 + .5) * g - .5], [0, z * g, (ty + (z - 1) / 2 + .5) * g - .5]])
-    return cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), .8), M, (B, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    return cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), .8), M, (B, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=0)
 
 def funde(a):
     """(Art, x, y, Flaeche, fehlende Deckung) je Stelle."""

@@ -14,7 +14,7 @@ von a* und b* zu L* + 16 (im linearen Licht ein gemeinsamer Faktor fuer alle dre
 import sys, os, json, runpy, math
 import cv2, numpy as np
 hier = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, hier)
-ECHT = (49.0, 4.8, 21.0)                                                         # das echte Stueck, Mittel der vier Messwege (docs/HAARFARBE-422.md)
+ECHT = (49.0, 4.2, 21.0)                                                         # das echte Stueck, aus vier Messwegen zusammengefuehrt (docs/HAARFARBE-422.md). a* stand bis 25.12.2026 auf 4,8, das deckte kein Messweg
 bei = lambda L, f=ECHT: np.array([L, f[1] * (L + 16) / (f[0] + 16), f[2] * (L + 16) / (f[0] + 16)])    # dieselbe Farbe bei anderer Belichtung
 import colour, warnings; warnings.filterwarnings('ignore')
 src, pub, aus = sys.argv[1:4]; reels = sys.argv[4:]; FPS = 30

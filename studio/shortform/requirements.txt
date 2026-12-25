@@ -1,0 +1,10 @@
+# Python 3.13, nur Prozessor. torch ohne Grafikkarte: pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+torch==2.16.0          # Wortzeiten (align.py), Verfolgen (maske.py), Einzelbild-Netz (netze.py)
+transformers==5.27.1   # Wortzeiten, Verfolgen
+onnxruntime==1.32.0    # Personenmaske (matte.py)
+openvino==2026.5.1     # zeitliches Netz (zeitnetz.py)
+colour-science==0.4.7  # Farbmessung (farbprobe.py, farbbericht.py)
+faster-whisper==1.2.1  # Tonpruefung (tonpruefung.py)

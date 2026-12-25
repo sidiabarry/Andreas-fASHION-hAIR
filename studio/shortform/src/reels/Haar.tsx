@@ -95,11 +95,15 @@ export const Haar: React.FC = () => {
       {/* 4. Zweite Beobachtung, durch die Riesenlinse */}
       {f >= LINSE - 4 && f < WORT + 4 ? <Feld y={244}><Vergleich at={LINSE - 2} out={WORT - 5} verb={<Glaenzt at={LINSE + 1} size={146} />} /></Feld> : null}
       {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={FILM0} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={42 + Math.sin((f - LUPE) / 14) * 5} /> : null}
-      {/* Ehrlich bleiben: Die Linse zeigt ein Foto desselben Stuecks, keine Vergroesserung des Films. Der Hinweis steht, solange das Foto zu sehen ist */}
+      {/* Ehrlich bleiben: Die Linse zeigt ein Foto desselben Stuecks, keine Vergroesserung des Films. Der Hinweis steht, solange das Foto zu sehen ist,
+          zuerst in der Linse, danach als Bildnachweis unter den Buchstaben */}
       {f >= LUPE + 3 && f < WORT + 7 ? (
         <div style={{position: 'absolute', left: 0, width: 1080, top: 1438, display: 'flex', justifyContent: 'center', opacity: ramp(f, LUPE + 3, 9) * (1 - ramp(f, WORT, 6))}}>
           <div style={{fontFamily: MONO, fontWeight: 560, fontSize: 31, letterSpacing: '.13em', textTransform: 'uppercase', color: '#fff8e8', background: 'rgba(30,24,19,.62)', padding: '13px 26px 12px', borderRadius: 99}}>Foto: dasselbe Stück im Atelier</div>
         </div>
+      ) : null}
+      {f >= WORT + 9 && f < KARTE + 14 ? (
+        <div style={{position: 'absolute', left: 102, top: 1300, fontFamily: MONO, fontWeight: 500, fontSize: 26, lineHeight: 1.36, letterSpacing: '.07em', textTransform: 'uppercase', color: C.muted, opacity: ramp(f, WORT + 9, 10)}}>Foto: dasselbe<br />Stück im Atelier</div>
       ) : null}
       <Endkarte at={KARTE} foto="haar" titel="V-Topper" zeile="Echthaar für mehr Fülle am Oberkopf" preis="490 €" neben={['Einzelstück, 46 cm', 'Versand in DE kostenlos']} oben={998} />
     </AbsoluteFill>
