@@ -32,7 +32,7 @@ export const Stage: React.FC<{meta: Meta; hinten?: React.ReactNode; vorne?: Reac
         {/* Lichtschleier: Im Schriftband liegt ein Hauch helles Licht auf der Wand (hinter Andrea). Er haelt Tinte und Gold vor dem goldenen Bild lesbar, ohne Kasten. */}
         <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(252,248,241,.50) 0px, rgba(252,248,241,.58) 240px, rgba(252,248,241,.52) 560px, rgba(252,248,241,0) 900px)'}} />
         <AbsoluteFill>{hinten}</AbsoluteFill>
-        <Img src={staticFile(`${meta.id}/fg/${String(k).padStart(4, '0')}.webp`)} style={{width: W, height: H, position: 'absolute'}} />
+        <Img src={staticFile(`${meta.id}/fg/${String(k).padStart(4, '0')}.png`)} style={{width: W, height: H, position: 'absolute'}} />
         <AbsoluteFill style={{transform: `translate(${tx}px, ${ty}px) scale(${s})`, transformOrigin: '0 0'}}>{vorne}</AbsoluteFill>
         {children}
       </AbsoluteFill>

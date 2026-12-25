@@ -12,30 +12,34 @@ VERFAHREN=zeit (Vorgabe): das zeitliche Netz (tools/zeitnetz.py) liest zu jedem 
   harten Schnitt der Quelle (dort wird das letzte Bild der Einstellung wiederholt). Bei sehr schneller Bewegung, ab einem
   mittleren Helligkeitssprung von 10 % zwischen zwei Bildern, geht das Ergebnis gleitend auf die Einzelbild-Rechnung desselben
   Netzes ueber, sonst gaebe es Doppelkonturen. BISS=0..1 mischt den schaerferen Gewichtssatz dazu (Vorgabe 0, kostet doppelte Zeit).
-VERFAHREN=einzel: jedes Bild fuer sich. Entblocken (spp), dann zieht ein Einzelbild-Netz (tools/netze.py) die Kanten nach,
+  Vor dem Netz werden die Bilder leicht entblockt (ENTBLOCKEN=4:3). Ohne das laesst das Netz auf glatten Flaechen wie Haut das
+  Raster der 4x4-Bloecke der Kompression als feines Mosaik stehen; Haar, Augen und Clips verlieren dabei 1 bis 3 % Feinzeichnung.
+VERFAHREN=einzel: jedes Bild fuer sich. Staerker entblocken (5:5), dann zieht ein Einzelbild-Netz (tools/netze.py) die Kanten nach,
   vierfach gerechnet und auf zweifach gemittelt. RUHE=0.5 ist dessen Entrauschstaerke.
 TREUE=s bindet danach Farbe und Helligkeit an die Quelle: alles Groebere als s Bildpunkte bleibt das der Quelle, nur das
   Feinere kommt aus dem Netz. Vorgabe 0 bei zeit (das Netz ist auf Treue trainiert) und 5 bei einzel.
 
-KERNE=4 Prozesse (je ein Rechenfaden). Eine Minute Film braucht auf vier Kernen etwa eine halbe Stunde."""
+KERNE=4 Prozesse (je ein Rechenfaden). Eine Minute Film braucht auf vier Kernen etwa 40 Minuten (gemessen: 1377 Bilder in 31,7 Minuten)."""
 import sys, os, json, subprocess, time
 import numpy as np, cv2
 FPS = 30; KERNE = int(os.environ.get('KERNE', 4)); VERFAHREN = os.environ.get('VERFAHREN', 'zeit'); ZEITLICH = VERFAHREN == 'zeit'
 RUHE = float(os.environ.get('RUHE', .5)); BISS = float(os.environ.get('BISS', 0)); TREUE = float(os.environ.get('TREUE', 0 if ZEITLICH else 5))
+ENTBLOCKEN = os.environ.get('ENTBLOCKEN', '4:3' if ZEITLICH else '5:5')      # Staerke des Entblockens vor dem Netz (ffmpeg spp, Guete:Quantisierer), 0 = aus
 R = 6 if ZEITLICH else 0                                                # Nachbarbilder je Seite
 SCHNITT = .35; RAMPE = (.10, .30)                                        # harter Schnitt ab diesem mittleren Bildunterschied; Uebergang zur Einzelbild-Rechnung
 os.environ.setdefault('OMP_NUM_THREADS', '1'); cv2.setNumThreads(1)
 if VERFAHREN not in ('zeit', 'einzel'): sys.exit('VERFAHREN ist zeit oder einzel')
 
 def bedarf(src, reels):
-    """Nummern der Originalbilder, die die Reels zeigen (samt Nachlauf unter der Blende). Je Schnitt die ganze Strecke im Original,
-    auch die Bilder, die die Arbeitskopie auslaesst."""
+    """Nummern der Originalbilder, die die Reels zeigen (samt Nachlauf unter der Blende). build.py zeigt je Schnitt die Originalbilder
+    mit den Nummern der Arbeitsbilder, der Reihe nach. Dazu kommt die Strecke, die die Arbeitskopie an der Stelle zeigt (ein, zwei Bilder mehr)."""
     o = json.load(open(src + '/zeit.json'))['o']; B = set()
     for r in reels:
         J = json.load(open(r)); C = J['cuts']
         for i, c in enumerate(C):
-            k = [o[min(k, len(o) - 1)] for k in range(round(c['in'] * FPS), round(c['out'] * FPS) + (J.get('nachlauf', 0) if i == len(C) - 1 else 0))]
-            B |= set(range(min(k), max(k) + 1))
+            a, b = round(c['in'] * FPS), round(c['out'] * FPS) + (J.get('nachlauf', 0) if i == len(C) - 1 else 0)
+            k = [o[min(k, len(o) - 1)] for k in range(a, b)]
+            B |= set(range(min(k), max(k) + 1)) | set(range(a, min(b, max(o) + 1)))
     return B
 
 def strecken(N):
@@ -52,7 +56,7 @@ def masse(film):
 def lies(film, N, w, h):
     """Die Bilder N der Datei in ihrer Reihenfolge. Die Zeitstempel bleiben unberuehrt: jedes Bild der Datei zaehlt einmal."""
     wahl = '+'.join(f'between(n\\,{a}\\,{b})' for a, b in strecken(N))
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', film, '-an', '-vf', f"select='{wahl}'" + ('' if ZEITLICH else ',spp=5:5'), '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', film, '-an', '-vf', f"select='{wahl}'" + ('' if ENTBLOCKEN == '0' else ',spp=' + ENTBLOCKEN), '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
     for n in sorted(N):
         b = p.stdout.read(w * h * 3)
         if len(b) < w * h * 3: raise SystemExit(f'{film}: Bild {n} fehlt')

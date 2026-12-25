@@ -1,11 +1,12 @@
 """Farbbericht als Grafik: farbbericht.py ordner_quelle public proben.json atelierfoto.jpg ausgabe.html
 Zeigt (1) dasselbe Haar in Foto, Rohvideo und Reel, (2) den Gelbanteil je Messweg, (3) rekonstruierte Reflexionskurven.
-Die Kurven sind aus Kamerafarben zurueckgerechnet (Jakob und Hanika 2019), keine Spektrometermessung. Das steht auch in der Grafik."""
-import sys, os, json, base64, warnings
+Die Kurven sind aus Kamerafarben zurueckgerechnet (Jakob und Hanika 2019), keine Spektrometermessung. Das steht auch in der Grafik.
+Der Bildvergleich zeigt dasselbe Originalbild roh und fertig gerechnet (build.bilder, vor Kamerafahrt und Freistellung), also dieselbe Stelle im Haar."""
+import sys, os, json, base64, warnings, runpy
 import cv2, numpy as np
 warnings.filterwarnings('ignore'); import colour
 colour.utilities.filter_warnings(True)
-HIER = os.path.dirname(os.path.abspath(__file__)); quelle, pub, proben, foto, aus = sys.argv[1:6]
+HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); quelle, pub, proben, foto, aus = sys.argv[1:6]
 SH = colour.SpectralShape(400, 700, 5); WL = SH.wavelengths
 C = colour.MSDS_CMFS['CIE 1931 2 Degree Standard Observer'].copy().align(colour.SpectralShape(360, 780, 5)); I = colour.SDS_ILLUMINANTS['D65'].copy().align(colour.SpectralShape(360, 780, 5))
 w = colour.CCS_ILLUMINANTS['CIE 1931 2 Degree Standard Observer']['D65']
@@ -22,14 +23,18 @@ INK, MUT, LIN, PAP, GOLD, BLAU, BAND = '#1e1813', '#6d5f50', '#e2d6c4', '#fbf7f1
 de = lambda x, n=1: f'{x:.{n}f}'.replace('.', ',').replace('-', '−')
 def uri(b): return 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', b, [cv2.IMWRITE_JPEG_QUALITY, 92])[1]).decode()
 # ---- 1. Ausschnitte: gleiche Stelle im Video roh und fertig, dazu das Atelierfoto
-BILDNR, x, y, b, h = 352, 305, 1440, 300, 400
-j = json.load(open(f'{pub}/../src/data/joker.json')); c0 = [c for c in j['cuts'] if c['start'] <= BILDNR][-1]; k = BILDNR - c0['start']
-v = cv2.VideoCapture(quelle + '/base30.mp4'); v.set(1, c0['src'] + k); roh = cv2.resize(v.read()[1], (1080, 1920), interpolation=cv2.INTER_CUBIC)
-f = cv2.imread(f"{pub}/joker/fg/{c0['start'] + k:04d}.webp", -1); a = f[..., 3:] / 255.; f = (f[..., :3] * a + np.array([228, 238, 245]) * (1 - a)).astype(np.uint8)
+SCHNITT, k, x, y, b, h = 'termine', 4, 305, 1440, 300, 400
+arg, sys.argv = sys.argv, [HIER + '/build.py', HIER + '/../reels/joker.json', quelle, pub]; os.environ['NUR_META'] = '1'
+bau = runpy.run_path(HIER + '/build.py', run_name='bau'); sys.argv = arg                  # nur die Funktionen, ohne zu bauen
+_, c0, _, f0, n0 = [q for q in bau['jobs'] if q[1]['id'] == SCHNITT][0]
+if bau['ORIGINAL']: r0 = bau['original'](f0 + k, f0 + k)[f0 + k]                           # dasselbe Originalbild, das das Reel zeigt
+else: v = cv2.VideoCapture(quelle + '/base30.mp4'); v.set(1, f0 + k); r0 = v.read()[1]
+roh = cv2.resize(r0, (1080, 1920), interpolation=cv2.INTER_CUBIC)
+f = cv2.resize(np.clip(next(iter(bau['bilder'](c0, f0, n0, [k])))[0], 0, 255).astype(np.uint8), (1080, 1920), interpolation=cv2.INTER_AREA)
 at = cv2.imread(foto); ah, aw = at.shape[:2]
 ab = at[int(.50 * ah):int(.86 * ah), int(.30 * aw):int(.30 * aw) + int(.36 * ah * b / h)]
 BILD = [('Im Atelier fotografiert', 'das echte Stück, Mittel aus zwei Fotos', uri(cv2.resize(ab, (b * 2, h * 2), interpolation=cv2.INTER_AREA if ab.shape[0] > h * 2 else cv2.INTER_CUBIC)), WEGE[0][4]),
-        ('Handyvideo, unbearbeitet', f'silbergrau, Median aus {len(P)} Szenen', uri(roh[y:y + h, x:x + b]), R), ('Unser Reel', f'auf den Messwert gerechnet, {len(P)} Szenen', uri(f[y:y + h, x:x + b]), F)]
+        ('Handyvideo, unbearbeitet', f'silbergrau, Median aus {len(P)} Szenen', uri(roh[y:y + h, x:x + b]), R), ('Unser Reel', f'Weißabgleich und Belichtung, {len(P)} Szenen', uri(f[y:y + h, x:x + b]), F)]
 karten = ''.join(f'<figure><div class="b" style="background-image:url({u})"></div><figcaption><b>{t}</b><span>{s}</span><i>L* {de(l[0],0)} &nbsp;a* {de(l[1])} &nbsp;b* {de(l[2])}</i></figcaption></figure>' for t, s, u, l in BILD)
 # ---- 2. Punkte mit Unsicherheit auf der Blau-Gelb-Achse
 W2, x0, x1 = 1360, 470, 1330; X = lambda q: x0 + (q + 6) / 38 * (x1 - x0); zeilen = []; y = 46; Z = 66; H2 = y + Z * 6 + 78
@@ -42,7 +47,7 @@ def zeile(i, n, u, m, lo, hi, f, wert, voll=True):
             f'<circle cx="{X(m):.1f}" cy="{yy}" r="9" fill="{f}" stroke="{PAP}" stroke-width="2"/>' + ('' if not voll else f'<text x="{X(lo)-16:.1f}" y="{yy+8}" class="w" text-anchor="end">{wert}</text>' if X(hi) + 70 > X(ZIEL) > X(hi) else f'<text x="{X(hi)+16:.1f}" y="{yy+8}" class="w">{wert}</text>'))
 s += zeile(0, 'Handyvideo, unbearbeitet', f'{len(P)} Szenen, Median und Spanne', float(np.median(RB)), min(RB), max(RB), BLAU, de(float(np.median(RB))))
 for i, (n, u, m, d, _) in enumerate(WEGE): s += zeile(i + 1, n, u, m, m - d, m + d, '#857565', de(m))
-s += zeile(5, 'Unsere Reels, fertig', f'{len(P)} Szenen, Median und Spanne', float(np.median(FB)), min(FB), max(FB), GOLD, '').replace('</circle>', '') + f'<text x="{X(ZIEL+ZU)+16:.1f}" y="{y+Z*5+20}" class="w">{de(float(np.median(FB)))}</text>'
+s += zeile(5, 'Unsere Reels, fertig', f'{len(P)} Szenen, Median und Spanne', float(np.median(FB)), min(FB), max(FB), GOLD, '').replace('</circle>', '') + f'<text x="{X(max(ZIEL+ZU, max(FB)))+16:.1f}" y="{y+Z*5+20}" class="w">{de(float(np.median(FB)))}</text>'
 # ---- 3. Reflexionskurven bei gleicher Helligkeit
 W3, H3, l, r_, o, u_ = 1360, 470, 64, 250, 16, 60; hi = 40.; XX = lambda q: l + (q - 400) / 300 * (W3 - l - r_); YY = lambda q: H3 - u_ - q * 100 / hi * (H3 - o - u_)
 pf = lambda k_: 'M' + ' L'.join(f'{XX(a_):.1f} {YY(b_):.1f}' for a_, b_ in zip(WL, k_)); g = ''
@@ -64,9 +69,9 @@ h2{{font:600 46px/1.1 CG,serif;margin:70px 0 6px}} p.s{{color:{MUT};margin-botto
 .t{{font:400 20px G;fill:{MUT}}} .n{{font:560 23px G;fill:{INK}}} .u{{font:400 18px G;fill:{MUT}}} .w{{font:600 24px G;fill:{INK};font-variant-numeric:tabular-nums}} .leg{{display:flex;gap:34px;margin:0 0 22px;color:{MUT};font-size:20px}} .leg span{{display:flex;align-items:center;gap:12px}} .leg i{{width:34px;height:4px;border-radius:2px}}
 .f{{margin-top:56px;padding-top:24px;border-top:1px solid {LIN};font-size:19px;color:{MUT};line-height:1.5}}</style>
 <h1>So kam die <i>echte Haarfarbe</i> zurück</h1>
-<p class="lead">V-Topper, 46 cm, Dunkelblond mit hellen Reflexen. Das Handy hat das Haar im Fensterlicht <b>silbergrau</b> gefilmt. Vier Messwege zeigen, wie golden es wirklich ist. Darauf ist jede Szene zurückgerechnet.</p>
+<p class="lead">V-Topper, 46 cm, Dunkelblond mit hellen Reflexen. Das Handy hat das Haar im Fensterlicht <b>silbergrau</b> gefilmt. Vier Messwege zeigen, wie golden es wirklich ist. Ein Weißabgleich nur auf dem Haarteil holt diesen Farbton zurück, eine Belichtungskorrektur nimmt dem Haar die Überbelichtung. <b>Strähnen und Glanz bleiben, wie sie gefilmt wurden.</b> Nichts ist umgefärbt, nichts nachgezeichnet.</p>
 <div class="r">{karten}</div>
-<h2>Der Goldton liegt jetzt dort, wo die Messungen ihn sehen</h2><p class="s">Gelbanteil b* im CIELAB-Farbraum. Null ist neutral, links davon wird es bläulich, rechts goldener.</p>
+<h2>Der Goldton liegt jetzt dort, wo die Messungen ihn sehen</h2><p class="s">Gelbanteil b* im CIELAB-Farbraum. Null ist neutral, links davon wird es bläulich, rechts goldener. Hell beleuchtete Szenen liegen etwas weiter rechts: Bei gleichem Farbton wächst der Gelbanteil mit der Helligkeit.</p>
 <svg width="{W2}" height="{H2-40}" viewBox="0 -14 {W2} {H2-40}">{s}</svg>
 <h2>Echtes Dunkelblond schluckt Blau und gibt Rot zurück</h2><p class="s">Wie viel Licht das Haar je Wellenlänge zurückwirft, auf gleiche Helligkeit gerechnet.</p>
 <div class="leg"><span><i style="background:{GOLD}"></i>Unsere Reels, fertig</span><span><i style="background:{BLAU}"></i>Handyvideo, unbearbeitet</span><span><i style="background:{BAND};height:16px"></i>Bereich der vier Messwege</span></div>

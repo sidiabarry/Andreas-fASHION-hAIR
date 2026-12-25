@@ -12,23 +12,28 @@ const LAGE: Record<Foto, {w: number; left: number; top: number; v: string}> = {
   clips: {w: 1040, left: 28, top: 232, v: 'M350 420 C400 470 470 560 520 642 Q532 662 548 642 C606 566 680 500 742 470'},
 };
 
-/** Abspann mit dem echten Atelierfoto vor dem Atelier hinter Milchglas. e = Frame, ab dem die Karte das Bild ganz bedeckt */
-export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode; fakten: string[]; preis?: string; neben?: [string, string]; zeile?: string; extra?: React.ReactNode}> = ({at, foto, titel, fakten, preis, neben, zeile, extra}) => {
+/**
+ * Abspann mit dem echten Atelierfoto vor dem Atelier hinter Milchglas. e = Frame, ab dem die Karte das Bild ganz bedeckt.
+ * oben = Oberkante des Textblocks. Der Block (Titel, Fakten, Preis, Adresse) ist mit Fakten- und Preiszeile 488 px hoch und endet
+ * so bei y = 1500: Darunter liegen bei Instagram und TikTok Name, Beschriftung und Ton (je nach Quelle 280 bis 420 px).
+ */
+export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode; fakten?: string[]; preis?: string; neben?: [string, string]; zeile?: string; extra?: React.ReactNode; oben?: number}> = ({at, foto, titel, fakten = [], preis, neben, zeile, extra, oben = 1012}) => {
   const f = useCurrentFrame();
   const e = at + 13, L = LAGE[foto];
   const z = 1.05 - 0.05 * ramp(f, at, 60, EASE);
   const t = ramp(f, e + 1, 15);
+  const blende = `linear-gradient(to bottom,#000 0,#000 ${oben - 110}px,transparent ${oben + 142}px)`;      // das Haar laeuft hinter dem Titel aus
   return (
     <VBlende at={at}>
       <Milchglas />
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '540px 640px', WebkitMaskImage: 'linear-gradient(to bottom,#000 0,#000 1010px,transparent 1262px)', maskImage: 'linear-gradient(to bottom,#000 0,#000 1010px,transparent 1262px)'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '540px 640px', WebkitMaskImage: blende, maskImage: blende}}>
         <Img src={staticFile(`gemeinsam/v-topper-${foto}.webp`)} style={{position: 'absolute', left: L.left, top: L.top, width: L.w}} />
         <Strand d={L.v} at={e - 4} dur={18} w={6} hairs={2} spread={4} />
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 236}}><Kopfzeile at={at + 8} /></div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1120, textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: oben, textAlign: 'center'}}>
         <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 158, lineHeight: 1, letterSpacing: '-0.022em', color: C.ink, opacity: t, transform: `translateY(${(1 - t) * 46}px)`}}>{titel}</div>
-        <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22, marginTop: 20, fontFamily: SANS, fontWeight: 520, fontSize: 42, color: C.muted}}>
+        {fakten.length ? <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20, marginTop: 20, fontFamily: SANS, fontWeight: 520, fontSize: 42, color: C.muted}}>
           {fakten.map((x, i) => {
             const p = ramp(f, e + 4 + i * 3, 12);
             return (
@@ -38,8 +43,8 @@ export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode;
               </React.Fragment>
             );
           })}
-        </div>
-        {zeile ? <div style={{marginTop: 20, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 60, color: C.goldText, opacity: ramp(f, e + 12, 14)}}>{zeile}</div> : null}
+        </div> : null}
+        {zeile ? <div style={{marginTop: 20, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: zeile.length > 30 ? 56 : 60, color: C.goldText, opacity: ramp(f, e + 12, 14)}}>{zeile}</div> : null}
         {extra ? <div style={{marginTop: 22, opacity: ramp(f, e + 11, 12), transform: `translateY(${(1 - ramp(f, e + 11, 14)) * 24}px)`}}>{extra}</div> : null}
         {preis ? (
           <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 28, marginTop: 14, opacity: ramp(f, e + 11, 12), transform: `translateY(${(1 - ramp(f, e + 11, 14)) * 24}px)`}}>

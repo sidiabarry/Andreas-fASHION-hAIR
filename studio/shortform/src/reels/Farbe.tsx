@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, MONO, SANS, ramp} from '../brand';
+import {C, SANS} from '../brand';
 import {Endkarte} from '../lib/Endkarte';
 import {Meta, Stage, cue} from '../lib/Stage';
-import {Line} from '../lib/Type';
-import {Farbwort, Kuerzer, Laenger, Lockig} from '../lib/Woerter';
+import {Line, Micro} from '../lib/Type';
+import {Farbwort, Kuerzer, Laenger, Lockig, Straehne, TON, Ton} from '../lib/Woerter';
 import meta from '../data/farbe.json';
 
 const M = meta as Meta;
@@ -16,19 +16,9 @@ const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNo
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
 );
 
-/** Ehrlich bleiben: sobald das Haar umgefaerbt ist, steht es da. */
-const Hinweis: React.FC<{an: number; aus: number}> = ({an, aus}) => {
-  const f = useCurrentFrame();
-  const p = ramp(f, an, 5), z = ramp(f, aus, 5);
-  if (f < an) return null;
-  const echt = z > 0.5;
-  return (
-    <div style={{position: 'absolute', left: 74, top: 244, display: 'flex', alignItems: 'center', gap: 16, opacity: p * (echt ? z : 1 - z) * 1, fontFamily: MONO, fontWeight: 560, fontSize: 29, letterSpacing: '.12em', textTransform: 'uppercase', color: echt ? C.goldText : C.muted}}>
-      <span style={{width: 17, height: 17, borderRadius: 99, background: echt ? '#d1941a' : 'transparent', border: `3px solid ${echt ? '#d1941a' : C.muted}`}} />
-      {echt ? 'Originalfarbe' : 'Farbe simuliert'}
-    </div>
-  );
-};
+/** Die Wunschfarben: Wort und Musterstraehne. Das Haar im Film bleibt echt und unveraendert, gefaerbt wird nur die Zeichnung. */
+const WORT = {size: 188, x: 66, y: 292}, STR = {x: 84, y: 548, len: 700};
+const VIER: [string, Ton][] = [['schoko', TON.schoko], ['kupfer', TON.kupfer], ['schwarz', TON.schwarz], ['blau', TON.blau]];
 
 export const Farbe: React.FC = () => {
   const f = useCurrentFrame();
@@ -45,9 +35,10 @@ export const Farbe: React.FC = () => {
                 <Line size={310} weight={600} out={F - 3} weg={6} words={[{t: 'Farbe?', at: -5, it: true}]} lead={0.8} />
               </Feld>
             ) : null}
-            <Farbwort at={F + 5} dur={11} out={F + 29} size={184} von="#cbb390" nach="#4b2a18" x={66} y={286} t="Schokobraun" />
-            <Farbwort at={F + 31} dur={11} out={F + 54} size={270} von="#4b2a18" nach="#a9501f" x={66} y={262} t="Kupfer" />
-            {f >= F && f < S.laenger ? <Hinweis an={F + 5} aus={F + 65} /> : null}
+            {f >= F && f < F + 62 ? <div style={{position: 'absolute', left: 74, top: 242}}><Micro at={F + 2} out={F + 53} size={36} color="#3b3029">Zum Beispiel</Micro></div> : null}
+            <Farbwort at={F + 5} dur={11} out={F + 26} {...WORT} von="#b4975f" nach="#4b2a18" t="Schokobraun." />
+            <Farbwort at={F + 31} dur={11} out={F + 53} {...WORT} von="#4b2a18" nach="#a9501f" t="Kupfer." />
+            <Straehne id="fluss" at={F + 3} out={F + 53} {...STR} toene={[{t: F + 3, ton: TON.blond}, {t: F + 5, ton: TON.schoko}, {t: F + 31, ton: TON.kupfer}]} />
             {f >= w('maßgefertigt') - 4 && f < S.laenger + 4 ? (
               <Feld x={66} y={296} w={980}><Line align="left" size={190} weight={600} out={S.laenger - 4} weg={5} words={[{t: 'Maßgefertigt.', at: w('maßgefertigt') - 2, it: true, gold: true}]} /></Feld>
             ) : null}
@@ -57,12 +48,14 @@ export const Farbe: React.FC = () => {
             <Laenger at={w('länger') - 1} out={S.kuerzer} size={196} x={66} y={326} />
             <Kuerzer at={S.kuerzer} schnitt={w('kürzer') + 5} out={S.locken} size={196} x={66} y={326} />
             <Lockig at={w('lockige') - 1} out={G} size={236} x={76} y={248} />
-            <Farbwort at={G + 15} dur={8} out={G + 41} size={250} von="#cbb390" nach="#121014" x={66} y={276} t="schwarz." />
-            <Farbwort at={G + 44} dur={8} out={G + 63} size={290} von="#121014" nach="#1d47b8" x={66} y={256} t="blau." />
+            {f >= G + 8 && f < G + 68 ? <div style={{position: 'absolute', left: 74, top: 242}}><Micro at={G + 10} out={G + 60} size={36} color="#3b3029">Egal welche Farbe</Micro></div> : null}
+            <Farbwort at={G + 15} dur={8} out={G + 39} {...WORT} von="#b4975f" nach="#121014" t="Schwarz." />
+            <Farbwort at={G + 44} dur={8} out={G + 60} {...WORT} von="#121014" nach="#1d47b8" t="Blau." />
+            <Straehne id="farben" at={G + 12} out={G + 60} {...STR} dur={8} toene={[{t: G + 12, ton: TON.blond}, {t: G + 15, ton: TON.schwarz}, {t: G + 44, ton: TON.blau}]} />
             {f >= G + 63 && f < S.wunsch + 3 ? (
               <Feld x={66} y={290} w={900}><Line align="left" size={196} weight={600} out={S.wunsch - 4} weg={5} words={[{t: 'Du', at: G + 67}, {t: 'wählst.', at: G + 69, it: true}]} /></Feld>
             ) : null}
-            {f >= G && f < S.wunsch ? <Hinweis an={G + 15} aus={G + 73} /> : null}
+            {VIER.map(([name, ton], i) => <Straehne key={name} id={'wahl-' + name} at={G + 65 + i * 2} out={S.wunsch - 5} x={84 + i * 224} y={548} len={176} dick={30} n={18} toene={[{t: 0, ton}]} />)}
             {f >= S.wunsch ? (
               <Feld x={0} y={240}>
                 <Line size={124} words={[{t: 'Wir', at: w('wir')}, {t: 'erfüllen', at: w('erfüllen')}, {t: 'jeden', at: w('jeden')}]} />

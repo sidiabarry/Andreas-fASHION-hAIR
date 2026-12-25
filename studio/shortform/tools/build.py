@@ -3,19 +3,21 @@ Aufruf: build.py reels/<id>.json ordner_quelle public [woerter.json]
 
 Erzeugt in public/<id>/, fertig fuer 1080x1920:
   raum.mp4   der leere Raum, unscharf wie hinter einer offenen Blende (ohne Person)
-  fg/*.webp  Andrea und Haarteil im Naturlook (tools/natur.py), freigestellt, damit Schrift hinter ihnen stehen kann
+  fg/*.png   Andrea und Haarteil im Naturlook (tools/natur.py), freigestellt, damit Schrift hinter ihnen stehen kann. Verlustfrei:
+             Ein WebP der Guete 96 kostet an dieser Stelle gemessen 4 % der Feinzeichnung, und danach kommen noch zwei Videokodierungen.
 und src/data/<id>.json mit Schnittpunkten, Wortzeiten und der Kamerafahrt je Bild.
 
-Schaerfe: Gerechnet wird in Ebenengroesse 1152x2048 (doppelte Quelle). Bildquelle je Frame ist <quelle>/hoch/NNNNN.png (hochgerechnet,
-tools/hochrechnen.py), sonst die entblockte Quelle klassisch vergroessert. Masken, Haargewichte und Farbstich kommen immer aus der rohen
+Schaerfe: Gerechnet wird in Ebenengroesse 1152x2048 (doppelte Quelle). Bildquelle je Frame ist <quelle>/hoch/oNNNNN.png (aus der Originaldatei
+hochgerechnet, tools/hochrechnen.py; die Nummer ist die des Originalbilds, <quelle>/zeit.json ordnet zu) und wird zurueckhaltend nachgeschaerft
+(look.scharf), sonst die entblockte Quelle klassisch vergroessert. Masken, Haargewichte und Farbstich kommen immer aus der rohen
 Quelle in 576x1024. Die Kamerafahrt ("kamera" je Schnitt in reels/<id>.json: Zoom von/nach, Zielpunkt) wird hier mit Lanczos eingerechnet:
 Der Browser skaliert beim Rendern nur bilinear, das kostet rund ein Viertel der Feinzeichnung. Remotion zeigt die Ebenen deshalb 1:1.
 """
 import sys, os, json, subprocess, glob
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from look import upscale, smooth, W, H
-from natur import Natur, Raum
+from look import upscale, scharf, smooth, W, H
+from natur import Natur, Raum, lin, srgb
 from frei import Frei
 import zwickel
 cv2.setNumThreads(1)
@@ -52,22 +54,57 @@ spec = json.load(open(sys.argv[1])); src, pub = sys.argv[2], sys.argv[3]
 out = f"{pub}/{spec['id']}"; seg = out + '/seg'; os.makedirs(out + '/fg', exist_ok=True); os.makedirs(seg, exist_ok=True)
 LOOK = {**spec.get('look', {}), **json.loads(os.environ.get('LOOK', '{}'))}            # LOOK='{"farbe": .8}' zum Ausprobieren
 
-def clip(path, f0, n, gray=False):
+def clip(path, f0, n, gray=False, streng=False):
     c = cv2.VideoCapture(path); c.set(cv2.CAP_PROP_POS_FRAMES, f0); letzt = None
     for _ in range(n):
         ok, f = c.read()
         if ok: letzt = f
-        elif letzt is None: raise SystemExit(f'{path}: Frame fehlt')          # hinter dem Filmende bleibt das letzte Bild stehen (nur unter der Blende)
+        elif streng: return                                                   # streng: am Dateiende ist Schluss
+        elif letzt is None: raise SystemExit(f'{path}: Frame fehlt')          # sonst bleibt hinter dem Filmende das letzte Bild stehen (nur unter der Blende)
         yield letzt[..., 0] if gray else letzt
 
-def matte(f0, n):
+def matte(f0, n, streng=False):
     """Personenmaske aus den Teilstuecken in <quelle>/matte (Name = Startsekunde)."""
     parts = sorted((float(os.path.basename(p)[:-4]), p) for p in glob.glob(src + '/matte/*.mkv'))
     k = f0
     while k < f0 + n:
         s, p = [q for q in parts if round(q[0] * FPS) <= k][-1]
         nxt = [round(q[0] * FPS) for q in parts if q[0] > s]; end = min(f0 + n, nxt[0] if nxt else 10**9)
-        yield from clip(p, k - round(s * FPS), end - k, True); k = end
+        yield from clip(p, k - round(s * FPS), end - k, True, streng and not nxt); k = end
+
+def original(a, b):
+    """Die Bilder a..b der Originaldatei als {Nummer: Bild}. Gezaehlt wird in der Reihenfolge der Datei; ihre ungleichmaessigen Zeitstempel spielen keine Rolle."""
+    a = max(0, a); g = cv2.VideoCapture(ORIGINAL); bw, bh = int(g.get(cv2.CAP_PROP_FRAME_WIDTH)), int(g.get(cv2.CAP_PROP_FRAME_HEIGHT)); g.release(); m = bw * bh * 3
+    roh = subprocess.run(['ffmpeg', '-v', 'error', '-i', ORIGINAL, '-an', '-vf', f"select='between(n\\,{a}\\,{b})'", '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], capture_output=True).stdout
+    if len(roh) < m: raise SystemExit(f'{ORIGINAL}: Bild {a} fehlt')
+    return {a + i: np.frombuffer(roh, np.uint8, m, i * m).reshape(bh, bw, 3).copy() for i in range(len(roh) // m)}
+
+class Umzug:
+    """Masken liegen je Bild der Arbeitskopie vor (30 Bilder je Sekunde, dafuer wiederholt sie manche Originalbilder und laesst andere aus).
+    Gezeigt wird aber jedes Originalbild genau einmal. Hier bekommt jedes Originalbild seine Maske: die des Arbeitsbilds, das es zeigt,
+    oder, wenn die Arbeitskopie es auslaesst (jedes 21. Bild), die Masken der beiden Nachbarbilder, entlang der Bewegung auf das Bild gezogen."""
+    def __init__(self, f0, J, Or):
+        self.f0, self.J, self.fluss = f0, J, {}; self.dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+        self.grau = {j: cv2.GaussianBlur(cv2.cvtColor(b, cv2.COLOR_BGR2GRAY), (0, 0), 1) for j, b in Or.items()}
+        h, w_ = next(iter(self.grau.values())).shape; self.x, self.y = np.meshgrid(np.arange(w_, dtype=np.float32), np.arange(h, dtype=np.float32))
+
+    def zieh(self, m, j, q):
+        """Maske m des Bilds q auf das Bild j ziehen."""
+        if (j, q) not in self.fluss: self.fluss[j, q] = self.dis.calc(self.grau[j], self.grau[q], None)
+        fl = self.fluss[j, q]
+        return cv2.remap(m, self.x + fl[..., 0], self.y + fl[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    def __call__(self, lesen, wahl, grob=False):
+        """lesen(n) liefert die Masken der Arbeitsbilder ab f0. Ergebnis: die Masken zu den Originalbildern J[k] fuer k in wahl."""
+        Mw = list(lesen(len(self.J) + 3))
+        if grob and len(Mw) > 1: Mw[0] = Mw[1]                                # das erste Bild einer Verfolgung ist nur grob
+        da = lambda j: j in INV and 0 <= INV[j] - self.f0 < len(Mw); R = []
+        for k in wahl:
+            j = self.J[k]
+            if da(j): R.append(Mw[INV[j] - self.f0]); continue
+            T = [self.zieh(Mw[INV[q] - self.f0], j, q) for q in (j - 1, j + 1) if da(q) and q in self.grau and j in self.grau]
+            R.append(np.mean(T, 0).astype(np.uint8) if T else Mw[min(len(Mw) - 1, k)])
+        return R
 
 def pipe(path, crf):
     return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -89,12 +126,21 @@ def bilder(c, f0, n, nur=None):
     if c.get('farbe'):
         from haircolor import HairColor
         fx = HairColor(c['farbe'])
-    F, M = hol(clip(src + '/base30.mp4', f0, n)), hol(matte(f0, n)); leer = [None] * len(w)
-    FD = hol(clip(src + '/base30d.mp4', f0, n)) if os.path.exists(src + '/base30d.mp4') else F        # entblockte Quelle fuer das Bild, die rohe fuer die Masken
-    HM = hol(clip(f"{src}/{extra['datei']}", off(extra), n, True)) if extra else leer
-    PM = hol(clip(f"{src}/{extra['person'] if isinstance(extra['person'], str) else extra['datei'][:-4] + 'p.mkv'}", off(extra), n, True)) if extra and extra.get('person') else leer
-    AM = hol(clip(f"{src}/{arm['datei']}", off(arm), n, True)) if arm else leer      # Hand, die der Freistellung fehlt
-    if extra and off(extra) == 0 and w[:2] == [0, 1]: HM[0], PM[0] = HM[1], PM[1]          # das erste Bild der Verfolgung ist nur grob
+    leer = [None] * len(w); person = f"{src}/{extra['person'] if isinstance(extra['person'], str) else extra['datei'][:-4] + 'p.mkv'}" if extra and extra.get('person') else None
+    if ORIGINAL:                                                                      # jedes Originalbild genau einmal: nichts ruckelt, was nicht schon die Kamera ausgelassen hat
+        Or = original(f0 - 1, f0 + n); J = [min(f0 + k, max(Or)) for k in range(n)]; zu = Umzug(f0, J, Or); nr = lambda k: J[k]
+        F = FD = [Or[J[k]] for k in w]; M = zu(lambda m: matte(f0, m, True), w)
+        HM = zu(lambda m: clip(f"{src}/{extra['datei']}", off(extra), m, True, True), w, off(extra) == 0) if extra else leer
+        PM = zu(lambda m: clip(person, off(extra), m, True, True), w, off(extra) == 0) if person else leer
+        AM = zu(lambda m: clip(f"{src}/{arm['datei']}", off(arm), m, True, True), w) if arm else leer      # Hand, die der Freistellung fehlt
+        del Or, zu
+    else:                                                                             # ohne Originaldatei: die Bilder der Arbeitskopie
+        nr = lambda k: f0 + k; F, M = hol(clip(src + '/base30.mp4', f0, n)), hol(matte(f0, n))
+        FD = hol(clip(src + '/base30d.mp4', f0, n)) if os.path.exists(src + '/base30d.mp4') else F        # entblockte Quelle fuer das Bild, die rohe fuer die Masken
+        HM = hol(clip(f"{src}/{extra['datei']}", off(extra), n, True)) if extra else leer
+        PM = hol(clip(person, off(extra), n, True)) if person else leer
+        AM = hol(clip(f"{src}/{arm['datei']}", off(arm), n, True)) if arm else leer  # Hand, die der Freistellung fehlt
+        if extra and off(extra) == 0 and w[:2] == [0, 1]: HM[0], PM[0] = HM[1], PM[1]      # das erste Bild der Verfolgung ist nur grob
     if extra and extra.get('spitzen'):                                                # die beiden oberen Spitzen der V-Montur samt Clips gehoeren zum Haarteil
         t = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../src/data/spur-v-topper.json'))['back']; q = lambda n, k: np.array(t['pts'][n][min(len(t['pts'][n]) - 1, max(0, f0 + k - t['start']))]) * .5333
         for i, k in enumerate(w):
@@ -126,12 +172,15 @@ def bilder(c, f0, n, nur=None):
         loch = np.isin(l, [k for k in range(1, len(st)) if st[k, 4] < 900]) & (zu > 0)
         return np.maximum(a, cv2.GaussianBlur(cv2.dilate(loch.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .8))
     voll = lambda a, h: a * 255 if h is None else np.maximum(a * 255, h)
-    def fertig(f, a, h8, r, k):
+    def fertig(f, a, h8, r, k, g=None):
+        """Deckung ohne geschlossene Spalten, dazu aus zwickel.spalt: die Spalten, die dieses Bild schliessen wuerde, und wo es eine Fuellung zulaesst."""
         h = 0 if h8 is None else h8.astype(np.float32) / 255
         if h8 is not None: a = np.maximum(a, smooth(h, .35, .75))
         if r is not None: a = np.maximum(a, smooth(r.astype(np.float32) / 255, .35, .75))
         a = ohne(f, a, h, r)
-        return a if h8 is None else zwickel.weg(f, a, h8, frei, c, k)
+        if h8 is None: return a, None, None
+        a = zwickel.weg(f, a, h8, frei, c, k)
+        return (a, *zwickel.spalt(f, a, h8, None if g is None else srgb(lin(tief.klar) * g), tief.v)) if SPALT else (a, None, None)
     tief = Raum(f'{src}/platte.png', float(spec.get('unschaerfe', 5)))                # der leere Raum, unscharf
     G = np.array([tief.licht(f, voll(a, h).astype(np.uint8)) for f, a, h in zip(F, A0, HM)], np.float32)
     if nur is None: G = glatt(G)
@@ -139,22 +188,36 @@ def bilder(c, f0, n, nur=None):
         look.streng = np.zeros(M[0].shape[:2], np.float32)
         for x0, y0, x1, y1 in c['haut']: look.streng[y0:y1, x0:x1] = 1
         look.streng = cv2.GaussianBlur(look.streng, (0, 0), 4)
-    for j, f, fd, a, h8, r, g in zip(w, F, FD, A0, HM, AM, G):
-        O = look(f, voll(a, h8), h8, gross(f0 + j, fd))
+    R = [fertig(f, a, h8, r, j, g) for j, f, a, h8, r, g in zip(w, F, A0, HM, AM, G)]
+    SP = [x[1] for x in R] if nur is not None else zwickel.ruhig([x[1] for x in R], [x[2] for x in R], [x[0] for x in R])      # ueber die Zeit beruhigt: keine Spalte, die von Bild zu Bild auf- und zugeht
+    R = [x[0] for x in R]
+    DW = [None] * len(w) if nur is not None else zwickel.gewicht([zwickel.ring(f, tief.klar, tief.v) for f in F])       # wie frei der Knopf am Sofa steht, ueber den Schnitt beruhigt
+    for j, f, fd, a, h8, g, af, sp, dw in zip(w, F, FD, A0, HM, G, R, SP, DW):
+        m8 = voll(a, h8)
+        if sp is not None: af, sp = zwickel.schliesse(af, sp); m8 = np.maximum(m8, sp * 255)   # geschlossene Spalten gehoeren zum Motiv; ob dort Haar steht, entscheidet der Look an der Farbe (Natur._bis_zur_hand)
+        af = zwickel.dinge(f, af, tief.klar, tief.v, dw)                              # der schwarze Knopf am Sofa gehoert zum Raum, auch wenn Haar oder Stoff daneben liegt
+        O = look(f, m8, h8, gross(nr(j), fd))
         if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)
             klein = cv2.resize(O, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA)
-            neu = fx(klein, h8.astype(np.float32) / 255 * (1 if look.hand is None else 1 - look.hand), j)
+            neu = fx(klein, h8.astype(np.float32) / 255 * (1 if look.hand is None else 1 - look.hand), j, look.w)
             if neu is not klein: O = np.clip(O * cv2.resize((neu + 6) / (klein + 6), (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
-        yield O, fertig(f, a, h8, r, j), tief(g)
+        yield O, af, tief(g)
 
 ZEIT = json.load(open(src + '/zeit.json'))['o'] if os.path.exists(src + '/zeit.json') else None      # Arbeitsbild -> Bild der Originaldatei (tools/zuordnung.py)
+ORIGINAL = src + '/original.mp4' if ZEIT and os.path.exists(src + '/original.mp4') and not os.environ.get('ARBEITSKOPIE') else None   # liegt das Original da, laufen seine Bilder der Reihe nach
+INV = {}
+for _w, _j in enumerate(ZEIT or []): INV.setdefault(_j, _w)                                          # Originalbild -> erstes Arbeitsbild, das es zeigt
+
+SPALT = os.environ.get('SPALT', '1') != '0'                                 # schmale Spalten zwischen Haar und Hand schliessen (zwickel.spalt); SPALT=0 = aus
+SCHAERFE = json.loads(os.environ.get('SCHAERFE', '[0.8, 0.3, 1.5]'))      # Schaerfe der hochgerechneten Bilder (look.scharf): fein, mittel, Schwelle; [0, 0, 0] = aus
 
 def gross(k, fd):
     """Das Bild zum Zeigen in Ebenengroesse: hochgerechnet aus dem Original (tools/hochrechnen.py), wenn es das Bild gibt, sonst klassisch vergroessert."""
-    p = f"{src}/hoch/o{ZEIT[min(k, len(ZEIT) - 1)]:05d}.png" if ZEIT else f'{src}/hoch/{k:05d}.png'
+    p = f"{src}/hoch/o{k if ORIGINAL else ZEIT[min(k, len(ZEIT) - 1)]:05d}.png" if ZEIT else f'{src}/hoch/{k:05d}.png'
     if os.path.exists(p):
-        b = cv2.imread(p)
-        return b if b.shape[:2] == (LH, LW) else cv2.resize(b, (LW, LH), interpolation=cv2.INTER_AREA)
+        b = cv2.imread(p).astype(np.float32)
+        return scharf(b if b.shape[:2] == (LH, LW) else cv2.resize(b, (LW, LH), interpolation=cv2.INTER_AREA), *SCHAERFE)
+    if os.path.isdir(src + '/hoch'): print('hochgerechnetes Bild fehlt, klassisch vergroessert:', p, flush=True)
     return upscale(fd.astype(np.float32), LW, LH)
 
 def fuehre(I, p, r, eps):
@@ -175,7 +238,9 @@ def schneide(job):
     for j, (O, a, r) in enumerate(bilder(c, f0, n)):
         A = freistellung(a, O); k = start + j                                        # Farbe und Deckung einzeln durch die Kamera: das Bild ist ueberall gueltig, nichts saeumt
         vr.stdin.write(fahrt(r, k, weich=True).clip(0, 255).astype(np.uint8).tobytes())
-        cv2.imwrite(f'{out}/fg/{k:04d}.webp', np.dstack([fahrt(O, k), fahrt(A, k) * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 96])
+        e = (np.dstack([fahrt(O, k), fahrt(A, k) * 255]) + .5).clip(0, 255).astype(np.uint8)
+        e[cv2.dilate(e[..., 3], np.ones((9, 9), np.uint8)) == 0, :3] = 0                # wo nichts zu sehen ist, steht Schwarz: kleinere Datei, gleiches Bild
+        cv2.imwrite(f'{out}/fg/{k:04d}.png', e, [cv2.IMWRITE_PNG_COMPRESSION, 1])
     vr.stdin.close(); vr.wait()
     return f"{c['id']} {n}"
 

@@ -13,9 +13,12 @@ m = json.loads(re.findall(r'\{[^{}]+\}', r)[-1])
 ln = f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000"
 # Filmkorn: weiches Rauschen, das nur die Helligkeit moduliert und in Lichtern und Tiefen ausklingt (wie Film). Es liegt ueber Bild UND Grafik,
 # verbindet beides zu einem Bild und gibt der stark komprimierten Quelle wieder eine Oberflaeche. KORN=0 schaltet es ab.
-korn = float(os.environ.get('KORN', 28))
-fc = (f"color=c=0x828282:s=1080x1920:r=30,format=gray,noise=alls={korn:g}:allf=t,gblur=sigma=0.8,format=yuv444p[g];[0:v]format=yuv444p[v];"
-      "[g][v]blend=c0_mode=softlight:c0_opacity=1:c1_mode=normal:c1_opacity=0:c2_mode=normal:c2_opacity=0:shortest=1,format=yuv420p[o]") if korn > 0 else '[0:v]format=yuv420p[o]'
+korn = float(os.environ.get('KORN', 10))      # gemessen: bis 14 kostet das Korn nach der Kompression der Plattform unter 1 % Feinzeichnung, bei 28 sind es 5 %; die Datei wird mit 10 etwa anderthalbmal so gross
+# Gerechnet wird nur die Helligkeitsebene, in 12 Bit: In 8 Bit schneidet die Mischung Nachkommastellen ab und dunkelt das ganze Bild um knapp 3 Stufen
+# ab, in 16 Bit laeuft sie in hellen Flaechen ueber. Die Farbebenen gehen unveraendert durch. Nachgemessen: Helligkeit im Mittel um weniger als 0,2
+# Stufen veraendert, Korn von Bild zu Bild unabhaengig, Staerke in Mitteltoenen etwa KORN / 7,4 Stufen (Streuung).
+fc = (f"color=c=0x848484:s=1080x1920:r=30,format=gray,noise=alls={korn:g}:allf=t,format=gray12le,gblur=sigma=0.8[g];[0:v]format=yuv420p,extractplanes=y+u+v[y][u][v];"
+      "[y]format=gray12le[yy];[yy][g]blend=all_mode=softlight:shortest=1,format=gray[yk];[yk][u][v]mergeplanes=0x001020:yuv420p[o]") if korn > 0 else '[0:v]format=yuv420p[o]'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', f'out/teile/{id_}.txt', '-i', f'out/{id_}.wav', '-filter_complex', fc, '-map', '[o]', '-map', '1:a', '-af', ln,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('CRF', '15'), '-maxrate', '24M', '-bufsize', '36M', '-profile:v', 'high', '-g', '15', '-bf', '2', '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
     '-c:a', 'aac', '-b:a', '256k', '-ac', '2', '-shortest', '-movflags', '+faststart', '-metadata', 'title=', '-map_metadata', '-1', neu], check=True)

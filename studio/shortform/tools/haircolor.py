@@ -27,7 +27,8 @@ class HairColor:
         xs = [0, .34, .68, 1]; ramp = np.array(TON[name], np.float32)[:, ::-1]
         return np.stack([np.interp(t, xs, ramp[:, k]) for k in range(3)], -1).astype(np.float32)
 
-    def __call__(self, f, h, i):
+    def __call__(self, f, h, i, w=None):
+        """f = Bild, h = Haarmaske 0..1, i = Bild im Schnitt, w = Gewicht des Weissabgleichs (natur.Natur.w): wo er Haar erkennt, liegt auch die Farbe."""
         L = (f @ np.array([.114, .587, .299], np.float32)); core = h > .7; self.bunt = None
         g = np.clip(h, 0, 1).astype(np.float32); gr = cv2.GaussianBlur(L * g, (0, 0), 46) / (cv2.GaussianBlur(g, (0, 0), 46) + .03)
         if core.sum() > 500: L = L - .62 * (gr - np.median(L[core])) * g          # grosse Lichtflecken daempfen, Straehnen bleiben: sonst wird die Mitte pfirsichfarben
@@ -37,7 +38,10 @@ class HairColor:
         cur = [k for k in self.keys if k[0] <= i][-1]; j = self.keys.index(cur); prev = self.keys[j - 1][1] if j else cur[1]
         if cur[1] == 'original' and prev == 'original': return f
         a = guided(L / 255, np.clip(h, 0, 1).astype(np.float32), 13, 6e-4); a = smooth(a, .16, .86) * cv2.dilate((h > .12).astype(np.float32), np.ones((9, 9)))
-        warm = f[..., 2] - f[..., 1]; skin = smooth(warm, 24, 38) * (1 - smooth(h, .8, .97)); a = np.clip(a * (1 - skin), 0, 1)[..., None]
+        warm = f[..., 2] - f[..., 1]; skin = smooth(warm, 24, 38) * (1 - smooth(h, .8, .97)); a = np.clip(a * (1 - skin), 0, 1)
+        if w is not None:                                        # Rand des Haars: warmes Blond sieht dort wie Haut aus und blieb als heller Saum stehen.
+            a = np.maximum(a, smooth(w, .3, .85) * cv2.dilate((h > .12).astype(np.float32), np.ones((15, 15))))   # Der Weissabgleich trennt Haar und Haut am Rohbild und genauer.
+        a = a[..., None]
         new = self.ton(cur[1], f, L); hier = np.full(f.shape[0], float(cur[1] != 'original'), np.float32)
         p = (i - cur[0]) / self.d
         if j and p < 1:

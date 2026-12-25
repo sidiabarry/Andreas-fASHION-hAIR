@@ -164,6 +164,16 @@ def straehnen(O, w, ab=None, kraft=1.5, lang=15, da=-.13, db=-.10, farbe=4.4):
     return O
 
 
+def scharf(g, a=.8, b=.3, kern=1.5):
+    """Zurueckhaltende Schaerfe fuer ein schon sauberes (hochgerechnetes) Bild: Kanten bekommen mehr Kontrast.
+    a = feiner Anteil, b = mittlerer Anteil, kern = Schwelle in Tonwertstufen: Unterschiede darunter (Reste von Blockstufen, Rauschen)
+    werden nicht verstaerkt. Mehr als 13 Stufen kommen an keiner Stelle dazu, damit keine hellen Saeume entstehen."""
+    if not a and not b: return g
+    b1 = cv2.GaussianBlur(g, (0, 0), 1.5); b2 = cv2.GaussianBlur(g, (0, 0), 3.4)
+    d = (g - b1) * a + (b1 - b2) * b; d = np.sign(d) * np.maximum(np.abs(d) - kern, 0)
+    return np.clip(g + np.clip(d, -13, 13), 0, 255)
+
+
 def upscale(f, w=W, h=H):
     """Klassisch (Lanczos + zurueckhaltende Schaerfe). Bewusst keine KI: Das Haar bleibt gefilmtes Haar.
     Mehr Schaerfe macht aus der komprimierten Quelle ein gemaltes Bild mit hellen Saeumen; die fehlende Feinheit traegt das Korn im Master."""

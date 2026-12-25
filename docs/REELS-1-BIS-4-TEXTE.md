@@ -1,6 +1,24 @@
 # Reels 1 bis 4: Texte zum Kopieren
 
-Stand: 23. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch verfügbar und kostet 490 €?
+Stand: 24. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch verfügbar und kostet 490 €?
+
+**Vor jedem Hochladen**
+
+- Instagram: unter „Erweiterte Einstellungen“ den Schalter „In höchster Qualität hochladen“ einschalten. Sonst verkleinert die App die Datei schon auf dem Handy.
+- TikTok: vor dem Posten die HD-Option einschalten (in der englischen App „Upload HD“).
+- Die Datei vom Rechner aufs Handy über Kabel, AirDrop oder Drive holen, nicht über WhatsApp.
+- Die Kennzeichnung für veränderte Inhalte braucht nach unserer Einschätzung kein Reel: Das Haar zeigt in allen vier Videos seine echte Farbe. Die anderen Farbtöne in Reel 3 sind gezeichnete Mustersträhnen, das gefilmte Haar bleibt unberührt.
+
+**Vor dem ersten Posten: Andrea gibt den Wortlaut im Bild frei**
+
+Die Überschriften im Bild sind von uns, die übrigen Wörter stammen aus Andreas Video. Diese Stellen sagen etwas über das Produkt, das Andrea so nicht gesprochen hat. Sie liest sie einmal und sagt Ja oder streicht:
+
+| Reel | Im Bild | Frage an Andrea |
+|---|---|---|
+| 3 | „Zum Beispiel: Schokobraun. Kupfer.“ | Fertigst du diese beiden Farben wirklich? Gesagt hast du „schwarz, blau, egal“. |
+| 3 | „Egal welche Farbe“ und vier gezeichnete Mustersträhnen | Passt das als Versprechen, oder gibt es Farben, die du nicht machst? |
+| 4 | „Es schwingt wie Haar.“ · „Es glänzt wie Haar.“ | Einverstanden mit dem Wortlaut? |
+| 4 | „Foto: dasselbe Stück im Atelier“ | Das Foto stammt von der Produktseite zu Artikel 422. Zeigt es genau dieses Stück? |
 
 Kürzel für die Links (im Profil und in Stories einsetzen):
 
@@ -19,7 +37,7 @@ Für jedes Reel nur das letzte Wort tauschen: `joker`, `klicks`, `farbe`, `echt`
 ```
 Ist das echt?
 
-Schau, wie es fällt. Schau, wie es glänzt, wenn sich das Licht bewegt.
+Schau, wie es fällt. Schau, wie es glänzt.
 
 Das ist der V-Topper: Echthaar, 46 cm, 117 Gramm. Für mehr Fülle am Oberkopf. Er hält mit fünf kleinen Clips in deinem eigenen Haar.
 
@@ -47,7 +65,7 @@ Ist das echt? So fällt ein Haartopper aus Echthaar
 **Alt-Text**
 
 ```
-Dunkelblonder Haartopper aus Echthaar schwingt vor einer hellen Wand, danach das Haar in Nahaufnahme.
+Andrea lässt in ihrem Atelier einen dunkelblonden Haartopper aus Echthaar schwingen. Danach zeigt eine Lupe ein Foto desselben Haars aus der Nähe.
 ```
 
 **Erster Kommentar von uns:** Woran erkennst du echtes Haar zuerst: am Glanz oder an der Bewegung?
@@ -151,7 +169,7 @@ Länger, kürzer, lockig, schwarz, sogar blau. Eine Maßanfertigung dauert 15 bi
 
 So findest du deinen Ton: Mach ein Foto deiner Haare bei Tageslicht und ohne Blitz und schick es Andrea per WhatsApp. Sie berät dich persönlich.
 
-Die anderen Farben im Video sind simuliert. Das Haar, das du am Anfang und am Ende siehst, hat seine echte Farbe.
+Das Haar im Video zeigt seine echte Farbe. Die anderen Töne siehst du als gezeichnete Mustersträhnen.
 
 Link in der Bio.
 
@@ -161,7 +179,7 @@ Link in der Bio.
 **TikTok**
 
 ```
-Haartopper in deiner Farbe: länger, kürzer, lockig, schwarz oder blau. Maßanfertigung aus Echthaar. Farben im Video simuliert. #haartopper #haarfarbe #echthaar #feineshaar #haarverdichtung
+Haartopper in deiner Farbe: länger, kürzer, lockig, schwarz oder blau. Maßanfertigung aus Echthaar. Das Haar im Video hat seine echte Farbe. #haartopper #haarfarbe #echthaar #feineshaar #haarverdichtung
 ```
 
 **YouTube Shorts, Titel**
@@ -173,7 +191,7 @@ Nicht deine Farbe? Ein Haartopper, der zu deinem Haar passt
 **Alt-Text**
 
 ```
-Ein dunkelblonder Haartopper wechselt im Video als gekennzeichnete Simulation die Farbe zu Schokobraun, Kupfer, Schwarz und Blau und zurück zur Originalfarbe.
+Andrea zeigt in ihrem Atelier einen dunkelblonden Haartopper aus Echthaar. Gezeichnete Mustersträhnen in Schokobraun, Kupfer, Schwarz und Blau zeigen, welche Farben auf Maß möglich sind.
 ```
 
 **Erster Kommentar von uns:** Welche Farbe hättest du gern gesehen?

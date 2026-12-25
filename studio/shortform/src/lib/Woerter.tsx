@@ -65,15 +65,76 @@ export const Lockig: React.FC<{at: number; out: number; size: number; x: number;
   );
 };
 
-/** Farbname: die neue Farbe laeuft von oben nach unten durch das Wort, im selben Takt wie durch das Haar */
+/** Farbname: die Farbe laeuft von links nach rechts durch das Wort, im selben Takt wie durch die Musterstraehne darunter */
 export const Farbwort: React.FC<{at: number; dur: number; out: number; size: number; von: string; nach: string; x: number; y: number; t: string}> = ({at, dur, out, size, von, nach, x, y, t}) => {
   const f = useCurrentFrame();
   if (f < at || f >= out + 5) return null;
   const p = ramp(f, at, dur, EASE_IO) * 130 - 15, q = ramp(f, at, 9, EASE), o = 1 - ramp(f, out, 5, EASE_IO);
   return (
-    <div style={{position: 'absolute', left: x, top: y, opacity: Math.min(1, q * 1.4) * o, transform: `translateY(${(1 - q) * 50}px)`}}>
-      <span style={{...base(size), fontStyle: 'italic', backgroundImage: `linear-gradient(to bottom, ${nach} ${p - 10}%, ${von} ${p + 10}%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent'}}>{t}</span>
+    <div style={{position: 'absolute', left: x, top: y, opacity: Math.min(1, q * 1.4) * o, transform: `translateY(${(1 - q) * 50}px)`, filter: 'drop-shadow(0 0 14px rgba(255,249,238,.7)) drop-shadow(0 0 4px rgba(255,249,238,.5))'}}>
+      <span style={{...base(size), fontStyle: 'italic', backgroundImage: `linear-gradient(to right, ${nach} ${p - 10}%, ${von} ${p + 10}%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent'}}>{t}</span>
     </div>
+  );
+};
+
+/** Toene der Musterstraehnen: dunkel, mittel, hell */
+export type Ton = [string, string, string];
+export const TON: Record<'blond' | 'schoko' | 'kupfer' | 'schwarz' | 'blau', Ton> = {
+  blond: ['#8a6f42', '#b4975f', '#e6d3a4'],
+  schoko: ['#2a160b', '#4b2a18', '#80502f'],
+  kupfer: ['#6a2c0e', '#a9501f', '#de9156'],
+  schwarz: ['#040305', '#17141a', '#514b5b'],
+  blau: ['#0f286e', '#1d47b8', '#7094ec'],
+};
+
+/** Musterstraehne: eine gezeichnete Straehne an einer goldenen Bindung, wie am Farbring im Atelier. Die neue Farbe laeuft von der Bindung
+ *  zur Spitze durch die Straehne. Gezeichnet, nicht gefilmt: Das echte Haar im Bild bleibt, wie es ist. */
+export const Straehne: React.FC<{id: string; at: number; out: number; x: number; y: number; len: number; dick?: number; n?: number; dur?: number; toene: {t: number; ton: Ton}[]}> = ({id, at, out, x, y, len, dick = 40, n = 26, dur = 11, toene}) => {
+  const f = useCurrentFrame();
+  if (f < at || f >= out + 6) return null;
+  const o = 1 - ramp(f, out, 6, EASE_IO);
+  let k = 0;
+  while (k < toene.length - 1 && f >= toene[k + 1].t) k++;
+  const neu = toene[k].ton, alt = toene[Math.max(0, k - 1)].ton;
+  const lauf = k === 0 ? 1.2 : ramp(f, toene[k].t, dur, EASE_IO) * 1.24 - 0.12;                    // Front der neuen Farbe, 0 = Bindung, 1 = Spitze
+  const blitz = ramp(f, toene[k].t + (k === 0 ? 2 : 4), dur + 9, EASE_IO);                          // ein Glanz laeuft der Farbe nach
+  const M = 22;
+  const haare = Array.from({length: n}, (_, i) => {
+    const u = (i + 0.5) / n, r = (s: string) => random(`${id}-${s}-${i}`);
+    const lang = 0.8 + 0.2 * r('l'), amp = (2.5 + r('a') * 4.5) * (dick / 40), kk = 0.55 + r('k') * 0.7, ph = r('p') * 6.28;
+    const d = Array.from({length: M}, (_, j) => {
+      const s = (j / (M - 1)) * lang;
+      const yy = y + (u - 0.5) * dick * (1 + 0.42 * s) + Math.sin(s * 6.28 * kk + ph) * amp * s + Math.sin(f * 0.085 - s * 2.6 + ph * 0.3) * 3.4 * s * s * (dick / 40);
+      return `${j ? 'L' : 'M'}${(x + s * len).toFixed(1)} ${yy.toFixed(1)}`;
+    }).join(' ');
+    return {d, ton: [1, 0, 1, 2, 1, 1, 0, 2][Math.floor(r('t') * 8)], breit: (1.9 + r('b') * 1.7) * Math.max(0.72, dick / 40), ein: ramp(f, at + u * 2.5, 9, EASE)};
+  });
+  return (
+    <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, overflow: 'visible', opacity: o, filter: 'drop-shadow(0 0 9px rgba(255,249,238,.62)) drop-shadow(0 3px 5px rgba(40,26,8,.16))'}}>
+      <defs>
+        {[0, 1, 2].map((j) => (
+          <linearGradient key={j} id={`${id}-g${j}`} gradientUnits="userSpaceOnUse" x1={x} y1="0" x2={x + len} y2="0">
+            <stop offset="0" stopColor={neu[j]} />
+            <stop offset={Math.min(1, Math.max(0, lauf - 0.07))} stopColor={neu[j]} />
+            <stop offset={Math.min(1, Math.max(0, lauf + 0.07))} stopColor={alt[j]} />
+            <stop offset="1" stopColor={alt[j]} />
+          </linearGradient>
+        ))}
+        <linearGradient id={`${id}-b`} gradientUnits="userSpaceOnUse" x1={x + (blitz * 1.5 - 0.3) * len} y1="0" x2={x + (blitz * 1.5 - 0.06) * len} y2="0" spreadMethod="reflect">
+          <stop offset="0" stopColor="#fff7e2" stopOpacity="0" />
+          <stop offset="1" stopColor="#fff7e2" stopOpacity={blitz > 0 && blitz < 1 ? 0.5 : 0} />
+        </linearGradient>
+        <linearGradient id={`${id}-m`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f6dc93" /><stop offset=".45" stopColor="#d49f25" /><stop offset="1" stopColor="#8f6209" />
+        </linearGradient>
+      </defs>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {haare.map((h, i) => <path key={i} d={h.d} pathLength={1} stroke={`url(#${id}-g${h.ton})`} strokeWidth={h.breit} strokeDasharray={`${h.ein} 2`} />)}
+        {blitz > 0 && blitz < 1 ? haare.filter((_, i) => i % 3 === 1).map((h, i) => <path key={'b' + i} d={h.d} stroke={`url(#${id}-b)`} strokeWidth={h.breit * 0.8} />) : null}
+      </g>
+      <rect x={x - 15} y={y - dick / 2 - 7} width={17} height={dick + 14} rx={5.5} fill={`url(#${id}-m)`} stroke="#7a5006" strokeWidth="1.2" opacity={ramp(f, at, 5)} />
+      <rect x={x - 11.5} y={y - dick / 2 - 3} width={3.2} height={dick + 6} rx={1.6} fill="#fff3cf" opacity={0.75 * ramp(f, at, 5)} />
+    </svg>
   );
 };
 

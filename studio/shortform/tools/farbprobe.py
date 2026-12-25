@@ -2,17 +2,20 @@
 Aufruf: farbprobe.py ordner_quelle public ergebnis.json reels/<id>.json [reels/<id>.json ...]
 
 Gemessen wird das fertig gerechnete Bild vor Kamerafahrt und Freistellung (build.bilder), je Schnitt fuenf Bilder, nur Pixel sicher in der
-Haarmaske und ausserhalb von Montur, Clips und simulierter Farbe. Der Naturlook ist ein Weissabgleich (tools/natur.py): Die Helligkeit
-bleibt, wie sie gefilmt wurde, der Farbton soll der des echten Stuecks sein. Verglichen wird deshalb bei gleicher Helligkeit:
-  dE     Farbabstand (CIEDE2000) zwischen fertigem Haar und dem Farbton des echten Stuecks (natur.ZIEL) bei der Helligkeit des Bildes
-  ton    Bunttonwinkel und Buntheit des fertigen Haars (echtes Stueck: natur.ZIEL)
+Haarmaske und ausserhalb von Montur und Clips. Der Naturlook ist ein Weissabgleich plus eine Belichtungskorrektur im Haarteil (tools/natur.py).
+Verglichen wird mit dem echten Stueck (ECHT) bei der Belichtung des Bildes: Dieselbe Farbe heller oder dunkler belichtet behaelt ihr Verhaeltnis
+von a* und b* zu L* + 16 (im linearen Licht ein gemeinsamer Faktor fuer alle drei Kanaele).
+  dE     Farbabstand (CIEDE2000) zwischen fertigem Haar und dem echten Stueck bei der Helligkeit des Bildes
+  ton    Bunttonwinkel und Buntheit des fertigen Haars
+  satt   Saettigung des fertigen Haars, b* / (L* + 16), echtes Stueck 0,32
   streu  Streuung der Helligkeit im Haar, roh und fertig: zeigt, dass die Straehnen ihren Unterschied behalten
   fleck  Anteil der Haarflaeche in Prozent, der grau geblieben ist (b* unter 9), also uebersehene Stellen
 """
 import sys, os, json, runpy, math
 import cv2, numpy as np
 hier = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, hier)
-from natur import ZIEL, ROH
+ECHT = (49.0, 4.8, 21.0)                                                         # das echte Stueck, Mittel der vier Messwege (docs/HAARFARBE-422.md)
+bei = lambda L, f=ECHT: np.array([L, f[1] * (L + 16) / (f[0] + 16), f[2] * (L + 16) / (f[0] + 16)])    # dieselbe Farbe bei anderer Belichtung
 import colour, warnings; warnings.filterwarnings('ignore')
 src, pub, aus = sys.argv[1:4]; reels = sys.argv[4:]; FPS = 30
 lab = lambda b: cv2.cvtColor(np.clip(b, 0, 255).astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
@@ -25,12 +28,14 @@ for r in reels:
     for i, c, start, f0, n in b['jobs']:
         if not c.get('haar'): continue
         n = round(c['out'] * FPS) - round(c['in'] * FPS); sim = c.get('farbe', {}).get('keys', []); ks = []
+        zeigt = (lambda k: b['INV'].get(f0 + k)) if b['ORIGINAL'] else (lambda k: f0 + k)      # Arbeitsbild, das dasselbe Originalbild zeigt wie das fertige Bild k: von dort kommen Rohbild und Maske
         for k in sorted({2, n // 4, n // 2, 3 * n // 4, n - 3}):
+            while zeigt(k) is None and k > 0: k -= 1                           # die Arbeitskopie laesst jedes 21. Originalbild aus: dann das Bild davor
             akt = [x for x in sim if x[0] <= k]
             if not (akt and (akt[-1][1] != 'original' or (len(akt) > 1 and k - akt[-1][0] < c['farbe'].get('dauer', 9) + 1))): ks.append(k)
         P, Q, K = [], [], []
         for k, (O, a, _) in zip(ks, b['bilder'](c, f0, n, ks)):
-            h = bild(f"{src}/{c['haar']['datei']}", f0 + k - round(c['haar']['start'] * FPS)); q = bild(src + '/base30.mp4', f0 + k)
+            h = bild(f"{src}/{c['haar']['datei']}", zeigt(k) - round(c['haar']['start'] * FPS)); q = bild(src + '/base30.mp4', zeigt(k))
             if h is None or q is None: continue
             m = cv2.erode(h[..., 0], np.ones((25, 25), np.uint8)) > 200; ys = np.where(m.any(1))[0]
             if len(ys) < 60: continue
@@ -40,13 +45,13 @@ for r in reels:
             P.append(L[m]); Q.append(lab(cv2.GaussianBlur(q, (0, 0), .8))[m])
         if not P: continue
         p, q = np.concatenate(P), np.concatenate(Q); j = np.random.default_rng(1).choice(len(p), min(len(p), 20000), replace=False); p, q = p[j], q[j]
-        md, mq = np.median(p, 0), np.median(q, 0); zm = np.array([md[0], ZIEL[1], ZIEL[2]])
+        md, mq = np.median(p, 0), np.median(q, 0); zm = bei(md[0])
         E.append(dict(reel=J['id'], schnitt=c['id'], roh=mq.astype(float).round(1).tolist(), fertig=md.astype(float).round(1).tolist(),
-                      dE=round(float(colour.delta_E(md, zm, method='CIE 2000')), 2), dE_roh=round(float(colour.delta_E(mq, np.array([mq[0], ZIEL[1], ZIEL[2]]), method='CIE 2000')), 1),
+                      dE=round(float(colour.delta_E(md, zm, method='CIE 2000')), 2), dE_roh=round(float(colour.delta_E(mq, bei(mq[0]), method='CIE 2000')), 1), satt=round(float(md[2] / (md[0] + 16)), 3),
                       ton=[round(math.degrees(math.atan2(md[2], md[1])), 1), round(float(np.hypot(md[1], md[2])), 1)],
                       streu=[round(float(q[:, 0].std()), 1), round(float(p[:, 0].std()), 1)], n=int(len(p)), fleck=round(100 * sum(x for x, _ in K) / max(1, sum(y for _, y in K)), 2)))
-        e = E[-1]; print(f"{J['id']:7s}{c['id']:11s} roh {e['roh']}  fertig {e['fertig']}  dE zum echten Farbton {e['dE']} (roh {e['dE_roh']})  Buntton {e['ton'][0]} Grad, Buntheit {e['ton'][1]}  Straehnen sd L roh {e['streu'][0]} fertig {e['streu'][1]}  grau geblieben {e['fleck']} %", flush=True)
+        e = E[-1]; print(f"{J['id']:7s}{c['id']:11s} roh {e['roh']}  fertig {e['fertig']}  dE zum echten Farbton {e['dE']} (roh {e['dE_roh']})  Buntton {e['ton'][0]} Grad, Buntheit {e['ton'][1]}, Saettigung {e['satt']}  Straehnen sd L roh {e['streu'][0]} fertig {e['streu'][1]}  grau geblieben {e['fleck']} %", flush=True)
 A = np.array([e['fertig'] for e in E]); R = np.array([e['roh'] for e in E])
 print('Szenen', len(E), '| fertig Mittel', A.mean(0).round(1), 'Streuung', A.std(0).round(1), '| roh Mittel', R.mean(0).round(1), 'Streuung', R.std(0).round(1), '| dE Median', np.median([e['dE'] for e in E]), 'max', max(e['dE'] for e in E),
-      '| echtes Stueck: Buntton', round(math.degrees(math.atan2(ZIEL[2], ZIEL[1])), 1), 'Grad, Buntheit', round(math.hypot(ZIEL[1], ZIEL[2]), 1), '| grau geblieben max', max(e['fleck'] for e in E), '%')
+      '| echtes Stueck: Buntton', round(math.degrees(math.atan2(ECHT[2], ECHT[1])), 1), 'Grad, Saettigung', round(ECHT[2] / (ECHT[0] + 16), 3), '| fertig Saettigung Median', round(float(np.median([e['satt'] for e in E])), 3), '| grau geblieben max', max(e['fleck'] for e in E), '%')
 json.dump(E, open(aus, 'w'), indent=1)

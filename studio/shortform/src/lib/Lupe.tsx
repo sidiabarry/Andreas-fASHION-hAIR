@@ -1,25 +1,23 @@
 import React, {useId} from 'react';
-import {AbsoluteFill, Freeze, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {C, H, W} from '../brand';
 import {Milchglas} from './Marke';
 
-/** Nahfilm des echten Stuecks (ab Bild 176 blendet das Original auf die Montur ueber), fest im Bild verankert. Lupe, Riesenlinse und Buchstaben sind nur verschiedene Fenster auf denselben Film. */
-const FILM = {x: -20, y: 566, w: 1120, h: 1356, frames: 176};
+/** Nahbild des echten Stuecks (tools/nahfoto.py): ein Ausschnitt aus dem Atelierfoto, nur gedreht und beschnitten, fest im Bild verankert.
+ * Lupe, Riesenlinse und Buchstaben sind nur verschiedene Fenster auf dasselbe Foto. Es zieht sehr langsam nach oben und kommt naeher,
+ * sonst bewegt sich nichts: kein aufgemalter Glanz, das Licht auf dem Haar ist das Licht im Foto. */
+const FOTO = {x: -40, y: 594, w: 1160, h: 1367};
 export type Kreis = {x: number; y: number; r: number};
 
-export const Nahfilm: React.FC<{von: number}> = ({von}) => {
-  const f = useCurrentFrame();
-  return (
-    <Freeze frame={Math.max(0, Math.min(FILM.frames - 1, f - von))}>
-      <OffthreadVideo muted src={staticFile('gemeinsam/nahfilm.mp4')} style={{position: 'absolute', left: FILM.x, top: FILM.y, width: FILM.w, height: FILM.h}} />
-    </Freeze>
-  );
+export const Nahbild: React.FC<{von: number}> = ({von}) => {
+  const f = useCurrentFrame(), p = Math.min(1, Math.max(0, f - von) / 170);
+  return <Img src={staticFile('gemeinsam/nahfoto.jpg')} style={{position: 'absolute', left: FOTO.x, top: FOTO.y, width: FOTO.w, height: FOTO.h, maxWidth: 'none', transform: `translateY(${(-26 * p).toFixed(2)}px) scale(${(1 + 0.04 * p).toFixed(4)})`, transformOrigin: '50% 60%'}} />;
 };
 
 /** Grund hinter Lupe und Buchstaben: das Atelier hinter Milchglas (wie im Abspann) */
 export const Papier: React.FC<{style?: React.CSSProperties}> = ({style}) => <Milchglas mitte={24} style={style} />;
 
-/** Lupe aus Messing mit Ebenholzgriff. Zeigt innen den echten Nahfilm. */
+/** Lupe aus Messing mit Ebenholzgriff. Zeigt innen das echte Atelierfoto des Stuecks. */
 export const Lupe: React.FC<{k: Kreis; von: number; griff?: number; dreh?: number; rand?: number}> = ({k, von, griff = 1, dreh = 42, rand = 20}) => {
   const f = useCurrentFrame();
   const id = useId().replace(/:/g, '');
@@ -27,7 +25,7 @@ export const Lupe: React.FC<{k: Kreis; von: number; griff?: number; dreh?: numbe
   const {x, y, r} = k, R = r + rand / 2, g = f * 1.4;
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', inset: 0, clipPath: `circle(${r}px at ${x}px ${y}px)`, background: C.surface}}><Nahfilm von={von} /></div>
+      <div style={{position: 'absolute', inset: 0, clipPath: `circle(${r}px at ${x}px ${y}px)`, background: C.surface}}><Nahbild von={von} /></div>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible', filter: 'drop-shadow(16px 26px 18px rgba(48,30,14,.34)) drop-shadow(3px 5px 4px rgba(48,30,14,.25))'}}>
         <defs>
           <linearGradient id={`m${id}`} gradientUnits="userSpaceOnUse" x1={-R} y1={-R} x2={R} y2={R} gradientTransform={`rotate(${g})`}>
@@ -61,7 +59,7 @@ export const Lupe: React.FC<{k: Kreis; von: number; griff?: number; dreh?: numbe
   );
 };
 
-/** Papierwand mit ausgeschnittenen Buchstaben, hinter denen der Nahfilm laeuft. Die Schnittkante wirft Schatten auf das Haar. */
+/** Papierwand mit ausgeschnittenen Buchstaben, hinter denen das Atelierfoto liegt. Die Schnittkante wirft Schatten auf das Haar. */
 export const Haarbuchstaben: React.FC<{t: string; von: number; grund: number; size?: number; hoch?: number; seite?: number}> = ({t, von, grund, size = 334, hoch = 2.12, seite = 0}) => {
   const id = useId().replace(/:/g, '');
   const text = (fill: string, extra: React.SVGProps<SVGTextElement> = {}) => (
@@ -69,10 +67,11 @@ export const Haarbuchstaben: React.FC<{t: string; von: number; grund: number; si
   );
   return (
     <AbsoluteFill>
-      <Nahfilm von={von} />
+      <Nahbild von={von} />
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(7px 12px 7px rgba(38,22,8,.5)) drop-shadow(1px 2px 1px rgba(38,22,8,.4))'}}>
         <mask id={`b${id}`} maskUnits="userSpaceOnUse" x="-60" y="-60" width={W + 120} height={H + 120}><rect x="-60" y="-60" width={W + 120} height={H + 120} fill="#fff" />{text('#000')}</mask>
-        <g mask={`url(#b${id})`}><foreignObject x="-40" y="-40" width={W + 80} height={H + 80}><div style={{position: 'relative', width: W + 80, height: H + 80}}><Papier /></div></foreignObject></g>
+        {/* Der Grund liegt deckungsgleich mit dem Bild: Er zeigt das Atelier, und ein Versatz liesse rechts und unten einen hellen Streifen stehen. */}
+        <g mask={`url(#b${id})`}><foreignObject x="0" y="0" width={W} height={H}><div style={{position: 'relative', width: W, height: H}}><Papier /></div></foreignObject></g>
       </svg>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>{text('none', {stroke: '#d1a042', strokeWidth: 1.6, opacity: 0.9})}</svg>
     </AbsoluteFill>

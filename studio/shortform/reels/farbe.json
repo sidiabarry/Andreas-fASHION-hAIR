@@ -41,27 +41,6 @@
     "start": 79.3,
     "person": true
    },
-   "farbe": {
-    "dauer": 11,
-    "keys": [
-     [
-      0,
-      "original"
-     ],
-     [
-      5,
-      "schoko"
-     ],
-     [
-      31,
-      "kupfer"
-     ],
-     [
-      56,
-      "original"
-     ]
-    ]
-   },
    "haut": [
     [
      476,
@@ -177,27 +156,6 @@
     "datei": "k20.mkv",
     "start": 86.6,
     "person": true
-   },
-   "farbe": {
-    "dauer": 8,
-    "keys": [
-     [
-      0,
-      "original"
-     ],
-     [
-      15,
-      "schwarz"
-     ],
-     [
-      44,
-      "blau"
-     ],
-     [
-      66,
-      "original"
-     ]
-    ]
    }
   },
   {
@@ -253,12 +211,6 @@
    "cut": "fluss",
    "plus": 31,
    "db": -12
-  },
-  {
-   "s": "seide",
-   "cut": "fluss",
-   "plus": 56,
-   "db": -13
   },
   {
    "s": "wusch-kurz",

@@ -11,13 +11,20 @@ Alles: ein gemeinsamer, leichter Abgleich (weniger Lampengelb in den hellen Waen
 Woher der Gewinn kommt: Im Mittel aller Szenen liegt das rohe Haar bei L* 67 / a* 0,6 / b* -0,5 (Fensterlicht, die Kamera
 gleicht auf die Lampe ab). Das echte Stueck ist dunkelblond mit hellen Reflexen (docs/HAARFARBE-422.md). ZIEL ist dieselbe
 Helligkeit mit der Farbe des echten Stuecks.
+
+Belichtung: Das Handy belichtet auf die dunkle Kleidung, das Haarteil steht dadurch rund eine Blende zu hell im Bild (im Film
+L* 61 bis 70, das echte Stueck liegt je nach Messweg bei 49 bis 55). `tiefe` nimmt deshalb nur im Haarteil die mittleren Toene
+zurueck (0.5: Median im Film L* 52 bis 60). Glanzlichter und Schatten bleiben, jede Straehne behaelt ihren Abstand zur Nachbarin.
+Das ist eine Belichtungskorrektur, keine Umfaerbung: gleicher Farbton, gleiche Struktur.
 """
+import os
 import cv2
 import numpy as np
 from look import Look, smooth, _L
 
+SAUM = int(os.environ.get('SAUM', 6))  # Schritte, die die Haarmaske zur Hand hin waechst (je 2 Quellpixel); 0 = aus
 ROH = (67.3, 0.6, -0.5)            # Median des rohen Haars ueber alle Szenen
-ZIEL = (67.3, 5.6, 25.0)           # dieselbe Helligkeit, Farbton des echten Stuecks (Atelierfoto, im hellen Licht)
+ZIEL = (67.3, 5.6, 28.0)           # dieselbe Helligkeit, Farbton des echten Stuecks. b* 28 statt 25: im fertigen Film lag die Saettigung rund ein Neuntel unter dem Mittel der vier Messwege (docs/HAARFARBE-422.md)
 
 
 def lin(x):
@@ -47,12 +54,28 @@ def abgleich(f):
 
 class Natur(Look):
     """natur(bild, maske, haar): maske = Person und Haarteil, haar = Maske des Haarteils. Danach steht in self.w das Gewicht je Pixel."""
-    def __init__(self, farbe=1.0, tiefe=.25, glanz=.55, eben=.8, ruhe=5.0, **kw):
+    def __init__(self, farbe=1.0, tiefe=.5, glanz=.55, eben=.8, ruhe=5.0, **kw):
         super().__init__(**kw)
         self.g = gewinn(kraft=farbe); self.tiefe, self.glanz, self.eben, self.ruhe = tiefe, glanz, eben, ruhe
 
     def eichen(self, bilder, masken):
         return None                                                  # fester Gewinn: nichts zu messen, nichts kann pumpen
+
+    def _bis_zur_hand(self, hm, f, c, weit=6):
+        """Die verfolgte Haarmaske endet oft einige Pixel vor einer Hand oder einem Aermel. Dazwischen bliebe ein Streifen in der rohen,
+        silbrigen Haarfarbe stehen (heller Saum). Die Maske waechst deshalb bis zu 2 * weit Quellpixel, aber nur zusammenhaengend durch
+        Pixel, die wie rohes Haar aussehen: hell, aber kein Glanzlicht (Nagel), ohne Rot (Haut ab a* 5, Haar neben der Hand bis 4),
+        weder warm wie die Wand noch blau wie das Fell. Jede Bedingung laeuft weich aus, damit keine Kante entsteht.
+        In den Feldern "haut" des Schnitts (self.streng) waechst nichts: dort liegt ein Handgelenk im Haar. SAUM=0 schaltet das Wachsen ab."""
+        z = hm.astype(np.float32) / 255
+        if not weit: return z
+        fein = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), 1.0) / 255, cv2.COLOR_BGR2LAB); grob = cv2.cvtColor(c / 255, cv2.COLOR_BGR2LAB)[..., 1]
+        L, A, B = fein[..., 0], fein[..., 1], fein[..., 2]
+        wie = smooth(L, 50, 58) * (1 - smooth(L, 82, 87)) * (1 - smooth(A, 3.0, 5.0)) * (1 - smooth(grob, 3.5, 5.5)) * (1 - smooth(B, 4, 8)) * smooth(B, -14, -10)
+        if self.streng is not None: wie = wie * (1 - smooth(self.streng, .02, .1))
+        kern = z.copy(); el = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+        for _ in range(weit): z = np.maximum(kern, np.minimum(cv2.dilate(z, el), wie))
+        return z
 
     def __call__(self, bgr, m=None, haar=None, bild=None):
         """bgr = rohes Bild in Quellgroesse (daran haengen die Masken). bild = dasselbe Bild, wie es gezeigt wird: entblockt oder
@@ -62,7 +85,7 @@ class Natur(Look):
         lum, c, haut, tuer, a, big = self._haar(f, m, haar)
         self.mem = big if self.mem is None else .5 * self.mem + .5 * big
         w = smooth(lum, 30, 70) * (1 - haut) * (1 - tuer) * a * smooth(self.mem, .08, .6) * self.s
-        if haar is not None: w = w * smooth(cv2.GaussianBlur(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))).astype(np.float32) / 255, (0, 0), 1.6), .15, .7)
+        if haar is not None: w = w * smooth(cv2.GaussianBlur(self._bis_zur_hand(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), f, c, SAUM), (0, 0), 1.6), .15, .7)
         clip = smooth(lum - cv2.GaussianBlur(lum, (0, 0), 9), 20, 44) * smooth(lum, 175, 215)        # Clips: kleine, sehr helle Punkte
         w = w * (1 - .85 * clip); self.w = w
         if gross: w = np.clip(cv2.resize(w, hw, interpolation=cv2.INTER_CUBIC), 0, 1)

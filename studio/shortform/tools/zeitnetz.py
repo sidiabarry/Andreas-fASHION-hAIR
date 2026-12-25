@@ -31,7 +31,8 @@ class Zeitnetz:
     def __init__(self, satz='treu', h=1024, w=576):
         import openvino as ov
         kern = ov.Core(); m = kern.read_model(datei(satz)); m.reshape([1, N, 3, h, w])
-        e = {'INFERENCE_NUM_THREADS': int(os.environ.get('OMP_NUM_THREADS', '1')), 'NUM_STREAMS': 1, 'PERFORMANCE_HINT': 'LATENCY'}
+        e = {'INFERENCE_NUM_THREADS': int(os.environ.get('OMP_NUM_THREADS', '1')), 'NUM_STREAMS': 1, 'PERFORMANCE_HINT': 'LATENCY',
+             'ENABLE_CPU_PINNING': False}                                 # sonst setzt OpenVINO jeden Prozess auf denselben Kern
         try: c = kern.compile_model(m, 'CPU', {**e, 'INFERENCE_PRECISION_HINT': 'f32' if os.environ.get('GENAU') else 'bf16'})
         except Exception: c = kern.compile_model(m, 'CPU', e)             # Prozessor ohne bfloat16: volle Genauigkeit
         self.r = c.create_infer_request()

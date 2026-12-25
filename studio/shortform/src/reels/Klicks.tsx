@@ -12,6 +12,7 @@ const S = Object.fromEntries(M.cuts.map((c) => [c.id, c.start])) as Record<strin
 const w = (t: string, n = 0) => cue(M, t, n);
 export const KLICKS_FRAMES = M.frames + M.abspann;
 const KLICK = [32, 38, 44, 50, 56];
+const VG = {x: 529, y: 447};      // unteres Ende des ersten g in „Verlängerung“ (Groesse 134, mittig): dort setzt die goldene Straehne an
 
 const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNode}> = ({x = 0, y, w: b = 1080, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
@@ -38,8 +39,8 @@ const Uhr: React.FC<{at: number; out: number; x: number; y: number; r: number}> 
   );
 };
 
-/** „Verlängerung“: die Schleife des g waechst als goldenes Haar weiter die Wand hinunter */
-const Laenge: React.FC<{at: number; out: number}> = ({at, out}) => {
+/** „Verlängerung“: die Schleife des g waechst als goldenes Haar weiter die Wand hinunter. gx, gy: unteres Ende der Schleife des ersten g */
+const Laenge: React.FC<{at: number; out: number; gx: number; gy: number}> = ({at, out, gx, gy}) => {
   const f = useCurrentFrame();
   const p = ramp(f, at + 5, 30, EASE_IO), q = ramp(f, out, 7, EASE_IO);
   if (f < at || q >= 1) return null;
@@ -47,7 +48,7 @@ const Laenge: React.FC<{at: number; out: number}> = ({at, out}) => {
   return (
     <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, opacity: 1 - q, overflow: 'visible'}}>
       {[0, 1, 2, 3].map((i) => (
-        <path key={i} d={`M${516 + i * 3} ${556 + i * 2} C${430 - i * 10} ${640} ${330 + s - i * 16} ${640 + i * 6} ${250 + s * 1.2 - i * 14} ${760} C${170 - i * 13 + s} ${880} ${120 + s * 1.6 - i * 11} ${1150} ${96 + s * 2 - i * 12} ${1580 + i * 26}`}
+        <path key={i} d={`M${gx + i * 3} ${gy + i * 2} C${gx - 70 - i * 10} ${gy + 70} ${330 + s - i * 16} ${gy + 110 + i * 6} ${250 + s * 1.2 - i * 14} ${760} C${170 - i * 13 + s} ${880} ${120 + s * 1.6 - i * 11} ${1150} ${96 + s * 2 - i * 12} ${1580 + i * 26}`}
           pathLength={1} fill="none" stroke={['#b27a10', '#e0a92c', '#8f6209', '#cf9a26'][i]} strokeWidth={[6.5, 3.4, 2.6, 2][i]} strokeLinecap="round" strokeDasharray={`${Math.max(0, p * (1 + i * 0.05) - i * 0.05)} 2`} />
       ))}
     </svg>
@@ -61,7 +62,7 @@ const Dichte: React.FC<{at: number; out: number; size: number}> = ({at, out, siz
   if (f < at || q >= 1) return null;
   return (
     <div style={{textAlign: 'center', opacity: 1 - q, lineHeight: 0.95, whiteSpace: 'nowrap'}}>
-      <span style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: size, letterSpacing: `${mix(0.05, -0.004, p)}em`, color: '#96660a', WebkitTextStroke: `${mix(0, 6.5, d)}px #96660a`, paintOrder: 'stroke', opacity: mix(0.25, 1, Math.max(p * 0.5, d)), transform: `translateY(${(1 - p) * 40}px)`}}>Verdichtung</span>
+      <span style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: size, letterSpacing: `${mix(0.05, -0.004, p)}em`, color: '#96660a', WebkitTextStroke: `${mix(0, 6.5 * size / 204, d)}px #96660a`, paintOrder: 'stroke', opacity: mix(0.25, 1, Math.max(p * 0.5, d)), transform: `translateY(${(1 - p) * 40}px)`}}>Verdichtung</span>
     </div>
   );
 };
@@ -110,27 +111,28 @@ export const Klicks: React.FC = () => {
                 <Line size={290} weight={600} out={S.minuten - 3} weg={6} words={[{t: 'Haar.', at: w('Schauen') + 4, it: true, gold: true}]} lead={0.8} />
               </Feld>
             ) : null}
-            {/* II. Wie lange es dauert und was es bringt */}
+            {/* II. Wie lange es dauert und was es bringt. Andrea haelt das Haarteil in dieser Szene hoch: Rechts ist nur bis y 425 Platz,
+                 die Zeilen stehen deshalb kleiner und hoeher als sonst, damit kein Wort hinter dem Haar verschwindet. */}
             {f >= S.minuten && f < w('eine') + 6 ? (
               <>
-                <Uhr at={S.minuten + 3} out={w('eine') - 6} x={196} y={388} r={122} />
-                <Feld x={352} y={286} w={700}>
-                  <Line align="left" size={104} out={w('eine') - 6} weg={6} words={[{t: 'in ein paar', at: w('in')}]} />
-                  <Line align="left" size={172} weight={600} out={w('eine') - 5} weg={6} words={[{t: 'Minuten', at: w('Minuten') - 2, it: true, gold: true}]} />
+                <Uhr at={S.minuten + 3} out={w('eine') - 6} x={196} y={380} r={122} />
+                <Feld x={352} y={240} w={700}>
+                  <Line align="left" size={88} out={w('eine') - 6} weg={6} words={[{t: 'in ein paar', at: w('in')}]} />
+                  <Line align="left" size={150} weight={600} out={w('eine') - 5} weg={6} words={[{t: 'Minuten', at: w('Minuten') - 2, it: true, gold: true}]} />
                 </Feld>
               </>
             ) : null}
-            <Laenge at={w('Verlängerung')} out={w('oder') - 3} />
-            {f >= w('eine') && f < w('oder') + 6 ? (
-              <Feld y={250}>
-                <Line size={112} out={w('oder') - 4} weg={6} words={[{t: 'eine', at: w('eine')}, {t: 'tolle', at: w('tolle')}]} />
-                <Line size={196} weight={600} out={w('oder') - 3} weg={6} words={[{t: 'Verlängerung', at: w('Verlängerung'), it: true}]} color="#96660a" track={-0.02} />
+            <Laenge at={w('Verlängerung') - 2} out={w('oder') - 1} gx={VG.x} gy={VG.y} />
+            {f >= w('eine') && f < w('oder') + 10 ? (
+              <Feld y={240}>
+                <Line size={80} out={w('oder') - 4} weg={5} words={[{t: 'eine', at: w('eine')}, {t: 'tolle', at: w('tolle')}]} />
+                <Line size={134} weight={600} dur={11} out={w('oder') - 1} weg={6} words={[{t: 'Verlängerung', at: w('Verlängerung') - 3, it: true}]} color="#96660a" track={-0.02} />
               </Feld>
             ) : null}
             {f >= w('oder') - 1 && f < S.nach + 3 ? (
-              <Feld y={250}>
-                <Line size={112} out={S.nach - 4} weg={6} words={[{t: 'oder', at: w('oder')}]} />
-                <Dichte size={204} at={w('Verdichtung') - 1} out={S.nach - 4} />
+              <Feld y={240}>
+                <Line size={80} out={S.nach - 4} weg={6} words={[{t: 'oder', at: w('oder')}]} />
+                <Dichte size={138} at={w('Verdichtung') - 1} out={S.nach - 4} />
               </Feld>
             ) : null}
             {f >= S.nach && f < S.wirklich + 3 ? (

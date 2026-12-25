@@ -1,6 +1,6 @@
 # Shortform-Strategie für Andrea's Fashion Hair
 
-Stand: 23. Dezember 2026. Quelle für alle Produktangaben ist der Live-Shop andreasfashionhair.com.
+Stand: 24. Dezember 2026. Quelle für alle Produktangaben ist der Live-Shop andreasfashionhair.com.
 
 **Der Kern:** Jedes Video nimmt genau eine Angst und widerlegt sie mit echtem Haar im Bild.
 
@@ -13,7 +13,7 @@ Wer 490 € für ein Haarteil ausgibt, kauft nach dem Moment, in dem die letzte 
 | „Perücke? So weit bin ich nicht." | Ein kleines Teil in der Hand, das eigene Haar bleibt | Reel 1 „Ihr Joker" | Produktseite | fertig |
 | „Ist das wirklich Echthaar?" | Haar schwingt, fällt, glänzt ganz nah | Reel 4 „Ist das echt?" | Produktseite | fertig |
 | „Das kann ich nicht allein." | Fünf Klicks, dann sitzt es | Reel 2 „Fünf Klicks" | Produktseite | fertig |
-| „Meine Farbe gibt es nicht." | Farbwechsel als gekennzeichnete Simulation, dann Farbberatung | Reel 3 „Nicht deine Farbe?" | WhatsApp | fertig |
+| „Meine Farbe gibt es nicht." | Das echte Haar bleibt, wie es ist. Daneben gezeichnete Mustersträhnen in anderen Farben, dann Farbberatung | Reel 3 „Nicht deine Farbe?" | WhatsApp | fertig |
 | „Das sieht man doch." | Oberkopf von oben, bei Tageslicht, ein Finger fährt durch den Scheitel | „Von oben" | Produktseite | **drehen, Priorität hoch** |
 | „490 € und dann passt es nicht?" | Andrea filmt das Stück vor dem Versand bei Tageslicht | „Bevor es zu dir reist" | Kasse, Tageslichtvideo | drehen |
 | „Und wenn es jemand mitbekommt?" | Der neutrale Karton geht auf die Reise | „Was außen draufsteht? Nichts." | Produktseite | drehen |
@@ -37,8 +37,8 @@ Sie braucht Tempo, einen klaren Handgriff und einen Grund, es heute anzusehen. R
 
 ## 3. Woran man uns ohne Ton und ohne Logo erkennt
 
-1. **Der Papier-Raum.** Andrea steht vor einer cremefarbenen Wand mit Fensterlicht. Die Wand ist gestaltet, Andrea und das Haar sind echt.
-2. **Wörter hängen an der Wand.** Sie verschwinden hinter Andreas Kopf und hinter dem Haar. So bleibt das Haar immer die vorderste Ebene.
+1. **Das echte Atelier.** Andrea steht in ihrem Zimmer, so wie sie es gefilmt hat. Der Raum liegt leicht in der Unschärfe, wie hinter einem lichtstarken Objektiv. Nichts ist ersetzt: Wand, Tür und Bild an der Wand sind ihre.
+2. **Wörter stehen im Raum.** Sie liegen zwischen Zimmer und Andrea und verschwinden hinter ihrem Kopf und hinter dem Haar. So bleibt das Haar immer die vorderste Ebene.
 3. **Der goldene Faden.** Er zeichnet nach, was gerade wichtig ist, zum Beispiel die V-Form.
 4. **Die V-Blende.** Jeder Schluss öffnet sich in der Form der Montur.
 5. **Fünf Klicks.** Fünf aufsteigende Clip-Geräusche sind unser Klanglogo.
@@ -50,7 +50,8 @@ Feste Regeln für jedes Reel:
 - Ein Wort erscheint genau dann, wenn es gesprochen wird.
 - Höchstens ein verspielter Einfall pro Szene. Der Einfall dient dem Haar.
 - 12 bis 25 Sekunden. Ohne Ton verständlich.
-- Haarfarbe nach Messwert, siehe `HAARFARBE-422.md`. Simulierte Farben tragen immer den Hinweis „Farbe simuliert".
+- Haarfarbe nach Messwert, siehe `HAARFARBE-422.md`. Sie entsteht durch einen Weißabgleich und eine Belichtungskorrektur, nie durch Umfärben. Andere Farben zeigen wir gezeichnet (Mustersträhne, Farbwort), nie auf dem gefilmten Haar: Ein umgefärbtes Haarteil sieht künstlich aus, und genau das darf bei Echthaar nicht passieren.
+- So scharf, wie die Quelle es hergibt, und kein Pixel erfunden. Was die Aufnahme nicht enthält, zeigen wir nicht. Wie das geht, steht in `studio/shortform/README.md`.
 - Preis und Verfügbarkeit vor jedem Posten im Shop prüfen.
 
 ## 4. Fünf Säulen und ihre Mischung
@@ -166,7 +167,7 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 
 **So wird die Farbe von Anfang an richtig**
 
-- Originaldatei schicken, nicht über WhatsApp. WhatsApp hat das letzte Video auf 576 × 1024 Pixel verkleinert.
+- **Originaldatei schicken, Priorität hoch.** WhatsApp hat das letzte Video auf 576 × 1024 Pixel und 0,8 Mbit/s verkleinert, die Datei ist 13 MB groß. Ein Handy nimmt üblicherweise mindestens 1080 × 1920 Pixel mit einem Vielfachen an Daten auf (Annahme, das Original kennen wir noch nicht). So bleibt die Datei ganz: in WhatsApp über die Büroklammer als **Dokument** schicken (nicht als Video) oder einen Google-Drive-Link teilen. Richtig ist sie, wenn sie mindestens 1080 × 1920 Pixel hat und für zwei Minuten eher 150 MB als 15 MB groß ist.
 - Deckenlampe aus, nur Fensterlicht. Im letzten Video mischten sich kühles Fensterlicht und warme Lampe, deshalb wurde das Haar silbergrau.
 - Fokus und Belichtung auf dem Haar festhalten: lange auf das Haar tippen.
 - Eine Graukarte drei Sekunden neben das Haar halten. Damit sinkt die Farbunsicherheit deutlich.
@@ -196,10 +197,12 @@ Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzl
 - **Keine Heilversprechen,** keine Aussagen zu Krankenkassen, kein „Bestseller" ohne Zahlen, keine Bewertungen ohne Prüfung.
 - **Fotos von Kundinnen:** Bilder von Haarausfall können Gesundheitsdaten sein. Vor der Farbberatung kurz informieren, ausdrücklich einwilligen lassen, danach löschen.
 - **Vorher und Nachher** nur mit schriftlicher Freigabe der gezeigten Person.
+- **KI-Kennzeichnung:** Die Reels zeigen echte Aufnahmen. Vergrößern, Entrauschen, Schärfen und Farbkorrektur gelten nach den Leitlinien der EU-Kommission zu Artikel 50 der KI-Verordnung als übliche Bearbeitung und brauchen keine Kennzeichnung, solange Person und Produkt so gezeigt werden, wie sie sind. Instagram, TikTok und YouTube ziehen die Grenze an derselben Stelle. Wir nennen die Reels trotzdem nirgends „unbearbeitet". Reel 3 zeigt andere Farben nur als gezeichnete Mustersträhnen neben dem echten Haar, das gefilmte Haar wird nicht umgefärbt. Reel 4 zeigt in der Lupe ein echtes Atelierfoto desselben Stücks, im Bild so beschriftet. Eine Kennzeichnung für veränderte Inhalte ist nach unserer Einschätzung bei keinem der vier Reels nötig (im Zweifel prüft das die Kanzlei).
 
 **Wo die Technik schieflegen kann**
 
 - *Verzerrung:* Freistellung und Belichtung arbeiten bei dunkler Haut oft schlechter. Andreas Hautton wird deshalb nie automatisch aufgehellt und in jedem Reel angesehen. Die Spracherkennung verhört sich bei Akzent, jedes Wort wird gegengelesen.
+- *Verzerrung beim Hochrechnen:* Das Netz, das die Bilder vergrößert, glättet feine Hautstruktur stärker als Kanten. Deshalb wird jedes Reel neben dem Rohbild angesehen, und ein Gesicht wird nie nachgezeichnet.
 - *Veränderung über Zeit:* Plattformen ändern Formate und Sicherheitszonen. Vor jeder neuen Serie ein Testvideo auf dem Handy prüfen.
 - *Mensch entscheidet:* Andrea vergleicht die Haarfarbe im Reel mit dem Stück in der Hand am Fenster und gibt Wortlaut und Bild frei. Erst dann wird gepostet.
 
@@ -209,4 +212,8 @@ Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzl
 - [Instagram begrenzt Hashtags auf fünf, Social Media Today, 18.12.2025](https://www.socialmediatoday.com/news/instagrams-implementing-new-limits-on-hashtag-use/808309/)
 - [Hootsuite: Rangsignale bei Instagram](https://blog.hootsuite.com/instagram-algorithm/)
 - [Vergleichswerte zur Haltequote, grow-it.se (Anbieterangabe)](https://grow-it.se/en/resources/short-form-video-retention-benchmarks)
+- [KI-Verordnung, Artikel 50, Transparenzpflichten (AI Act Service Desk der EU-Kommission)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50)
+- [Leitlinien der EU-Kommission zu den Transparenzpflichten, C(2026) 7702](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)
+- [Instagram-Hilfe: In höchster Qualität hochladen](https://help.instagram.com/1038071743007909)
+- [WhatsApp-Hilfe: Dateien als Dokument senden](https://faq.whatsapp.com/823886715479103)
 - Shopangaben: Produktseite Artikel 422, abgerufen am 23.12.2026
