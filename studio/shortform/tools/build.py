@@ -131,7 +131,7 @@ def bilder(c, f0, n, nur=None):
     nur = Liste einzelner Bilder (fuer die Probe)."""
     w = list(range(n)) if nur is None else nur; off = lambda x: f0 - round(x['start'] * FPS)
     hol = lambda it: [x for k, x in enumerate(it) if k in w]
-    look = Natur(**LOOK); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
+    look = Natur(**{**LOOK, **({'tiefe': c['tiefe']} if 'tiefe' in c else {})}); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
     if c.get('farbe'):
         from haircolor import HairColor
         fx = HairColor(c['farbe'])

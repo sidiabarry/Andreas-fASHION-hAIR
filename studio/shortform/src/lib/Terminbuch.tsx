@@ -23,7 +23,7 @@ export const Terminbuch: React.FC<{streich: number[]; stempel: number; w?: numbe
             <div style={{position: 'absolute', left: 34, top: y + 15, fontFamily: MONO, fontSize: 32, color: p > 0.5 ? '#a99b8b' : C.ink, fontWeight: 500}}>{z}</div>
             <div style={{position: 'absolute', right: 34, top: y + 5, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 44, color: '#a4481c', opacity: p}}>belegt</div>
             <svg width="400" height="60" style={{position: 'absolute', left: 0, top: y, overflow: 'visible'}}>
-              <path d={`M22 ${38 + r(1)} C110 ${22 + r(2)} 170 ${46 + r(3)} 178 ${32 + r(4)}`} pathLength={1} strokeDasharray={`${p} 2`} fill="none" stroke="#c48a12" strokeWidth="4.5" strokeLinecap="round" />
+              <path d={`M22 ${38 + r(1)} C110 ${22 + r(2)} 170 ${46 + r(3)} 178 ${32 + r(4)}`} pathLength={1} strokeDasharray={`${p} 2`} opacity={p > 0 ? 1 : 0} fill="none" stroke="#c48a12" strokeWidth="4.5" strokeLinecap="round" />
             </svg>
           </div>
         );

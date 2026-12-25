@@ -13,9 +13,11 @@ gleicht auf die Lampe ab). Das echte Stueck ist dunkelblond mit hellen Reflexen 
 Helligkeit mit der Farbe des echten Stuecks.
 
 Belichtung: Das Handy belichtet auf die dunkle Kleidung, das Haarteil steht dadurch rund eine Blende zu hell im Bild (im Film
-je Szene L* 59 bis 79, das echte Stueck liegt je nach Messweg bei 48 bis 55). `tiefe` nimmt deshalb nur im Haarteil die mittleren Toene
-zurueck (0.5: Median im fertigen Film L* 53). Glanzlichter und Schatten bleiben, jede Straehne behaelt ihren Abstand zur Nachbarin.
-Das ist eine Belichtungskorrektur, keine Umfaerbung: gleicher Farbton, gleiche Struktur.
+je Szene L* 59 bis 79, das echte Stueck liegt je nach Messweg bei 48 bis 55). `tiefe` nimmt deshalb nur das Haarteil zurueck, je Szene
+so weit, dass es ueberall gleich hell wirkt (Feld "tiefe" des Schnitts, L* 47 bis 54). Der Faktor ist fuer mittlere und helle Toene fast
+derselbe: Nimmt man die Glanzlichter ganz aus (alte Fassung), wird der Abstand zwischen Straehnen groesser als im rohen Film, und das Haar sieht
+aus wie Satin. Die Farbe folgt der Helligkeit wie am echten Stueck: dunkle Straehnen warm, helle fast aschig (_straehnen).
+Das ist eine Belichtungskorrektur, keine Umfaerbung: im Mittel derselbe Farbton, dieselbe Struktur.
 """
 import os
 import cv2
@@ -24,6 +26,9 @@ from look import Look, smooth, _L
 
 SAUM = int(os.environ.get('SAUM', 6))  # Schritte, die die Haarmaske zur Hand hin waechst (je 2 Quellpixel); 0 = aus
 RAND = int(os.environ.get('RAND', 1))  # Haarrand vor Haut nach der Helligkeit faerben (Natur._hautrand); 0 = aus
+TON = float(os.environ.get('TON', .8))  # Farbe je Helligkeit wie beim echten Stueck (Natur._straehnen); 0 = aus, 1 = genau wie im Atelierfoto
+NAHT = float(os.environ.get('NAHT', 1))  # Naht zwischen Haar und Haut (Natur._naht); 0 = aus
+STOFF = int(os.environ.get('STOFF', 1))  # loses Haar vor schwarzem Stoff als Schleier faerben (Natur._stoffrand); 0 = aus
 LAMPE = float(os.environ.get('LAMPE', .8))       # Feld "lampe": Anteil des gelben Lampenstichs, der herausgerechnet wird. Bei 0.8 gleicht das Haar dem Stueck direkt darunter, bei 1 kippt es ins Olive
 ROH = (67.3, 0.6, -0.5)            # fester Bezugswert: rohes Haar im Fensterlicht. Der Median ueber alle Szenen liegt bei 67.4, -0.6, -1.1, die Abweichung ist kleiner als die Unsicherheit der Messwege
 ZIEL = (67.3, 5.6, 28.0)           # dieselbe Helligkeit, Farbton des echten Stuecks. b* 28 statt 25: im fertigen Film lag die Saettigung rund ein Neuntel unter dem Mittel der vier Messwege (docs/HAARFARBE-422.md)
@@ -48,18 +53,19 @@ def gewinn(roh=ROH, ziel=ZIEL, kraft=1.0):
 
 def abgleich(f):
     """Gesamtbild: weiche Kontrastkurve, die hellen Waende etwas weniger gelb. Kuehler wird nur, was hell und zugleich gelblich ist (Gruen ueber Blau),
-    also Lampenlicht auf der Wand. Helle Haut, Naegel, Zaehne und das weisse Fell behalten ihre Farbe: Ohne diese Bedingung wurden Handflaechen fliederfarben."""
+    also Lampenlicht auf der Wand. Helle Haut, Naegel, Zaehne und das weisse Fell behalten ihre Farbe: Ohne diese Bedingung wurden Handflaechen fliederfarben.
+    Mit dem Gelb geht an der Wand auch das Rot zurueck, sonst kippt Creme ins Rosa, und Blond wirkt daneben oliv (kr; Haut hat mehr Rot und ist ausgenommen)."""
     x = np.clip(f / 255, 0, 1)
     x = x + .030 * np.sin(2 * np.pi * (x - .5))
-    k = (smooth(x @ _L, .52, .82) * smooth(x[..., 1] - x[..., 0], .02, .11))[..., None]
-    return np.clip(x * (1 + k * (np.float32([1.085, 1.004, .988]) - 1)), 0, 1) * 255
+    k = (smooth(x @ _L, .52, .82) * smooth(x[..., 1] - x[..., 0], .02, .11))[..., None]; kr = k * (1 - smooth(x[..., 2] - x[..., 1], .11, .15))[..., None]
+    return np.clip(x * (1 + k * (np.float32([1.085, 1.004, .988]) - 1) + kr * np.float32([-.003, .006, -.013])), 0, 1) * 255
 
 
 class Natur(Look):
     """natur(bild, maske, haar): maske = Person und Haarteil, haar = Maske des Haarteils. Danach steht in self.w das Gewicht je Pixel."""
-    def __init__(self, farbe=1.0, tiefe=.5, glanz=.55, eben=.8, ruhe=5.0, **kw):
+    def __init__(self, farbe=1.0, tiefe=.5, hoch=.25, glanz=.55, eben=.8, ruhe=5.0, **kw):
         super().__init__(**kw)
-        self.g = gewinn(kraft=farbe); self.tiefe, self.glanz, self.eben, self.ruhe = tiefe, glanz, eben, ruhe
+        self.g = gewinn(kraft=farbe); self.tiefe, self.hoch, self.glanz, self.eben, self.ruhe = tiefe, hoch, glanz, eben, ruhe; self.hoehe = None
         self.montur = self.lauf = self.lampe = self.wand = None      # Felder "montur", "verlauf", "lampe" und wanderndes "ohne", ebenso
         self.dazu = None                                             # Felder "haarteil" fuer das naechste Bild (build.py setzt sie), siehe _nachtrag
 
@@ -113,6 +119,47 @@ class Natur(Look):
         ton = ((As - A) * (As - Ah) + (Bs - B) * (Bs - Bh)) / np.maximum((As - Ah) ** 2 + (Bs - Bh) ** 2, 1)                                  # Farbe: 0 = wie die Haut, 1 = wie das Haar
         weich = lambda k, s: cv2.GaussianBlur(cv2.dilate(hk, ell(k)), (0, 0), s); ton = np.maximum(smooth(ton, .10, .30), weich(7, 1.0) * smooth(ton, -.15, .05))
         return weich(17, 1.5) * smooth(nh, .01, .06) * smooth(ns, .02, .08) * smooth(Lh - Ls, 10, 20) * licht * ton
+
+    def _naht(self, w, f):
+        """Zwischen Haar und Hand oder Gesicht bleibt eine helle, fliederfarbene Naht: Farbe steckt im Handyvideo in groben Bloecken, das Rot der Haut mischt sich mit dem
+        Blau des Haars. Solche Pixel sehen weder wie Haut noch wie Haar aus, und jede Farbregel laesst sie stehen. Unklar ist, was blass ist und ohne Unterbrechung am Haar haengt
+        (Zaehne und Augen trennt Haut davon), mit Haut in der Naehe. Wohin ein unklarer Pixel gehoert, sagt die Helligkeit: Er bekommt das Gewicht der Nachbarn, denen er darin gleicht.
+        Gibt (Gewicht, Karte der Naht, Farbe der Haut daneben als Funktion) zurueck: Was nicht Haar ist, nimmt dort den Ton der Haut an statt Flieder."""
+        lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), .8) / 255, cv2.COLOR_BGR2LAB); L, A, B = lab[..., 0], lab[..., 1], lab[..., 2]; ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)); nagel = self._naegel(f)
+        kh = cv2.morphologyEx((w > .85).astype(np.uint8), cv2.MORPH_OPEN, ell(5)).astype(np.float32); blass = smooth(L, 34, 44) * (1 - smooth(A + .5 * np.maximum(B, 0), 7, 10)) * (1 - smooth(nagel, .2, .6))
+        haut = ((A > 7) & (L > 25) & (w < .1)).astype(np.float32)
+        # Im warmen Licht am Gesicht ist die Naht nicht fliederfarben, sondern rosa-beige. Dort zaehlt der Vergleich: heller als die Haut daneben und in der Farbe auf dem Weg zum Haar
+        fest = haut * (cv2.dilate(kh, ell(15)) < .5); (nh, As_, Bs_, Ls_), (ns, Ah_, Bh_) = ([cv2.GaussianBlur(k, (0, 0), g) + 1e-4] + [cv2.GaussianBlur(c * k, (0, 0), g) / (cv2.GaussianBlur(k, (0, 0), g) + 1e-4) for c in cs] for k, g, cs in ((fest, 9, (A, B, L)), (kh, 6, (A, B))))
+        weg_ = ((As_ - A) * (As_ - Ah_) + (Bs_ - B) * (Bs_ - Bh_)) / np.maximum((As_ - Ah_) ** 2 + (Bs_ - Bh_) ** 2, 30)
+        blass = np.maximum(blass, smooth(weg_, .25, .5) * smooth(L - Ls_, 8, 16) * smooth(Bs_, 5, 9) * smooth(nh, .02, .08) * smooth(ns, .02, .08) * (1 - smooth(cv2.dilate(nagel, ell(5)), .1, .4)))
+        z = kh.copy()
+        for i in range(12): z = np.maximum(z, np.minimum(cv2.dilate(z, ell(3)), blass))
+        u = z * (1 - smooth(w, .85, .97)) * smooth(cv2.GaussianBlur(haut, (0, 0), 5), .04, .15) * NAHT; ys, xs = np.nonzero(u > .02)
+        if not len(ys): return w, None, None
+        r = 8; h, b = w.shape; y0, y1, x0, x1 = max(ys.min() - r, 0), min(ys.max() + r + 1, h), max(xs.min() - r, 0), min(xs.max() + r + 1, b); q = lambda v: cv2.copyMakeBorder(v[y0:y1, x0:x1], r, r, r, r, cv2.BORDER_REPLICATE)
+        ks = ((z < .1) & (kh < .5)).astype(np.float32); l, kh_, ks_ = q(L), q(kh), q(ks); n, m = y1 - y0, x1 - x0; oben = np.zeros((n, m), np.float32); unten = oben + 1e-6; mitte = L[y0:y1, x0:x1]
+        for dy in range(-r, r + 1, 2):
+            for dx in range(-r, r + 1, 2):
+                v = (slice(r + dy, r + dy + n), slice(r + dx, r + dx + m)); g = np.exp(-(dx * dx + dy * dy) / 40.) * (np.exp(-((l[v] - mitte) / 9) ** 2 / 2) + .02); oben += g * kh_[v]; unten += g * (kh_[v] + ks_[v])
+        neu = np.zeros_like(w); neu[y0:y1, x0:x1] = oben / unten
+        weg = ks * (L > 28) * (cv2.dilate(kh, ell(7)) < .5); d = cv2.GaussianBlur(weg, (0, 0), 5)
+        ton = lambda c: (cv2.GaussianBlur(c * weg, (0, 0), 5) + 1e-3 * c) / (d + 1e-3)
+        return np.maximum(w, u * neu + (1 - u) * w), u * smooth(d, .01, .05), ton
+
+    def _stoffrand(self, w, f, hm):
+        """Loses Haar vor schwarzem Stoff (Aermel, Schuerze) ist ein Schleier: Man sieht Haar und Stoff zugleich. Faerbt man den ganzen Bildpunkt wie Haar, wird daraus ein
+        flacher brauner Haken mit harter Kante, denn die Belichtungskorrektur (tiefe) nimmt nur helle Toene zurueck und schiebt Schleier und Straehne auf dieselbe Helligkeit.
+        Stoff und dichtes Haar daneben sind bekannt, also laesst sich messen, welcher Anteil des Lichts vom Haar kommt: Nur der bekommt die Haarfarbe, und er wird so weit
+        zurueckgenommen wie das dichte Haar. Dichtes Haar im Schatten ist genauso dunkel wie ein Schleier. Es liegt aber im warmen Licht des Zimmers, der Schleier im blauen
+        Fensterlicht (b* des dichten Haars daneben unter -5): Innerhalb der Haarmaske gilt die Regel nur dort. Gibt (Gewicht, Bezugshelligkeit) zurueck; Bezugshelligkeit 0 = alles wie sonst."""
+        lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), .8) / 255, cv2.COLOR_BGR2LAB); L = lab[..., 0]; A, B = (cv2.GaussianBlur(lab[..., i], (0, 0), 2.5) for i in (1, 2)); Y = cv2.GaussianBlur(lin(f) @ _L, (0, 0), .6)
+        h, b = L.shape; weich = lambda x, s: cv2.resize(cv2.GaussianBlur(cv2.resize(x, (b // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), s / 4), (b, h), interpolation=cv2.INTER_LINEAR)      # weit suchen, das geht in Viertelgroesse
+        hk, sk = smooth(w, .7, .95) * smooth(L, 50, 60), (1 - smooth(L, 22, 28)) * (1 - smooth(A, 6, 9)); nh, ns = weich(hk, 32) + 1e-5, weich(sk, 24) + 1e-5; Yh, Ys = weich(Y * hk, 32) / nh, weich(Y * sk, 24) / ns
+        t = np.clip((Y - Ys) / np.maximum(Yh - Ys, .05), 0, 1); licht = np.clip(t * Yh / np.maximum(Y, .005), 0, 1)
+        vor = smooth(ns, .015, .07) * smooth(nh, .004, .02) * smooth(Yh - Ys, .08, .16) * (1 - smooth(A, 4, 7)) * (1 - smooth(B, 1, 5)) * smooth(B, -15, -11) * (1 - smooth(cv2.GaussianBlur(hk, (0, 0), 5), .2, .65))     # hier haengt loses Haar vor Stoff
+        drin = vor * (1 - smooth(t, .55, .9)) * (1 - smooth(weich(B * hk, 32) / nh, -6, -3.5)); weit = 1 - smooth(cv2.distanceTransform((hm < .5).astype(np.uint8), cv2.DIST_L2, 5), 0, 24)
+        neu = weit * licht * smooth(t, .02, .08) * vor * (1 - (0 if self.streng is None else smooth(self.streng, .02, .1))); aus = np.maximum(w * (1 - drin * (1 - licht)), neu)       # ueber die Haarmaske hinaus laeuft die Regel weich aus
+        return aus, drin * np.clip(1.3 * Yh, 0, .5)
 
     def _verlauf(self, w, f, m, haar):
         """Felder "verlauf" des Schnitts (self.lauf = Breite in Quellpixeln): Hier endet das Haar vor einer Wand, die im rohen Film genauso grau ist. Wo genau,
@@ -168,13 +215,21 @@ class Natur(Look):
             w = w * smooth(cv2.GaussianBlur(hm, (0, 0), 1.6), .15, .7)
         w = w * (1 - self._naegel(f)); innen = 1
         if RAND: r = self._hautrand(w, f) * (1 - self._naegel(f)); innen = np.where(r > w, w / np.maximum(r, 1e-3), 1).astype(np.float32); w = np.maximum(w, r)                 # innen = 0 am Rand: Er nimmt die Haarfarbe an, geht aber in keine Messung ein
+        hell = None
+        if STOFF and haar is not None: w, hell = self._stoffrand(w, f, hm)
         w = w if self.lauf is None or haar is None else self._verlauf(w, f, m, haar); p = None
         if self.lampe is not None:                                   # Feld "lampe": Haar im Licht der Deckenlampe ist im rohen Film so gelb wie die Tuer und fiele aus dem Haar heraus. Haut ist roeter
             p = self.lampe * smooth(lum, 30, 70) * (1 - smooth(cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), 1.0) / 255, cv2.COLOR_BGR2LAB)[..., 1], 10.5, 13)) * (1 - self._naegel(f)); w = np.maximum(w, p)
         if self.wand is not None: w = w * (1 - self.wand)            # Wand, die im rohen Film so grau ist wie das Haar daneben: Hier waechst auch keine Maske hinein
+        naht = ton = None
+        if NAHT and haar is not None: v = w; w, naht, ton = self._naht(w, f); innen = np.where(w > v, innen * v / np.maximum(w, 1e-3), innen).astype(np.float32)
         self.w = w; mess = w * innen
         if gross: w, mess = (np.clip(cv2.resize(v, hw, interpolation=cv2.INTER_CUBIC), 0, 1) for v in (w, mess))
         x = abgleich(d)
+        if naht is not None:                                         # die Naht: statt Flieder der Ton der Haut daneben, die Helligkeit bleibt
+            q = cv2.cvtColor((cv2.resize(x, kl, interpolation=cv2.INTER_AREA) if gross else x) / 255, cv2.COLOR_BGR2LAB); q = np.dstack([ton(q[..., 1]), ton(q[..., 2]), naht]).astype(np.float32)
+            if gross: q = cv2.resize(q, hw, interpolation=cv2.INTER_LINEAR)
+            t = cv2.cvtColor(x / 255, cv2.COLOR_BGR2LAB); t[..., 1:] += q[..., 2:] * (q[..., :2] - t[..., 1:]); x = np.clip(cv2.cvtColor(t, cv2.COLOR_LAB2BGR), 0, 1) * 255
         k = np.clip(d / 255, 0, 1); k = (k + .030 * np.sin(2 * np.pi * (k - .5))) * 255                # Haar: nur die Kontrastkurve
         if self.eben:                                                                                  # Mischlicht: oben Lampe, unten Fenster. Den grossflaechigen Farbstich im Haar angleichen,
             q = cv2.cvtColor((cv2.resize(k, kl, interpolation=cv2.INTER_AREA) if gross else k) / 255, cv2.COLOR_BGR2LAB)   # die Unterschiede von Straehne zu Straehne bleiben
@@ -189,10 +244,30 @@ class Natur(Look):
             k = np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), 0, 1) * 255
         h = lin(k); Y = h @ _L
         voll = 1 - self.glanz * smooth(Y, .62, .97)                                                  # Glanzlichter: weniger Farbe, sie zeigen das Licht
-        mitte = smooth(Y, .05, .22) * (1 - smooth(Y, .5, .9))                                        # mittlere Toene etwas tiefer, Glanz und Schatten bleiben
-        h = h * (1 + (self.g - 1) * voll[..., None]) * (1 - self.tiefe * mitte)[..., None]
-        self.ab = None
-        return np.clip(x * (1 - w[..., None]) + srgb(h) * w[..., None], 0, 255)
+        if hell is not None: Y = np.maximum(Y, cv2.resize(hell, hw, interpolation=cv2.INTER_LINEAR) if gross else hell)      # Schleier vor schwarzem Stoff: so weit zurueck wie das dichte Haar daneben
+        bleibt = self._belichtung(Y)
+        h = h * (1 + (self.g - 1) * voll[..., None]) * bleibt[..., None]
+        self.ab = None; aus = srgb(h)
+        if TON: aus = self._straehnen(aus, mess, kl if gross else None)
+        return np.clip(x * (1 - w[..., None]) + aus * w[..., None], 0, 255)
+
+    def _belichtung(self, Y):
+        """Anteil des Lichts, der im Haar bleibt. Mittlere und helle Toene verlieren `tiefe`, tiefe Schatten und Glanzlichter weniger. Beide Uebergaenge
+        laufen ueber viele Blenden: Eine steile Kurve hat im Schatten eine waagerechte Stelle (dunkle Straehnen werden zu einer glatten braunen
+        Flaeche) und im Licht eine senkrechte (Glanz wie auf Satin). So bleibt der Abstand zwischen zwei Straehnen ueberall 0.5- bis 1.2-mal so gross wie roh."""
+        l = np.log(np.maximum(Y, 1e-4))
+        return 1 - self.tiefe * smooth(l, np.log(.010), np.log(.16)) * (1 - self.hoch * smooth(l, np.log(.30), np.log(1.2)))
+
+    def _straehnen(self, bild, mess, kl):
+        """Dunkle Straehnen des echten Stuecks sind warm braun, helle fast aschig: Im Atelierfoto faellt a* um rund 0,125 je Stufe L*, b* bleibt gleich und sinkt erst im Glanz. Ein fester Gewinn
+        je Kanal macht das Gegenteil (Farbe waechst mit der Helligkeit, a* +0,065 und b* +0,32 je Stufe): goldener Glanz, olive Schatten, das Haar sieht aus wie Satin. Der Unterschied kommt hier
+        dazu, gemessen am Abstand zur mittleren Helligkeit des Haars. Der Mittelwert der Farbe bleibt deshalb, wo der Weissabgleich ihn hinlegt."""
+        lab = cv2.cvtColor(np.clip(bild, 0, 255) / 255, cv2.COLOR_BGR2LAB); L = lab[..., 0]; g = np.where(mess > .9, 1, 0) if kl is None else np.where(mess[::2, ::2] > .9, 1, 0); l = L if kl is None else L[::2, ::2]
+        if g.sum() > 800: v = float((l * g).sum() / g.sum()); self.hoehe = v if self.hoehe is None else .85 * self.hoehe + .15 * v
+        if self.hoehe is None: return bild
+        d = np.clip(L - self.hoehe, -15, 22); A = lab[..., 1]                                          # Grenzen: Mischpunkte vor schwarzem Stoff werden sonst rot, die goldenen Clips mint
+        lab[..., 1] = np.where(d > 0, np.maximum(A - TON * .19 * d, np.minimum(A, 1.5)), A - TON * .19 * d); lab[..., 2] -= TON * (.32 * d + .12 * np.maximum(d - 5, 0))
+        return np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), 0, 1) * 255
 
 
 class Raum:

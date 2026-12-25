@@ -1,9 +1,11 @@
 """Tonmischung fuer ein Reel: Sprache framegenau aus den Schnitten, Musik weicht der Stimme aus, Klangzeichen auf Wort oder Schnitt.
 Aufruf: mix.py reels/<id>.json src/data/<id>.json stimme48.wav klangordner ausgabe.wav [nur-stimme]"""
-import sys, json, wave
+import sys, os, json, wave
 import numpy as np
 from scipy.ndimage import maximum_filter1d, gaussian_filter1d
-SR = 48000; FPS = 30
+from scipy.signal import butter, sosfiltfilt
+SR = 48000; FPS = 30; BAND = butter(2, [250, 5000], 'bandpass', fs=SR, output='sos')
+MITTE, KLANG = float(os.environ.get('MITTE', -14)), float(os.environ.get('KLANG', -5))      # dB, um die Musik und Klangzeichen im Sprachbereich unter der Stimme zuruecktreten
 spec, meta = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
 def load(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
@@ -24,7 +26,11 @@ else:
     if len(mus) < total: mus = np.pad(mus, ((0, total - len(mus)), (0, 0)))
     env = maximum_filter1d(np.abs(voice).mean(1)[::48], 260); act = gaussian_filter1d((env > .03).astype(np.float32), 90)
     g = np.interp(np.arange(total), np.arange(len(act)) * 48, act)[:, None]
-    mus = mus * db(M['db']) * (db(M['duck']) ** g); f = int(.25 * SR); mus[-f:] *= np.linspace(1, 0, f)[:, None]
+    # Unter der Stimme weicht die Musik vor allem dort aus, wo man Sprache versteht (250 bis 5000 Hz). Bass und Besen laufen weiter, der Schwung bleibt.
+    # Laenger gehalten (0,42 s) als die Lautstaerke, sonst pumpt die Musik in jeder Atempause.
+    halt = gaussian_filter1d((maximum_filter1d(np.abs(voice).mean(1)[::48], 420) > .03).astype(np.float32), 110); gm = np.interp(np.arange(total), np.arange(len(halt)) * 48, halt)[:, None]
+    weiche = lambda x, tief: x - sosfiltfilt(BAND, x, axis=0).astype(np.float32) * (1 - db(tief) ** gm)
+    mus = weiche(mus, M.get('mitte', MITTE)) * db(M['db']) * (db(M['duck']) ** g); f = int(.25 * SR); mus[-f:] *= np.linspace(1, 0, f)[:, None]
     if not M.get('sofort'): r = int(.05 * SR); mus[:r] *= np.linspace(0, 1, r)[:, None]
     fx = np.zeros_like(voice)
     for t in spec.get('ton', []):
@@ -33,7 +39,7 @@ else:
         elif 'ende' in t: fr = ende + t['ende']
         else: fr = t['f']
         fr += t.get('plus', 0); y = load(f"{snd}/{t['s']}.wav") * db(t['db']); s = max(0, int(fr / FPS * SR)); y = y[:max(0, total - s)]; fx[s:s+len(y)] += y
-    out = voice + mus + fx
+    out = voice + mus + weiche(fx, spec.get('ton_mitte', KLANG))
 pk = np.abs(out).max(); out = np.tanh(out * 1.0) if pk > .95 else out
 with wave.open(sys.argv[5], 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())

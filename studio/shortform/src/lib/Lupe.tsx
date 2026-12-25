@@ -7,11 +7,12 @@ import {Milchglas} from './Marke';
  * Lupe, Riesenlinse und Buchstaben sind nur verschiedene Fenster auf dasselbe Foto. Es zieht sehr langsam nach oben und kommt naeher,
  * sonst bewegt sich nichts: kein aufgemalter Glanz, das Licht auf dem Haar ist das Licht im Foto. */
 const FOTO = {x: -40, y: 594, w: 1160, h: 1367};
-export type Kreis = {x: number; y: number; r: number};
+/** Lage der Lupe; versatz verschiebt das Foto darunter, damit die kleine Lupe auf einer hellen, scharfen Partie liegt */
+export type Kreis = {x: number; y: number; r: number; versatz?: [number, number]};
 
-export const Nahbild: React.FC<{von: number}> = ({von}) => {
+export const Nahbild: React.FC<{von: number; versatz?: [number, number]}> = ({von, versatz = [0, 0]}) => {
   const f = useCurrentFrame(), p = Math.min(1, Math.max(0, f - von) / 170);
-  return <Img src={staticFile('gemeinsam/nahfoto.jpg')} style={{position: 'absolute', left: FOTO.x, top: FOTO.y, width: FOTO.w, height: FOTO.h, maxWidth: 'none', transform: `translateY(${(-26 * p).toFixed(2)}px) scale(${(1 + 0.04 * p).toFixed(4)})`, transformOrigin: '50% 60%'}} />;
+  return <Img src={staticFile('gemeinsam/nahfoto.jpg')} style={{position: 'absolute', left: FOTO.x + versatz[0], top: FOTO.y + versatz[1], width: FOTO.w, height: FOTO.h, maxWidth: 'none', transform: `translateY(${(-26 * p).toFixed(2)}px) scale(${(1 + 0.04 * p).toFixed(4)})`, transformOrigin: '50% 60%'}} />;
 };
 
 /** Grund hinter Lupe und Buchstaben: das Atelier hinter Milchglas (wie im Abspann) */
@@ -25,7 +26,7 @@ export const Lupe: React.FC<{k: Kreis; von: number; griff?: number; dreh?: numbe
   const {x, y, r} = k, R = r + rand / 2, g = f * 1.4;
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', inset: 0, clipPath: `circle(${r}px at ${x}px ${y}px)`, background: C.surface}}><Nahbild von={von} /></div>
+      <div style={{position: 'absolute', inset: 0, clipPath: `circle(${r}px at ${x}px ${y}px)`, background: C.surface}}><Nahbild von={von} versatz={k.versatz} /></div>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible', filter: 'drop-shadow(16px 26px 18px rgba(48,30,14,.34)) drop-shadow(3px 5px 4px rgba(48,30,14,.25))'}}>
         <defs>
           <linearGradient id={`m${id}`} gradientUnits="userSpaceOnUse" x1={-R} y1={-R} x2={R} y2={R} gradientTransform={`rotate(${g})`}>

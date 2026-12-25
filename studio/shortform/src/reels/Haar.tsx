@@ -22,11 +22,12 @@ const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNo
 );
 
 /** Weg der Lupe: ansetzen, ein Stueck am Haar entlanggleiten, zur Linse werden, sich in die Buchstaben zurueckziehen.
- *  Andrea hebt das Haarteil in dieser Szene an: Die Lupe bleibt deshalb im oberen Drittel, wo bis zum Schluss Haar unter ihr liegt. */
+ *  Andrea hebt das Haarteil in dieser Szene an: Die Lupe bleibt deshalb im oberen Drittel, wo bis zum Schluss Haar unter ihr liegt.
+ *  Sie kommt von links und wird von links unten gehalten: Ein Griff nach rechts laege quer ueber Andreas Gesicht. */
 const kreis = (f: number): Kreis => {
   const an = ramp(f, LUPE, 15, EASE), zug = ramp(f, LUPE + 11, WACHS - LUPE - 6, EASE_IO), gross = ramp(f, WACHS, 17, EASE_IO), zu = ramp(f, WORT - 1, 17, EASE_IO);
-  const x = mix(1290, 296, an) + zug * 34 + Math.sin((f - LUPE) / 11) * 12 * (1 - gross), y = mix(1700, 832, an) + zug * 128;
-  return {x: mix(mix(x, 540, gross), 540, zu), y: mix(mix(y, 1424, gross), 1005, zu), r: mix(mix(196, 792, gross), 0, zu)};
+  const x = mix(-330, 296, an) + zug * 34 + Math.sin((f - LUPE) / 11) * 12 * (1 - gross), y = mix(1500, 832, an) + zug * 128, foto = (1 - gross) * (1 - gross);
+  return {x: mix(mix(x, 540, gross), 540, zu), y: mix(mix(y, 1440, gross), 1005, zu), r: mix(mix(196, 792, gross), 0, zu), versatz: [28 * foto, -520 * foto]};
 };
 
 /** Zeile „Es … wie Haar.“: gleicher Platz, nur das Verb wechselt */
@@ -70,7 +71,7 @@ export const Haar: React.FC = () => {
               ) : null}
               {/* 3. Genauer hinsehen */}
               {f >= S.genau && f < LINSE ? (
-                <Feld y={246} w={984}>
+                <Feld y={246} w={960}>
                   <Line align="right" size={138} out={WACHS - 3} weg={7} words={[{t: 'Schau', at: S.genau + 1}]} />
                   <Line align="right" size={228} weight={600} lead={0.86} out={WACHS - 2} weg={7} words={[{t: 'genau', at: S.genau + 8, it: true, gold: true}]} />
                   <Line align="right" size={138} out={WACHS - 1} weg={7} words={[{t: 'hin.', at: S.genau + 16}]} />
@@ -94,7 +95,7 @@ export const Haar: React.FC = () => {
       ) : null}
       {/* 4. Zweite Beobachtung, durch die Riesenlinse */}
       {f >= LINSE - 4 && f < WORT + 4 ? <Feld y={244}><Vergleich at={LINSE - 2} out={WORT - 5} verb={<Glaenzt at={LINSE + 1} size={146} />} /></Feld> : null}
-      {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={FILM0} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={42 + Math.sin((f - LUPE) / 14) * 5} /> : null}
+      {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={FILM0} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={130 + Math.sin((f - LUPE) / 14) * 5} /> : null}
       {/* Ehrlich bleiben: Die Linse zeigt ein Foto desselben Stuecks, keine Vergroesserung des Films. Der Hinweis steht, solange das Foto zu sehen ist,
           zuerst in der Linse, danach als Bildnachweis unter den Buchstaben */}
       {f >= LUPE + 3 && f < WORT + 7 ? (

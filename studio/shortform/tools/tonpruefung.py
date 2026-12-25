@@ -5,6 +5,9 @@ import sys, json, re, subprocess, wave, difflib, os
 import numpy as np
 mp4, spec, meta, stimme = sys.argv[1], json.load(open(sys.argv[2])), json.load(open(sys.argv[3])), sys.argv[4]; SR, FPS = 16000, 30
 def lies(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+if mp4.endswith('.mp4'):      # laeuft der Ton lueckenlos? In einer einfach dekodierten Datei sieht man eine Luecke nicht, nur an den Zeitstempeln
+    z = [float(p['pts_time']) for p in json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'packet=pts_time', '-of', 'json', mp4], capture_output=True, text=True, check=True).stdout)['packets']]
+    print('Luecken im Ton:', ', '.join(f'{u:.2f} s ({(v - u) * 1000 - 21.3:.0f} ms)' for u, v in zip(z, z[1:]) if abs(v - u - 1024 / 48000) > .002) or 'keine', '| Laenge', round(z[-1] + 1024 / 48000, 2), 's')
 x, q = lies(mp4), lies(stimme); V = []
 for c, m in zip(spec['cuts'], meta['cuts']):
     if c.get('stumm'): continue
