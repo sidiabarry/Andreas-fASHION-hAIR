@@ -21,13 +21,16 @@ const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNo
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
 );
 
+/** Dunkles Schild fuer den Fotohinweis */
+const SCHILD: React.CSSProperties = {position: 'absolute', fontFamily: MONO, fontWeight: 560, fontSize: 31, lineHeight: 1.36, letterSpacing: '.13em', textTransform: 'uppercase', whiteSpace: 'nowrap', color: '#fff8e8', background: 'rgba(30,24,19,.62)'};
+
 /** Weg der Lupe: ansetzen, ein Stueck am Haar entlanggleiten, zur Linse werden, sich in die Buchstaben zurueckziehen.
  *  Andrea hebt das Haarteil in dieser Szene an: Die Lupe bleibt deshalb im oberen Drittel, wo bis zum Schluss Haar unter ihr liegt.
  *  Sie kommt von links und wird von links unten gehalten: Ein Griff nach rechts laege quer ueber Andreas Gesicht. */
 const kreis = (f: number): Kreis => {
   const an = ramp(f, LUPE, 15, EASE), zug = ramp(f, LUPE + 11, WACHS - LUPE - 6, EASE_IO), gross = ramp(f, WACHS, 17, EASE_IO), zu = ramp(f, WORT - 1, 17, EASE_IO);
   const x = mix(-330, 296, an) + zug * 34 + Math.sin((f - LUPE) / 11) * 12 * (1 - gross), y = mix(1500, 832, an) + zug * 128, foto = (1 - gross) * (1 - gross);
-  return {x: mix(mix(x, 540, gross), 540, zu), y: mix(mix(y, 1440, gross), 1005, zu), r: mix(mix(196, 792, gross), 0, zu), versatz: [28 * foto, -520 * foto]};
+  return {x: mix(mix(x, 540, gross), 540, zu), y: mix(mix(y, 1440, gross), 1005, zu), r: mix(mix(196, 792, gross), 0, zu), versatz: [-250 * foto, -560 * foto]};
 };
 
 /** Zeile „Es … wie Haar.“: gleicher Platz, nur das Verb wechselt */
@@ -87,7 +90,7 @@ export const Haar: React.FC = () => {
         <Papier style={iris < 1 ? {WebkitMaskImage: `radial-gradient(circle ${40 + iris * 2300}px at ${k.x}px ${k.y}px, #000 82%, transparent 100%)`, maskImage: `radial-gradient(circle ${40 + iris * 2300}px at ${k.x}px ${k.y}px, #000 82%, transparent 100%)`} : undefined} />
       ) : null}
       {/* 5. Die Buchstaben bestehen aus dem Haar */}
-      {f >= WORT - 2 ? <Haarbuchstaben t="HAAR" von={FILM0} grund={1262} size={306} /> : null}
+      {f >= WORT - 2 ? <Haarbuchstaben t="HAAR" von={FILM0} grund={1262} size={301} seite={-6} /> : null}
       {f >= WORT - 2 ? (
         <>
           <Feld y={566}><Line size={176} words={[{t: 'Weil', at: WORT + 1}, {t: 'es', at: WORT + 5}]} /></Feld>
@@ -98,10 +101,13 @@ export const Haar: React.FC = () => {
       {f >= LINSE - 4 && f < WORT + 4 ? <Feld y={244}><Vergleich at={LINSE - 2} out={WORT - 5} verb={<Glaenzt at={LINSE + 1} size={146} />} /></Feld> : null}
       {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={FILM0} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={130 + Math.sin((f - LUPE) / 14) * 5} /> : null}
       {/* Ehrlich bleiben: Die Linse zeigt ein Foto desselben Stuecks, keine Vergroesserung des Films. Der Hinweis steht, solange das Foto zu sehen ist,
-          zuerst in der Linse, danach als Bildnachweis unter den Buchstaben */}
-      {f >= LUPE + 3 && f < WORT + 7 ? (
-        <div style={{position: 'absolute', left: 0, width: 1080, top: 1438, display: 'flex', justifyContent: 'center', opacity: ramp(f, LUPE + 3, 9) * (1 - ramp(f, WORT, 6))}}>
-          <div style={{fontFamily: MONO, fontWeight: 560, fontSize: 31, letterSpacing: '.13em', textTransform: 'uppercase', color: '#fff8e8', background: 'rgba(30,24,19,.62)', padding: '13px 26px 12px', borderRadius: 99}}>Foto: dasselbe Stück im Atelier</div>
+          zuerst direkt unter der Lupe (tiefer im Bild laege er auf dem gefilmten Haar und meinte das Falsche), dann in der Linse, danach als Bildnachweis unter den Buchstaben */}
+      {f >= LUPE + 7 && f < WACHS + 6 ? (
+        <div style={{...SCHILD, left: k.x - 118, top: k.y + 236, padding: '15px 28px 13px', borderRadius: 26, opacity: ramp(f, LUPE + 7, 8) * (1 - ramp(f, WACHS - 1, 5))}}>Foto: dasselbe<br />Stück im Atelier</div>
+      ) : null}
+      {f >= WACHS + 8 && f < WORT + 7 ? (
+        <div style={{position: 'absolute', left: 0, width: 1080, top: 1438, display: 'flex', justifyContent: 'center', opacity: ramp(f, WACHS + 8, 8) * (1 - ramp(f, WORT, 6))}}>
+          <div style={{...SCHILD, position: 'static', padding: '13px 26px 12px', borderRadius: 99}}>Foto: dasselbe Stück im Atelier</div>
         </div>
       ) : null}
       {f >= WORT + 9 && f < KARTE + 14 ? (

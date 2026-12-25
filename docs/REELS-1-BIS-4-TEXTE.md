@@ -32,7 +32,7 @@ Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „
 | 3 | Schlusskarte: „Auf Maß. Farbe, Länge, Struktur.“ · „Farbberatung per WhatsApp“ · „Gefertigt in 15 bis 20 Werktagen“ | Stimmt die Dauer noch, und beantwortest du die Anfragen? |
 | 4 | „Ist das echt?“ · „Schau genau hin.“ · „Es schwingt wie Haar.“ · „Es glänzt wie Haar.“ · „Weil es HAAR ist.“ | Einverstanden mit dem Wortlaut? |
 | 4 | „Foto: dasselbe Stück im Atelier“ | Das Foto stammt von der Produktseite zu Artikel 422. Zeigt es genau dieses Stück? |
-| 1, 2, 4 | Schlusskarten: „V-Topper“ · „Echthaar“ · „46 cm“ · „fünf Clips“ · „ohne Kleber“ · „ohne Termin“ · „für mehr Fülle am Oberkopf“ · „490 €“ · „Einzelstück“ · „Versand in DE kostenlos“ | Stimmt davon noch alles? |
+| 1, 2, 4 | Schlusskarten: „V-Topper“ · „Echthaar“ · „46 cm“ · „fünf Clips“ · „für den Oberkopf“ · „ohne Kleber“ · „ohne Termin“ · „für mehr Fülle am Oberkopf“ · „490 €“ · „Einzelstück“ · „Versand in DE kostenlos“ | Stimmt davon noch alles? |
 
 **Links für Profil und Stories**
 

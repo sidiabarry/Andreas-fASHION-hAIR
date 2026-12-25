@@ -19,7 +19,12 @@ for c, m in zip(spec['cuts'], meta['cuts']):
     a = int(m['src'] / FPS * SR); n = int(m['frames'] / FPS * SR); y = src[a:a+n].copy(); fi, fo = int(.008 * SR), int(.022 * SR)
     y[:fi] *= np.linspace(0, 1, fi)[:, None]; y[-fo:] *= np.linspace(1, 0, fo)[:, None]
     s = int(m['start'] / FPS * SR); voice[s:s+n] += y[:total - s]
-voice *= db(spec.get('stimme_db', 6.5))
+# "betont": einzelne Woerter lauter oder leiser, [{"von": Wort, "bis": Wort, "nr": 0, "db": 4}]. Fuer den leise gesprochenen Kernsatz und das laute Tschuess. Die Rampen (0,1 s) liegen in den Atempausen.
+kurve = np.zeros(total, np.float32)
+for b in spec.get('betont', []):
+    W = meta['words']; i = [k for k, w in enumerate(W) if w['w'].lower() == b['von'].lower()][b.get('nr', 0)]; j = next(k for k in range(i, len(W)) if W[k]['w'].lower() == b.get('bis', b['von']).lower())
+    kurve = kurve + b['db'] * np.interp(np.arange(total) / SR, [W[i]['f0'] / FPS - .14, W[i]['f0'] / FPS - .04, W[j]['f1'] / FPS + .05, W[j]['f1'] / FPS + .15], [0, 1, 1, 0]).astype(np.float32)
+voice *= db(spec.get('stimme_db', 6.5) + kurve)[:, None]
 if len(sys.argv) > 6: out = voice
 else:
     M = spec['musik']; mus = load(f"{snd}/{M['datei']}.wav"); o = int(M.get('ab', 0) * SR); mus = mus[o:o+total]

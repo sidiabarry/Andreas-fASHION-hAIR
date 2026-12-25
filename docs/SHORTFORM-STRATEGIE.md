@@ -203,7 +203,7 @@ Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzl
 
 **Wo die Technik schieflegen kann**
 
-- *Verzerrung:* Freistellung und Belichtung arbeiten bei dunkler Haut oft schlechter. Andreas Haut wird deshalb nicht gezielt aufgehellt. Über das ganze Bild läuft nur eine leichte Kontrastkurve, die mittlere Helligkeit der Haut bleibt gleich (gemessen über alle 30 Schnitte: L* 52,9 vorher, 53,0 nachher). Angesehen wird sie in jedem Reel. Die Spracherkennung verhört sich bei Akzent, jedes Wort wird gegengelesen.
+- *Verzerrung:* Freistellung und Belichtung arbeiten bei dunkler Haut oft schlechter. Andreas Haut wird deshalb nicht gezielt aufgehellt. Über das ganze Bild läuft nur eine leichte Kontrastkurve, die mittlere Helligkeit der Haut bleibt gleich (gemessen über alle 30 Schnitte: L* 52,8 vorher, 52,9 nachher). Angesehen wird sie in jedem Reel. Die Spracherkennung verhört sich bei Akzent, jedes Wort wird gegengelesen.
 - *Verzerrung beim Hochrechnen:* Das Netz, das die Bilder vergrößert, glättet feine Hautstruktur stärker als Kanten. Deshalb wird jedes Reel neben dem Rohbild angesehen, und ein Gesicht wird nie nachgezeichnet.
 - *Veränderung über Zeit:* Plattformen ändern Formate und Sicherheitszonen. Vor jeder neuen Serie ein Testvideo auf dem Handy prüfen.
 - *Mensch entscheidet:* Andrea vergleicht die Haarfarbe im Reel mit dem Stück in der Hand am Fenster und gibt Wortlaut und Bild frei. Erst dann wird gepostet.

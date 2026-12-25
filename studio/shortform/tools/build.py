@@ -170,6 +170,14 @@ def bilder(c, f0, n, nur=None):
         i = max(n for n, q in enumerate(z) if q[0] <= k); u, v = z[i], z[min(i + 1, len(z) - 1)]; t = (k - u[0]) / max(v[0] - u[0], 1)
         d = np.zeros(M[0].shape[:2], np.float32); cv2.fillPoly(d, [np.round((1 - t) * np.float32(u[1:]) + t * np.float32(v[1:])).astype(np.int32)], 1)
         return cv2.GaussianBlur(d, (0, 0), weich)
+    def kreise(name, k):
+        """Feld "clips": [[Halbmesser, [k, x, y], [k, x, y], ...], ...]. Jeder Kreis wandert von Schluesselbild zu Schluesselbild mit, davor und danach gibt es ihn nicht."""
+        d = None
+        for r, *z in c.get(name) or ():
+            if not z[0][0] <= k <= z[-1][0]: continue
+            x, y = (np.interp(k, [q[0] for q in z], [q[i] for q in z]) for i in (1, 2)); d = np.zeros(M[0].shape[:2], np.float32) if d is None else d
+            cv2.circle(d, (round(x * 8), round(y * 8)), round(r * 8), 1, -1, cv2.LINE_8, 3)
+        return None if d is None else cv2.GaussianBlur(d, (0, 0), 2)
     steht = bool(c.get('ohne')) and not isinstance(c['ohne'][0][1], list); wandert, sanft = 'wand' if c.get('wand') else 'ohne' if c.get('ohne') and not steht else None, c.get('ohne_weich', WAND)      # "wand" = wanderndes "ohne" in einem Schnitt, der schon ein festes hat
     if steht:                                                                          # Vieleck, in dem kein Haar liegt (Moebelkante neben dem Arm)
         raum = cv2.imread(src + '/platte.png').astype(np.float32)
@@ -224,6 +232,8 @@ def bilder(c, f0, n, nur=None):
         d = np.zeros(M[0].shape[:2], np.float32)
         for x0, y0, x1, y1, *t in z: d[y0:y1, x0:x1] = 1 if wert is None else t[2] if len(t) > 2 else wert
         return cv2.GaussianBlur(d, (0, 0), weich)
+    def kasten(q, weich=8):
+        d = np.zeros(M[0].shape[:2], np.float32); d[q[1]:q[3], q[0]:q[2]] = 1; return cv2.GaussianBlur(d, (0, 0), weich)
     def haarteil(k):
         """Felder "haarteil" des Schnitts fuer Bild k, am Rand weich, dazu ihre Farbgrenze und ob dort auch Fliederfarbenes zaehlt: Stuecke des Haarteils, die der verfolgten Haarmaske fehlen (Natur._nachtrag).
         Dazu "straehne": dasselbe als Vieleck [von, bis, Farbgrenze, [x, y], ...], fuer eine gezogene Straehne, die schraeg durchs Bild laeuft."""
@@ -250,7 +260,7 @@ def bilder(c, f0, n, nur=None):
         if wd is not None: af = (af * (1 - wd)).astype(np.float32)
         if da is not None: af, m8 = np.maximum(af, da), np.maximum(m8, da * 255); zu_ = None if zu_ is None else zu_ * (1 - da)[..., None]
         look.streng, look.dazu = feld('haut', j, 4), haarteil(j)                      # "haut": hier liegt eine Hand oder ein Arm in der Haarmaske oder direkt daneben
-        look.montur, look.lauf, look.lampe = feld('montur', j, 4), feld('verlauf', j, 8, 24), vieleck('lampe', j); look.wand = None if da is None or wd is None else vieleck(wandert, j, sanft)       # "montur": helle Kante der Montur, keine Haut. "verlauf": Haar endet vor gleich grauer Wand
+        look.clips = kreise('clips', j); look.montur, look.lauf, look.lampe = feld('montur', j, 4), feld('verlauf', j, 8, 24), vieleck('lampe', j); look.wand = None if da is None or wd is None else vieleck(wandert, j, sanft)       # "montur": helle Kante der Montur, keine Haut. "verlauf": Haar endet vor gleich grauer Wand
         karten = look.gewichte(f if zu_ is None else np.clip(f + zu_, 0, 255), m8, h8); L.append([af.astype(np.float16), None if zu_ is None else zu_.astype(np.float16), {q: v if v is None or np.isscalar(v) else v.astype(np.float16) for q, v in karten.items()}, None if fx is None else look.hand])
     A0 = R = SP = DW = TP = PM = AM = None; M = M[:1]                                # ab hier zaehlen nur noch L, F, HM und G: Ein langer Schnitt braucht sonst ueber 5 GB
     if nur is None and STETIG:                                                        # ueber den ganzen Schnitt beruhigt: Wo der Film dasselbe zeigt, faellt auch dieselbe Entscheidung
@@ -259,7 +269,10 @@ def bilder(c, f0, n, nur=None):
             x[0] = af.astype(np.float16); x[2].update(w=w_.astype(np.float16), **{q: v.astype(np.float16) for q, v in (('naht', naht), ('hell', hell)) if x[2][q] is not None})
         del Q, x, af, w_, naht, hell
     for i, (j, f, fd, h8, g) in enumerate(zip(w, F, FD, HM, G)):                      # zweiter Durchgang: Farbe
-        af, zu_, karten, hand = L[i]; L[i] = None; af = af.astype(np.float32); karten = {q: v if v is None or np.isscalar(v) else v.astype(np.float32) for q, v in karten.items()}; b = gross(nr(j), fd, f, karten['w'])
+        af, zu_, karten, hand = L[i]; L[i] = None; af = af.astype(np.float32); karten = {q: v if v is None or np.isscalar(v) else v.astype(np.float32) for q, v in karten.items()}
+        for q in c.get('faser', ()):                                                  # Haarspitzen vor einer Wandluecke laufen Straehne fuer Straehne lang aus, statt rund ausgestanzt zu enden. Jedes Feld hat seine eigene Straehnenrichtung
+            if q[4] <= j <= q[5]: af, karten['w'] = zwickel.faser(f, af, karten['w'], kasten(q), *q[6:])
+        b = gross(nr(j), fd, f, karten['w'])
         if zu_ is not None: zu_ = zu_.astype(np.float32); f, b = np.clip(f + zu_, 0, 255), np.clip(b + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
         O = look.faerben(f, b, karten)
         if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)

@@ -49,7 +49,8 @@ const Index: React.FC<{flip?: boolean}> = ({flip}) => (
 );
 
 /** Die Joker-Karte. dreh: 180 = Rueckseite, 0 = Vorderseite */
-export const JokerCard: React.FC<{dreh: number; w?: number; glanz?: number; p?: number; sway?: number}> = ({dreh, w = 400, glanz = -1, p = 1, sway = 0}) => {
+/** wortOben: Der Name steht ueber der Zeichnung statt darunter, fuer eine Karte, deren untere Haelfte hinter Andreas Haar liegt. */
+export const JokerCard: React.FC<{dreh: number; w?: number; glanz?: number; p?: number; sway?: number; wortOben?: boolean}> = ({dreh, w = 400, glanz = -1, p = 1, sway = 0, wortOben = false}) => {
   const k = w / 400, front = Math.abs(((dreh % 360) + 360) % 360 - 180) > 90;
   const side: React.CSSProperties = {position: 'absolute', inset: 0, borderRadius: 26, overflow: 'hidden', backfaceVisibility: 'hidden'};
   return (
@@ -60,8 +61,8 @@ export const JokerCard: React.FC<{dreh: number; w?: number; glanz?: number; p?: 
           <div style={{position: 'absolute', inset: 14, border: '2.5px solid #c99a35', borderRadius: 16}} />
           <div style={{position: 'absolute', inset: 21, border: '1px solid #dcc08a', borderRadius: 11}} />
           <Index /><Index flip />
-          <div style={{position: 'absolute', left: 78, top: 124}}><VPiece w={244} p={p} sway={sway} seed="karte" /></div>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 474, textAlign: 'center', fontFamily: SERIF, fontWeight: 600, fontStyle: 'italic', fontSize: 66, color: C.ink, letterSpacing: '-0.01em'}}>Joker</div>
+          <div style={{position: 'absolute', left: 78, top: wortOben ? 158 : 124}}><VPiece w={244} p={p} sway={sway} seed="karte" /></div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: wortOben ? 44 : 474, textAlign: 'center', fontFamily: SERIF, fontWeight: 600, fontStyle: 'italic', fontSize: 66, color: C.ink, letterSpacing: '-0.01em'}}>Joker</div>
           <div style={{position: 'absolute', inset: 0, background: `linear-gradient(112deg, rgba(255,255,255,0) ${glanz * 100 - 16}%, rgba(255,250,232,.85) ${glanz * 100}%, rgba(255,255,255,0) ${glanz * 100 + 16}%)`}} />
         </div>
       ) : (

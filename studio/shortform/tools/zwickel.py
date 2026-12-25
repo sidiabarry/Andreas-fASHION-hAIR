@@ -341,6 +341,28 @@ def schwung(f, a, haar, frei, v, felder=(), k=0):
     o = w * (1 - anteil); zu = drin * o * anteil / np.maximum(1 - o, .03)                                               # gezeigte Farbe = (Bild - o * Raum) / (1 - o); wo nur Raum ist, bleibt er Raum
     return (a * _VOR(1 - w * (1 - anteil * rand))).astype(np.float32), cv2.GaussianBlur(np.clip(zu, 0, 1)[..., None] * D, (0, 0), .8).astype(np.float32)
 
+def faser(f, a, w, feld, lang, quer=3, stark=1., schmal=17):
+    """Verwischte Haarspitzen vor einer Wandluecke. Die Regeln davor finden, wo Haar aufhoert und Wand anfaengt, und ziehen dort eine Kante: Die Luecke sieht aus wie ausgestanzt.
+    Gefilmt laeuft das Haar im Schwung lang aus, Straehne fuer Straehne. Im Feld ("faser", siebte Zahl = Laenge in Quellpixeln, achte = Weichheit quer dazu) wird die Deckung deshalb laengs der Straehnen gemittelt
+    (Richtung aus dem Rohbild, Strukturtensor im Haar ueber der Kante), und wo dort eine helle Straehne steht, reicht sie tiefer. Gemittelt wird nur zwischen Haar und Wand: Schwarzer Stoff,
+    Haut und Stecker behalten ihre Kante. Das Haargewicht w laeuft mit, damit die duennen Spitzen haarfarben bleiben. Ein schmaler Streifen "Haar" zwischen Luecke und Schuerze oder Hand ist
+    keine Straehne, sondern verfaerbte Wand an der Stoffkante: Er faellt vorher weg. Gibt (Deckung, Haargewicht)."""
+    g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); hell = g @ np.array([.114, .587, .299], np.float32); ok = (glatt(hell, 70, 110) * (1 - glatt(g[..., 2] - g[..., 1], 16, 28))).astype(np.float32)
+    ys, xs = np.nonzero(feld > .5)
+    if not len(ys): return a, w
+    haar = ((a > .5) & (w > .5)).astype(np.uint8); duenn = (haar > 0) & (cv2.morphologyEx(haar, cv2.MORPH_OPEN, el(schmal)) == 0) & (feld > .3)
+    neben = lambda x: cv2.dilate(x.astype(np.uint8), el(7)) > 0; _, l, st, _ = cv2.connectedComponentsWithStats(duenn.astype(np.uint8), connectivity=8); luecke, stoff = neben((a < .4) & (ok > .5)), neben(ok < .3)
+    rest = np.isin(l, [i for i in np.setdiff1d(np.unique(l[duenn & luecke]), [0]) if st[i, 4] > 25 and (stoff & (l == i)).sum() > .3 * st[i, 4]])
+    if rest.any(): a = (a * (1 - cv2.GaussianBlur(cv2.dilate(rest.astype(np.uint8), el(3)).astype(np.float32), (0, 0), 1.2) * glatt(hell, 60, 90))).astype(np.float32)
+    nah = cv2.dilate((feld > .5).astype(np.uint8), np.ones((121, 61), np.uint8)) * a * w; dx, dy = (cv2.Sobel(hell, cv2.CV_32F, *o, ksize=3) for o in ((1, 0), (0, 1))); xx, yy, xy = ((nah * q).sum() for q in (dx * dx, dy * dy, dx * dy))
+    grad = float(np.clip(.5 * np.degrees(np.arctan2(2 * xy, xx - yy)), -35, 35) * glatt(np.hypot(xx - yy, 2 * xy) / max(xx + yy, 1e-3), .1, .3))      # Neigung der Straehnen gegen die Senkrechte
+    M = cv2.getRotationMatrix2D((float(xs.mean()), float(ys.mean())), grad, 1); gr = a.shape[::-1]
+    def lauf(x, q, l): return cv2.warpAffine(cv2.GaussianBlur(cv2.warpAffine(x.astype(np.float32), M, gr, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), (0, 0), q, sigmaY=l), M, gr, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    A = a * ok; n = lauf(A, quer, lang); b = n / np.maximum(lauf(ok, quer, lang), 1e-3); w2 = np.where(n > 1e-3, lauf(w * A, quer, lang) / np.maximum(n, 1e-3), w)
+    s = lauf(hell, 1.2, 14) - lauf(hell, 7, 14); b = np.clip(b + stark * b * (1 - b) * np.clip(s / 5, -1, 1), 0, 1); m = feld * ok
+    return (a + m * (b - a)).astype(np.float32), (w + m * (w2 - w)).astype(np.float32)
+
+
 def stein(f, a, d):
     """Was im Kreis um einen Ohrring nicht Wand ist (0..1). d = Abstand zu seiner Mitte. Verglichen wird mit der Farbe der Wand direkt daneben; losgeloeste Striche (Tuerkante) zaehlen zur Wand."""
     um = (d > 7) & (d < 15) & (a < .3)

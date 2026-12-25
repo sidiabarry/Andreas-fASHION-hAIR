@@ -19,10 +19,10 @@ const Feld: React.FC<{x: number; y: number; w: number; children: React.ReactNode
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
 );
 
-/** Karte 1: kommt verdeckt, dreht sich genau auf „Joker“, verschwindet auf „zu Hause“ hinter Andreas Schulter */
+/** Karte 1: kommt verdeckt, dreht sich genau auf „Joker“ und faellt vor „zu Hause“ hinter Andreas Schulter, damit das Wort freie Flaeche hat */
 const KarteEins: React.FC = () => {
   const f = useCurrentFrame();
-  const da = w('auch') - 6, dreh = w('Joker') - 5, weg = w('zu') - 2;
+  const da = w('auch') - 6, dreh = w('Joker') - 5, weg = w('zu') - 15;
   const p = ramp(f, da, 20, EASE), d = ramp(f, dreh, 17, EASE_IO), q = ramp(f, weg, 15, EASE_IO);
   if (f < da || q >= 1) return null;
   const lift = Math.sin(Math.min(1, d) * Math.PI);
@@ -42,7 +42,7 @@ const KarteZwei: React.FC = () => {
   if (f < at || q >= 1) return null;
   return (
     <div style={{position: 'absolute', left: 612, top: 330, perspective: 1500, transform: `translate(${(1 - p) * 420}px, ${(1 - p) * 900 - q * 1100}px) rotate(${mix(-26, -5, p)}deg) scale(${1.3 - 0.3 * p})`, transformOrigin: '50% 50%'}}>
-      <JokerCard w={392} dreh={mix(-46, 0, p)} glanz={(f - at - 9) / 24} sway={Math.sin(f / 13)} />
+      <JokerCard w={392} dreh={mix(-46, 0, p)} glanz={(f - at - 9) / 24} sway={Math.sin(f / 13)} wortOben />
     </div>
   );
 };
@@ -94,13 +94,14 @@ export const Joker: React.FC = () => {
             <KarteEins />
             {f >= S.frau + 9 && f < S.warum ? (
               <Feld x={70} y={240} w={620}>
+                <div style={{position: 'absolute', left: -45, top: 0}}><Line align="left" size={108} words={[{t: '„', at: S.frau + 11}]} /></div>
                 <Line align="left" size={108} words={[{t: 'Jede', at: S.frau + 11}, {t: 'moderne', at: S.frau + 13, it: true}]} />
                 <Line align="left" size={108} words={[{t: 'Frau', at: w('Frau')}, {t: 'braucht', at: w('braucht')}]} />
                 <Line align="left" size={108} words={[{t: 'so', at: w('so')}, {t: 'einen', at: w('ein', 1)}]} />
               </Feld>
             ) : null}
-            {f >= w('zu') - 1 && f < S.warum ? (
-              <Feld x={440} y={426} w={520}><Line align="right" size={140} weight={600} words={[{t: 'zu Hause.', at: w('zu'), it: true, gold: true}]} /></Feld>
+            {f >= w('zu') - 6 && f < S.warum ? (
+              <Feld x={440} y={426} w={520}><Line align="right" size={140} weight={600} words={[{t: 'zu Hause.“', at: w('zu') - 5, it: true, gold: true}]} /></Feld>
             ) : null}
             {/* III. Warum */}
             {f >= S.warum && f < S.zeit ? (
@@ -146,7 +147,7 @@ export const Joker: React.FC = () => {
         }
         vorne={f < S.sache ? <VSpur seite="back" src={src} at={1} dur={17} /> : null}
       />
-      <Endkarte at={E - 3} foto="haar" titel="V-Topper" fakten={['Echthaar', '46 cm', 'fünf Clips']} preis="490 €" neben={['Einzelstück', 'Versand in DE kostenlos']} />
+      <Endkarte at={E - 3} foto="haar" titel="V-Topper" fakten={['Echthaar', 'für den Oberkopf', 'fünf Clips']} preis="490 €" neben={['Einzelstück, 46 cm', 'Versand in DE kostenlos']} />
     </AbsoluteFill>
   );
 };

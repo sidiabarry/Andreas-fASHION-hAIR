@@ -31,6 +31,8 @@ SAUM = int(os.environ.get('SAUM', 6))  # Schritte, die die Haarmaske zur Hand hi
 RAND = int(os.environ.get('RAND', 1))  # Haarrand vor Haut nach der Helligkeit faerben (Natur._hautrand); 0 = aus
 TON = float(os.environ.get('TON', .8))  # Farbe je Helligkeit wie beim echten Stueck (Natur._straehnen); 0 = aus, 1 = genau wie im Atelierfoto
 NAHT = float(os.environ.get('NAHT', 1))  # Naht zwischen Haar und Haut (Natur._naht); 0 = aus
+WARM = float(os.environ.get('WARM', .9))  # Lampenlicht auf einem kleinen Stueck Haar (Ansatz) oertlich ausgleichen (Natur.faerben); 0 = aus
+METALL = float(os.environ.get('METALL', 1))  # die Clips behalten den Metallton, die Regel fuer Straehnen gilt dort nicht (Natur._metall); 0 = aus
 STOFF = int(os.environ.get('STOFF', 1))  # loses Haar vor schwarzem Stoff als Schleier faerben (Natur._stoffrand); 0 = aus
 LAMPE = float(os.environ.get('LAMPE', .8))       # Feld "lampe": Anteil des gelben Lampenstichs, der herausgerechnet wird. Bei 0.8 gleicht das Haar dem Stueck direkt darunter, bei 1 kippt es ins Olive
 ROH = (67.3, 0.6, -0.5)            # fester Bezugswert: rohes Haar im Fensterlicht. Der Median ueber alle Szenen liegt bei 67.4, -0.6, -1.1, die Abweichung ist kleiner als die Unsicherheit der Messwege
@@ -68,8 +70,8 @@ class Natur(Look):
     """natur(bild, maske, haar): maske = Person und Haarteil, haar = Maske des Haarteils. Danach steht in self.w das Gewicht je Pixel."""
     def __init__(self, farbe=1.0, tiefe=.5, hoch=.25, glanz=.55, eben=.8, ruhe=5.0, weiss=(0., 0.), **kw):
         super().__init__(**kw)
-        self.g = gewinn(roh=(ROH[0], ROH[1] + weiss[0], ROH[2] + weiss[1]), kraft=farbe); self.tiefe, self.hoch, self.glanz, self.eben, self.ruhe = tiefe, hoch, glanz, eben, ruhe; self.hoehe = None
-        self.montur = self.lauf = self.lampe = self.wand = None      # Felder "montur", "verlauf", "lampe" und wanderndes "ohne", ebenso
+        self.g = gewinn(roh=(ROH[0], ROH[1] + weiss[0], ROH[2] + weiss[1]), kraft=farbe); self.tiefe, self.hoch, self.glanz, self.eben, self.ruhe = tiefe, hoch, glanz, eben, ruhe; self.hoehe = self.clips = None
+        self.montur = self.lauf = self.lampe = self.wand = None      # Felder "montur", "verlauf", "lampe" und wanderndes "ohne", ebenso; "clips" siehe _metall
         self.dazu = None                                             # Felder "haarteil" fuer das naechste Bild (build.py setzt sie), siehe _nachtrag
 
     def eichen(self, bilder, masken):
@@ -209,7 +211,7 @@ class Natur(Look):
 
     def gewichte(self, bgr, m=None, haar=None):
         """Was ist Haar? Alles in Quellgroesse. Gibt die Karten fuer faerben() zurueck: w = Gewicht der Haarfarbe, innen = wie viel davon in Messungen eingeht, hell = Bezugshelligkeit loser Straehnen
-        vor Stoff, p = Lampenlicht, naht, na, nb = Naht zwischen Haar und Haut und der Hautton dort. build.py beruhigt w, naht und hell ueber den ganzen Schnitt (stetig.py), bevor gefaerbt wird."""
+        vor Stoff, p = Lampenlicht, naht, na, nb = Naht zwischen Haar und Haut und der Hautton dort, metall = die Clips. build.py beruhigt w, naht und hell ueber den ganzen Schnitt (stetig.py), bevor gefaerbt wird."""
         f = bgr.astype(np.float32); lum, c, haut, tuer, a, big = self._haar(f, m, haar)
         self.mem = big if self.mem is None else .5 * self.mem + .5 * big
         gr = smooth(self.mem, .08, .6); gr = gr if self.dazu is None else np.maximum(gr, self.dazu[0])      # gross genug fuer Haar; in geprueften Feldern zaehlt auch ein schmaler Streifen
@@ -230,11 +232,11 @@ class Natur(Look):
         if NAHT and haar is not None:
             v = w; w, naht, ton = self._naht(w, f); innen = np.where(w > v, innen * v / np.maximum(w, 1e-3), innen).astype(np.float32)
             if naht is not None: q = cv2.cvtColor(abgleich(f) / 255, cv2.COLOR_BGR2LAB); na, nb = ton(q[..., 1]), ton(q[..., 2])
-        return dict(w=w, innen=innen, hell=hell, p=p, naht=naht, na=na, nb=nb)
+        return dict(w=w, innen=innen, hell=hell, p=p, naht=naht, na=na, nb=nb, metall=self._metall(f, w) if METALL and self.clips is not None else None)
 
     def faerben(self, bgr, bild, karten):
         """Die Farbe selbst, in der Groesse von bild. Der Farbstich wird in Quellgroesse gemessen."""
-        f = bgr.astype(np.float32); d = f if bild is None else bild.astype(np.float32); w, innen, hell, p, naht, na, nb = (karten[k] for k in ('w', 'innen', 'hell', 'p', 'naht', 'na', 'nb'))
+        f = bgr.astype(np.float32); d = f if bild is None else bild.astype(np.float32); w, innen, hell, p, naht, na, nb, metall = (karten[k] for k in ('w', 'innen', 'hell', 'p', 'naht', 'na', 'nb', 'metall'))
         gross = d.shape[:2] != f.shape[:2]; hw = (d.shape[1], d.shape[0]); kl = (f.shape[1], f.shape[0]); self.w = w; mess = w * innen
         if gross: w, mess = (np.clip(cv2.resize(v, hw, interpolation=cv2.INTER_CUBIC), 0, 1) for v in (w, mess))
         x = abgleich(d)
@@ -249,6 +251,10 @@ class Natur(Look):
             st = np.dstack([t * (cv2.GaussianBlur(q[..., i] * e, (0, 0), s) / n - ROH[i]) for i in (1, 2)])          # der Stich ist grossflaechig: in Quellgroesse messen
             if p is not None:                                                                          # im Lampenlicht oertlich statt grossflaechig: derselbe Weissabgleich, nur fuer das andere Licht
                 n = cv2.GaussianBlur(p, (0, 0), 6) + 1e-3; st = st * (1 - p[..., None]) + p[..., None] * LAMPE * np.dstack([cv2.GaussianBlur(q[..., i] * p, (0, 0), 6) / n - ROH[i] for i in (1, 2)])
+            for s in (9, 5) if WARM else ():                                                           # Dann oertlich: Der Ansatz liegt im Licht der Lampe und ist schon im rohen Film blond, aber zu schmal fuer den
+                n = cv2.GaussianBlur(e, (0, 0), s) + 1e-3; zu = np.dstack([cv2.GaussianBlur((q[..., i] - st[..., i - 1]) * e, (0, 0), s) / n - ROH[i] for i in (1, 2)])      # grossflaechigen Mittelwert. Mit dem vollen Gewinn wuerde
+                v = np.maximum(np.abs(zu) - np.float32([.4, 2.0]), 0); st = st + WARM * (smooth(n, .04, .3) * (1 if p is None else 1 - p) * (1 if metall is None else 1 - metall))[..., None] * np.sign(zu) * v * v / (v + .7)  # er karamellbraun (a* 12, b* 32, echt hoechstens 7 und 27) und
+                                                                                                       # der Streifen darunter graugruen. Kleine Abweichungen bleiben, das echte Haar ist auch nicht ueberall gleich
             lab = cv2.cvtColor(k / 255, cv2.COLOR_BGR2LAB); lab[..., 1:] -= cv2.resize(st, hw, interpolation=cv2.INTER_LINEAR) if gross else st
             if self.ruhe:                                                                              # Farbrauschen der Kompression: fleckige Bloecke (oliv neben gold). Im Haar die Farbe ueber
                 r = self.ruhe * d.shape[1] / f.shape[1]; n = cv2.GaussianBlur(mess, (0, 0), r) + 1e-3   # ruhe Quellpixel mitteln; die Helligkeit jeder Straehne bleibt unangetastet
@@ -260,7 +266,7 @@ class Natur(Look):
         bleibt = self._belichtung(Y)
         h = h * (1 + (self.g - 1) * voll[..., None]) * bleibt[..., None]
         self.ab = None; aus = srgb(h)
-        if TON: aus = self._straehnen(aus, mess, kl if gross else None)
+        if TON: aus = self._straehnen(aus, mess, kl if gross else None, cv2.resize(metall, hw, interpolation=cv2.INTER_LINEAR) if gross and metall is not None else metall)
         return np.clip(x * (1 - w[..., None]) + aus * w[..., None], 0, 255)
 
     def _belichtung(self, Y):
@@ -270,7 +276,14 @@ class Natur(Look):
         l = np.log(np.maximum(Y, 1e-4))
         return 1 - self.tiefe * smooth(l, np.log(.010), np.log(.16)) * (1 - self.hoch * smooth(l, np.log(.30), np.log(1.2)))
 
-    def _straehnen(self, bild, mess, kl):
+    def _metall(self, f, w):
+        """Die Clips: Blankes Metall ist auch im Licht gelb (Atelierfoto L* 78, b* 24), helles Haar wird dort aschig. Mit der Regel fuer Straehnen werden Clips beigegrau und sehen
+        aus wie Pflaster. Das Feld "clips" des Schnitts sagt, wo sie sind (self.clips, Kreise, die mitwandern). Darin ist Metall, was heller und blauer ist als die Montur; die Rillen zaehlen mit."""
+        ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)); lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), .8) / 255, cv2.COLOR_BGR2LAB); A, B = (cv2.GaussianBlur(lab[..., i], (0, 0), 1.0) for i in (1, 2))
+        z = self.clips * smooth(lab[..., 0], 73, 80) * (1 - smooth(A, -.5, 1.5)) * (1 - smooth(B, -4, -1.5)) * smooth(w, .1, .4)
+        return cv2.GaussianBlur(cv2.morphologyEx(z, cv2.MORPH_CLOSE, ell(7)), (0, 0), .8)
+
+    def _straehnen(self, bild, mess, kl, metall=None):
         """Dunkle Straehnen des echten Stuecks sind warm braun, helle fast aschig: Im Atelierfoto faellt a* um rund 0,125 je Stufe L*, b* bleibt gleich und sinkt erst im Glanz. Ein fester Gewinn
         je Kanal macht das Gegenteil (Farbe waechst mit der Helligkeit, a* +0,065 und b* +0,32 je Stufe): goldener Glanz, olive Schatten, das Haar sieht aus wie Satin. Der Unterschied kommt hier
         dazu, gemessen am Abstand zur mittleren Helligkeit des Haars. Der Mittelwert der Farbe bleibt deshalb, wo der Weissabgleich ihn hinlegt."""
@@ -278,6 +291,7 @@ class Natur(Look):
         if g.sum() > 800: v = float((l * g).sum() / g.sum()); self.hoehe = v if self.hoehe is None else .85 * self.hoehe + .15 * v
         if self.hoehe is None: return bild
         d = np.clip(L - self.hoehe, -15, 22); A = lab[..., 1]                                          # Grenzen: Mischpunkte vor schwarzem Stoff werden sonst rot, die goldenen Clips mint
+        if metall is not None: d = d * (1 - METALL * metall)
         lab[..., 1] = np.where(d > 0, np.maximum(A - TON * .19 * d, np.minimum(A, 1.5)), A - TON * .19 * d); lab[..., 2] -= TON * (.32 * d + .12 * np.maximum(d - 5, 0))
         return np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), 0, 1) * 255
 

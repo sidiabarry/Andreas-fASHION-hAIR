@@ -24,7 +24,7 @@ export const Kuerzer: React.FC<{at: number; schnitt: number; out: number; size: 
     <>
       <div style={{position: 'absolute', left: x, top: y, transform: `scaleY(${mix(zug, 1, k)})`, transformOrigin: '0 0'}}><span style={base(size)}>kürzer.</span></div>
       <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-        <path d={`M${x - 60} ${yCut + 16} L${x + size * 3.5} ${yCut - 18}`} pathLength={1} fill="none" stroke="#d1941a" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${Math.max(0, line - weg)} 2`} strokeDashoffset={-weg} />
+        {line > weg && <path d={`M${x - 60} ${yCut + 16} L${x + size * 3.5} ${yCut - 18}`} pathLength={1} fill="none" stroke="#d1941a" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${Math.max(0, line - weg)} 2`} strokeDashoffset={-weg} />}
         {Array.from({length: 46}, (_, i) => {
           const t = f - schnitt; if (t < 0) return null;
           const u = random('s' + i), v = random('t' + i), sx = x + u * size * 2.9, vy = 3 + v * 7, l = 34 + random('l' + i) * 74, a = (random('a' + i) - 0.5) * 70 + t * (random('r' + i) - 0.5) * 9;

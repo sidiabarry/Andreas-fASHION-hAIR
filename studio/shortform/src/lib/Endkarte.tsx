@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, interpolateColors, staticFile, useCurrentFrame} from 'remotion';
-import {C, EASE, SANS, SERIF, ramp} from '../brand';
+import {C, EASE, EASE_IO, SANS, SERIF, ramp} from '../brand';
 import {Adresse, Kopfzeile, Milchglas, VBlende} from './Marke';
 import {Strand} from './Strand';
 import {foil} from './Type';
@@ -8,7 +8,7 @@ import {foil} from './Type';
 type Foto = 'haar' | 'clips';
 /** Lage des freigestellten Atelierfotos (1240 px breit) auf der Karte; v = seine echte V-Kante, aus der Deckung des Freistellers gelesen */
 const LAGE: Record<Foto, {w: number; left: number; top: number; v: string}> = {
-  haar: {w: 1180, left: 0, top: 150, v: 'M333 471 C341 475 366 487 381 495 C395 503 407 511 419 519 C431 526 442 534 453 542 C463 550 472 558 482 566 C492 574 502 582 511 590 C521 597 532 608 538 608 C544 608 542 599 546 591 C549 582 556 568 560 556 C565 544 568 533 573 521 C578 510 584 498 589 486 C594 475 598 463 601 452 C604 441 606 423 607 417'},
+  haar: {w: 1180, left: 0, top: 150, v: 'M289 463 C304 463 319 466 333 471 C341 475 366 487 381 495 C395 503 407 511 419 519 C431 526 442 534 453 542 C463 550 472 558 482 566 C492 574 502 582 511 590 C521 597 532 608 538 608 C544 608 542 599 546 591 C549 582 556 568 560 556 C565 544 568 533 573 521 C578 510 584 498 589 486 C594 475 598 463 601 452 C604 441 606 423 607 417'},
   clips: {w: 1040, left: 28, top: 232, v: 'M382 417 C385 424 396 448 404 463 C412 479 420 494 431 509 C441 525 454 540 466 556 C478 571 491 587 502 603 C514 618 526 638 534 649 C543 660 547 667 553 667 C559 667 564 658 572 649 C579 640 590 627 600 615 C610 604 619 593 630 582 C641 571 653 560 666 548 C679 537 693 526 706 515 C719 504 739 487 746 482'},
 };
 
@@ -21,7 +21,7 @@ const LAGE: Record<Foto, {w: number; left: number; top: number; v: string}> = {
 export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode; fakten?: string[]; preis?: string; neben?: [string, string]; zeile?: string; extra?: React.ReactNode; oben?: number}> = ({at, foto, titel, fakten = [], preis, neben, zeile, extra, oben = 1012}) => {
   const f = useCurrentFrame();
   const e = at + 13, L = LAGE[foto];
-  const z = 1.05 - 0.05 * ramp(f, at, 60, EASE);
+  const z = 1.05 - 0.05 * ramp(f, at, 60, EASE) + 0.03 * ramp(f, at + 42, 150, EASE_IO);      // kommt heran und zieht danach kaum merklich weiter: Die Karte steht, das Bild friert nicht ein
   const t = ramp(f, e + 1, 15);
   const blende = `linear-gradient(to bottom,#000 0,#000 ${oben - 110}px,transparent ${oben + 142}px)`;      // das Haar laeuft hinter dem Titel aus
   return (
