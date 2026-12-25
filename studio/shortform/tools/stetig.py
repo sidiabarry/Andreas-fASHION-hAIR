@@ -53,10 +53,10 @@ def einig(N, k):
 
 
 def stetig(F, reihen, weit=WEIT, mittel=2):
-    """reihen = Liste von Reihen (je Bild ein Feld 0..1, hoechstens vier Reihen). Gibt die beruhigten Reihen zurueck."""
+    """reihen = Liste von Reihen (je Bild ein Feld 0..1, hoechstens vier Reihen). Gibt die beruhigten Reihen zurueck, in halber Genauigkeit (float16), das spart bei langen Schnitten ueber 1 GB."""
     n = len(F)
     if n < 3 or not weit: return reihen
-    V = Vergleich(F); X = {k: np.dstack([np.asarray(r[k], np.float32) for r in reihen]) for k in range(n)}
+    V = Vergleich(F); X = {}
     def bild(X, k, weit, median):
         N = [(q, *V(k, q, X[q])) for q in range(max(0, k - weit), min(n, k + weit + 1)) if q != k]; e = einig(N, k)
         W = np.stack([np.full(X[k].shape[:2], 1., np.float32)] + [g * np.exp(-((q - k) / (weit + 1.)) ** 2) for q, _, g, _ in N]); Y = np.stack([X[k]] + [w for _, w, _, _ in N])
@@ -67,7 +67,9 @@ def stetig(F, reihen, weit=WEIT, mittel=2):
         return neu
     M, aus = {}, []                                                                                          # beide Schritte laufen versetzt, damit nie mehr als ein paar Bilder im Speicher liegen
     for k in range(n + mittel):
+        for q in range(max(0, k - weit), min(n, k + weit + 1)):
+            if q not in X and k < n: X[q] = np.dstack([np.asarray(r[q], np.float32) for r in reihen])
         if k < n: M[k] = bild(X, k, weit, True); X.pop(k - weit, None)
         j = k - mittel
-        if 0 <= j < n: aus.append(bild(M, j, mittel, False)); V.fertig(j); M.pop(j - mittel, None)
+        if 0 <= j < n: aus.append(bild(M, j, mittel, False).astype(np.float16)); V.fertig(j); M.pop(j - mittel, None)
     return [[x[..., i] for x in aus] for i in range(len(reihen))]

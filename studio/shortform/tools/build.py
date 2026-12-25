@@ -251,11 +251,13 @@ def bilder(c, f0, n, nur=None):
         if da is not None: af, m8 = np.maximum(af, da), np.maximum(m8, da * 255); zu_ = None if zu_ is None else zu_ * (1 - da)[..., None]
         look.streng, look.dazu = feld('haut', j, 4), haarteil(j)                      # "haut": hier liegt eine Hand oder ein Arm in der Haarmaske oder direkt daneben
         look.montur, look.lauf, look.lampe = feld('montur', j, 4), feld('verlauf', j, 8, 24), vieleck('lampe', j); look.wand = None if da is None or wd is None else vieleck(wandert, j, sanft)       # "montur": helle Kante der Montur, keine Haut. "verlauf": Haar endet vor gleich grauer Wand
-        karten = look.gewichte(f if zu_ is None else np.clip(f + zu_, 0, 255), m8, h8); L.append([af.astype(np.float16), None if zu_ is None else zu_.astype(np.float16), {q: v if v is None or np.isscalar(v) else v.astype(np.float16) for q, v in karten.items()}, look.hand])
+        karten = look.gewichte(f if zu_ is None else np.clip(f + zu_, 0, 255), m8, h8); L.append([af.astype(np.float16), None if zu_ is None else zu_.astype(np.float16), {q: v if v is None or np.isscalar(v) else v.astype(np.float16) for q, v in karten.items()}, None if fx is None else look.hand])
+    A0 = R = SP = DW = TP = PM = AM = None; M = M[:1]                                # ab hier zaehlen nur noch L, F, HM und G: Ein langer Schnitt braucht sonst ueber 5 GB
     if nur is None and STETIG:                                                        # ueber den ganzen Schnitt beruhigt: Wo der Film dasselbe zeigt, faellt auch dieselbe Entscheidung
         null = lambda v: np.zeros(M[0].shape[:2], np.float16) if v is None else v; Q = stetig(F, [[x[0] for x in L], *([null(x[2][q]) for x in L] for q in ('w', 'naht', 'hell'))], STETIG)
         for x, af, w_, naht, hell in zip(L, *Q):
             x[0] = af.astype(np.float16); x[2].update(w=w_.astype(np.float16), **{q: v.astype(np.float16) for q, v in (('naht', naht), ('hell', hell)) if x[2][q] is not None})
+        del Q, x, af, w_, naht, hell
     for i, (j, f, fd, h8, g) in enumerate(zip(w, F, FD, HM, G)):                      # zweiter Durchgang: Farbe
         af, zu_, karten, hand = L[i]; L[i] = None; af = af.astype(np.float32); karten = {q: v if v is None or np.isscalar(v) else v.astype(np.float32) for q, v in karten.items()}; b = gross(nr(j), fd, f, karten['w'])
         if zu_ is not None: zu_ = zu_.astype(np.float32); f, b = np.clip(f + zu_, 0, 255), np.clip(b + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
