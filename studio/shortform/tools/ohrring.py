@@ -5,7 +5,8 @@ Der Ohrring ist gut ein Dutzend Bildpunkte gross, glaenzt und haengt genau an de
 wegnimmt, haelt ihn darum immer wieder halb fuer Wand: Uebrig bleiben Sicheln und lose Kruemel. zwickel.weg stellt ihn mit dieser Bahn frei.
 
 src/data/ohrring.json: "anker" = von Hand gesetzt, je Abschnitt {"von", "bis", "punkte": [[bild, x, y], ...]} in Bildern der Originaldatei und
-Quellpixeln (576 x 1024). "bahn" = das Ergebnis dieses Aufrufs, {bild: [[x, y], ...]}. Weil die Bilder des Originals zaehlen, gilt die Bahn in
+Quellpixeln (576 x 1024). "eng" im Abschnitt, [[von, bis], ...]: Dort ist nur ein schmaler Rest des Rings zu sehen, die Wand im Kreis faellt weg (zwickel.stein).
+"bahn" = das Ergebnis dieses Aufrufs, {bild: [[x, y], ...]}, mit einer 1 dahinter, wo "eng" gilt. Weil die Bilder des Originals zaehlen, gilt die Bahn in
 jedem Reel, das dieselbe Stelle zeigt. Neues Video: anker leeren, je Szene zwei bis drei Punkte setzen, aufrufen, Kontrollbild ansehen.
 Ist kein Ohrring zu sehen, bleibt anker leer: Trotzdem aufrufen, sonst gilt die Bahn des alten Videos weiter und stellt dort Wand frei.
 """
@@ -54,14 +55,14 @@ if __name__ == '__main__':
         if f in noetig: b = v.retrieve()[1]; roh[f] = b[OBEN:UNTEN].copy(); B[f] = cv2.resize(cv2.GaussianBlur(roh[f], (0, 0), .6), None, fx=G, fy=G, interpolation=cv2.INTER_CUBIC)
     bahn = {}
     for t in J['anker']:
-        for f, (x, y, g) in abschnitt(B, t).items(): bahn.setdefault(f, []).append([round(x, 1), round(y, 1)])
+        for f, (x, y, g) in abschnitt(B, t).items(): bahn.setdefault(f, []).append([round(x, 1), round(y, 1)] + [1] * any(v <= f <= b for v, b in t.get('eng', ())))
     zeile = lambda t: '  ' + json.dumps(t, separators=(', ', ': '))
     open(ziel, 'w').write('{\n "anker": [\n' + ',\n'.join(zeile(t) for t in J['anker']) + '\n ],\n "bahn": ' + json.dumps({str(f): bahn[f] for f in sorted(bahn)}, separators=(',', ':')) + '\n}\n')
     print(len(bahn), 'Bilder mit Ohrring aus', len(J['anker']), 'Abschnitten')
     if len(sys.argv) > 2 and bahn:
         Z = []
         for f in sorted(bahn)[::4]:
-            for x, y in bahn[f]:
+            for x, y, *_ in bahn[f]:
                 q = cv2.resize(cv2.getRectSubPix(roh[f], (27, 27), (x, y - OBEN)), None, fx=5, fy=5, interpolation=cv2.INTER_CUBIC); cv2.circle(q, (67, 67), 32, (0, 255, 255), 1, cv2.LINE_AA); cv2.putText(q, str(f), (2, 11), 0, .38, (0, 0, 255), 1); Z.append(np.pad(q, ((0, 2), (0, 2), (0, 0))))
         while len(Z) % 14: Z.append(np.zeros_like(Z[0]))
         cv2.imwrite(sys.argv[2], np.vstack([np.hstack(Z[i:i + 14]) for i in range(0, len(Z), 14)]))

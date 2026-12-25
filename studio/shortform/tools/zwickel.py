@@ -341,6 +341,15 @@ def schwung(f, a, haar, frei, v, felder=(), k=0):
     o = w * (1 - anteil); zu = drin * o * anteil / np.maximum(1 - o, .03)                                               # gezeigte Farbe = (Bild - o * Raum) / (1 - o); wo nur Raum ist, bleibt er Raum
     return (a * _VOR(1 - w * (1 - anteil * rand))).astype(np.float32), cv2.GaussianBlur(np.clip(zu, 0, 1)[..., None] * D, (0, 0), .8).astype(np.float32)
 
+def stein(f, a, d):
+    """Was im Kreis um einen Ohrring nicht Wand ist (0..1). d = Abstand zu seiner Mitte. Verglichen wird mit der Farbe der Wand direkt daneben; losgeloeste Striche (Tuerkante) zaehlen zur Wand."""
+    um = (d > 7) & (d < 15) & (a < .3)
+    if um.sum() < 25: return np.ones(a.shape, np.float32)
+    lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), .7).astype(np.float32) / 255, cv2.COLOR_BGR2LAB); v = np.abs(lab - np.median(lab[um], 0)) * np.float32([1, .6, .6]); s = glatt(np.sqrt((v ** 2).sum(-1)), 7, 13)
+    n, l = cv2.connectedComponents((((s > .5) & (d < 8)) | (a > .5)).astype(np.uint8), connectivity=4); gut = np.setdiff1d(np.unique(l[((a > .5) & (d < 12)) | ((d < 2) & (s > .5))]), [0])
+    return s * cv2.GaussianBlur(np.isin(l, gut).astype(np.float32), (0, 0), .7).clip(0, 1)
+
+
 def weg(f, a, haar, frei, c, k=0, m=None):
     """Reste entfernen. Weitere Felder je Schnitt, [x0,y0,x1,y1,von,bis,wert] in Quellpixeln und Bildern des Schnitts (von, bis, wert duerfen fehlen):
     "stoff" = verwischter schwarzer Aermel: Dunkles wird voll deckend, Haut bleibt, alles andere faellt weg. Wert: Luecken bis zu dieser Breite schliessen.
@@ -391,9 +400,11 @@ def weg(f, a, haar, frei, c, k=0, m=None):
                 a[ganz] = ((np.maximum(a, roh) if name == 'schutz' else roh) * w + a * (1 - w))[ganz]
     for ys, xs, _ in felder('fest'):
         z = np.zeros(a.shape, np.float32); z[ys, xs] = 1; a = np.maximum(a, glatt(cv2.GaussianBlur(z, (0, 0), 3), .5, .9)).astype(np.float32)
-    for x, y in c.get('ohren', {}).get(k, ()):                                        # der verfolgte Ohrring (tools/ohrring.py): klein, glaenzend, genau an der Kante. Jede Regel oben haelt ihn halb fuer Wand
-        yy, xx = np.ogrid[:a.shape[0], :a.shape[1]]; d = np.hypot(xx - x, yy - y); a = np.maximum(a, np.clip(7 - d, 0, 1)).astype(np.float32)
-        if roh is not None: a = np.maximum(a, glatt(roh, .4, .75) * np.clip((15 - d) / 3, 0, 1)).astype(np.float32)      # sein Stecker darueber: so, wie ihn die rohe Freistellung sieht
+    for x, y, *eng in c.get('ohren', {}).get(k, ()):                                  # der verfolgte Ohrring (tools/ohrring.py): klein, glaenzend, genau an der Kante. Jede Regel oben haelt ihn halb fuer Wand
+        yy, xx = np.ogrid[:a.shape[0], :a.shape[1]]; d = np.hypot(xx - x, yy - y); kreis = np.clip(7 - d, 0, 1)
+        if eng: kreis = kreis * stein(f, a, d)                                        # nur ein schmaler Rest des Rings ist zu sehen: Die Wand im Kreis faellt weg
+        a = np.maximum(a, kreis).astype(np.float32)
+        if roh is not None and not eng: a = np.maximum(a, glatt(roh, .4, .75) * np.clip((15 - d) / 3, 0, 1)).astype(np.float32)      # sein Stecker darueber: so, wie ihn die rohe Freistellung sieht
     # Haut im Motiv ist nie durchsichtig: Vor braunem Korb und Holz ist sich schon die rohe Freistellung bei Fingern und Armen unsicher (0.5 bis 0.9), dann scheint der Raum
     # hindurch. Was mehr als ein paar Bildpunkte innerhalb der Kante liegt und Haut ist, deckt voll. Es kommt keine Flaeche dazu, und die weiche Kante bleibt weich
     fleisch = cv2.GaussianBlur(cv2.morphologyEx(sicher.astype(np.uint8), cv2.MORPH_CLOSE, el(5)).astype(np.float32), (0, 0), 1.5)
