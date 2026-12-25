@@ -13,7 +13,7 @@ Was wir warum erzählen, steht in [`docs/SHORTFORM-STRATEGIE.md`](../../docs/SHO
 | 4. Arbeitskopie | Das Original bleibt unangetastet. Für Masken und Schnittpunkte gibt es eine Kopie mit gleichmäßig 30 Bildern pro Sekunde. Eine Liste hält fest, welches Originalbild an jeder Stelle steht. Gezeigt wird später das Original, Bild für Bild | `ffmpeg`, `tools/zuordnung.py` |
 | 5. Freistellen | Haar und Andrea getrennt verfolgen, leeres Zimmer als Vergleichsbild. Anderer Raum oder Bildausschnitt: zuerst die Maße des Zimmers anpassen (siehe unten) | `tools/maske.py`, `tools/matte.py`, `tools/platte.py` |
 | 6. Hochrechnen | Jedes gebrauchte Bild aus dem Original auf doppelte Größe bringen (1152 × 2048) | `tools/hochrechnen.py` |
-| 7. Farbe eichen | Farbe des Stücks messen, Weißabgleich in `tools/natur.py` eintragen (`ROH` = Haar im Video, `ZIEL` = gemessenes Stück), fertige Bilder nachmessen, je Schnitt `weiss` eintragen, noch einmal messen | `tools/farbprobe.py`, `tools/farbbericht.py` |
+| 7. Farbe eichen | Farbe des Stücks messen, Weißabgleich in `tools/natur.py` eintragen (`ROH` = Haar im Video, `ZIEL` = gemessenes Stück), fertige Bilder nachmessen, je Schnitt `weiss` eintragen, noch einmal messen. Nach dem Mastern dieselben Bilder in der fertigen Datei messen | `tools/farbprobe.py`, `tools/farbprobe_fertig.py`, `tools/farbbericht.py` |
 | 8. Bauen | Bilder und Zeitdaten für jede Szene rechnen, Kamerafahrt einrechnen | `tools/build.py` |
 | 9. Prüfen | Einzelbilder neben dem Rohbild ansehen, Löcher im Motiv suchen lassen und jede Stelle am Bild entscheiden | `tools/bildprobe.py`, `tools/loecher.py` |
 | 10. Gestalten | Typografie, Licht und Effekte | `src/reels/<Name>.tsx` |

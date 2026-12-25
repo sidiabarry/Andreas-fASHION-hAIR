@@ -6,42 +6,61 @@ Stand: 25. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch v
 
 - Instagram: unter „Erweiterte Einstellungen“ den Schalter „In höchster Qualität hochladen“ einschalten. Sonst verkleinert die App die Datei schon auf dem Handy.
 - TikTok: vor dem Posten die HD-Option einschalten (in der englischen App „Upload HD“).
-- Die Datei vom Rechner aufs Handy über Kabel, AirDrop oder Drive holen, nicht über WhatsApp.
-- Die Kennzeichnung für veränderte Inhalte braucht nach unserer Einschätzung kein Reel: Das Haar zeigt in allen vier Videos die am echten Stück gemessene Farbe (Weißabgleich, Belichtung und die gemessene Abstufung zwischen hellen und dunklen Strähnen, keine andere Haarfarbe). Die anderen Farbtöne in Reel 3 sind gezeichnete Mustersträhnen, das gefilmte Haar bleibt unberührt.
+- Die Datei vom Rechner aufs Handy über Kabel, AirDrop oder Drive holen, nicht als normales WhatsApp-Video.
+- Automatische Untertitel ausschalten. Das Wichtigste steht schon im Bild, und eine Spracherkennung versteht Andrea vor allem in Reel 2 schlecht. Wer trotzdem Untertitel möchte, nimmt den Text unter „Gesprochener Text für Untertitel“.
+- Titelbild: beim Hochladen die passende Datei wählen, zum Beispiel `cover-reel-4-ist-das-echt.jpg` für Reel 4.
+- Die Kennzeichnung für veränderte Inhalte braucht nach unserer Einschätzung kein Reel: Das Haar zeigt in allen vier Videos den Farbton, den wir aus Fotos und Filmen des echten Stücks berechnet haben (Weißabgleich, Belichtung und die Abstufung zwischen hellen und dunklen Strähnen, keine andere Haarfarbe). Andrea bestätigt ihn mit dem Stück in der Hand. Die anderen Farbtöne in Reel 3 sind gezeichnete Mustersträhnen, das gefilmte Haar wird nicht umgefärbt.
 
 **Vor dem ersten Posten**
 
-1. **Farbe:** Andrea hält das Stück bei Tageslicht neben jedes fertige Reel. Stimmen Farbton und Helligkeit? Der Farbton ist gemessen, die Helligkeit haben wir entschieden (siehe `HAARFARBE-422.md`).
-2. **Wortlaut:** Andrea liest die Tabelle unten und sagt zu jeder Zeile Ja oder streicht.
-3. **Links:** Shop und WhatsApp stehen im Profil (siehe „Links für Profil und Stories“).
+1. **Farbe:** Andrea hält das Stück bei Tageslicht neben jedes fertige Reel. Stimmen Farbton und Helligkeit? Der Farbton ist aus Fotos und Filmen des Stücks berechnet, die Helligkeit haben wir entschieden (siehe `HAARFARBE-422.md`).
+2. **Wortlaut:** Andrea beantwortet die 15 Fragen unten. Am einfachsten geht es mit der fertigen WhatsApp-Nachricht.
+3. **Links und Impressum:** Im Profil jeder Plattform stehen Shop und WhatsApp (siehe „Links für Profil und Stories“) und ein Link mit der Beschriftung „Impressum“: https://andreasfashionhair.com/de/impressum
 4. **Name:** In den Reels heißt das Stück „V-Topper“, im Shop „V-Toupet 46 cm“. Wer vom Reel kommt, stolpert darüber. Vorschlag für den Titel im Shop: „V-Topper (V-Toupet) 46 cm, Dunkelblond mit hellen Reflexen“.
+5. **Ton:** Jemand sieht alle vier Reels einmal mit Ton auf dem Handy an.
 
-Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „wenn du keine Zeit hast zum Friseur zu gehen“ wurde „Keine Zeit für den Friseur?“. Alles in dieser Tabelle haben wir ergänzt:
+Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „wenn du keine Zeit hast zum Friseur zu gehen“ wurde „Keine Zeit für den Friseur?“. Alles in dieser Tabelle haben wir ergänzt. Jede Frage ist so gestellt, dass Ja „passt“ heißt:
 
-| Reel | Im Bild | Frage an Andrea |
-|---|---|---|
-| 1 | „Keine Perücke.“ · „Echthaar zum Einklipsen.“ | Beschreibt das dein Stück richtig? |
-| 1 | „Andrea nennt es ihren Joker.“ | Gesagt hast du: „eine Sache, die man auch benennen kann wie ein Joker“. Dürfen wir es so verkürzen? |
-| 1 | Gezeichnetes Terminbuch mit dem Stempel „ausgebucht“ | Einverstanden? |
-| 2 | „Feines Haar am Oberkopf?“ · „Fünf Klicks.“ · „Mehr Haar.“ | Passt das als Einstieg? |
-| 2 | „Auflegen.“ · „Clips schließen.“ · „Fertig.“ | Fehlt ein Handgriff, den jede Kundin kennen muss? |
-| 2 | „Andrea, Haarmanufaktur Iserlohn“ | Sollen Name und Ort so im Bild stehen? |
-| 3 | „Nicht deine Farbe?“ · „Du wählst.“ | Einverstanden? |
-| 3 | „Zum Beispiel: Schokobraun. Kupfer.“ | Fertigst du diese beiden Farben wirklich? Gesagt hast du „schwarz, blau, egal“. |
-| 3 | „Egal welche Farbe“ und vier gezeichnete Mustersträhnen | Passt das als Versprechen, oder gibt es Farben, die du nicht machst? |
-| 3 | Schlusskarte: „Auf Maß. Farbe, Länge, Struktur.“ · „Farbberatung per WhatsApp“ · „Gefertigt in 15 bis 20 Werktagen“ | Stimmt die Dauer noch, und beantwortest du die Anfragen? |
-| 4 | „Ist das echt?“ · „Schau genau hin.“ · „Es schwingt wie Haar.“ · „Es glänzt wie Haar.“ · „Weil es HAAR ist.“ | Einverstanden mit dem Wortlaut? |
-| 4 | „Foto: dasselbe Stück im Atelier“ | Das Foto stammt von der Produktseite zu Artikel 422. Zeigt es genau dieses Stück? |
-| 1, 2, 4 | Schlusskarten: „V-Topper“ · „Echthaar“ · „46 cm“ · „fünf Clips“ · „für den Oberkopf“ · „ohne Kleber“ · „ohne Termin“ · „für mehr Fülle am Oberkopf“ · „490 €“ · „Einzelstück“ · „Versand in DE kostenlos“ | Stimmt davon noch alles? |
+| Nr. | Reel | Im Bild oder im Text darunter | Frage an Andrea |
+|---|---|---|---|
+| 1 | 1 | „Keine Perücke.“ · „Echthaar zum Einklipsen.“ | Beschreibt das dein Stück richtig? |
+| 2 | 1 | „Andrea nennt es ihren Joker.“ | Gesagt hast du: „eine Sache, die man auch benennen kann wie ein Joker“. Dürfen wir es so verkürzen? |
+| 3 | 1 | Gezeichnetes Terminbuch mit dem Stempel „ausgebucht“ | Einverstanden? |
+| 4 | 2 | „Feines Haar am Oberkopf?“ · „Fünf Klicks.“ · „Mehr Haar.“ | Passt das als Einstieg? |
+| 5 | 2 | „Auflegen.“ · „Clips schließen.“ · „Fertig.“ | Sind das alle Handgriffe, die eine Kundin kennen muss? |
+| 6 | 2 | „Andrea, Haarmanufaktur Iserlohn“ | Dürfen Name und Ort so im Bild stehen? |
+| 7 | 3 | „Nicht deine Farbe?“ · „Du wählst.“ | Einverstanden? |
+| 8 | 3 | „Zum Beispiel: Schokobraun. Kupfer.“ | Fertigst du diese beiden Farben? Gesagt hast du „schwarz, blau, also ist egal“. |
+| 9 | 3 | „Egal welche Farbe“ und vier gezeichnete Mustersträhnen | Kannst du wirklich jede Farbe fertigen? Der Shop schreibt vorsichtiger „Wunschfarbe anfragen“. |
+| 10 | 3 | Schlusskarte: „Auf Maß. Farbe, Länge, Struktur.“ · „Farbberatung per WhatsApp“ · „Gefertigt in 15 bis 20 Werktagen“ | Stimmt das, und beantwortest du die Anfragen? |
+| 11 | 4 | „Ist das echt?“ · „Schau genau hin.“ · „Es schwingt wie Haar.“ · „Es glänzt wie Haar.“ · „Weil es HAAR ist.“ | Einverstanden mit dem Wortlaut? |
+| 12 | alle | Die Fotos in der Lupe („Foto: dasselbe Stück im Atelier“) und auf den vier Schlusskarten | Sie stammen von der Produktseite zu Artikel 422. Zeigen sie genau dieses Stück? |
+| 13 | 1, 2, 4 | Schlusskarten: „V-Topper“ · „Echthaar“ · „46 cm“ · „fünf Clips“ · „für den Oberkopf“ · „ohne Kleber“ · „ohne Termin“ · „für mehr Fülle am Oberkopf“ · „490 €“ · „Einzelstück“ · „Versand in DE kostenlos“ | Stimmt davon noch alles? |
+| 14 | 1, 2, 4 | „V-Topper“ | Im Shop heißt das Stück „V-Toupet 46 cm“. Dürfen wir es dort auch „V-Topper“ nennen? |
+| 15 | alle | Texte unter den Reels: Tageslichtvideo vor dem Versand, Farbberatung per WhatsApp, Antworten in den Kommentaren | Machst du das so? |
 
-**Nachricht an Andrea, zum Kopieren** (dieselben Fragen wie in der Tabelle, kurz genug für WhatsApp)
+**Nachricht an Andrea, zum Kopieren.** Zwei Nachrichten, damit keine zu lang wird. Dazu die vier Reels als „Dokument“ oder über einen Drive-Link schicken: Als normales WhatsApp-Video werden sie unscharf, und die Farbe lässt sich nicht mehr beurteilen.
+
+Nachricht 1:
 
 ```
-Hallo Andrea, deine ersten vier Reels sind fertig. Bevor wir posten, brauche ich drei Dinge von dir:
+Hallo Andrea, deine ersten vier Reels sind fertig! Ich schicke sie dir gleich hinterher. Bitte schau nur diese vier an. Falls du ältere hast, lösch sie.
 
-1) Halte den V-Topper bei Tageslicht neben jedes Reel. Stimmen Farbe und Helligkeit?
-2) Schick mir dein Originalvideo noch einmal, bitte als Datei: in WhatsApp auf Anhang, dann „Dokument“, dann das Video auswählen. Als normales Video macht WhatsApp es unscharf.
-3) Schau kurz über die Sätze, die wir ergänzt haben. Antworte einfach mit der Nummer und Ja oder deiner Änderung.
+Bevor wir posten, brauche ich zwei Dinge von dir:
+
+A) Stell dein Handy ganz hell und schalte den Blaulichtfilter aus. Halte den V-Topper am Fenster bei Tageslicht neben jedes Reel. Stimmen Farbe und Helligkeit?
+
+B) Wir haben ein paar Sätze ergänzt, die du nicht selbst gesagt hast. Die Liste kommt in der nächsten Nachricht.
+
+Und noch eine Bitte, das Posten hängt nicht daran: Hast du dein Originalvideo noch auf dem Handy? Dann schick es mir als Datei: in WhatsApp auf die Büroklammer (beim iPhone auf das Plus), dann „Dokument“, dann das Video auswählen. Als normales Video macht WhatsApp es unscharf.
+
+Wenn du mir bis Samstagabend antwortest, geht am Sonntag, 27.12., um 19:30 Uhr das erste Reel online. Danke dir!
+```
+
+Nachricht 2:
+
+```
+Hier die Liste zu B). Wenn alles passt, reicht „Alles Ja“. Sonst schreib mir die Nummer und was anders sein soll.
 
 Reel 1
 1. „Keine Perücke. Echthaar zum Einklipsen.“ Stimmt das so?
@@ -50,21 +69,25 @@ Reel 1
 
 Reel 2
 4. „Feines Haar am Oberkopf? Fünf Klicks. Mehr Haar.“ Passt das?
-5. „Auflegen. Clips schließen. Fertig.“ Fehlt ein Handgriff?
+5. „Auflegen. Clips schließen. Fertig.“ Sind das alle Handgriffe?
 6. „Andrea, Haarmanufaktur Iserlohn“ steht im Bild. In Ordnung?
 
 Reel 3
 7. „Nicht deine Farbe? Du wählst.“ Einverstanden?
 8. „Zum Beispiel: Schokobraun. Kupfer.“ Fertigst du diese beiden Farben?
-9. „Egal welche Farbe“, dazu gezeichnete Strähnen. Gibt es Farben, die du nicht machst?
-10. „Gefertigt in 15 bis 20 Werktagen“ und „Farbberatung per WhatsApp“. Stimmt beides?
+9. „Egal welche Farbe“, dazu gezeichnete Strähnen. Kannst du wirklich jede Farbe fertigen?
+10. Am Schluss: „Auf Maß. Farbe, Länge, Struktur.“, „Farbberatung per WhatsApp“ und „Gefertigt in 15 bis 20 Werktagen“. Stimmt das, und beantwortest du die Anfragen?
 
 Reel 4
 11. „Ist das echt? Es schwingt wie Haar. Schau genau hin. Es glänzt wie Haar. Weil es HAAR ist.“ Einverstanden?
-12. Das Foto in der Lupe kommt von der Shopseite zu Artikel 422. Zeigt es genau dieses Stück?
+12. Die Fotos in der Lupe und auf allen vier Schlussbildern kommen von der Shopseite zu Artikel 422. Zeigen sie genau dieses Stück?
 
-Schlussbilder
+Schlussbilder von Reel 1, 2 und 4
 13. „V-Topper, Echthaar, 46 cm, fünf Clips, für den Oberkopf, für mehr Fülle am Oberkopf, ohne Kleber, ohne Termin, 490 €, Einzelstück, Versand in DE kostenlos“. Stimmt noch alles?
+14. Im Shop heißt das Stück „V-Toupet 46 cm“. Dürfen wir es dort auch „V-Topper“ nennen?
+
+Texte unter den Reels
+15. Wir versprechen dort: Du filmst das Stück auf Wunsch vor dem Versand kostenlos bei Tageslicht, berätst per WhatsApp und beantwortest Fragen in den Kommentaren. Machst du das so?
 ```
 
 **Links für Profil und Stories**
@@ -72,12 +95,12 @@ Schlussbilder
 Shop, steht oben:
 
 ```
-https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=joker
+https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=echt
 ```
 
-Für jedes Reel nur das letzte Wort tauschen: `joker`, `klicks`, `farbe`, `echt`. Für andere Kanäle `instagram` durch `facebook`, `tiktok`, `youtube` oder `pinterest` ersetzen.
+Das letzte Wort wechselt mit jedem neuen Reel: ab 27.12. `echt`, ab 29.12. `joker`, ab 05.01. `klicks`, ab 10.01. `farbe`. Für andere Kanäle `instagram` durch `facebook`, `tiktok`, `youtube` oder `pinterest` ersetzen.
 
-Farbberatung per WhatsApp, zweiter Link. In der Woche von Reel 3 kommt er nach oben:
+Farbberatung per WhatsApp, zweiter Link. Sobald Reel 3 online ist (So 10.01., 19:30), steht er eine Woche lang oben:
 
 ```
 https://wa.me/4917623681585?text=Hallo%20Andrea%2C%20ich%20habe%20dein%20Reel%20gesehen%20und%20w%C3%BCnsche%20mir%20einen%20Topper%20in%20meiner%20Farbe.
@@ -87,7 +110,7 @@ Die Nummer ist dieselbe wie im Shop. Der vorbereitete Satz zeigt Andrea, dass di
 
 ---
 
-## Reel 4 · „Ist das echt?" · So 27.12., 19:30 (Vorschlag)
+## Reel 4 · „Ist das echt?“ · So 27.12., 19:30 (Vorschlag)
 
 **Instagram und Facebook**
 
@@ -129,7 +152,7 @@ Andrea lässt in ihrem Atelier einen dunkelblonden Haartopper aus Echthaar schwi
 
 ---
 
-## Reel 1 · „Ihr Joker" · Di 29.12., 19:30 (Vorschlag)
+## Reel 1 · „Ihr Joker“ · Di 29.12., 19:30 (Vorschlag)
 
 **Instagram und Facebook**
 
@@ -173,7 +196,7 @@ Andrea hält einen dunkelblonden Haartopper mit V-förmiger Basis und fünf Clip
 
 ---
 
-## Reel 2 · „Fünf Klicks" · Di 05.01., 19:30 (Vorschlag)
+## Reel 2 · „Fünf Klicks“ · Di 05.01., 19:30 (Vorschlag)
 
 **Instagram und Facebook**
 
@@ -219,14 +242,14 @@ Andrea zeigt die V-förmige Innenseite eines Haartoppers mit fünf Clips und lä
 
 ---
 
-## Reel 3 · „Nicht deine Farbe?" · So 10.01., 19:30 (Vorschlag)
+## Reel 3 · „Nicht deine Farbe?“ · So 10.01., 19:30 (Vorschlag)
 
 **Instagram und Facebook**
 
 ```
 Nicht deine Farbe? Dann fertigen wir deine.
 
-Länger, kürzer, lockig, schwarz, sogar blau. Eine Maßanfertigung dauert 15 bis 20 Werktage.
+Länger, kürzer, lockig, schwarz, sogar blau. Eine Maßanfertigung dauert 15 bis 20 Werktage, sobald alles besprochen und bezahlt ist.
 
 So findest du deinen Ton: Schreib Andrea per WhatsApp. Sie sagt dir, wie du deine Haare am besten bei Tageslicht fotografierst, und berät dich persönlich.
 
@@ -263,7 +286,7 @@ Andrea zeigt in ihrem Atelier einen dunkelblonden Haartopper aus Echthaar. Gezei
 
 Fragen nach Preis und Farbe beantworten wir öffentlich, alles Persönliche in der Nachricht.
 
-**„Was kostet das?"**
+**„Was kostet das?“**
 
 ```
 Der V-Topper aus dem Video kostet 490 €, der Versand in Deutschland ist kostenlos. Dieses Stück gibt es nur einmal. Andere Farben und Längen fertigen wir auf Maß.
@@ -275,30 +298,30 @@ Der V-Topper aus dem Video kostet 490 €, der Versand in Deutschland ist kosten
 Dieses Stück hat schon jemanden gefunden. Andrea fertigt deins nach Maß: Farbe, Länge, Struktur und Menge, wie du es möchtest. Schreib uns per WhatsApp, den Link findest du in der Bio.
 ```
 
-**„Ist das wirklich Echthaar?"**
+**„Ist das wirklich Echthaar?“**
 
 ```
 Ja, 100 % Echthaar. Vor dem Versand kann Andrea dir dein Stück bei Tageslicht filmen und per WhatsApp schicken. Das ist kostenlos, du wählst es in der Kasse aus.
 ```
 
-**„Sieht man den Übergang?"**
+**„Sieht man den Übergang?“**
 
 ```
 Das ist die wichtigste Frage. Entscheidend ist, dass die Farbe zu deinem Haar passt. Schreib Andrea gern per WhatsApp, sie sagt dir ehrlich, ob dieses Stück zu dir passt.
 ```
 
-**„Und wenn es mir nicht steht?"**
+**„Und wenn es mir nicht steht?“**
 
 ```
-Du hast, wie bei jedem Onlinekauf, das gesetzliche Widerrufsrecht: Innerhalb von 14 Tagen kannst du den Kauf ohne Angabe von Gründen widerrufen und das Stück zurückschicken. Die Rücksendung zahlst du selbst. Vorsichtig anprobieren ist in Ordnung, bitte noch nicht schneiden, färben, waschen oder kleben. Damit es gar nicht so weit kommt, filmt Andrea dir dein Stück vor dem Versand kostenlos bei Tageslicht. Für Maßanfertigungen gilt das Widerrufsrecht nicht, dort klären wir die Farbe vorher.
+Du hast, wie bei fast jedem Onlinekauf, das gesetzliche Widerrufsrecht: Innerhalb von 14 Tagen nach Erhalt kannst du den Kauf ohne Angabe von Gründen widerrufen. Ab deinem Widerruf hast du noch einmal 14 Tage Zeit, das Stück zurückzuschicken. Die Rücksendung zahlst du selbst. Vorsichtig anprobieren ist in Ordnung, bitte noch nicht schneiden, färben, waschen oder kleben. Damit es gar nicht so weit kommt, filmt Andrea dir dein Stück vor dem Versand kostenlos bei Tageslicht. Für Maßanfertigungen gilt das Widerrufsrecht nicht, dort klären wir die Farbe vorher.
 ```
 
 Nur als Antwort benutzen, nie als Werbeversprechen im Bild oder in der Caption. Ein Recht, das ohnehin im Gesetz steht, darf nicht als Besonderheit des Angebots beworben werden (Nr. 10 des Anhangs zu § 3 Abs. 3 UWG, BGH vom 19.03.2014, I ZR 185/12). Erklärt bei der [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/achtung-abmahnung-werbung-mit-gesetzlichem-widerrufsrecht.html) und beim [Händlerbund](https://www.haendlerbund.de/de/ratgeber/marketing/3830-werbung-selbstverstaendlichkeiten). Das ist eine allgemeine Orientierung, verbindlich prüft es eine Kanzlei für Wettbewerbsrecht. Dort gleich mit fragen: Auf der Produktseite steht „14 Tage Widerrufsrecht“ in der Liste direkt unter dem Kaufknopf.
 
-**„Ich verliere gerade viele Haare. Hilft das?"**
+**„Ich verliere gerade viele Haare. Hilft das?“**
 
 ```
-Danke, dass du das schreibst. Der Topper deckt den Oberkopf ab und lässt sich jederzeit herausnehmen. Zur Ursache kann dir eine Hautarztpraxis helfen. Wenn du magst, schreib Andrea privat, dann schaut ihr in Ruhe, was für dich infrage kommt.
+Danke, dass du das schreibst. Der Topper deckt den Oberkopf ab und lässt sich jederzeit herausnehmen. Zur Ursache kann dir eine Hautarztpraxis helfen. Wenn du magst, schreib Andrea privat, dann schaut ihr in Ruhe, was für dich infrage kommt. Haarfarbe, Länge und dein Wunsch genügen dafür, Diagnosen oder Behandlungen brauchst du nicht zu nennen.
 ```
 
 **Bevor jemand ein Foto der eigenen Haare schickt (per WhatsApp, immer als Erstes)**
@@ -308,6 +331,30 @@ Schön, dass du schreibst. Kurz vorab: Dein Foto nutzen wir nur für deine Farbb
 ```
 
 Ein Foto kann Haarausfall zeigen und damit etwas über die Gesundheit verraten. Deshalb erst das Ja, dann das Foto, danach wirklich löschen. Den Wortlaut einmal mit der Datenschutzerklärung im Shop abgleichen und verbindlich von einer Kanzlei für Datenschutzrecht prüfen lassen.
+
+---
+
+## Gesprochener Text für Untertitel
+
+Was Andrea sagt, leicht geglättet. Nach dem Einfügen Wort für Wort mit dem Ton vergleichen. In Reel 4 spricht niemand.
+
+**Reel 1**
+
+```
+Schauen Sie mal. Es ist eine Sache, die man auch benennen kann wie ein Joker. Jede moderne Frau braucht so eins zu Hause. Warum? Weil: Wenn du keine Zeit hast, zum Friseur zu gehen, oder in letzter Minute keinen Termin kriegst und es trotzdem schön sein muss, dann ist das eine Lösung. Ist wirklich schön.
+```
+
+**Reel 2**
+
+```
+V-Form. Schauen Sie mal: Man kriegt in ein paar Minuten eine tolle Verlängerung oder Verdichtung, je nach Wunsch. Wirklich sehr einfach einzubringen, sehr einfach. Ich bin wirklich überzeugt. Tschüss!
+```
+
+**Reel 3**
+
+```
+Ich kann es nach deinem Wunsch herstellen, maßgefertigt. Auch länger, kürzer, lockige Haare, wie auch immer: schwarz, blau. Wir erfüllen jeden Wunsch.
+```
 
 ---
 

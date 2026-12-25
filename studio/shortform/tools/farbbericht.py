@@ -1,7 +1,8 @@
 """Farbbericht als Grafik: farbbericht.py ordner_quelle public proben.json atelierfoto.jpg ausgabe.html
 Zeigt (1) dasselbe Haar in Foto, Rohvideo und Reel, (2) den Gelbanteil je Messweg, (3) rekonstruierte Reflexionskurven.
 Die Kurven sind aus Kamerafarben zurueckgerechnet (Jakob und Hanika 2019), keine Spektrometermessung. Das steht auch in der Grafik.
-Der Bildvergleich zeigt dasselbe Originalbild roh und fertig gerechnet (build.bilder, vor Kamerafahrt und Freistellung), also dieselbe Stelle im Haar."""
+Der Bildvergleich zeigt dasselbe Originalbild roh und fertig gerechnet (build.bilder, vor Kamerafahrt und Freistellung), also dieselbe Stelle im Haar.
+Die Zahlen der Reels kommen aus der fertigen Datei, wenn farbprobe_fertig.py gelaufen ist (Feld "datei"), sonst aus dem Bild vor dem Rendern ("fertig")."""
 from decimal import Decimal, ROUND_HALF_UP
 import sys, os, json, base64, warnings, runpy
 import cv2, numpy as np
@@ -15,7 +16,7 @@ def kurve(lab, L=49.):
     """Reflexion (0..1) eines Farbtons, auf gleiche Helligkeit L gerechnet, damit nur der Farbton verglichen wird."""
     X = colour.Lab_to_XYZ(np.array(lab, float), w); X = X * (colour.Lab_to_XYZ(np.array([L, 0, 0.]), w)[1] / X[1])
     return np.interp(WL, C.shape.wavelengths, colour.recovery.XYZ_to_sd_Jakob2019(X, C, I).copy().align(C.shape).values)
-P = json.load(open(proben)); F = np.median([p['fertig'] for p in P], 0); R = np.median([p['roh'] for p in P], 0); FB = [p['fertig'][2] for p in P]; RB = [p['roh'][2] for p in P]
+P = json.load(open(proben)); DATEI = all('datei' in p for p in P); FE = [p['datei' if DATEI else 'fertig'] for p in P]; F = np.median(FE, 0); R = np.median([p['roh'] for p in P], 0); FB = [f[2] for f in FE]; RB = [p['roh'][2] for p in P]
 WEGE = [('Atelierfotos', 'zwei Fotos, auf neutrales Weiß gerechnet', 25.9, 4.0, (48.8, 3.6, 25.9)), ('Nahfilm ohne Fensterglanz', 'kühler Lichtreflex herausgerechnet', 15.0, 3.0, (49, 4.5, 15.0)),
         ('Nahfilm, Montur als Bezug', 'dieselbe Tüllbasis in beiden Bildern', 20.9, 3.7, (48, 4.4, 20.9)), ('Handyvideo, Clips als Bezug', 'Clips und Basis als Weiß- und Tonwert', 22.2, 3.2, (54.5, 4.0, 22.2))]
 ZIEL, ZU = 21.0, 3.0
@@ -48,7 +49,7 @@ def zeile(i, n, u, m, lo, hi, f, wert, voll=True):
             f'<circle cx="{X(m):.1f}" cy="{yy}" r="9" fill="{f}" stroke="{PAP}" stroke-width="2"/>' + ('' if not voll else f'<text x="{X(lo)-16:.1f}" y="{yy+8}" class="w" text-anchor="end">{wert}</text>' if X(hi) + 70 > X(ZIEL) > X(hi) else f'<text x="{X(hi)+16:.1f}" y="{yy+8}" class="w">{wert}</text>'))
 s += zeile(0, 'Handyvideo, unbearbeitet', f'{len(P)} Szenen, Median und Spanne', float(np.median(RB)), min(RB), max(RB), BLAU, de(float(np.median(RB))))
 for i, (n, u, m, d, _) in enumerate(WEGE): s += zeile(i + 1, n, u, m, m - d, m + d, '#857565', de(m))
-s += zeile(5, 'Unsere Reels, fertig', f'{len(P)} Szenen, Median und Spanne', float(np.median(FB)), min(FB), max(FB), GOLD, '').replace('</circle>', '') + f'<text x="{X(max(ZIEL+ZU, max(FB)))+16:.1f}" y="{y+Z*5+20}" class="w">{de(float(np.median(FB)))}</text>'
+s += zeile(5, 'Unsere Reels, fertig' if DATEI else 'Unsere Reels vor dem Rendern', f'{len(P)} Szenen' + (' in den fertigen Dateien' if DATEI else '') + ', Median und Spanne', float(np.median(FB)), min(FB), max(FB), GOLD, '').replace('</circle>', '') + f'<text x="{X(max(ZIEL+ZU, max(FB)))+16:.1f}" y="{y+Z*5+20}" class="w">{de(float(np.median(FB)))}</text>'
 # ---- 3. Reflexionskurven bei gleicher Helligkeit
 W3, H3, l, r_, o, u_ = 1360, 470, 64, 250, 16, 60; hi = 40.; XX = lambda q: l + (q - 400) / 300 * (W3 - l - r_); YY = lambda q: H3 - u_ - q * 100 / hi * (H3 - o - u_)
 pf = lambda k_: 'M' + ' L'.join(f'{XX(a_):.1f} {YY(b_):.1f}' for a_, b_ in zip(WL, k_)); g = ''
@@ -75,7 +76,7 @@ h2{{font:600 46px/1.1 CG,serif;margin:70px 0 6px}} p.s{{color:{MUT};margin-botto
 <h2>Der Goldton liegt jetzt dort, wo die Messungen ihn sehen</h2><p class="s">Gelbanteil b* im CIELAB-Farbraum. Null ist neutral, links davon wird es bläulich, rechts goldener. Hell beleuchtete Szenen liegen etwas weiter rechts: Bei gleichem Farbton wächst der Gelbanteil mit der Helligkeit.</p>
 <svg width="{W2}" height="{H2-40}" viewBox="0 -14 {W2} {H2-40}">{s}</svg>
 <h2>Echtes Dunkelblond schluckt Blau und gibt Rot zurück</h2><p class="s">Wie viel Licht das Haar je Wellenlänge zurückwirft, auf gleiche Helligkeit gerechnet.</p>
-<div class="leg"><span><i style="background:{GOLD}"></i>Unsere Reels, fertig</span><span><i style="background:{BLAU}"></i>Handyvideo, unbearbeitet</span><span><i style="background:{BAND};height:16px"></i>Bereich der vier Messwege</span></div>
+<div class="leg"><span><i style="background:{GOLD}"></i>{'Unsere Reels, fertig' if DATEI else 'Unsere Reels vor dem Rendern'}</span><span><i style="background:{BLAU}"></i>Handyvideo, unbearbeitet</span><span><i style="background:{BAND};height:16px"></i>Bereich der vier Messwege</span></div>
 <svg width="{W3}" height="{H3}" viewBox="0 0 {W3} {H3}">{g}</svg>
 <p class="f">Die Kurven sind aus Kamerafarben rekonstruiert (Verfahren von Jakob und Hanika, 2019) und keine Messung mit einem Spektralfotometer. Eine Kamera liefert drei Farbwerte, kein Spektrum. Verbleibende Unsicherheit beim Gelbanteil: rund ±3. Genauer wird es mit einer Graukarte bei Tageslicht. Stand: Dezember 2026.</p></html>'''
 open(aus, 'w').write(html); print('roh', R, 'fertig', F, 'Szenen', len(P))

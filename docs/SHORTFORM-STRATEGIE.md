@@ -10,16 +10,16 @@ Wer 490 € für ein Haarteil ausgibt, kauft nach dem Moment, in dem die letzte 
 
 | Was sie denkt | Was sie sehen muss | Video | Nächster Schritt | Stand |
 |---|---|---|---|---|
-| „Perücke? So weit bin ich nicht." | Ein kleines Teil in der Hand, das eigene Haar bleibt | Reel 1 „Ihr Joker" | Produktseite | fertig |
-| „Ist das wirklich Echthaar?" | Haar schwingt, fällt, glänzt ganz nah | Reel 4 „Ist das echt?" | Produktseite | fertig |
-| „Das kann ich nicht allein." | Fünf Klicks, dann sitzt es | Reel 2 „Fünf Klicks" | Produktseite | fertig |
-| „Meine Farbe gibt es nicht." | Das echte Haar bleibt, wie es ist. Daneben gezeichnete Mustersträhnen in anderen Farben. Die Schlusskarte führt zur Farbberatung | Reel 3 „Nicht deine Farbe?" | WhatsApp | fertig |
-| „Das sieht man doch." | Oberkopf von oben, bei Tageslicht, ein Finger fährt durch den Scheitel | „Von oben" | Produktseite | **drehen, Priorität hoch** |
-| „490 € und dann passt es nicht?" | Andrea filmt das Stück vor dem Versand bei Tageslicht | „Bevor es zu dir reist" | Kasse, Tageslichtvideo | drehen |
-| „Und wenn es jemand mitbekommt?" | Der neutrale Karton geht auf die Reise | „Was außen draufsteht? Nichts." | Produktseite | drehen |
-| „Wer steckt dahinter?" | Andreas Hände, ihre Stimme, das Atelier | „Hände, die das können" | Profil | drehen |
+| „Perücke? So weit bin ich nicht.“ | Ein kleines Teil in der Hand, das eigene Haar bleibt | Reel 1 „Ihr Joker“ | Produktseite | fertig |
+| „Ist das wirklich Echthaar?“ | Haar schwingt, fällt, glänzt ganz nah | Reel 4 „Ist das echt?“ | Produktseite | fertig |
+| „Das kann ich nicht allein.“ | Fünf Klicks, dann sitzt es | Reel 2 „Fünf Klicks“ | Produktseite | fertig |
+| „Meine Farbe gibt es nicht.“ | Das echte Haar bleibt, wie es ist. Daneben gezeichnete Mustersträhnen in anderen Farben. Die Schlusskarte führt zur Farbberatung | Reel 3 „Nicht deine Farbe?“ | WhatsApp | fertig |
+| „Das sieht man doch.“ | Oberkopf von oben, bei Tageslicht, ein Finger fährt durch den Scheitel | „Von oben“ | Produktseite | **drehen, Priorität hoch** |
+| „490 € und dann passt es nicht?“ | Andrea filmt das Stück vor dem Versand bei Tageslicht | „Bevor es zu dir reist“ | Kasse, Tageslichtvideo | drehen |
+| „Und wenn es jemand mitbekommt?“ | Der neutrale Karton geht auf die Reise | „Was außen draufsteht? Nichts.“ | Produktseite | drehen |
+| „Wer steckt dahinter?“ | Andreas Hände, ihre Stimme, das Atelier | „Hände, die das können“ | Profil | drehen |
 
-Die größte Lücke im Moment: Es gibt **kein Bild, auf dem jemand das Teil trägt**. Genau dieses Bild entscheidet bei der wichtigsten Angst („das sieht man"). Kein Schnitt und kein Effekt ersetzt es.
+Die größte Lücke im Moment: Es gibt **kein Bild, auf dem jemand das Teil trägt**. Genau dieses Bild entscheidet bei der wichtigsten Angst („das sieht man“). Kein Schnitt und kein Effekt ersetzt es.
 
 ## 2. Wen wir ansprechen
 
@@ -69,36 +69,36 @@ Feste Regeln für jedes Reel:
 Ein Hook besteht aus Bild, Text und Bewegung in der ersten Sekunde. Mit ✓ markierte Hooks sind fertig, die anderen brauchen neues Material.
 
 **Beweis**
-1. „Ist das echt?" ✓ (Haarfächer fällt)
-2. „Der Lockenstab-Test."
-3. „Erst nass. Dann glatt. Dann Locken."
-4. „117 Gramm. Halt mal."
-5. „Such den Übergang."
+1. „Ist das echt?“ ✓ (Haarfächer fällt)
+2. „Der Lockenstab-Test.“
+3. „Erst nass. Dann glatt. Dann Locken.“
+4. „117 Gramm. Halt mal.“
+5. „Such den Übergang.“
 
 **Angst**
-6. „Keine Perücke." ✓ (V mit Clips zur Kamera)
-7. „Von oben. Mit Licht."
-8. „Hält das? Schüttel mal."
-9. „Feines Haar am Oberkopf?" ✓
-10. „Nicht deine Farbe?" ✓
-11. „Was außen draufsteht? Nichts."
+6. „Keine Perücke.“ ✓ (V mit Clips zur Kamera)
+7. „Von oben. Mit Licht.“
+8. „Hält das? Schüttel mal.“
+9. „Feines Haar am Oberkopf?“ ✓
+10. „Nicht deine Farbe?“ ✓
+11. „Was außen draufsteht? Nichts.“
 
 **Alltag**
-12. „7:42 Uhr. Kein Friseur der Welt."
-13. „Samstag: ausgebucht."
-14. „Videocall in drei Minuten."
-15. „Das Foto von hinten."
+12. „7:42 Uhr. Kein Friseur der Welt.“
+13. „Samstag: ausgebucht.“
+14. „Videocall in drei Minuten.“
+15. „Das Foto von hinten.“
 
 **Andrea**
-16. „Mit 19 fing es an." (Rio)
-17. „Rio. Iserlohn. Und dazwischen sehr viel Haar."
-18. „Sie trägt selbst eins." *Vor dem Posten Andrea fragen.*
+16. „Mit 19 fing es an.“ (Rio)
+17. „Rio. Iserlohn. Und dazwischen sehr viel Haar.“
+18. „Sie trägt selbst eins.“ *Vor dem Posten Andrea fragen.*
 
 **Antwort**
-19. „Topper, Extensions oder Perücke?"
-20. „Was kostet Echthaar? Ehrlich."
-21. „Darf ich damit schlafen?"
-22. „Wie wasche ich das?"
+19. „Topper, Extensions oder Perücke?“
+20. „Was kostet Echthaar? Ehrlich.“
+21. „Darf ich damit schlafen?“
+22. „Wie wasche ich das?“
 
 ## 6. Kanäle
 
@@ -116,18 +116,18 @@ Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläg
 
 | Datum | Beitrag | Angst | Warum jetzt |
 |---|---|---|---|
-| So 27.12. | Reel 4 „Ist das echt?" | Kunsthaar | wirkt ohne Ton, ohne Vorwissen |
-| Di 29.12. | Reel 1 „Ihr Joker" | Perücke | vor Silvester ist jeder Salon voll. Keine Lieferung bis Silvester versprechen. |
-| Fr 01.01. | Karussell „Topper, Extensions oder Perücke?" | Überforderung | ruhiger Tag, Zeit zum Lesen |
-| Di 05.01. | Reel 2 „Fünf Klicks" | Können | Alltag beginnt wieder |
-| Do 07.01. | Karussell „So findest du deine Farbe" | Farbe | bereitet Reel 3 vor |
-| So 10.01. | Reel 3 „Nicht deine Farbe?" | Farbe | öffnet das Gespräch über WhatsApp |
-| Di 12.01. | neu: „Von oben" | man sieht es | wichtigster neuer Dreh |
+| So 27.12. | Reel 4 „Ist das echt?“ | Kunsthaar | wirkt ohne Ton, ohne Vorwissen |
+| Di 29.12. | Reel 1 „Ihr Joker“ | Perücke | vor Silvester ist jeder Salon voll. Keine Lieferung bis Silvester versprechen. |
+| Fr 01.01. | Karussell „Topper, Extensions oder Perücke?“ | Überforderung | ruhiger Tag, Zeit zum Lesen |
+| Di 05.01. | Reel 2 „Fünf Klicks“ | Können | Alltag beginnt wieder |
+| Do 07.01. | Karussell „So findest du deine Farbe“ | Farbe | bereitet Reel 3 vor |
+| So 10.01. | Reel 3 „Nicht deine Farbe?“ | Farbe | öffnet das Gespräch über WhatsApp |
+| Di 12.01. | neu: „Von oben“ | man sieht es | wichtigster neuer Dreh |
 | Do 14.01. | Antwort auf die häufigste Frage | je nach Frage | zeigt, dass Andrea zuhört |
-| So 17.01. | neu: „Bevor es zu dir reist" | Risiko | erklärt das Tageslichtvideo |
+| So 17.01. | neu: „Bevor es zu dir reist“ | Risiko | erklärt das Tageslichtvideo |
 | Di 19.01. | stärkster Hook, neuer Einstieg | bester Wert | Gewinner ausbauen |
-| Do 21.01. | neu: „Hände, die das können" | Vertrauen | Andrea als Gesicht der Marke |
-| So 24.01. | neu: „Der Lockenstab-Test" | Kunsthaar | zweiter Beweis |
+| Do 21.01. | neu: „Hände, die das können“ | Vertrauen | Andrea als Gesicht der Marke |
+| So 24.01. | neu: „Der Lockenstab-Test“ | Kunsthaar | zweiter Beweis |
 
 Oben im Profil anheften: Reel 1, Reel 4, Reel 2. Wer das Profil öffnet, versteht damit in zehn Sekunden Angebot, Beweis und Handhabung.
 
@@ -160,7 +160,7 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 
 **Zu den 99 %:** Kein ehrliches Studio kann 99 % Haltequote als Durchschnitt versprechen. Ein Anbieter nennt für 30-Sekunden-Videos 18 bis 24 % vollständig gesehen als Durchschnitt und mehr als 45 % als Wert der besten 5 %. Nach drei Sekunden sind im Schnitt noch 50 bis 58 % da, bei guten Videos 60 bis 70 % (Anbieterangabe, nicht unabhängig geprüft). Unser Ziel für die ersten Reels: drei von fünf bleiben nach drei Sekunden. Wir bauen so, dass jede Szene die nächste ankündigt, und messen dann.
 
-**Zwei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp. In der Woche von Reel 3 tauschen sie die Plätze. Beide Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`.
+**Zwei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp. Sobald Reel 3 online ist, tauschen sie für eine Woche die Plätze. Beide Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`.
 
 **Links messen:** An jeden Link im Profil und in Stories kommt ein Kürzel, zum Beispiel
 `https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=joker`
@@ -195,11 +195,11 @@ Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzl
 
 - **Impressum** im Profil jeder Plattform verlinken.
 - **Musik:** Die Musik in den Reels ist selbst erzeugt und frei nutzbar. Trend-Songs dürfen Geschäftskonten meist nicht verwenden.
-- **Einzelstück:** Der Preis und das Wort „Einzelstück" stimmen nur, solange Artikel 422 verfügbar ist. Nach dem Verkauf Schlusskarte auf „Auf Maß" ändern.
-- **Keine Heilversprechen,** keine Aussagen zu Krankenkassen, kein „Bestseller" ohne Zahlen, keine Bewertungen ohne Prüfung.
+- **Einzelstück:** Der Preis und das Wort „Einzelstück“ stimmen nur, solange Artikel 422 verfügbar ist. Nach dem Verkauf Schlusskarte auf „Auf Maß“ ändern.
+- **Keine Heilversprechen,** keine Aussagen zu Krankenkassen, kein „Bestseller“ ohne Zahlen, keine Bewertungen ohne Prüfung.
 - **Fotos von Kundinnen:** Bilder von Haarausfall können Gesundheitsdaten sein. Vor der Farbberatung kurz informieren, ausdrücklich einwilligen lassen, danach löschen. Die Nachricht dafür steht in `REELS-1-BIS-4-TEXTE.md`.
 - **Vorher und Nachher** nur mit schriftlicher Freigabe der gezeigten Person.
-- **KI-Kennzeichnung:** Die Reels zeigen echte Aufnahmen. Vergrößern, Entrauschen, Schärfen und Farbkorrektur gelten nach den Leitlinien der EU-Kommission zu Artikel 50 der KI-Verordnung als übliche Bearbeitung und brauchen keine Kennzeichnung, solange Person und Produkt so gezeigt werden, wie sie sind. Instagram, TikTok und YouTube ziehen die Grenze an derselben Stelle. Wir nennen die Reels trotzdem nirgends „unbearbeitet". Reel 3 zeigt andere Farben nur als gezeichnete Mustersträhnen neben dem echten Haar, das gefilmte Haar wird nicht umgefärbt. Reel 4 zeigt in der Lupe ein echtes Atelierfoto desselben Stücks, im Bild so beschriftet. Eine Kennzeichnung für veränderte Inhalte ist nach unserer Einschätzung bei keinem der vier Reels nötig (im Zweifel prüft das die Kanzlei).
+- **KI-Kennzeichnung:** Die Reels zeigen echte Aufnahmen. Vergrößern, Entrauschen, Schärfen und Farbkorrektur gelten nach den Leitlinien der EU-Kommission zu Artikel 50 der KI-Verordnung als übliche Bearbeitung und brauchen keine Kennzeichnung, solange Person und Produkt so gezeigt werden, wie sie sind. Instagram, TikTok und YouTube ziehen die Grenze an derselben Stelle. Wir nennen die Reels trotzdem nirgends „unbearbeitet“. Reel 3 zeigt andere Farben nur als gezeichnete Mustersträhnen neben dem echten Haar, das gefilmte Haar wird nicht umgefärbt. Reel 4 zeigt in der Lupe ein echtes Atelierfoto desselben Stücks, im Bild so beschriftet. Eine Kennzeichnung für veränderte Inhalte ist nach unserer Einschätzung bei keinem der vier Reels nötig (im Zweifel prüft das die Kanzlei).
 
 **Wo die Technik schieflegen kann**
 
