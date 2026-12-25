@@ -17,8 +17,9 @@ Stand: 25. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch v
 2. **Wortlaut:** Andrea beantwortet die 15 Fragen unten. Am einfachsten geht es mit der fertigen WhatsApp-Nachricht.
 3. **Links und Impressum:** Im Profil jeder Plattform stehen Shop und WhatsApp (siehe „Links für Profil und Stories“) und ein Link mit der Beschriftung „Impressum“: https://andreasfashionhair.com/de/impressum
    Ausnahme TikTok: Dort gibt es nur einen anklickbaren Link, und auch den erst ab 1.000 Followern oder mit bestätigtem Unternehmenskonto ([Shopify](https://www.shopify.com/blog/how-to-add-link-to-tiktok-bio), [Buffer](https://buffer.com/resources/how-to-put-a-link-in-tiktok-bio/)). Er führt zum Shop. In die Profilbeschreibung kommt als Text „Impressum: andreasfashionhair.com/de/impressum“. Ob das genügt, gleich die Kanzlei mitfragen.
-4. **Name:** In den Reels heißt das Stück „V-Topper“, im Shop „V-Toupet 46 cm“. Wer vom Reel kommt, stolpert darüber. Vorschlag für den Titel im Shop: „V-Topper (V-Toupet) 46 cm, Dunkelblond mit hellen Reflexen“.
-5. **Ton:** Jemand sieht alle vier Reels einmal mit Ton auf dem Handy an.
+4. **Shop:** Das echte Atelierfoto steht auf der Produktseite 422 an erster Stelle. Bisher öffnet sie mit einem KI-Bild, und wer aus „Ist das echt?“ kommt, zweifelt dort sofort wieder. Die Änderung liegt bereit (siehe `REELS-1-BIS-4-ABNAHME.md`, „Nebenbei gefunden“). Danach den Link einmal auf einem echten Handy über Mobilfunk öffnen und das Stück in den Warenkorb legen.
+5. **Name:** In den Reels heißt das Stück „V-Topper“, im Shop „V-Toupet 46 cm“. Wer vom Reel kommt, stolpert darüber. Vorschlag für den Titel im Shop: „V-Topper (V-Toupet) 46 cm, Dunkelblond mit hellen Reflexen“.
+6. **Ton:** Jemand sieht alle vier Reels einmal mit Ton auf dem Handy an.
 
 Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „wenn du keine Zeit hast zum Friseur zu gehen“ wurde „Keine Zeit für den Friseur?“. Alles in dieser Tabelle haben wir ergänzt. Jede Frage ist so gestellt, dass Ja „passt“ heißt:
 
@@ -98,10 +99,10 @@ Texte unter den Reels
 Shop, steht oben:
 
 ```
-https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=echt
+https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422
 ```
 
-Das letzte Wort wechselt mit jedem neuen Reel: ab 27.12. `echt`, ab 29.12. `joker`, ab 05.01. `klicks`, ab 10.01. `farbe`. Für andere Kanäle `instagram` durch `facebook`, `tiktok`, `youtube` oder `pinterest` ersetzen.
+Der Link ist auf allen Kanälen und bei jedem Reel derselbe. Mess-Kürzel (`?utm_…`) lassen wir weg: Der Shop wertet sie nicht aus, und seine Datenschutzerklärung schließt Analyse-Werkzeuge aus.
 
 Farbberatung per WhatsApp, zweiter Link. Sobald Reel 3 online ist (So 10.01., 19:30), steht er eine Woche lang oben:
 
@@ -110,6 +111,22 @@ https://wa.me/4917623681585?text=Hallo%20Andrea%2C%20ich%20habe%20dein%20Reel%20
 ```
 
 Die Nummer ist dieselbe wie im Shop. Der vorbereitete Satz zeigt Andrea, dass die Anfrage aus einem Reel kommt.
+
+**Welches Reel verkauft? Eine Frage und eine Strichliste**
+
+Andrea fragt in jedem Gespräch und nach jeder Bestellung einmal:
+
+```
+Darf ich fragen, welches Video dich zu mir gebracht hat?
+```
+
+Sie notiert die Antwort ohne Namen und Nummer, zum Beispiel so (erfundene Zeile):
+
+| Datum | Kam über | Video | Daraus wurde |
+|---|---|---|---|
+| 28.12. | WhatsApp | Ist das echt? | Frage zur Farbe |
+
+Nach zwei Wochen sehen wir, welches Reel Gespräche bringt, und bauen davon mehr.
 
 ---
 

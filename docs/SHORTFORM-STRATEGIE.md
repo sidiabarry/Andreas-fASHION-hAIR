@@ -19,7 +19,11 @@ Wer 490 € für ein Haarteil ausgibt, kauft nach dem Moment, in dem die letzte 
 | „Und wenn es jemand mitbekommt?“ | Der neutrale Karton geht auf die Reise | „Was außen draufsteht? Nichts.“ | Produktseite | drehen |
 | „Wer steckt dahinter?“ | Andreas Hände, ihre Stimme, das Atelier | „Hände, die das können“ | Profil | drehen |
 
-Die größte Lücke im Moment: Es gibt **kein Bild, auf dem jemand das Teil trägt**. Genau dieses Bild entscheidet bei der wichtigsten Angst („das sieht man“). Kein Schnitt und kein Effekt ersetzt es.
+Die größte Lücke im Moment: Es gibt **kein Bild, auf dem jemand das Teil trägt**. Genau dieses Bild entscheidet bei der wichtigsten Angst („das sieht man“). Kein Schnitt und kein Effekt ersetzt es. Bis es da ist, helfen drei echte Fotos, auf denen das Stück auf einem Stoffkopf sitzt (Abschnitt 8).
+
+Die zweite Lücke liegt **hinter dem Klick**. Das erste Bild auf der Produktseite 422 ist ein KI-Bild, und so steht es auch darunter. Wer gerade „Ist das echt?“ gesehen hat, zweifelt genau dort von vorn. Das echte Foto von der Schlusskarte gehört an die erste Stelle, Priorität hoch. Die Änderung liegt fertig bereit (`shop-422-echtes-foto-zuerst.patch`).
+
+**Regel für jedes weitere Reel:** Das erste Bild hinter dem Link zeigt dasselbe Stück wie die Schlusskarte, und zwar als echte Aufnahme. Vor dem Posten einmal auf dem Handy prüfen.
 
 ## 2. Wen wir ansprechen
 
@@ -147,6 +151,12 @@ Aus dem Zwei-Minuten-Video von Andrea sind vier Reels entstanden. Dieselbe Szene
 | Reel 1 | Anzeige mit kleinem Budget, sobald der Hook im Konto überzeugt |
 | Alle Reels | ohne Sprache neu beschriftet auf Englisch, Spanisch, Portugiesisch, passend zu den Shop-Sprachen |
 
+**Noch ungenutzt: sieben echte Fotos von Artikel 422.** Am 27. November wurden sie durch die heutigen Bilder ersetzt, sie liegen aber noch in der Geschichte des Live-Zweigs (Commit `6f02bd5ee`, `public/assets/originals/422-0.jpg` bis `422-6.jpg`, je 1399 × 1866). Drei zeigen das Stück aus drei Richtungen auf einem Stoffkopf, vier zeigen es liegend, davon drei mit Blick auf das offene V.
+
+- **Karussell und Story „So fällt es auf dem Kopf“**, Priorität mittel, etwa ein halber Tag. Vorher den Weißabgleich je Foto auf den Zielwert aus `HAARFARBE-422.md` rechnen, denn die Fotos entstanden in unterschiedlichem Licht.
+- **Pinterest-Pins** mit Link zur Produktseite.
+- **Im Shop** können sie später die KI-Bilder von 422 ablösen. Das entscheidet Andrea.
+
 ## 9. Kennzahlen und was wir daraus machen
 
 Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sind Startwerte und werden nach zehn Beiträgen durch den eigenen Mittelwert ersetzt.
@@ -158,14 +168,13 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 | Weitergeleitet je 1.000 Erreichte | 5 | Thema schärfen: Wem würde sie das schicken? |
 | Gespeichert je 1.000 Erreichte | 8 | mehr Handgriff, mehr Antwort |
 | Profilbesuche zu Linkklicks | 15 % | Profiltext und Link prüfen |
-| WhatsApp-Gespräche und Bestellungen je Reel | erst zählen | bestimmt, welche Säule mehr Platz bekommt |
+| WhatsApp-Gespräche und Bestellungen je Reel | erst zählen, mit Strichliste | bestimmt, welche Säule mehr Platz bekommt |
 
 **Zum Wunsch nach 99 % Haltequote:** Das kann kein ehrliches Studio als Durchschnitt versprechen. Ein Anbieter nennt für 30-Sekunden-Videos 18 bis 24 % vollständig gesehen als Durchschnitt und mehr als 45 % als Wert der besten 5 %. Nach drei Sekunden sind im Schnitt noch 50 bis 58 % da, bei guten Videos 60 bis 70 % (Anbieterangabe, nicht unabhängig geprüft). Unser Ziel für die ersten Reels: drei von fünf bleiben nach drei Sekunden. Wir bauen so, dass jede Szene die nächste ankündigt, und messen dann.
 
 **Drei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp, zuletzt das Impressum. Sobald Reel 3 online ist, tauschen Shop und Farbberatung für eine Woche die Plätze. Alle Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`, auch die Lösung für TikTok, wo nur ein Link geht.
 
-**Links messen:** An jeden Link im Profil und in Stories kommt ein Kürzel, zum Beispiel
-`https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=joker`
+**Welches Reel verkauft:** Linkklicks zeigt die Statistik der jeweiligen App, soweit sie das anbietet. Der Shop zählt nicht, woher jemand kommt. Das ist auch ein Versprechen: Seine Datenschutzerklärung schließt Analyse-Werkzeuge aus und ebenso, Logdateien für Statistik oder Marketing auszuwerten. Mess-Kürzel am Link bringen deshalb nichts. Andrea fragt stattdessen einmal nach und führt eine Strichliste ohne Namen, beides liegt fertig in `REELS-1-BIS-4-TEXTE.md`. Soll der Shop später selbst zählen, braucht es zuerst deine Entscheidung, einen angepassten Datenschutztext und den Blick der Kanzlei, Priorität niedrig.
 
 ## 10. Drehliste für das nächste Video
 

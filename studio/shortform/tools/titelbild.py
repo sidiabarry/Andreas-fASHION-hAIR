@@ -6,4 +6,5 @@ film, _, nr = sys.argv[1].rpartition(':'); i = lies(film, [int(nr)])[int(nr)] if
 o = np.zeros_like(i); o[d:] = i[:h - d]; oben = i[:d][::-1].astype(np.float32); o[:d] = oben
 b = cv2.GaussianBlur(o[:d * 2 + 60].astype(np.float32), (0, 0), 34); t = np.clip((d + 6 - np.arange(b.shape[0])) / 40, 0, 1)[:, None, None]
 o[:b.shape[0]] = np.clip(b * t + o[:b.shape[0]].astype(np.float32) * (1 - t) + np.random.default_rng(7).normal(0, .6, b.shape) * t, 0, 255).astype(np.uint8)
-cv2.imwrite(sys.argv[2], o, [1, 95]); print(sys.argv[2], o.shape)
+if not cv2.imwrite(sys.argv[2], o, [1, 95]): sys.exit(f'{sys.argv[2]} liess sich nicht schreiben. Fehlt der Ordner?')
+print(sys.argv[2], o.shape)

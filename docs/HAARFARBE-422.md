@@ -22,9 +22,9 @@ Dazu kommt die Belichtung: Das Handy hat das Haar im Fensterlicht im Median rund
 | Handyvideo, Clips als Bezug | Clips und Basis als Weiß- und Tonwert | 54,5 | 4,0 | 22,2 ± 3,2 |
 | **Zielwert** | b* zwischen gewichtetem Mittel (20,3) und Median (21,5); a* gewichtet und im Median 4,2 | **49** | **4,2** | **21 ± 3** |
 
-**Korrektur vom 25. Dezember 2026:** Beim Rotanteil a* stand hier bisher 4,8. Diesen Wert deckt kein Messweg, sie liegen zwischen 3,6 und 4,5. Jetzt steht dort 4,2, und jede Szene ist darauf geeicht.
+**Korrektur vom 25. Dezember 2026:** Beim Rotanteil a* stand hier bisher 4,8. Diesen Wert deckt kein Messweg, sie liegen zwischen 3,6 und 4,5 (genau nachgerechnet zwischen 3,6 und 4,6). Jetzt steht dort 4,2, und jede Szene ist darauf geeicht.
 
-**Nachgerechnet am selben Tag:** Drei der vier Wege lesen Filmbilder, und die wurden anfangs um rund eine von 255 Stufen zu dunkel umgerechnet (siehe „Nachmessen“). Genau gerechnet kommt heraus: Nahfilm ohne Fensterglanz a* 4,4, Montur als Bezug a* 4,6, Clips als Bezug a* 4,2 und b* 22,4. Alles andere in der Tabelle ändert sich um höchstens 0,1. Der Zielwert bleibt 49 / 4,2 / 21, neu geeicht werden musste nichts.
+**Nachgerechnet am selben Tag:** Drei der vier Wege lesen Filmbilder, und die wurden anfangs um rund eine von 255 Stufen zu dunkel umgerechnet (siehe „Nachmessen“). Genau gerechnet kommt heraus: Montur als Bezug a* 4,6, Clips als Bezug a* 4,2 und b* 22,4. Der Weg ohne Fensterglanz ist eine Schätzung aus mehreren Teilmessungen. Sie verschieben sich bei a* meist um −0,1 (also etwa 4,4), bei b* um höchstens 0,2 und bei L* um rund 0,5. Alles andere in der Tabelle ändert sich um höchstens 0,1. Der Zielwert bleibt 49 / 4,2 / 21, neu geeicht werden musste nichts.
 
 Zur Einordnung, gemessen mit Messgerät an Haarsträhnen (Journal of the Society of Cosmetic Chemists, Band 46, Heft 4): schwarzes Haar L* 17,3, a* 1,8, b* 1,6; hellbraunes Haar L* 32,6, a* 6,9, b* 14,4. Unser Zielwert liegt heller und gelber als Hellbraun. Das passt zu Dunkelblond mit hellen Reflexen. Quellen: https://library.scconline.org/v046n04/3 und https://library.scconline.org/v046n04/4
 
@@ -73,7 +73,7 @@ Warum die fertige Datei etwas höher liegt: Nach der Farbkorrektur zählen die g
 - In den fertigen Dateien je nach Szene: Gelbanteil b* 21,2 bis 23,6, Rotanteil a* 3,1 bis 5,2, Helligkeit L* 49 bis 60. Nach der Farbkorrektur waren es b* 21,1 bis 23,3, a* 4,4 bis 5,1 und L* 49 bis 57.
 - Grau gebliebene Haarfläche: höchstens 0,8 % je Szene, nach der Farbkorrektur wie in den fertigen Dateien.
 
-Gemessen wird je Szene an fünf Bildern, in drei sehr kurzen Szenen an weniger: „Maß“ in Reel 3 an drei, „Weil“ in Reel 1 und „Je nach“ in Reel 2 an vier. Es zählen nur die Längen des Haars, ohne Ansatz, Montur und Clips. Bei „Weil“ sieht man davon in der fertigen Datei nur einen schmalen Streifen am unteren Rand, dieser Wert sagt wenig aus.
+Gemessen wird je Szene an fünf Bildern, in drei sehr kurzen Szenen an weniger: „Maß“ in Reel 3 an drei, „Weil“ in Reel 1 und „Je nach“ in Reel 2 an vier. Es zählen nur die Längen des Haars, ohne Ansatz, Montur und Clips. Bei „Weil“ sieht man davon in der fertigen Datei nur einen schmalen Streifen am unteren Rand, und dort zählen nur drei Bilder. Dieser Wert sagt wenig aus.
 
 Reel 3 färbt das Haar nicht mehr um. Die Wunschfarben stehen dort als gezeichnete Mustersträhne in der Schrift, das gefilmte Haar bleibt in jeder Szene das echte Stück.
 
@@ -133,6 +133,6 @@ python tools/farbprobe_fertig.py $Q public ergebnis.json \
 python tools/farbbericht.py $Q public ergebnis.json atelierfoto.jpg bericht.html
 ```
 
-`$Q` ist der Ordner mit dem Quellmaterial (siehe `studio/shortform/README.md`). `farbprobe.py` misst nach der Farbkorrektur, vor dem Rendern, und nennt in der letzten Spalte je Szene einen Vorschlag für das Feld `weiss`, mit dem Längen und ganzes Haar im Mittel den Farbton des echten Stücks treffen: eintragen, neu bauen, noch einmal messen. Ganz null wird der Abstand dabei nicht (zuletzt je Szene 0,1 bis 0,85). `farbprobe_fertig.py` misst dieselben Bilder in den fertigen Dateien und ergänzt `ergebnis.json`. Der Bericht nimmt dann diese Werte. Er zeigt das echte Stück, das Rohvideo und das Reel nebeneinander, den Gelbanteil je Messweg und die rekonstruierten Reflexionskurven.
+`$Q` ist der Ordner mit dem Quellmaterial (siehe `studio/shortform/README.md`). `farbprobe.py` misst nach der Farbkorrektur, vor dem Rendern, und nennt in der letzten Spalte je Szene einen Vorschlag für das Feld `weiss`, mit dem Längen und ganzes Haar im Mittel den Farbton des echten Stücks treffen: eintragen, neu bauen, noch einmal messen. Ganz null wird der Abstand dabei nicht (zuletzt je Szene 0,1 bis 0,85). `farbprobe_fertig.py` misst dieselben Bilder in den fertigen Dateien und ergänzt `ergebnis.json`. Vorher vergleicht es jede Szene mit den gebauten Ebenen. Passt auch nur eine nicht (falsches Reel, alte Fassung, geänderte Schnittzeiten), bricht es ab und speichert nichts. Der Bericht nimmt dann diese Werte. Er zeigt das echte Stück, das Rohvideo und das Reel nebeneinander, den Gelbanteil je Messweg und die rekonstruierten Reflexionskurven.
 
 Alle drei lesen Filmbilder über `bildlesen.py`. Der Grund: Auf dem üblichen schnellen Weg rechnet die Software jedes Filmbild rund eine von 255 Stufen zu dunkel um. Haar misst dann L* 0,5 zu tief und a* 0,3 zu hoch. Bis zum 25. Dezember stand der Farbabstand der fertigen Dateien deshalb hier mit 0,7 statt 0,4. Falsch war nur die Messung, an den Filmen hat sich nichts geändert.
