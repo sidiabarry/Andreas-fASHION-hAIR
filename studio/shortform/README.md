@@ -230,10 +230,10 @@ Das Nahbild für Lupe, Riesenlinse und die Buchstaben „HAAR“ in Reel 4 ist e
 python tools/nahfoto.py atelierfoto.jpg public/gemeinsam/nahfoto.jpg
 ```
 
-Das Haarteil auf der Schlusskarte ist ein freigestelltes Atelierfoto. Der Saum wird für jeden Pixel ausgerechnet, damit einzelne Härchen stehen bleiben (braucht zusätzlich `pip install pymatting==1.1.16`, am besten in einer eigenen Umgebung). Vielecke am Ende schützen helle, glatte Teile, die sonst als Tuch gelten:
+Das Haarteil auf der Schlusskarte ist ein freigestelltes Atelierfoto. Der Saum wird für jeden Pixel ausgerechnet, damit einzelne Härchen stehen bleiben (braucht zusätzlich `pip install pymatting==1.1.16`, am besten in einer eigenen Umgebung). Vielecke am Ende schützen helle, glatte Teile, die sonst als Tuch gelten. Mit `tuch:` davor gilt das Gegenteil: Dort liegt sicher Tuch, hier der cremefarbene Schein, den die Handykamera links neben das Haar legt.
 
 ```bash
-python tools/produktfoto.py atelierfoto.jpg public/gemeinsam/v-topper-haar.webp 1240
+python tools/produktfoto.py atelierfoto.jpg public/gemeinsam/v-topper-haar.webp 1240 tuch:128,520,93,582,78,644,73,706,79,768,94,830,117,892,146,954,182,1016,217,1078,258,1140,287,1202,322,1264,348,1314,240,1314,150,1140,60,1000,20,850,20,600,60,520
 ```
 
 ```bash
@@ -247,6 +247,7 @@ Schalter für die Freistellung, zum Vergleichen (Standard ist jeweils an):
 | Schalter | Wirkung |
 |---|---|
 | `SPALT=0` | schmale Risse zwischen Haarteil und Hand bleiben offen (`zwickel.spalt`, über die Zeit beruhigt von `zwickel.ruhig`) |
+| `HAERCHEN=0` | Andreas eigene feine Haare über dem Scheitel stehen nur als lose Striche da. Sonst wird ihre Deckung am leeren Raum gemessen: Die Kamera steht still, also zeigt der Unterschied zur Wand je Bildpunkt, wie viel Haar davor liegt. Es zählt nur, was am Kopf hängt (`zwickel.haerchen`) |
 | `SCHWUNG=0` | verwischte Haarspitzen behalten eine harte Kante (`zwickel.schwung` aus, auch in den Feldern `auslauf`) |
 | `WAND=10` | Weichheit des Randes für ein wanderndes `ohne`, wenn der Schnitt kein `ohne_weich` nennt (sonst 6) |
 | `LAMPE=0.5` | wie viel vom gelben Stich der Deckenlampe in den Feldern `lampe` herausgerechnet wird (sonst 0.8, 0 = nichts, 1 = alles) |

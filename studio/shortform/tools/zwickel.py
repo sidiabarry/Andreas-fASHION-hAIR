@@ -178,6 +178,26 @@ def dinge(f, a, raum, gueltig, w=None, frei=(.6, .7)):
         a = a.copy(); a[ys, xs] *= 1 - wi * glatt(cv2.GaussianBlur(cv2.dilate(kern.astype(np.uint8), el(5)).astype(np.float32), (0, 0), 1.0), .2, .65)
     return a
 
+def haerchen(f, a, frei, ohren=(), oben=45, tief=120, weit=30):
+    """Andreas eigene feine Haare, die ueber dem Scheitel abstehen. Die Freistellung (RobustVideoMatting) kennt sie nicht: Uebrig blieben lose Striche, die ueber dem Kopf
+    schweben. Die Kamera steht still und der leere Raum ist bekannt, also laesst sich je Bildpunkt messen, wie viel vom Licht der Wand ein dunkles Haar davor wegnimmt.
+    Genau das ist seine Deckung. Gerechnet wird nur ueber und neben dem Scheitel (oben = so weit darueber, tief = so weit darunter, weit = Abstand zum festen Haar, alles Quellpixel) und
+    nur, wo Wand und schwarzes Haar zusammen das Bild erklaeren: Haarteil, Hand und Haut haben eine andere Farbe und bleiben, wie sie sind. Ohrringe sind ausgespart.
+    Gibt (Deckung, Aufschlag aufs Bild) zurueck: Unter der Deckung steht dort die Haarfarbe ohne das Beige der Wand. Es kommt nichts dazu, was nicht gefilmt ist."""
+    F = f.astype(np.float32); lum = F @ _Y; dunkel = ((a > .5) & (lum < 62) & (F.max(2) - F.min(2) < 34)).astype(np.uint8); dunkel[600:] = 0      # darunter liegt schwarze Kleidung
+    n, l, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(dunkel, cv2.MORPH_OPEN, el(9))); gut = [k for k in range(1, n) if st[k, 4] > 1200 and st[k, 1] < 470 and st[k, 0] + st[k, 2] < f.shape[1] - 3]      # ein Aermel kommt vom rechten Bildrand, der Kopf nie
+    if not gut: return a, None
+    k = max(gut, key=lambda k: st[k, 4]); kopf = (l == k); y0 = int(st[k, 1]); zone = cv2.dilate(kopf.astype(np.uint8), el(2 * weit + 1)).astype(np.float32); zone[:max(y0 - oben, 0)] = 0; zone[y0 + tief:] = 0
+    for x, y, *_ in ohren: cv2.circle(zone, (round(x), round(y)), 16, 0, -1)
+    zone = cv2.GaussianBlur(zone, (0, 0), 4) * cv2.erode(frei.v.astype(np.uint8), el(3)); G = frei.p * frei.abgleich(F, (a * 255).astype(np.uint8)); hell = G @ _Y; schwarz = float(np.percentile(lum[kopf], 20))
+    d = np.clip((hell - lum) / np.maximum(hell - schwarz, 30), 0, 1); rest = np.abs(F - G - d[..., None] * (schwarz - G)).max(2); echt = zone * (1 - glatt(cv2.GaussianBlur(rest, (0, 0), .7), 14, 26)) * glatt(hell, 60, 90)
+    h = glatt(d, .16, .72) * echt; fest = cv2.dilate(cv2.morphologyEx((a > .5).astype(np.uint8), cv2.MORPH_OPEN, el(9)), el(5)).astype(np.float32)      # unter .16 liegt nur der Schleier, den der Handyfilm um dunkle Kanten legt
+    _, l = cv2.connectedComponents((np.maximum(a, h) > .12).astype(np.uint8)); h = h * np.isin(l, np.unique(l[kopf]))      # nur was am Kopf haengt, keine Kruemel daneben
+    lose = echt * (1 - cv2.GaussianBlur(fest, (0, 0), 1)); s = lose * glatt(h, .02, .2) * (1 - glatt(cv2.GaussianBlur(a, (0, 0), .8), .15, .6))      # Was die Freistellung schon kannte, behaelt seine Farbe
+    ziel = F * np.minimum(70 / np.maximum(lum, 1), 1)[..., None]                                           # warmer Eigenton der Straehne, nur dunkler: Der Bildpunkt mischt Haar und Wand
+    return np.maximum(a, h).astype(np.float32), ((ziel - F) * s[..., None]).astype(np.float32)
+
+
 def zimmer(F, H, P, M, felder=(), weit=40, eng=8, lose=10):
     """Haarmaske ohne stehendes Zimmer. In schneller Bewegung nimmt die Verfolgung des Haarteils fuer einzelne Bilder Wand, Fell oder Schrank neben
     dem Haar mit. Dort gilt dann der Weissabgleich des Haars: Das weisse Fell wird fuer ein paar Bilder goldbraun und springt danach zurueck.

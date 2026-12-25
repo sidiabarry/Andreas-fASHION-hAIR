@@ -256,6 +256,9 @@ def bilder(c, f0, n, nur=None):
         if sp is not None: af, sp = zwickel.schliesse(af, sp); m8 = np.maximum(m8, sp * 255)   # geschlossene Spalten gehoeren zum Motiv; ob dort Haar steht, entscheidet der Look an der Farbe (Natur._bis_zur_hand)
         af, zu_ = zwickel.schwung(f, af, h8, frei, tp, c.get('auslauf', ()) if SCHWUNG else (), j)      # im Schwung verwischtes Haar laeuft weich aus; zu_: die Wand aus den Spitzen herausgerechnet
         af = zwickel.dinge(f, af, tief.klar, tief.v, dw)                              # der schwarze Knopf am Sofa gehoert zum Raum, auch wenn Haar oder Stoff daneben liegt
+        if HAERCHEN:                                                                  # Andreas feine Haare ueber dem Scheitel, gemessen am leeren Raum
+            af, zh = zwickel.haerchen(f, af, frei, c.get('ohren', {}).get(j, ()))
+            if zh is not None: zu_ = zh if zu_ is None else np.where(np.abs(zh) > np.abs(zu_), zh, zu_)
         da, wd = vieleck('bleibt', j, 4), wand(f, j)
         if wd is not None: af = (af * (1 - wd)).astype(np.float32)
         if da is not None: af, m8 = np.maximum(af, da), np.maximum(m8, da * 255); zu_ = None if zu_ is None else zu_ * (1 - da)[..., None]
@@ -293,6 +296,7 @@ MUND = json.load(open(_mund)) if os.path.exists(_mund) and os.environ.get('MUND'
 SPALT = os.environ.get('SPALT', '1') != '0'                                 # schmale Spalten zwischen Haar und Hand schliessen (zwickel.spalt); SPALT=0 = aus
 WAND = float(os.environ.get('WAND', 6))                                     # so weich (Quellpixel) geht das Haargold am Rand eines wandernden "ohne" in die Wand ueber
 STETIG = int(os.environ.get('STETIG', 3))                                    # so viele Bilder davor und danach zaehlen beim Beruhigen mit (stetig.py); STETIG=0 = aus
+HAERCHEN = os.environ.get('HAERCHEN', '1') != '0'                           # Andreas feine abstehende Haare aus dem Vergleich mit dem leeren Raum (zwickel.haerchen); HAERCHEN=0 = aus
 SCHWUNG = os.environ.get('SCHWUNG', '1') != '0'                             # verwischte Haarspitzen gehen weich in den Raum ueber (zwickel.schwung); SCHWUNG=0 = aus
 SCHAERFE = json.loads(os.environ.get('SCHAERFE', '[0.8, 0.3, 1.5]'))      # Schaerfe der hochgerechneten Bilder (look.scharf): fein, mittel, Schwelle; [0, 0, 0] = aus
 
