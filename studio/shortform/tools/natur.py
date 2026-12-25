@@ -14,6 +14,9 @@ gleicht auf die Lampe ab). Das echte Stueck ist dunkelblond mit hellen Reflexen 
 Helligkeit mit der Farbe des echten Stuecks. Fensterlicht und Lampe mischen sich auf dem Haar je Szene anders, dazu stellt das Handy seinen Weissabgleich
 nach (dieselbe Wandstelle liegt im Rohvideo zwischen a* 6 und 10). Das Haar kippt dadurch von Szene zu Szene zwischen roetlich und oliv, obwohl es dasselbe Stueck ist. Das Feld "weiss" des Schnitts sagt deshalb, um wie viel das rohe Haar dieser Szene roeter und
 gelber ist als ROH ([a*, b*]). Es ist je Szene ein fester Wert, nichts pumpt. farbprobe.py misst nach und schlaegt den Wert vor.
+Ausnahme: Wo sich das Licht innerhalb einer Szene stark aendert (Haarteil im Fenster, dann vor dem Koerper), gleiten "weiss" und "tiefe" zwischen Schluesselbildern
+([[Bild, Wert], ...], belichten), sonst springt das Haar am Schnitt davor. Das trifft Reel 3 "farben" und Reel 4 "genau". Von Bild zu Bild folgt die Helligkeit dabei weiter
+dem Rohvideo, gemessen auf weniger als eine Stufe genau.
 
 Belichtung: Das Handy belichtet auf die dunkle Kleidung, das Haarteil steht dadurch rund eine Blende zu hell im Bild (im Film
 je Szene L* 59 bis 79, das echte Stueck liegt je nach Messweg bei 48 bis 55). `tiefe` nimmt deshalb nur das Haarteil zurueck, je Szene
@@ -70,9 +73,14 @@ class Natur(Look):
     """natur(bild, maske, haar): maske = Person und Haarteil, haar = Maske des Haarteils. Danach steht in self.w das Gewicht je Pixel."""
     def __init__(self, farbe=1.0, tiefe=.5, hoch=.25, glanz=.55, eben=.8, ruhe=5.0, weiss=(0., 0.), **kw):
         super().__init__(**kw)
-        self.g = gewinn(roh=(ROH[0], ROH[1] + weiss[0], ROH[2] + weiss[1]), kraft=farbe); self.tiefe, self.hoch, self.glanz, self.eben, self.ruhe = tiefe, hoch, glanz, eben, ruhe; self.hoehe = self.clips = None
+        self.kraft, self.hoch, self.glanz, self.eben, self.ruhe = farbe, hoch, glanz, eben, ruhe; self.belichten([tiefe], weiss); self.hoehe = self.clips = None
         self.montur = self.lauf = self.lampe = self.wand = None      # Felder "montur", "verlauf", "lampe" und wanderndes "ohne", ebenso; "clips" siehe _metall
         self.dazu = None                                             # Felder "haarteil" fuer das naechste Bild (build.py setzt sie), siehe _nachtrag
+
+    def belichten(self, tiefe=None, weiss=None):
+        """Belichtung [tiefe] und Weissabgleich (a, b) des Haarteils fuer die naechsten Bilder. build.py laesst beide innerhalb einer Szene gleiten, wenn das Haar durch verschiedenes Licht wandert."""
+        if tiefe is not None: self.tiefe = tiefe[0]
+        if weiss is not None: self.g = gewinn(roh=(ROH[0], ROH[1] + weiss[0], ROH[2] + weiss[1]), kraft=self.kraft)
 
     def eichen(self, bilder, masken):
         return None                                                  # fester Gewinn: nichts zu messen, nichts kann pumpen

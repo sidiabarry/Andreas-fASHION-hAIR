@@ -133,7 +133,8 @@ def bilder(c, f0, n, nur=None):
     nur = Liste einzelner Bilder (fuer die Probe)."""
     w = list(range(n)) if nur is None else nur; off = lambda x: f0 - round(x['start'] * FPS)
     hol = lambda it: [x for k, x in enumerate(it) if k in w]
-    look = Natur(**{**LOOK, **{q: c[q] for q in ('tiefe', 'weiss') if q in c}}); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
+    licht = {q: np.float32(c[q]) for q in ('tiefe', 'weiss') if q in c}; gleitet = {q: v for q, v in licht.items() if v.ndim == 2}      # "tiefe" [[Bild, Wert], ...] und "weiss" [[Bild, a, b], ...] duerfen in der Szene gleiten: Das Haar wandert durch verschiedenes Licht
+    look = Natur(**{**LOOK, **{q: c[q] for q in licht if q not in gleitet}}); frei = Frei(f'{src}/platte.png', mehr=c.get('mehr', False)); extra, arm, fx = c.get('haar'), c.get('arm'), None
     if c.get('farbe'):
         from haircolor import HairColor
         fx = HairColor(c['farbe'])
@@ -164,6 +165,7 @@ def bilder(c, f0, n, nur=None):
     def vieleck(name, k, weich=2):
         """Feld `name` des Schnitts fuer Bild k, am Rand weich: ein Vieleck an Schluesselbildern [[k, [x, y], ...], ...], alle mit gleich vielen Ecken. Dazwischen wandert es gleichmaessig mit, davor und danach gibt es None.
         "lampe": Haar, das die Deckenlampe trifft (Natur, "lampe"). "fehlt": Haar, das der verfolgten Maske fehlt. "ohne": Wand, die sie faelschlich mitnimmt.
+        "haerchen": ein einzelnes Haar von Andrea, das seine Regel sonst verliert. "kontur": alles darin faellt weg, eine von Hand gezogene Kante.
         "bleibt": Hier steht das Rohbild, samt der echten Wand darin: Eine Straehne vor gleich heller Wand laeuft so aus, wie sie gefilmt ist."""
         z = c.get(name) or [[0]]
         if len(z[0]) < 4 or not z[0][0] <= k <= z[-1][0]: return None
@@ -257,10 +259,12 @@ def bilder(c, f0, n, nur=None):
         af, zu_ = zwickel.schwung(f, af, h8, frei, tp, c.get('auslauf', ()) if SCHWUNG else (), j)      # im Schwung verwischtes Haar laeuft weich aus; zu_: die Wand aus den Spitzen herausgerechnet
         af = zwickel.dinge(f, af, tief.klar, tief.v, dw)                              # der schwarze Knopf am Sofa gehoert zum Raum, auch wenn Haar oder Stoff daneben liegt
         if HAERCHEN:                                                                  # Andreas feine Haare ueber dem Scheitel, gemessen am leeren Raum
-            af, zh = zwickel.haerchen(f, af, frei, c.get('ohren', {}).get(j, ()))
+            af, zh = zwickel.haerchen(f, af, frei, c.get('ohren', {}).get(j, ()), vieleck('haerchen', j, 1))
             if zh is not None: zu_ = zh if zu_ is None else np.where(np.abs(zh) > np.abs(zu_), zh, zu_)
         da, wd = vieleck('bleibt', j, 4), wand(f, j)
         if wd is not None: af = (af * (1 - wd)).astype(np.float32)
+        ko = vieleck('kontur', j, 1.2)
+        if ko is not None: af = (af * (1 - ko)).astype(np.float32)
         if da is not None: af, m8 = np.maximum(af, da), np.maximum(m8, da * 255); zu_ = None if zu_ is None else zu_ * (1 - da)[..., None]
         look.streng, look.dazu = feld('haut', j, 4), haarteil(j)                      # "haut": hier liegt eine Hand oder ein Arm in der Haarmaske oder direkt daneben
         look.clips = kreise('clips', j); look.montur, look.lauf, look.lampe = feld('montur', j, 4), feld('verlauf', j, 8, 24), vieleck('lampe', j); look.wand = None if da is None or wd is None else vieleck(wandert, j, sanft)       # "montur": helle Kante der Montur, keine Haut. "verlauf": Haar endet vor gleich grauer Wand
@@ -277,7 +281,11 @@ def bilder(c, f0, n, nur=None):
             if q[4] <= j <= q[5]: af, karten['w'] = zwickel.faser(f, af, karten['w'], kasten(q), *q[6:])
         b = gross(nr(j), fd, f, karten['w'])
         if zu_ is not None: zu_ = zu_.astype(np.float32); f, b = np.clip(f + zu_, 0, 255), np.clip(b + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
-        O = look.faerben(f, b, karten)
+        if gleitet: look.belichten(**{q: [float(np.interp(j, v[:, 0], x)) for x in v.T[1:]] for q, v in gleitet.items()})
+        O = look.faerben(f, b, karten); tn = feld('wandton', j, 4, 4); da = None if tn is None else vieleck('bleibt', j, 4)
+        if da is not None:                                                            # "wandton": Die echte Wand in "bleibt" hat neben grauem Haar ihr Rot verloren (Kompression), hier bekommt sie es zurueck
+            tn = cv2.resize((tn * da * (1 - karten['w'])).astype(np.float32), (LW, LH), interpolation=cv2.INTER_LINEAR) * smooth(O @ _Y, 90, 130); wo = tn > .02
+            if wo.any(): q = cv2.cvtColor(O[wo][:, None].astype(np.float32) / 255, cv2.COLOR_BGR2LAB); q[:, 0, 1] += tn[wo]; O[wo] = np.clip(cv2.cvtColor(q, cv2.COLOR_LAB2BGR)[:, 0] * 255, 0, 255)
         if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)
             klein = cv2.resize(O, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA)
             neu = fx(klein, h8.astype(np.float32) / 255 * (1 if hand is None else 1 - hand), j, look.w)

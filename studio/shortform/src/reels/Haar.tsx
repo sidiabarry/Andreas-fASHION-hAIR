@@ -101,9 +101,9 @@ export const Haar: React.FC = () => {
       {f >= LINSE - 4 && f < WORT + 4 ? <Feld y={244}><Vergleich at={LINSE - 2} out={WORT - 5} verb={<Glaenzt at={LINSE + 1} size={146} />} /></Feld> : null}
       {f >= LUPE && f < WORT + 18 ? <Lupe k={k} von={FILM0} griff={1 - ramp(f, WACHS + 2, 9)} rand={mix(20, 30, ramp(f, WACHS, 16))} dreh={130 + Math.sin((f - LUPE) / 14) * 5} /> : null}
       {/* Ehrlich bleiben: Die Linse zeigt ein Foto desselben Stuecks, keine Vergroesserung des Films. Der Hinweis steht, solange das Foto zu sehen ist,
-          zuerst direkt unter der Lupe (tiefer im Bild laege er auf dem gefilmten Haar und meinte das Falsche), dann in der Linse, danach als Bildnachweis unter den Buchstaben */}
+          zuerst direkt unter der Lupe, nach links versetzt, damit Andreas Kinn frei bleibt (tiefer im Bild laege er auf dem gefilmten Haar und meinte das Falsche), dann in der Linse, danach als Bildnachweis unter den Buchstaben */}
       {f >= LUPE + 7 && f < WACHS + 6 ? (
-        <div style={{...SCHILD, left: k.x - 118, top: k.y + 236, padding: '15px 28px 13px', borderRadius: 26, opacity: ramp(f, LUPE + 7, 8) * (1 - ramp(f, WACHS - 1, 5))}}>Foto: dasselbe<br />Stück im Atelier</div>
+        <div style={{...SCHILD, left: k.x - 200, top: k.y + 236, padding: '15px 28px 13px', borderRadius: 26, opacity: ramp(f, LUPE + 7, 8) * (1 - ramp(f, WACHS - 1, 5))}}>Foto: dasselbe<br />Stück im Atelier</div>
       ) : null}
       {f >= WACHS + 8 && f < WORT + 7 ? (
         <div style={{position: 'absolute', left: 0, width: 1080, top: 1438, display: 'flex', justifyContent: 'center', opacity: ramp(f, WACHS + 8, 8) * (1 - ramp(f, WORT, 6))}}>

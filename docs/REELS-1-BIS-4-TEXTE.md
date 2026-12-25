@@ -254,6 +254,14 @@ Ja, 100 % Echthaar. Vor dem Versand kann Andrea dir dein Stück bei Tageslicht f
 Das ist die wichtigste Frage. Entscheidend ist, dass die Farbe zu deinem Haar passt. Schreib Andrea gern per WhatsApp, sie sagt dir ehrlich, ob dieses Stück zu dir passt.
 ```
 
+**„Und wenn es mir nicht steht?"**
+
+```
+Du hast, wie bei jedem Onlinekauf, das gesetzliche Widerrufsrecht: Innerhalb von 14 Tagen kannst du den Kauf ohne Angabe von Gründen widerrufen und das Stück zurückschicken. Die Rücksendung zahlst du selbst. Vorsichtig anprobieren ist in Ordnung, bitte noch nicht schneiden, färben, waschen oder kleben. Damit es gar nicht so weit kommt, filmt Andrea dir dein Stück vor dem Versand kostenlos bei Tageslicht. Für Maßanfertigungen gilt das Widerrufsrecht nicht, dort klären wir die Farbe vorher.
+```
+
+Nur als Antwort benutzen, nie als Werbeversprechen im Bild oder in der Caption. Ein Recht, das ohnehin im Gesetz steht, darf nicht als Besonderheit des Angebots beworben werden (Nr. 10 des Anhangs zu § 3 Abs. 3 UWG, BGH vom 19.03.2014, I ZR 185/12). Erklärt bei der [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/achtung-abmahnung-werbung-mit-gesetzlichem-widerrufsrecht.html) und beim [Händlerbund](https://www.haendlerbund.de/de/ratgeber/marketing/3830-werbung-selbstverstaendlichkeiten). Das ist eine allgemeine Orientierung, verbindlich prüft es eine Kanzlei für Wettbewerbsrecht. Dort gleich mit fragen: Auf der Produktseite steht „14 Tage Widerrufsrecht“ in der Liste direkt unter dem Kaufknopf.
+
 **„Ich verliere gerade viele Haare. Hilft das?"**
 
 ```

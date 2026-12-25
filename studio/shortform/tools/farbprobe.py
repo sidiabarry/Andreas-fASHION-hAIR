@@ -11,7 +11,8 @@ von a* und b* zu L* + 16 (im linearen Licht ein gemeinsamer Faktor fuer alle dre
   streu  Streuung der Helligkeit im Haar, roh und fertig: zeigt, dass die Straehnen ihren Unterschied behalten
   fleck  Anteil der Haarflaeche in Prozent, der grau geblieben ist (b* unter 9), also uebersehene Stellen
   weiss  Vorschlag fuer das Feld "weiss" des Schnitts (Weissabgleich dieser Szene, siehe natur.py): so weit, dass Laengen und ganzes Haar im Mittel den Farbton
-         des echten Stuecks treffen. Eintragen, noch einmal messen, fertig. Es ist ein fester Wert je Szene, begrenzt auf GRENZE Stufen im fertigen Bild
+         des echten Stuecks treffen. Eintragen, noch einmal messen, fertig. Es ist ein fester Wert je Szene, begrenzt auf GRENZE Stufen im fertigen Bild.
+         Gleitet "weiss" in der Szene, steht hier das Mittel der Schluesselbilder und um wie viel es im Mittel verschoben gehoert
 """
 import sys, os, json, runpy, math
 import cv2, numpy as np
@@ -30,6 +31,9 @@ def vorschlag(orte, alt):
     farbe = cv2.cvtColor(np.float32([[m]]), cv2.COLOR_Lab2LBGR)[0, 0]; dann = lambda q: cv2.cvtColor(np.float32([[farbe * g(q) / g(alt)]]), cv2.COLOR_LBGR2Lab)[0, 0, 1:]; q = np.array(alt, float)
     for _ in range(4): J = np.array([(dann(q + d) - dann(q)) / .5 for d in (np.array([.5, 0]), np.array([0, .5]))]).T; q = q + np.linalg.solve(J, m[1:] + ab - dann(q))
     return [round(float(v), 1) for v in q]
+def fest(c):
+    """Weissabgleich des Schnitts als ein Wert: gleitet er, das Mittel seiner Schluesselbilder."""
+    w = np.float64(c.get('weiss', [0, 0])); return [round(float(v), 1) for v in (w[:, 1:].mean(0) if w.ndim == 2 else w)]
 E = []
 for r in reels:
     sys.argv = [hier + '/build.py', r, src, pub]; os.environ['NUR_META'] = '1'
@@ -59,8 +63,8 @@ for r in reels:
         E.append(dict(reel=J['id'], schnitt=c['id'], roh=mq.astype(float).round(1).tolist(), fertig=md.astype(float).round(1).tolist(),
                       dE=round(float(colour.delta_E(md, zm, method='CIE 2000')), 2), dE_roh=round(float(colour.delta_E(mq, bei(mq[0]), method='CIE 2000')), 1), satt=round(float(md[2] / (md[0] + 16)), 3),
                       ton=[round(math.degrees(math.atan2(md[2], md[1])), 1), round(float(np.hypot(md[1], md[2])), 1)],
-                      streu=[round(float(q[:, 0].std()), 1), round(float(p[:, 0].std()), 1)], n=int(len(p)), weiss=vorschlag([md, np.median(np.concatenate(G), 0)], c.get('weiss', [0, 0])), ganz=np.median(np.concatenate(G), 0).astype(float).round(1).tolist(), fleck=round(100 * sum(x for x, _ in K) / max(1, sum(y for _, y in K)), 2)))
-        e = E[-1]; print(f"{J['id']:7s}{c['id']:11s} roh {e['roh']}  fertig {e['fertig']}  dE zum echten Farbton {e['dE']} (roh {e['dE_roh']})  Buntton {e['ton'][0]} Grad, Buntheit {e['ton'][1]}, Saettigung {e['satt']}  Straehnen sd L roh {e['streu'][0]} fertig {e['streu'][1]}  grau geblieben {e['fleck']} %  | ganzes Haar {e['ganz']}, weiss {c.get('weiss', [0, 0])} -> {e['weiss']}", flush=True)
+                      streu=[round(float(q[:, 0].std()), 1), round(float(p[:, 0].std()), 1)], n=int(len(p)), weiss=vorschlag([md, np.median(np.concatenate(G), 0)], fest(c)), ganz=np.median(np.concatenate(G), 0).astype(float).round(1).tolist(), fleck=round(100 * sum(x for x, _ in K) / max(1, sum(y for _, y in K)), 2)))
+        e = E[-1]; print(f"{J['id']:7s}{c['id']:11s} roh {e['roh']}  fertig {e['fertig']}  dE zum echten Farbton {e['dE']} (roh {e['dE_roh']})  Buntton {e['ton'][0]} Grad, Buntheit {e['ton'][1]}, Saettigung {e['satt']}  Straehnen sd L roh {e['streu'][0]} fertig {e['streu'][1]}  grau geblieben {e['fleck']} %  | ganzes Haar {e['ganz']}, weiss {fest(c)} -> {e['weiss']}", flush=True)
 A = np.array([e['fertig'] for e in E]); R = np.array([e['roh'] for e in E])
 print('Szenen', len(E), '| fertig Mittel', A.mean(0).round(1), 'Streuung', A.std(0).round(1), '| roh Mittel', R.mean(0).round(1), 'Streuung', R.std(0).round(1), '| dE Median', np.median([e['dE'] for e in E]), 'max', max(e['dE'] for e in E),
       '| echtes Stueck: Buntton', round(math.degrees(math.atan2(ECHT[2], ECHT[1])), 1), 'Grad, Saettigung', round(ECHT[2] / (ECHT[0] + 16), 3), '| fertig Saettigung Median', round(float(np.median([e['satt'] for e in E])), 3), '| grau geblieben max', max(e['fleck'] for e in E), '%')
