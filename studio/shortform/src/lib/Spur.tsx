@@ -2,6 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {SERIF, EASE_IO, ramp} from '../brand';
 import spur from '../data/spur-v-topper.json';
+import kante from '../data/v-kante.json';
 
 type P = [number, number];
 type Track = {start: number; pts: Record<string, P[]>};
@@ -13,16 +14,20 @@ export const pt = (seite: 'back' | 'front', n: string, srcFrame: number): P => {
   return a[Math.max(0, Math.min(a.length - 1, srcFrame - S[seite].start))];
 };
 
-/** Goldlinie auf der echten V-Kante, folgt der Hand */
+/** Weiche Linie durch gemessene Punkte (Catmull-Rom) */
+const weich = (p: P[]) => p.slice(1).map((q, i) => {
+  const a = p[Math.max(0, i - 1)], b = p[i], c = p[Math.min(p.length - 1, i + 2)];
+  return `C${b[0] + (q[0] - a[0]) / 6} ${b[1] + (q[1] - a[1]) / 6} ${q[0] - (c[0] - b[0]) / 6} ${q[1] - (c[1] - b[1]) / 6} ${q[0]} ${q[1]}`;
+}).join(' ');
+
+/** Goldlinie auf der echten V-Kante der Montur. Die Kante ist Bild fuer Bild am Film gemessen (tools/vkante.py), die Linie folgt also der Hand. */
 export const VSpur: React.FC<{seite: 'back' | 'front'; src: number; at: number; dur?: number; out?: number; w?: number}> = ({seite, src, at, dur = 18, out = 1e9, w = 7}) => {
   const f = useCurrentFrame();
   const p = ramp(f, at, dur, EASE_IO), q = ramp(f, out, 10, EASE_IO);
   if (p <= 0.03 || q >= 1) return null;
-  const b = pt(seite, 'vb', src);
-  const l = seite === 'back' ? pt('back', 'c1', src) : pt('front', 'vl', src);
-  const r = seite === 'back' ? pt('back', 'c3', src) : pt('front', 'vr', src);
-  const L: P = seite === 'back' ? [l[0] + 30, l[1] - 40] : l, R: P = seite === 'back' ? [r[0] - 40, r[1] - 38] : r;
-  const d = `M${L[0]} ${L[1]} L${b[0] - 7} ${b[1] - 12} Q${b[0]} ${b[1] + 3} ${b[0] + 7} ${b[1] - 12} L${R[0]} ${R[1]}`;
+  const K = (kante as unknown as Record<'back' | 'front', {start: number; pts: P[][]}>)[seite];
+  const k = K.pts[Math.max(0, Math.min(K.pts.length - 1, src - K.start))], m = (k.length - 1) / 2;
+  const d = `M${k[0][0]} ${k[0][1]} ${weich(k.slice(0, m + 1))} ${weich(k.slice(m))}`;
   const dash = {pathLength: 1, strokeDasharray: `${p} 2`, strokeDashoffset: 0} as const;
   const g = (f - at - dur * 0.6) / 22;
   return (
@@ -58,7 +63,7 @@ export const ClipRinge: React.FC<{src: number; an: number[]; out?: number; r?: n
             {zahlen ? (
               <g transform={`translate(${side[i][0] * (r + 40)} ${side[i][1] * (r + 34)}) scale(${0.6 + 0.4 * p})`} opacity={p}>
                 <circle r="33" fill="#1e1813" /><circle r="33" fill="none" stroke="#d1941a" strokeWidth="3" />
-                <text textAnchor="middle" y="15" fontFamily={SERIF} fontWeight={600} fontSize="46" fill="#f6d989">{i + 1}</text>
+                <text textAnchor="middle" y="15" fontFamily={SERIF} fontWeight={600} fontSize="46" fill="#f6d989" style={{fontVariantNumeric: 'lining-nums'}}>{i + 1}</text>
               </g>
             ) : null}
           </g>

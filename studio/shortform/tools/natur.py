@@ -201,11 +201,13 @@ class Natur(Look):
         return cv2.dilate(np.minimum(cv2.dilate(kern, ell(13)), rand), ell(3))
 
     def __call__(self, bgr, m=None, haar=None, bild=None):
-        """bgr = rohes Bild in Quellgroesse (daran haengen die Masken). bild = dasselbe Bild, wie es gezeigt wird: entblockt oder
-        hochgerechnet (dann groesser). Gewichte und Farbstich werden in Quellgroesse bestimmt, die Farbe wird in der Groesse von bild gerechnet."""
-        f = bgr.astype(np.float32); d = f if bild is None else bild.astype(np.float32)
-        gross = d.shape[:2] != f.shape[:2]; hw = (d.shape[1], d.shape[0]); kl = (f.shape[1], f.shape[0])
-        lum, c, haut, tuer, a, big = self._haar(f, m, haar)
+        """bgr = rohes Bild in Quellgroesse (daran haengen die Masken). bild = dasselbe Bild, wie es gezeigt wird: entblockt oder hochgerechnet (dann groesser)."""
+        return self.faerben(bgr, bild, self.gewichte(bgr, m, haar))
+
+    def gewichte(self, bgr, m=None, haar=None):
+        """Was ist Haar? Alles in Quellgroesse. Gibt die Karten fuer faerben() zurueck: w = Gewicht der Haarfarbe, innen = wie viel davon in Messungen eingeht, hell = Bezugshelligkeit loser Straehnen
+        vor Stoff, p = Lampenlicht, naht, na, nb = Naht zwischen Haar und Haut und der Hautton dort. build.py beruhigt w, naht und hell ueber den ganzen Schnitt (stetig.py), bevor gefaerbt wird."""
+        f = bgr.astype(np.float32); lum, c, haut, tuer, a, big = self._haar(f, m, haar)
         self.mem = big if self.mem is None else .5 * self.mem + .5 * big
         gr = smooth(self.mem, .08, .6); gr = gr if self.dazu is None else np.maximum(gr, self.dazu[0])      # gross genug fuer Haar; in geprueften Feldern zaehlt auch ein schmaler Streifen
         w = smooth(lum, 30, 70) * (1 - haut) * (1 - tuer) * a * gr * self.s
@@ -221,13 +223,20 @@ class Natur(Look):
         if self.lampe is not None:                                   # Feld "lampe": Haar im Licht der Deckenlampe ist im rohen Film so gelb wie die Tuer und fiele aus dem Haar heraus. Haut ist roeter
             p = self.lampe * smooth(lum, 30, 70) * (1 - smooth(cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), 1.0) / 255, cv2.COLOR_BGR2LAB)[..., 1], 10.5, 13)) * (1 - self._naegel(f)); w = np.maximum(w, p)
         if self.wand is not None: w = w * (1 - self.wand)            # Wand, die im rohen Film so grau ist wie das Haar daneben: Hier waechst auch keine Maske hinein
-        naht = ton = None
-        if NAHT and haar is not None: v = w; w, naht, ton = self._naht(w, f); innen = np.where(w > v, innen * v / np.maximum(w, 1e-3), innen).astype(np.float32)
-        self.w = w; mess = w * innen
+        naht = na = nb = None
+        if NAHT and haar is not None:
+            v = w; w, naht, ton = self._naht(w, f); innen = np.where(w > v, innen * v / np.maximum(w, 1e-3), innen).astype(np.float32)
+            if naht is not None: q = cv2.cvtColor(abgleich(f) / 255, cv2.COLOR_BGR2LAB); na, nb = ton(q[..., 1]), ton(q[..., 2])
+        return dict(w=w, innen=innen, hell=hell, p=p, naht=naht, na=na, nb=nb)
+
+    def faerben(self, bgr, bild, karten):
+        """Die Farbe selbst, in der Groesse von bild. Der Farbstich wird in Quellgroesse gemessen."""
+        f = bgr.astype(np.float32); d = f if bild is None else bild.astype(np.float32); w, innen, hell, p, naht, na, nb = (karten[k] for k in ('w', 'innen', 'hell', 'p', 'naht', 'na', 'nb'))
+        gross = d.shape[:2] != f.shape[:2]; hw = (d.shape[1], d.shape[0]); kl = (f.shape[1], f.shape[0]); self.w = w; mess = w * innen
         if gross: w, mess = (np.clip(cv2.resize(v, hw, interpolation=cv2.INTER_CUBIC), 0, 1) for v in (w, mess))
         x = abgleich(d)
         if naht is not None:                                         # die Naht: statt Flieder der Ton der Haut daneben, die Helligkeit bleibt
-            q = cv2.cvtColor((cv2.resize(x, kl, interpolation=cv2.INTER_AREA) if gross else x) / 255, cv2.COLOR_BGR2LAB); q = np.dstack([ton(q[..., 1]), ton(q[..., 2]), naht]).astype(np.float32)
+            q = np.dstack([na, nb, naht]).astype(np.float32)
             if gross: q = cv2.resize(q, hw, interpolation=cv2.INTER_LINEAR)
             t = cv2.cvtColor(x / 255, cv2.COLOR_BGR2LAB); t[..., 1:] += q[..., 2:] * (q[..., :2] - t[..., 1:]); x = np.clip(cv2.cvtColor(t, cv2.COLOR_LAB2BGR), 0, 1) * 255
         k = np.clip(d / 255, 0, 1); k = (k + .030 * np.sin(2 * np.pi * (k - .5))) * 255                # Haar: nur die Kontrastkurve

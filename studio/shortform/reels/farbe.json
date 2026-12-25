@@ -208,7 +208,7 @@
    "tiefe": 0.5
   }
  ],
- "abspann": 110,
+ "abspann": 116,
  "nachlauf": 16,
  "stimme_db": 3.8,
  "musik": {"datei": "bossa", "ab": 4.29, "db": -7, "duck": -9},
@@ -223,8 +223,8 @@
   {"s": "glanz", "wort": "lockige", "db": -16},
   {"s": "tief", "wort": "schwarz", "db": -11},
   {"s": "seide", "wort": "blau", "db": -11},
-  {"s": "seide", "cut": "farben", "plus": 66, "db": -13},
-  {"s": "wusch", "ende": -9, "db": -12},
-  {"s": "marke", "ende": 10, "db": -6}
+  {"s": "seide", "cut": "farben", "plus": 61, "db": -13},
+  {"s": "wusch", "ende": -3, "db": -12},
+  {"s": "marke", "ende": 16, "db": -6}
  ]
 }

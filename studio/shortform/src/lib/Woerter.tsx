@@ -7,22 +7,22 @@ import {foil} from './Type';
 
 const base = (size: number, color: string = C.ink): React.CSSProperties => ({display: 'inline-block', fontFamily: SERIF, fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: '-0.015em', color, whiteSpace: 'nowrap', padding: '0 .08em .18em .02em'});
 
-/** laenger: das Wort waechst nach unten wie Haar */
-export const Laenger: React.FC<{at: number; out: number; size: number; x: number; y: number}> = ({at, out, size, x, y}) => {
+/** laenger: das Wort waechst nach unten wie Haar. zug = Streckung am Ende. Schmal gesetzt, damit das „r“ nicht hinter dem gehaltenen Haar verschwindet */
+export const Laenger: React.FC<{at: number; out: number; size: number; x: number; y: number; zug?: number}> = ({at, out, size, x, y, zug = 2.05}) => {
   const f = useCurrentFrame();
   if (f < at || f >= out) return null;
   const p = ramp(f, at, 6), g = ramp(f, at + 1, 15, EASE);
-  return <div style={{position: 'absolute', left: x, top: y, transform: `scaleY(${mix(0.86, 2.05, g)})`, transformOrigin: '0 0', opacity: p}}><span style={base(size)}>länger.</span></div>;
+  return <div style={{position: 'absolute', left: x, top: y, transform: `scaleY(${mix(0.86, zug, g)})`, transformOrigin: '0 0', opacity: p}}><span style={base(size)}>länger.</span></div>;
 };
 
 /** kuerzer: ein Schnitt, das Wort schnellt zusammen, Spitzen fallen */
-export const Kuerzer: React.FC<{at: number; schnitt: number; out: number; size: number; x: number; y: number}> = ({at, schnitt, out, size, x, y}) => {
+export const Kuerzer: React.FC<{at: number; schnitt: number; out: number; size: number; x: number; y: number; zug?: number}> = ({at, schnitt, out, size, x, y, zug = 2.05}) => {
   const f = useCurrentFrame();
   if (f < at || f >= out) return null;
   const k = ramp(f, schnitt, 6, EASE), yCut = y + size * 1.12, line = ramp(f, schnitt - 3, 6, EASE_IO), weg = ramp(f, schnitt + 3, 6, EASE_IO);
   return (
     <>
-      <div style={{position: 'absolute', left: x, top: y, transform: `scaleY(${mix(2.05, 1, k)})`, transformOrigin: '0 0'}}><span style={base(size)}>kürzer.</span></div>
+      <div style={{position: 'absolute', left: x, top: y, transform: `scaleY(${mix(zug, 1, k)})`, transformOrigin: '0 0'}}><span style={base(size)}>kürzer.</span></div>
       <svg width="1080" height="1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <path d={`M${x - 60} ${yCut + 16} L${x + size * 3.5} ${yCut - 18}`} pathLength={1} fill="none" stroke="#d1941a" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${Math.max(0, line - weg)} 2`} strokeDashoffset={-weg} />
         {Array.from({length: 46}, (_, i) => {

@@ -81,30 +81,30 @@ export const Joker: React.FC = () => {
             {f >= S.sache && f < 100 ? (
               <Feld x={0} y={244} w={1080}>
                 <Line size={176} weight={600} out={w('auch') - 7} weg={7} lead={0.92} words={[{t: 'Echthaar', at: S.sache + 1, gold: true}]} />
-                <Line size={158} out={w('auch') - 6} weg={7} lead={0.92} words={[{t: 'zum', at: w('eine')}, {t: 'Einklipsen.', at: w('Sache') - 2, it: true}]} />
+                <Line size={150} out={w('auch') - 6} weg={7} lead={0.92} words={[{t: 'zum', at: w('eine')}, {t: 'Einklipsen.', at: w('Sache') - 2, it: true}]} />
               </Feld>
             ) : null}
             {f >= w('auch') - 1 && f < S.warum ? (
               <Feld x={70} y={250} w={620}>
-                <Line align="left" size={67} out={S.frau - 5} weg={6} words={[{t: 'Andrea', at: w('auch')}, {t: 'nennt', at: w('auch') + 3}, {t: 'es', at: w('benennen')}, {t: 'ihren', at: w('benennen') + 3}]} />
-                <Line align="left" size={270} weight={600} out={S.frau - 4} weg={6} lead={0.88} words={[{t: 'Joker.', at: w('Joker') - 1, it: true, gold: true}]} />
+                <Line align="left" size={67} out={S.frau - 1} weg={6} words={[{t: 'Andrea', at: w('auch')}, {t: 'nennt', at: w('auch') + 3}, {t: 'es', at: w('benennen')}, {t: 'ihren', at: w('benennen') + 3}]} />
+                <Line align="left" size={270} weight={600} out={S.frau + 8} weg={5} lead={0.88} words={[{t: 'Joker.', at: w('Joker') - 1, it: true, gold: true}]} />
               </Feld>
             ) : null}
-            <Strand d="M-40 616 C120 590 250 640 380 616 C470 600 540 560 640 588" at={w('Joker') + 2} dur={14} out={S.frau - 6} outDur={10} w={6} />
+            <Strand d="M-40 616 C120 590 250 640 380 616 C470 600 540 560 640 588" at={w('Joker') + 2} dur={14} out={S.frau + 3} outDur={10} w={6} />
             <KarteEins />
-            {f >= S.frau - 2 && f < S.warum ? (
+            {f >= S.frau + 9 && f < S.warum ? (
               <Feld x={70} y={240} w={620}>
-                <Line align="left" size={108} words={[{t: 'Jede', at: w('jede')}, {t: 'moderne', at: w('moderne'), it: true}]} />
+                <Line align="left" size={108} words={[{t: 'Jede', at: S.frau + 11}, {t: 'moderne', at: S.frau + 13, it: true}]} />
                 <Line align="left" size={108} words={[{t: 'Frau', at: w('Frau')}, {t: 'braucht', at: w('braucht')}]} />
                 <Line align="left" size={108} words={[{t: 'so', at: w('so')}, {t: 'einen', at: w('ein', 1)}]} />
               </Feld>
             ) : null}
             {f >= w('zu') - 1 && f < S.warum ? (
-              <Feld x={560} y={420} w={450}><Line align="right" size={150} weight={600} words={[{t: 'zu Hause.', at: w('zu'), it: true, gold: true}]} /></Feld>
+              <Feld x={440} y={426} w={520}><Line align="right" size={140} weight={600} words={[{t: 'zu Hause.', at: w('zu'), it: true, gold: true}]} /></Feld>
             ) : null}
             {/* III. Warum */}
             {f >= S.warum && f < S.zeit ? (
-              <Feld x={0} y={300} w={1080}><Line size={318} weight={600} lead={0.9} words={[{t: 'Warum?', at: S.warum - 4, it: true}]} dur={10} /></Feld>
+              <Feld x={0} y={306} w={1032}><Line size={300} weight={600} lead={0.9} words={[{t: 'Warum?', at: S.warum - 4, it: true}]} dur={10} /></Feld>
             ) : null}
             <Buch />
             {f >= S.zeit - 2 && f < S.schoen ? (
@@ -130,23 +130,23 @@ export const Joker: React.FC = () => {
               </Feld>
             ) : null}
             {/* V. Loesung */}
-            {f >= S.loesung && f < S.wirklich + 4 ? (
-              <Feld x={0} y={246} w={1016}>
-                <Line align="right" size={138} out={S.wirklich - 4} weg={6} words={[{t: 'Eine', at: w('eine', 1)}]} />
-                <Line align="right" size={178} weight={600} lead={0.9} out={S.wirklich - 3} weg={6} words={[{t: 'Lösung.', at: w('Lösung'), it: true, gold: true}]} />
+            {f >= S.loesung && f < S.wirklich + 9 ? (
+              <Feld x={0} y={246} w={960}>
+                <Line align="right" size={114} out={S.wirklich + 1} weg={6} words={[{t: 'Eine', at: w('eine', 1)}]} />
+                <Line align="right" size={138} weight={600} lead={0.9} out={S.wirklich + 2} weg={6} words={[{t: 'Lösung.', at: w('Lösung'), it: true, gold: true}]} />
               </Feld>
             ) : null}
             {f >= S.wirklich ? (
-              <Feld x={0} y={246} w={1016}>
-                <Line align="right" size={138} words={[{t: 'Wirklich', at: w('wirklich')}]} />
-                <Line align="right" size={198} weight={600} lead={0.88} words={[{t: 'schön.', at: w('schön', 1), it: true, gold: true}]} />
+              <Feld x={0} y={246} w={960}>
+                <Line align="right" size={122} words={[{t: 'Wirklich', at: w('wirklich') - 1}]} />
+                <Line align="right" size={182} weight={600} lead={0.88} words={[{t: 'schön.', at: w('schön', 1) - 5, it: true, gold: true}]} />
               </Feld>
             ) : null}
           </>
         }
         vorne={f < S.sache ? <VSpur seite="back" src={src} at={1} dur={17} /> : null}
       />
-      <Endkarte at={E - 9} foto="haar" titel="V-Topper" fakten={['Echthaar', '46 cm', 'fünf Clips']} preis="490 €" neben={['Einzelstück', 'Versand in DE kostenlos']} />
+      <Endkarte at={E - 3} foto="haar" titel="V-Topper" fakten={['Echthaar', '46 cm', 'fünf Clips']} preis="490 €" neben={['Einzelstück', 'Versand in DE kostenlos']} />
     </AbsoluteFill>
   );
 };

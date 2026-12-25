@@ -11,8 +11,8 @@ const M = meta as Meta;
 const S = Object.fromEntries(M.cuts.map((c) => [c.id, c.start])) as Record<string, number>;
 const w = (t: string, n = 0) => cue(M, t, n);
 export const KLICKS_FRAMES = M.frames + M.abspann;
-const KLICK = [32, 38, 44, 50, 56];
-const VG = {x: 529, y: 447};      // unteres Ende des ersten g in „Verlängerung“ (Groesse 134, mittig): dort setzt die goldene Straehne an
+const KLICK = [36, 42, 48, 54, 60];      // dieselben Bilder stehen als Klangzeichen in reels/klicks.json
+const VG = {x: 532, y: 400};      // unteres Ende des ersten g in „Verlängerung“ (Groesse 156, mittig): dort setzt die goldene Straehne an
 
 const Feld: React.FC<{x?: number; y: number; w?: number; children: React.ReactNode}> = ({x = 0, y, w: b = 1080, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b}}>{children}</div>
@@ -62,7 +62,7 @@ const Dichte: React.FC<{at: number; out: number; size: number}> = ({at, out, siz
   if (f < at || q >= 1) return null;
   return (
     <div style={{textAlign: 'center', opacity: 1 - q, lineHeight: 0.95, whiteSpace: 'nowrap'}}>
-      <span style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: size, letterSpacing: `${mix(0.05, -0.004, p)}em`, color: '#96660a', WebkitTextStroke: `${mix(0, 6.5 * size / 204, d)}px #96660a`, paintOrder: 'stroke', opacity: mix(0.25, 1, Math.max(p * 0.5, d)), transform: `translateY(${(1 - p) * 40}px)`}}>Verdichtung</span>
+      <span style={{display: 'inline-block', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: size, letterSpacing: `${mix(0.05, -0.004, p)}em`, color: '#96660a', WebkitTextStroke: `${mix(0, 6.5 * size / 204, d)}px #96660a`, paintOrder: 'stroke', opacity: mix(0.4, 1, Math.max(p * 0.5, d)), transform: `translateY(${(1 - p) * 40}px)`}}>Verdichtung</span>
     </div>
   );
 };
@@ -94,57 +94,59 @@ export const Klicks: React.FC = () => {
           <>
             {/* I. Haken: Frage, Handlung, Ergebnis */}
             {f < 40 ? (
-              <Feld y={244}>
-                <Line size={168} out={26} weg={6} words={[{t: 'Feines Haar', at: -9}]} lead={0.92} />
-                <Line size={186} weight={600} out={27} weg={6} words={[{t: 'am', at: -7}, {t: 'Oberkopf?', at: -5, it: true}]} lead={0.96} />
+              <Feld y={244} w={1032}>
+                <Line size={164} out={32} weg={5} words={[{t: 'Feines Haar', at: -12}]} lead={0.92} />
+                <Line size={176} weight={600} out={33} weg={5} words={[{t: 'am', at: -11}, {t: 'Oberkopf?', at: -10, it: true}]} lead={0.96} />
               </Feld>
             ) : null}
-            {f >= 29 && f < 74 ? (
+            {f >= 34 && f < 74 ? (
               <Feld y={236}>
-                <Line size={150} out={61} weg={6} words={[{t: 'Fünf', at: 30}]} lead={0.88} />
-                <Line size={270} weight={600} out={62} weg={6} words={[{t: 'Klicks.', at: 33, it: true}]} lead={0.84} />
+                <Line size={150} out={63} weg={5} words={[{t: 'Fünf', at: 37}]} lead={0.88} />
+                <Line size={270} weight={600} out={64} weg={5} words={[{t: 'Klicks.', at: 38, it: true}]} lead={0.84} />
               </Feld>
             ) : null}
             {f >= 63 && f < S.minuten + 3 ? (
               <Feld y={236}>
-                <Line size={150} out={S.minuten - 4} weg={6} words={[{t: 'Mehr', at: w('Schauen')}]} lead={0.88} />
-                <Line size={290} weight={600} out={S.minuten - 3} weg={6} words={[{t: 'Haar.', at: w('Schauen') + 4, it: true, gold: true}]} lead={0.8} />
+                <Line size={150} out={S.minuten - 4} weg={6} words={[{t: 'Mehr', at: w('Schauen') + 3}]} lead={0.88} />
+                <Line size={290} weight={600} out={S.minuten - 3} weg={6} words={[{t: 'Haar.', at: w('Schauen') + 5, it: true, gold: true}]} lead={0.8} />
               </Feld>
             ) : null}
             {/* II. Wie lange es dauert und was es bringt. Andrea haelt das Haarteil in dieser Szene hoch: Rechts ist nur bis y 425 Platz,
-                 die Zeilen stehen deshalb kleiner und hoeher als sonst, damit kein Wort hinter dem Haar verschwindet. */}
-            {f >= S.minuten && f < w('eine') + 6 ? (
+                 die Zeilen stehen deshalb kleiner und hoeher als sonst, damit kein Wort hinter dem Haar verschwindet.
+                 „eine tolle“ sagt sie nur: So bleibt die Zeitangabe lang genug stehen. */}
+            {f >= S.minuten && f < w('Verlängerung') ? (
               <>
-                <Uhr at={S.minuten + 3} out={w('eine') - 6} x={196} y={380} r={122} />
+                <Uhr at={S.minuten + 3} out={w('tolle')} x={196} y={380} r={122} />
                 <Feld x={352} y={240} w={700}>
-                  <Line align="left" size={88} out={w('eine') - 6} weg={6} words={[{t: 'in ein paar', at: w('in')}]} />
-                  <Line align="left" size={150} weight={600} out={w('eine') - 5} weg={6} words={[{t: 'Minuten', at: w('Minuten') - 2, it: true, gold: true}]} />
+                  <Line align="left" size={88} out={w('tolle')} weg={6} words={[{t: 'in ein paar', at: w('in')}]} />
+                  <Line align="left" size={150} weight={600} out={w('tolle') + 1} weg={6} words={[{t: 'Minuten', at: w('Minuten') - 3, it: true, gold: true}]} />
                 </Feld>
               </>
             ) : null}
             <Laenge at={w('Verlängerung') - 2} out={w('oder') - 1} gx={VG.x} gy={VG.y} />
-            {f >= w('eine') && f < w('oder') + 10 ? (
-              <Feld y={240}>
-                <Line size={80} out={w('oder') - 4} weg={5} words={[{t: 'eine', at: w('eine')}, {t: 'tolle', at: w('tolle')}]} />
-                <Line size={134} weight={600} dur={11} out={w('oder') - 1} weg={6} words={[{t: 'Verlängerung', at: w('Verlängerung') - 3, it: true}]} color="#96660a" track={-0.02} />
+            {f >= w('tolle') && f < w('oder') + 6 ? (
+              <Feld y={246}>
+                <Line size={156} weight={600} dur={11} out={w('oder') - 2} weg={5} words={[{t: 'Verlängerung', at: w('Verlängerung') - 2, it: true}]} color="#96660a" track={-0.02} />
               </Feld>
             ) : null}
             {f >= w('oder') - 1 && f < S.nach + 3 ? (
-              <Feld y={240}>
-                <Line size={80} out={S.nach - 4} weg={6} words={[{t: 'oder', at: w('oder')}]} />
-                <Dichte size={138} at={w('Verdichtung') - 1} out={S.nach - 4} />
+              <Feld y={246}>
+                <div style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 26}}>
+                  <Line size={104} out={S.nach - 3} weg={5} words={[{t: 'oder', at: w('oder')}]} />
+                  <Dichte size={146} at={w('Verdichtung') - 2} out={S.nach - 3} />
+                </div>
               </Feld>
             ) : null}
-            {f >= S.nach && f < S.wirklich + 3 ? (
+            {f >= S.nach && f < S.wirklich + 10 ? (
               <Feld x={70} y={240} w={900}>
-                <Line align="left" size={122} out={S.wirklich - 4} weg={5} words={[{t: 'Je', at: w('je')}, {t: 'nach', at: w('nach')}]} />
-                <Line align="left" size={230} weight={600} lead={0.84} out={S.wirklich - 4} weg={5} words={[{t: 'Wunsch.', at: w('Wunsch'), it: true, gold: true}]} />
+                <Line align="left" size={122} out={S.wirklich + 4} weg={5} words={[{t: 'Je', at: w('je')}, {t: 'nach', at: w('nach')}]} />
+                <Line align="left" size={230} weight={600} lead={0.84} out={S.wirklich + 4} weg={5} words={[{t: 'Wunsch.', at: w('Wunsch'), it: true, gold: true}]} />
               </Feld>
             ) : null}
             {/* III. Drei Schritte */}
             {f >= S.wirklich && f < S.ueberzeugt ? (
               <Feld x={72} y={244} w={940}>
-                <Schritt n={1} at={S.wirklich + 1}>Auflegen.</Schritt>
+                <Schritt n={1} at={S.wirklich + 9}>Auflegen.</Schritt>
                 <Schritt n={2} at={S.einfach + 8}>Clips schließen.</Schritt>
                 <Schritt n={3} at={S.sehr + 1} gold>Fertig.</Schritt>
               </Feld>
@@ -152,7 +154,7 @@ export const Klicks: React.FC = () => {
             {/* IV. Andrea steht dafuer */}
             {f >= S.ueberzeugt ? (
               <Feld y={238}>
-                <Micro at={w('überzeugt') + 8} size={27} color={C.goldText} style={{textAlign: 'center', marginBottom: 8, fontFamily: MONO}}>Andrea, Haarmanufaktur Iserlohn</Micro>
+                <Micro at={w('überzeugt') + 4} size={37} color={C.goldText} style={{textAlign: 'center', marginBottom: 4, fontFamily: MONO, letterSpacing: '.09em'}}>Andrea, Haarmanufaktur Iserlohn</Micro>
                 <Line size={104} words={[{t: '„Ich', at: S.ueberzeugt + 1}, {t: 'bin', at: w('bin')}, {t: 'wirklich', at: w('wirklich', 1)}]} />
                 <Line size={200} weight={600} lead={0.88} words={[{t: 'überzeugt.“', at: w('überzeugt'), it: true, gold: true}]} />
               </Feld>
@@ -161,7 +163,7 @@ export const Klicks: React.FC = () => {
         }
         vorne={
           <>
-            {f < S.minuten ? <VSpur seite="back" src={src} at={4} dur={18} out={26} /> : null}
+            {f < S.minuten ? <VSpur seite="back" src={src} at={4} dur={18} out={29} /> : null}
             {f < S.minuten ? <ClipRinge src={src} an={KLICK} out={S.minuten - 7} r={58} /> : null}
             {cut.id === 'sehr' ? <VSpur seite="front" src={src} at={S.sehr} dur={13} /> : null}
           </>

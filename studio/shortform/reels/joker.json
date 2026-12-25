@@ -186,7 +186,7 @@
    "tiefe": 0.57
   }
  ],
- "abspann": 100,
+ "abspann": 106,
  "musik": {"datei": "bossa", "ab": 0, "db": -7, "duck": -9},
  "ton": [
   {"s": "seide", "f": 0, "db": -15},
@@ -201,8 +201,8 @@
   {"s": "tief", "wort": "Minute", "db": -11},
   {"s": "karte", "wort": "trotzdem", "plus": 1, "db": -8},
   {"s": "seide", "cut": "loesung", "db": -15},
-  {"s": "wusch", "ende": -9, "db": -12},
-  {"s": "marke", "ende": 10, "db": -6}
+  {"s": "wusch", "ende": -3, "db": -12},
+  {"s": "marke", "ende": 16, "db": -6}
  ],
  "nachlauf": 16,
  "stimme_db": 3.8

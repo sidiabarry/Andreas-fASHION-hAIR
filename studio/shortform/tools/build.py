@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from look import upscale, scharf, smooth, W, H
 from natur import Natur, Raum, lin, srgb
 from frei import Frei
+from stetig import stetig
 import zwickel
 cv2.setNumThreads(1)
 FPS = 30
@@ -238,7 +239,8 @@ def bilder(c, f0, n, nur=None):
     SP = [x[1] for x in R] if nur is not None else zwickel.ruhig([x[1] for x in R], [x[2] for x in R], [x[0] for x in R])      # ueber die Zeit beruhigt: keine Spalte, die von Bild zu Bild auf- und zugeht
     R = [x[0] for x in R]
     DW = [None] * len(w) if nur is not None else zwickel.gewicht([zwickel.ring(f, tief.klar, tief.v) for f in F])       # wie frei der Knopf am Sofa steht, ueber den Schnitt beruhigt
-    for j, f, fd, a, h8, g, af, sp, dw, tp in zip(w, F, FD, A0, HM, G, R, SP, DW, TP):
+    L = []
+    for j, f, a, h8, af, sp, dw, tp in zip(w, F, A0, HM, R, SP, DW, TP):              # erster Durchgang: was ist Motiv, was ist Haar
         m8 = voll(a, h8)
         if sp is not None: af, sp = zwickel.schliesse(af, sp); m8 = np.maximum(m8, sp * 255)   # geschlossene Spalten gehoeren zum Motiv; ob dort Haar steht, entscheidet der Look an der Farbe (Natur._bis_zur_hand)
         af, zu_ = zwickel.schwung(f, af, h8, frei, tp, c.get('auslauf', ()) if SCHWUNG else (), j)      # im Schwung verwischtes Haar laeuft weich aus; zu_: die Wand aus den Spitzen herausgerechnet
@@ -248,10 +250,18 @@ def bilder(c, f0, n, nur=None):
         if da is not None: af, m8 = np.maximum(af, da), np.maximum(m8, da * 255); zu_ = None if zu_ is None else zu_ * (1 - da)[..., None]
         look.streng, look.dazu = feld('haut', j, 4), haarteil(j)                      # "haut": hier liegt eine Hand oder ein Arm in der Haarmaske oder direkt daneben
         look.montur, look.lauf, look.lampe = feld('montur', j, 4), feld('verlauf', j, 8, 24), vieleck('lampe', j); look.wand = None if da is None or wd is None else vieleck(wandert, j, sanft)       # "montur": helle Kante der Montur, keine Haut. "verlauf": Haar endet vor gleich grauer Wand
-        O = look(f, m8, h8, gross(nr(j), fd)) if zu_ is None else look(np.clip(f + zu_, 0, 255), m8, h8, np.clip(gross(nr(j), fd) + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255))
+        karten = look.gewichte(f if zu_ is None else np.clip(f + zu_, 0, 255), m8, h8); L.append([af.astype(np.float16), None if zu_ is None else zu_.astype(np.float16), {q: v if v is None or np.isscalar(v) else v.astype(np.float16) for q, v in karten.items()}, look.hand])
+    if nur is None and STETIG:                                                        # ueber den ganzen Schnitt beruhigt: Wo der Film dasselbe zeigt, faellt auch dieselbe Entscheidung
+        null = lambda v: np.zeros(M[0].shape[:2], np.float16) if v is None else v; Q = stetig(F, [[x[0] for x in L], *([null(x[2][q]) for x in L] for q in ('w', 'naht', 'hell'))], STETIG)
+        for x, af, w_, naht, hell in zip(L, *Q):
+            x[0] = af.astype(np.float16); x[2].update(w=w_.astype(np.float16), **{q: v.astype(np.float16) for q, v in (('naht', naht), ('hell', hell)) if x[2][q] is not None})
+    for i, (j, f, fd, h8, g) in enumerate(zip(w, F, FD, HM, G)):                      # zweiter Durchgang: Farbe
+        af, zu_, karten, hand = L[i]; L[i] = None; af = af.astype(np.float32); karten = {q: v if v is None or np.isscalar(v) else v.astype(np.float32) for q, v in karten.items()}; b = gross(nr(j), fd)
+        if zu_ is not None: zu_ = zu_.astype(np.float32); f, b = np.clip(f + zu_, 0, 255), np.clip(b + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
+        O = look.faerben(f, b, karten)
         if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)
             klein = cv2.resize(O, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA)
-            neu = fx(klein, h8.astype(np.float32) / 255 * (1 if look.hand is None else 1 - look.hand), j, look.w)
+            neu = fx(klein, h8.astype(np.float32) / 255 * (1 if hand is None else 1 - hand), j, look.w)
             if neu is not klein: O = np.clip(O * cv2.resize((neu + 6) / (klein + 6), (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
         yield O, af, tief(g)
 
@@ -264,6 +274,7 @@ _ohr = os.path.dirname(os.path.abspath(__file__)) + '/../src/data/ohrring.json'
 OHR = json.load(open(_ohr))['bahn'] if os.path.exists(_ohr) else {}         # Bild der Originaldatei -> Mittelpunkte der Ohrringe (tools/ohrring.py)
 SPALT = os.environ.get('SPALT', '1') != '0'                                 # schmale Spalten zwischen Haar und Hand schliessen (zwickel.spalt); SPALT=0 = aus
 WAND = float(os.environ.get('WAND', 6))                                     # so weich (Quellpixel) geht das Haargold am Rand eines wandernden "ohne" in die Wand ueber
+STETIG = int(os.environ.get('STETIG', 3))                                    # so viele Bilder davor und danach zaehlen beim Beruhigen mit (stetig.py); STETIG=0 = aus
 SCHWUNG = os.environ.get('SCHWUNG', '1') != '0'                             # verwischte Haarspitzen gehen weich in den Raum ueber (zwickel.schwung); SCHWUNG=0 = aus
 SCHAERFE = json.loads(os.environ.get('SCHAERFE', '[0.8, 0.3, 1.5]'))      # Schaerfe der hochgerechneten Bilder (look.scharf): fein, mittel, Schwelle; [0, 0, 0] = aus
 

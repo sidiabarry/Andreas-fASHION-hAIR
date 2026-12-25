@@ -1,10 +1,11 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {C, EASE, EASE_IO, MONO, SERIF, ramp} from '../brand';
+import {C, EASE, EASE_IO, MONO, SERIF, mix, ramp} from '../brand';
 
 /** Goldfolie: Verlauf, dessen Glanz langsam ueber die Buchstaben zieht */
 export const foil = (f: number, from = 0, speed = 1): React.CSSProperties => ({
-  backgroundImage: 'linear-gradient(102deg, #5e3c02 0%, #7a5006 26%, #96680b 41%, #d9aa3f 50%, #96680b 59%, #7a5006 74%, #5e3c02 100%)',     // tiefes Altgold: bleibt vor Tuer UND goldenem Bild lesbar
+  // tiefes Altgold: bleibt vor Tuer UND goldenem Bild lesbar (breiter Glanz hoechstens #a37410 = 3,5:1 zur Wand). Der helle Blitz in der Mitte ist schmaler als ein Buchstabe.
+  backgroundImage: 'linear-gradient(102deg, #5e3c02 0%, #7a5006 26%, #8f630a 41%, #a37410 49.2%, #e2bd63 49.8%, #e2bd63 50.2%, #a37410 50.8%, #8f630a 59%, #7a5006 74%, #5e3c02 100%)',
   backgroundSize: '320% 100%',
   backgroundPosition: `${100 - (((f - from) * speed * 1.15 + 14) % 130)}% 0`,
   WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent', color: 'transparent',
@@ -28,7 +29,7 @@ export const Line: React.FC<{words: Word[]; size: number; out?: number; color?: 
         const p = ramp(f, w.at, dur, EASE);
         const sz = size * (w.s ?? 1);
         return (
-          <span key={i} style={{display: 'inline-block', clipPath: `inset(-35% -12% ${p >= 1 ? -40 : -8}% -12%)`, marginRight: i < words.length - 1 ? size * 0.2 : 0, marginLeft: w.dx ?? 0}}>
+          <span key={i} style={{display: 'inline-block', clipPath: `inset(-35% -12% ${p > 0.995 ? -40 : mix(-8, -40, Math.min(1, Math.max(0, (p - 0.72) / 0.24)))}% -12%)`, marginRight: i < words.length - 1 ? size * 0.2 : 0, marginLeft: w.dx ?? 0}}>
             <span style={{display: 'inline-block', padding: '0.06em 0.05em 0.16em', margin: '-0.06em -0.05em -0.16em', fontFamily: SERIF, fontWeight: weight, fontStyle: w.it ? 'italic' : 'normal', fontSize: sz, letterSpacing: `${track + (1 - p) * 0.05}em`, color,
               transform: `translateY(${(1 - p) * 104}%) rotate(${(1 - p) * 3.2}deg)`, transformOrigin: '0 100%', opacity: p > 0.001 ? 1 : 0, ...(w.gold ? {...foil(f, w.at), filter: PRAEGUNG_GOLD} : {textShadow: PRAEGUNG})}}>
               {w.t}

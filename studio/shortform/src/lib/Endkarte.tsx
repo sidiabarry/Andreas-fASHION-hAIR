@@ -13,7 +13,8 @@ const LAGE: Record<Foto, {w: number; left: number; top: number; v: string}> = {
 };
 
 /**
- * Abspann mit dem echten Atelierfoto vor dem Atelier hinter Milchglas. e = Frame, ab dem die Karte das Bild ganz bedeckt.
+ * Abspann mit dem echten Atelierfoto vor dem Atelier hinter Milchglas. e = Frame, ab dem die Karte das Bild ganz bedeckt; erst dann
+ * erscheint das Foto, sonst stuenden Filmhaar und Foto kurz nebeneinander.
  * oben = Oberkante des Textblocks. Der Block (Titel, Fakten, Preis, Adresse) ist mit Fakten- und Preiszeile 488 px hoch und endet
  * so bei y = 1500: Darunter liegen bei Instagram und TikTok Name, Beschriftung und Ton (je nach Quelle 280 bis 420 px).
  */
@@ -26,9 +27,9 @@ export const Endkarte: React.FC<{at: number; foto: Foto; titel: React.ReactNode;
   return (
     <VBlende at={at}>
       <Milchglas />
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '540px 640px', WebkitMaskImage: blende, maskImage: blende}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '540px 640px', WebkitMaskImage: blende, maskImage: blende, opacity: ramp(f, e - 1, 9)}}>
         <Img src={staticFile(`gemeinsam/v-topper-${foto}.webp`)} style={{position: 'absolute', left: L.left, top: L.top, width: L.w}} />
-        <Strand d={L.v} at={e - 4} dur={18} w={6} hairs={2} spread={4} />
+        <Strand d={L.v} at={e + 1} dur={18} w={6} hairs={2} spread={4} />
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 236}}><Kopfzeile at={at + 8} /></div>
       <div style={{position: 'absolute', left: 0, right: 0, top: oben, textAlign: 'center'}}>
