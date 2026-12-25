@@ -34,7 +34,7 @@ f = cv2.resize(np.clip(next(iter(bau['bilder'](c0, f0, n0, [k])))[0], 0, 255).as
 at = cv2.imread(foto); ah, aw = at.shape[:2]
 ab = at[int(.50 * ah):int(.86 * ah), int(.30 * aw):int(.30 * aw) + int(.36 * ah * b / h)]
 BILD = [('Im Atelier fotografiert', 'das echte Stück, Mittel aus zwei Fotos', uri(cv2.resize(ab, (b * 2, h * 2), interpolation=cv2.INTER_AREA if ab.shape[0] > h * 2 else cv2.INTER_CUBIC)), WEGE[0][4]),
-        ('Handyvideo, unbearbeitet', f'silbergrau, Median aus {len(P)} Szenen', uri(roh[y:y + h, x:x + b]), R), ('Unser Reel', f'Weißabgleich und Belichtung, {len(P)} Szenen', uri(f[y:y + h, x:x + b]), F)]
+        ('Handyvideo, unbearbeitet', f'silbergrau, Median aus {len(P)} Szenen', uri(roh[y:y + h, x:x + b]), R), ('Unser Reel', f'farbkorrigiert, Median aus {len(P)} Szenen', uri(f[y:y + h, x:x + b]), F)]
 karten = ''.join(f'<figure><div class="b" style="background-image:url({u})"></div><figcaption><b>{t}</b><span>{s}</span><i>L* {de(l[0],0)} &nbsp;a* {de(l[1])} &nbsp;b* {de(l[2])}</i></figcaption></figure>' for t, s, u, l in BILD)
 # ---- 2. Punkte mit Unsicherheit auf der Blau-Gelb-Achse
 W2, x0, x1 = 1360, 470, 1330; X = lambda q: x0 + (q + 6) / 38 * (x1 - x0); zeilen = []; y = 46; Z = 66; H2 = y + Z * 6 + 78
@@ -69,7 +69,7 @@ h2{{font:600 46px/1.1 CG,serif;margin:70px 0 6px}} p.s{{color:{MUT};margin-botto
 .t{{font:400 20px G;fill:{MUT}}} .n{{font:560 23px G;fill:{INK}}} .u{{font:400 18px G;fill:{MUT}}} .w{{font:600 24px G;fill:{INK};font-variant-numeric:tabular-nums}} .leg{{display:flex;gap:34px;margin:0 0 22px;color:{MUT};font-size:20px}} .leg span{{display:flex;align-items:center;gap:12px}} .leg i{{width:34px;height:4px;border-radius:2px}}
 .f{{margin-top:56px;padding-top:24px;border-top:1px solid {LIN};font-size:19px;color:{MUT};line-height:1.5}}</style>
 <h1>So kam die <i>echte Haarfarbe</i> zurück</h1>
-<p class="lead">V-Topper, 46 cm, Dunkelblond mit hellen Reflexen. Das Handy hat das Haar im Fensterlicht <b>silbergrau</b> gefilmt. Vier Messwege zeigen, wie golden es wirklich ist. Ein Weißabgleich nur auf dem Haarteil holt diesen Farbton zurück, eine Belichtungskorrektur nimmt dem Haar die Überbelichtung. <b>Strähnen und Glanz bleiben, wie sie gefilmt wurden.</b> Keine Strähne ist erfunden oder nachgezeichnet.</p>
+<p class="lead">V-Topper, 46 cm, Dunkelblond mit hellen Reflexen. Das Handy hat das Haar im Fensterlicht <b>silbergrau</b> gefilmt. Vier Messwege zeigen, wie golden es wirklich ist. Ein Weißabgleich nur auf dem Haarteil holt diesen Farbton zurück, eine Belichtungskorrektur nimmt ihm die Überbelichtung. Dunkle Strähnen sind wieder warm, helle etwas kühler, so wie am echten Stück gemessen. <b>Jede Strähne liegt dort, wo sie gefilmt wurde.</b> Keine ist erfunden oder nachgezeichnet.</p>
 <div class="r">{karten}</div>
 <h2>Der Goldton liegt jetzt dort, wo die Messungen ihn sehen</h2><p class="s">Gelbanteil b* im CIELAB-Farbraum. Null ist neutral, links davon wird es bläulich, rechts goldener. Hell beleuchtete Szenen liegen etwas weiter rechts: Bei gleichem Farbton wächst der Gelbanteil mit der Helligkeit.</p>
 <svg width="{W2}" height="{H2-40}" viewBox="0 -14 {W2} {H2-40}">{s}</svg>

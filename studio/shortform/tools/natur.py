@@ -11,7 +11,9 @@ Alles: ein gemeinsamer, leichter Abgleich (weniger Lampengelb in den hellen Waen
 
 Woher der Gewinn kommt: Im Mittel aller Szenen liegt das rohe Haar bei L* 67 / a* 0,6 / b* -0,5 (Fensterlicht, die Kamera
 gleicht auf die Lampe ab). Das echte Stueck ist dunkelblond mit hellen Reflexen (docs/HAARFARBE-422.md). ZIEL ist dieselbe
-Helligkeit mit der Farbe des echten Stuecks.
+Helligkeit mit der Farbe des echten Stuecks. Fensterlicht und Lampe mischen sich auf dem Haar je Szene anders, dazu stellt das Handy seinen Weissabgleich
+nach (dieselbe Wandstelle liegt im Rohvideo zwischen a* 6 und 10). Das Haar kippt dadurch von Szene zu Szene zwischen roetlich und oliv, obwohl es dasselbe Stueck ist. Das Feld "weiss" des Schnitts sagt deshalb, um wie viel das rohe Haar dieser Szene roeter und
+gelber ist als ROH ([a*, b*]). Es ist je Szene ein fester Wert, nichts pumpt. farbprobe.py misst nach und schlaegt den Wert vor.
 
 Belichtung: Das Handy belichtet auf die dunkle Kleidung, das Haarteil steht dadurch rund eine Blende zu hell im Bild (im Film
 je Szene L* 59 bis 79, das echte Stueck liegt je nach Messweg bei 48 bis 55). `tiefe` nimmt deshalb nur das Haarteil zurueck, je Szene
@@ -64,9 +66,9 @@ def abgleich(f):
 
 class Natur(Look):
     """natur(bild, maske, haar): maske = Person und Haarteil, haar = Maske des Haarteils. Danach steht in self.w das Gewicht je Pixel."""
-    def __init__(self, farbe=1.0, tiefe=.5, hoch=.25, glanz=.55, eben=.8, ruhe=5.0, **kw):
+    def __init__(self, farbe=1.0, tiefe=.5, hoch=.25, glanz=.55, eben=.8, ruhe=5.0, weiss=(0., 0.), **kw):
         super().__init__(**kw)
-        self.g = gewinn(kraft=farbe); self.tiefe, self.hoch, self.glanz, self.eben, self.ruhe = tiefe, hoch, glanz, eben, ruhe; self.hoehe = None
+        self.g = gewinn(roh=(ROH[0], ROH[1] + weiss[0], ROH[2] + weiss[1]), kraft=farbe); self.tiefe, self.hoch, self.glanz, self.eben, self.ruhe = tiefe, hoch, glanz, eben, ruhe; self.hoehe = None
         self.montur = self.lauf = self.lampe = self.wand = None      # Felder "montur", "verlauf", "lampe" und wanderndes "ohne", ebenso
         self.dazu = None                                             # Felder "haarteil" fuer das naechste Bild (build.py setzt sie), siehe _nachtrag
 
