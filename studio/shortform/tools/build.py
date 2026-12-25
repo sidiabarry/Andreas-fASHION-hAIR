@@ -319,6 +319,20 @@ def schneide(job):
     vr.stdin.close(); vr.wait()
     return f"{c['id']} {n}"
 
+def verteile(f, jobs, kerne):
+    """Jeder Schnitt laeuft in einem eigenen Prozess, hoechstens `kerne` zugleich: Danach gehoert sein Speicher wieder dem Rechner (ein langer Schnitt braucht 3 bis 4 GB).
+    Nimmt das System einem Prozess das Leben, weil der Speicher nicht reicht, laufen die anderen Schnitte zu Ende, und der Bau bricht mit den Namen der fehlenden ab."""
+    from multiprocessing import get_context
+    from multiprocessing.connection import wait
+    ctx = get_context('fork'); offen, laeuft, fehlt = list(jobs), {}, []
+    while offen or laeuft:
+        while offen and len(laeuft) < kerne: j = offen.pop(0); p = ctx.Process(target=f, args=(j,)); p.start(); laeuft[p.sentinel] = p, j
+        for s in wait(list(laeuft)):
+            p, j = laeuft.pop(s); p.join()
+            if p.exitcode: fehlt.append(j[1]['id']); print(f"{j[1]['id']} abgebrochen, Code {p.exitcode}", '(zu wenig Speicher?)' if p.exitcode == -9 else '', flush=True)
+            else: yield j
+    if fehlt: raise SystemExit(f"Diese Schnitte fehlen: {', '.join(fehlt)}. Nur sie neu bauen: NUR={','.join(fehlt)}, mit weniger KERNE.")
+
 def probe(job):
     """Drei Bilder je Schnitt: oben vor dem unscharfen Raum, unten auf Pink (Freistellung)."""
     i, c, start, f0, n = job; R = []
@@ -341,8 +355,7 @@ if __name__ == '__main__' and not os.environ.get('NUR_META'):
         while len(R) % 4: R.append(np.zeros_like(R[0]))
         R = [r if r.shape[1] == R[0].shape[1] else cv2.copyMakeBorder(r, 0, 0, 0, R[0].shape[1] - r.shape[1], cv2.BORDER_CONSTANT) for r in R]
         cv2.imwrite(os.environ['PROBE'], np.vstack([np.hstack(R[i:i + 4]) for i in range(0, len(R), 4)])); sys.exit()
-    with Pool(int(os.environ.get('KERNE', 3))) as pool:
-        for r in pool.imap_unordered(schneide, sorted([j for j in jobs if not nur or j[1]['id'] in nur], key=lambda j: -j[4])): print(spec['id'], r, flush=True)
+    for j in verteile(schneide, sorted([j for j in jobs if not nur or j[1]['id'] in nur], key=lambda j: -j[4]), int(os.environ.get('KERNE', 3))): print(spec['id'], j[1]['id'], j[4], flush=True)
     open(f'{seg}/raum.txt', 'w').write(''.join(f"file '{i:02d}-raum.mp4'\n" for i in range(len(jobs))))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', f'{seg}/raum.txt', '-c', 'copy', '-movflags', '+faststart', f'{out}/raum.mp4'], check=True)
 words = []

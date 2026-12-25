@@ -17,7 +17,7 @@ gelber ist als ROH ([a*, b*]). Es ist je Szene ein fester Wert, nichts pumpt. fa
 
 Belichtung: Das Handy belichtet auf die dunkle Kleidung, das Haarteil steht dadurch rund eine Blende zu hell im Bild (im Film
 je Szene L* 59 bis 79, das echte Stueck liegt je nach Messweg bei 48 bis 55). `tiefe` nimmt deshalb nur das Haarteil zurueck, je Szene
-so weit, dass es ueberall gleich hell wirkt (Feld "tiefe" des Schnitts, L* 47 bis 54). Der Faktor ist fuer mittlere und helle Toene fast
+so weit, dass es ueberall aehnlich hell wirkt (Feld "tiefe" des Schnitts; danach L* 49 bis 62, Median 54). Der Faktor ist fuer mittlere und helle Toene fast
 derselbe: Nimmt man die Glanzlichter ganz aus (alte Fassung), wird der Abstand zwischen Straehnen groesser als im rohen Film, und das Haar sieht
 aus wie Satin. Die Farbe folgt der Helligkeit wie am echten Stueck: dunkle Straehnen warm, helle fast aschig (_straehnen).
 Das ist eine Belichtungskorrektur, keine Umfaerbung: im Mittel derselbe Farbton, dieselbe Struktur.

@@ -178,6 +178,8 @@ Nur eine Szene neu bauen:
 NUR=joker KERNE=4 python tools/build.py reels/joker.json $Q public $W
 ```
 
+`KERNE` nach dem Speicher wählen: Jeder Schnitt läuft in einem eigenen Prozess und liegt dabei ganz im Speicher, ein langer (110 Bilder) braucht rund 3,5 GB. Reicht es nicht, bricht der Bau ab und nennt die Schnitte, die fehlen. Dann nur diese mit `NUR` und weniger `KERNE` neu bauen.
+
 Löcher im Motiv suchen, bevor gerendert wird (rund 15 Sekunden je Reel). Die Bögen zeigen links das Rohbild, rechts die Deckung. Darüber stehen Schnitt, Bilder im Schnitt und Ort in Quellpixeln, das sind genau die Zahlen für ein Feld (`schutz`, `fest`, `roh`). Die meisten Funde sind echte Lücken, das entscheidet nur ein Blick auf das Bild:
 
 ```bash
