@@ -185,9 +185,9 @@ def haerchen(f, a, frei, ohren=(), oben=45, tief=120, weit=30):
     nur, wo Wand und schwarzes Haar zusammen das Bild erklaeren: Haarteil, Hand und Haut haben eine andere Farbe und bleiben, wie sie sind. Ohrringe sind ausgespart.
     Gibt (Deckung, Aufschlag aufs Bild) zurueck: Unter der Deckung steht dort die Haarfarbe ohne das Beige der Wand. Es kommt nichts dazu, was nicht gefilmt ist."""
     F = f.astype(np.float32); lum = F @ _Y; dunkel = ((a > .5) & (lum < 62) & (F.max(2) - F.min(2) < 34)).astype(np.uint8); dunkel[600:] = 0      # darunter liegt schwarze Kleidung
-    n, l, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(dunkel, cv2.MORPH_OPEN, el(9))); gut = [k for k in range(1, n) if st[k, 4] > 1200 and st[k, 1] < 470 and st[k, 0] + st[k, 2] < f.shape[1] - 3]      # ein Aermel kommt vom rechten Bildrand, der Kopf nie
+    n, l, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(dunkel, cv2.MORPH_OPEN, el(9))); gut = [k for k in range(1, n) if st[k, 4] > 1200 and st[k, 1] < 470 and st[k, 0] + st[k, 2] < f.shape[1] - 3]      # ein Aermel kommt vom Bildrand, der Kopf nie: Rechts zaehlt so ein Fleck gar nicht, links nur, wenn es keinen anderen gibt
     if not gut: return a, None
-    k = max(gut, key=lambda k: st[k, 4]); kopf = (l == k); y0 = int(st[k, 1]); zone = cv2.dilate(kopf.astype(np.uint8), el(2 * weit + 1)).astype(np.float32); zone[:max(y0 - oben, 0)] = 0; zone[y0 + tief:] = 0
+    k = max(gut, key=lambda k: (st[k, 0] > 3, st[k, 4])); kopf = (l == k); y0 = int(st[k, 1]); zone = cv2.dilate(kopf.astype(np.uint8), el(2 * weit + 1)).astype(np.float32); zone[:max(y0 - oben, 0)] = 0; zone[y0 + tief:] = 0
     for x, y, *_ in ohren: cv2.circle(zone, (round(x), round(y)), 16, 0, -1)
     zone = cv2.GaussianBlur(zone, (0, 0), 4) * cv2.erode(frei.v.astype(np.uint8), el(3)); G = frei.p * frei.abgleich(F, (a * 255).astype(np.uint8)); hell = G @ _Y; schwarz = float(np.percentile(lum[kopf], 20))
     d = np.clip((hell - lum) / np.maximum(hell - schwarz, 30), 0, 1); rest = np.abs(F - G - d[..., None] * (schwarz - G)).max(2); echt = zone * (1 - glatt(cv2.GaussianBlur(rest, (0, 0), .7), 14, 26)) * glatt(hell, 60, 90)
@@ -361,23 +361,24 @@ def schwung(f, a, haar, frei, v, felder=(), k=0):
     o = w * (1 - anteil); zu = drin * o * anteil / np.maximum(1 - o, .03)                                               # gezeigte Farbe = (Bild - o * Raum) / (1 - o); wo nur Raum ist, bleibt er Raum
     return (a * _VOR(1 - w * (1 - anteil * rand))).astype(np.float32), cv2.GaussianBlur(np.clip(zu, 0, 1)[..., None] * D, (0, 0), .8).astype(np.float32)
 
-def faser(f, a, w, feld, lang, quer=3, stark=1., schmal=17):
+def faser(f, a, w, feld, lang, quer=3, haut=0, stark=1., schmal=17):
     """Verwischte Haarspitzen vor einer Wandluecke. Die Regeln davor finden, wo Haar aufhoert und Wand anfaengt, und ziehen dort eine Kante: Die Luecke sieht aus wie ausgestanzt.
     Gefilmt laeuft das Haar im Schwung lang aus, Straehne fuer Straehne. Im Feld ("faser", siebte Zahl = Laenge in Quellpixeln, achte = Weichheit quer dazu) wird die Deckung deshalb laengs der Straehnen gemittelt
     (Richtung aus dem Rohbild, Strukturtensor im Haar ueber der Kante), und wo dort eine helle Straehne steht, reicht sie tiefer. Gemittelt wird nur zwischen Haar und Wand: Schwarzer Stoff,
-    Haut und Stecker behalten ihre Kante. Das Haargewicht w laeuft mit, damit die duennen Spitzen haarfarben bleiben. Ein schmaler Streifen "Haar" zwischen Luecke und Schuerze oder Hand ist
+    kraeftige Hautfarbe und Stecker behalten ihre Kante. Blasse Haut im Fensterlicht ist aber so hell und grau wie die Wand. Liegt eine Hand im Feld, nimmt haut = 1 (neunte Zahl) alles aus, was voll deckt, kein Haar ist und einen Hauch Rot hat. Das Haargewicht w laeuft mit, damit die duennen Spitzen haarfarben bleiben. Ein schmaler Streifen "Haar" zwischen Luecke und Schuerze oder Hand ist
     keine Straehne, sondern verfaerbte Wand an der Stoffkante: Er faellt vorher weg. Gibt (Deckung, Haargewicht)."""
     g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); hell = g @ np.array([.114, .587, .299], np.float32); ok = (glatt(hell, 70, 110) * (1 - glatt(g[..., 2] - g[..., 1], 16, 28))).astype(np.float32)
     ys, xs = np.nonzero(feld > .5)
     if not len(ys): return a, w
+    if haut: lab = cv2.cvtColor(cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.2) / 255, cv2.COLOR_BGR2LAB); ok *= 1 - cv2.GaussianBlur((glatt(lab[..., 1], 3.5, 5.5) * glatt(lab[..., 0], 50, 60) * (1 - glatt(w, .15, .5)) * glatt(a, .8, .95)).astype(np.float32), (0, 0), .8)
     haar = ((a > .5) & (w > .5)).astype(np.uint8); duenn = (haar > 0) & (cv2.morphologyEx(haar, cv2.MORPH_OPEN, el(schmal)) == 0) & (feld > .3)
     neben = lambda x: cv2.dilate(x.astype(np.uint8), el(7)) > 0; _, l, st, _ = cv2.connectedComponentsWithStats(duenn.astype(np.uint8), connectivity=8); luecke, stoff = neben((a < .4) & (ok > .5)), neben(ok < .3)
     rest = np.isin(l, [i for i in np.setdiff1d(np.unique(l[duenn & luecke]), [0]) if st[i, 4] > 25 and (stoff & (l == i)).sum() > .3 * st[i, 4]])
     if rest.any(): a = (a * (1 - cv2.GaussianBlur(cv2.dilate(rest.astype(np.uint8), el(3)).astype(np.float32), (0, 0), 1.2) * glatt(hell, 60, 90))).astype(np.float32)
     nah = cv2.dilate((feld > .5).astype(np.uint8), np.ones((121, 61), np.uint8)) * a * w; dx, dy = (cv2.Sobel(hell, cv2.CV_32F, *o, ksize=3) for o in ((1, 0), (0, 1))); xx, yy, xy = ((nah * q).sum() for q in (dx * dx, dy * dy, dx * dy))
-    grad = float(np.clip(.5 * np.degrees(np.arctan2(2 * xy, xx - yy)), -35, 35) * glatt(np.hypot(xx - yy, 2 * xy) / max(xx + yy, 1e-3), .1, .3))      # Neigung der Straehnen gegen die Senkrechte
-    M = cv2.getRotationMatrix2D((float(xs.mean()), float(ys.mean())), grad, 1); gr = a.shape[::-1]
-    def lauf(x, q, l): return cv2.warpAffine(cv2.GaussianBlur(cv2.warpAffine(x.astype(np.float32), M, gr, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), (0, 0), q, sigmaY=l), M, gr, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    grad = .5 * np.degrees(np.arctan2(2 * xy, xx - yy)); grad = float(np.clip(grad, -35, 35) * (1 - glatt(abs(grad), 45, 75)) * glatt(np.hypot(xx - yy, 2 * xy) / max(xx + yy, 1e-3), .1, .3))      # Neigung der Straehnen gegen die Senkrechte. Fast waagerechte zaehlen als senkrecht, sonst kippt die Richtung von Bild zu Bild zwischen -35 und 35
+    mx, my = float(xs.mean()), float(ys.mean()); r = int(np.hypot(np.ptp(xs) / 2, np.ptp(ys) / 2) + 4 * lang) + 8; M = cv2.getRotationMatrix2D((mx, my), grad, 1); M[:, 2] += r - mx, r - my; gr = a.shape[::-1]      # gedreht wird auf einer Flaeche, auf die das ganze Feld passt. Am Bildrand fielen sonst Ecken heraus
+    def lauf(x, q, l): return cv2.warpAffine(cv2.GaussianBlur(cv2.warpAffine(x.astype(np.float32), M, (2 * r, 2 * r), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), (0, 0), q, sigmaY=l), M, gr, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
     A = a * ok; n = lauf(A, quer, lang); b = n / np.maximum(lauf(ok, quer, lang), 1e-3); w2 = np.where(n > 1e-3, lauf(w * A, quer, lang) / np.maximum(n, 1e-3), w)
     s = lauf(hell, 1.2, 14) - lauf(hell, 7, 14); b = np.clip(b + stark * b * (1 - b) * np.clip(s / 5, -1, 1), 0, 1); m = feld * ok
     return (a + m * (b - a)).astype(np.float32), (w + m * (w2 - w)).astype(np.float32)
