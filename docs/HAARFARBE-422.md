@@ -1,6 +1,6 @@
 # Haarfarbe V-Topper, Artikel 422
 
-Stand: 24. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer.
+Stand: 25. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer.
 
 **Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,8, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück: 30 Szenen nachgemessen, Farbabstand im Median 1,1, größter Wert 2,15. Im Rohvideo waren es 13,8 bis 23,6.
 
@@ -29,7 +29,7 @@ Die erste Fassung hat jedes Haarpixel auf eine Zielkurve gesetzt. Das traf den M
 1. **Weißabgleich mit drei festen Faktoren, in linearem Licht:** Rot × 1,39, Grün × 0,94, Blau × 0,446. Sie führen das Haar aus dem Rohvideo (L* 67,3, a* 0,6, b* −0,5) auf den Farbton des echten Stücks bei dieser Helligkeit. Eingetragen in `studio/shortform/tools/natur.py` als `ROH` und `ZIEL`.
 2. **Belichtung im Haarteil:** Die mittleren Töne gehen um bis zu eine Blende zurück, Glanzlichter und Schatten bleiben. Im Median liegt das Haar danach bei L* 52,6 statt 67,4. Das ist eine Entscheidung und keine Messung (siehe Grenzen).
 3. **Warum `ZIEL` bei b* 28 steht und nicht bei 25:** Glanzlichter bekommen bewusst weniger Farbe, die Belichtungskorrektur nimmt weitere Sättigung. Mit b* 25 lag die Sättigung im fertigen Film rund ein Neuntel unter dem Mittel der Messwege. Mit b* 28 trifft sie es (0,32, echtes Stück 0,32).
-4. **Nur auf dem Haarteil**, mit weicher Maske. Haut, Andreas eigenes Haar, Clips, Kleidung und Raum bleiben, wie sie sind.
+4. **Nur auf dem Haarteil**, mit weicher Maske. Die Clips gehören dazu und laufen durch denselben Weißabgleich. Haut, Fingernägel, Andreas eigenes Haar, Kleidung und Raum bleiben, wie sie sind.
 5. **Strähnen bleiben Strähnen.** Der Unterschied zwischen hellen und dunklen Strähnen ist nach der Korrektur mindestens so groß wie vorher (Streuung der Helligkeit im Haar vorher 6,2 bis 12,7, nachher 6,3 bis 13,8).
 6. **Glanz bleibt Glanz.** Glanzlichter bleiben hell. Großflächige Stiche durch das Mischlicht werden zu 80 % ausgeglichen. Farbrauschen wird über wenige Pixel gemittelt.
 7. **Nichts wird gemalt.** Keine erfundenen Strähnen, kein Verlauf, keine Zielkurve.
@@ -60,6 +60,22 @@ Verglichen wird mit dem echten Stück bei der Belichtung des jeweiligen Bildes (
 Gemessen wird je Szene an fünf Bildern, nur in den Längen des Haars, ohne Ansatz, Montur und Clips.
 
 Reel 3 färbt das Haar nicht mehr um. Die Wunschfarben stehen dort als gezeichnete Mustersträhne in der Schrift, das gefilmte Haar bleibt in jeder Szene das echte Stück.
+
+## Gegenprobe: die Clips
+
+Die fünf Clips liegen im selben Licht wie das Haar, und ihre echte Farbe steht auf dem Atelierfoto: champagnerfarbenes Metall, kein Weiß. Trifft der Weißabgleich das Haar, muss er auch die Clips treffen.
+
+| | L* | a* | b* |
+|---|---|---|---|
+| Echte Clips (Atelierfoto, Mittel aus fünf) | 79,9 | −3,2 | 19,1 (14,0 bis 24,9) |
+| Clips im Rohvideo (fünf Bilder aus Reel 1 und 2) | 88,4 bis 90,2 | −5,3 bis −1,9 | −8,7 bis −5,6 |
+| Clips nach dem Weißabgleich | 85,4 bis 89,0 | 0,2 bis 1,7 | 19,8 bis 21,0 |
+
+Der Gelbanteil landet beim echten Wert. Die Clips bleiben 6 bis 9 Stufen heller als auf dem Foto (Belichtung des Handys) und 3 bis 5 Stufen weniger grün.
+
+Ganz unabhängig ist die Probe nicht: Messweg 4 benutzt Clips und Montur als Bezug und geht mit 28 % in den Zielwert ein. Ohne diesen Weg läge der Zielwert bei b* 19,5 statt 20,2, der Unterschied ist also klein.
+
+Bis zum 25. Dezember ließ die Korrektur die Clips aus. Sie standen dadurch weiß im Bild, und dieselbe Ausnahme traf helle Haarkanten. Beides ist behoben.
 
 ## Grenzen
 

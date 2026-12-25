@@ -57,6 +57,7 @@ class Natur(Look):
     def __init__(self, farbe=1.0, tiefe=.5, glanz=.55, eben=.8, ruhe=5.0, **kw):
         super().__init__(**kw)
         self.g = gewinn(kraft=farbe); self.tiefe, self.glanz, self.eben, self.ruhe = tiefe, glanz, eben, ruhe
+        self.dazu = None                                             # Felder "haarteil" fuer das naechste Bild (build.py setzt sie), siehe _nachtrag
 
     def eichen(self, bilder, masken):
         return None                                                  # fester Gewinn: nichts zu messen, nichts kann pumpen
@@ -73,9 +74,32 @@ class Natur(Look):
         L, A, B = fein[..., 0], fein[..., 1], fein[..., 2]
         wie = smooth(L, 50, 58) * (1 - smooth(L, 82, 87)) * (1 - smooth(A, 3.0, 5.0)) * (1 - smooth(grob, 3.5, 5.5)) * (1 - smooth(B, 4, 8)) * smooth(B, -14, -10)
         if self.streng is not None: wie = wie * (1 - smooth(self.streng, .02, .1))
-        kern = z.copy(); el = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+        kern = z.copy(); ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)); el = ell(5)
         for _ in range(weit): z = np.maximum(kern, np.minimum(cv2.dilate(z, el), wie))
-        return z
+        # Einzelne Straehnen vor schwarzem Stoff: zwischen ihnen und dem Haar liegt eine dunkle Luecke, ueber die nichts waechst. Sie blieben als
+        # heller, blaeulicher Strich an der Haarkante stehen. Schmal, heller als der Stoff daneben, farblos wie rohes Haar, hoechstens 2 * weit Quellpixel entfernt.
+        stoff = 1 - smooth(cv2.erode(L, ell(9)), 26, 38)
+        faden = smooth(L, 34, 46) * (1 - smooth(L, 86, 92)) * (1 - smooth(A, 2.0, 4.5)) * (1 - smooth(grob, 3.5, 5.5)) * (1 - smooth(B, 2, 6)) * smooth(B, -16, -12) * stoff
+        if self.streng is not None: faden = faden * (1 - smooth(self.streng, .02, .1))
+        return np.maximum(z, np.minimum(cv2.dilate(kern, ell(4 * weit + 1)), faden))
+
+    def _nachtrag(self, f):
+        """Felder "haarteil" des Schnitts (self.dazu = Maske und Grenze, je Bild): gepruefte Stellen, an denen die verfolgte Haarmaske ein Stueck des
+        Haarteils auslaesst, etwa die Montur mit ihren Clips zwischen den Fingern, Haar zwischen zwei Fingern oder lose Straehnen vor dem Aermel. Dort
+        zaehlt zum Haar, was wie rohes Haar aussieht: farblos bis blaeulich (a* und b* unter der Grenze, sonst 4) und heller als schwarzer Stoff.
+        Haut (a* ab 8), Naegel, Ring und Leder sind roetlich oder gelb und bleiben."""
+        d, g = self.dazu; lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), 1.0) / 255, cv2.COLOR_BGR2LAB); L, A, B = lab[..., 0], lab[..., 1], lab[..., 2]
+        q = smooth(L, 34, 46) * (1 - smooth(A, g - 2.5, g)) * (1 - smooth(B, g - 4, g))
+        ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)); nagel = cv2.morphologyEx(self._naegel(f), cv2.MORPH_CLOSE, ell(13))      # der weisse Glanz mitten auf einem Nagel gehoert zum Nagel
+        return cv2.dilate(q * (1 - nagel), ell(3)) * d * (1 - nagel)
+
+    def _naegel(self, f):
+        """Fingernaegel, die in der Haarmaske liegen: hell und rosa. Sie behalten ihre Farbe. Der Kern eines Nagels ist deutlich rosa (a* ab 9), von dort
+        aus gilt die Ausnahme bis zu seinem Rand und Glanzlicht (a* ab 5). Haar ist so hell nie so rosa; vom Lampenlicht roetliches Haar ist zugleich gelb."""
+        lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), 1.2) / 255, cv2.COLOR_BGR2LAB); L, A, rosa = lab[..., 0], lab[..., 1], lab[..., 1] - .5 * lab[..., 2]
+        hell = smooth(L, 68, 76); ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        kern = cv2.morphologyEx(hell * smooth(A, 8.5, 10.5) * smooth(rosa, 6, 8.5), cv2.MORPH_OPEN, ell(5)); rand = hell * smooth(A, 4, 6.5) * smooth(rosa, 2.5, 5)
+        return cv2.dilate(np.minimum(cv2.dilate(kern, ell(13)), rand), ell(3))
 
     def __call__(self, bgr, m=None, haar=None, bild=None):
         """bgr = rohes Bild in Quellgroesse (daran haengen die Masken). bild = dasselbe Bild, wie es gezeigt wird: entblockt oder
@@ -84,10 +108,13 @@ class Natur(Look):
         gross = d.shape[:2] != f.shape[:2]; hw = (d.shape[1], d.shape[0]); kl = (f.shape[1], f.shape[0])
         lum, c, haut, tuer, a, big = self._haar(f, m, haar)
         self.mem = big if self.mem is None else .5 * self.mem + .5 * big
-        w = smooth(lum, 30, 70) * (1 - haut) * (1 - tuer) * a * smooth(self.mem, .08, .6) * self.s
-        if haar is not None: w = w * smooth(cv2.GaussianBlur(self._bis_zur_hand(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), f, c, SAUM), (0, 0), 1.6), .15, .7)
-        clip = smooth(lum - cv2.GaussianBlur(lum, (0, 0), 9), 20, 44) * smooth(lum, 175, 215)        # Clips: kleine, sehr helle Punkte
-        w = w * (1 - .85 * clip); self.w = w
+        gr = smooth(self.mem, .08, .6); gr = gr if self.dazu is None else np.maximum(gr, self.dazu[0])      # gross genug fuer Haar; in geprueften Feldern zaehlt auch ein schmaler Streifen
+        w = smooth(lum, 30, 70) * (1 - haut) * (1 - tuer) * a * gr * self.s
+        if haar is not None:
+            hm = self._bis_zur_hand(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), f, c, SAUM)
+            if self.dazu is not None: hm = np.maximum(hm, self._nachtrag(f))
+            w = w * smooth(cv2.GaussianBlur(hm, (0, 0), 1.6), .15, .7)
+        w = w * (1 - self._naegel(f)); self.w = w
         if gross: w = np.clip(cv2.resize(w, hw, interpolation=cv2.INTER_CUBIC), 0, 1)
         x = abgleich(d)
         k = np.clip(d / 255, 0, 1); k = (k + .030 * np.sin(2 * np.pi * (k - .5))) * 255                # Haar: nur die Kontrastkurve

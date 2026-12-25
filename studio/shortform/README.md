@@ -15,7 +15,7 @@ Was wir warum erzählen, steht in [`docs/SHORTFORM-STRATEGIE.md`](../../docs/SHO
 | 6. Hochrechnen | Jedes gebrauchte Bild aus dem Original auf doppelte Größe bringen (1152 × 2048) | `tools/hochrechnen.py` |
 | 7. Farbe eichen | Farbe des Stücks messen, Weißabgleich in `tools/natur.py` eintragen (`ROH` = Haar im Video, `ZIEL` = gemessenes Stück), fertige Bilder nachmessen | `tools/farbprobe.py`, `tools/farbbericht.py` |
 | 8. Bauen | Bilder und Zeitdaten für jede Szene rechnen, Kamerafahrt einrechnen | `tools/build.py` |
-| 9. Prüfen | Einzelbilder neben dem Rohbild ansehen | `tools/bildprobe.py` |
+| 9. Prüfen | Einzelbilder neben dem Rohbild ansehen, Löcher im Motiv suchen lassen und jede Stelle am Bild entscheiden | `tools/bildprobe.py`, `tools/loecher.py` |
 | 10. Gestalten | Typografie, Licht und Effekte | `src/reels/<Name>.tsx` |
 | 11. Ton | Stimme, Musik und Geräusche mischen | `tools/mix.py` |
 | 12. Rendern | Verlustfreie Einzelbilder in den Encoder, danach Ton, Filmkorn und Endfassung | `tools/render.mjs`, `tools/master.py` |
@@ -70,6 +70,22 @@ ln -s "$PWD/original.mp4" $Q/original.mp4
 python tools/zuordnung.py spur $Q src/data/spur-v-topper.json
 ```
 
+Das leere Raumbild (`tools/platte.py $Q`) nach dem Rechnen ansehen und nachbessern. Schnelles Haar kennt die Maske nicht, deshalb mischt der Median an einzelnen Stellen Haarreste und verschiedenes Licht. Hier standen ein brauner Keil über der Steckdose und Schürzenränder, die als Wand galten. Sechs Zahlen ersetzen ein Rechteck durch den Median weniger Bilder, in denen die Wand sichtbar frei ist (`x0,y0,x1,y1,von,bis`, Bilder der Originaldatei). Vier Zahlen melden ein Rechteck als „nie frei gesehen“. Für dieses Video:
+
+```bash
+python tools/platte.py $Q 376,815,470,1024,2560,2596
+```
+
+```bash
+for r in 380,985,442,1024 442,1000,448,1024 448,1010,456,1024; do python tools/platte.py $Q $r; done
+```
+
+Den Ohrring verfolgen (zehn Sekunden, `kontrolle.jpg` zeigt jeden Treffer). Bei einem neuen Video vorher in `src/data/ohrring.json` je Szene zwei bis drei Ankerpunkte setzen:
+
+```bash
+python tools/ohrring.py $Q kontrolle.jpg
+```
+
 Alle Bilder hochrechnen, die die Reels brauchen (40 Minuten je Filmminute auf vier Kernen, ein abgebrochener Lauf macht weiter). Beim ersten Lauf lädt das Werkzeug die Netzgewichte und prüft ihre Prüfsumme, `NETZE` ist der Ordner dafür:
 
 ```bash
@@ -92,6 +108,12 @@ Nur eine Szene neu bauen:
 
 ```bash
 NUR=joker KERNE=4 python tools/build.py reels/joker.json $Q public $W
+```
+
+Löcher im Motiv suchen, bevor gerendert wird (rund 15 Sekunden je Reel). Die Bögen zeigen links das Rohbild, rechts die Deckung. Darüber stehen Schnitt, Bilder im Schnitt und Ort in Quellpixeln, das sind genau die Zahlen für ein Feld (`schutz`, `fest`, `roh`). Die meisten Funde sind echte Lücken, das entscheidet nur ein Blick auf das Bild:
+
+```bash
+KERNE=4 python tools/loecher.py joker $Q public out/loecher
 ```
 
 Bündeln, Standbilder ansehen, rendern und zusammensetzen:
@@ -132,12 +154,35 @@ Schalter für die Freistellung, zum Vergleichen (Standard ist jeweils an):
 | `SAUM=0` | die Haarmaske wächst nicht bis zur Hand (`Natur._bis_zur_hand`), der Weißabgleich endet dann ein paar Pixel vor den Fingern |
 | `NUR=schnitt,schnitt` | baut nur diese Schnitte neu |
 
+So bleiben die Hände ganz (`tools/frei.py`):
+
+- **Haut und Tür sind im Fensterlicht fast gleich hell und gleich bunt.** Regeln, die Reste des Raums über Helligkeit und Abstand suchen, halten eine beleuchtete Hand deshalb für die Tür. In den ersten Fassungen fehlten so in Reel 1 eine Handfläche und in Reel 2 über 50 Bilder fast die ganze linke Hand.
+- **`eigen` misst stattdessen die Farbrichtung.** Licht und Schatten verschieben die Wand nur zwischen Gelb und Blau. Haut weicht zwischen Grün und Magenta ab, das rohe Haar ist blauer, als die Wand je wird. Gemessen an rund 1,1 Millionen Pixeln aus allen Schnitten: rund 95 % der Haut vor der Tür erkannt, 0,02 % der Tür verwechselt. Haut und Haar werden getrennt gemeldet, weil für sie verschiedene Regeln gelten.
+- **`gleich` vergleicht die Kanten mit dem leeren Raum.** Die Kamera steht still. Wo das Bild dieselben Kanten an derselben Stelle zeigt, ist es Raum, auch wenn der Farbton im Schatten kippt.
+- **`nur_raum` entscheidet je Fleck.** Ein Fleck mitten im sicheren Motiv fällt nur weg, wenn er beweist, dass er Raum ist: durch dieselbe Zeichnung wie der leere Raum oder, vor der glatten Tür, durch genau deren Farbe und Helligkeit.
+- **`festhalten` gilt zuletzt.** Was sicher Haut oder Haar ist, nimmt keine Regel mehr weg. Zwischen Haut und Haut schließt es Ring, Nägel und Schatten der Handfläche. Zwischen Haut und Haar schließt es nichts, dort liegt fast immer der Raum.
+- **`schwarz` erkennt schwarze Kleidung am leeren Raum dahinter.** Schürze, Ärmel und Schultern liegen oft abgetrennt hinter dem Haarteil und fielen deshalb als loser Rest weg. Die Kamera steht, also zählt der Vergleich: Was höchstens 60 % so hell ist wie dieselbe Stelle im leeren Raum, kann kein Schatten sein. Gemessen an 15 Millionen Raumpixeln: 0,01 % verwechselt, 95 bis 98 % der dunklen Kleidung erkannt.
+- **`anders` ist das Gegenstück.** Was heller oder bunter ist, als Licht den leeren Raum machen kann, gehört zum Motiv (0,06 % verwechselt).
+- **`motiv` fasst beides mit Haut und Haar zusammen** und gilt auch gegen die Möbelregel (`moebel`) und gegen das Vieleck `ohne`: Beide nehmen nur noch weg, was nicht sicher Motiv ist.
+- **`hand`** (Feld im Schnitt) holt eine schnell bewegte, verwischte Hand zurück, die schon der rohen Freistellung fehlt. Es kommen nur echte Bildpunkte dazu.
+- **Im Zweifel bleibt etwas stehen.** Ein Rest des echten Raums im Motiv fällt kaum auf, weil dahinter derselbe Raum steht, nur unscharf. Ein Loch in der Hand fällt sofort auf.
+- **Haut im Motiv ist nie durchsichtig** (`zwickel.weg`, letzter Schritt). Vor braunem Korb und Holz ist sich schon die rohe Freistellung bei Fingern und Armen unsicher, dann scheint der Raum durch den Finger. Was Haut ist und mehr als ein paar Bildpunkte innerhalb der Kante liegt, deckt deshalb voll. Die weiche Kante bleibt weich.
+- Zum Prüfen Bilder nie per Sprung aus der WhatsApp-Datei lesen: Ihre Zeitstempel sind ungleichmäßig, `cv2` landet dann stellenweise ein Bild daneben. `original()` in `build.py` zählt in Dateireihenfolge und trifft immer.
+
 So bleibt die Freistellung ruhig (`tools/zwickel.py`):
 
 - **Risse an den Händen** schließt `spalt` je Bild nur als Vorschlag. `ruhig` entscheidet über den ganzen Schnitt: Eine Füllung bleibt, wenn sie mindestens sieben Bilder hält, auch wenn der Riss dabei ein paar Pixel wandert. Am Anfang und Ende des Schnitts zählt nur, was der Schnitt selbst zeigt. Kürzere Füllungen bleiben nur dort stehen, wo sie einen Aussetzer der Freistellung flicken: Die Stelle deckt kurz davor und kurz danach, dazwischen fällt sie für wenige Bilder aus.
 - **Je Bild wird danach nichts mehr entschieden.** `schliesse` legt die beruhigte Füllung nur noch auf. Jede Entscheidung je Bild kippt an ihrer Schwelle und flackert.
 - **Gegenstände im Raum** (`DINGE`, zurzeit der schwarze Knopf am Sofa) gehören nicht zum Motiv. `ring` misst je Bild, wie frei der Knopf steht (Anteil heller Wand im Ring um seinen Kopf: frei 100 %, Schürze am Knopf 33 bis 50 %). `gewicht` macht daraus über den ganzen Schnitt die Entscheidung: Der Knopf zählt nur zum Raum, wo er zwei Bilder davor und danach frei steht, der Wechsel läuft über zwei Bilder. `dinge` nimmt dann aus der Deckung, was schwarz ist wie der Knopf, in seinem Umriss liegt und helle Wand neben sich hat. Liegt Haar davor, bleibt das Haar. Liegt die dunkle Schürze oder ein Ärmel am Knopf, bleibt alles stehen: Dunkel auf Dunkel fällt nicht auf, und der Rand der Kleidung bleibt ruhig.
-- Einzelbilder für Proben und Messungen (`PROBE`, `tools/farbprobe.py`) laufen ohne `ruhig` und ohne `gewicht`, weil sie keinen Zeitverlauf haben: Dort entscheidet das Bild allein.
+- **Kein Zimmer in Haarfarbe.** In schneller Bewegung nimmt die Haarmaske für einzelne Bilder Fell, Wand oder Schrank neben dem Haar mit. Dort griffe dann der Weißabgleich des Haars, und das weiße Fell würde kurz goldbraun. `zimmer` vergleicht jede Stelle unter der Haarmaske mit dem nächsten Bild, in dem sie frei ist: Zeigt sie dasselbe, ist es das Zimmer und fällt aus der Haarmaske. Was einmal als Zimmer erkannt ist, bleibt es, solange die Stelle dasselbe zeigt. Die Regel ist streng, weil graue Strähnen vor grauer Wand ähnlich aussehen und ein Loch im Haar mehr auffällt als ein Stück goldene Wand. In geprüften Feldern (`zimmer` im Schnitt) greift sie großzügiger.
+- **Einzelne Strähnen vor schwarzem Stoff gehören zum Haar.** Zwischen ihnen und dem Haarteil liegt oft eine dunkle Lücke, dort endet die Haarmaske. Ohne eigene Regel bleibt an der Haarkante ein bläulich-silberner Strich stehen (`_bis_zur_hand`, letzter Teil: schmal, heller als der Stoff daneben, farblos wie rohes Haar).
+- **Kein blaues Stück Haarteil zwischen den Fingern.** Die Verfolgung lässt schmale Stücke zwischen Fingern und Nägeln oft aus. Ungeprüft bleiben sie blaugrau stehen, und der Blick geht genau dorthin. Gesucht wird mit einer Messung über alle Bilder, eingetragen wird von Hand (Feld `haarteil`), weil auch Zähne, Ringe und die Schürzenschnallen farblos sind.
+- **Die Clips laufen durch denselben Weißabgleich wie das Haar.** Sie sind champagnerfarben, nicht weiß. Eine frühere Ausnahme für „kleine, sehr helle Punkte“ hat sie weiß gelassen und nebenbei Glanzlichter im Haar getroffen, die dann als weiße Flecken an der Haarkante standen. Belege in `docs/HAARFARBE-422.md`.
+- **Fingernägel in der Haarmaske behalten ihre Farbe** (`_naegel`: hell und rosa; rötliches Haar im Lampenlicht ist zugleich gelb und bleibt Haar).
+- **Schwarzer Stoff behält seine Kante** (`schwarzer_stoff`). Die Regeln, die Raumlücken öffnen, nahmen am Rand auch drei bis acht Pixel Ärmel und Schürze mit: wellige Kanten, runde Lückenspitzen. Was groß, schwarz und in der rohen Freistellung Motiv ist, bleibt deshalb stehen. Geprüft als Umriss über alle 30 Schnitte.
+- **Der Ohrring hat eine eigene Bahn** (`tools/ohrring.py`, `src/data/ohrring.json`). Er glänzt, ist ein gutes Dutzend Pixel groß und hängt genau an der Kante zwischen Wange und Wand. Jede Regel gegen Zimmerreste hat ihn halb weggebissen. Jetzt steht er in jedem Bild ganz.
+- **Verwischtes Haar läuft weich aus** (`auslauf`). Schwingt das Haar sehr schnell, geht es im Film ohne Kante in die Wand über. Freigestellt und gefärbt stand es als braune Schaufel mit scharfem Rand da. In geprüften Feldern fällt die Deckung jetzt so weit ab, wie die Bewegung verwischt.
+- Einzelbilder für Proben und Messungen (`PROBE`, `tools/farbprobe.py`) laufen ohne `ruhig`, ohne `gewicht` und ohne `zimmer`, weil sie keinen Zeitverlauf haben: Dort entscheidet das Bild allein.
 
 ## Felder in `reels/<name>.json`
 
@@ -150,9 +195,16 @@ So bleibt die Freistellung ruhig (`tools/zwickel.py`):
 | `farbe` | Farbsimulation auf dem gefilmten Haar, zum Beispiel `[[0,"original"],[15,"schwarz"]]`. In keinem Reel mehr benutzt: Das umgefärbte Haar sah künstlich aus. Andere Farben zeigt Reel 3 als gezeichnete Mustersträhne (`Straehne` in `src/lib/Woerter.tsx`) |
 | `ohne` | Vieleck, das ganz aus dem Bild fällt |
 | `zwickel` | Felder mit beigen Zimmerresten in der Armbeuge |
+| `durchblick` | Feld, in dem man zwischen Haarteil und Unterarm auf das Wandbild sieht: Gelb bis Braun fällt weg, auch unter der Haarmaske |
 | `hell`, `weg` | Helles oder alles im Feld entfernen |
-| `stoff`, `fest`, `schutz` | Ärmel schließen, Feld immer deckend, Feld vor der Automatik schützen |
+| `stoff`, `fest` | Ärmel schließen, Feld immer deckend |
+| `schutz` | Feld, in dem keine Regel etwas wegnimmt, was die rohe Freistellung zum Motiv zählt. Für schmale Lücken zwischen Arm und Körper: Dort bleibt das Originalbild stehen, statt von Bild zu Bild zwischen Original und unscharfem Raum zu wechseln |
+| `roh` | Feld, in dem die rohe Freistellung allein gilt, in beide Richtungen. Für Lücken, die sie sauber trennt und die nur durch die Regeln flackern |
+| `zimmer` | Feld, in dem `zimmer` großzügiger Raum aus der Haarmaske nimmt (Fell und Wand direkt neben dem Haar). Eine siebte Zahl ist die Grenze, bis zu der das Gebiet wächst: größer nimmt mehr Wand, kleiner schont graue Strähnen (sonst 12). `false` schaltet die Regel für den Schnitt aus: nötig, wo verwischte Haarspitzen vor dem Fell stehen und nichts zu retten ist |
+| `hand` | Feld, in dem eine verwischte Hand ergänzt wird, die der rohen Freistellung fehlt (nur hautfarbene Bildpunkte, die nicht der leere Raum sind) |
 | `haut` | Feld, in dem ein Handgelenk in der Haarmaske liegt |
+| `haarteil` | Feld, in dem der verfolgten Haarmaske ein Stück des Haarteils fehlt (Montur und Clips zwischen den Fingern, Haar zwischen zwei Fingern, lose Strähnen vor dem Ärmel). Dort zählt zum Haar, was wie rohes Haar aussieht: farblos bis bläulich und heller als schwarzer Stoff. Eine siebte Zahl ist die Farbgrenze (sonst 4; 7, wo die Montur rosa Licht abbekommt). Ringe, Schnallen und das Logo sind auch farblos, die Felder sparen sie aus |
+| `auslauf` | Feld, in dem sehr schnell schwingendes Haar zur Wand hin weich ausläuft. Die siebte Zahl ist die Länge des Auslaufs in Quellpixeln |
 
 Felder stehen in Quellpixeln (576 × 1024) als `[x0, y0, x1, y1, von, bis, wert]`. `von` und `bis` zählen Bilder innerhalb der Szene.
 

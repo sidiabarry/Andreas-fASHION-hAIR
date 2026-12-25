@@ -1,46 +1,61 @@
 """Zimmerreste in Armbeugen: kleine helle Flecken, die weder Haut, Haar noch Kleidung sind.
 Kalt (Fell, Sideboard): grau bis blau, faellt am linken und rechten Rand immer weg, dazwischen nur, wenn der Fleck an schon entfernten Raum grenzt (sonst waere es Logo oder Schnalle).
 Steht ein kalter Fleck allein im Motiv (grenzt nicht an entfernten Raum), bleibt er stehen, wenn er dunkel ist und direkt an der Haarmaske liegt
-(Straehnen vor Aermel oder Montur) oder wenn er roetlich ist (Fingerkuppe, Niete): ein ausgestanzter Aermel faellt mehr auf als ein stehen gebliebener Rest.
-Beige (Wand, Tuer): sieht aus wie Haut im Fensterlicht, deshalb nur in den Feldern "zwickel": [[x0,y0,x1,y1], ...] des Schnitts und nur als kleiner Fleck ohne Kontakt zur Haut."""
+(Straehnen vor Aermel oder Montur), wenn er roetlich ist (Fingerkuppe, Niete), wenn Haut neben ihm liegt (Fingernagel, Glanz auf dem Ring) oder
+wenn er winzig ist (Fussel auf dem Stoff): ein Loch im Motiv faellt mehr auf als ein stehen gebliebener Rest.
+Beige (Wand, Tuer): sieht aus wie Haut im Fensterlicht, deshalb nur in den Feldern "zwickel": [[x0,y0,x1,y1], ...] des Schnitts und nur als kleiner Fleck ohne Kontakt zur Haut.
+Sichere Haut (Frei.eigen) bleibt in beiden Faellen stehen, samt drei Pixeln Rand: Der Uebergang von Haut zu schwarzem Aermel ist dort grau und saehe
+sonst aus wie ein Zimmerrest, ein heller Halbmond am Ellbogen. Sicheres Haar bleibt vor kalten Flecken stehen. In den Feldern fuer Beige gilt eine
+Ausnahme: "Haut", die ganz in einem Rest liegt, ist die Wand im Widerschein des Arms und geht mit."""
 import cv2, numpy as np
 el = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 glatt = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
-def reste(f, a, haar, zone, felder=()):
-    """f Bild, a Deckkraft 0..1, haar Maske 0..255. Gibt die Maske der Reste zurueck (0/1)."""
+def reste(f, a, haar, zone, felder=(), haut=None, blau=None):
+    """f Bild, a Deckkraft 0..1, haar Maske 0..255, haut und blau = wo sicher Haut oder Haar steht (Frei.eigen). Gibt die Maske der Reste zurueck (0/1)."""
     g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); lum = g @ np.array([.114, .587, .299], np.float32); rot = g[..., 2] - g[..., 1]
-    hell = (a > .25) & (lum > 72) & (cv2.dilate(haar, el(9)) < 70); haut = (rot > 24) & (lum > 60); W = a.shape[1]; aus = np.zeros(a.shape, np.uint8)
+    hell = (a > .25) & (lum > 72) & (cv2.dilate(haar, el(9)) < 70); warm = (rot > 24) & (lum > 60); leer = np.zeros(a.shape, bool); haut, blau = (leer if x is None else x for x in (haut, blau))
+    magenta = np.log((g[..., 2] + 2) * (g[..., 0] + 2) / (g[..., 1] + 2) ** 2)                      # Haut liegt hier um +0,14, die beige Tuer um -0,11
+    arm = cv2.morphologyEx(((magenta > .04) & (rot > 16) & (lum > 45)).astype(np.uint8), cv2.MORPH_OPEN, el(5)); motiv = (cv2.dilate(arm, el(7)) > 0) | haut      # Haut samt ihrem weichen Rand
     farbe = cv2.cvtColor(g / 255, cv2.COLOR_BGR2LAB); fern = cv2.distanceTransform((haar < 128).astype(np.uint8), cv2.DIST_L2, 3)      # Abstand zur Haarmaske
     feld = np.zeros(a.shape, np.uint8)
     for x0, y0, x1, y1 in felder: feld[y0:y1, x0:x1] = 1
-    for art, maske in (('kalt', hell & zone & (rot < 9)), ('beige', hell & (feld > 0) & (rot < 38))):
-        n, lab, st, mi = cv2.connectedComponentsWithStats(cv2.morphologyEx(maske.astype(np.uint8), cv2.MORPH_OPEN, el(3)), connectivity=8)
+    def suche(art, maske):
+        aus = np.zeros(a.shape, np.uint8); n, lab, st, mi = cv2.connectedComponentsWithStats(cv2.morphologyEx(maske.astype(np.uint8), cv2.MORPH_OPEN, el(3)), connectivity=8)
         for i in range(1, n):
             x, y, b, h, ar = st[i]
             if ar < 24 or (art == 'beige' and ar > 2600): continue
-            y0, y1, x0, x1 = max(0, y - 8), y + b * 0 + h + 8, max(0, x - 8), x + b + 8; q = (lab[y0:y1, x0:x1] == i).astype(np.uint8); ring = (cv2.dilate(q, el(9)) > 0) & (q == 0)
-            weg, hr = (a[y0:y1, x0:x1][ring] < .3).mean(), haut[y0:y1, x0:x1][ring].mean()
+            z = (slice(max(0, y - 8), y + h + 8), slice(max(0, x - 8), x + b + 8)); q = (lab[z] == i).astype(np.uint8); ring = (cv2.dilate(q, el(9)) > 0) & (q == 0); drin = q > 0
+            weg, hr = (a[z][ring] < .3).mean(), warm[z][ring].mean(); L, A = (float(np.median(farbe[z][..., j][drin])) for j in (0, 1))
             if art == 'kalt':
                 ok = hr < .35 and (mi[i][0] < 128 or (mi[i][0] > 424 and mi[i][1] > 790) or weg > .2)      # rechts oben haengt der Schuerzentraeger im Licht
                 if ok and weg <= .2:                              # der Fleck steht allein im Motiv. Gesichtet an 566 Flecken aus allen Schnitten:
-                    drin = q > 0; L, A = (float(np.median(farbe[y0:y1, x0:x1][..., j][drin])) for j in (0, 1))
-                    if fern[y0:y1, x0:x1][drin].min() <= 8 and L < 55: ok = False      # dunkel und direkt an der Haarmaske: Straehnen vor Aermel oder Montur, kein Zimmer
+                    if fern[z][drin].min() <= 8 and L < 55: ok = False                  # dunkel und direkt an der Haarmaske: Straehnen vor Aermel oder Montur, kein Zimmer
                     elif A >= 6: ok = False                                             # roetlich: Fingerkuppe, Niete auf dem Lederriemen
-            else: ok = hr < .3
-            if ok: aus[y0:y1, x0:x1] |= q
+                    elif ar < 90 or arm[z][(cv2.dilate(q, el(17)) > 0) & (q == 0)].mean() > .12: ok = False      # Fussel auf dem Stoff; Fingernagel, Glanz auf dem Ring
+            else: ok = hr < .3 and not (A > 8.3 and hr > .15 and np.median(magenta[z][drin]) > .17)          # Ellenbogen und Lederriemen ragen in die Felder: selbst hautfarben und an Haut
+            if ok: aus[z] |= q
+        return aus
+    kalt = hell & zone & (rot < 9) & ~motiv; k = suche('kalt', kalt)
+    if (k & blau).any(): k &= suche('kalt', kalt & ~blau)                                           # sicheres Haar bleibt. Weg faellt der Rest des Flecks nur, wenn er mit und ohne dieses Haar nach Zimmer aussieht
+    r = suche('beige', hell & (feld > 0) & (rot < 38)); n, lab, st, _ = cv2.connectedComponentsWithStats(haut.astype(np.uint8), connectivity=8); drin = np.bincount(lab[r > 0], minlength=n)
+    arme = np.array([i > 0 and drin[i] < .5 * st[i, 4] for i in range(n)])[lab]                      # "Haut", die ganz in einem beigen Rest liegt, ist Raum im Widerschein des Arms
+    nah = lambda x: (cv2.dilate(x.astype(np.uint8), el(7)) == 0).astype(np.uint8)                   # weg() nimmt noch 3 Pixel Rand dazu: genau bis an den Arm
+    aus = k & nah(haut) | r & nah(arme)
     return aus
 
 def spalt(f, a, haar, raum=None, gueltig=None, breit=16, zu=.75):
     """Schmale Spalten zwischen Haarteil und Hand oder Aermel: Die Haarmaske endet oft ein paar Pixel vor der Hand, die Freistellung haelt den
     Streifen dazwischen fuer Zimmer. Ein Spalt ist, was auf einem hoechstens `breit` Pixel langen Weg zwischen Haar und Koerper liegt. Er geht nur
     als Ganzes zu (keine gesprenkelten Raender), und nur, wenn er weitgehend von Deckendem umschlossen ist (Anteil `zu`: ein Riss, keine Bucht),
-    und dem leeren Zimmer (raum, wo gueltig) nicht gleicht. Pixel in den Farben des Zimmers (beige Wand, blaues Fell und Sideboard) gehen nie zu.
+    und dem leeren Zimmer (raum, wo gueltig) nicht gleicht. Pixel in den Farben des Zimmers (beige Wand, blaues Fell und Sideboard) zaehlen nicht
+    zum Spalt. Zu gehen sie nur als kleine Insel darin (naechster Satz) oder als ein, zwei Pixel weicher Rand der Fuellung.
     Ob im Spalt Haar oder Hand steht, ist fuer die Deckung gleich. Kleine offene Inseln gleich welcher Farbe, die an eine Fuellung grenzen, gehen
     mit zu: Ein heller Fingernagel gleicht der Wand, liegt aber mitten im Spalt.
     Gibt zwei weiche Masken zurueck (0..1 oder None): die Spalten, die dieses Bild schliesst, und wo dieses Bild ueberhaupt eine Fuellung zulaesst.
-    Die zweite braucht ruhig(), das die Entscheidung ueber die Zeit beruhigt. Sie haengt nur an der Lage (nah an Haar und Koerper), nicht an Farbe
-    oder Deckung des einzelnen Bildes: Sonst kippt die Fuellung dort, wo die rohe Deckung um die Schwelle schwankt, von Bild zu Bild."""
+    Die zweite braucht ruhig(), das die Entscheidung ueber die Zeit beruhigt. Sie haengt an der Lage (nah an Haar und Koerper), nicht an der Farbe
+    im einzelnen Bild: Sonst kippt die Fuellung dort, wo die rohe Deckung um die Schwelle schwankt, von Bild zu Bild. Wo das Bild selbst eine
+    Fuellung hat, laesst sie sie immer zu."""
     voll = (a > .5).astype(np.uint8); hm = (haar > 127).astype(np.uint8); koerper = voll & (cv2.dilate(haar, el(5)) < 90).astype(np.uint8)
     if not hm.any() or not koerper.any(): return None, None
     dh, dk = (cv2.distanceTransform(1 - m, cv2.DIST_L2, 3) for m in (hm, koerper))
@@ -93,8 +108,10 @@ def ruhig(W, D, A=None, zu=3, auf=3, nah=5, fest=8):
     statt fuer zwei, drei Bilder aufzublitzen. Gefuellt wird nur, wo das einzelne Bild es zulaesst (nah an Haar und Koerper).
     A = Deckung je Bild vor dem Fuellen. Damit bleibt eine kurze Fuellung stehen, wo sie einen Aussetzer der Freistellung flickt: Die Stelle
     deckt kurz davor und kurz danach samt ihrem Umkreis von `fest` Pixeln (Luecke bis 2 * zu Bilder), nur dazwischen faellt sie aus. Ohne die
-    Fuellung blitzt dort das Zimmer auf. Der Umkreis trennt den Aussetzer vom Spalt, der wandert: Liegt davor und danach ein offener Spalt in
-    der Naehe, ist es derselbe Spalt ein Stueck weiter, und fuer ihn gilt die Dauer oben."""
+    Fuellung blitzt dort das Zimmer auf. Der Umkreis trennt den Aussetzer vom Spalt, der langsam wandert: Liegt davor und danach ein offener
+    Spalt in der Naehe, ist es derselbe Spalt ein Stueck weiter, und fuer ihn gilt die Dauer oben. Grenzen: Springt ein Spalt mehr als vier, fuenf
+    Pixel je Bild weiter, sieht er aus wie ein Aussetzer und wird je Bild entschieden. Und in den ersten und letzten 2 * zu Bildern eines Schnitts
+    fehlt das Davor oder Danach, dort bleibt ein Aussetzer offen."""
     if all(w is None for w in W): return list(W)
     form = next(w for w in W if w is not None).shape
     Z0 = np.stack([np.zeros(form, np.uint8) if w is None else (w * 255 + .5).astype(np.uint8) for w in W])
@@ -109,7 +126,8 @@ def ruhig(W, D, A=None, zu=3, auf=3, nah=5, fest=8):
 
 def schliesse(a, sp):
     """Deckung mit den (beruhigten) Spalten. Gibt Deckung und Fuellung zurueck. Hier wird nichts mehr je Bild entschieden:
-    Die Inseln im Spalt (heller Fingernagel) stecken schon in der Fuellung aus spalt() und sind mit ihr ueber die Zeit beruhigt."""
+    Die Inseln im Spalt (heller Fingernagel) stecken schon in der Fuellung aus spalt() und sind mit ihr ueber die Zeit beruhigt. Nimmt ruhig() am
+    Rand einer Insel etwas weg, bleibt dort fuer ein, zwei Bilder eine schmale Sichel offen."""
     return np.maximum(a, sp).astype(np.float32), sp
 
 DINGE = ((424, 900, 440, 941),)      # kleine dunkle Gegenstaende, die fest im Raum stehen (Quellpixel): der schwarze Knopf mit Stiel am Sofa
@@ -159,6 +177,91 @@ def dinge(f, a, raum, gueltig, w=None, frei=(.6, .7)):
         a = a.copy(); a[ys, xs] *= 1 - wi * glatt(cv2.GaussianBlur(cv2.dilate(kern.astype(np.uint8), el(5)).astype(np.float32), (0, 0), 1.0), .2, .65)
     return a
 
+def zimmer(F, H, P, M, felder=(), weit=40, eng=8, lose=10):
+    """Haarmaske ohne stehendes Zimmer. In schneller Bewegung nimmt die Verfolgung des Haarteils fuer einzelne Bilder Wand, Fell oder Schrank neben
+    dem Haar mit. Dort gilt dann der Weissabgleich des Haars: Das weisse Fell wird fuer ein paar Bilder goldbraun und springt danach zurueck.
+    Die Kamera steht. Zeigt eine Stelle unter der Haarmaske dasselbe wie im naechsten Bild (hoechstens `weit` Bilder davor oder danach), in dem dort
+    weder Haar noch Person liegt, ist es das Zimmer und faellt aus der Haarmaske. Ob es dann im Motiv stehen bleibt, entscheidet die Freistellung.
+    F Bilder, H und P Haar- und Personenmaske, M rohe Freistellung (ohne Personenmaske zaehlt sie als Person). Kern: Abstand unter `eng`, von dort
+    waechst das Gebiet bis `lose`. Ein Loch im Haar faellt mehr auf als ein Stueck goldene Wand, deshalb zaehlt es nur, wenn es eindeutig ist: Im
+    Mittel hoechstens 5 Stufen Abstand und mindestens 1800 Pixel gross oder hoechstens 3 Stufen und mindestens 800 Pixel, immer ohne eigene Zeichnung.
+    Graue, verwischte Straehnen vor grauer Wand kommen sonst mit (gesichtet an 780 Gebieten aus allen Schnitten).
+    felder = "zimmer" des Schnitts, [x0,y0,x1,y1,von,bis,lose]: gepruefte Stellen. Dort zaehlt jedes Gebiet ab 800 Pixeln, und es waechst bis `lose` des
+    Feldes (sonst 12)."""
+    n = len(F); form = H[0].shape; B = np.stack([cv2.GaussianBlur(f, (0, 0), 1.6) for f in F]); L = [f.astype(np.float32) @ _Y for f in F]
+    K = np.stack([np.clip(l - cv2.GaussianBlur(l, (0, 0), 2.5), -60, 60).astype(np.int8) for l in L]); del L                       # Zeichnung: nur die feinen Unterschiede
+    offen = np.stack([(cv2.dilate(h, el(13)) < 60) & (cv2.dilate(m if p is None else p, el(5)) < 90) for h, p, m in zip(H, P, M)])
+    D = np.full((n, *form), 255, np.uint8); T = np.full((n, *form), 255, np.uint8)
+    for lauf in (range(n), range(n - 1, -1, -1)):                                                   # naechstes frueheres und naechstes spaeteres freies Bild
+        rb = np.zeros((*form, 3), np.uint8); rk = np.zeros(form, np.int8); alt = np.full(form, 999, np.int16)
+        for k in lauf:
+            alt += 1; o = offen[k]; w = (H[k] > 60) & (alt <= weit)
+            if w.any():
+                d = cv2.absdiff(B[k], rb).max(-1); t = cv2.blur(np.abs(K[k].astype(np.float32) - rk), (9, 9)); besser = w & (d < D[k])
+                D[k][besser] = d[besser]; T[k][besser] = np.minimum(t[besser] * 10, 255).astype(np.uint8)
+            rb[o] = B[k][o]; rk[o] = K[k][o]; alt[o] = 0
+    glatter = lambda x, w: (cv2.GaussianBlur(x.astype(np.float32), (0, 0), w) > .5).astype(np.uint8); Q = []; frei = np.zeros((n, *form), bool)
+    for k in range(n):
+        for x0, y0, x1, y1, *z in felder:
+            if not z or z[0] <= k <= z[1]: frei[k, y0:y1, x0:x1] = True
+        h = H[k]; da = (h > 10).astype(np.uint8); q = np.zeros(form, np.uint8); Q.append(q); kern = cv2.morphologyEx(((D[k] < eng) & (T[k] < 30) & (h > 60)).astype(np.uint8), cv2.MORPH_OPEN, el(9))
+        if not kern.any(): continue
+        def wachse(bis):
+            rand = ((D[k] < bis) & (T[k] < 45)).astype(np.uint8) & da; g = kern.copy()
+            for _ in range(10): g = cv2.dilate(g, el(5)) & (rand | kern)
+            return cv2.morphologyEx(cv2.morphologyEx(g, cv2.MORPH_CLOSE, el(9)) & da, cv2.MORPH_OPEN, el(7))
+        g = wachse(lose); teile = [(g, False)]
+        for x0, y0, x1, y1, *z in felder:
+            if z and not z[0] <= k <= z[1]: continue
+            feld = np.zeros(form, np.uint8); feld[y0:y1, x0:x1] = 1; g2 = wachse(z[2] if len(z) > 2 else 12); g = g | g2 & feld; teile.append((g2 & feld, True))
+        for teil, geprueft in teile:
+            m, lab, st, _ = cv2.connectedComponentsWithStats(teil, connectivity=8)
+            for i in range(1, m):
+                x, y, b, hh, ar = st[i]
+                if ar < (800 if geprueft else 500): continue
+                z = (slice(max(0, y - 9), y + hh + 9), slice(max(0, x - 9), x + b + 9)); t = (lab[z] == i).astype(np.uint8); ring = (cv2.dilate(t, el(13)) > 0) & (cv2.dilate(t, el(3)) == 0); drin = t > 0
+                if ar < 6000 and (((h[z] > 128) & (g[z] == 0))[ring].mean() if ring.any() else 1.) > .85: continue      # ganz im Haar: Blick zwischen zwei Straehnen, bleibt
+                if not geprueft:
+                    ab = float(np.median(D[k][z][drin]))
+                    if np.percentile(T[k][z][drin], 80) > 14 or not (ab <= 5 and ar >= 1800 or ab <= 3 and ar >= 800): continue
+                q[z] |= t
+        if not q.any(): continue
+        q[:] = glatter(q, 5)      # die Grenze folgt sonst dem Rauschen und wird klumpig
+        m, lab, st, _ = cv2.connectedComponentsWithStats(1 - q, connectivity=4); q |= np.isin(lab, [i for i in range(1, m) if st[i, 4] < 400]).astype(np.uint8)      # Tupfen darin
+        rest = ((h > 60) & (q == 0)).astype(np.uint8); m, lab, st, _ = cv2.connectedComponentsWithStats(rest, connectivity=8); insel = np.isin(lab, [i for i in range(1, m) if st[i, 4] < 700]).astype(np.uint8)      # abgetrennte Fetzen der Haarmaske
+        schmal = lambda w: rest & (cv2.dilate(cv2.morphologyEx(rest, cv2.MORPH_OPEN, el(w)), el(5)) == 0).astype(np.uint8)
+        q0 = q.copy(); q |= (schmal(11) | insel) & cv2.dilate(q0, el(15))      # duenner Saum zwischen Zimmer und Schuerze
+        m, lab, st, _ = cv2.connectedComponentsWithStats(schmal(25) & cv2.dilate(q0, el(37)) & (q == 0).astype(np.uint8), connectivity=8)      # breiterer Saum: dort lag das Zimmer nie frei. Nur, wenn er aussieht wie das Zimmer daneben
+        for i in range(1, m):
+            x, y, b, hh, ar = st[i]
+            if ar < 40: continue
+            z = (slice(max(0, y - 14), y + hh + 14), slice(max(0, x - 14), x + b + 14)); t = lab[z] == i; an = (cv2.dilate(t.astype(np.uint8), el(27)) > 0) & (q0[z] > 0)
+            if an.sum() < 60: continue
+            u = B[k][z].astype(np.float32); f1, f2 = np.median(u[t], 0), np.median(u[an], 0)
+            if np.abs(f1 - f2).max() <= 9 and abs((f1[0] - f1[2]) - (f2[0] - f2[2])) <= 5 and np.percentile(np.abs(K[k][z][t]), 80) <= 5: q[z] |= t.astype(np.uint8)
+    W = [q.copy() for q in Q]                        # Was einmal als Zimmer erkannt ist, bleibt es, solange die Stelle dasselbe zeigt. Sonst springt die Farbe von Bild zu Bild
+    for lauf in (range(n), range(n - 1, -1, -1)):
+        da = np.zeros(form, bool); rb = np.zeros((*form, 3), np.uint8); rk = np.zeros(form, np.int8)
+        for k in lauf:
+            neu = Q[k] > 0
+            if da.any():
+                da &= (cv2.absdiff(B[k], rb).max(-1) < eng) & (cv2.blur(np.abs(K[k].astype(np.float32) - rk), (9, 9)) < 3) & (H[k] > 60)
+                da = cv2.morphologyEx(da.astype(np.uint8), cv2.MORPH_OPEN, el(9)) > 0; W[k] |= da.astype(np.uint8)
+            rb[neu] = B[k][neu]; rk[neu] = K[k][neu]; da |= neu
+    aus = []
+    for k in range(n):
+        h, q, sicher = H[k], W[k], Q[k]
+        m, lab, st, _ = cv2.connectedComponentsWithStats(q, connectivity=8)
+        for i in range(1, m):                        # Mitgenommenes zaehlt nur als groessere Flaeche am Rand, nicht als Tupfen im Haar
+            t = lab == i
+            if (sicher[t] > 0).mean() > .5 or frei[k][t].mean() > .5: continue
+            u = np.pad(t.astype(np.uint8), 8); ring = (cv2.dilate(u, el(13)) > 0) & (cv2.dilate(u, el(3)) == 0)      # der Bildrand gilt als offen
+            if st[i, 4] < 800 or np.pad((h > 128) & (q == 0), 8)[ring].mean() > .85: q[t] = sicher[t]
+        if not q.any(): aus.append(h); continue
+        q = glatter(q, 2) | cv2.erode(q, el(3))
+        aus.append((h * (1 - np.clip(cv2.GaussianBlur(cv2.dilate(q, el(3)).astype(np.float32), (0, 0), 2) * 1.4 - .2, 0, 1))).astype(np.uint8))
+    return aus
+
 def loecher(a, lum, gross=260):
     """Kleine, ganz von dunklem Stoff umschlossene Loecher sind Fehler der Freistellung (Haare vor dem Aermel, Falten): zu."""
     n, lab, st, _ = cv2.connectedComponentsWithStats((a < .5).astype(np.uint8), connectivity=4); z = np.zeros(a.shape, np.uint8)
@@ -169,18 +272,52 @@ def loecher(a, lum, gross=260):
         if (lum[y0:y1, x0:x1][ring] < 78).mean() > .72 or ar < 60 and lum[y0:y1, x0:x1][q > 0].mean() < 125: z[y0:y1, x0:x1] |= q
     return np.maximum(a, glatt(cv2.GaussianBlur(cv2.dilate(z, el(7)).astype(np.float32), (0, 0), 1.2), .2, .6)).astype(np.float32) if z.any() else a
 
-def weg(f, a, haar, frei, c, k=0):
+def schwarzer_stoff(F, G, frei, roh):
+    """Wo Aermel und Schuerze sicher stehen, mindestens so deckend wie die rohe Freistellung (roh). Die Regeln nehmen um jeden Zimmerrest einen Rand mit.
+    Neben einer hellen Luecke zwischen Arm und Koerper waren das vier bis acht Pixel Stoff: Die Luecke bekam eine wellige Kante und eine runde Spitze.
+    Schwarz vor hellem Raum ist eindeutig (Frei.schwarz), und die Kante selbst trifft die rohe Freistellung. Einzelne dunkle Tupfen zaehlen nicht."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((frei.schwarz(F, G) & (roh > .5)).astype(np.uint8), connectivity=8); gross = st[:, 4] > 200; gross[0] = False
+    return np.minimum(roh, glatt(cv2.GaussianBlur(cv2.dilate(gross[lab].astype(np.uint8), el(7)).astype(np.float32), (0, 0), 1.0), .3, .7)).astype(np.float32)
+
+def auslauf(f, a, haar, frei, felder, k):
+    """Felder "auslauf" des Schnitts [x0, y0, x1, y1, von, bis, breite]: Dort schwingt Haar so schnell, dass es im Film ueber der Wand verwischt. Im rohen Bild
+    geht es dabei ohne Kante in die Wand ueber. Freigestellt und gefaerbt stuende es als braune Schaufel mit scharfem Rand da. Hier faellt die Deckung des
+    Haars zum offenen Raum hin ueber `breite` Quellpixel weich ab, so lang wie die Bewegungsunschaerfe. Kleidung und Haut behalten ihre Kante."""
+    z = [q for q in felder if q[4] <= k <= q[5]]
+    if not z or haar is None: return a
+    B = np.zeros(a.shape, np.float32)
+    for x0, y0, x1, y1, _, _, b in z: B[y0:y1, x0:x1] = np.maximum(B[y0:y1, x0:x1], b)
+    B = cv2.GaussianBlur(B, (0, 0), 12); F = f.astype(np.float32); G = frei.abgleich(F, (a * 255).astype(np.uint8)); haut = np.where(frei.v, frei.eigen(F, frei.verhaeltnis(F, G))[0], frei.haut(F, .15, 20))
+    n, lab, st, _ = cv2.connectedComponentsWithStats((frei.schwarz(F, G) | haut).astype(np.uint8), connectivity=8); gross = st[:, 4] > 150; gross[0] = False
+    weich = (cv2.dilate(haar, el(25)) > 90) & (cv2.dilate(gross[lab].astype(np.uint8), el(5)) == 0); weich = cv2.GaussianBlur(weich.astype(np.float32), (0, 0), 1.2)
+    d = cv2.distanceTransform(1 - ((a < .5) & frei.v).astype(np.uint8), cv2.DIST_L2, 5)
+    return (a * (1 - weich * glatt(B, 1, 3) * (1 - glatt(d, 0, np.maximum(B, 1))))).astype(np.float32)
+
+def weg(f, a, haar, frei, c, k=0, m=None):
     """Reste entfernen. Weitere Felder je Schnitt, [x0,y0,x1,y1,von,bis,wert] in Quellpixeln und Bildern des Schnitts (von, bis, wert duerfen fehlen):
     "stoff" = verwischter schwarzer Aermel: Dunkles wird voll deckend, Haut bleibt, alles andere faellt weg. Wert: Luecken bis zu dieser Breite schliessen.
     "hell"  = Luecke zum Zimmer: alles, was heller ist als wert (66 = heller als schwarzer Stoff), faellt weg.   "weg" = faellt ganz weg.   "fest" = immer deckend (Logo auf der Schuerze).
-    "schutz" = hier sucht die Automatik keine Reste (einzelne Haare oder Lichtflecken auf dem Aermel)."""
-    r = reste(f, a, haar, frei.zone, c.get('zwickel', ())); g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); lum = g @ np.array([.114, .587, .299], np.float32)
+    "schutz" = hier nimmt keine Regel etwas weg, was die rohe Freistellung (m) zum Motiv zaehlt: einzelne Haare und Lichtflecken auf dem Aermel, stehende Luecken
+              zwischen Arm und Koerper, die sonst von Bild zu Bild zwischen Originalbild und unscharfem Raum kippen.
+    "roh"   = hier gilt die rohe Freistellung allein (samt Haarmaske), in beide Richtungen: wo sie sauber ist und nur die Regeln flackern.
+    "durchblick" = hier sieht man zwischen Haarteil und Unterarm auf das Wandbild: Was gelb bis braun ist und nicht zur Haut hin ins Magenta geht, faellt weg,
+              auch wo die Haarmaske den Keil mitnimmt. Das rohe Haar ist blaeulich, der Aermel schwarz, die Haut rosa: Verwechseln laesst sich hier nichts.
+    "hand"  = hier verliert schon die rohe Freistellung eine schnell bewegte, verwischte Hand: Was hautfarben ist und nicht der leere Raum sein kann
+              (Frei.eigen) und am Motiv haengt, kommt dazu. Es kommen nur echte Bildpunkte dazu, nichts wird erfunden."""
+    a = np.array(a, np.float32); roh = None if m is None else np.maximum(m.astype(np.float32) / 255, glatt(haar.astype(np.float32) / 255, .35, .75)).astype(np.float32)
+    F = f.astype(np.float32); G = frei.abgleich(F, (a * 255).astype(np.uint8)); Q = frei.verhaeltnis(F, G); haut_, blau = frei.eigen(F, Q); blau = blau | frei.anders(Q, frei.abstand(F, G)); sicher = np.where(frei.v, haut_, frei.haut(F, .15, 20))      # wo der leere Raum nie zu sehen war, zaehlt die Hautfarbe allein
+    r = reste(f, a, haar, frei.zone, c.get('zwickel', ()), sicher, blau); g = cv2.GaussianBlur(f.astype(np.float32), (0, 0), 1.6); lum = g @ np.array([.114, .587, .299], np.float32)
     felder = lambda name, wert=0: [(slice(y0, y1), slice(x0, x1), z[2] if len(z) > 2 else wert) for x0, y0, x1, y1, *z in c.get(name, ()) if not z or z[0] <= k <= z[1]]
-    kein = (cv2.dilate(haar, el(3)) < 90).astype(np.uint8)
+    kein = (cv2.dilate(haar, el(3)) < 90).astype(np.uint8); stoff = None if roh is None else schwarzer_stoff(F, G, frei, roh)
     for ys, xs, _ in felder('schutz'): r[ys, xs] = 0
     for ys, xs, w in felder('hell', 66): r[ys, xs] |= (lum[ys, xs] > w).astype(np.uint8) & kein[ys, xs]
     for ys, xs, _ in felder('weg'): r[ys, xs] |= kein[ys, xs]
     if r.any(): a = (a * (1 - glatt(cv2.GaussianBlur(cv2.dilate(r, el(7)).astype(np.float32), (0, 0), 1.3), .2, .7))).astype(np.float32)
+    for ys, xs, _ in felder('durchblick'):
+        G = cv2.GaussianBlur(F, (0, 0), 1.2) + 2; bunt = np.log(G[..., 0] / G[..., 2]); magenta = np.log(G[..., 2] * G[..., 0] / G[..., 1] ** 2); z = np.zeros(a.shape, np.uint8)
+        z[ys, xs] = ((bunt < -.22) & (magenta < .02) & (G @ np.array([.114, .587, .299], np.float32) > 34))[ys, xs]; z = cv2.morphologyEx(z, cv2.MORPH_CLOSE, el(7)) & (magenta < .05).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(z, cv2.MORPH_OPEN, el(3)), connectivity=8); z = np.array([i > 0 and st[i, 4] > 150 for i in range(n)])[lab]
+        a = (a * (1 - glatt(cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.0), .3, .7))).astype(np.float32)
     for ys, xs, zu in felder('stoff', 9):
         m = np.zeros(a.shape, np.uint8); m[ys, xs] = 1; w = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2.5); m = cv2.dilate(m, np.ones((41, 41), np.uint8))      # breiter rechnen, weich einblenden: keine Kante am Feldrand
         haut = glatt(cv2.GaussianBlur(cv2.morphologyEx(((g[..., 2] - g[..., 1] > 19) & (lum > 55)).astype(np.uint8), cv2.MORPH_OPEN, el(5)).astype(np.float32), (0, 0), 1.2), .3, .7)
@@ -188,6 +325,29 @@ def weg(f, a, haar, frei, c, k=0):
         z = cv2.morphologyEx(z, cv2.MORPH_CLOSE, el(zu)) & m
         voll = np.maximum(glatt(cv2.GaussianBlur(z.astype(np.float32), (0, 0), 1.5), .25, .75), a * haut)
         a = np.where(haar < 90, a * (1 - w) + voll * w, a).astype(np.float32)
+    for ys, xs, _ in felder('hand'):
+        gleich = frei.gleich(*frei.hell(F, frei.abgleich(F, (a * 255).astype(np.uint8))))
+        haut = cv2.morphologyEx(np.where(frei.v, (haut_ | blau) & ~gleich, frei.haut(F)).astype(np.uint8), cv2.MORPH_OPEN, el(7))
+        z = np.zeros(a.shape, np.uint8); z[ys, xs] = haut[ys, xs]; voll = (a > .5).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(z, connectivity=8); an = cv2.dilate(voll, el(5)) > 0
+        z = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 150 and an[lab == i].any()]).astype(np.uint8)
+        if not z.any(): continue
+        z = cv2.morphologyEx(z | voll, cv2.MORPH_CLOSE, el(15)) & cv2.dilate(z, el(15)) & (z | ~gleich); n, lab, st, _ = cv2.connectedComponentsWithStats(1 - (z | voll), connectivity=4)      # Naegel, Schatten zwischen den Fingern
+        z |= np.isin(lab, [i for i in range(1, n) if st[i, 4] < 260]).astype(np.uint8) & cv2.dilate(z, el(9))
+        a = np.maximum(a, glatt(cv2.GaussianBlur(z.astype(np.float32), (0, 0), 2.2), .3, .75)).astype(np.float32)
+    if stoff is not None: a = np.maximum(a, stoff)
+    if roh is not None:
+        for name in ('schutz', 'roh'):
+            for ys, xs, _ in felder(name):
+                w = np.zeros(a.shape, np.float32); w[ys, xs] = 1; ganz = tuple(slice(max(0, q.start - 12) if q.start else 0, q.stop + 12) for q in (ys, xs))
+                w = cv2.copyMakeBorder(w, 12, 12, 12, 12, cv2.BORDER_REPLICATE); w = cv2.GaussianBlur(w, (0, 0), 3)[12:-12, 12:-12]      # weicher Feldrand, am Bildrand voll
+                a[ganz] = ((np.maximum(a, roh) if name == 'schutz' else roh) * w + a * (1 - w))[ganz]
     for ys, xs, _ in felder('fest'):
-        m = np.zeros(a.shape, np.float32); m[ys, xs] = 1; a = np.maximum(a, glatt(cv2.GaussianBlur(m, (0, 0), 3), .5, .9)).astype(np.float32)
+        z = np.zeros(a.shape, np.float32); z[ys, xs] = 1; a = np.maximum(a, glatt(cv2.GaussianBlur(z, (0, 0), 3), .5, .9)).astype(np.float32)
+    for x, y in c.get('ohren', {}).get(k, ()):                                        # der verfolgte Ohrring (tools/ohrring.py): klein, glaenzend, genau an der Kante. Jede Regel oben haelt ihn halb fuer Wand
+        yy, xx = np.ogrid[:a.shape[0], :a.shape[1]]; d = np.hypot(xx - x, yy - y); a = np.maximum(a, np.clip(7 - d, 0, 1)).astype(np.float32)
+        if roh is not None: a = np.maximum(a, glatt(roh, .4, .75) * np.clip((15 - d) / 3, 0, 1)).astype(np.float32)      # sein Stecker darueber: so, wie ihn die rohe Freistellung sieht
+    # Haut im Motiv ist nie durchsichtig: Vor braunem Korb und Holz ist sich schon die rohe Freistellung bei Fingern und Armen unsicher (0.5 bis 0.9), dann scheint der Raum
+    # hindurch. Was mehr als ein paar Bildpunkte innerhalb der Kante liegt und Haut ist, deckt voll. Es kommt keine Flaeche dazu, und die weiche Kante bleibt weich
+    fleisch = cv2.GaussianBlur(cv2.morphologyEx(sicher.astype(np.uint8), cv2.MORPH_CLOSE, el(5)).astype(np.float32), (0, 0), 1.5)
+    a = np.maximum(a, glatt(cv2.distanceTransform((a > .5).astype(np.uint8), cv2.DIST_L2, 5), 2, 5) * glatt(fleisch, .4, .8)).astype(np.float32)
     return loecher(a, lum)
