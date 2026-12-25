@@ -23,6 +23,7 @@ import numpy as np
 from look import Look, smooth, _L
 
 SAUM = int(os.environ.get('SAUM', 6))  # Schritte, die die Haarmaske zur Hand hin waechst (je 2 Quellpixel); 0 = aus
+RAND = int(os.environ.get('RAND', 1))  # Haarrand vor Haut nach der Helligkeit faerben (Natur._hautrand); 0 = aus
 LAMPE = float(os.environ.get('LAMPE', .8))       # Feld "lampe": Anteil des gelben Lampenstichs, der herausgerechnet wird. Bei 0.8 gleicht das Haar dem Stueck direkt darunter, bei 1 kippt es ins Olive
 ROH = (67.3, 0.6, -0.5)            # fester Bezugswert: rohes Haar im Fensterlicht. Der Median ueber alle Szenen liegt bei 67.4, -0.6, -1.1, die Abweichung ist kleiner als die Unsicherheit der Messwege
 ZIEL = (67.3, 5.6, 28.0)           # dieselbe Helligkeit, Farbton des echten Stuecks. b* 28 statt 25: im fertigen Film lag die Saettigung rund ein Neuntel unter dem Mittel der vier Messwege (docs/HAARFARBE-422.md)
@@ -96,6 +97,23 @@ class Natur(Look):
         a, b = cv2.GaussianBlur(A, (0, 0), 1.2), cv2.GaussianBlur(B, (0, 0), 1.2)
         return smooth(a, 1.2, 2.2) * smooth(a - ort(A, 0) + .5 * (b - ort(B, -3)), 3, 5)
 
+    def _hautrand(self, w, f):
+        """Gewicht fuer den aeussersten Haarrand vor Haut (Gesicht, Finger). Farbe steckt im Handyvideo in groben Bloecken, das Rot der Haut faerbt deshalb auf
+        die letzten Haarpixel ab. Die Hautregel haelt sie fuer Haut, und sie blieben als heller Strich rund um das Haar stehen. Scharf ist nur die Helligkeit,
+        also entscheidet sie: Wie viel vom Licht des Pixels kommt vom Haar daneben, wie viel von der Haut? Beides wird oertlich gemessen, die Haut erst in
+        Abstand zum Haar, weil Randpixel selbst ein Gemisch sind. Ist die Haut fast so hell wie das Haar (Handflaeche im Fensterlicht), laesst sich nichts
+        trennen, und es bleibt beim Bisherigen. Die Farbe muss vom Hautton in Richtung Haar abweichen, nur direkt am Haar genuegt die Helligkeit."""
+        lab = cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), .6) / 255, cv2.COLOR_BGR2LAB); L = lab[..., 0]; A, B = (cv2.GaussianBlur(lab[..., i], (0, 0), 1.0) for i in (1, 2))
+        Y = cv2.GaussianBlur(lin(f) @ _L, (0, 0), .6); ell = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        hk = cv2.morphologyEx((w > .8).astype(np.uint8), cv2.MORPH_OPEN, ell(7))
+        sk = cv2.morphologyEx(((A > 10.5) & (B > 3) & (L > 18) & (L < 74) & (w < .15)).astype(np.uint8), cv2.MORPH_OPEN, ell(7)) * (1 - cv2.dilate(hk, ell(21)))
+        hk, sk = hk.astype(np.float32), sk.astype(np.float32); nh, ns = cv2.GaussianBlur(hk, (0, 0), 5) + 1e-4, cv2.GaussianBlur(sk, (0, 0), 9) + 1e-4
+        (Lh, Ah, Bh, Yh), (Ls, As, Bs, Ys) = ([cv2.GaussianBlur(q * k, (0, 0), s) / n for q in (L, A, B, Y)] for k, n, s in ((hk, nh, 5), (sk, ns, 9)))
+        t = np.clip((Y - Ys) / np.maximum(Yh - Ys, .02), 0, 1); licht = np.clip(t * Yh / np.maximum(Y, .01), 0, 1) * smooth(t, .03, .12)      # t = Flaechenanteil, licht = Anteil am Licht
+        ton = ((As - A) * (As - Ah) + (Bs - B) * (Bs - Bh)) / np.maximum((As - Ah) ** 2 + (Bs - Bh) ** 2, 1)                                  # Farbe: 0 = wie die Haut, 1 = wie das Haar
+        weich = lambda k, s: cv2.GaussianBlur(cv2.dilate(hk, ell(k)), (0, 0), s); ton = np.maximum(smooth(ton, .10, .30), weich(7, 1.0) * smooth(ton, -.15, .05))
+        return weich(17, 1.5) * smooth(nh, .01, .06) * smooth(ns, .02, .08) * smooth(Lh - Ls, 10, 20) * licht * ton
+
     def _verlauf(self, w, f, m, haar):
         """Felder "verlauf" des Schnitts (self.lauf = Breite in Quellpixeln): Hier endet das Haar vor einer Wand, die im rohen Film genauso grau ist. Wo genau,
         zeigt das Bild nicht, und eine scharfe Farbgrenze wuerde von Bild zu Bild springen. Die Haarfarbe laeuft deshalb zu dem Stueck Wand hin weich aus, das
@@ -148,24 +166,26 @@ class Natur(Look):
             hm = self._bis_zur_hand(cv2.dilate(haar, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), f, c, SAUM)
             if self.dazu is not None: hm = np.maximum(hm, self._nachtrag(f))
             w = w * smooth(cv2.GaussianBlur(hm, (0, 0), 1.6), .15, .7)
-        w = w * (1 - self._naegel(f)); w = w if self.lauf is None or haar is None else self._verlauf(w, f, m, haar); p = None
+        w = w * (1 - self._naegel(f)); innen = 1
+        if RAND: r = self._hautrand(w, f) * (1 - self._naegel(f)); innen = np.where(r > w, w / np.maximum(r, 1e-3), 1).astype(np.float32); w = np.maximum(w, r)                 # innen = 0 am Rand: Er nimmt die Haarfarbe an, geht aber in keine Messung ein
+        w = w if self.lauf is None or haar is None else self._verlauf(w, f, m, haar); p = None
         if self.lampe is not None:                                   # Feld "lampe": Haar im Licht der Deckenlampe ist im rohen Film so gelb wie die Tuer und fiele aus dem Haar heraus. Haut ist roeter
             p = self.lampe * smooth(lum, 30, 70) * (1 - smooth(cv2.cvtColor(cv2.GaussianBlur(f, (0, 0), 1.0) / 255, cv2.COLOR_BGR2LAB)[..., 1], 10.5, 13)) * (1 - self._naegel(f)); w = np.maximum(w, p)
         if self.wand is not None: w = w * (1 - self.wand)            # Wand, die im rohen Film so grau ist wie das Haar daneben: Hier waechst auch keine Maske hinein
-        self.w = w
-        if gross: w = np.clip(cv2.resize(w, hw, interpolation=cv2.INTER_CUBIC), 0, 1)
+        self.w = w; mess = w * innen
+        if gross: w, mess = (np.clip(cv2.resize(v, hw, interpolation=cv2.INTER_CUBIC), 0, 1) for v in (w, mess))
         x = abgleich(d)
         k = np.clip(d / 255, 0, 1); k = (k + .030 * np.sin(2 * np.pi * (k - .5))) * 255                # Haar: nur die Kontrastkurve
         if self.eben:                                                                                  # Mischlicht: oben Lampe, unten Fenster. Den grossflaechigen Farbstich im Haar angleichen,
             q = cv2.cvtColor((cv2.resize(k, kl, interpolation=cv2.INTER_AREA) if gross else k) / 255, cv2.COLOR_BGR2LAB)   # die Unterschiede von Straehne zu Straehne bleiben
-            e = self.w * smooth(q[..., 0], 30, 55) * (1 if p is None else 1 - p); s = 24; n = cv2.GaussianBlur(e, (0, 0), s) + 1e-3; t = self.eben * smooth(n, .04, .3)
+            e = self.w * innen * smooth(q[..., 0], 30, 55) * (1 if p is None else 1 - p); s = 24; n = cv2.GaussianBlur(e, (0, 0), s) + 1e-3; t = self.eben * smooth(n, .04, .3)
             st = np.dstack([t * (cv2.GaussianBlur(q[..., i] * e, (0, 0), s) / n - ROH[i]) for i in (1, 2)])          # der Stich ist grossflaechig: in Quellgroesse messen
             if p is not None:                                                                          # im Lampenlicht oertlich statt grossflaechig: derselbe Weissabgleich, nur fuer das andere Licht
                 n = cv2.GaussianBlur(p, (0, 0), 6) + 1e-3; st = st * (1 - p[..., None]) + p[..., None] * LAMPE * np.dstack([cv2.GaussianBlur(q[..., i] * p, (0, 0), 6) / n - ROH[i] for i in (1, 2)])
             lab = cv2.cvtColor(k / 255, cv2.COLOR_BGR2LAB); lab[..., 1:] -= cv2.resize(st, hw, interpolation=cv2.INTER_LINEAR) if gross else st
             if self.ruhe:                                                                              # Farbrauschen der Kompression: fleckige Bloecke (oliv neben gold). Im Haar die Farbe ueber
-                r = self.ruhe * d.shape[1] / f.shape[1]; n = cv2.GaussianBlur(w, (0, 0), r) + 1e-3   # ruhe Quellpixel mitteln; die Helligkeit jeder Straehne bleibt unangetastet
-                for i in (1, 2): lab[..., i] += w * (cv2.GaussianBlur(lab[..., i] * w, (0, 0), r) / n - lab[..., i])
+                r = self.ruhe * d.shape[1] / f.shape[1]; n = cv2.GaussianBlur(mess, (0, 0), r) + 1e-3   # ruhe Quellpixel mitteln; die Helligkeit jeder Straehne bleibt unangetastet
+                for i in (1, 2): lab[..., i] += w * (cv2.GaussianBlur(lab[..., i] * mess, (0, 0), r) / n - lab[..., i])
             k = np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2BGR), 0, 1) * 255
         h = lin(k); Y = h @ _L
         voll = 1 - self.glanz * smooth(Y, .62, .97)                                                  # Glanzlichter: weniger Farbe, sie zeigen das Licht

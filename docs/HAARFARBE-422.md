@@ -2,7 +2,7 @@
 
 Stand: 25. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer.
 
-**Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück: 30 Szenen nachgemessen, Farbabstand im Median 0,5, größter Wert 1,7. Im Rohvideo waren es 13,8 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
+**Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück: 30 Szenen nachgemessen, Farbabstand im Median 0,5, größter Wert 1,6. Im Rohvideo waren es 13,8 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
 
 ## Was schiefging
 
@@ -31,7 +31,7 @@ Die erste Fassung hat jedes Haarpixel auf eine Zielkurve gesetzt. Das traf den M
 1. **Weißabgleich mit drei festen Faktoren, in linearem Licht:** Rot × 1,39, Grün × 0,94, Blau × 0,446. Sie führen einen festen Bezugswert für das gefilmte Haar (L* 67,3, a* 0,6, b* −0,5) auf den Farbton des echten Stücks bei dieser Helligkeit. Der Median aller Szenen liegt mit 67,3 / −0,6 / −1,1 dicht daneben, die Abweichung ist kleiner als die Unsicherheit der Messwege. Eingetragen in `studio/shortform/tools/natur.py` als `ROH` und `ZIEL`.
 2. **Belichtung im Haarteil:** Die mittleren Töne gehen um bis zu eine Blende zurück, Glanzlichter und Schatten bleiben. Im Median liegt das Haar danach bei L* 52,6 statt 67,3. Das ist eine Entscheidung und keine Messung (siehe Grenzen).
 3. **Warum `ZIEL` bei b* 28 steht und nicht bei 25:** Glanzlichter bekommen bewusst weniger Farbe, die Belichtungskorrektur nimmt weitere Sättigung. Mit b* 25 lag die Sättigung im fertigen Film rund ein Neuntel unter dem Mittel der Messwege. Mit b* 28 trifft sie es (0,32, echtes Stück 0,32).
-4. **Nur auf dem Haarteil**, mit weicher Maske. Die Clips gehören dazu und laufen durch denselben Weißabgleich. Haut, Fingernägel, Andreas eigenes Haar, Kleidung und Raum bekommen davon nichts ab. Über das ganze Bild läuft nur eine leichte Kontrastkurve. Kühler wird dabei nur, was hell und zugleich gelblich ist, also Lampenlicht auf der Wand. Auf der Haut heißt das: Im Mittel bleibt sie gleich hell (L* 52,9 im Rohvideo, 53,0 fertig, gemessen an 2,9 Millionen Bildpunkten aus allen 30 Szenen). Dunkle Stellen werden bis zu 2,5 Stufen dunkler, helle bis zu 2,7 Stufen heller, und die Haut wirkt etwas satter (Buntheit 17,7 vorher, 20,0 nachher).
+4. **Nur auf dem Haarteil**, mit weicher Maske. Die Clips gehören dazu und laufen durch denselben Weißabgleich. Haut, Fingernägel, Andreas eigenes Haar, Kleidung und Raum bekommen davon nichts ab. Am äußersten Rand, wo Haar vor Gesicht oder Hand liegt, vermischt das Handyvideo die Farben beider. Dort übernimmt das Haar die Farbe von innen und geht in keine Messung ein (vorher stand dort ein heller Strich). Über das ganze Bild läuft nur eine leichte Kontrastkurve. Kühler wird dabei nur, was hell und zugleich gelblich ist, also Lampenlicht auf der Wand. Auf der Haut heißt das: Im Mittel bleibt sie gleich hell (L* 52,9 im Rohvideo, 53,0 fertig, gemessen an 2,9 Millionen Bildpunkten aus allen 30 Szenen). Dunkle Stellen werden bis zu 2,5 Stufen dunkler, helle bis zu 2,7 Stufen heller, und die Haut wirkt etwas satter (Buntheit 17,7 vorher, 20,0 nachher).
 5. **Strähnen bleiben Strähnen.** Der Unterschied zwischen hellen und dunklen Strähnen ist in 26 von 30 Szenen mindestens so groß wie im Rohvideo, in vier etwas kleiner (höchstens 19 %). Gemessen als Streuung der Helligkeit im Haar: vorher 6,2 bis 12,7, nachher 6,3 bis 13,8.
 6. **Glanz bleibt Glanz.** Glanzlichter bleiben hell. Großflächige Stiche durch das Mischlicht werden zu 80 % ausgeglichen. Farbrauschen wird über wenige Pixel gemittelt.
 7. **Nichts wird gemalt.** Keine erfundenen Strähnen, kein Verlauf, keine Zielkurve.
@@ -41,23 +41,23 @@ Die erste Fassung hat jedes Haarpixel auf eine Zielkurve gesetzt. Das traf den M
 | | L* | a* | b* |
 |---|---|---|---|
 | Handyvideo, unbearbeitet (Median aus 30 Szenen) | 67,3 | −0,6 | −1,1 |
-| Fertige Reels (Median aus 30 Szenen) | 52,6 | 4,2 | 21,9 |
+| Fertige Reels (Median aus 30 Szenen) | 52,6 | 4,1 | 21,9 |
 | Echtes Stück (Zielwert) | 49 | 4,2 | 21 ± 3 |
 
 Verglichen wird mit dem echten Stück bei der Belichtung des jeweiligen Bildes (ΔE 2000): Dieselbe Farbe, heller oder dunkler belichtet, behält ihr Verhältnis von a* und b* zu L* + 16. Werte unter 1 sieht das Auge kaum, Werte zwischen 1 und 2 nur im direkten Vergleich nebeneinander.
 
 | Reel | Szenen | Median | größter Wert | Rohvideo |
 |---|---|---|---|---|
-| 1 „Ihr Joker“ | 11 | 0,42 | 1,20 | 14,6 bis 23,1 |
-| 2 „Fünf Klicks“ | 8 | 0,45 | 1,09 | 13,8 bis 22,0 |
-| 3 „Nicht deine Farbe?“ | 8 | 0,72 | 1,68 | 18,9 bis 23,5 |
-| 4 „Ist das echt?“ | 3 | 0,66 | 0,74 | 18,9 bis 20,0 |
-| **alle** | **30** | **0,54** | **1,68** | **13,8 bis 23,5** |
+| 1 „Ihr Joker“ | 11 | 0,41 | 1,18 | 14,6 bis 23,1 |
+| 2 „Fünf Klicks“ | 8 | 0,49 | 1,06 | 13,8 bis 22,0 |
+| 3 „Nicht deine Farbe?“ | 8 | 0,76 | 1,56 | 18,9 bis 23,5 |
+| 4 „Ist das echt?“ | 3 | 0,68 | 0,75 | 18,9 bis 20,0 |
+| **alle** | **30** | **0,54** | **1,56** | **13,8 bis 23,5** |
 
-- Buntton 77,4 bis 81,0 Grad, das echte Stück liegt bei 78,7 Grad.
-- Sättigung (b* geteilt durch L* + 16) 0,29 bis 0,33, Median 0,32. Das echte Stück liegt bei 0,32.
-- Gelbanteil b* 20,0 bis 24,8, Rotanteil a* 3,7 bis 4,9, Helligkeit L* 44,7 bis 66,3 je nach Szene.
-- Grau gebliebene Haarfläche: höchstens 0,04 % je Szene.
+- Buntton 77,4 bis 81,1 Grad, das echte Stück liegt bei 78,7 Grad.
+- Sättigung (b* geteilt durch L* + 16) 0,29 bis 0,34, Median 0,32. Das echte Stück liegt bei 0,32.
+- Gelbanteil b* 20,0 bis 25,0, Rotanteil a* 3,7 bis 4,9, Helligkeit L* 44,7 bis 66,3 je nach Szene.
+- Grau gebliebene Haarfläche: höchstens 0,26 % je Szene.
 
 Gemessen wird je Szene an fünf Bildern, nur in den Längen des Haars, ohne Ansatz, Montur und Clips.
 
