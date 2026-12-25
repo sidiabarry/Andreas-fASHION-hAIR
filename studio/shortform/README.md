@@ -220,6 +220,12 @@ Am fertigen Reel prüfen, ob die Stimme bildgenau sitzt und jedes Wort trotz Mus
 python tools/tonpruefung.py out/fertig/reel-1-ihr-joker.mp4 reels/joker.json src/data/joker.json stimme-sauber.wav
 ```
 
+Das Cover ist ein Bild aus dem fertigen Reel, 110 Pixel nach unten geschoben, damit die Schrift im Profilraster Luft hat (Bildnummern der ersten vier Reels: 45, 8, 26, 34):
+
+```bash
+python tools/titelbild.py out/fertig/reel-1-ihr-joker.mp4:45 out/fertig/cover-reel-1-ihr-joker.jpg 110
+```
+
 Beim Hochladen in Instagram unter „Erweiterte Einstellungen“ den Schalter „In höchster Qualität hochladen“ einschalten, bei TikTok vor dem Posten die HD-Option (in der englischen App „Upload HD“). Sonst rechnet die App die Datei schon vor dem Hochladen klein.
 
 `public` ist im Bündel nur verlinkt. Während ein Render läuft, dieses Reel nicht neu bauen und nicht bündeln. `BILD=jpeg` vor `render.mjs` ist schneller und reicht für Proben.
@@ -350,7 +356,8 @@ Für das ganze Reel, neben `cuts`:
 ## Regeln, die nicht verhandelbar sind
 
 - Das Haar im Bild ist das Haar aus dem Video. Hochgerechnet wird nur mit einem Netz, das auf Treue trainiert ist und zusammenträgt, was in den Nachbarbildern wirklich steht. Kein generatives Modell, keine erfundenen Strähnen, kein nachgezeichnetes Gesicht.
-- Die Haarfarbe ist ein Weißabgleich auf die gemessene Farbe des Stücks plus eine Belichtungskorrektur, beides nur im Haarteil. Dazu folgt der Ton der Helligkeit wie am echten Stück: dunkle Strähnen warm braun, helle fast aschig (`natur._straehnen`, Stärke `TON`). Eine andere Haarfarbe bekommt das gefilmte Haar nie. Andreas Haut wird nicht gezielt aufgehellt: Über das ganze Bild läuft nur eine leichte Kontrastkurve (`natur.abgleich`), die mittlere Helligkeit der Haut bleibt gleich (L* 52,8 vorher, 52,9 nachher), sie wird nur etwas satter und kontrastreicher. Kühler wird dabei nur, was hell und zugleich gelblich ist: Lampenlicht auf der Wand. Helle Haut, Nägel, Zähne und weißes Fell sind ausgenommen, sonst werden Handflächen fliederfarben.
+- Die Haarfarbe ist ein Weißabgleich auf die gemessene Farbe des Stücks plus eine Belichtungskorrektur, beides nur im Haarteil. Dazu folgt der Ton der Helligkeit wie am echten Stück: dunkle Strähnen warm braun, helle fast aschig (`natur._straehnen`, Stärke `TON`). Eine andere Haarfarbe bekommt das gefilmte Haar nie. Andreas Haut wird nicht gezielt aufgehellt: Über das ganze Bild läuft nur eine leichte Kontrastkurve (`natur.abgleich`), die mittlere Helligkeit der Haut bleibt gleich (L* 53,3 vorher, 52,9 nachher), sie wird nur etwas satter und kontrastreicher. Kühler wird dabei nur, was hell und zugleich gelblich ist: Lampenlicht auf der Wand. Helle Haut, Nägel, Zähne und weißes Fell sind ausgenommen, sonst werden Handflächen fliederfarben.
+- Farbe wird nur an Bildern gemessen, die `tools/bildlesen.py` gelesen hat, auch Standbilder und Cover kommen von dort. `cv2.VideoCapture` und `ffmpeg` ohne `accurate_rnd+full_chroma_int` runden jedes Bild rund eine von 255 Stufen zu dunkel (Haar: L* 0,5 zu tief, a* 0,3 zu hoch). `build.py`, `hochrechnen.py` und die Werkzeuge für Masken lesen noch auf dem schnellen Weg. Beim Haar gleicht die Eichung das aus, Haut und Raum sind dadurch rund eine halbe Stufe L* dunkler als gefilmt, das sieht man nicht. Beim nächsten Video zuerst dort umstellen, dann eichen. Nie zwischen Eichen und Bauen wechseln. Kommt die Originaldatei als HDR-Aufnahme vom Handy, zuerst nach BT.709 umrechnen: `bildlesen.py` bricht sonst mit einem Hinweis ab, die Bauwerkzeuge merken es nicht.
 - Andere Haarfarben werden gezeichnet (Mustersträhne), nie auf das gefilmte Haar gelegt. Ein echtes Foto im Film ist als Foto beschriftet. Nur das Produktfoto auf der Schlusskarte braucht keinen Hinweis, dort ist es als Foto erkennbar.
 - Die Reels heißen nirgends „unbearbeitet". Sie zeigen Person und Stück, wie sie sind, und das genügt.
 - Preis, Verfügbarkeit und „Einzelstück" vor jedem Export im Live-Shop prüfen.

@@ -8,7 +8,7 @@ import sys, os, json, base64, warnings, runpy
 import cv2, numpy as np
 warnings.filterwarnings('ignore'); import colour
 colour.utilities.filter_warnings(True)
-HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); quelle, pub, proben, foto, aus = sys.argv[1:6]
+HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); from bildlesen import lies; quelle, pub, proben, foto, aus = sys.argv[1:6]
 SH = colour.SpectralShape(400, 700, 5); WL = SH.wavelengths
 C = colour.MSDS_CMFS['CIE 1931 2 Degree Standard Observer'].copy().align(colour.SpectralShape(360, 780, 5)); I = colour.SDS_ILLUMINANTS['D65'].copy().align(colour.SpectralShape(360, 780, 5))
 w = colour.CCS_ILLUMINANTS['CIE 1931 2 Degree Standard Observer']['D65']
@@ -29,8 +29,7 @@ SCHNITT, k, x, y, b, h = 'termine', 4, 305, 1440, 300, 400
 arg, sys.argv = sys.argv, [HIER + '/build.py', HIER + '/../reels/joker.json', quelle, pub]; os.environ['NUR_META'] = '1'
 bau = runpy.run_path(HIER + '/build.py', run_name='bau'); sys.argv = arg                  # nur die Funktionen, ohne zu bauen
 _, c0, _, f0, n0 = [q for q in bau['jobs'] if q[1]['id'] == SCHNITT][0]
-if bau['ORIGINAL']: r0 = bau['original'](f0 + k, f0 + k)[f0 + k]                           # dasselbe Originalbild, das das Reel zeigt
-else: v = cv2.VideoCapture(quelle + '/base30.mp4'); v.set(1, f0 + k); r0 = v.read()[1]
+r0 = lies(bau['ORIGINAL'] or quelle + '/base30.mp4', [f0 + k])[f0 + k]                    # dasselbe Originalbild, das das Reel zeigt
 roh = cv2.resize(r0, (1080, 1920), interpolation=cv2.INTER_CUBIC)
 f = cv2.resize(np.clip(next(iter(bau['bilder'](c0, f0, n0, [k])))[0], 0, 255).astype(np.uint8), (1080, 1920), interpolation=cv2.INTER_AREA)
 at = cv2.imread(foto); ah, aw = at.shape[:2]
@@ -79,4 +78,4 @@ h2{{font:600 46px/1.1 CG,serif;margin:70px 0 6px}} p.s{{color:{MUT};margin-botto
 <div class="leg"><span><i style="background:{GOLD}"></i>{'Unsere Reels, fertig' if DATEI else 'Unsere Reels vor dem Rendern'}</span><span><i style="background:{BLAU}"></i>Handyvideo, unbearbeitet</span><span><i style="background:{BAND};height:16px"></i>Bereich der vier Messwege</span></div>
 <svg width="{W3}" height="{H3}" viewBox="0 0 {W3} {H3}">{g}</svg>
 <p class="f">Die Kurven sind aus Kamerafarben rekonstruiert (Verfahren von Jakob und Hanika, 2019) und keine Messung mit einem Spektralfotometer. Eine Kamera liefert drei Farbwerte, kein Spektrum. Verbleibende Unsicherheit beim Gelbanteil: rund ±3. Genauer wird es mit einer Graukarte bei Tageslicht. Stand: Dezember 2026.</p></html>'''
-open(aus, 'w').write(html); print('roh', R, 'fertig', F, 'Szenen', len(P))
+open(aus, 'w').write(html); print('roh', R, 'in der fertigen Datei' if DATEI else 'vor dem Rendern', F, 'Szenen', len(P), '' if DATEI else f"| Feld datei fehlt in {sum('datei' not in p for p in P)} Szenen, deshalb Werte vor dem Rendern")

@@ -18,6 +18,7 @@ von a* und b* zu L* + 16 (im linearen Licht ein gemeinsamer Faktor fuer alle dre
 import sys, os, json, runpy, math
 import cv2, numpy as np
 hier = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, hier)
+from bildlesen import lies
 ECHT = (49.0, 4.2, 21.0)                                                         # das echte Stueck, aus vier Messwegen zusammengefuehrt (docs/HAARFARBE-422.md). a* stand bis 25.12.2026 auf 4,8, das deckte kein Messweg
 bei = lambda L, f=ECHT: np.array([L, f[1] * (L + 16) / (f[0] + 16), f[2] * (L + 16) / (f[0] + 16)])    # dieselbe Farbe bei anderer Belichtung
 import colour, warnings; warnings.filterwarnings('ignore')
@@ -47,10 +48,10 @@ for r in reels:
             while zeigt(k) is None and k > 0: k -= 1                           # die Arbeitskopie laesst jedes 21. Originalbild aus: dann das Bild davor
             akt = [x for x in sim if x[0] <= k]
             if not (akt and (akt[-1][1] != 'original' or (len(akt) > 1 and k - akt[-1][0] < c['farbe'].get('dauer', 9) + 1))): ks.append(k)
-        P, Q, K, G = [], [], [], []
+        P, Q, K, G = [], [], [], []; roh = lies(src + '/base30.mp4', [zeigt(k) for k in ks]) if ks else {}
         for k, (O, a, _) in zip(ks, b['bilder'](c, f0, n, ks)):
-            h = bild(f"{src}/{c['haar']['datei']}", zeigt(k) - round(c['haar']['start'] * FPS)); q = bild(src + '/base30.mp4', zeigt(k))
-            if h is None or q is None: continue
+            h = bild(f"{src}/{c['haar']['datei']}", zeigt(k) - round(c['haar']['start'] * FPS)); q = roh[zeigt(k)]
+            if h is None: continue
             m = cv2.erode(h[..., 0], np.ones((25, 25), np.uint8)) > 200; ys = np.where(m.any(1))[0]
             if len(ys) < 60: continue
             L = lab(cv2.resize(O, (m.shape[1], m.shape[0]), interpolation=cv2.INTER_AREA))

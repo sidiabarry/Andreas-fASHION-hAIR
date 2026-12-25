@@ -2,15 +2,15 @@
 
 Stand: 25. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer.
 
-**Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück. Nach der Farbkorrektur, vor dem Rendern, liegt der Farbabstand in 30 Szenen im Median bei 0,32 und höchstens bei 0,85. In den fertigen Dateien sind es im Median 0,7 und höchstens 1,93, in 24 von 30 Szenen unter 1. Im Rohvideo waren es 13,8 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
+**Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück. Nach der Farbkorrektur, vor dem Rendern, liegt der Farbabstand in 30 Szenen im Median bei 0,32 und höchstens bei 0,85. In den fertigen Dateien sind es im Median 0,4 und höchstens 2,05, in 27 von 30 Szenen unter 1. Im Rohvideo waren es 13,7 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
 
 Der kleine Abstand zeigt, dass die Einstellung sitzt: Jede Szene ist auf den gemessenen Farbton geeicht. Wie genau dieser Farbton selbst stimmt, sagen die vier Messwege unten und am Ende Andrea mit dem Stück in der Hand.
 
 ## Was schiefging
 
-Zwei Lichter haben sich gemischt: kühles Fensterlicht von vorn und eine warme Lampe im Zimmer. Der automatische Weißabgleich des Handys hat sich vermutlich nach dem Zimmer gerichtet, das Haar bekam das Fensterlicht ab. Im Rohvideo liegt das Haar im Median bei b* −1,2 (Spanne −4,5 bis 2,8), also neutral bis bläulich. Blondes Haar ist nie bläulich. Der Silberton ist Licht und keine Farbe.
+Zwei Lichter haben sich gemischt: kühles Fensterlicht von vorn und eine warme Lampe im Zimmer. Der automatische Weißabgleich des Handys hat sich vermutlich nach dem Zimmer gerichtet, das Haar bekam das Fensterlicht ab. Im Rohvideo liegt das Haar im Median bei b* −0,8 (Spanne −4,4 bis 2,9), also neutral bis bläulich. Blondes Haar ist nie bläulich. Der Silberton ist Licht und keine Farbe.
 
-Dazu kommt die Belichtung: Das Handy hat das Haar im Fensterlicht im Median rund 0,7 bis 1,1 Blenden heller gefilmt, als die Messwege das Stück sehen (Rohvideo L* 67 im Median, je Szene 59 bis 79, Messwege L* 48 bis 55).
+Dazu kommt die Belichtung: Das Handy hat das Haar im Fensterlicht im Median rund 0,7 bis 1,2 Blenden heller gefilmt, als die Messwege das Stück sehen (Rohvideo L* 68 im Median, je Szene 59 bis 79, Messwege L* 48 bis 55).
 
 ## Vier Messwege zum echten Farbton
 
@@ -24,6 +24,8 @@ Dazu kommt die Belichtung: Das Handy hat das Haar im Fensterlicht im Median rund
 
 **Korrektur vom 25. Dezember 2026:** Beim Rotanteil a* stand hier bisher 4,8. Diesen Wert deckt kein Messweg, sie liegen zwischen 3,6 und 4,5. Jetzt steht dort 4,2, und jede Szene ist darauf geeicht.
 
+**Nachgerechnet am selben Tag:** Drei der vier Wege lesen Filmbilder, und die wurden anfangs um rund eine von 255 Stufen zu dunkel umgerechnet (siehe „Nachmessen“). Genau gerechnet kommt heraus: Nahfilm ohne Fensterglanz a* 4,4, Montur als Bezug a* 4,6, Clips als Bezug a* 4,2 und b* 22,4. Alles andere in der Tabelle ändert sich um höchstens 0,1. Der Zielwert bleibt 49 / 4,2 / 21, neu geeicht werden musste nichts.
+
 Zur Einordnung, gemessen mit Messgerät an Haarsträhnen (Journal of the Society of Cosmetic Chemists, Band 46, Heft 4): schwarzes Haar L* 17,3, a* 1,8, b* 1,6; hellbraunes Haar L* 32,6, a* 6,9, b* 14,4. Unser Zielwert liegt heller und gelber als Hellbraun. Das passt zu Dunkelblond mit hellen Reflexen. Quellen: https://library.scconline.org/v046n04/3 und https://library.scconline.org/v046n04/4
 
 ## So arbeitet die Korrektur
@@ -32,15 +34,15 @@ Das ist die dritte Fassung. Die erste setzte jedes Haarpixel auf eine Zielkurve:
 
 1. **Weißabgleich in linearem Licht, je Szene ein fester Satz Faktoren.** Die Grundeinstellung ist überall gleich: Rot × 1,39, Grün × 0,94, Blau × 0,446. Dazu kommt je Szene eine Feineinstellung (Rot noch einmal × 0,95 bis 1,09, Blau × 0,88 bis 1,07). Sie ist nötig, weil sich Fenster- und Lampenlicht auf dem Haar in jeder Szene anders mischen und das Handy seinen Weißabgleich nachstellt: Dieselbe Wandstelle liegt im Rohvideo zwischen a* 6 und 10. Ohne Feineinstellung kippte dasselbe Stück zwischen rötlich und oliv (Buntton 76 bis 83 Grad). Innerhalb einer Szene ändert sich nichts, mit einer Ausnahme: In Reel 3 wandert das Haar in der Szene „Farben“ (ab 6,8 Sekunden) durch verschiedenes Licht, dort gleiten Weißabgleich und Belichtung langsam mit.
 2. **Ansatz im Lampenlicht örtlich ausgleichen.** Der Haaransatz liegt oben im Schein der Zimmerlampe und ist schon im Rohvideo blond. Mit dem vollen Weißabgleich wurde er karamellbraun (a* 12, b* 31 bis 33), der Streifen darunter graugrün. Am echten Stück gibt es so rotes Haar nicht: Im Atelierfoto bleibt der Rotanteil a* unter etwa 7. Beim Gelbanteil reichen dort einzelne Strähnen bis b* 34. Ein zweiter Durchgang vergleicht deshalb auf kleiner Fläche mit dem Farbton der Längen und nimmt den Überschuss heraus. Jetzt liegt der Ansatz in den 27 Szenen mit Lampenlicht im Median bei a* 6,8 und b* 24,9 (a* 4,1 bis 7,7, b* 22,6 bis 27,4), also noch etwas wärmer als die Längen. An einzelnen Stellen (a* 8) ist er knapp röter, als es das Atelierfoto zeigt. Kleine Unterschiede bleiben stehen, echtes Haar ist auch nicht überall gleich.
-3. **Belichtung, je Szene ein fester Wert.** Die mittleren Töne gehen um 0,5 bis 1,8 Blenden zurück, tiefe Schatten und Glanzlichter weniger. Im Median liegt das Haar danach bei L* 53 statt 67. Das ist eine Entscheidung und keine Messung (siehe Grenzen). In zwei Szenen gleitet der Wert (Reel 3 „Farben“, Reel 4 „Schau genau hin“): Das Haar ist dort am Anfang anders beleuchtet als am Ende, und mit festem Wert sprang die Helligkeit am Schnitt, obwohl sie im Rohvideo gleich bleibt.
+3. **Belichtung, je Szene ein fester Wert.** Die mittleren Töne gehen um 0,5 bis 1,8 Blenden zurück, tiefe Schatten und Glanzlichter weniger. Im Median liegt das Haar danach bei L* 53 statt 68. Das ist eine Entscheidung und keine Messung (siehe Grenzen). In zwei Szenen gleitet der Wert (Reel 3 „Farben“, Reel 4 „Schau genau hin“): Das Haar ist dort am Anfang anders beleuchtet als am Ende, und mit festem Wert sprang die Helligkeit am Schnitt, obwohl sie im Rohvideo gleich bleibt.
 4. **Farbe je Helligkeit wie am echten Stück.** Im Atelierfoto sind dunkle Strähnen warm braun und helle fast aschig: Der Rotanteil a* fällt um rund 0,125 je Stufe L*, der Gelbanteil b* bleibt bis etwa L* 60 gleich und sinkt erst im Glanz. Ein Weißabgleich allein macht das Gegenteil. Wir gehen 80 % des Wegs zum Foto, gerechnet ab der mittleren Helligkeit des Haars. Die mittlere Farbe bleibt dabei, wo Schritt 1 sie hinlegt.
 
 Dazu gilt:
 
 - **Warum `ZIEL` bei b* 28 steht und nicht bei 25:** Glanzlichter bekommen bewusst weniger Farbe, die Belichtungskorrektur nimmt weitere Sättigung. Mit b* 25 lag die Sättigung im fertigen Film rund ein Neuntel unter dem Mittel der Messwege. Mit b* 28 trifft sie es (beide 0,32).
 - **Nur auf dem Haarteil**, mit weicher Maske. Die Clips gehören dazu und laufen durch denselben Weißabgleich. Der örtliche Ausgleich aus Schritt 2 und Schritt 4 gelten für sie nicht: Metall bleibt auch im Licht gelb, helles Haar wird dort aschig. Haut, Fingernägel, Andreas eigenes Haar, Kleidung und Raum sind ausgenommen. An wenigen Stellen greift die Haarfarbe trotzdem für einige Bilder auf Finger, Schürzenlogo oder Wand über. Sie stehen in `REELS-1-BIS-4-ABNAHME.md` unter „Bekannte kleine Reste“. Am äußersten Rand, wo Haar vor Gesicht oder Hand liegt, vermischt das Handyvideo die Farben beider. Dort übernimmt das Haar die Farbe von innen, und ein fliederfarbener Saum auf der Haut bekommt den Hautton daneben. Beides geht in keine Messung ein. Vorher stand dort ein heller Strich.
-- **Über das ganze Bild** läuft nur eine leichte Kontrastkurve. Kühler wird dabei nur, was hell und zugleich gelblich ist, also Lampenlicht auf der Wand. Die Haut bleibt so hell, wie sie gefilmt ist: Über 2,9 Millionen Hautpixel aus allen 30 Szenen liegt sie im Mittel bei L* 52,8 vorher und 52,9 nachher. Der Farbton verschiebt sich um ein Grad (42,9° auf 44,0°), die Sättigung steigt leicht (Buntheit 18,4 auf 20,9).
-- **Strähnen bleiben Strähnen.** Der Unterschied zwischen hellen und dunklen Strähnen ist in 21 von 30 Szenen mindestens so groß wie im Rohvideo, in neun etwas kleiner (höchstens 5 %). Gemessen als Streuung der Helligkeit im Haar, Bild für Bild: vorher 3,9 bis 11,5, nachher 3,9 bis 11,3.
+- **Über das ganze Bild** läuft nur eine leichte Kontrastkurve. Kühler wird dabei nur, was hell und zugleich gelblich ist, also Lampenlicht auf der Wand. Die Haut bleibt so hell, wie sie gefilmt ist: Über 2,9 Millionen Hautpixel aus allen 30 Szenen liegt sie im Mittel bei L* 53,3 vorher und 52,9 nachher. Der Farbton bleibt gleich (43,9° auf 44,0°), die Sättigung steigt leicht (Buntheit 18,3 auf 20,9).
+- **Strähnen bleiben Strähnen.** Der Unterschied zwischen hellen und dunklen Strähnen ist in 22 von 30 Szenen mindestens so groß wie im Rohvideo, in acht etwas kleiner (höchstens 5 %). Gemessen als Streuung der Helligkeit im Haar, Bild für Bild: vorher 3,9 bis 11,4, nachher 3,9 bis 11,3.
 - **Glanz bleibt Glanz.** Glanzlichter bleiben hell. Großflächige Stiche durch das Mischlicht werden zu 80 % ausgeglichen. Farbrauschen wird über wenige Pixel gemittelt.
 - **Nichts wird gemalt.** Keine erfundenen Strähnen, kein aufgelegter Verlauf. Jede Strähne liegt dort, wo sie gefilmt wurde, und behält ihren Helligkeitsunterschied zur Nachbarin. Verändert wird nur die Farbe je Helligkeit, und die ist am echten Stück gemessen.
 
@@ -48,30 +50,30 @@ Dazu gilt:
 
 | | L* | a* | b* |
 |---|---|---|---|
-| Handyvideo, unbearbeitet (Median aus 30 Szenen) | 67,4 | −0,7 | −1,2 |
+| Handyvideo, unbearbeitet (Median aus 30 Szenen) | 67,8 | −0,8 | −0,8 |
 | Reels nach der Farbkorrektur, vor dem Rendern (Median aus 30 Szenen) | 53,3 | 4,7 | 22,5 |
-| Reels, in den fertigen Dateien gemessen (Median aus 30 Szenen) | 54,1 | 5,0 | 22,2 |
+| Reels, in den fertigen Dateien gemessen (Median aus 30 Szenen) | 54,6 | 4,7 | 22,4 |
 | Echtes Stück (Zielwert) | 49 | 4,2 | 21 ± 3 |
-| Echtes Stück, so hell belichtet wie in den fertigen Dateien | 54,1 | 4,5 | 22,6 |
+| Echtes Stück, so hell belichtet wie in den fertigen Dateien | 54,6 | 4,6 | 22,8 |
 
-Verglichen wird mit dem echten Stück bei der Belichtung des jeweiligen Bildes (ΔE 2000): Dieselbe Farbe, heller oder dunkler belichtet, behält ihr Verhältnis von a* und b* zu L* + 16. Werte unter 1 sieht das Auge kaum, Werte zwischen 1 und 2 nur im direkten Vergleich nebeneinander.
+Verglichen wird mit dem echten Stück bei der Belichtung des jeweiligen Bildes (ΔE 2000): Dieselbe Farbe, heller oder dunkler belichtet, behält ihr Verhältnis von a* und b* zu L* + 16. Werte unter 1 sieht das Auge kaum, Werte um 1 bis 2 nur im direkten Vergleich nebeneinander.
 
 | Reel | Szenen | Rohvideo | nach der Farbkorrektur: Median, größter Wert | in der fertigen Datei: Median, größter Wert |
 |---|---|---|---|---|
-| 1 „Ihr Joker“ | 11 | 14,6 bis 23,1 | 0,25, höchstens 0,85 | 0,88, höchstens 1,93 |
-| 2 „Fünf Klicks“ | 8 | 13,8 bis 22,0 | 0,31, höchstens 0,51 | 0,56, höchstens 1,22 |
-| 3 „Nicht deine Farbe?“ | 8 | 18,9 bis 23,5 | 0,37, höchstens 0,54 | 0,69, höchstens 1,02 |
-| 4 „Ist das echt?“ | 3 | 18,9 bis 20,0 | 0,29, höchstens 0,38 | 0,64, höchstens 0,91 |
-| **alle** | **30** | **13,8 bis 23,5** | **0,32, höchstens 0,85** | **0,66, höchstens 1,93** |
+| 1 „Ihr Joker“ | 11 | 14,6 bis 23,2 | 0,25, höchstens 0,85 | 0,61, höchstens 2,05 |
+| 2 „Fünf Klicks“ | 8 | 13,7 bis 21,9 | 0,31, höchstens 0,51 | 0,34, höchstens 0,82 |
+| 3 „Nicht deine Farbe?“ | 8 | 18,5 bis 23,5 | 0,37, höchstens 0,54 | 0,38, höchstens 0,71 |
+| 4 „Ist das echt?“ | 3 | 19,0 bis 19,9 | 0,29, höchstens 0,38 | 0,56, höchstens 0,64 |
+| **alle** | **30** | **13,7 bis 23,5** | **0,32, höchstens 0,85** | **0,40, höchstens 2,05** |
 
-Warum die fertige Datei höher liegt, hat zwei Gründe. Erstens zählen nach der Farbkorrektur die ganzen Längen des Haars, in der fertigen Datei nur das Haar, das man im Bild wirklich sieht. Zweitens kommen Rendern und Komprimieren dazu. Im Median über alle 30 Szenen wirkt vor allem das Zweite: 0,32 für die ganzen Längen, 0,38 für das sichtbare Haar vor dem Rendern, 0,66 in der fertigen Datei. In Reel 1 und 4 kommen auch durch den Ausschnitt rund 0,3 dazu, in Reel 2 und 3 fast nichts. Die größten Werte kommen vor allem vom Ausschnitt: Bei „Warum?“ in Reel 1 ist nur ein kleiner, heller Teil des Haars zu sehen (L* 60), dort liegt der Abstand schon vor dem Rendern bei 2,1.
+Warum die fertige Datei etwas höher liegt: Nach der Farbkorrektur zählen die ganzen Längen des Haars, in der fertigen Datei nur die Längen, die man im Bild wirklich sieht. Im Median über alle 30 Szenen liegt der Abstand für die ganzen Längen bei 0,32, für die sichtbaren vor dem Rendern bei 0,39 und in der fertigen Datei bei 0,40. Rendern und Komprimieren ändern die Farbe also praktisch nicht, der Unterschied kommt vom Ausschnitt. In Reel 1 und 4 macht er rund 0,3 aus, in Reel 2 und 3 fast nichts. Den größten Wert hat „Warum?“ in Reel 1 (2,05): Dort ist nur ein kleiner, heller Teil des Haars zu sehen (L* 60), und der Abstand liegt schon vor dem Rendern bei 2,1.
 
-- Buntton nach der Farbkorrektur 77 bis 79 Grad, das echte Stück liegt bei 78,7 Grad. Ohne die Feineinstellung je Szene waren es an derselben Stelle 76 bis 83 Grad und Farbabstände bis 2,7. In den fertigen Dateien reicht der sichtbare Ausschnitt von 76 bis 82 Grad, im Median 77.
+- Buntton nach der Farbkorrektur 77 bis 79 Grad, das echte Stück liegt bei 78,7 Grad. Ohne die Feineinstellung je Szene waren es an derselben Stelle 76 bis 83 Grad und Farbabstände bis 2,7. In den fertigen Dateien reicht der sichtbare Ausschnitt von 77 bis 82 Grad, im Median 78.
 - Sättigung (b* geteilt durch L* + 16) im Median 0,32, vor und nach dem Rendern. Das echte Stück liegt ebenfalls bei 0,32. Je Szene reicht sie nach der Farbkorrektur von 0,31 bis 0,34, in den fertigen Dateien von 0,29 bis 0,35.
-- In den fertigen Dateien je nach Szene: Gelbanteil b* 20,9 bis 23,8, Rotanteil a* 3,2 bis 5,5, Helligkeit L* 48 bis 60. Nach der Farbkorrektur waren es b* 21,1 bis 23,3, a* 4,4 bis 5,1 und L* 49 bis 57.
-- Grau gebliebene Haarfläche: nach der Farbkorrektur höchstens 0,8 % je Szene, in den fertigen Dateien höchstens 0,9 %.
+- In den fertigen Dateien je nach Szene: Gelbanteil b* 21,2 bis 23,6, Rotanteil a* 3,1 bis 5,2, Helligkeit L* 49 bis 60. Nach der Farbkorrektur waren es b* 21,1 bis 23,3, a* 4,4 bis 5,1 und L* 49 bis 57.
+- Grau gebliebene Haarfläche: höchstens 0,8 % je Szene, nach der Farbkorrektur wie in den fertigen Dateien.
 
-Gemessen wird je Szene an fünf Bildern, in drei sehr kurzen Szenen an weniger: „Maß“ in Reel 3 an drei, „Weil“ in Reel 1 und „Je nach“ in Reel 2 an vier. Es zählen nur die Längen des Haars, ohne Ansatz, Montur und Clips.
+Gemessen wird je Szene an fünf Bildern, in drei sehr kurzen Szenen an weniger: „Maß“ in Reel 3 an drei, „Weil“ in Reel 1 und „Je nach“ in Reel 2 an vier. Es zählen nur die Längen des Haars, ohne Ansatz, Montur und Clips. Bei „Weil“ sieht man davon in der fertigen Datei nur einen schmalen Streifen am unteren Rand, dieser Wert sagt wenig aus.
 
 Reel 3 färbt das Haar nicht mehr um. Die Wunschfarben stehen dort als gezeichnete Mustersträhne in der Schrift, das gefilmte Haar bleibt in jeder Szene das echte Stück.
 
@@ -94,7 +96,7 @@ Die fünf Clips liegen im selben Licht wie das Haar, und ihre echte Farbe steht 
 | | L* | a* | b* |
 |---|---|---|---|
 | Echte Clips (Atelierfoto, Mittel aus fünf) | 79,9 | −3,2 | 19,1 (14,0 bis 24,9) |
-| Clips im Rohvideo (zwölf Bilder aus Reel 1 und 2) | 85,5 bis 89,0 | −6,1 bis −1,6 | −10,2 bis −7,0 |
+| Clips im Rohvideo (zwölf Bilder aus Reel 1 und 2) | 85,9 bis 89,4 | −6,4 bis −1,7 | −9,7 bis −6,8 |
 | Clips nach dem Weißabgleich, Median (kleinster bis größter Wert) | 75,2 (72,6 bis 79,0) | 1,3 (0,5 bis 1,7) | 16,3 (14,9 bis 18,2) |
 
 Aus bläulichen Clips werden gelbliche, wie am echten Stück. In allen zwölf Bildern liegt der Gelbanteil im Bereich der echten Clips. Fertig sind die Clips rund 5 Stufen dunkler als auf dem Foto und 4 Stufen weniger grün. Die Richtung stimmt also, auf den Punkt trifft die Probe nicht.
@@ -105,9 +107,9 @@ Bis zum 25. Dezember ließ die Korrektur die Clips aus. Sie standen dadurch wei�
 
 ## Grenzen
 
-- **Die Helligkeit ist eine Entscheidung.** Der Farbton ist gemessen, die Helligkeit nicht: Wie hell das Stück wirkt, hängt vom Licht ab. Die Reels zeigen es nahe an der gemessenen Helligkeit (fertige Dateien L* 54 im Median, Messwege 48 bis 55) und damit dunkler als das Rohvideo. In Szenen mit viel Fensterlicht bleibt es etwas heller (im Median L* 55, in den übrigen 52). Der höchste Wert, L* 60 bei „Warum?“ in Reel 1, kommt nicht vom Fenster, sondern vom kleinen, hellen Ausschnitt. Bis zum 25. Dezember war das Haar in den Fensterszenen noch heller: Zwei Prüfer fanden das Haar auf der Schlusskarte deshalb dunkler als im Film. Jetzt liegen Film und Foto näher beieinander. Ob das dem Stück bei Tageslicht in der Hand entspricht, entscheidet Andrea am echten Stück. Darum weisen die Instagram-Texte zu Reel 1, 2 und 4 auf das kostenlose Tageslichtvideo vor dem Versand hin, Reel 3 führt zur Farbberatung per WhatsApp.
+- **Die Helligkeit ist eine Entscheidung.** Der Farbton ist gemessen, die Helligkeit nicht: Wie hell das Stück wirkt, hängt vom Licht ab. Die Reels zeigen es nahe an der gemessenen Helligkeit (fertige Dateien L* 55 im Median, Messwege 48 bis 55) und damit dunkler als das Rohvideo. In Szenen mit viel Fensterlicht bleibt es etwas heller (im Median L* 56, in den übrigen 53). Der höchste Wert, L* 60 bei „Warum?“ in Reel 1, kommt nicht vom Fenster, sondern vom kleinen, hellen Ausschnitt. Bis zum 25. Dezember war das Haar in den Fensterszenen noch heller: Zwei Prüfer fanden das Haar auf der Schlusskarte deshalb dunkler als im Film. Jetzt liegen Film und Foto näher beieinander. Ob das dem Stück bei Tageslicht in der Hand entspricht, entscheidet Andrea am echten Stück. Darum weisen die Instagram-Texte zu Reel 1, 2 und 4 auf das kostenlose Tageslichtvideo vor dem Versand hin, Reel 3 führt zur Farbberatung per WhatsApp.
 - Eine Kamera liefert drei Farbwerte und kein Spektrum. Die Reflexionskurven im Bericht sind rekonstruiert (Verfahren von Jakob und Hanika, 2019). Anteile einzelner Pigmente lassen sich daraus nicht zuverlässig bestimmen, deshalb nennen wir keine.
-- Shopfoto und Shopfilm unterscheiden sich selbst deutlich, das Foto ist viel goldener: ΔE 2000 von 7,7, gemessen an zwei Fotos und sechs Filmbildern. Auf der Produktseite sieht dasselbe Stück also in zwei Bildern verschieden aus.
+- Shopfoto und Shopfilm unterscheiden sich selbst deutlich, das Foto ist viel goldener: ΔE 2000 von 7,8, gemessen an zwei Fotos und sechs Filmbildern. Auf der Produktseite sieht dasselbe Stück also in zwei Bildern verschieden aus.
 - Handy-Bildschirme zeigen Farben unterschiedlich warm.
 - Das letzte Wort hat das echte Stück: Andrea hält es bei Tageslicht neben das fertige Reel.
 
@@ -132,3 +134,5 @@ python tools/farbbericht.py $Q public ergebnis.json atelierfoto.jpg bericht.html
 ```
 
 `$Q` ist der Ordner mit dem Quellmaterial (siehe `studio/shortform/README.md`). `farbprobe.py` misst nach der Farbkorrektur, vor dem Rendern, und nennt in der letzten Spalte je Szene einen Vorschlag für das Feld `weiss`, mit dem Längen und ganzes Haar im Mittel den Farbton des echten Stücks treffen: eintragen, neu bauen, noch einmal messen. Ganz null wird der Abstand dabei nicht (zuletzt je Szene 0,1 bis 0,85). `farbprobe_fertig.py` misst dieselben Bilder in den fertigen Dateien und ergänzt `ergebnis.json`. Der Bericht nimmt dann diese Werte. Er zeigt das echte Stück, das Rohvideo und das Reel nebeneinander, den Gelbanteil je Messweg und die rekonstruierten Reflexionskurven.
+
+Alle drei lesen Filmbilder über `bildlesen.py`. Der Grund: Auf dem üblichen schnellen Weg rechnet die Software jedes Filmbild rund eine von 255 Stufen zu dunkel um. Haar misst dann L* 0,5 zu tief und a* 0,3 zu hoch. Bis zum 25. Dezember stand der Farbabstand der fertigen Dateien deshalb hier mit 0,7 statt 0,4. Falsch war nur die Messung, an den Filmen hat sich nichts geändert.
