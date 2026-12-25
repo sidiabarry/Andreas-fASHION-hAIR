@@ -50,7 +50,7 @@ Feste Regeln für jedes Reel:
 - Ein Wort erscheint genau dann, wenn es gesprochen wird.
 - Höchstens ein verspielter Einfall pro Szene. Der Einfall dient dem Haar.
 - 12 bis 25 Sekunden. Ohne Ton verständlich.
-- Haarfarbe nach Messwert, siehe `HAARFARBE-422.md`. Sie entsteht durch einen Weißabgleich und eine Belichtungskorrektur, nie durch Umfärben. Andere Farben zeigen wir gezeichnet (Mustersträhne, Farbwort), nie auf dem gefilmten Haar: Ein umgefärbtes Haarteil sieht künstlich aus, und genau das darf bei Echthaar nicht passieren.
+- Haarfarbe nach Messwert, siehe `HAARFARBE-422.md`. Sie entsteht durch einen Weißabgleich, eine Belichtungskorrektur und die am echten Stück gemessene Abstufung (dunkle Strähnen wärmer, helle aschiger). Eine andere Haarfarbe bekommt das gefilmte Haar nie. Andere Farben zeigen wir gezeichnet (Mustersträhne, Farbwort), nie auf dem gefilmten Haar: Ein umgefärbtes Haarteil sieht künstlich aus, und genau das darf bei Echthaar nicht passieren.
 - So scharf, wie die Quelle es hergibt, und kein Pixel erfunden. Was die Aufnahme nicht enthält, zeigen wir nicht. Wie das geht, steht in `studio/shortform/README.md`.
 - Preis und Verfügbarkeit vor jedem Posten im Shop prüfen.
 

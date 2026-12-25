@@ -7,7 +7,7 @@ Stand: 25. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch v
 - Instagram: unter „Erweiterte Einstellungen“ den Schalter „In höchster Qualität hochladen“ einschalten. Sonst verkleinert die App die Datei schon auf dem Handy.
 - TikTok: vor dem Posten die HD-Option einschalten (in der englischen App „Upload HD“).
 - Die Datei vom Rechner aufs Handy über Kabel, AirDrop oder Drive holen, nicht über WhatsApp.
-- Die Kennzeichnung für veränderte Inhalte braucht nach unserer Einschätzung kein Reel: Das Haar zeigt in allen vier Videos die am echten Stück gemessene Farbe (Weißabgleich, keine Umfärbung). Die anderen Farbtöne in Reel 3 sind gezeichnete Mustersträhnen, das gefilmte Haar bleibt unberührt.
+- Die Kennzeichnung für veränderte Inhalte braucht nach unserer Einschätzung kein Reel: Das Haar zeigt in allen vier Videos die am echten Stück gemessene Farbe (Weißabgleich, Belichtung und die gemessene Abstufung zwischen hellen und dunklen Strähnen, keine andere Haarfarbe). Die anderen Farbtöne in Reel 3 sind gezeichnete Mustersträhnen, das gefilmte Haar bleibt unberührt.
 
 **Vor dem ersten Posten**
 

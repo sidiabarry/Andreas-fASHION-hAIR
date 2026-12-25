@@ -1,8 +1,9 @@
 """Naturlook: Das gefilmte Bild bleibt das gefilmte Bild.
 
-Haar:  nur ein Weissabgleich fuer das Fensterlicht, das auf das Haarteil faellt. Gerechnet wird im linearen Licht mit einem
-       festen Gewinn je Farbkanal, so wie eine Kamera mit anderem Weissabgleich gefilmt haette. Jede Straehne behaelt ihren
-       Helligkeitsunterschied zur Nachbarin, Glanzlichter bleiben hell. Keine Zielkurve, keine nachgezeichneten Straehnen.
+Haar:  ein Weissabgleich fuer das Fensterlicht, das auf das Haarteil faellt. Gerechnet wird im linearen Licht mit einem
+       festen Gewinn je Farbkanal, so wie eine Kamera mit anderem Weissabgleich gefilmt haette. Dazu die Belichtung und die Abstufung der
+       Farbe zwischen dunklen und hellen Straehnen, beides am echten Stueck gemessen (unten). Jede Straehne behaelt ihren
+       Helligkeitsunterschied zur Nachbarin, Glanzlichter bleiben hell. Keine nachgezeichneten Straehnen.
        Das Farbrauschen der starken Kompression (fleckige Bloecke) wird im Haar ueber wenige Pixel gemittelt.
 Raum:  bleibt der echte Raum. Fuer die Schaerfentiefe gibt es ihn zusaetzlich ohne Person aus platte.png, unscharf wie hinter
        einer offenen Blende (Klasse Raum). Dadurch faerbt die Person nie in den Hintergrund ab.
