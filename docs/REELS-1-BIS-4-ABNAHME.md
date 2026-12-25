@@ -33,11 +33,11 @@ Die vier Dateien mit „VORSCHAU“ im Namen sind besser, aber nicht fertig: In 
 - **Haarfarbe:** je Szene auf den gemessenen Ton geeicht. Der Farbabstand liegt nach der Farbkorrektur im Median bei 0,32 und höchstens bei 0,85, im Rohvideo bei 13,8 bis 23,5. In den fertigen Dateien, gemessen am Haar, das man im Bild wirklich sieht, sind es im Median 0,7 und höchstens 1,93 (Reel 1, „Warum?“). 24 der 30 Szenen liegen unter 1, das sieht das Auge kaum. Sechs liegen zwischen 1 und 2, das sieht man nur im direkten Vergleich. Einzelheiten in `HAARFARBE-422.md`.
 - **Haaransatz und Clips:** Der Ansatz im Lampenlicht passt jetzt zu den Längen und ist nur noch etwas wärmer, vorher war er karamellbraun. Die Clips sind champagnerfarben statt weiß. In allen zwölf Messbildern aus Reel 1 und 2 liegt ihr Gelbton im Bereich des Atelierfotos. Zwei kleine Ausnahmen stehen unten bei den Resten: In Reel 3 ist der Kern eines Clips um 8,3 bis 8,7 s leicht grünlich, in Reel 2 sind die Clipzähne um 2,7 s kurz weißlich.
 - **Haarspitzen und feine Haare:** Im Schwung laufen die Spitzen Strähne für Strähne aus. Andreas eigene feine Haare über dem Scheitel sind durchgehende Bögen statt loser Striche. Sie sind im leeren Raum daneben gemessen, nicht gemalt.
-- **Freistellung:** Rund 222.000 Pixel von Andrea oder dem Haarteil waren anfangs fälschlich weggeschnitten (gezählt in Quellgröße über alle Reels, überall dort, wo der leere Raum im ganzen Video nie zu sehen war). In den fertigen Reels 2, 3 und 4 meldet dieselbe Zählung keinen einzigen mehr, in Reel 1 noch 3.120, und das ist das schwarze Kabel an der Wand. Einzelne kleine Fehlstellen, die diese Zählung nicht erfasst, stehen unten bei den Resten. Entscheidungen werden über die Nachbarbilder beruhigt.
-- **Kanten:** In Reel 4 zeigten vorher 64 von 193 Bildern einen schmalen hellen Saum zwischen Haar und Haut. Dieselbe Suche findet heute an der Haut nichts mehr. Sie meldet noch neun Bilder, dort sind es verwischte Haarspitzen vor der dunklen Schürze.
+- **Freistellung:** Rund 222.000 Pixel von Andrea oder dem Haarteil waren anfangs fälschlich weggeschnitten (gezählt in Quellgröße über alle Reels, überall dort, wo der leere Raum im ganzen Video nie zu sehen war). In den fertigen Reels 2, 3 und 4 meldet dieselbe Zählung keinen einzigen mehr, in Reel 1 noch 3.120, verteilt auf 19 Bilder einer Szene. In 18 davon ist es ein Stück heller Wand, das zu Recht weggeschnitten ist, in einem ein verwischter rosa Rand an den Fingern. Einzelne kleine Fehlstellen, die diese Zählung nicht erfasst, stehen unten bei den Resten. Entscheidungen werden über die Nachbarbilder beruhigt.
+- **Kanten:** In Reel 4 meldete die Suche nach hellen Säumen neben der Haut vorher 64 von 193 Bildern, meist einen schmalen hellen Strich zwischen Haar und Haut. An der Haut findet dieselbe Suche heute nichts mehr. Sie meldet noch neun Bilder, und dort ist es jedes Mal die rötliche Lederlasche der Schürze neben dem Haar, die das Suchprogramm für Haut hält. Das galt auch für zehn der 64 alten Bilder.
 - **Zähne, Haut, Nägel:** Nichts gezielt aufgehellt, nichts gemalt. Nur die leichte Kontrastkurve über das ganze Bild macht helle Stellen um bis zu drei Stufen heller. Dunkle Dreiecke in den Zähnen kamen aus der Kompression und werden nicht mehr nachgeschärft. Die Haut ist im Mittel so hell wie im Rohvideo (L* 52,8 vorher, 52,9 nachher) und durch dieselbe Kurve etwas satter. Einen eigenen Farbausgleich bekommt sie nicht.
-- **Schrift:** Sätze und Schlusskarten enden bis auf wenige Pixel links von x = 960, damit die Knöpfe der Apps nichts verdecken. Zwei Ausnahmen in Reel 1: Das Fragezeichen von „Warum?“ ragt 10 Pixel darüber, und der gezeichnete Terminkalender mit der Spielkarte reicht bewusst bis x = 1022. Kurze Wörter und die Schlusskarten stehen länger als vorher.
-- **Ton:** Die Musik macht im Sprachbereich Platz. Andreas Stimme liegt dort 21 bis 24 dB über Musik und Geräuschen. Eine Spracherkennung, die Laute zählt, versteht in den fertigen Dateien 38, 46 und 54 % der Laute falsch (Reel 1, 2, 3), vorher waren es 45, 51 und 61 %. Andreas Stimme allein, ohne Musik, liegt bei 32, 33 und 45 %: So viel liegt an der Aufnahme selbst, der Unterschied an Musik und Geräuschen. Alle Werte sind Mittel aus fünf Messungen, eine einzelne weicht um bis zu rund fünf Punkte ab. Ganze Wörter erkennt eine zweite Software in Reel 1 und 3 zu rund 75 %, in Reel 2 nur 5 von 29. Sie verfängt sich dort in einer Wiederholung, auch wenn die Musik leiser ist. Deshalb beim Ansehen in Reel 2 besonders genau hinhören und automatische Untertitel ausschalten.
+- **Schrift:** Sätze und Schlusskarten enden bis auf wenige Pixel links von x = 960, damit die Knöpfe der Apps nichts verdecken. Zwei Ausnahmen in Reel 1: Das Fragezeichen von „Warum?“ ragt 10 Pixel darüber, und der gezeichnete Terminkalender und die Spielkarten ragen bewusst weiter hinaus: die Karten bis rund x = 1030, die Papierecke des Kalenders bis rund x = 1040. Das Wort „belegt“ im Kalender endet bei rund x = 1000. Kurze Wörter und die Schlusskarten stehen länger als vorher.
+- **Ton:** Die Musik macht im Sprachbereich Platz. Andreas Stimme liegt dort 21 bis 24 dB über Musik und Geräuschen. Eine Spracherkennung, die Laute zählt, versteht in den fertigen Dateien 38, 46 und 54 % der Laute falsch (Reel 1, 2, 3), vorher waren es 45, 51 und 61 %. Andreas Stimme allein, ohne Musik, liegt bei 32, 33 und 45 %: So viel liegt an der Aufnahme selbst, der Unterschied an Musik und Geräuschen. Alle Werte sind Mittel aus fünf Messungen, eine einzelne weicht um bis zu rund fünf Punkte ab. Ganze Wörter erkennt eine zweite Software in Reel 1 und 3 zu rund 75 %, in Reel 2 nur 5 von 29. Ohne Musik und Geräusche versteht sie in Reel 2 dagegen 16 bis 22 von 29. Leisere oder andere Musik hat in den Versuchen nicht geholfen, die Software blieb in einer Wiederholung hängen. Deshalb beim Ansehen in Reel 2 besonders genau hinhören und automatische Untertitel ausschalten.
 
 ## Prüfungen
 
@@ -50,8 +50,8 @@ Die vier Dateien mit „VORSCHAU“ im Namen sind besser, aber nicht fertig: In 
 | 3 | Film, unabhängig, mit Gegenprüfung | 37 Befunde, 34 bestätigt, dazu 34 aus der Gegenprüfung, keiner schwer. Beide Prüfer hielten alle vier Reels für postbar. Was man beim Ansehen bemerkt, ist eingearbeitet. |
 | Code 2 | Neue Regeln für Haaransatz, Clips, Haarspitzen, feine Haare | 5 Befunde, 4 bestätigt und behoben, einer widerlegt. Der wichtigste: Die Regel für Haarspitzen verwischte am Anfang von Reel 3 Fingerkante und Nagel. |
 | 4 | Film, unabhängig: Sind die Stellen besser, ist etwas Neues kaputt? | 19 Befunde, keiner schwer. 8 gegengeprüft: 7 bestätigt, einer widerlegt, dazu einer aus der Gegenprüfung. Beide Prüfer hielten alle vier Reels für postbar. Neun Stellen in den Reels 2, 3 und 4 haben wir danach nachgebessert (Liste unten). |
-| 5 | Reels 2 bis 4: nur die neun geänderten Stellen und die dafür neu gerechneten Szenen. Reel 1 ist unverändert. | Sechs der neun Stellen behoben, drei deutlich besser. 12 Befunde, alle klein und nur im Standbild zu sehen, deshalb ohne Gegenprüfung. Alle drei Reels postbar. |
-| Fakten | Captions, Fragen an Andrea und alle Zahlen in diesem Protokoll und in `HAARFARBE-422.md`, unabhängig gegen Dateien, Messungen und Live-Shop | 41 Befunde, 18 zu Texten und 23 zu Zahlen, alle eingearbeitet. Die vier Filme mussten dafür nicht geändert werden. |
+| 5 | Reels 2 bis 4: nur die neun geänderten Stellen und die dafür neu gerechneten Szenen. Reel 1 ist unverändert. | Sechs der neun Stellen behoben, drei deutlich besser. 12 Befunde, alle klein und nach Einschätzung der Prüfer in Bewegung kaum zu sehen, deshalb ohne Gegenprüfung. Alle drei Reels postbar. |
+| Fakten | Captions, Fragen an Andrea und die Zahlen in diesem Protokoll und in `HAARFARBE-422.md`, unabhängig gegen Dateien, Messungen und Live-Shop. Nicht nachgeprüft: die Liste der alten Zwischenstände oben, die beiden Nahfilm-Messwege und die Farbwerte der echten Clips. | 41 Befunde, 18 zu Texten und 23 zu Zahlen, alle eingearbeitet. Die vier Filme mussten dafür nicht geändert werden. |
 
 Dazu läuft jede Datei durch dieselben Messungen: Bildformat, Schlüsselbilder, Lautheit, Tonlücken, Lippenversatz, falsche Bildsprünge, Farbe des Haars im ausgelieferten File.
 
@@ -65,7 +65,7 @@ Nach Runde 4 nachgebessert:
 
 ## Bekannte kleine Reste
 
-Alles hier haben Prüfer in der Vergrößerung gefunden. Die Stellen dauern meist ein bis drei Bilder (ein Bild ist eine Dreißigstelsekunde), einige wenige eine halbe Sekunde oder länger. Am längsten ist der graue Dunst am unteren Rand am Ende von Reel 3, rund eine Sekunde. Wir lassen sie bewusst stehen, weil eine weitere Korrektur dort mehr verändert als verbessert.
+Alles hier haben Prüfer in der Vergrößerung gefunden. Die Stellen dauern meist ein bis drei Bilder (ein Bild ist eine Dreißigstelsekunde), einige wenige eine halbe Sekunde oder etwas länger. Wir lassen sie bewusst stehen, weil eine weitere Korrektur dort mehr verändert als verbessert.
 
 | Reel | Sekunde | Was im Standbild zu sehen ist |
 |---|---|---|
@@ -100,7 +100,7 @@ Alles hier haben Prüfer in der Vergrößerung gefunden. Die Stellen dauern meis
 | 3 | 8,3 bis 8,7 | Kern eines Clips leicht grünlich |
 | 3 | 9,3 bis 9,4 | brauner Saum am kleinen Finger |
 | 3 | 10,0 bis 10,9 | heller Strich am Finger, ein Stück Schürzenleder rosa hinter dem Haar |
-| 3 | ab 11,0 | grauer Dunst am unteren Rand |
+| 3 | 10,9 bis 11,1 | loses Haar unter der angehobenen Strähne bleibt grau |
 | 4 | 0,1 bis 0,3 | gewölbtes Wandstück neben dem Haar |
 | 4 | 1,7 bis 2,3 | dunkler Mundwinkel (steht so im Rohvideo), kleine Kerben, ein hauchdünner Schleier Strähnen fehlt für drei Bilder |
 | 4 | 2,9 bis 4,2 | schmaler goldener Wandstreifen zwischen Ohr und Haar in fünf einzelnen Bildern, ein heller Fleck |
@@ -114,7 +114,8 @@ Alles hier haben Prüfer in der Vergrößerung gefunden. Die Stellen dauern meis
 
 1. **Andrea, Farbe:** das Stück bei Tageslicht neben jedes fertige Reel halten. Stimmen Farbton und Helligkeit?
 2. **Andrea, Wortlaut:** die 15 Fragen zu den ergänzten Sätzen beantworten. Die fertige WhatsApp-Nachricht steht in `REELS-1-BIS-4-TEXTE.md`.
-3. **Einmal mit Ton auf dem Handy ansehen**, am besten mit einer Frau aus der Zielgruppe, die Andrea nicht kennt. Frage danach: „Was würdest du als Nächstes tun?“
+3. **Links im Profil:** Shop, WhatsApp und Impressum eintragen, bei TikTok geht nur der Shop. Adressen und Lösung für TikTok stehen in `REELS-1-BIS-4-TEXTE.md`.
+4. **Einmal mit Ton auf dem Handy ansehen**, am besten mit einer Frau aus der Zielgruppe, die Andrea nicht kennt. Frage danach: „Was würdest du als Nächstes tun?“
 
 ## Nebenbei gefunden, außerhalb der Reels
 

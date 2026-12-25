@@ -104,7 +104,7 @@ Ein Hook besteht aus Bild, Text und Bewegung in der ersten Sekunde. Mit ✓ mark
 
 Laut ARD/ZDF-Medienstudie 2026 nutzen 74 % der 30- bis 49-Jährigen und 53 % der 50- bis 69-Jährigen mindestens einmal pro Woche Social Media. Über alle Altersgruppen liegt Instagram bei 40 %, Facebook bei 28 %, TikTok bei 18 % und Pinterest bei 11 %. YouTube wird als Videoplattform getrennt gezählt und liegt laut Branchenbericht bei 47 %.
 
-1. **Instagram, Priorität hoch.** Das Konto besteht schon, die Reichweite ist die größte.
+1. **Instagram, Priorität hoch.** Das Konto besteht schon, und unter den sozialen Netzwerken erreicht Instagram die meisten Menschen.
 2. **Facebook, Priorität hoch, Aufwand fast null.** Jedes Reel automatisch mit ausspielen.
 3. **YouTube Shorts, Priorität mittel.** Videos bleiben über die Suche auffindbar.
 4. **TikTok, Priorität mittel.** Eigener Upload ohne Wasserzeichen, Fragen in Suchsprache.
@@ -112,7 +112,7 @@ Laut ARD/ZDF-Medienstudie 2026 nutzen 74 % der 30- bis 49-Jährigen und 53 % der
 
 ## 7. Die ersten vier Wochen
 
-Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläge. Woche 1 und 2 laufen um 19:30 Uhr, Woche 3 und 4 um 12:00 Uhr. Danach entscheidet, was im Konto besser lief.
+Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläge. Die ersten sechs Beiträge bis So 10.01. laufen um 19:30 Uhr, die sechs ab Di 12.01. um 12:00 Uhr. Danach entscheidet, was im Konto besser lief.
 
 | Datum | Beitrag | Angst | Warum jetzt |
 |---|---|---|---|
@@ -130,6 +130,8 @@ Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläg
 | So 24.01. | neu: „Der Lockenstab-Test“ | Kunsthaar | zweiter Beweis |
 
 Oben im Profil anheften: Reel 1, Reel 4, Reel 2. Wer das Profil öffnet, versteht damit in zehn Sekunden Angebot, Beweis und Handhabung.
+
+**Extensions, Priorität mittel:** Das vorhandene Video zeigt nur den V-Topper, deshalb beginnt der Kanal mit ihm. Andreas Wunsch, Extensions in den Vordergrund zu stellen (`ANDREA-GESCHICHTE.md`), gilt weiter. Mit Andrea klären, wann das erste Extensions-Video gedreht wird und ab wann Extensions im Profil vorn stehen.
 
 ## 8. Aus einem langen Video werden zwölf Beiträge
 
@@ -158,9 +160,9 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 | Profilbesuche zu Linkklicks | 15 % | Profiltext und Link prüfen |
 | WhatsApp-Gespräche und Bestellungen je Reel | erst zählen | bestimmt, welche Säule mehr Platz bekommt |
 
-**Zu den 99 %:** Kein ehrliches Studio kann 99 % Haltequote als Durchschnitt versprechen. Ein Anbieter nennt für 30-Sekunden-Videos 18 bis 24 % vollständig gesehen als Durchschnitt und mehr als 45 % als Wert der besten 5 %. Nach drei Sekunden sind im Schnitt noch 50 bis 58 % da, bei guten Videos 60 bis 70 % (Anbieterangabe, nicht unabhängig geprüft). Unser Ziel für die ersten Reels: drei von fünf bleiben nach drei Sekunden. Wir bauen so, dass jede Szene die nächste ankündigt, und messen dann.
+**Zum Wunsch nach 99 % Haltequote:** Das kann kein ehrliches Studio als Durchschnitt versprechen. Ein Anbieter nennt für 30-Sekunden-Videos 18 bis 24 % vollständig gesehen als Durchschnitt und mehr als 45 % als Wert der besten 5 %. Nach drei Sekunden sind im Schnitt noch 50 bis 58 % da, bei guten Videos 60 bis 70 % (Anbieterangabe, nicht unabhängig geprüft). Unser Ziel für die ersten Reels: drei von fünf bleiben nach drei Sekunden. Wir bauen so, dass jede Szene die nächste ankündigt, und messen dann.
 
-**Zwei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp. Sobald Reel 3 online ist, tauschen sie für eine Woche die Plätze. Beide Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`.
+**Drei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp, zuletzt das Impressum. Sobald Reel 3 online ist, tauschen Shop und Farbberatung für eine Woche die Plätze. Alle Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`, auch die Lösung für TikTok, wo nur ein Link geht.
 
 **Links messen:** An jeden Link im Profil und in Stories kommt ein Kürzel, zum Beispiel
 `https://andreasfashionhair.com/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422?utm_source=instagram&utm_medium=reel&utm_campaign=joker`
@@ -193,9 +195,9 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 
 Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzlei für Wettbewerbs- und IT-Recht.
 
-- **Impressum** im Profil jeder Plattform verlinken.
+- **Impressum** im Profil jeder Plattform verlinken. Bei TikTok geht nur ein Link, dort steht es als Text in der Profilbeschreibung.
 - **Musik:** Die Musik in den Reels ist selbst erzeugt und frei nutzbar. Trend-Songs dürfen Geschäftskonten meist nicht verwenden.
-- **Einzelstück:** Der Preis und das Wort „Einzelstück“ stimmen nur, solange Artikel 422 verfügbar ist. Nach dem Verkauf Schlusskarte auf „Auf Maß“ ändern.
+- **Einzelstück:** Der Preis und das Wort „Einzelstück“ stimmen nur, solange Artikel 422 verfügbar ist. Nach dem Verkauf unter jedes gepostete Reel den vorbereiteten Kommentar aus `REELS-1-BIS-4-TEXTE.md` anheften, denn das Video selbst lässt sich dann nicht mehr austauschen. Bei allem, was danach hochgeladen wird, vorher die Schlusskarte auf „Auf Maß“ ändern.
 - **Keine Heilversprechen,** keine Aussagen zu Krankenkassen, kein „Bestseller“ ohne Zahlen, keine Bewertungen ohne Prüfung.
 - **Fotos von Kundinnen:** Bilder von Haarausfall können Gesundheitsdaten sein. Vor der Farbberatung kurz informieren, ausdrücklich einwilligen lassen, danach löschen. Die Nachricht dafür steht in `REELS-1-BIS-4-TEXTE.md`.
 - **Vorher und Nachher** nur mit schriftlicher Freigabe der gezeigten Person.
@@ -218,4 +220,4 @@ Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzl
 - [Leitlinien der EU-Kommission zu den Transparenzpflichten, C(2026) 7702](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)
 - [Instagram-Hilfe: In höchster Qualität hochladen](https://help.instagram.com/1038071743007909)
 - [WhatsApp-Hilfe: Dateien als Dokument senden](https://faq.whatsapp.com/823886715479103)
-- Shopangaben: Produktseite Artikel 422, abgerufen am 23.12.2026
+- Shopangaben: Produktseite Artikel 422 sowie Versand und Zahlung, abgerufen am 25.12.2026

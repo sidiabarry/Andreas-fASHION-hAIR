@@ -16,6 +16,7 @@ Stand: 25. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch v
 1. **Farbe:** Andrea hält das Stück bei Tageslicht neben jedes fertige Reel. Stimmen Farbton und Helligkeit? Der Farbton ist aus Fotos und Filmen des Stücks berechnet, die Helligkeit haben wir entschieden (siehe `HAARFARBE-422.md`).
 2. **Wortlaut:** Andrea beantwortet die 15 Fragen unten. Am einfachsten geht es mit der fertigen WhatsApp-Nachricht.
 3. **Links und Impressum:** Im Profil jeder Plattform stehen Shop und WhatsApp (siehe „Links für Profil und Stories“) und ein Link mit der Beschriftung „Impressum“: https://andreasfashionhair.com/de/impressum
+   Ausnahme TikTok: Dort gibt es nur einen anklickbaren Link, und auch den erst ab 1.000 Followern oder mit bestätigtem Unternehmenskonto ([Shopify](https://www.shopify.com/blog/how-to-add-link-to-tiktok-bio), [Buffer](https://buffer.com/resources/how-to-put-a-link-in-tiktok-bio/)). Er führt zum Shop. In die Profilbeschreibung kommt als Text „Impressum: andreasfashionhair.com/de/impressum“. Ob das genügt, gleich die Kanzlei mitfragen.
 4. **Name:** In den Reels heißt das Stück „V-Topper“, im Shop „V-Toupet 46 cm“. Wer vom Reel kommt, stolpert darüber. Vorschlag für den Titel im Shop: „V-Topper (V-Toupet) 46 cm, Dunkelblond mit hellen Reflexen“.
 5. **Ton:** Jemand sieht alle vier Reels einmal mit Ton auf dem Handy an.
 
@@ -27,14 +28,14 @@ Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „
 | 2 | 1 | „Andrea nennt es ihren Joker.“ | Gesagt hast du: „eine Sache, die man auch benennen kann wie ein Joker“. Dürfen wir es so verkürzen? |
 | 3 | 1 | Gezeichnetes Terminbuch mit dem Stempel „ausgebucht“ | Einverstanden? |
 | 4 | 2 | „Feines Haar am Oberkopf?“ · „Fünf Klicks.“ · „Mehr Haar.“ | Passt das als Einstieg? |
-| 5 | 2 | „Auflegen.“ · „Clips schließen.“ · „Fertig.“ | Sind das alle Handgriffe, die eine Kundin kennen muss? |
+| 5 | 2 | Im Bild „Auflegen.“ · „Clips schließen.“ · „Fertig.“, im Text darunter die Anleitung in vier Schritten | Stimmt beides, die kurze und die lange Fassung? |
 | 6 | 2 | „Andrea, Haarmanufaktur Iserlohn“ | Dürfen Name und Ort so im Bild stehen? |
 | 7 | 3 | „Nicht deine Farbe?“ · „Du wählst.“ | Einverstanden? |
 | 8 | 3 | „Zum Beispiel: Schokobraun. Kupfer.“ | Fertigst du diese beiden Farben? Gesagt hast du „schwarz, blau, also ist egal“. |
-| 9 | 3 | „Egal welche Farbe“ und vier gezeichnete Mustersträhnen | Kannst du wirklich jede Farbe fertigen? Der Shop schreibt vorsichtiger „Wunschfarbe anfragen“. |
-| 10 | 3 | Schlusskarte: „Auf Maß. Farbe, Länge, Struktur.“ · „Farbberatung per WhatsApp“ · „Gefertigt in 15 bis 20 Werktagen“ | Stimmt das, und beantwortest du die Anfragen? |
-| 11 | 4 | „Ist das echt?“ · „Schau genau hin.“ · „Es schwingt wie Haar.“ · „Es glänzt wie Haar.“ · „Weil es HAAR ist.“ | Einverstanden mit dem Wortlaut? |
-| 12 | alle | Die Fotos in der Lupe („Foto: dasselbe Stück im Atelier“) und auf den vier Schlusskarten | Sie stammen von der Produktseite zu Artikel 422. Zeigen sie genau dieses Stück? |
+| 9 | 3 | „Egal welche Farbe“ und vier gezeichnete Mustersträhnen | Kannst du wirklich jede Farbe fertigen? Die Shopseite zu Artikel 422 verspricht es auch: „System, Länge, Farbe, Struktur und Menge ganz nach Ihrem Wunsch“. Bei einem Nein ändern wir Reel und Shop. |
+| 10 | 3 | Schlusskarte: „Auf Maß. Farbe, Länge, Struktur.“ · „Farbberatung per WhatsApp“ · „Gefertigt in 15 bis 20 Werktagen“ | Laut Shop ist die Maßanfertigung nach 15 bis 20 Werktagen schon bei der Kundin. Schaffst du in dieser Zeit beides, fertigen und verschicken? Und beantwortest du die Anfragen? |
+| 11 | 4 | „Ist das echt?“ · „Es schwingt wie Haar.“ · „Schau genau hin.“ · „Es glänzt wie Haar.“ · „Weil es HAAR ist.“ | Einverstanden mit dem Wortlaut? |
+| 12 | alle | Das Foto in der Lupe von Reel 4 („Foto: dasselbe Stück im Atelier“) und die Fotos auf den vier Schlusskarten | Sie stammen von der Produktseite zu Artikel 422. Ist darauf wirklich das Stück, das du im Video in der Hand hältst? |
 | 13 | 1, 2, 4 | Schlusskarten: „V-Topper“ · „Echthaar“ · „46 cm“ · „fünf Clips“ · „für den Oberkopf“ · „ohne Kleber“ · „ohne Termin“ · „für mehr Fülle am Oberkopf“ · „490 €“ · „Einzelstück“ · „Versand in DE kostenlos“ | Stimmt davon noch alles? |
 | 14 | 1, 2, 4 | „V-Topper“ | Im Shop heißt das Stück „V-Toupet 46 cm“. Dürfen wir es dort auch „V-Topper“ nennen? |
 | 15 | alle | Texte unter den Reels: Tageslichtvideo vor dem Versand, Farbberatung per WhatsApp, Antworten in den Kommentaren | Machst du das so? |
@@ -44,23 +45,23 @@ Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „
 Nachricht 1:
 
 ```
-Hallo Andrea, deine ersten vier Reels sind fertig! Ich schicke sie dir gleich hinterher. Bitte schau nur diese vier an. Falls du ältere hast, lösch sie.
+Hallo Andrea, deine ersten vier Reels sind fertig! Ich schicke sie dir gleich hinterher. Bitte schau nur diese vier an. Falls ich dir schon frühere Fassungen geschickt habe, lösch bitte nur die. Dein eigenes Originalvideo bitte behalten, das brauche ich noch.
 
 Bevor wir posten, brauche ich zwei Dinge von dir:
 
-A) Stell dein Handy ganz hell und schalte den Blaulichtfilter aus. Halte den V-Topper am Fenster bei Tageslicht neben jedes Reel. Stimmen Farbe und Helligkeit?
+A) Stell dein Handy ganz hell und halte den V-Topper am Fenster bei Tageslicht neben jedes Reel. Stimmen Farbe und Helligkeit? Falls dein Bildschirm gelblich aussieht, schalte das vorher aus. Beim iPhone heißt es „Night Shift“, bei Samsung „Augenkomfort“.
 
 B) Wir haben ein paar Sätze ergänzt, die du nicht selbst gesagt hast. Die Liste kommt in der nächsten Nachricht.
 
 Und noch eine Bitte, das Posten hängt nicht daran: Hast du dein Originalvideo noch auf dem Handy? Dann schick es mir als Datei: in WhatsApp auf die Büroklammer (beim iPhone auf das Plus), dann „Dokument“, dann das Video auswählen. Als normales Video macht WhatsApp es unscharf.
 
-Wenn du mir bis Samstagabend antwortest, geht am Sonntag, 27.12., um 19:30 Uhr das erste Reel online. Danke dir!
+Wenn du mir bis Samstagabend antwortest, geht am Sonntag, 27.12., um 19:30 Uhr das erste online. Wir fangen mit Reel 4 an („Ist das echt?“). Danke dir!
 ```
 
 Nachricht 2:
 
 ```
-Hier die Liste zu B). Wenn alles passt, reicht „Alles Ja“. Sonst schreib mir die Nummer und was anders sein soll.
+Hier die Liste zu B). Wenn alles passt, antworte einfach: „A passt, B alles Ja“. Sonst schreib mir bei A, welches Reel nicht stimmt, und bei B die Nummer und was anders sein soll.
 
 Reel 1
 1. „Keine Perücke. Echthaar zum Einklipsen.“ Stimmt das so?
@@ -69,18 +70,20 @@ Reel 1
 
 Reel 2
 4. „Feines Haar am Oberkopf? Fünf Klicks. Mehr Haar.“ Passt das?
-5. „Auflegen. Clips schließen. Fertig.“ Sind das alle Handgriffe?
+5. Im Bild steht kurz: „Auflegen. Clips schließen. Fertig.“ Unter dem Reel steht es genauer: Topper auflegen, das offene V liegt vorn. Clips öffnen und nah am Ansatz ins Haar schieben. Clips schließen. Durchkämmen, fertig. Stimmt beides so?
 6. „Andrea, Haarmanufaktur Iserlohn“ steht im Bild. In Ordnung?
 
 Reel 3
 7. „Nicht deine Farbe? Du wählst.“ Einverstanden?
 8. „Zum Beispiel: Schokobraun. Kupfer.“ Fertigst du diese beiden Farben?
 9. „Egal welche Farbe“, dazu gezeichnete Strähnen. Kannst du wirklich jede Farbe fertigen?
-10. Am Schluss: „Auf Maß. Farbe, Länge, Struktur.“, „Farbberatung per WhatsApp“ und „Gefertigt in 15 bis 20 Werktagen“. Stimmt das, und beantwortest du die Anfragen?
+10. Am Schluss: „Auf Maß. Farbe, Länge, Struktur.“, „Farbberatung per WhatsApp“ und „Gefertigt in 15 bis 20 Werktagen“. Im Shop steht, dass das Stück in dieser Zeit schon bei der Kundin ist. Schaffst du beides, fertigen und verschicken? Und beantwortest du die Anfragen?
 
 Reel 4
 11. „Ist das echt? Es schwingt wie Haar. Schau genau hin. Es glänzt wie Haar. Weil es HAAR ist.“ Einverstanden?
-12. Die Fotos in der Lupe und auf allen vier Schlussbildern kommen von der Shopseite zu Artikel 422. Zeigen sie genau dieses Stück?
+
+Fotos in allen vier Reels
+12. In der Lupe von Reel 4 siehst du ein Foto aus deinem Atelier. Dazu steht: „Foto: dasselbe Stück im Atelier“. Solche Fotos sind auch auf allen vier Schlussbildern. Ist darauf wirklich das Stück, das du im Video in der Hand hältst?
 
 Schlussbilder von Reel 1, 2 und 4
 13. „V-Topper, Echthaar, 46 cm, fünf Clips, für den Oberkopf, für mehr Fülle am Oberkopf, ohne Kleber, ohne Termin, 490 €, Einzelstück, Versand in DE kostenlos“. Stimmt noch alles?
@@ -249,7 +252,7 @@ Andrea zeigt die V-förmige Innenseite eines Haartoppers mit fünf Clips und lä
 ```
 Nicht deine Farbe? Dann fertigen wir deine.
 
-Länger, kürzer, lockig, schwarz, sogar blau. Eine Maßanfertigung dauert 15 bis 20 Werktage, sobald alles besprochen und bezahlt ist.
+Länger, kürzer, lockig, schwarz, sogar blau. Deine Maßanfertigung ist innerhalb Deutschlands in 15 bis 20 Werktagen bei dir, sobald alles besprochen und bezahlt ist.
 
 So findest du deinen Ton: Schreib Andrea per WhatsApp. Sie sagt dir, wie du deine Haare am besten bei Tageslicht fotografierst, und berät dich persönlich.
 
@@ -298,6 +301,12 @@ Der V-Topper aus dem Video kostet 490 €, der Versand in Deutschland ist kosten
 Dieses Stück hat schon jemanden gefunden. Andrea fertigt deins nach Maß: Farbe, Länge, Struktur und Menge, wie du es möchtest. Schreib uns per WhatsApp, den Link findest du in der Bio.
 ```
 
+Für TikTok kürzer und ohne WhatsApp-Link, weil dort nur der Shop im Profil steht:
+
+```
+Dieses Stück ist vergeben. Andrea fertigt deins nach Maß: Farbe, Länge, Struktur. Alles dazu findest du auf andreasfashionhair.com
+```
+
 **„Ist das wirklich Echthaar?“**
 
 ```
@@ -341,7 +350,7 @@ Was Andrea sagt, leicht geglättet. Nach dem Einfügen Wort für Wort mit dem To
 **Reel 1**
 
 ```
-Schauen Sie mal. Es ist eine Sache, die man auch benennen kann wie ein Joker. Jede moderne Frau braucht so eins zu Hause. Warum? Weil: Wenn du keine Zeit hast, zum Friseur zu gehen, oder in letzter Minute keinen Termin kriegst und es trotzdem schön sein muss, dann ist das eine Lösung. Ist wirklich schön.
+Schauen Sie mal. Es ist eine Sache, die man auch benennen kann wie ein Joker. Jede moderne Frau braucht so einen zu Hause. Warum? Weil: Wenn du keine Zeit hast, zum Friseur zu gehen, oder keinen Termin in letzter Minute kriegst, aber trotzdem muss es schön sein: Das ist eine Lösung. Ist wirklich schön.
 ```
 
 **Reel 2**
