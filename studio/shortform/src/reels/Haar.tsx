@@ -59,8 +59,9 @@ export const Haar: React.FC = () => {
               {/* 1. Die Frage, die sich jede stellt */}
               {f < S.schwingt + 4 ? (
                 <>
-                  <Feld y={234}><Line size={158} out={S.schwingt - 5} weg={7} words={[{t: 'Ist', at: -14}, {t: 'das', at: -12}]} lead={0.86} /></Feld>
-                  <Feld x={118} y={344} w={700}><Line align="left" size={404} weight={600} lead={0.8} out={S.schwingt - 4} weg={7} words={[{t: 'echt', at: -9, it: true}]} /></Feld>
+                  {/* „Ist das“ kleiner und „echt“ tiefer, sonst steckt das h im t der oberen Zeile */}
+                  <Feld y={234}><Line size={146} out={S.schwingt - 5} weg={7} words={[{t: 'Ist', at: -14}, {t: 'das', at: -12}]} lead={0.86} /></Feld>
+                  <Feld x={122} y={358} w={700}><Line align="left" size={392} weight={600} lead={0.8} out={S.schwingt - 4} weg={7} words={[{t: 'echt', at: -9, it: true}]} /></Feld>
                   <Strand d="M772 446 C764 380 808 342 862 342 C922 342 960 384 958 434 C956 506 858 508 852 588" at={-12} dur={20} out={S.schwingt - 7} outDur={9} w={15} hairs={3} spread={5} />
                   <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}><circle cx="849" cy="640" r={15 * ramp(f, 3, 9) * (1 - ramp(f, S.schwingt - 7, 6))} fill="#d1941a" /></svg>
                 </>
