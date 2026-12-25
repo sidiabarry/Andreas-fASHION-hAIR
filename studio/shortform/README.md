@@ -43,6 +43,7 @@ Ein Messenger-Video hat 576 × 1024 Bildpunkte und ist stark komprimiert. Jede S
 | Entblocken | Leichter klassischer Filter vor dem Netz (`spp=4:3`) | Sonst bleibt auf glatter Haut das 4×4-Raster der Kompression als feines Mosaik stehen. Haar, Augen und Clips verlieren dabei 1 bis 3 % Feinzeichnung |
 | Zeitliches Netz | 13 Bilder gehen hinein, das mittlere kommt doppelt so groß heraus (`tools/zeitnetz.py`) | Was die Kompression in einem Bild zerstört hat, steht oft noch im Nachbarbild. Das Netz trägt echte Inhalte zusammen und flimmert von allen geprüften Verfahren am wenigsten |
 | Nachschärfen | Unscharfmaske mit Schwelle (`look.scharf`) | Hebt Kanten. Rauschen und Blockreste unter der Schwelle bleiben liegen |
+| Zähne ausgenommen | Zwischen den Lippen wird nicht geschärft, die Helligkeit kommt dort zur Hälfte aus dem weichgezeichneten Rohbild (`tools/mund.py`) | Der Codec streut dunkle Körner in die Zähne. Hochgerechnet und geschärft sahen sie aus wie Zahnlücken. Gezeichnet oder gebleicht wird nichts |
 | Ebenengröße | Alles Sichtbare wird in 1152 × 2048 gerechnet, die Kamerafahrt mit Lanczos eingerechnet | Der Browser skaliert nur bilinear, das kostet rund ein Viertel der Feinzeichnung |
 | Ebenen verlustfrei | `fg/*.png` statt WebP | WebP mit Güte 96 kostet an dieser Stelle 4 % Feinzeichnung |
 | Rendern | PNG-Einzelbilder in den Encoder (`crf 8`) | Keine JPEG-Stufe dazwischen |
@@ -131,10 +132,26 @@ python tools/platte.py $Q 376,815,470,1024,2560,2596
 for r in 380,985,442,1024 442,1000,448,1024 448,1010,456,1024; do python tools/platte.py $Q $r; done
 ```
 
-Den Ohrring verfolgen (zehn Sekunden, `kontrolle.jpg` zeigt jeden vierten Treffer). Gesucht wird nur in Bildzeile 440 bis 600 der Quelle: Hält Andrea den Kopf in einem neuen Video höher oder tiefer, den Streifen in `tools/ohrring.py` anpassen. Vorher in `src/data/ohrring.json` je Szene zwei bis drei Ankerpunkte setzen:
+Den Ohrring verfolgen (eine Viertelminute, `kontrolle.jpg` zeigt jeden vierten Treffer). Gelesen wird nur Bildzeile 420 bis 620 der Quelle: Hält Andrea den Kopf in einem neuen Video höher oder tiefer, `OBEN` und `UNTEN` in `tools/ohrring.py` anpassen. Vorher in `src/data/ohrring.json` je Szene und Ohr Ankerpunkte setzen. Dreht sich der Kopf schnell, alle sechs bis acht Bilder einen, dazwischen gilt die gerade Linie:
 
 ```bash
 python tools/ohrring.py $Q kontrolle.jpg
+```
+
+Den Mund finden, damit die Zähne nicht geschärft werden (anderthalb Minuten). Das Netz ist YuNet aus dem OpenCV Zoo (MIT-Lizenz, 230 KB, SHA-256 `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4`), gespeichert werden nur die Mundwinkel:
+
+```bash
+curl -L -o models/yunet.onnx https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx
+```
+
+```bash
+python tools/mund.py original.mp4 models/yunet.onnx src/data/mund.json reels/*.json
+```
+
+Die goldene V-Linie auf die echte Kante der Montur legen. Verfolgt sind nur Clips und Spitze, eine Gerade dazwischen läge bis zu 40 Pixel daneben. Die Bildbereiche stehen in `SEITEN`:
+
+```bash
+python tools/vkante.py original.mp4 src/data/spur-v-topper.json src/data/v-kante.json kontrolle-v.jpg
 ```
 
 Alle Bilder hochrechnen, die die Reels brauchen (40 Minuten je Filmminute auf vier Kernen, ein abgebrochener Lauf macht weiter). Beim ersten Lauf lädt das Werkzeug die Netzgewichte und prüft ihre Prüfsumme, `NETZE` ist der Ordner dafür:
@@ -211,7 +228,17 @@ Das Nahbild für Lupe, Riesenlinse und die Buchstaben „HAAR“ in Reel 4 ist e
 python tools/nahfoto.py atelierfoto.jpg public/gemeinsam/nahfoto.jpg
 ```
 
-Im Bild steht dazu „Foto: dasselbe Stück im Atelier“. Der frühere Nahfilm aus dem Produktfilm wird nicht mehr gezeigt, das Werkzeug dazu ist entfernt: Hochgerechnet sah er aus wie Holzmaserung, und eine Lupe, die weniger zeigt als das Bild daneben, beweist nichts.
+Das Haarteil auf der Schlusskarte ist ein freigestelltes Atelierfoto. Der Saum wird für jeden Pixel ausgerechnet, damit einzelne Härchen stehen bleiben (braucht zusätzlich `pip install pymatting==1.1.16`, am besten in einer eigenen Umgebung). Vielecke am Ende schützen helle, glatte Teile, die sonst als Tuch gelten:
+
+```bash
+python tools/produktfoto.py atelierfoto.jpg public/gemeinsam/v-topper-haar.webp 1240
+```
+
+```bash
+python tools/produktfoto.py atelierfoto-clips.jpg public/gemeinsam/v-topper-clips.webp 1240 474,316,529,296,577,404,532,426
+```
+
+In Reel 4 steht unter der Lupe „Foto: dasselbe Stück im Atelier“. Der frühere Nahfilm aus dem Produktfilm wird nicht mehr gezeigt, das Werkzeug dazu ist entfernt: Hochgerechnet sah er aus wie Holzmaserung, und eine Lupe, die weniger zeigt als das Bild daneben, beweist nichts.
 
 Schalter für die Freistellung, zum Vergleichen (Standard ist jeweils an):
 
@@ -223,6 +250,11 @@ Schalter für die Freistellung, zum Vergleichen (Standard ist jeweils an):
 | `LAMPE=0.5` | wie viel vom gelben Stich der Deckenlampe in den Feldern `lampe` herausgerechnet wird (sonst 0.8, 0 = nichts, 1 = alles) |
 | `SAUM=0` | die Haarmaske wächst nicht bis zur Hand (`Natur._bis_zur_hand`), der Weißabgleich endet dann ein paar Pixel vor den Fingern |
 | `RAND=0` | der äußerste Haarrand vor Haut wird nicht nach der Helligkeit gefärbt (`Natur._hautrand`), dort bleibt ein heller Strich stehen |
+| `NAHT=0` | die Naht zwischen Haar und Haut behält den fliederfarbenen oder weißen Strich aus dem Rohfilm (`Natur._naht`) |
+| `STOFF=0` | loses Haar vor schwarzem Stoff wird als dichte Fläche gefärbt statt als durchscheinende Strähnen (`Natur._stoffrand`) |
+| `TON=0` | alle Strähnen bekommen denselben Farbton. Sonst sind dunkle warmbraun und helle fast aschig, so wie am echten Stück gemessen (`Natur._straehnen`, Standard 0.8) |
+| `STETIG=0` | Deckung und Haarfarbe werden nicht über die Zeit beruhigt (`tools/stetig.py`, Standard: drei Bilder davor und danach) |
+| `MUND=0` | die Zähne werden geschärft wie der Rest |
 | `NUR=schnitt,schnitt` | baut nur diese Schnitte neu |
 
 So bleiben die Hände ganz (`tools/frei.py`):
@@ -244,6 +276,7 @@ So bleibt die Freistellung ruhig (`tools/zwickel.py`):
 
 - **Risse an den Händen** schließt `spalt` je Bild nur als Vorschlag. `ruhig` entscheidet über den ganzen Schnitt: Eine Füllung bleibt, wenn sie mindestens sieben Bilder hält, auch wenn der Riss dabei ein paar Pixel wandert. Am Anfang und Ende des Schnitts zählt nur, was der Schnitt selbst zeigt. Kürzere Füllungen bleiben nur dort stehen, wo sie einen Aussetzer der Freistellung flicken: Die Stelle deckt kurz davor und kurz danach, dazwischen fällt sie für wenige Bilder aus.
 - **Je Bild wird danach nichts mehr entschieden.** `schliesse` legt die beruhigte Füllung nur noch auf. Jede Entscheidung je Bild kippt an ihrer Schwelle und flackert.
+- **Zum Schluss wird jeder Schnitt als Ganzes beruhigt** (`tools/stetig.py`). Zeigen die Nachbarbilder an einer Stelle dasselbe, müssen Deckung und Haarfarbe dort auch dasselbe entscheiden. Verglichen wird entlang der Bewegung und am festen Ort. Eine zweite Bedingung schützt schwingendes Haar: Nur wenn die Bilder davor und die Bilder danach sich einig sind, ist das Bild dazwischen ein Ausreißer. Läuft eine Kante durch, gilt das einzelne Bild. In drei geprüften Szenen kippt die Deckung in ruhigen Bereichen dadurch 26 bis 47 % seltener.
 - **Gegenstände im Raum** (`DINGE`, zurzeit der schwarze Knopf am Sofa) gehören nicht zum Motiv. `ring` misst je Bild, wie frei der Knopf steht (Anteil heller Wand im Ring um seinen Kopf: frei 100 %, Schürze am Knopf 33 bis 50 %). `gewicht` macht daraus über den ganzen Schnitt die Entscheidung: Der Knopf zählt nur zum Raum, wo er zwei Bilder davor und danach frei steht, der Wechsel läuft über zwei Bilder. `dinge` nimmt dann aus der Deckung, was schwarz ist wie der Knopf, in seinem Umriss liegt und helle Wand neben sich hat. Liegt Haar davor, bleibt das Haar. Liegt die dunkle Schürze oder ein Ärmel am Knopf, bleibt alles stehen: Dunkel auf Dunkel fällt nicht auf, und der Rand der Kleidung bleibt ruhig.
 - **Kein Zimmer in Haarfarbe.** In schneller Bewegung nimmt die Haarmaske für einzelne Bilder Fell, Wand oder Schrank neben dem Haar mit. Dort griffe dann der Weißabgleich des Haars, und das weiße Fell würde kurz goldbraun. `zimmer` vergleicht jede Stelle unter der Haarmaske mit dem nächsten Bild, in dem sie frei ist: Zeigt sie dasselbe, ist es das Zimmer und fällt aus der Haarmaske. Was einmal als Zimmer erkannt ist, bleibt es, solange die Stelle dasselbe zeigt. Die Regel ist streng, weil graue Strähnen vor grauer Wand ähnlich aussehen und ein Loch im Haar mehr auffällt als ein Stück goldene Wand. In geprüften Feldern (`zimmer` im Schnitt) greift sie großzügiger.
 - **Einzelne Strähnen vor schwarzem Stoff gehören zum Haar.** Zwischen ihnen und dem Haarteil liegt oft eine dunkle Lücke, dort endet die Haarmaske. Ohne eigene Regel bleibt an der Haarkante ein bläulich-silberner Strich stehen (`_bis_zur_hand`, letzter Teil: schmal, heller als der Stoff daneben, farblos wie rohes Haar).
@@ -254,9 +287,9 @@ So bleibt die Freistellung ruhig (`tools/zwickel.py`):
 - **Kein heller Strich zwischen Haar und Gesicht** (`Natur._hautrand`). Im Handyvideo ist die Helligkeit scharf, die Farbe aber nur in groben Blöcken gespeichert. Wo Haar an Haut grenzt, färbt deren Rot deshalb auf die letzten Haarpixel ab. Die Hautregel hielt sie für Haut, sie blieben silbrig stehen, und das Haar sah aus wie ausgeschnitten. Jetzt entscheidet an diesem Rand die Helligkeit, wie viel vom Licht eines Pixels vom Haar kommt und wie viel von der Haut. Der Rand übernimmt die Haarfarbe von innen und geht in keine Messung ein. Ist die Haut fast so hell wie das Haar (Handfläche im Fensterlicht), lässt sich nichts trennen, und es bleibt bei der Hautregel.
 - **Fingernägel in der Haarmaske behalten ihre Farbe** (`_naegel`: hell und rosa; rötliches Haar im Lampenlicht ist zugleich gelb und bleibt Haar).
 - **Schwarzer Stoff behält seine Kante** (`schwarzer_stoff`). Die Regeln, die Raumlücken öffnen, nahmen am Rand auch drei bis acht Pixel Ärmel und Schürze mit: wellige Kanten, runde Lückenspitzen. Was groß, schwarz und in der rohen Freistellung Motiv ist, bleibt deshalb stehen. Geprüft als Umriss über alle 30 Schnitte.
-- **Der Ohrring hat eine eigene Bahn** (`tools/ohrring.py`, `src/data/ohrring.json`). Er glänzt, ist ein gutes Dutzend Pixel groß und hängt genau an der Kante zwischen Wange und Wand. Jede Regel gegen Zimmerreste hat ihn halb weggebissen. Jetzt steht er in jedem Bild ganz.
+- **Der Ohrring hat eine eigene Bahn** (`tools/ohrring.py`, `src/data/ohrring.json`). Er glänzt, ist ein gutes Dutzend Pixel groß und hängt genau an der Kante zwischen Wange und Wand. Jede Regel gegen Zimmerreste hat ihn halb weggebissen. Deshalb stellt ihn eine von Hand verankerte Bahn frei. Wo er nicht zu verfolgen war (verdeckt, verwischt), gilt weiter die normale Freistellung.
 - **Verwischtes Haar läuft weich aus** (`zwickel.schwung`). Schwingt das Haar schnell, zeigt der Film an den Spitzen Haar und Wand zugleich. Freigestellt und gefärbt stand es als braune Schaufel mit scharfem Rand da. Weil die Kamera steht, ist der leere Raum dahinter bekannt, und an jeder Stelle lässt sich ausrechnen, wie viel Haar die Mischung enthält. Dieser Anteil wird zur Deckung, die Wand wird aus der Farbe herausgerechnet. Das geschieht nur, wo das Haar sich schnell bewegt (gemessen am Bildfluss, `Umzug.tempo`), und nur so tief ins Haar hinein, wie die Bewegung reicht. Sehen Haar und Wand fast gleich aus, wird nicht geraten: Dort läuft nur der Umriss aus. Ruhiges Haar, Haut und Kleidung behalten ihre Kante. Hinter Andrea war der Raum nie zu sehen: Bis 45 Quellpixel über den gesehenen Rand hinaus wird er weitergeführt, dahinter läuft ebenfalls nur der Umriss aus. Schatten im Haar erkennt die Regel an der Farbrichtung, sonst hielte sie ihn für durchscheinende Wand.
-- Einzelbilder für Proben und Messungen (`PROBE`, `tools/farbprobe.py`) laufen ohne `ruhig`, ohne `gewicht` und ohne `zimmer`, weil sie keinen Zeitverlauf haben: Dort entscheidet das Bild allein.
+- Einzelbilder für Proben und Messungen (`PROBE`, `tools/farbprobe.py`) laufen ohne `ruhig`, ohne `gewicht`, ohne `stetig` und ohne `zimmer`, weil sie keinen Zeitverlauf haben: Dort entscheidet das Bild allein.
 
 ## Felder in `reels/<name>.json`
 
@@ -286,6 +319,7 @@ So bleibt die Freistellung ruhig (`tools/zwickel.py`):
 | `auslauf` | Feld, in dem Haar auch dann weich ausläuft, wenn der Bildfluss dort kein Tempo findet (siehe „Verwischtes Haar“ oben). Die siebte Zahl ist die Breite des Auslaufs in Quellpixeln. Breite 0 schaltet das Auslaufen dort ab, nötig für eine schnelle, verwischte Hand unter der Haarmaske. Eine negative Breite (−1) lässt nur den Umriss auslaufen: Haar im Schatten vor gleich heller Wand sähe sonst durchsichtig aus wie Glas. War der leere Raum hinter dem Haar nie zu sehen, lässt er sich nicht herausrechnen, dann läuft nur der Umriss aus |
 | `lampe` | Haar im Licht der Deckenlampe. Es ist im Rohfilm so gelb wie Tür und Wand, der Weißabgleich ließ es deshalb aus und die Enden blieben cremeweiß. Das Feld ist ein Vieleck an Schlüsselbildern, `[[Bild, [x, y], ...], ...]`, alle mit gleich vielen Ecken. Dazwischen wandert es gleichmäßig mit, davor und danach gilt es nicht. Darin wird der Lampenstich örtlich gemessen und zu 80 Prozent entfernt. Haut und Nägel bleiben außen vor. Hilft auch bei einer einzelnen Strähne neben dem Lederriemen, auf die dessen Rot abfärbt. Soll es zwischen zwei Stellen nichts tun, bekommt es dort ein Schlüsselbild mit einem Vieleck unterhalb des Bildes (y ab 1060) |
 | `fehlt` | Haar, das die verfolgte Haarmaske verloren hat, zum Beispiel dünne, grau durchscheinende Spitzen vor grauer Wand. Vieleck an Schlüsselbildern wie bei `lampe`, es kommt zur Haarmaske dazu. Gilt nach `ohne` und `zimmer`: Was von Hand eingetragen ist, nimmt keine Regel wieder heraus |
+| `tiefe` | Belichtung des Haarteils in diesem Schnitt (0 = wie gefilmt, sonst zwischen .3 und .62). Das Handy belichtet auf die dunkle Kleidung, das helle Haarteil steht je Szene verschieden stark überbelichtet im Bild. Der Wert ist so gewählt, dass es in allen Szenen gleich hell wirkt |
 | `stumm` | `true` lässt die Stimme in diesem Schnitt weg |
 
 Felder stehen in Quellpixeln (576 × 1024) als `[x0, y0, x1, y1, von, bis, wert]`. `von` und `bis` zählen Bilder innerhalb der Szene. Ohne sie gilt das Feld den ganzen Schnitt.
@@ -294,7 +328,8 @@ Für das ganze Reel, neben `cuts`:
 
 | Feld | Bedeutung |
 |---|---|
-| `musik` | `datei` aus dem Klangordner, `ab` (Startsekunde), `db` (Lautstärke), `duck` (wie weit sie unter der Stimme zurückgeht), `sofort` (ohne Einblenden) |
+| `musik` | `datei` aus dem Klangordner, `ab` (Startsekunde), `db` (Lautstärke), `duck` (wie weit sie unter der Stimme zurückgeht), `mitte` (wie weit sie unter der Stimme im Sprachbereich von 250 bis 5000 Hz zusätzlich ausweicht, sonst −14 dB), `sofort` (ohne Einblenden) |
+| `ton_mitte` | dasselbe für die Geräusche (sonst −5 dB) |
 | `ton` | Liste der Geräusche: `s` (Datei), `db` und der Zeitpunkt als `wort` (mit `nr`, wenn es mehrmals fällt), `cut`, `ende` (Bilder nach dem letzten Schnitt) oder `f` (Bildnummer), dazu `plus` in Bildern |
 | `stimme_db` | Lautstärke der Stimme (sonst 6,5) |
 | `abspann` | Länge der Schlusskarte in Bildern |

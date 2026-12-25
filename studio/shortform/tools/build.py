@@ -21,6 +21,7 @@ from natur import Natur, Raum, lin, srgb
 from frei import Frei
 from stetig import stetig
 import zwickel
+from mund import zaehne
 cv2.setNumThreads(1)
 FPS = 30
 LW, LH = 1152, 2048                                     # Ebenengroesse: doppelte Quelle
@@ -256,7 +257,7 @@ def bilder(c, f0, n, nur=None):
         for x, af, w_, naht, hell in zip(L, *Q):
             x[0] = af.astype(np.float16); x[2].update(w=w_.astype(np.float16), **{q: v.astype(np.float16) for q, v in (('naht', naht), ('hell', hell)) if x[2][q] is not None})
     for i, (j, f, fd, h8, g) in enumerate(zip(w, F, FD, HM, G)):                      # zweiter Durchgang: Farbe
-        af, zu_, karten, hand = L[i]; L[i] = None; af = af.astype(np.float32); karten = {q: v if v is None or np.isscalar(v) else v.astype(np.float32) for q, v in karten.items()}; b = gross(nr(j), fd)
+        af, zu_, karten, hand = L[i]; L[i] = None; af = af.astype(np.float32); karten = {q: v if v is None or np.isscalar(v) else v.astype(np.float32) for q, v in karten.items()}; b = gross(nr(j), fd, f, karten['w'])
         if zu_ is not None: zu_ = zu_.astype(np.float32); f, b = np.clip(f + zu_, 0, 255), np.clip(b + cv2.resize(zu_, (LW, LH), interpolation=cv2.INTER_LINEAR), 0, 255)
         O = look.faerben(f, b, karten)
         if h8 is not None and fx is not None:                                         # simulierte Farbe: in Quellgroesse rechnen, als Verhaeltnis auf das grosse Bild legen (die Feinheit bleibt)
@@ -272,18 +273,23 @@ for _w, _j in enumerate(ZEIT or []): INV.setdefault(_j, _w)                     
 
 _ohr = os.path.dirname(os.path.abspath(__file__)) + '/../src/data/ohrring.json'
 OHR = json.load(open(_ohr))['bahn'] if os.path.exists(_ohr) else {}         # Bild der Originaldatei -> Mittelpunkte der Ohrringe (tools/ohrring.py)
+_mund = os.path.dirname(_ohr) + '/mund.json'
+MUND = json.load(open(_mund)) if os.path.exists(_mund) and os.environ.get('MUND', '1') != '0' else {}      # Bild der Originaldatei -> Mundwinkel (tools/mund.py); MUND=0 = Zaehne wie der Rest geschaerft
 SPALT = os.environ.get('SPALT', '1') != '0'                                 # schmale Spalten zwischen Haar und Hand schliessen (zwickel.spalt); SPALT=0 = aus
 WAND = float(os.environ.get('WAND', 6))                                     # so weich (Quellpixel) geht das Haargold am Rand eines wandernden "ohne" in die Wand ueber
 STETIG = int(os.environ.get('STETIG', 3))                                    # so viele Bilder davor und danach zaehlen beim Beruhigen mit (stetig.py); STETIG=0 = aus
 SCHWUNG = os.environ.get('SCHWUNG', '1') != '0'                             # verwischte Haarspitzen gehen weich in den Raum ueber (zwickel.schwung); SCHWUNG=0 = aus
 SCHAERFE = json.loads(os.environ.get('SCHAERFE', '[0.8, 0.3, 1.5]'))      # Schaerfe der hochgerechneten Bilder (look.scharf): fein, mittel, Schwelle; [0, 0, 0] = aus
 
-def gross(k, fd):
-    """Das Bild zum Zeigen in Ebenengroesse: hochgerechnet aus dem Original (tools/hochrechnen.py), wenn es das Bild gibt, sonst klassisch vergroessert."""
+def gross(k, fd, roh=None, haar=None):
+    """Das Bild zum Zeigen in Ebenengroesse: hochgerechnet aus dem Original (tools/hochrechnen.py), wenn es das Bild gibt, sonst klassisch vergroessert.
+    Mit dem Rohbild `roh` und dem Haargewicht `haar` bleiben die Zaehne von der Schaerfe ausgenommen (tools/mund.py)."""
     p = f"{src}/hoch/o{k if ORIGINAL else ZEIT[min(k, len(ZEIT) - 1)]:05d}.png" if ZEIT else f'{src}/hoch/{k:05d}.png'
     if os.path.exists(p):
         b = cv2.imread(p).astype(np.float32)
-        return scharf(b if b.shape[:2] == (LH, LW) else cv2.resize(b, (LW, LH), interpolation=cv2.INTER_AREA), *SCHAERFE)
+        if b.shape[:2] != (LH, LW): b = cv2.resize(b, (LW, LH), interpolation=cv2.INTER_AREA)
+        s, ecken = scharf(b, *SCHAERFE), MUND.get(str(k)) if ORIGINAL and roh is not None else None
+        return s if ecken is None else zaehne(s, b, roh, ecken, haar if isinstance(haar, np.ndarray) else None)
     if os.path.isdir(src + '/hoch'): print('hochgerechnetes Bild fehlt, klassisch vergroessert:', p, flush=True)
     return upscale(fd.astype(np.float32), LW, LH)
 
