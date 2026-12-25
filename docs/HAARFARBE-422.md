@@ -2,7 +2,7 @@
 
 Stand: 25. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer.
 
-**Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück: 30 Szenen nachgemessen, Farbabstand im Median 0,33, größter Wert 0,85. Im Rohvideo waren es 13,8 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
+**Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück: 30 Szenen nachgemessen, Farbabstand im Median 0,32, größter Wert 0,85. Im Rohvideo waren es 13,8 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
 
 Der kleine Abstand zeigt, dass die Einstellung sitzt: Jede Szene ist auf den gemessenen Farbton geeicht. Wie genau dieser Farbton selbst stimmt, sagen die vier Messwege unten und am Ende Andrea mit dem Stück in der Hand.
 
@@ -37,10 +37,10 @@ Das ist die dritte Fassung. Die erste setzte jedes Haarpixel auf eine Zielkurve:
 
 Dazu gilt:
 
-- **Warum `ZIEL` bei b* 28 steht und nicht bei 25:** Glanzlichter bekommen bewusst weniger Farbe, die Belichtungskorrektur nimmt weitere Sättigung. Mit b* 25 lag die Sättigung im fertigen Film rund ein Neuntel unter dem Mittel der Messwege. Mit b* 28 trifft sie es (0,33, echtes Stück 0,32).
+- **Warum `ZIEL` bei b* 28 steht und nicht bei 25:** Glanzlichter bekommen bewusst weniger Farbe, die Belichtungskorrektur nimmt weitere Sättigung. Mit b* 25 lag die Sättigung im fertigen Film rund ein Neuntel unter dem Mittel der Messwege. Mit b* 28 trifft sie es (beide 0,32).
 - **Nur auf dem Haarteil**, mit weicher Maske. Die Clips gehören dazu und laufen durch denselben Weißabgleich. Nur Schritt 4 gilt für sie nicht: Metall bleibt auch im Licht gelb, helles Haar wird dort aschig. Haut, Fingernägel, Andreas eigenes Haar, Kleidung und Raum bekommen davon nichts ab. Am äußersten Rand, wo Haar vor Gesicht oder Hand liegt, vermischt das Handyvideo die Farben beider. Dort übernimmt das Haar die Farbe von innen, und ein fliederfarbener Saum auf der Haut bekommt den Hautton daneben. Beides geht in keine Messung ein. Vorher stand dort ein heller Strich.
 - **Über das ganze Bild** läuft nur eine leichte Kontrastkurve. Kühler wird dabei nur, was hell und zugleich gelblich ist, also Lampenlicht auf der Wand. Die Haut bleibt so hell, wie sie gefilmt ist: Über 2,9 Millionen Hautpixel aus allen 30 Szenen liegt sie im Mittel bei L* 52,8 vorher und 52,9 nachher. Der Farbton verschiebt sich um ein Grad (42,9° auf 44,0°), die Sättigung steigt leicht (Buntheit 18,4 auf 20,9).
-- **Strähnen bleiben Strähnen.** Der Unterschied zwischen hellen und dunklen Strähnen ist in 22 von 30 Szenen mindestens so groß wie im Rohvideo, in acht etwas kleiner (höchstens 4 %). Gemessen als Streuung der Helligkeit im Haar: vorher 6,2 bis 12,7, nachher 6,5 bis 12,2.
+- **Strähnen bleiben Strähnen.** Der Unterschied zwischen hellen und dunklen Strähnen ist in 21 von 30 Szenen mindestens so groß wie im Rohvideo, in neun etwas kleiner (höchstens 5 %). Gemessen als Streuung der Helligkeit im Haar, Bild für Bild: vorher 3,9 bis 11,5, nachher 3,9 bis 11,3.
 - **Glanz bleibt Glanz.** Glanzlichter bleiben hell. Großflächige Stiche durch das Mischlicht werden zu 80 % ausgeglichen. Farbrauschen wird über wenige Pixel gemittelt.
 - **Nichts wird gemalt.** Keine erfundenen Strähnen, kein aufgelegter Verlauf. Jede Strähne liegt dort, wo sie gefilmt wurde, und behält ihren Helligkeitsunterschied zur Nachbarin. Verändert wird nur die Farbe je Helligkeit, und die ist am echten Stück gemessen.
 
@@ -58,14 +58,14 @@ Verglichen wird mit dem echten Stück bei der Belichtung des jeweiligen Bildes (
 | Reel | Szenen | Median | größter Wert | Rohvideo |
 |---|---|---|---|---|
 | 1 „Ihr Joker“ | 11 | 0,25 | 0,85 | 14,6 bis 23,1 |
-| 2 „Fünf Klicks“ | 8 | 0,31 | 0,50 | 13,8 bis 22,0 |
-| 3 „Nicht deine Farbe?“ | 8 | 0,38 | 0,54 | 18,9 bis 23,5 |
-| 4 „Ist das echt?“ | 3 | 0,38 | 0,45 | 18,9 bis 20,0 |
-| **alle** | **30** | **0,33** | **0,85** | **13,8 bis 23,5** |
+| 2 „Fünf Klicks“ | 8 | 0,31 | 0,51 | 13,8 bis 22,0 |
+| 3 „Nicht deine Farbe?“ | 8 | 0,37 | 0,54 | 18,9 bis 23,5 |
+| 4 „Ist das echt?“ | 3 | 0,29 | 0,38 | 18,9 bis 20,0 |
+| **alle** | **30** | **0,32** | **0,85** | **13,8 bis 23,5** |
 
 - Buntton 78 bis 79 Grad, das echte Stück liegt bei 78,7 Grad. Ohne die Feineinstellung je Szene waren es 76 bis 83 Grad und Farbabstände bis 2,7.
-- Sättigung (b* geteilt durch L* + 16) 0,31 bis 0,34, Median 0,33. Das echte Stück liegt bei 0,32.
-- Gelbanteil b* 21,2 bis 23,3, Rotanteil a* 4,4 bis 5,1, Helligkeit L* 49 bis 57 je nach Szene.
+- Sättigung (b* geteilt durch L* + 16) 0,31 bis 0,34, Median 0,32. Das echte Stück liegt ebenfalls bei 0,32.
+- Gelbanteil b* 21,1 bis 23,3, Rotanteil a* 4,4 bis 5,1, Helligkeit L* 49 bis 57 je nach Szene.
 - Grau gebliebene Haarfläche: höchstens 0,8 % je Szene.
 
 Gemessen wird je Szene an fünf Bildern, nur in den Längen des Haars, ohne Ansatz, Montur und Clips.

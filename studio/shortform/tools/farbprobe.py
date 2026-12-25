@@ -8,7 +8,8 @@ von a* und b* zu L* + 16 (im linearen Licht ein gemeinsamer Faktor fuer alle dre
   dE     Farbabstand (CIEDE2000) zwischen fertigem Haar und dem echten Stueck bei der Helligkeit des Bildes
   ton    Bunttonwinkel und Buntheit des fertigen Haars
   satt   Saettigung des fertigen Haars, b* / (L* + 16), echtes Stueck 0,32
-  streu  Streuung der Helligkeit im Haar, roh und fertig: zeigt, dass die Straehnen ihren Unterschied behalten
+  streu  Streuung der Helligkeit im Haar, roh und fertig, je Bild gemessen und ueber die Bilder gemittelt: zeigt, dass die Straehnen ihren Unterschied behalten.
+         Ueber alle Bilder zusammen gemessen wuerde auch zaehlen, wie stark das Haar im Lauf der Szene heller und dunkler wird
   fleck  Anteil der Haarflaeche in Prozent, der grau geblieben ist (b* unter 9), also uebersehene Stellen
   weiss  Vorschlag fuer das Feld "weiss" des Schnitts (Weissabgleich dieser Szene, siehe natur.py): so weit, dass Laengen und ganzes Haar im Mittel den Farbton
          des echten Stuecks treffen. Eintragen, noch einmal messen, fertig. Es ist ein fester Wert je Szene, begrenzt auf GRENZE Stufen im fertigen Bild.
@@ -63,7 +64,7 @@ for r in reels:
         E.append(dict(reel=J['id'], schnitt=c['id'], roh=mq.astype(float).round(1).tolist(), fertig=md.astype(float).round(1).tolist(),
                       dE=round(float(colour.delta_E(md, zm, method='CIE 2000')), 2), dE_roh=round(float(colour.delta_E(mq, bei(mq[0]), method='CIE 2000')), 1), satt=round(float(md[2] / (md[0] + 16)), 3),
                       ton=[round(math.degrees(math.atan2(md[2], md[1])), 1), round(float(np.hypot(md[1], md[2])), 1)],
-                      streu=[round(float(q[:, 0].std()), 1), round(float(p[:, 0].std()), 1)], n=int(len(p)), weiss=vorschlag([md, np.median(np.concatenate(G), 0)], fest(c)), ganz=np.median(np.concatenate(G), 0).astype(float).round(1).tolist(), fleck=round(100 * sum(x for x, _ in K) / max(1, sum(y for _, y in K)), 2)))
+                      streu=[round(float(np.mean([v[:, 0].std() for v in X])), 1) for X in (Q, P)], n=int(len(p)), weiss=vorschlag([md, np.median(np.concatenate(G), 0)], fest(c)), ganz=np.median(np.concatenate(G), 0).astype(float).round(1).tolist(), fleck=round(100 * sum(x for x, _ in K) / max(1, sum(y for _, y in K)), 2)))
         e = E[-1]; print(f"{J['id']:7s}{c['id']:11s} roh {e['roh']}  fertig {e['fertig']}  dE zum echten Farbton {e['dE']} (roh {e['dE_roh']})  Buntton {e['ton'][0]} Grad, Buntheit {e['ton'][1]}, Saettigung {e['satt']}  Straehnen sd L roh {e['streu'][0]} fertig {e['streu'][1]}  grau geblieben {e['fleck']} %  | ganzes Haar {e['ganz']}, weiss {fest(c)} -> {e['weiss']}", flush=True)
 A = np.array([e['fertig'] for e in E]); R = np.array([e['roh'] for e in E])
 print('Szenen', len(E), '| fertig Mittel', A.mean(0).round(1), 'Streuung', A.std(0).round(1), '| roh Mittel', R.mean(0).round(1), 'Streuung', R.std(0).round(1), '| dE Median', np.median([e['dE'] for e in E]), 'max', max(e['dE'] for e in E),

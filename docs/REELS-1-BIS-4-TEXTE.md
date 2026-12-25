@@ -34,6 +34,39 @@ Ein Teil der Wörter im Bild kommt aus Andreas Video, leicht geglättet: Aus „
 | 4 | „Foto: dasselbe Stück im Atelier“ | Das Foto stammt von der Produktseite zu Artikel 422. Zeigt es genau dieses Stück? |
 | 1, 2, 4 | Schlusskarten: „V-Topper“ · „Echthaar“ · „46 cm“ · „fünf Clips“ · „für den Oberkopf“ · „ohne Kleber“ · „ohne Termin“ · „für mehr Fülle am Oberkopf“ · „490 €“ · „Einzelstück“ · „Versand in DE kostenlos“ | Stimmt davon noch alles? |
 
+**Nachricht an Andrea, zum Kopieren** (dieselben Fragen wie in der Tabelle, kurz genug für WhatsApp)
+
+```
+Hallo Andrea, deine ersten vier Reels sind fertig. Bevor wir posten, brauche ich drei Dinge von dir:
+
+1) Halte den V-Topper bei Tageslicht neben jedes Reel. Stimmen Farbe und Helligkeit?
+2) Schick mir dein Originalvideo noch einmal, bitte als Datei: in WhatsApp auf Anhang, dann „Dokument“, dann das Video auswählen. Als normales Video macht WhatsApp es unscharf.
+3) Schau kurz über die Sätze, die wir ergänzt haben. Antworte einfach mit der Nummer und Ja oder deiner Änderung.
+
+Reel 1
+1. „Keine Perücke. Echthaar zum Einklipsen.“ Stimmt das so?
+2. „Andrea nennt es ihren Joker.“ Du hast gesagt: „eine Sache, die man auch benennen kann wie ein Joker“. Dürfen wir es so kürzen?
+3. Ein gezeichnetes Terminbuch mit dem Stempel „ausgebucht“. Einverstanden?
+
+Reel 2
+4. „Feines Haar am Oberkopf? Fünf Klicks. Mehr Haar.“ Passt das?
+5. „Auflegen. Clips schließen. Fertig.“ Fehlt ein Handgriff?
+6. „Andrea, Haarmanufaktur Iserlohn“ steht im Bild. In Ordnung?
+
+Reel 3
+7. „Nicht deine Farbe? Du wählst.“ Einverstanden?
+8. „Zum Beispiel: Schokobraun. Kupfer.“ Fertigst du diese beiden Farben?
+9. „Egal welche Farbe“, dazu gezeichnete Strähnen. Gibt es Farben, die du nicht machst?
+10. „Gefertigt in 15 bis 20 Werktagen“ und „Farbberatung per WhatsApp“. Stimmt beides?
+
+Reel 4
+11. „Ist das echt? Es schwingt wie Haar. Schau genau hin. Es glänzt wie Haar. Weil es HAAR ist.“ Einverstanden?
+12. Das Foto in der Lupe kommt von der Shopseite zu Artikel 422. Zeigt es genau dieses Stück?
+
+Schlussbilder
+13. „V-Topper, Echthaar, 46 cm, fünf Clips, für den Oberkopf, für mehr Fülle am Oberkopf, ohne Kleber, ohne Termin, 490 €, Einzelstück, Versand in DE kostenlos“. Stimmt noch alles?
+```
+
 **Links für Profil und Stories**
 
 Shop, steht oben:
