@@ -2,6 +2,7 @@
 Zeigt (1) dasselbe Haar in Foto, Rohvideo und Reel, (2) den Gelbanteil je Messweg, (3) rekonstruierte Reflexionskurven.
 Die Kurven sind aus Kamerafarben zurueckgerechnet (Jakob und Hanika 2019), keine Spektrometermessung. Das steht auch in der Grafik.
 Der Bildvergleich zeigt dasselbe Originalbild roh und fertig gerechnet (build.bilder, vor Kamerafahrt und Freistellung), also dieselbe Stelle im Haar."""
+from decimal import Decimal, ROUND_HALF_UP
 import sys, os, json, base64, warnings, runpy
 import cv2, numpy as np
 warnings.filterwarnings('ignore'); import colour
@@ -20,7 +21,7 @@ WEGE = [('Atelierfotos', 'zwei Fotos, auf neutrales Weiß gerechnet', 25.9, 4.0,
 ZIEL, ZU = 21.0, 3.0
 K = np.array([kurve(x[4]) for x in WEGE]); kr, kf = kurve(R), kurve(F)
 INK, MUT, LIN, PAP, GOLD, BLAU, BAND = '#1e1813', '#6d5f50', '#e2d6c4', '#fbf7f1', '#a8720c', '#3a72b8', '#e9dcc6'
-de = lambda x, n=1: f'{x:.{n}f}'.replace('.', ',').replace('-', '−')
+de = lambda x, n=1: str(Decimal(str(round(float(x), 4))).quantize(Decimal(1).scaleb(-n), ROUND_HALF_UP)).replace('.', ',').replace('-', '−')      # kaufmaennisch gerundet wie im Farbdokument
 def uri(b): return 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', b, [cv2.IMWRITE_JPEG_QUALITY, 92])[1]).decode()
 # ---- 1. Ausschnitte: gleiche Stelle im Video roh und fertig, dazu das Atelierfoto
 SCHNITT, k, x, y, b, h = 'termine', 4, 305, 1440, 300, 400
