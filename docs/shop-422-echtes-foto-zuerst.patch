@@ -3,7 +3,7 @@ Produktseite 422: echtes Atelierfoto zuerst (vorbereitet am 25.12.2026, NICHT li
 Wofuer:   Live-Zweig claude/blissful-shannon-5zfiik, Stand ed3b785 (live seit 17.12.2026). Dort anwenden: git apply shop-422-echtes-foto-zuerst.patch
           Erstellt gegen claude/claude-md-ergaenzung-179758563915278 (d09571e). Der enthaelt nur CLAUDE.md und eine Notiz mehr, der Patch passt auf beide.
 Wirkung:  Galerie von 422: echtes Foto, echter Film, Innenseite mit Clips, dann die drei KI-Bilder. "Ueber dieses Stueck" zeigt die echte Innenseite. Alle anderen Stuecke behalten Bilder und Reihenfolge.
-Dazu:     Satz unter den Atelierfotos berichtigt (de, en, es, pt): Der Untergrund wurde auch aufgehellt, "nur Licht und Weissabgleich" war zu knapp.
+Dazu:     Satz unter den Atelierfotos berichtigt (de, en, es, pt): Der Untergrund wurde auch aufgehellt, "nur Licht und Weissabgleich" war zu knapp. Der Satz gilt auch fuer die Atelierfotos von 423 bis 426 (dieselbe Bearbeitung, scripts/produktbilder/README.md, Punkt 5).
 Geprueft: Lint 0 Fehler, Typen 0 Fehler, 118 von 118 Tests (vorher 117), Build fehlerfrei, Seite lokal in vier Sprachen auf dem Handy und einmal auf dem Desktop angesehen, KI-Hinweis beim Wischen vorhanden, 64 von 65 Artikeln unveraendert.
 Freigabe: Ein Push auf den Live-Zweig geht sofort online (letztes Mal zehn Sekunden nach dem Commit). Deshalb erst nach ausdruecklichem Ja.
 
