@@ -21,7 +21,7 @@ Wer 490 € für ein Haarteil ausgibt, kauft nach dem Moment, in dem die letzte 
 
 Die größte Lücke im Moment: Es gibt **kein Bild, auf dem jemand das Teil trägt**. Genau dieses Bild entscheidet bei der wichtigsten Angst („das sieht man“). Kein Schnitt und kein Effekt ersetzt es. Bis es da ist, helfen drei echte Fotos, auf denen das Stück auf einem Stoffkopf sitzt (Abschnitt 8).
 
-Die zweite Lücke liegt **hinter dem Klick**. Das erste Bild auf der Produktseite 422 ist ein KI-Bild, und so steht es auch darunter. Wer gerade „Ist das echt?“ gesehen hat, zweifelt genau dort von vorn. Das echte Foto von der Schlusskarte gehört an die erste Stelle, Priorität hoch. Die Änderung liegt fertig bereit (`shop-422-echtes-foto-zuerst.patch`).
+Die zweite Lücke liegt **hinter dem Klick**. Das erste Bild auf der Produktseite 422 ist ein KI-Bild, und so steht es auch darunter. Wer gerade „Ist das echt?“ gesehen hat, zweifelt genau dort von vorn. Unser Rat: Das echte Foto von der Schlusskarte gehört an die erste Stelle. Am 26. Dezember entschieden: Es bleibt vorerst, wie es ist. Die Änderung liegt für später bereit (`shop-422-echtes-foto-zuerst.patch`).
 
 **Regel für jedes weitere Reel:** Das erste Bild hinter dem Link zeigt dasselbe Stück wie die Schlusskarte, und zwar als echte Aufnahme. Vor dem Posten einmal auf dem Handy prüfen.
 
