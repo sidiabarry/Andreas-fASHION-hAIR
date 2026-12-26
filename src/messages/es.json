@@ -468,7 +468,7 @@
     "compareLabelStaged": "Mover la comparación: imagen editada a la izquierda, foto original sin editar a la derecha",
     "manufacturer": "Fabricado por {name}, {address}, {email}",
     "handmade": "Hecho a mano por Andrea en {city}",
-    "captionAtelier": "Foto real del atelier, solo se han ajustado la luz y el balance de blancos.",
+    "captionAtelier": "Foto real del atelier. Luz y balance de blancos ajustados, fondo aclarado.",
     "captionFilm": "Vídeo del atelier: grabación real, acortada y sin sonido.",
     "atelierAlt": "{name}, {subtitle}: foto real del atelier, imagen {index}",
     "filmAlt": "{name}, {subtitle}: vídeo del atelier",
