@@ -21,9 +21,9 @@ Wer 490 € für ein Haarteil ausgibt, kauft nach dem Moment, in dem die letzte 
 
 Die größte Lücke im Moment: Es gibt **kein Bild, auf dem jemand das Teil trägt**. Genau dieses Bild entscheidet bei der wichtigsten Angst („das sieht man“). Kein Schnitt und kein Effekt ersetzt es. Bis es da ist, helfen drei echte Fotos, auf denen das Stück auf einem Stoffkopf sitzt (Abschnitt 8).
 
-Die zweite Lücke liegt **hinter dem Klick**. Das erste Bild auf der Produktseite 422 ist ein KI-Bild, und so steht es auch darunter. Wer gerade „Ist das echt?“ gesehen hat, zweifelt genau dort von vorn. Unser Rat: Das echte Foto von der Schlusskarte gehört an die erste Stelle. Am 26. Dezember entschieden: Es bleibt vorerst, wie es ist. Die Änderung liegt für später bereit (`shop-422-echtes-foto-zuerst.patch`).
+**Bildregel im Shop** (entschieden vom Auftraggeber am 26. Dezember): Das schönere Bild steht immer an erster Stelle, auch wenn es mit KI bearbeitet ist. Den Echtheitsbeweis liefern die Reels sowie Film und Atelierfotos weiter hinten in der Galerie.
 
-**Regel für jedes weitere Reel:** Das erste Bild hinter dem Link zeigt dasselbe Stück wie die Schlusskarte, und zwar als echte Aufnahme. Vor dem Posten einmal auf dem Handy prüfen.
+**Regel für jedes weitere Reel:** Der Link führt zu genau dem Stück aus dem Video. Vor dem Posten einmal auf dem Handy prüfen.
 
 ## 2. Wen wir ansprechen
 
@@ -155,7 +155,7 @@ Aus dem Zwei-Minuten-Video von Andrea sind vier Reels entstanden. Dieselbe Szene
 
 - **Karussell und Story „So fällt es auf dem Kopf“**, Priorität mittel, etwa ein halber Tag. Vorher den Weißabgleich je Foto auf den Zielwert aus `HAARFARBE-422.md` rechnen, denn die Fotos entstanden in unterschiedlichem Licht.
 - **Pinterest-Pins** mit Link zur Produktseite.
-- **Im Shop** können sie später die KI-Bilder von 422 ablösen. Das entscheidet Andrea.
+- **Im Shop** höchstens als zusätzliche Bilder weiter hinten in der Galerie. Das schönere Bild bleibt vorn.
 
 ## 9. Kennzahlen und was wir daraus machen
 

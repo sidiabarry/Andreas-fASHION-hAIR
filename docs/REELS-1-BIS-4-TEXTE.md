@@ -17,7 +17,7 @@ Stand: 25. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch v
 2. **Wortlaut:** Andrea beantwortet die 15 Fragen unten. Am einfachsten geht es mit der fertigen WhatsApp-Nachricht.
 3. **Links und Impressum:** Im Profil jeder Plattform stehen Shop und WhatsApp (siehe „Links für Profil und Stories“) und ein Link mit der Beschriftung „Impressum“: https://andreasfashionhair.com/de/impressum
    Ausnahme TikTok: Dort gibt es nur einen anklickbaren Link, und auch den erst ab 1.000 Followern oder mit bestätigtem Unternehmenskonto ([Shopify](https://www.shopify.com/blog/how-to-add-link-to-tiktok-bio), [Buffer](https://buffer.com/resources/how-to-put-a-link-in-tiktok-bio/)). Er führt zum Shop. In die Profilbeschreibung kommt als Text „Impressum: andreasfashionhair.com/de/impressum“. Ob das genügt, gleich die Kanzlei mitfragen.
-4. **Shop:** Den Link einmal auf einem echten Handy über Mobilfunk öffnen und das Stück in den Warenkorb legen. Das erste Bild auf der Seite bleibt vorerst, wie es ist (entschieden am 26. Dezember).
+4. **Shop:** Den Link einmal auf einem echten Handy über Mobilfunk öffnen und das Stück in den Warenkorb legen.
 5. **Name:** In den Reels heißt das Stück „V-Topper“, im Shop „V-Toupet 46 cm“. Wer vom Reel kommt, stolpert darüber. Vorschlag für den Titel im Shop: „V-Topper (V-Toupet) 46 cm, Dunkelblond mit hellen Reflexen“.
 6. **Ton:** Jemand sieht alle vier Reels einmal mit Ton auf dem Handy an.
 
