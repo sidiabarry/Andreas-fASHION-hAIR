@@ -59,7 +59,7 @@ test("Standardreihenfolge: Extensions zuerst", () => {
 test("Bilder 422–428: Hauptbild, Film, weitere Studiobilder, dann Atelierfotos; keine Rohfotos mehr", () => {
   for (const id of [422, 423, 424, 425, 426, 427, 428]) {
     const product = p(id);
-    assert.equal(imageKindOf(product), "staged", String(id));
+    assert.equal(imageKindOf(product), id === 422 ? "staged" : "relit", String(id));
     assert.deepEqual(product.originals, [], `${id}: Rohfotos entfernt`);
     const gallery = galleryImages(product);
     assert.equal(gallery[0].src, product.image);

@@ -227,8 +227,8 @@ export default function Page({ company: c }: { company: Company }) {
           </li>
           <li>
             As imagens de produtos da loja foram editadas com IA, sobretudo a luz e o fundo; a peça em si
-            não é alterada, e o texto alternativo da imagem menciona a edição. Nas extensões, a forma, o
-            volume e a disposição são encenados; um aviso junto à imagem indica isso. Fotos e vídeos reais do ateliê são identificados como tais.
+            não é alterada, e o texto alternativo da imagem menciona a edição. Se uma peça
+            é mostrada em um manequim representado com IA, um aviso junto à imagem indica isso. Fotos e vídeos reais do ateliê são identificados como tais.
           </li>
         </ol>
       </section>

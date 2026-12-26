@@ -135,7 +135,7 @@
       "cta": "Alle Extensions ansehen",
       "salon": "Für Salons und Friseure: Mengen anfragen",
       "view": "{name}, {color} ansehen",
-      "imageNote": "Bilder mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
+      "imageNote": "V-Toupet: Puppe mit KI dargestellt.",
       "galleryLabel": "Extensions im Atelier"
     },
     "near": {
@@ -427,7 +427,7 @@
     "setSize": "Set ({pieces} Tressen) {grams}\u00a0g",
     "imageAltStaged": "{name}, {subtitle}: KI-gestützt inszeniertes Studiobild",
     "imageNoteRelit": "Licht und Hintergrund mit KI bearbeitet.",
-    "imageNoteStaged": "Mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
+    "imageNoteStaged": "Puppe mit KI dargestellt, Haarfarbe am echten Stück abgeglichen.",
     "consultTitle": "Beratung",
     "consultText": "Fragen zu Farbe, Größe oder Passform? Sie erhalten eine persönliche Antwort aus dem Atelier.",
     "consultExtensions": "Unsicher bei Farbe oder Menge? Senden Sie ein Foto Ihres Haares bei Tageslicht und erhalten Sie eine ehrliche Empfehlung.",
@@ -528,8 +528,8 @@
       "mittel": "31 bis 45 cm",
       "lang": "ab 46 cm"
     },
-    "imageNote": "Bilder mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
-    "imageNoteSome": "Einzelne Bilder mit KI bearbeitet: Form, Fülle und Anordnung inszeniert.",
+    "imageNote": "V-Toupet: Puppe mit KI dargestellt.",
+    "imageNoteSome": "V-Toupet: Puppe mit KI dargestellt.",
     "refine": "Verfeinern",
     "filterButton": "Filter",
     "remove": "{label} entfernen",
@@ -1662,7 +1662,7 @@
         }
       ]
     },
-    "note": "Produktbilder mit KI bearbeitet, Farben mit Rohfotos aus dem Atelier abgeglichen. Filme: echte Aufnahmen aus dem Atelier. Tape-In und Keratin-Bondings: auf Anfrage, als Zeichnung dargestellt.",
+    "note": "Farben mit Rohfotos aus dem Atelier abgeglichen. Filme: echte Aufnahmen aus dem Atelier. Tape-In und Keratin-Bondings: auf Anfrage, als Zeichnung dargestellt.",
     "mega": {
       "title": "Extensions",
       "text": "Sieben Techniken aus feinem Echthaar, handgefertigt in Iserlohn. Ihre finden Sie in vier Fragen.",

@@ -132,6 +132,13 @@ Stück unverändert bleibt und keine falsche Nutzungssituation vorgetäuscht wir
 - **AGB § 10** (de/en/es/pt) an diese Praxis angepasst: Hinweis am Bild nur bei inszenierten Extensions, sonst Alt-Text.
 - Offen für die anwaltliche Prüfung (Abschnitt 5): ob die Graubereich-Lesart für die relit-Bilder trägt.
 
+## 4f. KI-Hinweis bei den Extensions entfernt (26.12.2026, Entscheidung des Inhabers)
+
+- **423–436 (`relit`):** Laut Inhaber echte Fotos, bei denen nur Hintergrund und Licht geändert wurden. Kein sichtbarer Hinweis mehr, der Alt-Text nennt die Bearbeitung weiter. Mit Rohfotos verglichen: 424, 426, 427 zeigen dasselbe Haar in derselben Lage; bei 423 und 425 weichen Lage oder Farbe leicht ab; zu 428–436 lag kein passendes Rohfoto vor.
+- **422 bleibt `staged`:** Puppe, Gesicht und Haarfall sind neu erzeugt. Der Hinweis nennt jetzt genau das und den Farbabgleich.
+- **Titelbild (KI-erstellte Person):** Hinweis bleibt.
+- AGB (de/en/es/pt) angepasst. Offen für die anwaltliche Prüfung wie in 4e.
+
 ## 5. Von Anwalt prüfen lassen (mit Begründung)
 
 1. **Mehrere Waren, getrennte Lieferung:** Die Belehrung kombiniert Gestaltungshinweis 1 b und 1 c in einem Satz. Das ist verbreitete Praxis, weicht aber vom reinen Muster ab (Verlust der Gesetzlichkeitsfiktion möglich). Alternative: Lieferung immer in einer Sendung und nur 1 b verwenden.

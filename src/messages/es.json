@@ -135,7 +135,7 @@
       "cta": "Ver todas las extensiones",
       "salon": "Para salones y peluqueros: consultar cantidades",
       "view": "Ver {name}, {color}",
-      "imageNote": "Imágenes editadas con IA: forma, volumen y disposición escenificados.",
+      "imageNote": "Tupé en V: maniquí representado con IA.",
       "galleryLabel": "Extensiones en el taller"
     },
     "near": {
@@ -427,7 +427,7 @@
     "setSize": "set ({pieces} cortinas) {grams}\u00a0g",
     "imageAltStaged": "{name}, {subtitle}: imagen de estudio escenificada con ayuda de IA",
     "imageNoteRelit": "Luz y fondo editados con IA.",
-    "imageNoteStaged": "Editado con IA: forma, volumen y disposición escenificados.",
+    "imageNoteStaged": "Maniquí representado con IA, color del cabello ajustado a la pieza real.",
     "consultTitle": "Asesoramiento",
     "consultText": "¿Preguntas sobre color, talla o ajuste? Recibirá una respuesta personal del taller.",
     "consultExtensions": "¿Dudas con el color o la cantidad? Envíe una foto de su cabello con luz natural y reciba una recomendación sincera.",
@@ -528,8 +528,8 @@
       "mittel": "de 31 a 45 cm",
       "lang": "desde 46 cm"
     },
-    "imageNote": "Imágenes editadas con IA: forma, volumen y disposición escenificados.",
-    "imageNoteSome": "Algunas imágenes editadas con IA: forma, volumen y disposición escenificados.",
+    "imageNote": "Tupé en V: maniquí representado con IA.",
+    "imageNoteSome": "Tupé en V: maniquí representado con IA.",
     "refine": "Afinar",
     "filterButton": "Filtros",
     "remove": "Quitar {label}",
@@ -1662,7 +1662,7 @@
         }
       ]
     },
-    "note": "Imágenes de producto editadas con IA, colores comparados con fotos sin editar del taller. Vídeos: grabaciones reales del taller. Tape-in y queratina: a petición, representadas con dibujos.",
+    "note": "Colores comparados con fotos sin editar del taller. Vídeos: grabaciones reales del taller. Tape-in y queratina: a petición, representadas con dibujos.",
     "mega": {
       "title": "Extensiones",
       "text": "Siete técnicas en cabello natural fino, hechas a mano en Iserlohn. Encuentre la suya en cuatro preguntas.",

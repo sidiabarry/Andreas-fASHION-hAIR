@@ -135,7 +135,7 @@
       "cta": "Ver todas as extensões",
       "salon": "Para salões e cabeleireiros: solicitar quantidades",
       "view": "Ver {name}, {color}",
-      "imageNote": "Imagens editadas com IA: forma, volume e disposição encenados.",
+      "imageNote": "Topper em V: manequim representado com IA.",
       "galleryLabel": "Extensões no ateliê"
     },
     "near": {
@@ -427,7 +427,7 @@
     "setSize": "kit de {pieces} telas, {grams}\u00a0g",
     "imageAltStaged": "{name}, {subtitle}: imagem de estúdio produzida com auxílio de IA",
     "imageNoteRelit": "Luz e fundo editados com IA.",
-    "imageNoteStaged": "Imagem editada com IA: forma, volume e disposição encenados.",
+    "imageNoteStaged": "Manequim representado com IA, cor do cabelo ajustada à peça real.",
     "consultTitle": "Atendimento",
     "consultText": "Dúvidas sobre cor, tamanho ou ajuste? Você recebe uma resposta pessoal do ateliê.",
     "consultExtensions": "Na dúvida sobre cor ou quantidade? Envie uma foto do seu cabelo com luz natural e receba uma recomendação sincera.",
@@ -528,8 +528,8 @@
       "mittel": "31 a 45 cm",
       "lang": "a partir de 46 cm"
     },
-    "imageNote": "Imagens editadas com IA: forma, volume e disposição encenados.",
-    "imageNoteSome": "Algumas imagens editadas com IA: forma, volume e disposição encenados.",
+    "imageNote": "Topper em V: manequim representado com IA.",
+    "imageNoteSome": "Topper em V: manequim representado com IA.",
     "refine": "Refinar",
     "filterButton": "Filtros",
     "remove": "Remover {label}",
@@ -1662,7 +1662,7 @@
         }
       ]
     },
-    "note": "Fotos de produtos editadas com IA, cores comparadas com fotos sem edição do ateliê. Vídeos: gravações reais do ateliê. Tape-In e bondings de queratina: sob consulta, representados por ilustração.",
+    "note": "Cores comparadas com fotos sem edição do ateliê. Vídeos: gravações reais do ateliê. Tape-In e bondings de queratina: sob consulta, representados por ilustração.",
     "mega": {
       "title": "Extensões",
       "text": "Sete técnicas em cabelo humano fino, feitas à mão em Iserlohn. Encontre a sua em quatro perguntas.",

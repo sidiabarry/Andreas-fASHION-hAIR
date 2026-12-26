@@ -135,7 +135,7 @@
       "cta": "View all extensions",
       "salon": "For salons and hairdressers: request quantities",
       "view": "View {name}, {color}",
-      "imageNote": "Images edited with AI: shape, volume and arrangement staged.",
+      "imageNote": "V-shaped topper: mannequin shown with AI.",
       "galleryLabel": "Extensions in the atelier"
     },
     "near": {
@@ -427,7 +427,7 @@
     "setSize": "set ({pieces} wefts) {grams}\u00a0g",
     "imageAltStaged": "{name}, {subtitle}: AI-assisted staged studio image",
     "imageNoteRelit": "Lighting and background edited with AI.",
-    "imageNoteStaged": "Edited with AI: shape, volume and arrangement staged.",
+    "imageNoteStaged": "Mannequin shown with AI, hair colour matched to the real piece.",
     "consultTitle": "Advice",
     "consultText": "Questions about colour, size or fit? You'll receive a personal reply from the atelier.",
     "consultExtensions": "Unsure about colour or quantity? Send a photo of your hair in daylight and receive an honest recommendation.",
@@ -528,8 +528,8 @@
       "mittel": "31 to 45 cm",
       "lang": "46 cm and longer"
     },
-    "imageNote": "Images edited with AI: shape, volume and arrangement staged.",
-    "imageNoteSome": "Some images edited with AI: shape, volume and arrangement staged.",
+    "imageNote": "V-shaped topper: mannequin shown with AI.",
+    "imageNoteSome": "V-shaped topper: mannequin shown with AI.",
     "refine": "Refine",
     "filterButton": "Filters",
     "remove": "Remove {label}",
@@ -1662,7 +1662,7 @@
         }
       ]
     },
-    "note": "Product images edited with AI, colours checked against raw photos from the atelier. Films: real footage from the atelier. Tape-in and keratin bonds: on request, shown as drawings.",
+    "note": "Colours checked against raw photos from the atelier. Films: real footage from the atelier. Tape-in and keratin bonds: on request, shown as drawings.",
     "mega": {
       "title": "Extensions",
       "text": "Seven techniques in fine human hair, handmade in Iserlohn. Find yours in four questions.",
