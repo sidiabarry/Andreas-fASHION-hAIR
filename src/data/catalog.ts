@@ -63,10 +63,8 @@ export type Product = ProductCopy & {
   secondImage?: string | null;
   /** Weitere Studioaufnahmen nach dem Zweitbild. */
   extraImages?: string[];
-  /** Echte Aufnahmen aus dem Atelier: Licht und Weißabgleich angepasst, Untergrund aufgehellt, Haar unberührt (scripts/produktbilder/entwickeln.py). Stehen hinter den Studiobildern, außer bei `realFirst`. */
+  /** Echte, unretuschierte Aufnahmen aus dem Atelier (nur Licht und Weißabgleich angepasst), stehen hinter den Studiobildern. */
   atelierImages?: string[];
-  /** Echte Aufnahmen zuerst: Atelierfoto, Film, weitere Atelierfotos, erst dann die Studiobilder. Für Stücke, die in Reels gezeigt werden. */
-  realFirst?: boolean;
   /** Echte Haarfarbe, gemessen in Rohfotos (Weißabgleich über das weiße Laken), dunkel → hell. Farbfeld auf der Produktseite. */
   swatch?: string[] | null;
   /** Film aus dem Atelier (geschnitten, ohne Ton), steht in der Galerie direkt hinter dem Hauptbild. */
@@ -114,7 +112,6 @@ export type GalleryItem = { src: string; kind: "studio" | "original" | "atelier"
 
 /**
  * Galerie-Reihenfolge: Hauptbild, Film (falls vorhanden), weitere Studiobilder, dann echte Atelieraufnahmen.
- * Mit `realFirst` umgekehrt: Wer aus einem Reel kommt, hat gerade das echte Stück gesehen und soll es sofort wiedererkennen.
  * Ältere Stücke ohne Studiobild zeigen ihre Originalfotos.
  */
 export function galleryImages(product: Product): GalleryItem[] {
@@ -122,13 +119,14 @@ export function galleryImages(product: Product): GalleryItem[] {
     const list = product.originals.length ? product.originals : [product.image];
     return list.map((src) => ({ kind: "original", src }));
   }
-  const film: GalleryItem[] = product.video ? [{ kind: "video", poster: product.video.poster, src: product.video.src }] : [];
-  const more = [...(product.secondImage ? [product.secondImage] : []), ...(product.extraImages ?? [])].map((src) => ({ kind: "studio" as const, src }));
-  const atelier = (product.atelierImages ?? []).map((src) => ({ kind: "atelier" as const, src }));
-  const originals = product.originals.map((src) => ({ kind: "original" as const, src }));
-  const main: GalleryItem = { kind: "studio", src: product.image };
-  if (product.realFirst && atelier.length) return [atelier[0], ...film, ...atelier.slice(1), main, ...more, ...originals];
-  return [main, ...film, ...more, ...atelier, ...originals];
+  return [
+    { kind: "studio", src: product.image },
+    ...(product.video ? [{ kind: "video" as const, poster: product.video.poster, src: product.video.src }] : []),
+    ...(product.secondImage ? [{ kind: "studio" as const, src: product.secondImage }] : []),
+    ...(product.extraImages ?? []).map((src) => ({ kind: "studio" as const, src })),
+    ...(product.atelierImages ?? []).map((src) => ({ kind: "atelier" as const, src })),
+    ...product.originals.map((src) => ({ kind: "original" as const, src })),
+  ];
 }
 
 export const products: Product[] = (raw as Product[]).filter((product) => !product.hidden);

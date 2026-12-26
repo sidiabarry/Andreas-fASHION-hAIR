@@ -1622,10 +1622,9 @@
       "/assets/products/422-3.webp"
     ],
     "atelierImages": [
-      "/assets/products/422-atelier-2.jpg",
-      "/assets/products/422-atelier-1.jpg"
+      "/assets/products/422-atelier-1.jpg",
+      "/assets/products/422-atelier-2.jpg"
     ],
-    "realFirst": true,
     "video": {
       "src": "/assets/video/422-film-v2.mp4",
       "poster": "/assets/video/422-film-v2-poster.jpg"

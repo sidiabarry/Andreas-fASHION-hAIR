@@ -468,7 +468,7 @@
     "compareLabelStaged": "Move the comparison: edited image on the left, unedited original photo on the right",
     "manufacturer": "Made by {name}, {address}, {email}",
     "handmade": "Handmade by Andrea in {city}",
-    "captionAtelier": "Real photo from the atelier. Light and white balance adjusted, background brightened.",
+    "captionAtelier": "Real photo from the atelier, only light and white balance adjusted.",
     "captionFilm": "Film from the atelier: real footage, shortened and without sound.",
     "atelierAlt": "{name}, {subtitle}: real photo from the atelier, image {index}",
     "filmAlt": "{name}, {subtitle}: film from the atelier",

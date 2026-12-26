@@ -40,11 +40,9 @@ function Fold({ title, children }: { title: string; children: React.ReactNode })
   );
 }
 
-/** Bild für „Über dieses Stück“: Technik-Nahaufnahme (secondImage), sonst das erste Atelierfoto, sonst keins. Mit `realFirst` das letzte Atelierfoto (Innenseite mit Clips). */
+/** Bild für „Über dieses Stück“: Technik-Nahaufnahme (secondImage), sonst das erste Atelierfoto, sonst keins. */
 function aboutImage(product: Product, t: T): { src: string; caption: string | null } | null {
   const kind = imageKindOf(product);
-  const real = product.realFirst ? product.atelierImages?.at(-1) : undefined;
-  if (real) return { caption: t("product.captionAtelier"), src: real };
   // Das Zweitbild ist ein bearbeitetes Studiobild: sichtbarer KI-Hinweis nur, wenn Form und Anordnung inszeniert sind (wie in der Galerie)
   if (product.secondImage && kind) return { caption: kind === "staged" ? t("product.imageNoteStaged") : null, src: product.secondImage };
   const atelier = product.atelierImages?.[0];

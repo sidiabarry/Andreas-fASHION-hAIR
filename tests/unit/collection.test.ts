@@ -56,20 +56,8 @@ test("Standardreihenfolge: Extensions zuerst", () => {
   assert.ok(ordered.slice(firstOther).every((x) => x.category !== "extensions"));
 });
 
-test("Bild 422: echtes Atelierfoto zuerst (Reels verlinken hierher), dann Film, Innenseite, Studiobilder", () => {
-  const product = p(422);
-  assert.equal(imageKindOf(product), "staged");
-  assert.deepEqual(product.originals, []);
-  const gallery = galleryImages(product);
-  assert.deepEqual(gallery.map((shot) => shot.kind), ["atelier", "video", "atelier", "studio", "studio", "studio"]);
-  assert.equal(gallery[0].src, "/assets/products/422-atelier-2.jpg");
-  assert.equal(new Set(gallery.map((shot) => shot.src)).size, gallery.length, "kein Bild doppelt");
-  // Ohne Schalter bleibt die bisherige Reihenfolge
-  assert.deepEqual(galleryImages({ ...product, realFirst: false }).map((shot) => shot.kind), ["studio", "video", "studio", "studio", "atelier", "atelier"]);
-});
-
-test("Bilder 423–428: Hauptbild, Film, weitere Studiobilder, dann Atelierfotos; keine Rohfotos mehr", () => {
-  for (const id of [423, 424, 425, 426, 427, 428]) {
+test("Bilder 422–428: Hauptbild, Film, weitere Studiobilder, dann Atelierfotos; keine Rohfotos mehr", () => {
+  for (const id of [422, 423, 424, 425, 426, 427, 428]) {
     const product = p(id);
     assert.equal(imageKindOf(product), "staged", String(id));
     assert.deepEqual(product.originals, [], `${id}: Rohfotos entfernt`);
