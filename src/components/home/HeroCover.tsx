@@ -13,6 +13,7 @@ import { emphasis } from "./emphasis";
 import { Masthead } from "./Masthead";
 
 export type CoverTexts = {
+  h1: string;
   kicker: string;
   live: string;
   title: string;
@@ -79,7 +80,7 @@ export function HeroCover({ t }: { t: CoverTexts }) {
         <div className="af-cover__top">
           <p className="af-cover__kicker">{t.kicker}</p>
           <h1 className="af-cover__mast" id="hero-title">
-            <span className="af-sr">{company.brandName}</span>
+            <span className="af-sr">{t.h1 || company.brandName}</span>
             <Masthead />
           </h1>
         </div>

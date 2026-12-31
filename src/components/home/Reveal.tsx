@@ -24,12 +24,12 @@ export function Reveal() {
           io.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+      { rootMargin: "160px 0px 160px 0px", threshold: 0.01 },
     );
     const vh = window.innerHeight;
     for (const node of nodes) {
       const r = node.getBoundingClientRect();
-      if (r.top < vh * 0.9 && r.bottom > 0) node.classList.add("is-in");
+      if (r.top < vh * 1.15) node.classList.add("is-in");
       else io.observe(node);
     }
     root.classList.add("h-js");

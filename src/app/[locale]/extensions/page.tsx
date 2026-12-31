@@ -238,7 +238,7 @@ export default async function ExtensionsPage({ params }: PageProps<"/[locale]/ex
             <div aria-hidden="true" className="xt-index__stage">
               <figure className="xe-plate xt-index__plate">
                 <div className="xt-index__shots">
-                  {showcases.map((s, i) => (
+                  {showcases.map((s) => (
                     <div className="xt-index__shot" key={s.id}>
                       <MethodDiagram id={s.id} loading="lazy" title="" />
                     </div>

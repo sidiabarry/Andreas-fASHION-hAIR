@@ -3,7 +3,7 @@
     "siteName": "Andrea’s Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andrea’s Fashion Hair",
-    "defaultTitle": "Andrea’s Fashion Hair | Extensiones, toppers y pelucas",
+    "defaultTitle": "Andrea’s Fashion Hair: Extensiones, toppers y pelucas",
     "defaultDescription": "Extensiones de cabello natural, toppers, pelucas y sistemas capilares del taller en Iserlohn, Alemania. Hecho a mano, asesoría personal, envío con DHL.",
     "ogAlt": "Mujer con cabello largo castaño oscuro ante una pared clara; a su lado, el logotipo de Andrea’s Fashion Hair y «Como volver a nacer.» (imagen ilustrativa, creada con IA)"
   },
@@ -99,7 +99,8 @@
     "needsLabel": "¿Qué está buscando?",
     "spotlightPrev": "Pieza anterior",
     "spotlightNext": "Pieza siguiente",
-    "spotlightShow": "Mostrar la pieza {index} de {total}"
+    "spotlightShow": "Mostrar la pieza {index} de {total}",
+    "h1": "Andrea’s Fashion Hair – Extensiones, toppers y pelucas de cabello humano en Iserlohn"
   },
   "home": {
     "whatsappNote": "abre WhatsApp",
@@ -422,9 +423,9 @@
     "askWhatsapp": "¿Preguntas sobre esta pieza? Escriba directamente al taller por WhatsApp",
     "askWhatsappShort": "Preguntar por WhatsApp",
     "stickyLabel": "Compra rápida",
-    "unitPrice": "{amount}\u00a0/\u00a01\u00a0kg",
-    "packSize": "por paquete {grams}\u00a0g",
-    "setSize": "set ({pieces} cortinas) {grams}\u00a0g",
+    "unitPrice": "{amount} / 1 kg",
+    "packSize": "por paquete {grams} g",
+    "setSize": "set ({pieces} cortinas) {grams} g",
     "imageAltStaged": "{name}, {subtitle}: imagen de estudio escenificada con ayuda de IA",
     "imageNoteRelit": "Luz y fondo editados con IA.",
     "imageNoteStaged": "Maniquí representado con IA, color del cabello ajustado a la pieza real.",
@@ -438,11 +439,11 @@
       "title": "Características de un vistazo",
       "method": "Método",
       "length": "Largo",
-      "lengthValue": "{cm}\u00a0cm",
+      "lengthValue": "{cm} cm",
       "pack": "Paquete",
       "set": "Set",
-      "packValue": "{grams}\u00a0g",
-      "setValue": "{pieces} cortinas, {grams}\u00a0g",
+      "packValue": "{grams} g",
+      "setValue": "{pieces} cortinas, {grams} g",
       "color": "Color",
       "texture": "Estructura",
       "base": "Base",
@@ -688,7 +689,8 @@
     "contactPerson": "Persona de contacto",
     "salonNote": "Los salones reciben una oferta individual. Las condiciones de la tienda se aplican a consumidores.",
     "country": "País de entrega",
-    "countryHint": "Para países fuera de la UE, recibe los gastos de envío y el plazo de entrega antes de hacer el pedido."
+    "countryHint": "Para países fuera de la UE, recibe los gastos de envío y el plazo de entrega antes de hacer el pedido.",
+    "metaDescription": "Asesoramiento personal en extensiones de cabello humano, toppers, pelucas y piezas a medida desde Iserlohn. Comparación de color gratuita con Andrea."
   },
   "about": {
     "metaTitle": "Sobre Andrea Pereira Da Costa",
@@ -783,7 +785,7 @@
   },
   "contact": {
     "metaTitle": "Contacto",
-    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemania. Teléfono, correo electrónico, WhatsApp y horario del taller.",
+    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemania: teléfono, correo, WhatsApp y horarios del taller con cita previa personalizada.",
     "kicker": "Póngase en contacto",
     "title": "Nos alegrará saber de usted.",
     "lead": "Escríbanos, llámenos o visite el taller con cita previa.",
@@ -834,7 +836,8 @@
     "newsTitle": "Ver primero las piezas nuevas",
     "newsNote": "Cada pieza existe una sola vez. El taller muestra las piezas nuevas primero en Instagram.",
     "extensionsHub": "Extensiones: métodos y asesoramiento",
-    "guide": "Guía"
+    "guide": "Guía",
+    "atelierIserlohn": "Taller en Iserlohn"
   },
   "newsletter": {
     "lead": "Cada pieza capilar existe una sola vez. Le escribimos en cuanto haya una nueva terminada.",
@@ -887,7 +890,7 @@
     "privacyDescription": "Cómo trata Andrea’s Fashion Hair sus datos.",
     "termsDescription": "Condiciones generales de Andrea’s Fashion Hair.",
     "withdrawalDescription": "Información sobre el desistimiento y modelo de formulario de desistimiento.",
-    "shippingDescription": "Gastos de envío, plazos de entrega y pago en Andrea’s Fashion Hair.",
+    "shippingDescription": "Envío con DHL desde 6,00 € en Alemania (gratis desde 150,00 €) y 15,00 € a la UE, entrega en 2–5 días laborables, pago por transferencia o PayPal.",
     "withdrawCta": "Desistir del contrato"
   },
   "notFound": {
@@ -1724,6 +1727,261 @@
       "double-drawn": {
         "question": "¿Qué significa Double Drawn?",
         "answer": "Double Drawn significa que de cada manojo de cabello se retiran los cabellos más cortos en una segunda pasada, de modo que casi todos llegan hasta abajo. Por eso las puntas quedan casi tan llenas como la parte superior; en el cabello de caída natural, los cabellos más cortos se quedan en el manojo y los largos terminan suaves."
+      },
+      "topper-oder-peruecke": {
+        "term": "Topper o peluca",
+        "question": "Topper o peluca: ¿qué se adapta mejor a mí?",
+        "answer": "Un topper de cabello humano aporta volumen en la raya y la coronilla sujetándose con clips al propio cabello; una peluca front lace cubre toda la cabeza y dibuja una línea frontal nueva. La elección depende de cuánto cabello propio tenga en los laterales y la nuca.",
+        "facts": [
+          {
+            "label": "Topper",
+            "value": "Pieza parcial para coronilla y raya; su propio cabello queda visible a los lados"
+          },
+          {
+            "label": "Peluca",
+            "value": "Cobertura completa (front lace) para toda la cabeza y nuevo nacimiento frontal"
+          },
+          {
+            "label": "Sujeción",
+            "value": "Topper con pequeños clips en su cabello; peluca como gorro completo"
+          },
+          {
+            "label": "Precios",
+            "value": "Toppers de {topperFrom} a {topperTo}; pelucas front lace de {wigFrom} a {wigTo}"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Cuándo elegir un topper de cabello humano",
+            "text": "Si el cabello ha perdido densidad en la raya o la coronilla pero conserva suficiente pelo en los lados para sujetar los clips, un topper resulta muy ligero. La base nano-skin permite cambiar la raya libremente y fundir las puntas con su propio cabello."
+          },
+          {
+            "title": "Cuándo conviene una peluca front lace",
+            "text": "Cuando desea cubrir toda la cabeza, lleva el cabello muy corto o quiere elegir desde cero nacimiento, tono y largo, una peluca front lace ofrece un ajuste más estable sin depender de clips en el cabello superior."
+          },
+          {
+            "title": "Cómo elegir el tamaño de la base",
+            "text": "Cada topper indica las medidas exactas de su base (p. ej. 11 × 9 cm). Conviene que la base sea algo más amplia que la zona clara para que los clips agarren en cabello más denso."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Necesito cabello propio para llevar un topper con clips?",
+            "a": "Sí. Los clips se sujetan al propio cabello alrededor de la zona que se desea cubrir. Si apenas hay cabello en esa zona, una peluca front lace suele resultar más segura."
+          },
+          {
+            "q": "¿Se nota diferencia de comodidad entre topper y peluca?",
+            "a": "El topper solo cubre la parte superior y deja los laterales ventilados, por lo que se siente muy ligero. La peluca cubre toda la cabeza y ofrece una cobertura total."
+          },
+          {
+            "q": "¿Puedo probar un topper o peluca en casa?",
+            "a": "Sí. Las piezas únicas en stock tienen 14 días de derecho legal de desistimiento desde la recepción. Las piezas a medida quedan excluidas al elaborarse según sus indicaciones."
+          }
+        ]
+      },
+      "echthaar-topper-kosten": {
+        "term": "Precio de un topper",
+        "question": "¿Cuánto cuesta un topper de cabello humano hecho a mano?",
+        "answer": "Los toppers de cabello humano hechos a mano en Andrea’s Fashion Hair cuestan actualmente entre {topperFrom} y {topperTo} (piezas únicas en stock, sin IVA según § 19 UStG). El precio depende sobre todo del largo, el tamaño de la base, la textura y el trabajo manual pelo a pelo.",
+        "facts": [
+          {
+            "label": "Rango en tienda",
+            "value": "De {topperFrom} a {topperTo} (piezas únicas del taller)"
+          },
+          {
+            "label": "IVA",
+            "value": "Pequeña empresaria según § 19 UStG – no se cobra IVA"
+          },
+          {
+            "label": "Envío",
+            "value": "Gratis en Alemania desde 150,00 € con DHL; 15,00 € al resto de la UE"
+          },
+          {
+            "label": "A medida",
+            "value": "Presupuesto cerrado previo según sus datos ({mFrom}–{mTo} días laborables)"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Qué influye en el precio de un topper de cabello humano",
+            "text": "El cabello humano largo y denso es más escaso y costoso como materia prima. A ello se suma el trabajo artesanal de inyectar cada cabello uno a uno en una base nano-skin fina, además del tamaño de la base y los tonos con reflejos."
+          },
+          {
+            "title": "Pieza única en stock frente a confección a medida",
+            "text": "Los toppers listos de la colección tienen precio fijo y salen rápido con DHL. Si su color, largo o base no están disponibles en ese momento, recibe un presupuesto claro para una pieza a medida antes de comenzar."
+          },
+          {
+            "title": "Venta privada directa sin cargos automáticos",
+            "text": "Todas las piezas se venden directamente desde el taller en Iserlohn. El pago se realiza tras el pedido por transferencia bancaria o PayPal, nunca mediante cobro automático."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Se añaden gastos de envío al comprar un topper?",
+            "a": "En Alemania el envío con DHL es gratuito a partir de 150,00 €, por lo que todos los toppers se envían sin coste. Al resto de la UE la tarifa fija es de 15,00 €."
+          },
+          {
+            "q": "¿Por qué cuesta más un topper de cabello humano que uno sintético?",
+            "a": "El cabello humano tiene un brillo natural a la luz del día, permite un peinado suave y dura mucho más con el cuidado adecuado. Además, cada hebra se trabaja a mano en la base."
+          },
+          {
+            "q": "¿Cuándo realizo el pago?",
+            "a": "Tras enviar su pedido, por transferencia (código QR) o PayPal, ya sea de inmediato o después de recibir la confirmación personal del taller."
+          }
+        ]
+      },
+      "echthaar-pflege": {
+        "term": "Cuidado del cabello",
+        "question": "¿Cómo cuido los toppers, pelucas y extensiones de cabello humano?",
+        "answer": "Los toppers, pelucas y extensiones de cabello humano requieren productos suaves sin alcohol, un cepillado delicado desde las puntas hacia la raíz y secado al aire siempre que sea posible. Al no recibir grasa natural del cuero cabelludo, el cabello se reseca antes que el propio.",
+        "facts": [
+          {
+            "label": "Lavado",
+            "value": "Solo cuando haga falta, con champú suave y sin frotar con fuerza"
+          },
+          {
+            "label": "Cepillado",
+            "value": "Desenredar despacio de puntas a raíz, sin tirones en la base"
+          },
+          {
+            "label": "Calor",
+            "value": "Secar al aire si es posible; usar protector térmico con secador o plancha"
+          },
+          {
+            "label": "Descanso",
+            "value": "Retirar toppers y pelucas por la noche y guardarlos en un soporte"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Lavar con suavidad sin enredos",
+            "text": "Desenrede la pieza o las extensiones antes de mojarlas. Lave siempre en el sentido del cabello con agua tibia y champú suave, sin doblar la base. Aplique mascarilla solo de medios a puntas para no aflojar clips, cintas ni la base."
+          },
+          {
+            "title": "Uso diario, descanso y peinado",
+            "text": "Retire extensiones clip-in, toppers y pelucas antes de dormir para evitar fricción con la almohada. En extensiones fijas (tiras, tape, queratina) conviene recoger el cabello en una trenza suelta por la noche y moderar el calor al peinar."
+          },
+          {
+            "title": "Indicaciones personalizadas del taller",
+            "text": "Los pequeños detalles cambian según sea cabello liso, ondulado o rizado. Andrea comparte con gusto consejos específicos para su pieza por WhatsApp o consulta."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Con qué frecuencia debo lavar un topper o una peluca de cabello humano?",
+            "a": "Con mucha menos frecuencia que el cabello propio: suele bastar cada 8 a 12 usos o cuando se acumulan restos de peinado. Lavar en exceso reseca la fibra."
+          },
+          {
+            "q": "¿Puedo usar secador o plancha en extensiones y toppers de cabello humano?",
+            "a": "Sí, al ser 100 % cabello humano admite peinado suave con protector térmico y temperatura moderada, evitando aplicar calor directo sobre adhesivos, queratina o la base."
+          },
+          {
+            "q": "¿Se puede dormir con un topper de clips o extensiones clip-in?",
+            "a": "No es recomendable: los clips pueden tirar de su cabello al moverse y el roce acorta la vida útil de la pieza. Quitarlo por la noche solo lleva unos segundos."
+          }
+        ]
+      },
+      "haarsystem-maenner": {
+        "term": "Sistema capilar hombre",
+        "question": "¿Qué es un sistema capilar de micropiel para hombre?",
+        "answer": "Un sistema capilar (prótesis capilar) para hombre es una pieza ligera de cabello humano sobre una base fina de micropiel o nano-skin, adaptada a la zona superior y fijada con cinta o adhesivo adecuado. Ofrece una línea frontal y una raya naturales sin cirugía.",
+        "facts": [
+          {
+            "label": "Base",
+            "value": "Micropiel / nano-skin ultrafina pensada para un nacimiento natural"
+          },
+          {
+            "label": "Cabello",
+            "value": "100 % cabello humano, combinable en tono y largo con los laterales"
+          },
+          {
+            "label": "Precios",
+            "value": "Actualmente de {menFrom} a {menTo} en tienda (en stock o a medida)"
+          },
+          {
+            "label": "A medida",
+            "value": "Tamaño, tono y densidad personalizados en {mFrom} a {mTo} días laborables"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Estructura y ajuste natural",
+            "text": "La base fina de micropiel se apoya plana sobre el cuero cabelludo. El cabello se trabaja hebra a hebra para permitir una raya libre y una transición natural hacia el cabello propio de los laterales y la nuca."
+          },
+          {
+            "title": "¿En stock o hecho a medida?",
+            "text": "En la tienda hay sistemas capilares listos para envío rápido con DHL, además de confección a medida. Si busca un porcentaje concreto de canas, densidad o medida exacta, el taller lo confecciona en 15 a 20 días laborables."
+          },
+          {
+            "title": "Asesoramiento discreto por WhatsApp o en Iserlohn",
+            "text": "Muchos clientes prefieren hacer las primeras preguntas por WhatsApp o correo. Envíe una foto con luz natural o sus medidas, o solicite una cita individual discreta en el taller de Iserlohn."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Cómo se sujeta un sistema capilar masculino?",
+            "a": "Según la base y la rutina diaria, se fija con cinta adhesiva específica o adhesivo líquido apto para la piel. Andrea orienta sobre la opción más adecuada."
+          },
+          {
+            "q": "¿Se puede ajustar la densidad o añadir canas?",
+            "a": "Sí. En un pedido a medida se adaptan tono, textura, densidad y dimensiones exactas a su cabello lateral. La confección tarda de 15 a 20 días laborables."
+          },
+          {
+            "q": "¿Es discreta la consulta en el taller de Iserlohn?",
+            "a": "Sí. Todas las citas en Flehmestr. 2 (Iserlohn) son estrictamente individuales con reserva previa, sin tienda abierta al público ni sala de espera."
+          }
+        ]
+      },
+      "haarfarbe-bestimmen": {
+        "term": "Color por foto",
+        "question": "¿Cómo elijo el tono de cabello adecuado mediante una foto?",
+        "answer": "Para acertar con el color, haga una foto de su cabello con luz natural indirecta junto a una ventana, sin flash, sin luz artificial y sin filtros. Andrea compara su foto directamente con las piezas reales en el taller de Iserlohn y le recomienda el tono con sinceridad.",
+        "facts": [
+          {
+            "label": "Luz",
+            "value": "Luz natural indirecta junto a una ventana, sin flash ni bombillas cálidas"
+          },
+          {
+            "label": "Encuadre",
+            "value": "Largos para extensiones; coronilla y raya también para toppers"
+          },
+          {
+            "label": "Coste",
+            "value": "Gratuito y sin compromiso antes de comprar"
+          },
+          {
+            "label": "Canal",
+            "value": "Por WhatsApp, comparador local en la tienda o formulario de consulta"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Por qué el color en pantalla suele engañar",
+            "text": "Cada móvil o pantalla altera ligeramente los matices dorados, cobrizos o ceniza. Una foto bajo luz artificial cálida hace que incluso un rubio frío parezca amarillento. La luz del día junto a la ventana muestra el subtono real."
+          },
+          {
+            "title": "Cómo hacer una buena foto en 30 segundos",
+            "text": "Colóquese de lado junto a una ventana, desactive el flash y los filtros y fotografíe el cabello suelto desde atrás o en diagonal; para un topper, añada una toma de la raya. Si raíz y puntas difieren, muestre ambas zonas."
+          },
+          {
+            "title": "Doble seguridad antes del envío",
+            "text": "Puede empezar con el comparador de color en su propio dispositivo dentro de la colección. Para mayor seguridad, envíe su foto por WhatsApp y, al pedir, solicite gratis el vídeo breve con luz natural (unos 10 segundos) antes del envío."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "¿Tiene algún coste la orientación de color por foto?",
+            "a": "No. La comparación personal de color por WhatsApp o mediante consulta es completamente gratuita y sin compromiso."
+          },
+          {
+            "q": "¿Qué hago si mi raíz es más oscura que las puntas?",
+            "a": "Para extensiones importa sobre todo el tono de medios y puntas; para un topper cuenta también la raíz. Con una foto de ambas zonas Andrea recomienda el tono exacto o una pieza ombré."
+          },
+          {
+            "q": "¿Puedo ver mi pieza con luz natural antes de que se envíe?",
+            "a": "Sí. En el pedido puede elegir gratis un vídeo corto con luz natural (unos 10 segundos) enviado por WhatsApp antes de despachar el paquete."
+          }
+        ]
       }
     },
     "terms": {
@@ -1781,7 +2039,8 @@
     "buyAt": "Disponible ya por {price}",
     "askJump": "Enviar una foto y recibir una recomendación",
     "tableAll": "Ver la tabla completa",
-    "onPage": "En esta página"
+    "onPage": "En esta página",
+    "faqTitle": "Preguntas frecuentes sobre este tema"
   },
   "faqPage": {
     "metaTitle": "Preguntas frecuentes sobre pedido, envío y extensiones",
@@ -1803,5 +2062,79 @@
     "priceQ": "¿Cuánto cuestan las extensiones, los toppers y las pelucas?",
     "priceA": "En los paquetes de extensiones, el precio y el precio por kilogramo figuran en cada paquete. Los toppers cuestan actualmente de {topperFrom} a {topperTo}; las pelucas, de {wigFrom} a {wigTo}. El precio figura en cada pieza; no se cobra IVA (§ 19 UStG).",
     "titleEm": "Sus preguntas, *respondidas en breve*"
+  },
+  "atelier": {
+    "metaTitle": "Taller en Iserlohn: Extensiones, toppers y pelucas",
+    "metaDescription": "HaarManufaktur Andrea’s Fashion Hair en Iserlohn-Letmathe (Flehmestr. 2): extensiones, toppers, pelucas y piezas a medida de cabello humano con cita.",
+    "kicker": "HaarManufaktur · Iserlohn-Letmathe",
+    "title": "Su taller de *cabello humano* en Iserlohn.",
+    "lead": "En Flehmestr. 2, 58642 Iserlohn-Letmathe, Andrea Pereira Da Costa elabora a mano extensiones de cabello humano, toppers, pelucas front lace y sistemas capilares, en citas privadas y sin prisas.",
+    "factsTitle": "El taller de un vistazo",
+    "facts": [
+      {
+        "label": "Dirección",
+        "value": "Flehmestr. 2, 58642 Iserlohn (Letmathe), Alemania"
+      },
+      {
+        "label": "Horario",
+        "value": "Lun–Vie 10:00–19:00, Sáb 10:00–14:00 (con cita previa)"
+      },
+      {
+        "label": "Idiomas",
+        "value": "Asesoramiento personal en alemán y portugués"
+      },
+      {
+        "label": "Zona",
+        "value": "Iserlohn, Letmathe, Hemer, Menden, Hagen, Schwerte, Altena, Lüdenscheid y Sauerland"
+      },
+      {
+        "label": "Catálogo",
+        "value": "Extensiones (7 técnicas), toppers, pelucas front lace, flequillos, sistemas masculinos y a medida"
+      },
+      {
+        "label": "Venta",
+        "value": "Venta privada directa del taller – en persona en Iserlohn o envío con DHL"
+      }
+    ],
+    "visitTitle": "Qué le espera en el taller",
+    "visitItems": [
+      {
+        "title": "Citas individuales y discretas",
+        "text": "Las visitas se conciertan previamente por WhatsApp, teléfono o formulario. Así dispone de total tranquilidad para comparar texturas, largos y tonos a la luz natural."
+      },
+      {
+        "title": "Criterio sincero desde la experiencia",
+        "text": "Andrea trabaja con cabello desde los 19 años y lleva una pieza hecha a mano por ella misma. Le dirá con franqueza qué técnica, base o largo se adapta mejor a su cabello."
+      },
+      {
+        "title": "Disponible al momento o a medida",
+        "text": "Muchas piezas únicas y paquetes de extensiones están listos en el taller (envío con DHL). Si ninguna pieza en stock encaja, elaboramos una a medida en 15 a 20 días laborables."
+      }
+    ],
+    "regionTitle": "Fácil acceso desde Hagen, Märkischer Kreis y Sauerland",
+    "regionText": "El taller está situado en Iserlohn-Letmathe (58642). Recibe visitas de Iserlohn, Hagen, Hemer, Menden, Schwerte, Altena, Lüdenscheid y toda Renania del Norte-Westfalia. Si vive más lejos, ofrecemos la misma comparación personal de color gratis mediante foto con luz natural.",
+    "ctaTitle": "Cita en el taller o comparación de color por foto",
+    "ctaLead": "Escriba por WhatsApp, llame o envíe una consulta: recibirá una respuesta personal directa del taller.",
+    "ctaPrimary": "Solicitar cita",
+    "ctaSecondary": "Ver colección",
+    "faqTitle": "Preguntas sobre el taller en Iserlohn",
+    "faqs": [
+      {
+        "q": "¿Necesito cita previa para visitar el taller en Iserlohn?",
+        "a": "Sí, le rogamos acordar una cita previa por WhatsApp (+49 176 23681585), teléfono o formulario para que el taller esté reservado solo para usted."
+      },
+      {
+        "q": "¿Dónde se encuentra exactamente Andrea’s Fashion Hair?",
+        "a": "El taller está en Flehmestr. 2, 58642 Iserlohn (barrio de Letmathe), muy accesible desde el centro de Iserlohn, Hagen, Hemer, Menden y Schwerte."
+      },
+      {
+        "q": "¿Puedo elegir color y pieza sin desplazarme a Iserlohn?",
+        "a": "Sí. Envíe una foto de su cabello junto a una ventana con luz natural por WhatsApp o consulta. Andrea compara el tono con las piezas disponibles y le aconseja con sinceridad."
+      },
+      {
+        "q": "¿La compra en Andrea’s Fashion Hair es una venta privada directa?",
+        "a": "Sí. Todas las extensiones, toppers, pelucas, sistemas y piezas a medida se ofrecen en venta privada directa desde el taller, con precios transparentes, envío con DHL y 14 días de derecho de desistimiento legal en piezas en stock."
+      }
+    ]
   }
 }

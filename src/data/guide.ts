@@ -1,4 +1,5 @@
 import { company } from "@/config/company";
+import { MADE_TO_ORDER_DAYS } from "@/config/shipping";
 import { products } from "@/data/catalog";
 import type { CategoryId } from "@/data/catalog";
 import { LOCALE_TAGS } from "@/i18n/locales";
@@ -8,22 +9,29 @@ import type { MethodId } from "@/lib/collection";
 import { formatPrice } from "@/lib/money";
 
 /**
- * Ratgeber (Strang H, M12): eine Übersicht und eine Seite je Technik, Texte in `guide.*` (src/messages).
- * Die Daten sind das echte Datum der letzten inhaltlichen Änderung: Sie stehen sichtbar unter jedem Text, in den
- * strukturierten Daten (Article.dateModified) und in der Sitemap (lastModified). Bei jeder inhaltlichen Änderung
- * GUIDE_UPDATED nachziehen; nur Tippfehler oder Gestaltung zählen nicht.
+ * Ratgeber (Strang H, M12): eine Übersicht und eine Seite je Technik sowie ergänzende Privatverkauf-Ratgeber,
+ * Texte in `guide.*` (src/messages). Die Daten sind das echte Datum der letzten inhaltlichen Änderung: Sie stehen
+ * sichtbar unter jedem Text, in den strukturierten Daten (Article.dateModified) und in der Sitemap (lastModified).
+ * Bei jeder inhaltlichen Änderung GUIDE_UPDATED nachziehen; nur Tippfehler oder Gestaltung zählen nicht.
  */
 export const GUIDE_PUBLISHED = "2026-12-02";
-export const GUIDE_UPDATED = "2026-12-02";
+export const NEW_GUIDE_PUBLISHED = "2026-12-31";
+export const GUIDE_UPDATED = "2026-12-31";
 
-/** Sichtbares Datum unter den Texten, in der Sprache der Seite (z. B. „2. Dezember 2026“). */
+/** Sichtbares Datum unter den Texten, in der Sprache der Seite (z. B. „31. Dezember 2026“). */
 export function guideDate(locale: Locale): string {
   return new Intl.DateTimeFormat(LOCALE_TAGS[locale], { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${GUIDE_UPDATED}T00:00:00Z`));
 }
 
-export type GuideTopic = { slug: string; method: MethodId | null };
+export type GuideTopic = {
+  slug: string;
+  method: MethodId | null;
+  categories?: readonly CategoryId[];
+  askTopic?: "beratung" | "extensions" | "massanfertigung";
+  published?: string;
+};
 
-/** Reihenfolge wie die Kapitel der Extensions-Seite, danach Double Drawn. Genau diese Adressen, keine Seiten auf Vorrat. */
+/** Reihenfolge wie die Kapitel der Extensions-Seite, danach Double Drawn und die Privatverkauf-Ratgeber. */
 const METHOD_SLUGS: Record<MethodId, string> = {
   butterfly: "butterfly-weft",
   clip: "clip-in-extensions",
@@ -34,7 +42,46 @@ const METHOD_SLUGS: Record<MethodId, string> = {
   thin: "tressenband",
 };
 
-export const GUIDE_TOPICS: GuideTopic[] = [...METHOD_IDS.map((method) => ({ method, slug: METHOD_SLUGS[method] })), { method: null, slug: "double-drawn" }];
+export const GUIDE_TOPICS: GuideTopic[] = [
+  ...METHOD_IDS.map((method) => ({ method, slug: METHOD_SLUGS[method] })),
+  { method: null, slug: "double-drawn" },
+  { askTopic: "beratung", categories: ["topper", "peruecken"], method: null, published: NEW_GUIDE_PUBLISHED, slug: "topper-oder-peruecke" },
+  { askTopic: "beratung", categories: ["topper"], method: null, published: NEW_GUIDE_PUBLISHED, slug: "echthaar-topper-kosten" },
+  { askTopic: "beratung", categories: ["topper", "extensions", "peruecken"], method: null, published: NEW_GUIDE_PUBLISHED, slug: "echthaar-pflege" },
+  { askTopic: "massanfertigung", categories: ["maenner"], method: null, published: NEW_GUIDE_PUBLISHED, slug: "haarsystem-maenner" },
+  { askTopic: "beratung", categories: ["extensions", "topper"], method: null, published: NEW_GUIDE_PUBLISHED, slug: "haarfarbe-bestimmen" },
+];
+
+/** Preis- und Fertigungswerte für Ratgebertexte aus dem aktuellen Katalog (ohne erfundene Zahlen). */
+export function guidePriceValues(sold: ReadonlySet<string>, locale: Locale): Record<string, string> {
+  const span = (category: CategoryId): [string, string] => {
+    const active = products.filter((p) => p.category === category && !p.sold && !sold.has(p.slug)).map((p) => p.priceCents);
+    const list = active.length ? active : products.filter((p) => p.category === category).map((p) => p.priceCents);
+    if (!list.length) return ["–", "–"];
+    return [formatPrice(Math.min(...list), locale), formatPrice(Math.max(...list), locale)];
+  };
+  const [extFrom, extTo] = span("extensions");
+  const [topperFrom, topperTo] = span("topper");
+  const [wigFrom, wigTo] = span("peruecken");
+  const [menFrom, menTo] = span("maenner");
+  return {
+    extFrom,
+    extTo,
+    mFrom: String(MADE_TO_ORDER_DAYS[0]),
+    mTo: String(MADE_TO_ORDER_DAYS[1]),
+    menFrom,
+    menTo,
+    topperFrom,
+    topperTo,
+    wigFrom,
+    wigTo,
+  };
+}
+
+/** Ersetzt `{schluessel}`-Platzhalter in rohen Ratgeber-Arrays (facts, sections, faqs). */
+export function interpolateGuide(text: string, values: Record<string, string>): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? values[key] : match));
+}
 
 export function guideTopic(slug: string): GuideTopic | undefined {
   return GUIDE_TOPICS.find((topic) => topic.slug === slug);

@@ -6,6 +6,7 @@ import { Arrow } from "@/components/Arrow";
 import { MethodDiagram, MethodLegend } from "@/components/extensions/MethodDiagram";
 import { SwipeRegion } from "@/components/extensions/SwipeRegion";
 import { JsonLd } from "@/components/JsonLd";
+import { OpenDetailsOnWide } from "@/components/pdp/OpenDetailsOnWide";
 import { GuideAsk } from "@/components/ratgeber/GuideAsk";
 import { GuideBuy } from "@/components/ratgeber/GuideBuy";
 import { GuideFacts } from "@/components/ratgeber/GuideFacts";
@@ -15,25 +16,30 @@ import { GuideSign } from "@/components/ratgeber/GuideSign";
 import { ROMAN } from "@/components/ratgeber/shared";
 import { byCategory, imageAltKey, imageKindOf, productText } from "@/data/catalog";
 import type { Product } from "@/data/catalog";
-import { GUIDE_PUBLISHED, GUIDE_TOPICS, GUIDE_UPDATED, guideTopic } from "@/data/guide";
+import { GUIDE_PUBLISHED, GUIDE_TOPICS, GUIDE_UPDATED, guidePriceValues, guideTopic, interpolateGuide } from "@/data/guide";
 import { METHOD_FACTS, methodShowcases } from "@/data/methods";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { METHOD_IDS, methodOf } from "@/lib/collection";
 import type { MethodId } from "@/lib/collection";
-import { breadcrumbJsonLd, guideArticleJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, faqJsonLd, guideArticleJsonLd } from "@/lib/jsonld";
 import { clip, pageMetadata, siteUrl } from "@/lib/seo";
 import { soldSlugs } from "@/server/sold";
 
 import "@/components/ratgeber/ratgeber.css";
+
+type RawFact = { label: string; value: string };
+type RawSection = { title: string; text: string };
+type RawFaq = { q: string; a: string };
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/ratgeber/[thema]">): Promise<Metadata> {
   const { locale, thema } = await params;
   const topic = guideTopic(thema);
   if (!topic) return {};
   const t = await getTranslations({ locale, namespace: "guide" });
+  const values = topic.categories ? guidePriceValues(await soldSlugs(), locale as Locale) : undefined;
   return pageMetadata({
-    description: clip(t(`topics.${topic.slug}.answer` as "topics.genius-weft.answer"), 155),
+    description: clip(t(`topics.${topic.slug}.answer` as "topics.genius-weft.answer", values), 155),
     locale: locale as Locale,
     path: `/ratgeber/${topic.slug}`,
     title: t(`topics.${topic.slug}.question` as "topics.genius-weft.question"),
@@ -53,18 +59,25 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
   const m = (id: MethodId, field: "name" | "tagline" | "who" | "fix" | "wear" | "heatGlue" | "best") => t(`ext.methods.${id}.${field}` as "ext.methods.clip.name");
   const list = (id: MethodId, field: "pros" | "consider") => t.raw(`ext.methods.${id}.${field}`) as string[];
 
+  const sold = await soldSlugs();
+  const priceValues = guidePriceValues(sold, locale);
   const method = topic.method;
+  const isEditorial = !method && Boolean(topic.categories?.length);
   const question = t(`guide.topics.${topic.slug}.question` as "guide.topics.genius-weft.question");
-  const answer = t(`guide.topics.${topic.slug}.answer` as "guide.topics.genius-weft.answer");
-  const name = method ? m(method, "name") : t("pdp.endsFullLabel");
+  const answer = t(`guide.topics.${topic.slug}.answer` as "guide.topics.genius-weft.answer", priceValues);
+  const name = method ? m(method, "name") : isEditorial ? t(`guide.topics.${topic.slug}.term` as "guide.topics.topper-oder-peruecke.term") : t("pdp.endsFullLabel");
   const url = `${siteUrl()}/${locale}/ratgeber/${topic.slug}`;
 
-  // Sofort bestellbar: freie Packungen dieser Technik bzw. Double-Drawn-Packungen (Katalog, ohne verkaufte)
-  const sold = await soldSlugs();
+  // Sofort bestellbar: freie Packungen/Stücke der Technik oder des Themas (Katalog, ohne verkaufte)
   const available = (p: Product) => !p.sold && !sold.has(p.slug);
-  const pieces = byCategory("extensions").filter((p) => available(p) && (method ? methodOf(p) === method : p.ends === "full"));
+  const perCategory = topic.categories?.length ? Math.max(2, Math.ceil(6 / topic.categories.length)) : 6;
+  const pieces = method
+    ? byCategory("extensions").filter((p) => available(p) && methodOf(p) === method)
+    : isEditorial && topic.categories
+      ? topic.categories.flatMap((category) => byCategory(category).filter(available).slice(0, perCategory)).slice(0, 6)
+      : byCategory("extensions").filter((p) => available(p) && p.ends === "full");
 
-  // Leitstück, Nahaufnahme und Film aus derselben Quelle wie die Extensions-Seite; bei Double Drawn das erste freie Stück
+  // Leitstück, Nahaufnahme und Film aus derselben Quelle wie die Extensions-Seite; sonst aus den passenden Stücken
   const showcase = method ? (methodShowcases(available).find((s) => s.id === method) ?? null) : null;
   const lead = method ? (showcase?.image ? (showcase.products.find((p) => p.image === showcase.image) ?? null) : null) : (pieces[0] ?? null);
   const leadAlt = lead
@@ -72,11 +85,29 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
     : "";
   // Inszenierte Extensions-Bilder tragen den sichtbaren KI-Hinweis am Bild (docs/COMPLIANCE.md 4e)
   const leadNote = lead && imageKindOf(lead) === "staged" ? t("product.imageNoteStaged") : null;
-  const ddSecond = !method && lead ? (lead.secondImage ?? lead.extraImages?.[0] ?? null) : null;
-  // Variante: Foto und Tafel (Technik mit freiem Stück), Tafel allein (nur auf Anfrage), zwei Fotos (Double Drawn),
-  // nur Text (Double Drawn ohne freies Stück)
+  const secondPiece = isEditorial && lead ? (pieces.find((p) => p.category !== lead.category) ?? pieces[1] ?? null) : null;
+  const secondImage = !method && lead ? (isEditorial ? (secondPiece?.image ?? lead.secondImage ?? null) : (lead.secondImage ?? lead.extraImages?.[0] ?? null)) : null;
   const variant = method ? (lead ? "piece" : "request") : lead ? "ends" : "text";
   const index = method ? METHOD_IDS.indexOf(method) : -1;
+
+  const editorialFacts: RawFact[] = isEditorial
+    ? (t.raw(`guide.topics.${topic.slug}.facts`) as RawFact[]).map((row) => ({
+        label: interpolateGuide(row.label, priceValues),
+        value: interpolateGuide(row.value, priceValues),
+      }))
+    : [];
+  const editorialSections: RawSection[] = isEditorial
+    ? (t.raw(`guide.topics.${topic.slug}.sections`) as RawSection[]).map((section) => ({
+        text: interpolateGuide(section.text, priceValues),
+        title: interpolateGuide(section.title, priceValues),
+      }))
+    : [];
+  const editorialFaqs: RawFaq[] = isEditorial
+    ? (t.raw(`guide.topics.${topic.slug}.faqs`) as RawFaq[]).map((item) => ({
+        a: interpolateGuide(item.a, priceValues),
+        q: interpolateGuide(item.q, priceValues),
+      }))
+    : [];
 
   const yes = t("ext.compare.yes");
   const reuse = (id: MethodId) => {
@@ -84,6 +115,7 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
     return value === "always" ? t("ext.compare.always") : value === "yes" ? yes : value === "newTape" ? t("ext.compare.newTape") : t("ext.compare.regrow");
   };
   const others = GUIDE_TOPICS.filter((other) => other.method && other.slug !== topic.slug);
+  const relatedGuides = isEditorial ? GUIDE_TOPICS.filter((other) => !other.method && other.slug !== topic.slug) : [];
   const legend = <MethodLegend ext={t("ext.labels.legendExt")} fix={t("ext.labels.legendFix")} own={t("ext.labels.legendOwn")} />;
   const plate = method ? (
     <div className="xe-plate rg-plate">
@@ -98,14 +130,15 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
         data={guideArticleJsonLd({
           answer,
           headline: question,
-          image: method ? `/assets/illustrations/technik-${method}.svg` : undefined,
+          image: method ? `/assets/illustrations/technik-${method}.svg` : lead?.image,
           locale,
           modified: GUIDE_UPDATED,
-          published: GUIDE_PUBLISHED,
+          published: topic.published ?? GUIDE_PUBLISHED,
           term: name,
           url,
         })}
       />
+      {editorialFaqs.length ? <JsonLd data={faqJsonLd(editorialFaqs)} /> : null}
       <JsonLd
         data={breadcrumbJsonLd([
           { name: t("common.home"), path: `/${locale}` },
@@ -168,12 +201,12 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
           ) : null}
           {variant === "ends" && lead ? (
             <SwipeRegion className="rg-pair" label={t("ext.labels.pairRegion", { name })}>
-              <GuideFrame alt={leadAlt} caption={t("ext.labels.pieceCaption")} note={leadNote} priority sizes={FRAME_SIZES} src={lead.image} />
-              {ddSecond ? <GuideFrame alt="" caption={t("ext.labels.detailCaption")} sizes={FRAME_SIZES} src={ddSecond} /> : null}
+              <GuideFrame alt={leadAlt} caption={isEditorial ? productText(lead, locale).name : t("ext.labels.pieceCaption")} note={leadNote} priority sizes={FRAME_SIZES} src={lead.image} />
+              {secondImage ? <GuideFrame alt="" caption={secondPiece ? productText(secondPiece, locale).name : t("ext.labels.detailCaption")} sizes={FRAME_SIZES} src={secondImage} /> : null}
             </SwipeRegion>
           ) : null}
 
-          {/* Auf einen Blick: Angaben, Vorteile, Hinweise (Double Drawn: wie die Spitzen fallen) */}
+          {/* Auf einen Blick: Angaben, Vorteile, Hinweise bzw. redaktionelle Abschnitte */}
           {method ? (
             <section aria-labelledby="rg-facts-title" className="rg-glance">
               <GuideFacts
@@ -215,6 +248,18 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
                 </section>
               </div>
             </section>
+          ) : isEditorial ? (
+            <section aria-labelledby="rg-facts-title" className="rg-glance">
+              <GuideFacts id="rg-facts-title" rows={editorialFacts} title={t("guide.factsTitle")} />
+              <div className="rg-sections">
+                {editorialSections.map((section) => (
+                  <section className="rg-section" key={section.title}>
+                    <h2 className="rg-h3">{section.title}</h2>
+                    <p className="rg-text">{section.text}</p>
+                  </section>
+                ))}
+              </div>
+            </section>
           ) : (
             <section aria-labelledby="rg-ends" className="rg-glance">
               <div className="rg-glance__facts">
@@ -241,38 +286,85 @@ export default async function GuideTopicPage({ params }: PageProps<"/[locale]/ra
           {variant === "piece" && showcase?.detail ? <GuideFrame alt="" caption={t("ext.labels.detailCaption")} className="rg-detail" sizes="(min-width: 1081px) 397px, (min-width: 761px) 31vw, 100vw" src={showcase.detail} /> : null}
         </div>
 
+        {editorialFaqs.length ? (
+          <section aria-labelledby="rg-topic-faq-title" className="rg-topic-faq">
+            <h2 className="rg-h2" id="rg-topic-faq-title">
+              {t("guide.faqTitle")}
+            </h2>
+            <div className="af-faq">
+              {editorialFaqs.map((item, idx) => (
+                <details key={item.q} open={idx === 0}>
+                  <summary>
+                    <h3 className="af-faq__q rg-q">{item.q}</h3>
+                    <i aria-hidden="true" className="rg-plus" />
+                  </summary>
+                  <p className="rg-text">{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <OpenDetailsOnWide keepOpen minWidth={761} selector=".rg-topic-faq details" />
+          </section>
+        ) : null}
+
         <GuidePieces locale={locale} pieces={pieces} product={name} />
 
-        <nav aria-labelledby="rg-others" className="rg-next">
-          <p className="rg-eyebrow">{t("ext.nav.label")}</p>
-          <h2 className="rg-h2" id="rg-others">
-            {method ? t("guide.othersTitle") : t("guide.techniquesTitle")}
-          </h2>
-          <ul className="rg-next__list">
-            {others.map((other) => (
-              <li key={other.slug}>
-                <Link className="rg-next__row" href={`/ratgeber/${other.slug}`}>
-                  <span aria-hidden="true" className="rg-next__seal">
-                    <MethodDiagram id={other.method!} loading="lazy" title="" variant="detail" />
-                  </span>
-                  <span aria-hidden="true" className="rg-num rg-next__num">
-                    {ROMAN[METHOD_IDS.indexOf(other.method!)]}
-                  </span>
-                  <span className="rg-next__txt">
-                    <span className="rg-row">{m(other.method!, "name")}</span>
-                    <span className="rg-small">{m(other.method!, "tagline")}</span>
-                  </span>
+        {relatedGuides.length ? (
+          <nav aria-labelledby="rg-related" className="rg-next">
+            <p className="rg-eyebrow">{t("guide.kicker")}</p>
+            <h2 className="rg-h2" id="rg-related">
+              {t("guide.moreTitle")}
+            </h2>
+            <ul className="rg-entries" style={{ marginTop: "var(--rg-head-gap)" }}>
+              {relatedGuides.map((other) => (
+                <li className="rg-entry" key={other.slug}>
+                  <h3 className="rg-row rg-entry__name">
+                    <Link className="rg-entry__link" href={`/ratgeber/${other.slug}`}>
+                      {t(`guide.topics.${other.slug}.question` as "guide.topics.double-drawn.question")}
+                    </Link>
+                  </h3>
                   <Arrow />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link className="rg-link" href="/extensions">
-            {t("guide.compareLink")} <Arrow />
-          </Link>
-        </nav>
+                  <p className="rg-text rg-entry__text">
+                    {t(`guide.topics.${other.slug}.answer` as "guide.topics.double-drawn.answer", priceValues).split(/(?<=[.!?])\s+/)[0]}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <Link className="rg-link" href="/ratgeber" style={{ marginTop: "var(--af-space-5)" }}>
+              {t("guide.crumb")} <Arrow />
+            </Link>
+          </nav>
+        ) : (
+          <nav aria-labelledby="rg-others" className="rg-next">
+            <p className="rg-eyebrow">{t("ext.nav.label")}</p>
+            <h2 className="rg-h2" id="rg-others">
+              {method ? t("guide.othersTitle") : t("guide.techniquesTitle")}
+            </h2>
+            <ul className="rg-next__list">
+              {others.map((other) => (
+                <li key={other.slug}>
+                  <Link className="rg-next__row" href={`/ratgeber/${other.slug}`}>
+                    <span aria-hidden="true" className="rg-next__seal">
+                      <MethodDiagram id={other.method!} loading="lazy" title="" variant="detail" />
+                    </span>
+                    <span aria-hidden="true" className="rg-num rg-next__num">
+                      {ROMAN[METHOD_IDS.indexOf(other.method!)]}
+                    </span>
+                    <span className="rg-next__txt">
+                      <span className="rg-row">{m(other.method!, "name")}</span>
+                      <span className="rg-small">{m(other.method!, "tagline")}</span>
+                    </span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link className="rg-link" href="/extensions">
+              {t("guide.compareLink")} <Arrow />
+            </Link>
+          </nav>
+        )}
 
-        <GuideAsk product={name} topic="extensions" />
+        <GuideAsk product={name} topic={topic.askTopic ?? "extensions"} />
       </article>
     </main>
   );

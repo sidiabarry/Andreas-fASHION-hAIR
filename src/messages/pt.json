@@ -3,7 +3,7 @@
     "siteName": "Andrea’s Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andrea’s Fashion Hair",
-    "defaultTitle": "Andrea’s Fashion Hair | Mega hair, toppers e perucas",
+    "defaultTitle": "Andrea’s Fashion Hair: Mega hair, toppers e perucas",
     "defaultDescription": "Extensões de cabelo humano (mega hair), toppers, perucas e próteses capilares do ateliê em Iserlohn, Alemanha. Feito à mão, atendimento pessoal, envio via DHL.",
     "ogAlt": "Mulher com cabelo longo castanho-escuro diante de uma parede clara; ao lado, o logotipo da Andrea’s Fashion Hair e “Como renascer.” (imagem ilustrativa, criada com IA)"
   },
@@ -99,7 +99,8 @@
     "needsLabel": "O que você procura?",
     "spotlightPrev": "Peça anterior",
     "spotlightNext": "Próxima peça",
-    "spotlightShow": "Mostrar peça {index} de {total}"
+    "spotlightShow": "Mostrar peça {index} de {total}",
+    "h1": "Andrea’s Fashion Hair – Extensões, mega hair, toppers e perucas de cabelo humano em Iserlohn"
   },
   "home": {
     "whatsappNote": "abre o WhatsApp",
@@ -422,9 +423,9 @@
     "askWhatsapp": "Dúvidas sobre esta peça? Fale direto com o ateliê pelo WhatsApp",
     "askWhatsappShort": "Perguntar pelo WhatsApp",
     "stickyLabel": "Compra rápida",
-    "unitPrice": "{amount}\u00a0/\u00a01\u00a0kg",
-    "packSize": "pacote de {grams}\u00a0g",
-    "setSize": "kit de {pieces} telas, {grams}\u00a0g",
+    "unitPrice": "{amount} / 1 kg",
+    "packSize": "pacote de {grams} g",
+    "setSize": "kit de {pieces} telas, {grams} g",
     "imageAltStaged": "{name}, {subtitle}: imagem de estúdio produzida com auxílio de IA",
     "imageNoteRelit": "Luz e fundo editados com IA.",
     "imageNoteStaged": "Manequim representado com IA, cor do cabelo ajustada à peça real.",
@@ -438,11 +439,11 @@
       "title": "Características em resumo",
       "method": "Método",
       "length": "Comprimento",
-      "lengthValue": "{cm}\u00a0cm",
+      "lengthValue": "{cm} cm",
       "pack": "Pacote",
       "set": "Kit",
-      "packValue": "{grams}\u00a0g",
-      "setValue": "{pieces} telas, {grams}\u00a0g",
+      "packValue": "{grams} g",
+      "setValue": "{pieces} telas, {grams} g",
       "color": "Cor",
       "texture": "Textura",
       "base": "Base",
@@ -688,7 +689,8 @@
     "contactPerson": "Pessoa de contato",
     "salonNote": "Para salões, há uma proposta individual. Os Termos e Condições da loja valem para consumidoras e consumidores.",
     "country": "País de entrega",
-    "countryHint": "Para países fora da UE, você recebe os custos de envio e o prazo de entrega antes de fazer o pedido."
+    "countryHint": "Para países fora da UE, você recebe os custos de envio e o prazo de entrega antes de fazer o pedido.",
+    "metaDescription": "Atendimento personalizado para extensões (mega hair), toppers, perucas e peças sob medida em Iserlohn. Comparação de cor gratuita com a Andréia."
   },
   "about": {
     "metaTitle": "Sobre a Andrea Pereira Da Costa",
@@ -783,7 +785,7 @@
   },
   "contact": {
     "metaTitle": "Contato",
-    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemanha. Telefone, e-mail, WhatsApp e horário de funcionamento do ateliê.",
+    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Alemanha: telefone, e-mail, WhatsApp e horários do ateliê com atendimento sob agendamento.",
     "kicker": "Entre em contato",
     "title": "Será um prazer ter notícias suas.",
     "lead": "Escreva, ligue ou venha ao ateliê com hora marcada.",
@@ -834,7 +836,8 @@
     "newsTitle": "Veja as novas peças em primeira mão",
     "newsNote": "Cada peça capilar existe uma só vez. O ateliê mostra as novas peças primeiro no Instagram.",
     "extensionsHub": "Extensões: métodos e atendimento",
-    "guide": "Guia"
+    "guide": "Guia",
+    "atelierIserlohn": "Ateliê em Iserlohn"
   },
   "newsletter": {
     "lead": "Cada peça capilar existe uma só vez. Escrevemos para você assim que uma nova ficar pronta.",
@@ -887,7 +890,7 @@
     "privacyDescription": "Como a Andrea’s Fashion Hair trata os seus dados.",
     "termsDescription": "Termos e Condições da Andrea’s Fashion Hair.",
     "withdrawalDescription": "Informações sobre o direito de arrependimento e modelo de formulário de arrependimento.",
-    "shippingDescription": "Custos de envio, prazos de entrega e pagamento na Andrea’s Fashion Hair.",
+    "shippingDescription": "Envio com DHL a partir de 6,00 € na Alemanha (grátis a partir de 150,00 €) e 15,00 € para a UE, prazo de 2–5 dias úteis, transferência ou PayPal.",
     "withdrawCta": "Desistir do contrato"
   },
   "notFound": {
@@ -1724,6 +1727,261 @@
       "double-drawn": {
         "question": "O que significa Double Drawn?",
         "answer": "Double Drawn significa que, em uma segunda seleção, os fios mais curtos são retirados do feixe de cabelo, para que quase todos os fios cheguem até embaixo. Por isso, as pontas ficam quase tão cheias quanto a parte de cima; no cabelo com pontas naturais, os fios mais curtos ficam no feixe e o comprimento termina de forma suave."
+      },
+      "topper-oder-peruecke": {
+        "term": "Topper ou peruca",
+        "question": "Topper ou peruca: qual combina mais com você?",
+        "answer": "O topper de cabelo humano preenche o topo da cabeça e a risca, sendo preso com presilhas (clips) no próprio cabelo; já a peruca front lace cobre toda a cabeça e forma uma nova linha frontal. A escolha depende da quantidade de cabelo natural nas laterais e na nuca.",
+        "facts": [
+          {
+            "label": "Topper",
+            "value": "Peça parcial para topo e risca; o seu cabelo aparece nas laterais"
+          },
+          {
+            "label": "Peruca",
+            "value": "Cobertura total (front lace) para toda a cabeça e nova linha frontal"
+          },
+          {
+            "label": "Fixação",
+            "value": "Topper preso com pequenas presilhas (clips); peruca em touca completa"
+          },
+          {
+            "label": "Faixa de preço",
+            "value": "Toppers de {topperFrom} a {topperTo}; perucas front lace de {wigFrom} a {wigTo}"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Quando o topper de cabelo humano é a melhor escolha",
+            "text": "Quando o cabelo está mais ralo na risca ou no topo, mas ainda há fios nas laterais para segurar as presilhas, o topper oferece leveza e conforto. A base nano-skin permite mudar a risca livremente e misturar o comprimento com o seu cabelo natural."
+          },
+          {
+            "title": "Quando a peruca front lace funciona melhor",
+            "text": "Se você deseja cobrir toda a cabeça, tem o cabelo muito curto ou quer escolher raiz, cor e comprimento totalmente novos, a peruca front lace garante encaixe seguro sem depender de presilhas no topo."
+          },
+          {
+            "title": "Como escolher o tamanho certo da base",
+            "text": "Cada topper na loja informa as medidas exatas da base (por exemplo, 11 × 9 cm). A base deve ser ligeiramente maior que a área mais rala para que as presilhas prendam em fios firmes."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Preciso ter cabelo próprio para usar um topper com presilhas?",
+            "a": "Sim. As pequenas presilhas (clips) prendem no próprio cabelo ao redor da região a ser preenchida. Se houver poucos fios nessa área, a peruca front lace costuma oferecer mais segurança."
+          },
+          {
+            "q": "Existe diferença de sensação entre usar topper e peruca no dia a dia?",
+            "a": "O topper cobre apenas o topo e deixa laterais e nuca livres, ficando muito leve. A peruca envolve a cabeça inteira e entrega cobertura completa."
+          },
+          {
+            "q": "Posso experimentar um topper ou peruca em casa?",
+            "a": "Sim. Peças únicas em estoque contam com o direito legal de arrependimento de 14 dias a partir do recebimento. Peças sob medida ficam de fora por serem feitas exclusivamente para você."
+          }
+        ]
+      },
+      "echthaar-topper-kosten": {
+        "term": "Preço de topper",
+        "question": "Quanto custa um topper de cabelo humano feito à mão?",
+        "answer": "Os toppers de cabelo humano feitos à mão na Andrea’s Fashion Hair custam atualmente entre {topperFrom} e {topperTo} (peças únicas em estoque; conforme § 19 UStG não é cobrado IVA). O valor depende sobretudo do comprimento, do tamanho da base, da textura e do trabalho artesanal fio a fio.",
+        "facts": [
+          {
+            "label": "Faixa na loja",
+            "value": "De {topperFrom} a {topperTo} (peças únicas do ateliê)"
+          },
+          {
+            "label": "Imposto",
+            "value": "Microempresária (§ 19 UStG) – não é cobrado IVA"
+          },
+          {
+            "label": "Envio",
+            "value": "Grátis na Alemanha a partir de 150,00 € com DHL; 15,00 € para a UE"
+          },
+          {
+            "label": "Sob medida",
+            "value": "Orçamento fechado antes do início ({mFrom}–{mTo} dias úteis)"
+          }
+        ],
+        "sections": [
+          {
+            "title": "O que define o preço de um topper de cabelo humano",
+            "text": "Cabelos humanos longos e cheios são mais raros como matéria-prima. Além disso, injetar cada fio à mão em uma base nano-skin fina exige horas de trabalho minucioso, assim como bases maiores ou tons com reflexos."
+          },
+          {
+            "title": "Peça única pronta entrega vs. sob medida",
+            "text": "Os toppers prontos da coleção têm preço fixo e chegam em 2 a 5 dias úteis na Alemanha com a DHL. Caso a cor, o comprimento ou o tamanho da base desejados não estejam disponíveis, enviamos uma proposta clara sob medida antes de começar."
+          },
+          {
+            "title": "Venda privada direta sem cobrança automática",
+            "text": "Todas as peças são vendidas diretamente pelo ateliê em Iserlohn. O pagamento ocorre somente após o envio do pedido, por transferência (código QR) ou PayPal, nunca de forma automática."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Há custo adicional de envio para um topper na Alemanha?",
+            "a": "Não. Como todos os toppers ficam acima de 150,00 €, o envio com DHL dentro da Alemanha é gratuito. Para os demais países da UE a tarifa fixa é de 15,00 €."
+          },
+          {
+            "q": "Por que um topper de cabelo humano custa mais que um sintético?",
+            "a": "O cabelo humano tem brilho natural à luz do dia, permite modelagem suave e dura bem mais com os cuidados corretos. Além disso, cada fio é trabalhado manualmente na base."
+          },
+          {
+            "q": "Quando faço o pagamento?",
+            "a": "Apenas depois de enviar o pedido – por transferência (código QR) ou PayPal, logo em seguida ou após a confirmação pessoal do ateliê."
+          }
+        ]
+      },
+      "echthaar-pflege": {
+        "term": "Cuidados com cabelo humano",
+        "question": "Como cuidar de toppers, perucas e extensões de cabelo humano?",
+        "answer": "Toppers, perucas e extensões de cabelo humano pedem shampoos suaves sem álcool, desembaraço delicado das pontas até a raiz e secagem natural ao ar sempre que possível. Como os fios não recebem oleosidade natural do couro cabeludo, ressecam mais rápido que o cabelo próprio.",
+        "facts": [
+          {
+            "label": "Lavagem",
+            "value": "Somente quando necessário, com shampoo suave e sem esfregar"
+          },
+          {
+            "label": "Escovação",
+            "value": "Desembaraçar devagar das pontas para cima, sem puxar a base"
+          },
+          {
+            "label": "Calor",
+            "value": "Secar ao ar sempre que possível; usar protetor térmico ao modelar"
+          },
+          {
+            "label": "Armazenamento",
+            "value": "Retirar toppers e perucas à noite e apoiar em suporte apropriado"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Lavar com cuidado sem embaraçar",
+            "text": "Desembarace a peça ou as extensões antes de molhar. Lave sempre no sentido dos fios com água morna e shampoo suave, sem dobrar a base. Aplique máscara hidratante apenas no comprimento e nas pontas para não soltar presilhas, fitas ou a base."
+          },
+          {
+            "title": "Dia a dia, sono e modelagem",
+            "text": "Retire extensões clip-in (tic tac), toppers e perucas antes de dormir para evitar atrito no travesseiro. Em extensões fixas (telas, tape, queratina), faça uma trança frouxa à noite e use temperaturas moderadas com protetor térmico."
+          },
+          {
+            "title": "Orientações personalizadas do ateliê",
+            "text": "Pequenos cuidados mudam entre fios lisos, ondulados ou cacheados. A Andréia compartilha orientações específicas para a sua peça pelo WhatsApp ou atendimento."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Com que frequência devo lavar um topper ou peruca de cabelo humano?",
+            "a": "Com bem menos frequência do que o cabelo natural – em geral a cada 8 a 12 usos ou quando houver acúmulo de produtos. Lavar demais retira hidratação sem necessidade."
+          },
+          {
+            "q": "Posso usar secador ou modelador em extensões e toppers de cabelo humano?",
+            "a": "Sim, por ser 100 % cabelo humano, aceita modelagem suave com protetor térmico e calor moderado, mantendo o calor longe de fitas, queratina e da base."
+          },
+          {
+            "q": "Posso dormir usando topper com presilhas ou mega hair tic tac?",
+            "a": "Não recomendamos. As presilhas podem puxar seus fios durante a noite e o atrito reduz a durabilidade da peça. Retirar antes de dormir leva poucos segundos."
+          }
+        ]
+      },
+      "haarsystem-maenner": {
+        "term": "Prótese capilar masculina",
+        "question": "O que é uma prótese capilar masculina em micropele?",
+        "answer": "A prótese capilar masculina é uma peça leve de cabelo humano em base ultrafina de micropele (nano-skin), adaptada ao topo da cabeça e fixada com fita ou adesivo próprio para pele. Ela garante risca livre e linha frontal natural sem cirurgia.",
+        "facts": [
+          {
+            "label": "Base",
+            "value": "Micropele / nano-skin fina pensada para uma linha frontal natural"
+          },
+          {
+            "label": "Cabelo",
+            "value": "100 % cabelo humano, harmonizável em cor e comprimento com as laterais"
+          },
+          {
+            "label": "Faixa de preço",
+            "value": "Atualmente de {menFrom} a {menTo} na loja (pronta entrega ou sob medida)"
+          },
+          {
+            "label": "Sob medida",
+            "value": "Medidas, tom e densidade personalizados em {mFrom} a {mTo} dias úteis"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Estrutura e acabamento discreto",
+            "text": "A base fina de micropele assenta rente ao couro cabeludo. Cada fio é aplicado de forma que a risca fique flexível e a transição para o cabelo natural das laterais e da nuca seja harmoniosa."
+          },
+          {
+            "title": "Pronta entrega ou sob medida?",
+            "text": "A loja oferece próteses masculinas em estoque (envio rápido com DHL) e confecção sob medida. Para percentual específico de fios grisalhos, densidade ou medida exata, o ateliê confecciona em 15 a 20 dias úteis."
+          },
+          {
+            "title": "Atendimento discreto pelo WhatsApp ou em Iserlohn",
+            "text": "Muitos clientes preferem tirar as primeiras dúvidas pelo WhatsApp ou e-mail. Envie uma foto à luz natural ou suas medidas – ou agende um horário individual e reservado no ateliê em Iserlohn."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Como a prótese capilar masculina é fixada?",
+            "a": "Conforme o tipo de base e a rotina, a fixação usa fita adesiva específica ou cola própria para pele. A Andréia orienta pessoalmente qual opção combina melhor com o seu dia a dia."
+          },
+          {
+            "q": "É possível personalizar a densidade ou incluir fios grisalhos?",
+            "a": "Sim. No pedido sob medida, cor, textura, densidade e tamanho da base são definidos sob encomenda para combinar com as laterais. A confecção leva de 15 a 20 dias úteis."
+          },
+          {
+            "q": "O atendimento presencial em Iserlohn é reservado?",
+            "a": "Sim. Todos os atendimentos na Flehmestr. 2 em Iserlohn ocorrem individualmente com hora marcada, sem loja aberta ao público nem sala de espera."
+          }
+        ]
+      },
+      "haarfarbe-bestimmen": {
+        "term": "Comparação de cor",
+        "question": "Como escolher a cor certa do cabelo por foto?",
+        "answer": "Para uma comparação de cor precisa, fotografe seu cabelo à luz natural indireta perto de uma janela – sem flash, sem luz artificial e sem filtros. A Andréia compara sua foto diretamente com as peças reais no ateliê em Iserlohn e indica o tom com sinceridade.",
+        "facts": [
+          {
+            "label": "Luz",
+            "value": "Luz natural indireta perto da janela – sem flash nem lâmpadas amareladas"
+          },
+          {
+            "label": "Ângulo",
+            "value": "Comprimento para extensões; topo e risca também para toppers"
+          },
+          {
+            "label": "Custo",
+            "value": "Gratuito e sem compromisso antes do pedido"
+          },
+          {
+            "label": "Como enviar",
+            "value": "Pelo WhatsApp, comparador local na loja ou formulário de atendimento"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Por que a cor na tela costuma enganar",
+            "text": "Cada celular ou monitor altera levemente reflexos dourados, acobreados ou acinzentados. Fotos sob luz artificial quente deixam até um loiro frio amarelado. A luz natural da janela mostra o subtom verdadeiro."
+          },
+          {
+            "title": "Como tirar uma boa foto em 30 segundos",
+            "text": "Fique de lado próximo a uma janela, desligue o flash e filtros e fotografe o cabelo solto de costas ou na diagonal – e também o topo se procurar um topper. Se a raiz for diferente das pontas, mostre ambos."
+          },
+          {
+            "title": "Segurança extra antes do envio",
+            "text": "Comece testando o comparador de cor no próprio aparelho dentro da coleção. Para certeza final, envie sua foto pelo WhatsApp e, ao finalizar o pedido, peça grátis o vídeo curto à luz do dia (cerca de 10 segundos) antes do despacho."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "A orientação de cor por foto tem algum custo?",
+            "a": "Não. A comparação pessoal de cor por foto à luz do dia pelo WhatsApp ou formulário é gratuita e sem compromisso."
+          },
+          {
+            "q": "E se minha raiz for mais escura que as pontas?",
+            "a": "Para extensões (mega hair), o mais importante é o tom do comprimento e das pontas; para toppers, a raiz também conta. Mostrando ambos na foto, a Andréia indica o tom ideal ou uma peça ombré."
+          },
+          {
+            "q": "Posso ver minha peça à luz do dia antes do envio?",
+            "a": "Sim. No pedido você pode solicitar gratuitamente um vídeo rápido à luz do dia (cerca de 10 segundos) enviado pelo WhatsApp antes de o pacote sair do ateliê."
+          }
+        ]
       }
     },
     "terms": {
@@ -1781,7 +2039,8 @@
     "buyAt": "Pronta entrega por {price}",
     "askJump": "Enviar uma foto e receber uma recomendação",
     "tableAll": "Ver a tabela completa",
-    "onPage": "Nesta página"
+    "onPage": "Nesta página",
+    "faqTitle": "Perguntas frequentes sobre este tema"
   },
   "faqPage": {
     "metaTitle": "Perguntas frequentes sobre pedido, envio e mega hair",
@@ -1803,5 +2062,79 @@
     "priceQ": "Quanto custam extensões, toppers e perucas?",
     "priceA": "Nos pacotes de extensões, o preço e o preço por quilo aparecem em cada pacote. Os toppers custam atualmente de {topperFrom} a {topperTo}; as perucas, de {wigFrom} a {wigTo}. O preço aparece em cada peça; não é cobrado IVA (§ 19 UStG).",
     "titleEm": "Suas perguntas, *respondidas em poucas palavras*"
+  },
+  "atelier": {
+    "metaTitle": "Ateliê em Iserlohn: Mega hair, toppers e perucas",
+    "metaDescription": "HaarManufaktur Andrea’s Fashion Hair em Iserlohn-Letmathe (Flehmestr. 2): extensões, toppers, perucas e peças sob medida de cabelo humano com hora marcada.",
+    "kicker": "HaarManufaktur · Iserlohn-Letmathe",
+    "title": "Seu ateliê de *cabelo humano* em Iserlohn.",
+    "lead": "Na Flehmestr. 2, em 58642 Iserlohn-Letmathe, a Andréia Pereira Da Costa confecciona à mão extensões de cabelo humano (mega hair), toppers, perucas front lace e próteses capilares – com calma, discrição e atendimento individual.",
+    "factsTitle": "O ateliê em resumo",
+    "facts": [
+      {
+        "label": "Endereço",
+        "value": "Flehmestr. 2, 58642 Iserlohn (Letmathe), Alemanha"
+      },
+      {
+        "label": "Horário",
+        "value": "Seg–Sex 10:00–19:00, Sáb 10:00–14:00 (com hora marcada)"
+      },
+      {
+        "label": "Idiomas",
+        "value": "Atendimento pessoal em português e alemão"
+      },
+      {
+        "label": "Região",
+        "value": "Iserlohn, Letmathe, Hemer, Menden, Hagen, Schwerte, Altena, Lüdenscheid e Sauerland"
+      },
+      {
+        "label": "Portfólio",
+        "value": "Extensões / mega hair (7 técnicas), toppers, perucas front lace, franjas, próteses e sob medida"
+      },
+      {
+        "label": "Compra",
+        "value": "Venda privada direta do ateliê – presencialmente em Iserlohn ou envio com DHL"
+      }
+    ],
+    "visitTitle": "O que esperar no ateliê",
+    "visitItems": [
+      {
+        "title": "Atendimento individual e discreto",
+        "text": "As visitas acontecem mediante agendamento prévio pelo WhatsApp, telefone ou formulário. Assim você tem total tranquilidade para comparar texturas, comprimentos e tons à luz natural."
+      },
+      {
+        "title": "Orientação sincera de quem entende na prática",
+        "text": "A Andréia trabalha com cabelo desde os 19 anos (começou no Rio de Janeiro) e usa uma peça feita à mão por ela mesma. Ela diz com sinceridade qual técnica, base ou comprimento combina com o seu cabelo."
+      },
+      {
+        "title": "Pronta entrega ou sob medida",
+        "text": "Muitas peças únicas e pacotes de extensões estão prontos no ateliê (envio com DHL em 2 a 5 dias úteis na Alemanha). Se nenhuma peça pronta servir, criamos uma peça sob medida em 15 a 20 dias úteis."
+      }
+    ],
+    "regionTitle": "Fácil acesso a partir de Hagen, Märkischer Kreis e Sauerland",
+    "regionText": "O ateliê fica em Iserlohn-Letmathe (58642). Clientes vêm de Iserlohn, Hagen, Hohenlimburg, Hemer, Menden, Schwerte, Altena, Lüdenscheid e toda a Renânia do Norte-Vestfália. Para quem mora mais longe, oferecemos a mesma comparação de cor gratuita por foto à luz do dia pelo WhatsApp ou formulário.",
+    "ctaTitle": "Agendar no ateliê ou comparar a cor por foto",
+    "ctaLead": "Escreva pelo WhatsApp, ligue ou envie uma solicitação – você recebe resposta pessoal direta do ateliê.",
+    "ctaPrimary": "Solicitar horário",
+    "ctaSecondary": "Ver coleção",
+    "faqTitle": "Perguntas sobre o ateliê em Iserlohn",
+    "faqs": [
+      {
+        "q": "Preciso agendar horário para visitar o ateliê em Iserlohn?",
+        "a": "Sim, agende antes pelo WhatsApp (+49 176 23681585), telefone ou formulário. Assim o ateliê fica reservado exclusivamente para o seu atendimento."
+      },
+      {
+        "q": "Onde fica exatamente a Andrea’s Fashion Hair?",
+        "a": "O ateliê fica na Flehmestr. 2, 58642 Iserlohn (Letmathe), com fácil acesso a partir do centro de Iserlohn, Hagen, Hemer, Menden e Schwerte."
+      },
+      {
+        "q": "Posso escolher a cor e a peça sem ir até Iserlohn?",
+        "a": "Sim. Envie uma foto do seu cabelo à luz do dia perto de uma janela pelo WhatsApp ou formulário. A Andréia compara o tom diretamente com as peças disponíveis e faz uma indicação sincera."
+      },
+      {
+        "q": "A compra na Andrea’s Fashion Hair é venda privada direta?",
+        "a": "Sim. Todas as extensões, toppers, perucas, próteses capilares e peças sob medida são oferecidos em venda privada direta do ateliê, com preços claros, envio com DHL e 14 dias de direito legal de arrependimento para peças em estoque."
+      }
+    ]
   }
 }

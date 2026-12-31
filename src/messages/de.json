@@ -3,7 +3,7 @@
     "siteName": "Andrea’s Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andrea’s Fashion Hair",
-    "defaultTitle": "Andrea’s Fashion Hair | Echthaar-Extensions, Topper, Perücken",
+    "defaultTitle": "Andrea’s Fashion Hair: Extensions, Topper & Perücken",
     "defaultDescription": "Echthaar-Extensions zur Haarverlängerung, Topper, Perücken und Haarsysteme aus dem Atelier in Iserlohn. Handgefertigt, persönlich beraten, Versand mit DHL.",
     "ogAlt": "Frau mit langem, dunkelbraunem Haar vor heller Wand, daneben der Schriftzug Andrea’s Fashion Hair und „Wie neu geboren.“ (Symbolbild, mit KI erstellt)"
   },
@@ -99,7 +99,8 @@
     "needsLabel": "Wonach suchen Sie?",
     "spotlightPrev": "Vorheriges Stück",
     "spotlightNext": "Nächstes Stück",
-    "spotlightShow": "Stück {index} von {total} zeigen"
+    "spotlightShow": "Stück {index} von {total} zeigen",
+    "h1": "Andrea’s Fashion Hair – Echthaar-Extensions, Haartopper und Perücken aus Iserlohn"
   },
   "home": {
     "whatsappNote": "öffnet WhatsApp",
@@ -422,9 +423,9 @@
     "askWhatsapp": "Fragen zu diesem Stück? Direkt per WhatsApp ans Atelier",
     "askWhatsappShort": "Per WhatsApp fragen",
     "stickyLabel": "Schnellkauf",
-    "unitPrice": "{amount}\u00a0/\u00a01\u00a0kg",
-    "packSize": "je Packung {grams}\u00a0g",
-    "setSize": "Set ({pieces} Tressen) {grams}\u00a0g",
+    "unitPrice": "{amount} / 1 kg",
+    "packSize": "je Packung {grams} g",
+    "setSize": "Set ({pieces} Tressen) {grams} g",
     "imageAltStaged": "{name}, {subtitle}: KI-gestützt inszeniertes Studiobild",
     "imageNoteRelit": "Licht und Hintergrund mit KI bearbeitet.",
     "imageNoteStaged": "Puppe mit KI dargestellt, Haarfarbe am echten Stück abgeglichen.",
@@ -438,11 +439,11 @@
       "title": "Eigenschaften auf einen Blick",
       "method": "Methode",
       "length": "Länge",
-      "lengthValue": "{cm}\u00a0cm",
+      "lengthValue": "{cm} cm",
       "pack": "Packung",
       "set": "Set",
-      "packValue": "{grams}\u00a0g",
-      "setValue": "{pieces} Tressen, {grams}\u00a0g",
+      "packValue": "{grams} g",
+      "setValue": "{pieces} Tressen, {grams} g",
       "color": "Farbe",
       "texture": "Struktur",
       "base": "Basis",
@@ -688,7 +689,8 @@
     "contactPerson": "Ansprechpartnerin oder Ansprechpartner",
     "salonNote": "Für Salons gibt es ein individuelles Angebot. Die AGB des Shops gelten für Verbraucherinnen und Verbraucher.",
     "country": "Lieferland",
-    "countryHint": "Für Länder außerhalb der EU erhalten Sie Versandkosten und Lieferzeit, bevor Sie bestellen."
+    "countryHint": "Für Länder außerhalb der EU erhalten Sie Versandkosten und Lieferzeit, bevor Sie bestellen.",
+    "metaDescription": "Persönliche Beratung zu Echthaar-Extensions, Toppern, Perücken und Maßanfertigungen aus Iserlohn. Kostenlose Farbberatung – direkte Antwort von Andrea."
   },
   "about": {
     "metaTitle": "Über Andrea Pereira Da Costa",
@@ -783,7 +785,7 @@
   },
   "contact": {
     "metaTitle": "Kontakt",
-    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn. Telefon, E-Mail, WhatsApp und Öffnungszeiten des Ateliers.",
+    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn: Telefon, E-Mail, WhatsApp und Öffnungszeiten für persönliche Beratung nach Terminabsprache.",
     "kicker": "Kontakt aufnehmen",
     "title": "Wir freuen uns, von Ihnen zu hören.",
     "lead": "Schreiben Sie uns, rufen Sie an oder kommen Sie nach Absprache ins Atelier.",
@@ -834,7 +836,8 @@
     "newsTitle": "Neue Stücke zuerst sehen",
     "newsNote": "Jedes Haarteil gibt es einmal. Neue Stücke zeigt das Atelier zuerst auf Instagram.",
     "extensionsHub": "Extensions: Methoden und Beratung",
-    "guide": "Ratgeber"
+    "guide": "Ratgeber",
+    "atelierIserlohn": "Atelier in Iserlohn"
   },
   "newsletter": {
     "lead": "Jedes Haarteil gibt es einmal. Wir schreiben Ihnen, sobald ein neues fertig ist.",
@@ -887,7 +890,7 @@
     "privacyDescription": "Wie Andrea’s Fashion Hair mit Ihren Daten umgeht.",
     "termsDescription": "Allgemeine Geschäftsbedingungen von Andrea’s Fashion Hair.",
     "withdrawalDescription": "Widerrufsbelehrung und Muster-Widerrufsformular.",
-    "shippingDescription": "Versandkosten, Lieferzeiten und Zahlung bei Andrea’s Fashion Hair.",
+    "shippingDescription": "Versand mit DHL ab 6,00 € (kostenlos ab 150,00 € in Deutschland), Lieferzeiten 2–5 Werktage, Zahlung per Überweisung (GiroCode) oder PayPal.",
     "withdrawCta": "Vertrag widerrufen"
   },
   "notFound": {
@@ -1724,6 +1727,261 @@
       "double-drawn": {
         "question": "Was bedeutet Double Drawn?",
         "answer": "Double Drawn heißt: Aus dem Haarbündel werden die kürzeren Haare in einem zweiten Durchgang aussortiert, sodass fast alle Haare bis unten reichen. Die Spitzen sind dadurch annähernd so voll wie der obere Teil; bei natürlich auslaufendem Haar bleiben die kürzeren Haare im Bündel, und die Längen enden weich."
+      },
+      "topper-oder-peruecke": {
+        "term": "Topper oder Perücke",
+        "question": "Topper oder Perücke: Was passt zu mir?",
+        "answer": "Ein Echthaar-Topper ergänzt lichter werdendes Haar am Scheitel und Oberkopf und wird mit Clips im eigenen Haar befestigt; eine Front-Lace-Perücke deckt den gesamten Kopf ab und formt einen neuen Haaransatz. Welche Lösung besser passt, hängt davon ab, wie viel eigenes Haar an den Seiten und am Hinterkopf vorhanden ist.",
+        "facts": [
+          {
+            "label": "Topper",
+            "value": "Teil-Haarteil für Oberkopf und Scheitel; eigenes Haar an den Seiten bleibt sichtbar"
+          },
+          {
+            "label": "Perücke",
+            "value": "Vollabdeckung (Front Lace) für den ganzen Kopf und einen neuen Stirnansatz"
+          },
+          {
+            "label": "Befestigung",
+            "value": "Topper mit kleinen Clips im eigenen Haar; Perücke als geschlossene Montur"
+          },
+          {
+            "label": "Preisspanne",
+            "value": "Topper {topperFrom} bis {topperTo}; Front-Lace-Perücken {wigFrom} bis {wigTo}"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Wann ein Echthaar-Topper die bessere Wahl ist",
+            "text": "Wenn das Haar am Scheitel oder am Oberkopf feiner geworden ist, an den Seiten und im Nacken aber noch genug eigenes Haar zum Befestigen vorhanden ist, sitzt ein Topper besonders leicht. Durch die Nano-Skin-Basis lässt sich der Scheitel frei legen, und das eigene Haar mischt sich natürlich mit den Längen des Toppers."
+          },
+          {
+            "title": "Wann eine Front-Lace-Perücke besser passt",
+            "text": "Wenn der gesamte Kopf bedeckt werden soll, das eigene Haar sehr kurz ist oder Sie Haaransatz, Farbe und Länge komplett neu wählen möchten, bietet eine Front-Lace-Perücke den sichereren Sitz. Sie braucht kein eigenes Deckhaar zum Einclipsen und deckt den Stirnansatz sauber ab."
+          },
+          {
+            "title": "Größe der Basis richtig einschätzen",
+            "text": "Bei jedem Topper im Shop steht das genaue Maß der Basis (z. B. 11 × 9 cm). Die Basis sollte etwas größer sein als die lichte Stelle, damit die Clips in kräftigerem eigenem Haar greifen können. Bei Unsicherheit hilft ein kurzes Tageslichtfoto im persönlichen Beratungsgespräch."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Brauche ich für einen Topper eigenes Haar zum Befestigen?",
+            "a": "Ja. Ein Clip-Topper wird mit kleinen Clips am eigenen Haar rund um die lichte Stelle befestigt. Wenn dort kaum noch eigenes Haar vorhanden ist, sitzt eine Front-Lace-Perücke in der Regel sicherer."
+          },
+          {
+            "q": "Spürt man im Alltag einen Unterschied zwischen Topper und Perücke?",
+            "a": "Ein Topper bedeckt nur den Oberkopf und lässt Luft an die Seiten und den Nacken, weshalb er sich besonders leicht anfühlt. Eine Front-Lace-Perücke umschließt den ganzen Kopf und bietet dafür eine vollständige Abdeckung."
+          },
+          {
+            "q": "Kann ich Topper oder Perücke zu Hause anprobieren?",
+            "a": "Ja. Bei lagernden Einzelstücken gilt das gesetzliche Widerrufsrecht von 14 Tagen ab Erhalt der Ware. Maßanfertigungen sind davon ausgenommen, weil sie nach Ihren Angaben gefertigt werden."
+          }
+        ]
+      },
+      "echthaar-topper-kosten": {
+        "term": "Topper-Kosten",
+        "question": "Was kostet ein handgefertigter Echthaar-Topper?",
+        "answer": "Handgefertigte Echthaar-Topper bei Andrea’s Fashion Hair kosten aktuell zwischen {topperFrom} und {topperTo} (Einzelstücke ab Lager, keine Umsatzsteuer gemäß § 19 UStG). Der Preis hängt vor allem von Haarlänge, Basisgröße, Haarstruktur und dem handwerklichen Aufwand beim Einziehen einzelner Haare ab.",
+        "facts": [
+          {
+            "label": "Preisspanne Shop",
+            "value": "{topperFrom} bis {topperTo} (Einzelstücke im Atelier)"
+          },
+          {
+            "label": "Steuerhinweis",
+            "value": "Kleinunternehmerin nach § 19 UStG – es wird keine Umsatzsteuer berechnet"
+          },
+          {
+            "label": "Versand (DE)",
+            "value": "Ab 150,00 € Warenwert kostenlos mit DHL (Lieferzeit 2–5 Werktage)"
+          },
+          {
+            "label": "Maßanfertigung",
+            "value": "Individueller Festpreis vorab nach Ihren Angaben ({mFrom}–{mTo} Werktage)"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Wovon der Preis eines Echthaar-Toppers abhängt",
+            "text": "Längeres, volles Echthaar ist im Rohstoff deutlich seltener und teurer als kürzere Längen. Dazu kommt die Handarbeit: Bei einer Nano-Skin-Basis wird jedes einzelne Haar von Hand eingearbeitet, damit der Scheitel flexibel bleibt. Eine größere Basis oder aufwendige Farbtöne mit Reflexen erhöhen den Arbeitsaufwand zusätzlich."
+          },
+          {
+            "title": "Einzelstück ab Lager vs. Maßanfertigung",
+            "text": "Fertige Topper aus der Kollektion haben einen festen Preis im Shop und sind ab Lager innerhalb von 2 bis 5 Werktagen mit DHL bei Ihnen. Wenn Ihre Wunschfarbe, Länge oder Basisgröße nicht unter den fertigen Einzelstücken ist, erhalten Sie auf Anfrage einen klaren Preisvorschlag für eine Maßanfertigung, bevor etwas gestartet wird."
+          },
+          {
+            "title": "Privatverkauf und Bezahlung ohne Risiko",
+            "text": "Alle Stücke werden direkt im Privatverkauf aus dem Atelier in Iserlohn angeboten. Bezahlt wird erst nach dem Absenden per Überweisung (GiroCode) oder PayPal – entweder direkt oder nach Andreas persönlicher Auftragsbestätigung, ohne automatische Abbuchung."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Kommen beim Topper-Kauf in Deutschland noch Versandkosten dazu?",
+            "a": "Nein. Da alle Echthaar-Topper über der Grenze von 150,00 € liegen, ist der DHL-Versand innerhalb Deutschlands kostenlos. In die übrige EU beträgt der Versand pauschal 15,00 €."
+          },
+          {
+            "q": "Warum kostet ein handgefertigter Echthaar-Topper mehr als ein Kunsthaar-Modell?",
+            "a": "Echtes Haar lässt sich wie eigenes Haar stylen, glänzt natürlich im Tageslicht und verfilzt bei richtiger Pflege deutlich langsamer als Kunstfaser. Zudem wird jedes Haar einzeln von Hand in die Basis eingearbeitet."
+          },
+          {
+            "q": "Wann genau muss ich bezahlen?",
+            "a": "Erst nach dem Absenden der Bestellung – per Überweisung (QR-Code) oder PayPal, wahlweise sofort oder erst nach der persönlichen Auftragsbestätigung aus dem Atelier."
+          }
+        ]
+      },
+      "echthaar-pflege": {
+        "term": "Echthaar-Pflege",
+        "question": "Wie pflege ich Echthaar-Topper, Perücken und Extensions?",
+        "answer": "Echthaar-Topper, Perücken und Extensions brauchen milde, feuchtigkeitsspendende Pflege ohne Alkohol, vorsichtiges Kämmen von den Spitzen zum Ansatz und möglichst schonendes Trocknen an der Luft. Da das Haar nicht mehr über die Kopfhaut mit Talg versorgt wird, trocknet es schneller aus als eigenes Haar.",
+        "facts": [
+          {
+            "label": "Waschen",
+            "value": "Nur bei Bedarf mit mildem Shampoo; sanft ausstreichen, nie stark rubbeln"
+          },
+          {
+            "label": "Kämmen",
+            "value": "Immer trocken oder leicht feucht von den Spitzen nach oben entwirren"
+          },
+          {
+            "label": "Hitze",
+            "value": "Möglichst lufttrocknen; bei Föhn oder Glätteisen Hitzeschutz verwenden"
+          },
+          {
+            "label": "Aufbewahrung",
+            "value": "Topper und Perücken abends abnehmen und locker auf einem Ständer lagern"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Richtig waschen ohne Knoten",
+            "text": "Kämmen Sie das Haarteil oder die Extensions vor dem Waschen behutsam durch. Waschen Sie immer in Wuchsrichtung mit lauwarmem Wasser und mildem Shampoo – bei Toppern und Perücken ohne die Basis stark zu knicken. Eine pflegende Maske nur in die Längen und Spitzen geben, damit Clips, Tapes oder die feine Basis nicht rutschig werden."
+          },
+          {
+            "title": "Alltag, Schlafen und Styling",
+            "text": "Clip-in-Extensions, Topper und Perücken sollten vor dem Schlafen abgenommen werden, damit Reibung auf dem Kopfkissen das Haar nicht unnötig strapaziert. Fest eingesetzte Extensions (Tresse, Tape, Bondings) werden nachts am besten zu einem lockeren Zopf gebunden. Bei Hitze-Styling niedrige Temperaturen und Hitzeschutz wählen."
+          },
+          {
+            "title": "Individuelle Pflegehinweise aus dem Atelier",
+            "text": "Je nach Haarstruktur (glatt, gewellt, lockig) und Befestigungsart unterscheiden sich kleine Details in der Pflege. Zu jedem Stück gibt Andrea Ihnen auf Wunsch persönliche Pflegehinweise per WhatsApp oder im Gespräch mit."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Wie oft sollte ich einen Echthaar-Topper oder eine Perücke waschen?",
+            "a": "Deutlich seltener als eigenes Haar – meist reicht es nach etwa 8 bis 12 Tragetagen oder wenn sich Stylingprodukte angesammelt haben. Zu häufiges Waschen entzieht dem Echthaar unnötig Feuchtigkeit."
+          },
+          {
+            "q": "Darf ich Echthaar-Extensions oder Topper föhnen und locken?",
+            "a": "Ja, da es 100 % Echthaar ist, lässt es sich schonend stylen. Verwenden Sie immer Hitzeschutz, vermeiden Sie unnötig hohe Temperaturen und halten Sie Hitze von Tape-Klebestellen, Bondings und der feinen Basis fern."
+          },
+          {
+            "q": "Kann ich mit einem Clip-Topper oder Clip-in-Extensions schlafen?",
+            "a": "Davon raten wir ab. Die Clips ziehen beim Drehen im Schlaf am eigenen Haar, und Reibung verkürzt die Lebensdauer des Haarteils. Abends abnehmen dauert nur wenige Sekunden."
+          }
+        ]
+      },
+      "haarsystem-maenner": {
+        "term": "Haarsystem Männer",
+        "question": "Was ist ein Haarsystem auf Mikrohaut für Männer?",
+        "answer": "Ein Haarsystem (Haarprothese) für Männer ist ein leichtes Echthaarteil auf einer hauchdünnen Mikrohaut- oder Nano-Skin-Basis, das auf den oberen Kopfbereich angepasst und mit geeignetem Hautkleber oder Tape befestigt wird. Es ermöglicht eine volle Frisur mit natürlichem Scheitel und Haaransatz ohne operativen Eingriff.",
+        "facts": [
+          {
+            "label": "Basis",
+            "value": "Hauchdünne Mikrohaut / Nano-Skin, für einen natürlichen Ansatz konzipiert"
+          },
+          {
+            "label": "Haar",
+            "value": "100 % Echthaar, farblich und in der Länge auf das eigene Seitenhaar abstimmbar"
+          },
+          {
+            "label": "Preisspanne",
+            "value": "Im Shop aktuell {menFrom} bis {menTo} (lagernd oder nach Maß)"
+          },
+          {
+            "label": "Maßanfertigung",
+            "value": "Individuelle Größe, Farbe und Dichte in {mFrom} bis {mTo} Werktagen"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Aufbau und natürlicher Sitz",
+            "text": "Die dünne Mikrohaut-Basis liegt flach auf der Kopfhaut auf. Jedes einzelne Haar wird so eingearbeitet, dass der Scheitel frei frisiert werden kann und der Übergang zum eigenen Seiten- und Nackenhaar stimmig wirkt. Die Anpassung der Länge und des Schnitts erfolgt anschließend passend zur gewünschten Frisur."
+          },
+          {
+            "title": "Lagerndes Stück oder Maßanfertigung?",
+            "text": "Im Shop finden Sie ausgewählte Männer-Haarsysteme direkt ab Lager (Versand in 2 bis 5 Werktagen mit DHL) sowie Maßanfertigungen. Wenn eine bestimmte Farbe, Graumelierung, Haardichte oder ein genaues Maß benötigt wird, fertigt das Atelier ein Stück nach Ihren Angaben in 15 bis 20 Werktagen."
+          },
+          {
+            "title": "Diskrete Beratung im Atelier oder per WhatsApp",
+            "text": "Viele Männer stellen ihre ersten Fragen lieber kurz per WhatsApp oder E-Mail. Senden Sie einfach ein Foto bei Tageslicht oder Ihre gewünschten Maße – oder vereinbaren Sie einen diskreten Einzeltermin im Atelier in Iserlohn."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Wie wird ein Männer-Haarsystem befestigt?",
+            "a": "Je nach Basis und Alltag wird das Haarsystem mit hautfreundlichem Tape oder Flüssigkleber befestigt. Welche Methode zu Hauttyp und Tragegewohnheit passt, bespricht Andrea gern vorab persönlich."
+          },
+          {
+            "q": "Kann die Haardichte oder ein leichter Grauanteil berücksichtigt werden?",
+            "a": "Ja. Über die Maßanfertigung lassen sich Farbe, Struktur, Dichte und Basisgröße gezielt auf Ihr eigenes Seitenhaar abstimmen. Die Fertigung dauert 15 bis 20 Werktage."
+          },
+          {
+            "q": "Ist die Beratung im Atelier in Iserlohn diskret?",
+            "a": "Ja. Termine im Atelier in der Flehmestr. 2 in Iserlohn finden einzeln nach vorheriger Absprache statt – ohne offenes Ladengeschäft und ohne Wartebereich."
+          }
+        ]
+      },
+      "haarfarbe-bestimmen": {
+        "term": "Farbabgleich per Foto",
+        "question": "Wie finde ich die passende Haarfarbe per Foto?",
+        "answer": "Für einen zuverlässigen Farbabgleich fotografieren Sie Ihr eigenes Haar bei indirektem Tageslicht an einem Fenster – ohne Blitz, ohne Kunstlicht und ohne Filter. Andrea vergleicht Ihr Foto direkt mit den echten Stücken im Atelier in Iserlohn und sagt Ihnen ehrlich, welcher Farbton passt.",
+        "facts": [
+          {
+            "label": "Licht",
+            "value": "Indirektes Tageslicht am Fenster – kein Blitz, kein warmes Lampenlicht"
+          },
+          {
+            "label": "Ansicht",
+            "value": "Ein Foto der Längen (für Extensions) bzw. des Scheitels (für Topper)"
+          },
+          {
+            "label": "Kosten",
+            "value": "Kostenlos und unverbindlich vor der Bestellung"
+          },
+          {
+            "label": "Weg",
+            "value": "Direkt per WhatsApp, über den Eigenhaar-Abgleich im Shop oder per Anfrage"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Warum Bildschirmfarben allein oft täuschen",
+            "text": "Jedes Smartphone und jeder Monitor stellt warme Gold-, Kupfer- oder Aschtöne leicht anders dar. Ein Foto im Badezimmer unter warmem Licht lässt selbst kühles Aschblond gelblich wirken. Natürliches Tageslicht am Fenster zeigt den echten Unterton Ihres Haares am genauesten."
+          },
+          {
+            "title": "So gelingt das ideale Vergleichsfoto in 30 Sekunden",
+            "text": "Stellen Sie sich seitlich an ein Fenster, schalten Sie Blitz und Farbfilter aus und fotografieren Sie Ihre offenen Haare von hinten oder schräg seitlich – bei einem Topper zusätzlich den Oberkopf mit Scheitel. Haben Ihre Spitzen eine andere Farbe als der Ansatz, zeigen Sie am besten beides."
+          },
+          {
+            "title": "Zwei Wege zur Sicherheit vor dem Kauf",
+            "text": "In der Kollektion können Sie zunächst den lokalen Eigenhaar-Abgleich direkt auf Ihrem Gerät nutzen (kein Foto verlässt Ihr Gerät). Für die finale Sicherheit senden Sie Ihr Tageslichtfoto per WhatsApp an Andrea – und bei Bedarf wählen Sie in der Kasse zusätzlich das kostenlose 10-Sekunden-Tageslichtvideo Ihres Stücks vor dem Versand."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Kostet die Farbberatung per Foto etwas?",
+            "a": "Nein. Der persönliche Farbabgleich per Tageslichtfoto über WhatsApp oder nach Kontaktaufnahme über das Anfrageformular ist kostenlos und unverbindlich."
+          },
+          {
+            "q": "Was mache ich, wenn mein Ansatz dunkler ist als die Spitzen?",
+            "a": "Für Extensions zählt vor allem der Farbton Ihrer Längen und Spitzen, damit der Übergang weich bleibt; für einen Topper ist zusätzlich der Ansatz wichtig. Mit einem Foto von Ansatz und Spitzen empfiehlt Andrea den passenden Ton oder ein Ombré-Stück."
+          },
+          {
+            "q": "Kann ich mein Stück vor dem Versand noch einmal bei Tageslicht sehen?",
+            "a": "Ja. Bei einer Bestellung können Sie kostenlos ein kurzes Tageslichtvideo Ihres Stücks (ca. 10 Sekunden) per WhatsApp wählen, bevor das Paket verschickt wird."
+          }
+        ]
       }
     },
     "terms": {
@@ -1781,7 +2039,8 @@
     "buyAt": "Sofort bestellbar für {price}",
     "askJump": "Foto senden und Empfehlung erhalten",
     "tableAll": "Ganze Tabelle zeigen",
-    "onPage": "Auf dieser Seite"
+    "onPage": "Auf dieser Seite",
+    "faqTitle": "Häufige Fragen zu diesem Thema"
   },
   "faqPage": {
     "metaTitle": "Häufige Fragen zu Bestellung, Versand und Extensions",
@@ -1803,5 +2062,79 @@
     "priceQ": "Was kosten Extensions, Topper und Perücken?",
     "priceA": "Bei Extensions-Packungen stehen Preis und Grundpreis je Kilogramm an jeder Packung. Topper kosten derzeit {topperFrom} bis {topperTo}, Perücken {wigFrom} bis {wigTo}. Der Preis steht an jedem Stück; Umsatzsteuer wird nicht berechnet (§ 19 UStG).",
     "titleEm": "Ihre Fragen, *kurz beantwortet*"
+  },
+  "atelier": {
+    "metaTitle": "Atelier Iserlohn: Extensions, Topper & Perücken",
+    "metaDescription": "HaarManufaktur Andrea’s Fashion Hair in Iserlohn-Letmathe (Flehmestr. 2): Echthaar-Extensions, Topper, Perücken und Maßanfertigungen nach Terminabsprache.",
+    "kicker": "HaarManufaktur · Iserlohn-Letmathe",
+    "title": "Ihr Atelier für *Echthaar* in Iserlohn.",
+    "lead": "In der Flehmestr. 2 in 58642 Iserlohn-Letmathe fertigt Andrea Pereira Da Costa Echthaar-Extensions, Topper, Front-Lace-Perücken und Haarsysteme von Hand – ruhig, persönlich und ohne Laufkundschaft.",
+    "factsTitle": "Das Atelier auf einen Blick",
+    "facts": [
+      {
+        "label": "Adresse",
+        "value": "Flehmestr. 2, 58642 Iserlohn (Letmathe)"
+      },
+      {
+        "label": "Zeiten",
+        "value": "Mo–Fr 10:00–19:00 Uhr, Sa 10:00–14:00 Uhr (nach Terminabsprache)"
+      },
+      {
+        "label": "Sprachen",
+        "value": "Persönliche Beratung auf Deutsch und Portugiesisch"
+      },
+      {
+        "label": "Einzugsgebiet",
+        "value": "Iserlohn, Letmathe, Hemer, Menden, Hagen, Schwerte, Altena, Lüdenscheid und ganz Sauerland"
+      },
+      {
+        "label": "Sortiment",
+        "value": "Echthaar-Extensions (7 Techniken), Topper, Front-Lace-Perücken, Pony, Haarsysteme und Maßanfertigung"
+      },
+      {
+        "label": "Bestellung",
+        "value": "Privatverkauf direkt aus der Manufaktur – vor Ort in Iserlohn oder mit DHL-Versand"
+      }
+    ],
+    "visitTitle": "Was Sie im Atelier erwartet",
+    "visitItems": [
+      {
+        "title": "Diskrete Einzeltermine",
+        "text": "Beratungen im Atelier finden nach vorheriger Absprache per WhatsApp, Telefon oder Anfrageformular statt. So haben Sie Ruhe, um Haarstrukturen, Längen und Farbtöne direkt im Tageslicht zu vergleichen."
+      },
+      {
+        "title": "Ehrliche Einschätzung aus eigener Erfahrung",
+        "text": "Andrea arbeitet seit ihrem 19. Lebensjahr mit Haar und trägt selbst ein von Hand gefertigtes Haarteil. Sie sagt offen, welche Technik, Basis oder Länge zu Ihrem Eigenhaar passt – und wovon sie abrät."
+      },
+      {
+        "title": "Sofort verfügbar oder nach Maß",
+        "text": "Viele Haarteile und Extensions liegen fertig im Atelier bereit (Versand ab Lager in 2 bis 5 Werktagen mit DHL). Passt kein fertiges Einzelstück, entsteht eine Maßanfertigung in 15 bis 20 Werktagen."
+      }
+    ],
+    "regionTitle": "Gut erreichbar aus dem Märkischen Kreis, Hagen und dem Sauerland",
+    "regionText": "Das Atelier liegt in Iserlohn-Letmathe (58642) im Märkischen Kreis. Kundinnen und Kunden kommen neben Iserlohn regelmäßig aus Hagen, Hohenlimburg, Hemer, Menden, Schwerte, Altena, Lüdenscheid und dem gesamten Ruhrgebiet. Wer weiter weg wohnt, erhält denselben persönlichen Farbabgleich kostenlos per Tageslichtfoto über WhatsApp oder das Anfrageformular.",
+    "ctaTitle": "Termin im Atelier oder Farbabgleich per Foto",
+    "ctaLead": "Schreiben Sie kurz per WhatsApp, rufen Sie an oder senden Sie eine Anfrage – Sie erhalten eine persönliche Antwort aus dem Atelier.",
+    "ctaPrimary": "Termin anfragen",
+    "ctaSecondary": "Kollektion ansehen",
+    "faqTitle": "Häufige Fragen zum Atelier in Iserlohn",
+    "faqs": [
+      {
+        "q": "Brauche ich für einen Besuch im Atelier in Iserlohn einen Termin?",
+        "a": "Ja, bitte vereinbaren Sie vorab kurz einen Termin per WhatsApp (+49 176 23681585), Telefon oder Anfrageformular. So ist das Atelier während Ihres Besuchs ganz für Sie reserviert."
+      },
+      {
+        "q": "Wo genau liegt Andrea’s Fashion Hair in Iserlohn?",
+        "a": "Das Atelier befindet sich in der Flehmestr. 2 in 58642 Iserlohn (Stadtteil Letmathe) und ist von Iserlohn-Zentrum, Hagen, Hemer, Menden und Schwerte schnell erreichbar."
+      },
+      {
+        "q": "Kann ich Farben und Haarteile auch ohne Besuch in Iserlohn abstimmen?",
+        "a": "Ja. Senden Sie ein Foto Ihres eigenen Haares bei Tageslicht am Fenster per WhatsApp oder Anfrage. Andrea vergleicht den Ton mit den verfügbaren Stücken und gibt eine ehrliche Empfehlung."
+      },
+      {
+        "q": "Ist ein Kauf bei Andrea’s Fashion Hair ein Privatverkauf?",
+        "a": "Ja. Alle Echthaar-Extensions, Topper, Perücken, Haarsysteme und Maßanfertigungen werden im direkten Privatverkauf aus der Manufaktur angeboten – mit transparenter Preisangabe, DHL-Versand und 14 Tagen gesetzlichem Widerrufsrecht bei lagernden Stücken."
+      }
+    ]
   }
 }

@@ -16,7 +16,7 @@ import { GuideMark, GuideTable } from "@/components/ratgeber/GuideTable";
 import { buyKey, cheapestFirst, emph, pieceFacts, ROMAN } from "@/components/ratgeber/shared";
 import { VISIBLE_CATEGORY_IDS, byCategory, isCategoryId } from "@/data/catalog";
 import type { Product } from "@/data/catalog";
-import { GUIDE_TERMS, GUIDE_TOPICS } from "@/data/guide";
+import { GUIDE_TERMS, GUIDE_TOPICS, guidePriceValues } from "@/data/guide";
 import { METHOD_FACTS } from "@/data/methods";
 import { MADE_TO_ORDER_DAYS } from "@/config/shipping";
 import { LOCALE_TAGS } from "@/i18n/locales";
@@ -45,13 +45,17 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/ratgebe
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
   const base = `${siteUrl()}/${locale}`;
+  const sold = await soldSlugs();
+  const priceValues = guidePriceValues(sold, locale);
   const methodName = (id: MethodId) => t(`ext.methods.${id}.name` as "ext.methods.clip.name");
-  const topicText = (slug: string, field: "question" | "answer") => t(`guide.topics.${slug}.${field}` as "guide.topics.genius-weft.question");
+  const topicText = (slug: string, field: "question" | "answer") =>
+    t(`guide.topics.${slug}.${field}` as "guide.topics.genius-weft.question", field === "answer" ? priceValues : undefined);
+  const topicTerm = (slug: string, method: MethodId | null) =>
+    method ? methodName(method) : slug === "double-drawn" ? t("pdp.endsFullLabel") : t(`guide.topics.${slug}.term` as "guide.topics.topper-oder-peruecke.term");
   const techniques = GUIDE_TOPICS.filter((topic) => topic.method);
-  const doubleDrawn = GUIDE_TOPICS.find((topic) => !topic.method)!;
+  const extras = GUIDE_TOPICS.filter((topic) => !topic.method);
 
   // Freie Stücke je Technik (Katalog, ohne verkaufte): Preis „ab“ mit Einheit und Grundpreis desselben Stücks
-  const sold = await soldSlugs();
   const free = byCategory("extensions").filter((p) => !p.sold && !sold.has(p.slug));
   const piecesOf = (id: MethodId) => free.filter((p) => methodOf(p) === id);
   const buyLine = async (pieces: Product[]) => {
@@ -157,7 +161,7 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/ratgebe
           terms: [
             ...GUIDE_TOPICS.map(({ method, slug }) => ({
               description: topicText(slug, "answer"),
-              name: method ? methodName(method) : t("pdp.endsFullLabel"),
+              name: topicTerm(slug, method),
               url: `${base}/ratgeber/${slug}`,
             })),
             ...terms.map((term) => ({ description: term.text, name: term.name, url: `${base}/ratgeber#${term.id}` })),
@@ -261,21 +265,23 @@ export default async function GuidePage({ params }: PageProps<"/[locale]/ratgebe
           </Link>
         </section>
 
-        {/* Weitere Antworten: Double Drawn und die Fragen-Seite, rechts eine Nahaufnahme eines freien Double-Drawn-Stücks */}
+        {/* Weitere Antworten: Double Drawn, Privatverkauf-Ratgeber und die Fragen-Seite */}
         <section aria-labelledby="rg-more-title" className="rg-more" data-solo={ddImage ? undefined : ""} id="rg-more">
           <h2 className="rg-h2" id="rg-more-title">
             {t("guide.moreTitle")}
           </h2>
           <ul className="rg-entries rg-more__list">
-            <li className="rg-entry">
-              <h3 className="rg-row rg-entry__name">
-                <Link className="rg-entry__link" href={`/ratgeber/${doubleDrawn.slug}`}>
-                  {topicText(doubleDrawn.slug, "question")}
-                </Link>
-              </h3>
-              <Arrow />
-              <p className="rg-text rg-entry__text">{firstSentence(topicText(doubleDrawn.slug, "answer"))}</p>
-            </li>
+            {extras.map((extra) => (
+              <li className="rg-entry" key={extra.slug}>
+                <h3 className="rg-row rg-entry__name">
+                  <Link className="rg-entry__link" href={`/ratgeber/${extra.slug}`}>
+                    {topicText(extra.slug, "question")}
+                  </Link>
+                </h3>
+                <Arrow />
+                <p className="rg-text rg-entry__text">{firstSentence(topicText(extra.slug, "answer"))}</p>
+              </li>
+            ))}
             <li className="rg-entry">
               <h3 className="rg-row rg-entry__name">
                 <Link className="rg-entry__link" href="/fragen">

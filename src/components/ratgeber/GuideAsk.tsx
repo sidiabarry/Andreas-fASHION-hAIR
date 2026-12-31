@@ -12,7 +12,7 @@ const STEPS = ["light", "photo", "answer"] as const;
  * der eine Goldknopf der Seite (WhatsApp; ohne Nummer wird das Formular zum Goldknopf), rechts drei Schritte.
  * WhatsApp ist ein externer Dienst: Hinweis sichtbar, Daten fließen erst beim Antippen. Kein h3 (Fragen-Seite: genau 17).
  */
-export async function GuideAsk({ id = "beratung", topic, product }: { id?: string; topic?: "extensions"; product?: string }) {
+export async function GuideAsk({ id = "beratung", topic, product }: { id?: string; topic?: "beratung" | "extensions" | "massanfertigung"; product?: string }) {
   const t = await getTranslations();
   const query: Record<string, string> = {};
   if (topic) query.thema = topic;

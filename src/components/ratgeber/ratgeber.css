@@ -442,6 +442,41 @@ details[open] > summary > .rg-plus::after { transform: rotate(0deg); }
   .rg-term__initial { left: -48px; font-size: 2rem; }
 }
 
+/* ---------- Vertiefende Abschnitte und Themen-FAQ (Privatverkauf-Ratgeber & Atelier Iserlohn) ---------- */
+.rg-sections { display: grid; gap: var(--af-space-6); padding-top: var(--af-space-6); border-top: 1px solid var(--rg-rule); }
+.rg-section { display: grid; gap: var(--af-space-3); }
+.rg-topic-faq { display: grid; gap: var(--af-space-5); margin-top: var(--rg-gap); max-width: 78ch; }
+.rg-topic-faq .af-faq { margin-top: 0; max-width: none; }
+.rg-topic-faq .af-faq summary { min-height: 56px; padding: 10px 0; gap: var(--af-space-4); font: inherit; letter-spacing: 0; }
+.rg-topic-faq .af-faq details p { max-width: var(--af-measure); padding: 0 0 var(--af-space-5); font-size: 1.0625rem; line-height: 1.6; color: var(--af-ink); }
+@media (min-width: 761px) {
+  @supports selector(::details-content) {
+    .rg-topic-faq .af-faq summary { cursor: text; }
+    .rg-topic-faq .af-faq summary .rg-plus { display: none; }
+    .rg-topic-faq .af-faq details::details-content { content-visibility: visible; height: auto; }
+  }
+}
+
+/* ---------- Atelier Iserlohn ---------- */
+.rg-at-head { display: grid; gap: var(--af-space-6); align-items: start; }
+.rg-at-copy { display: grid; justify-items: start; gap: var(--af-space-5); min-width: 0; }
+.rg-at-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--af-space-4) var(--af-space-6); margin-top: var(--af-space-2); }
+.rg-at-portrait { margin: 0; display: grid; gap: var(--af-space-3); min-width: 0; }
+.rg-at-portrait__box { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--af-surface); }
+.rg-at-portrait__box img { object-fit: cover; object-position: 50% 20%; }
+.rg-at-portrait figcaption { display: grid; gap: 2px; }
+.rg-at-band { margin-top: var(--rg-gap); display: grid; gap: var(--rg-head-gap); }
+.rg-at-cards { display: grid; gap: var(--af-space-6); border-top: 1px solid var(--rg-rule); padding-top: var(--af-space-6); }
+.rg-at-card { display: grid; align-content: start; gap: var(--af-space-3); }
+.rg-at-card__head { display: flex; align-items: baseline; gap: var(--af-space-3); }
+.rg-at-region { margin-top: var(--rg-gap); padding-top: var(--rg-head-gap); border-top: 1px solid var(--rg-rule); display: grid; gap: var(--af-space-4); max-width: 72ch; }
+@media (min-width: 901px) {
+  .rg-at-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
+  .rg-at-copy { grid-column: 1 / span 7; padding-right: 24px; }
+  .rg-at-portrait { grid-column: 8 / -1; }
+  .rg-at-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--af-space-6); }
+}
+
 /* ---------- Ruhe: reduzierte Bewegung und Pause-Schalter ---------- */
 /* Der Pause-Schalter bleibt bei Pause sichtbar (Bewegung wieder einschalten); nur bei reduzierter Bewegung entfällt er */
 @media (prefers-reduced-motion: reduce) {
