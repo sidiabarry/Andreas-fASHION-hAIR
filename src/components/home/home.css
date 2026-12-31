@@ -30,15 +30,15 @@
 .h-text { margin: 0; max-width: var(--af-measure); color: var(--af-muted); line-height: 1.65; text-wrap: pretty; }
 .h-note { margin: 0; max-width: var(--af-measure); font-size: 0.875rem; line-height: 1.55; color: var(--af-muted); text-wrap: pretty; }
 
-/* Wort-für-Wort-Eintritt (Words.tsx): Wörter liegen fertig im HTML, CSS bewegt sie einmal */
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-.w__i { display: inline-block; transition: transform 0.7s var(--af-ease); transition-delay: calc(var(--i, 0) * 45ms); }
-.h-js .h-in:not(.is-in) .w__i { transform: translateY(108%); }
+/* Wort-für-Wort-Eintritt (Words.tsx): Wörter bleiben immer lesbar (kein Ausblenden bei schnellem Scrollen/Bots) */
+.w { display: inline-block; vertical-align: top; }
+.w__i { display: inline-block; transition: transform 0.6s var(--af-ease); transition-delay: calc(var(--i, 0) * 35ms); }
+.h-js .h-in:not(.is-in) .w__i { transform: translateY(10px); }
 
-/* Erscheinen beim Hineinscrollen (Reveal.tsx): einmal, 24 px, 600 ms; ohne JS und bei reduzierter Bewegung sofort da */
-.h-in { transition: opacity 0.6s var(--af-ease), transform 0.6s var(--af-ease); }
-.h-js .h-in:not(.is-in) { opacity: 0; transform: translate3d(0, 24px, 0); }
-.h-js .h-in.h-title:not(.is-in) { opacity: 1; transform: none; }
+/* Erscheinen beim Hineinscrollen (Reveal.tsx): nur sanfter Hub (transform), Inhalt bleibt jederzeit bei opacity: 1 sichtbar */
+.h-in { transition: transform 0.6s var(--af-ease); }
+.h-js .h-in:not(.is-in) { transform: translate3d(0, 14px, 0); }
+.h-js .h-in.h-title:not(.is-in) { transform: none; }
 
 /* ---------- Knöpfe: Primär (Tinte), Sekundär (Haarlinie), auf Foto/Dunkel invertiert (Elfenbein); Textlink ---------- */
 .h-btn {

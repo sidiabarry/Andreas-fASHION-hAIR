@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { JsonLd } from "@/components/JsonLd";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { InquiryReference, inquiryReference } from "@/components/forms/InquiryReference";
 import { ContactLinks } from "@/components/site/ContactLinks";
@@ -8,7 +9,8 @@ import { company } from "@/config/company";
 import { toLegalCompany } from "@/config/legal-company";
 import { legalFor } from "@/content/legal-registry";
 import type { Locale } from "@/i18n/locales";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, contactPageJsonLd } from "@/lib/jsonld";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import { INQUIRY_TOPICS } from "@/lib/validation";
 import type { InquiryTopic } from "@/lib/validation";
 import { siteMode } from "@/server/mode";
@@ -16,14 +18,16 @@ import { siteMode } from "@/server/mode";
 export async function generateMetadata({ params }: PageProps<"/[locale]/anfrage">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "inquiry" });
-  return pageMetadata({ description: t("intro.beratung.lead"), locale: locale as Locale, path: "/anfrage", title: t("metaTitle") });
+  return pageMetadata({ description: t("metaDescription"), locale: locale as Locale, path: "/anfrage", title: t("metaTitle") });
 }
 
 export default async function InquiryPage({ params, searchParams }: PageProps<"/[locale]/anfrage">) {
-  const { locale } = await params;
+  const { locale: raw } = await params;
+  const locale = raw as Locale;
   setRequestLocale(locale);
   const query = await searchParams;
   const t = await getTranslations({ locale, namespace: "inquiry" });
+  const tc = await getTranslations({ locale, namespace: "common" });
   const topic: InquiryTopic = INQUIRY_TOPICS.includes(query.thema as InquiryTopic) ? (query.thema as InquiryTopic) : "beratung";
   // Bezugsstück von der Produktseite (?ref=Katalognummer); ohne gültige Nummer gilt der bisherige Freitext ?produkt=
   const reference = inquiryReference(query.ref);
@@ -33,6 +37,20 @@ export default async function InquiryPage({ params, searchParams }: PageProps<"/
 
   return (
     <main className="af-page af-zone-light" data-zone="light">
+      <JsonLd
+        data={contactPageJsonLd({
+          description: t("metaDescription"),
+          locale,
+          name: t("metaTitle"),
+          url: `${siteUrl()}/${locale}/anfrage`,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: tc("home"), path: `/${locale}` },
+          { name: t("metaTitle"), path: `/${locale}/anfrage` },
+        ])}
+      />
       <div className="af-wrap af-pdp">
         <div className="af-stack af-inquiry-intro">
           <p className="af-mono">{t("kicker")}</p>

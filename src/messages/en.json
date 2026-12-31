@@ -3,7 +3,7 @@
     "siteName": "Andrea’s Fashion Hair",
     "claim": "HaarManufaktur",
     "titleTemplate": "%s | Andrea’s Fashion Hair",
-    "defaultTitle": "Andrea’s Fashion Hair | Human hair extensions, toppers, wigs",
+    "defaultTitle": "Andrea’s Fashion Hair: Extensions, Toppers & Wigs",
     "defaultDescription": "Human hair extensions for length and volume, toppers, lace front wigs and hair systems from the atelier in Iserlohn. Handmade, personal advice, DHL shipping.",
     "ogAlt": "Woman with long, dark brown hair against a light wall, beside her the Andrea’s Fashion Hair wordmark and “As if reborn.” (illustrative image, made with AI)"
   },
@@ -99,7 +99,8 @@
     "needsLabel": "What are you looking for?",
     "spotlightPrev": "Previous piece",
     "spotlightNext": "Next piece",
-    "spotlightShow": "Show piece {index} of {total}"
+    "spotlightShow": "Show piece {index} of {total}",
+    "h1": "Andrea’s Fashion Hair – Human hair extensions, toppers and wigs from Iserlohn"
   },
   "home": {
     "whatsappNote": "opens WhatsApp",
@@ -422,9 +423,9 @@
     "askWhatsapp": "Questions about this piece? Message the atelier directly on WhatsApp",
     "askWhatsappShort": "Ask on WhatsApp",
     "stickyLabel": "Quick purchase",
-    "unitPrice": "{amount}\u00a0/\u00a01\u00a0kg",
-    "packSize": "per pack {grams}\u00a0g",
-    "setSize": "set ({pieces} wefts) {grams}\u00a0g",
+    "unitPrice": "{amount} / 1 kg",
+    "packSize": "per pack {grams} g",
+    "setSize": "set ({pieces} wefts) {grams} g",
     "imageAltStaged": "{name}, {subtitle}: AI-assisted staged studio image",
     "imageNoteRelit": "Lighting and background edited with AI.",
     "imageNoteStaged": "Mannequin shown with AI, hair colour matched to the real piece.",
@@ -438,11 +439,11 @@
       "title": "Properties at a glance",
       "method": "Method",
       "length": "Length",
-      "lengthValue": "{cm}\u00a0cm",
+      "lengthValue": "{cm} cm",
       "pack": "Pack",
       "set": "Set",
-      "packValue": "{grams}\u00a0g",
-      "setValue": "{pieces} wefts, {grams}\u00a0g",
+      "packValue": "{grams} g",
+      "setValue": "{pieces} wefts, {grams} g",
       "color": "Colour",
       "texture": "Texture",
       "base": "Base",
@@ -688,7 +689,8 @@
     "contactPerson": "Contact person",
     "salonNote": "Salons receive an individual offer. The shop's terms apply to consumers.",
     "country": "Delivery country",
-    "countryHint": "For countries outside the EU, you'll receive the shipping costs and delivery time before you order."
+    "countryHint": "For countries outside the EU, you'll receive the shipping costs and delivery time before you order.",
+    "metaDescription": "Personal advice on human hair extensions, toppers, wigs and made-to-measure pieces from Iserlohn. Free colour matching – direct reply from Andrea."
   },
   "about": {
     "metaTitle": "About Andrea Pereira Da Costa",
@@ -783,7 +785,7 @@
   },
   "contact": {
     "metaTitle": "Contact",
-    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Germany. Phone, e-mail, WhatsApp and opening hours of the atelier.",
+    "metaDescription": "Andrea’s Fashion Hair, Flehmestr. 2, 58642 Iserlohn, Germany: phone, e-mail, WhatsApp and opening hours for personal consultations by appointment.",
     "kicker": "Get in touch",
     "title": "We look forward to hearing from you.",
     "lead": "Write to us, call us or visit the atelier by appointment.",
@@ -834,7 +836,8 @@
     "newsTitle": "See new pieces first",
     "newsNote": "Every hairpiece exists only once. The atelier shows new pieces first on Instagram.",
     "extensionsHub": "Extensions: methods and advice",
-    "guide": "Guide"
+    "guide": "Guide",
+    "atelierIserlohn": "Atelier in Iserlohn"
   },
   "newsletter": {
     "lead": "Every hairpiece exists once. We will write to you as soon as a new one is finished.",
@@ -887,7 +890,7 @@
     "privacyDescription": "How Andrea’s Fashion Hair handles your data.",
     "termsDescription": "Terms and conditions of Andrea’s Fashion Hair.",
     "withdrawalDescription": "Cancellation policy and model withdrawal form.",
-    "shippingDescription": "Shipping costs, delivery times and payment at Andrea’s Fashion Hair.",
+    "shippingDescription": "DHL shipping from €6.00 (free from €150.00 in Germany), delivery in 2–5 working days, payment by bank transfer (GiroCode) or PayPal.",
     "withdrawCta": "Withdraw from contract"
   },
   "notFound": {
@@ -1724,6 +1727,261 @@
       "double-drawn": {
         "question": "What does double drawn mean?",
         "answer": "Double drawn means that the shorter hairs are sorted out of the hair bundle in a second pass, so almost all hairs reach the bottom. The ends are therefore nearly as full as the top; with naturally tapered hair, the shorter hairs stay in the bundle and the lengths end softly."
+      },
+      "topper-oder-peruecke": {
+        "term": "Topper or wig",
+        "question": "Topper or wig: which suits me best?",
+        "answer": "A human hair topper adds volume to thinning hair at the parting and crown using clips attached to your own hair; a lace front wig covers the entire head and creates a complete hairline. Which option fits better depends on how much of your own hair remains at the sides and back.",
+        "facts": [
+          {
+            "label": "Topper",
+            "value": "Partial hairpiece for crown and parting; your own hair remains visible at the sides"
+          },
+          {
+            "label": "Wig",
+            "value": "Full coverage (lace front) for the entire head and a new front hairline"
+          },
+          {
+            "label": "Attachment",
+            "value": "Topper clips into your own hair; wig sits as a full cap"
+          },
+          {
+            "label": "Price range",
+            "value": "Toppers {topperFrom} to {topperTo}; lace front wigs {wigFrom} to {wigTo}"
+          }
+        ],
+        "sections": [
+          {
+            "title": "When a human hair topper is the better fit",
+            "text": "If hair has thinned along the parting or crown while enough hair remains at the sides and nape to anchor clips, a topper feels especially light. A nano-skin base lets you place the parting freely so the topper blends naturally into your own lengths."
+          },
+          {
+            "title": "When a lace front wig makes more sense",
+            "text": "If you want full coverage across the whole head, have very short hair, or wish to choose hairline, shade and length completely anew, a lace front wig provides a more secure fit without needing your own hair for clips."
+          },
+          {
+            "title": "Choosing the right base size",
+            "text": "Every topper in the shop lists its exact base measurements (e.g. 11 × 9 cm). The base should be slightly wider than the thinning area so the clips grip securely in fuller hair. If you are unsure, a quick daylight photo helps clarify."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Do I need my own hair to wear a clip topper?",
+            "a": "Yes. A clip topper attaches with small clips to your own hair around the thinning zone. If there is very little hair in that area, a lace front wig usually sits more securely."
+          },
+          {
+            "q": "Does a topper feel different from a wig in daily wear?",
+            "a": "A topper covers only the top of the head, leaving the sides and nape open and airy. A lace front wig encloses the full head and offers complete coverage in return."
+          },
+          {
+            "q": "Can I try a topper or wig at home?",
+            "a": "Yes. Ready-to-ship one-of-a-kind pieces carry the statutory 14-day right of withdrawal from delivery. Made-to-measure pieces are excluded because they are crafted specifically to your specifications."
+          }
+        ]
+      },
+      "echthaar-topper-kosten": {
+        "term": "Topper pricing",
+        "question": "How much does a handmade human hair topper cost?",
+        "answer": "Handmade human hair toppers at Andrea’s Fashion Hair currently cost between {topperFrom} and {topperTo} (one-of-a-kind pieces in stock, no VAT charged under § 19 German UStG). The price depends mainly on hair length, base size, texture and the handwork required to inject individual strands.",
+        "facts": [
+          {
+            "label": "Shop range",
+            "value": "{topperFrom} to {topperTo} (one-of-a-kind atelier pieces)"
+          },
+          {
+            "label": "VAT status",
+            "value": "Small business under § 19 UStG – no VAT charged"
+          },
+          {
+            "label": "Shipping (DE)",
+            "value": "Free DHL shipping from €150.00 in Germany (2–5 working days)"
+          },
+          {
+            "label": "Made to measure",
+            "value": "Fixed quote upfront according to your specifications ({mFrom}–{mTo} working days)"
+          }
+        ],
+        "sections": [
+          {
+            "title": "What determines the price of a human hair topper",
+            "text": "Longer, fuller raw human hair is rarer and costlier than shorter lengths. Hand-injecting single strands into a thin nano-skin base for a free parting adds many hours of careful craftsmanship, as do larger bases and multi-tonal shades."
+          },
+          {
+            "title": "In-stock one-of-a-kind piece vs. custom order",
+            "text": "Ready toppers in the collection carry a fixed shop price and reach addresses in Germany in 2 to 5 working days via DHL. If your shade, length or base size is not currently in stock, you receive a transparent quote for a custom piece before work begins."
+          },
+          {
+            "title": "Direct private sale without automatic charges",
+            "text": "All pieces are sold directly from the atelier in Iserlohn. Payment is made after placing the order via bank transfer (QR code) or PayPal – either right away or after Andrea’s personal confirmation."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Are there extra shipping costs on a topper within Germany?",
+            "a": "No. Every human hair topper is above the €150.00 threshold, so DHL shipping within Germany is free. Shipping to other EU countries is a flat €15.00."
+          },
+          {
+            "q": "Why does a handmade human hair topper cost more than synthetic hair?",
+            "a": "Human hair reflects daylight naturally, can be gently styled like your own hair and lasts significantly longer with proper care than synthetic fibre. Each strand is also worked into the base by hand."
+          },
+          {
+            "q": "When do I pay for my order?",
+            "a": "Only after submitting your order – by bank transfer (QR code) or PayPal, either immediately or after receiving personal order confirmation from the atelier."
+          }
+        ]
+      },
+      "echthaar-pflege": {
+        "term": "Human hair care",
+        "question": "How do I care for human hair toppers, wigs and extensions?",
+        "answer": "Human hair toppers, wigs and extensions need mild, alcohol-free moisturising care, gentle detangling from ends to roots and air drying whenever possible. Because the hair no longer receives natural oils from the scalp, it dries out faster than growing hair.",
+        "facts": [
+          {
+            "label": "Washing",
+            "value": "Wash only when needed with mild shampoo; stroke gently, never rub"
+          },
+          {
+            "label": "Brushing",
+            "value": "Always detangle slowly from the tips upward toward the root"
+          },
+          {
+            "label": "Heat",
+            "value": "Air dry when possible; always apply heat protectant before styling tools"
+          },
+          {
+            "label": "Storage",
+            "value": "Remove toppers and wigs at night and store loosely on a stand"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Washing gently to prevent tangles",
+            "text": "Detangle the hairpiece or extensions carefully before washing. Use lukewarm water and a mild shampoo in the direction of hair growth without folding or rubbing the base. Apply hydrating conditioner or masks only to lengths and ends so clips, tapes or the fine base stay secure."
+          },
+          {
+            "title": "Daily wear, sleeping and heat styling",
+            "text": "Remove clip-in extensions, toppers and wigs before sleeping so pillow friction does not wear down the hair or pull on clips. Fixed extensions (wefts, tapes, bondings) are best braided loosely at night. Keep heat tools at low temperatures with heat protectant."
+          },
+          {
+            "title": "Personal care guidance from the atelier",
+            "text": "Small details vary between straight, wavy and curly textures and attachment methods. Andrea gladly shares personal care instructions for your specific piece via WhatsApp or during consultation."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How often should I wash a human hair topper or wig?",
+            "a": "Far less often than your own hair – usually every 8 to 12 wears or when styling residue builds up. Over-washing strips moisture unnecessarily."
+          },
+          {
+            "q": "Can I blow-dry or curl human hair extensions and toppers?",
+            "a": "Yes, because it is 100 % human hair it can be styled gently. Always use heat protectant, choose moderate temperatures and keep heat away from tapes, bondings and the fine base."
+          },
+          {
+            "q": "Can I sleep wearing a clip topper or clip-in extensions?",
+            "a": "We advise against it. Clips can tug on your own hair overnight and friction shortens the lifespan of the piece. Taking it off at night takes only a few seconds."
+          }
+        ]
+      },
+      "haarsystem-maenner": {
+        "term": "Men’s hair system",
+        "question": "What is a micro-skin hair system for men?",
+        "answer": "A men’s hair system (hair prosthesis) is a lightweight human hair piece built on an ultra-thin micro-skin or nano-skin base, fitted to the top of the head and secured with suitable skin adhesive or tape. It creates a natural parting and hairline without surgical intervention.",
+        "facts": [
+          {
+            "label": "Base",
+            "value": "Ultra-thin micro-skin / nano-skin designed for a natural-looking hairline"
+          },
+          {
+            "label": "Hair",
+            "value": "100 % human hair, matched in shade and length to your own side hair"
+          },
+          {
+            "label": "Price range",
+            "value": "Currently {menFrom} to {menTo} in the shop (in stock or custom)"
+          },
+          {
+            "label": "Made to measure",
+            "value": "Custom dimensions, colour and density in {mFrom} to {mTo} working days"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Construction and natural fit",
+            "text": "The thin micro-skin base lies flat against the scalp. Individual strands are worked into the base so you can style the parting flexibly and blend the transition smoothly into your own hair at the sides and back."
+          },
+          {
+            "title": "In stock or made to measure?",
+            "text": "Selected men’s hair systems are available directly from stock (DHL delivery in 2 to 5 working days in Germany). If you require a specific shade, grey percentage, density or exact measurement, the atelier crafts a custom piece in 15 to 20 working days."
+          },
+          {
+            "title": "Discreet consultation via WhatsApp or in Iserlohn",
+            "text": "Many men prefer starting with a brief message via WhatsApp or e-mail. Share a daylight photo or your measurements – or arrange a private one-to-one appointment in the atelier in Iserlohn."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is a men’s hair system attached?",
+            "a": "Depending on base type and routine, the hair system is secured with skin-friendly tape or liquid adhesive. Andrea gladly discusses which method suits your skin and lifestyle best."
+          },
+          {
+            "q": "Can hair density or subtle grey tones be customised?",
+            "a": "Yes. With a made-to-measure order, shade, texture, density and base dimensions are tailored to match your own side hair. Production takes 15 to 20 working days."
+          },
+          {
+            "q": "Is an in-person consultation in Iserlohn discreet?",
+            "a": "Yes. Appointments at Flehmestr. 2 in Iserlohn are strictly private one-to-one sessions with no walk-in shopfront or waiting room."
+          }
+        ]
+      },
+      "haarfarbe-bestimmen": {
+        "term": "Photo colour match",
+        "question": "How do I find the right hair colour from a photo?",
+        "answer": "For an accurate colour match, photograph your own hair in indirect daylight next to a window – with no flash, no indoor lamps and no filters. Andrea compares your photo directly against the real pieces in the atelier in Iserlohn and tells you honestly which shade fits.",
+        "facts": [
+          {
+            "label": "Lighting",
+            "value": "Indirect daylight near a window – no flash, no warm artificial light"
+          },
+          {
+            "label": "Angle",
+            "value": "Lengths for extensions; crown and parting as well for toppers"
+          },
+          {
+            "label": "Cost",
+            "value": "Free and without obligation before you order"
+          },
+          {
+            "label": "How",
+            "value": "Via WhatsApp, the on-device hair colour matcher in the shop or enquiry form"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Why screen colours alone can mislead",
+            "text": "Every phone and monitor renders warm golden, copper or ash undertones slightly differently. Indoor bathroom bulbs make even cool ash blonde look yellowish. Natural window daylight reveals your true undertone most accurately."
+          },
+          {
+            "title": "How to take an ideal photo in 30 seconds",
+            "text": "Stand sideways next to a window, turn off flash and beauty filters, and photograph your hair down from behind or slightly to the side – plus the crown if you are choosing a topper. If your roots differ from your ends, include both."
+          },
+          {
+            "title": "Double reassurance before shipping",
+            "text": "Start with the local hair matcher in the collection (no image leaves your device). For final certainty, send your daylight photo via WhatsApp – and at checkout you can request a free 10-second daylight video of your exact piece before dispatch."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the colour consultation by photo cost anything?",
+            "a": "No. Personal colour matching via daylight photo on WhatsApp or following an enquiry is completely free and non-binding."
+          },
+          {
+            "q": "What if my roots are darker than my ends?",
+            "a": "For extensions, the shade of your mid-lengths and ends matters most for a smooth blend; for a topper, the root shade counts too. Showing both lets Andrea recommend the right shade or an ombré piece."
+          },
+          {
+            "q": "Can I see my piece in daylight before it ships?",
+            "a": "Yes. At checkout you can opt into a free short daylight video (around 10 seconds) of your piece via WhatsApp before the parcel leaves the atelier."
+          }
+        ]
       }
     },
     "terms": {
@@ -1781,7 +2039,8 @@
     "buyAt": "Ready to order for {price}",
     "askJump": "Send a photo and get a recommendation",
     "tableAll": "Show the full table",
-    "onPage": "On this page"
+    "onPage": "On this page",
+    "faqTitle": "Frequently asked questions on this topic"
   },
   "faqPage": {
     "metaTitle": "Frequently asked questions on ordering, shipping and extensions",
@@ -1803,5 +2062,79 @@
     "priceQ": "What do extensions, toppers and wigs cost?",
     "priceA": "For extension packs, the price and the base price per kilogram are shown on every pack. Toppers currently cost {topperFrom} to {topperTo}, wigs {wigFrom} to {wigTo}. The price is shown on every piece; no VAT is charged (§ 19 UStG).",
     "titleEm": "Your questions, *briefly answered*"
+  },
+  "atelier": {
+    "metaTitle": "Atelier in Iserlohn: Extensions, Toppers & Wigs",
+    "metaDescription": "HaarManufaktur Andrea’s Fashion Hair in Iserlohn-Letmathe (Flehmestr. 2): handmade human hair extensions, toppers, wigs and custom pieces by appointment.",
+    "kicker": "HaarManufaktur · Iserlohn-Letmathe",
+    "title": "Your atelier for *human hair* in Iserlohn.",
+    "lead": "At Flehmestr. 2 in 58642 Iserlohn-Letmathe, Andrea Pereira Da Costa handcrafts human hair extensions, toppers, lace front wigs and hair systems – calm, personal and strictly by appointment.",
+    "factsTitle": "The atelier at a glance",
+    "facts": [
+      {
+        "label": "Address",
+        "value": "Flehmestr. 2, 58642 Iserlohn (Letmathe), Germany"
+      },
+      {
+        "label": "Hours",
+        "value": "Mon–Fri 10:00–19:00, Sat 10:00–14:00 (by appointment)"
+      },
+      {
+        "label": "Languages",
+        "value": "Personal consultation in German and Portuguese"
+      },
+      {
+        "label": "Region",
+        "value": "Iserlohn, Letmathe, Hemer, Menden, Hagen, Schwerte, Altena, Lüdenscheid and the Sauerland"
+      },
+      {
+        "label": "Range",
+        "value": "Human hair extensions (7 techniques), toppers, lace front wigs, fringes, men’s hair systems and made-to-measure"
+      },
+      {
+        "label": "Purchase",
+        "value": "Direct private sale from the manufactory – in person in Iserlohn or shipped via DHL"
+      }
+    ],
+    "visitTitle": "What to expect in the atelier",
+    "visitItems": [
+      {
+        "title": "Discreet private appointments",
+        "text": "Consultations take place individually by prior appointment via WhatsApp, phone or enquiry form. You can compare hair textures, lengths and shades calmly in natural daylight."
+      },
+      {
+        "title": "Honest advice from lived experience",
+        "text": "Andrea has worked with hair since age 19 and wears a handmade hairpiece herself. She tells you openly which method, base or length suits your own hair – and what she would avoid."
+      },
+      {
+        "title": "Ready to ship or made to measure",
+        "text": "Many one-of-a-kind pieces and extension packs are ready in the atelier (DHL delivery in 2 to 5 working days in Germany). If no ready piece fits, a custom piece is crafted in 15 to 20 working days."
+      }
+    ],
+    "regionTitle": "Easy to reach from Hagen, Märkischer Kreis and the Sauerland",
+    "regionText": "The atelier is located in Iserlohn-Letmathe (58642) in the Märkischer Kreis district. Clients visit from Iserlohn, Hagen, Hohenlimburg, Hemer, Menden, Schwerte, Altena, Lüdenscheid and across North Rhine-Westphalia. If you live further away, you receive the same personal daylight colour match free of charge via WhatsApp or the enquiry form.",
+    "ctaTitle": "Atelier appointment or daylight colour match",
+    "ctaLead": "Message via WhatsApp, call or send an enquiry – you will receive a personal reply directly from the atelier.",
+    "ctaPrimary": "Request an appointment",
+    "ctaSecondary": "View collection",
+    "faqTitle": "Questions about the atelier in Iserlohn",
+    "faqs": [
+      {
+        "q": "Do I need an appointment to visit the atelier in Iserlohn?",
+        "a": "Yes, please book an appointment in advance via WhatsApp (+49 176 23681585), phone or the enquiry form so the atelier is reserved privately for your visit."
+      },
+      {
+        "q": "Where exactly is Andrea’s Fashion Hair located?",
+        "a": "The atelier is at Flehmestr. 2, 58642 Iserlohn (Letmathe), easy to reach from central Iserlohn, Hagen, Hemer, Menden and Schwerte."
+      },
+      {
+        "q": "Can I match colours and pieces without visiting Iserlohn?",
+        "a": "Yes. Send a daylight photo of your hair next to a window via WhatsApp or the enquiry form. Andrea compares the shade directly with the pieces in stock and gives an honest recommendation."
+      },
+      {
+        "q": "Are purchases at Andrea’s Fashion Hair direct private sales?",
+        "a": "Yes. All human hair extensions, toppers, wigs, hair systems and made-to-measure pieces are sold directly as private sales with transparent pricing, DHL shipping and the statutory 14-day right of withdrawal on in-stock items."
+      }
+    ]
   }
 }

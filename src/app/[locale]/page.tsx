@@ -145,6 +145,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     : null;
   const cover: CoverTexts = {
     aiNote: t("hero.aiNote"),
+    h1: t("hero.h1"),
     thumbNote: t("hero.thumbNote"),
     thumbNoteShort: t("hero.thumbNoteShort"),
     ask: whatsappHref ? { href: whatsappHref, label: t("product.askWhatsappShort"), note: whatsappNote } : null,

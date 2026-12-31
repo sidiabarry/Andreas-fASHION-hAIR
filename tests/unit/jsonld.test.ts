@@ -7,6 +7,9 @@ import { getProductById, productText, unitInfo } from "@/data/catalog";
 import { GUIDE_PUBLISHED, GUIDE_UPDATED } from "@/data/guide";
 import type { Locale } from "@/i18n/locales";
 import {
+  collectionPageJsonLd,
+  contactPageJsonLd,
+  customServiceJsonLd,
   faqJsonLd,
   guideArticleJsonLd,
   guideTermSetId,
@@ -173,4 +176,44 @@ test("Ratgeber: Artikel mit Datum wie sichtbar, Beschreibung = erster Satz, Begr
   assertClean(set);
   assert.equal(set["@id"], guideTermSetId("pt"));
   assert.equal(set.hasDefinedTerm[0].inDefinedTermSet, set["@id"]);
+});
+
+test("Local/Entity-SEO: GeoCoordinates, areaServed, knowsAbout sowie CollectionPage, Service und ContactPage", () => {
+  const org = roundtrip(organizationJsonLd({ aboutUrl: "https://example.org/de/ueber-andrea", description: "Text", priceRange: "54–590 €", slogan: "Claim" }));
+  assertClean(org);
+  assert.equal(org.geo?.["@type"], "GeoCoordinates");
+  assert.ok(typeof org.geo?.latitude === "number" && typeof org.geo?.longitude === "number");
+  assert.ok(Array.isArray(org.areaServed) && org.areaServed.length >= 6);
+  assert.ok(Array.isArray(org.knowsAbout) && org.knowsAbout.includes("Haartopper"));
+
+  const col = roundtrip(
+    collectionPageJsonLd({
+      description: "Alle Stücke.",
+      items: [{ name: "Topper", url: "https://example.org/de/produkt/topper" }],
+      locale: "de",
+      name: "Kollektion",
+      url: "https://example.org/de/kollektion",
+    }),
+  );
+  assertClean(col);
+  assert.equal(col["@type"], "CollectionPage");
+  assert.equal(col.mainEntity.numberOfItems, 1);
+
+  const svc = roundtrip(
+    customServiceJsonLd({
+      description: "Nach Maß.",
+      locale: "de",
+      name: "Maßanfertigung",
+      serviceType: "Maßanfertigung",
+      url: "https://example.org/de/massanfertigung",
+    }),
+  );
+  assertClean(svc);
+  assert.equal(svc["@type"], "Service");
+  assert.equal(svc.provider["@id"], ids.business());
+
+  const contact = roundtrip(contactPageJsonLd({ description: "Anfrage.", locale: "de", name: "Anfrage", url: "https://example.org/de/anfrage" }));
+  assertClean(contact);
+  assert.equal(contact["@type"], "ContactPage");
+  assert.equal(contact.mainEntity["@id"], ids.business());
 });

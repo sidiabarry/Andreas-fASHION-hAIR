@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/:locale(de|en|es|pt)", headers: [{ key: "Vary", value: "Accept" }] },
+      { source: "/:locale(de|en|es|pt)/:path*", headers: [{ key: "Vary", value: "Accept" }] },
       {
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],

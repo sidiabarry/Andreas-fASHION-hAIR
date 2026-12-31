@@ -22,7 +22,7 @@ import { CustomStrip } from "@/components/product/CustomStrip";
 import type { CategoryId, Product } from "@/data/catalog";
 import type { Locale } from "@/i18n/locales";
 import { getPathname, Link } from "@/i18n/navigation";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/jsonld";
 import {
   COLOR_GROUP_IDS,
   colorGroupOf,
@@ -37,7 +37,7 @@ import {
 } from "@/lib/collection";
 import { hairColorHex } from "@/lib/hair-colors";
 import { formatPrice } from "@/lib/money";
-import { extensionsFromPrice, pageMetadata } from "@/lib/seo";
+import { extensionsFromPrice, pageMetadata, siteUrl } from "@/lib/seo";
 import { parseBaseCm, parseLengthCm } from "@/lib/units";
 import { soldSlugs } from "@/server/sold";
 
@@ -199,6 +199,10 @@ export default async function CollectionPage({ params, searchParams }: PageProps
     </>
   );
 
+  const pageTitle = category ? t(`categories.${category}.label`) : t("collection.title");
+  const pageDesc = category === "extensions" ? t("collection.leadExtensions") : category ? t(`categories.${category}.caption`) : t("collection.lead");
+  const pageUrl = `${siteUrl()}/${locale}/kollektion${category ? `?kategorie=${category}` : ""}`;
+
   return (
     <main className="af-page af-page--zoned af-page--kollektion" data-zone="light">
       <JsonLd
@@ -208,6 +212,20 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           ...(category ? [{ name: t(`categories.${category}.label`), path: `/${locale}/kollektion?kategorie=${category}` }] : []),
         ])}
       />
+      {!filtered && list.length > 0 ? (
+        <JsonLd
+          data={collectionPageJsonLd({
+            description: pageDesc,
+            items: list.map((p) => {
+              const pt = productText(p, locale);
+              return { name: `${pt.name}, ${pt.subtitle}`, url: `${siteUrl()}/${locale}/produkt/${p.slug}` };
+            }),
+            locale,
+            name: pageTitle,
+            url: pageUrl,
+          })}
+        />
+      ) : null}
       <div className="af-wrap kf-head">
         <h1 className="af-h1 af-shop-title">{category ? t(`categories.${category}.label`) : t("collection.title")}</h1>
         <div className="kf-intro kf-intro--top">{intro}</div>
@@ -260,7 +278,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
                   {stage ? <p className="af-mono af-stagenote">{t(`cat.stage${stage === "spot" ? "Spot" : stage === "duel" ? "Duel" : "Trio"}`)}</p> : null}
                   <CatalogGrid
                     className={`af-grid${stage ? ` af-grid--${stage}` : ""}`}
-                    items={list.map((product, index) => ({ node: <ProductCard locale={locale} priority={index < 2} product={product} sold={sold.has(product.slug)} />, slug: product.slug }))}
+                    items={list.map((product, index) => ({ node: <ProductCard locale={locale} priority={index < 8} product={product} sold={sold.has(product.slug)} />, slug: product.slug }))}
                     pause={stage || !pauseInGrid ? undefined : { after: pauseAfter, node: <CustomStrip /> }}
                   />
                 </>

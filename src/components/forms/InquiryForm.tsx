@@ -105,7 +105,7 @@ export function InquiryForm({
       required
       requiredLabel={t("common.required")}
     >
-      {(p) => <textarea {...p} className="af-ui-field" maxLength={1600} placeholder={t(`inquiry.intro.${topic}.hint`)} />}
+      {(p) => <textarea {...p} className="af-ui-field" maxLength={1600} placeholder={t(`inquiry.intro.${topic}.hint`)} rows={5} />}
     </Field>
     {/* Freiwillig, nicht vorausgewählt: ganze Anfrage zusätzlich per Telegram (Datenschutzerklärung, Abschnitt Telegram).
         Einzige echte Einwilligung im Formular (Art. 6 Abs. 1 lit. a, Art. 49 Abs. 1 lit. a DSGVO). */}

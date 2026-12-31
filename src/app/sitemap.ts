@@ -5,7 +5,25 @@ import { GUIDE_TOPICS, GUIDE_UPDATED } from "@/data/guide";
 import { FALLBACK_LOCALE, LOCALES } from "@/i18n/locales";
 import { siteUrl } from "@/lib/seo";
 
-const STATIC = ["", "/extensions", "/massanfertigung", "/kollektion", "/anfrage", "/ueber-andrea", "/kontakt", "/fragen", "/versand-und-zahlung", "/impressum", "/datenschutz", "/agb", "/widerruf", "/widerruf/erklaeren"];
+const SITE_UPDATED = "2026-12-31";
+const STATIC_UPDATED = new Set(["", "/extensions", "/massanfertigung", "/kollektion", "/atelier-iserlohn", "/anfrage", "/ueber-andrea", "/kontakt", "/fragen", "/versand-und-zahlung"]);
+const STATIC = [
+  "",
+  "/extensions",
+  "/massanfertigung",
+  "/kollektion",
+  "/atelier-iserlohn",
+  "/anfrage",
+  "/ueber-andrea",
+  "/kontakt",
+  "/fragen",
+  "/versand-und-zahlung",
+  "/impressum",
+  "/datenschutz",
+  "/agb",
+  "/widerruf",
+  "/widerruf/erklaeren",
+];
 
 type Entry = { path: string; images?: string[]; lastModified?: string };
 
@@ -17,7 +35,7 @@ type Entry = { path: string; images?: string[]; lastModified?: string };
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   const entries: Entry[] = [
-    ...STATIC.map((path) => ({ path })),
+    ...STATIC.map((path) => ({ ...(STATIC_UPDATED.has(path) ? { lastModified: SITE_UPDATED } : {}), path })),
     // Ratgeber mit dem sichtbaren Datum der letzten inhaltlichen Änderung (src/data/guide.ts)
     { lastModified: GUIDE_UPDATED, path: "/ratgeber" },
     ...GUIDE_TOPICS.map(({ slug }) => ({ lastModified: GUIDE_UPDATED, path: `/ratgeber/${slug}` })),

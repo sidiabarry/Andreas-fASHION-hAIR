@@ -35,6 +35,8 @@ export type Company = {
     country: string;
     countryCode: string;
   };
+  /** Geprüfte Koordinaten des Ateliers (OpenStreetMap, Flehmestr. 2, 58642 Iserlohn). */
+  geo?: { latitude: number; longitude: number } | null;
   phone: string;
   /** Telefonnummer im Format für tel:-Links */
   phoneHref: string;
@@ -89,6 +91,8 @@ export const company: Company = {
     country: "Deutschland",
     countryCode: "DE",
   },
+  // OpenStreetMap Nominatim (way 224689357: 2, Flehmestraße, Letmathe, 58642 Iserlohn).
+  geo: { latitude: 51.365557, longitude: 7.619844 },
   phone: "+49 176 23681585",
   phoneHref: "+4917623681585",
   // Vom Auftraggeber als öffentliche Kontaktadresse festgelegt (11/2026, digitale Visitenkarte).

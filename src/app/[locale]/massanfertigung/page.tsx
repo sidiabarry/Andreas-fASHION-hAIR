@@ -11,8 +11,8 @@ import { deliveryParams } from "@/config/shipping";
 import { toLegalCompany } from "@/config/legal-company";
 import { legalFor } from "@/content/legal-registry";
 import type { Locale } from "@/i18n/locales";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, customServiceJsonLd } from "@/lib/jsonld";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import { siteMode } from "@/server/mode";
 
 import "./massanfertigung.css";
@@ -48,6 +48,15 @@ export default async function CustomPage({ params, searchParams }: PageProps<"/[
           { name: t("common.home"), path: `/${locale}` },
           { name: t("custom.title"), path: `/${locale}/massanfertigung` },
         ])}
+      />
+      <JsonLd
+        data={customServiceJsonLd({
+          description: t("custom.lead"),
+          locale,
+          name: t("custom.metaTitle"),
+          serviceType: t("custom.kicker"),
+          url: `${siteUrl()}/${locale}/massanfertigung`,
+        })}
       />
       {/* Handy: Titel, gleich danach der Assistent, dann Lieferzeit und direkter Kontakt.
           Ab 981 px: links Titel und Hinweise (stehen beim Ausfüllen), rechts der Assistent. */}

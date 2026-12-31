@@ -47,6 +47,14 @@ export function organizationJsonLd(input: { description: string; slogan: string;
       streetAddress: company.address.street,
     },
     alternateName: FORMER_NAME,
+    areaServed: [
+      { "@type": "City", name: "Iserlohn" },
+      { "@type": "AdministrativeArea", name: "Märkischer Kreis" },
+      { "@type": "City", name: "Hagen" },
+      { "@type": "AdministrativeArea", name: "Sauerland" },
+      { "@type": "AdministrativeArea", name: "Nordrhein-Westfalen" },
+      ...ORDER_COUNTRIES.map((code) => ({ "@type": "Country", name: code })),
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       // Deutsch und Portugiesisch laut docs/ANDREA-GESCHICHTE.md (Rio de Janeiro, Deutsch als Zweitsprache)
@@ -59,8 +67,21 @@ export function organizationJsonLd(input: { description: string; slogan: string;
     description: input.description,
     email: company.email,
     founder: { "@type": "Person", "@id": ids.founder(), name: FOUNDER_NAME, url: input.aboutUrl },
+    ...(company.geo
+      ? { geo: { "@type": "GeoCoordinates", latitude: company.geo.latitude, longitude: company.geo.longitude } }
+      : {}),
     // Echtes Foto der Inhaberin im Atelier; das Titelbild der Startseite ist ein KI-Symbolbild und zeigt nicht das Geschäft
     image: `${base}/assets/og/andreia.jpg`,
+    knowsAbout: [
+      "Echthaar-Extensions",
+      "Haartopper",
+      "Front-Lace-Perücken",
+      "Pony-Haarteile",
+      "Haarsysteme für Männer",
+      "Maßanfertigung von Haarteilen",
+      "Nano-Skin-Basis",
+      "Double Drawn Echthaar",
+    ],
     logo: `${base}/icon-512.png`,
     name: company.brandName,
     openingHoursSpecification: company.openingHours
@@ -369,5 +390,73 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
     "@context": SCHEMA,
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({ "@type": "ListItem", item: `${base}${item.path}`, name: item.name, position: index + 1 })),
+  };
+}
+
+/** Kollektion und Kategorieseiten: CollectionPage + ItemList der sichtbaren Stücke. */
+export function collectionPageJsonLd(input: {
+  locale: Locale;
+  url: string;
+  name: string;
+  description: string;
+  items: { name: string; url: string }[];
+}) {
+  return {
+    "@context": SCHEMA,
+    "@type": "CollectionPage",
+    "@id": `${input.url}#collection`,
+    about: { "@id": ids.business() },
+    description: input.description,
+    inLanguage: LOCALE_TAGS[input.locale],
+    isPartOf: { "@id": ids.website() },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: input.items.map((item, index) => ({
+        "@type": "ListItem",
+        name: item.name,
+        position: index + 1,
+        url: item.url,
+      })),
+      numberOfItems: input.items.length,
+    },
+    name: input.name,
+    url: input.url,
+  };
+}
+
+/** Maßanfertigung: Service-Knoten verknüpft mit dem Atelier (#business). */
+export function customServiceJsonLd(input: { locale: Locale; url: string; name: string; description: string; serviceType: string }) {
+  return {
+    "@context": SCHEMA,
+    "@type": "Service",
+    "@id": `${input.url}#service`,
+    areaServed: [
+      { "@type": "City", name: "Iserlohn" },
+      { "@type": "AdministrativeArea", name: "Märkischer Kreis" },
+      { "@type": "City", name: "Hagen" },
+      { "@type": "AdministrativeArea", name: "Sauerland" },
+      { "@type": "Country", name: "DE" },
+    ],
+    description: input.description,
+    inLanguage: LOCALE_TAGS[input.locale],
+    name: input.name,
+    provider: { "@id": ids.business() },
+    serviceType: input.serviceType,
+    url: input.url,
+  };
+}
+
+/** Anfrage-/Beratungsseite: ContactPage verknüpft mit #business. */
+export function contactPageJsonLd(input: { locale: Locale; url: string; name: string; description: string }) {
+  return {
+    "@context": SCHEMA,
+    "@type": "ContactPage",
+    "@id": `${input.url}#webpage`,
+    description: input.description,
+    inLanguage: LOCALE_TAGS[input.locale],
+    isPartOf: { "@id": ids.website() },
+    mainEntity: { "@id": ids.business() },
+    name: input.name,
+    url: input.url,
   };
 }

@@ -64,24 +64,33 @@ test("Fragen-Seite: 17 Fragen mit Preisfrage, 16 ohne; Preise aus dem Katalog", 
 });
 
 test("Ratgeber: jedes Thema und jeder Begriff hat Texte in allen vier Sprachen, Antworten nennen den Begriff zuerst", () => {
-  assert.equal(GUIDE_TOPICS.length, 8);
+  assert.equal(GUIDE_TOPICS.length, 13);
   for (const [lang, messages] of Object.entries(MESSAGES)) {
-    for (const { slug } of GUIDE_TOPICS) {
+    for (const topic of GUIDE_TOPICS) {
+      const { slug } = topic;
       const question = lookup(messages, `guide.topics.${slug}.question`);
       const answer = lookup(messages, `guide.topics.${slug}.answer`);
       assert.equal(typeof question, "string", `${lang}: ${slug}`);
       assert.equal(typeof answer, "string", `${lang}: ${slug}`);
       assert.ok((answer as string).length > 80, `${lang}: ${slug} zu kurz`);
+      if (topic.categories?.length) {
+        assert.equal(typeof lookup(messages, `guide.topics.${slug}.term`), "string", `${lang}: ${slug} term`);
+        assert.ok(Array.isArray(lookup(messages, `guide.topics.${slug}.facts`)), `${lang}: ${slug} facts`);
+        assert.ok(Array.isArray(lookup(messages, `guide.topics.${slug}.sections`)), `${lang}: ${slug} sections`);
+        assert.ok(Array.isArray(lookup(messages, `guide.topics.${slug}.faqs`)), `${lang}: ${slug} faqs`);
+      }
     }
     for (const { id } of GUIDE_TERMS) assert.equal(typeof lookup(messages, `guide.terms.${id}.text`), "string", `${lang}: ${id}`);
+    assert.equal(typeof lookup(messages, "atelier.metaTitle"), "string", `${lang}: atelier.metaTitle`);
+    assert.ok(Array.isArray(lookup(messages, "atelier.faqs")), `${lang}: atelier.faqs`);
   }
   // Deutsch: Der erste Satz der Antwort ist die Definition des Begriffs aus der Frage
   assert.match(de.guide.topics["genius-weft"].answer, /^Ein Genius Weft ist /);
   assert.match(de.guide.topics["double-drawn"].answer, /^Double Drawn heißt/);
 });
 
-test("Ratgeber und Fragen: keine gesperrten Wörter (check:launch) und kein „unsichtbar“", () => {
-  const texts = JSON.stringify([de.guide, de.faqPage]);
+test("Ratgeber, Atelier und Fragen: keine gesperrten Wörter (check:launch) und kein „unsichtbar“", () => {
+  const texts = JSON.stringify([de.guide, de.faqPage, de.atelier]);
   for (const word of [/heil(t|en|ung)/i, /wächst nach/i, /gegen Haarausfall/i, /Therapie/i, /Krankenkass/i, /Kassenzuschuss/i, /unsichtbar/i, /niemand sieht/i]) {
     assert.doesNotMatch(texts, word);
   }
