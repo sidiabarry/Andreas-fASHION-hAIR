@@ -71,5 +71,6 @@ Ein Reel = eine Sorge oder ein Wunsch der Kundin + ein Satz, den Andrea wirklich
 | Datum | Was | Gelernt |
 |---|---|---|
 | 26.12.2026 | Reels 1 bis 4 | Umgefärbtes Haar und freigestellte Personen wirken sofort künstlich. |
+| 01.01.2027 | Extensions 4 bis 13, Redaktion | Zehn Pläne vor dem Rechnen von jemand Unabhängigem zerlegen lassen: acht wurden besser. Was die Schrift verspricht, muss das Bild groß zeigen („Spitzen“ brauchte eine eigene Kamerafahrt). Fragen auf Doppelsinn prüfen („Wer macht dein Haar?“ klingt nach Friseurtermin). Nach jeder Schnittänderung fehlende hochgerechnete Bilder zählen, sonst wartet der Bau still. Titelbild: Frage ganz zu lesen, Gesicht frei. |
 | 01.01.2027 | Extensions 4 bis 13 | Ihre eigenen Sätze tragen ein Reel, wenn das Bild sie zeigt statt sie abzuschreiben. Gesenkter Blick und ruhende Hände fielen durch („Salon“). Helle Haut und helle Wand verwechselt der Farbvergleich: immer die Personenmaske dazunehmen. |
 | 01.01.2027 | Extensions A bis C | Ein sichtbarer Look fiel durch. Rätsel über Requisiten fallen durch, Fragen an die Kundin tragen. Zahlen aus dem Konto fehlen noch. |

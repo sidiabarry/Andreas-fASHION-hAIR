@@ -164,7 +164,7 @@ Der Joker, der zu Hause am Bügel wartet: Clip-in Extensions aus Echthaar. andre
 
 **Erster Kommentar von uns:** Hast du schon welche zu Hause? Ja oder nein?
 
-**Titelbild:** Sekunde 9,2
+**Titelbild:** Sekunde 8,6
 
 ---
 
@@ -232,7 +232,7 @@ Wie lange dauert schön? Andrea hat eine Antwort. Clip-in Extensions aus Echthaa
 
 **Erster Kommentar von uns:** Was dauert bei dir morgens am längsten?
 
-**Titelbild:** Sekunde 5,2
+**Titelbild:** Sekunde 1,2
 
 ---
 
@@ -300,7 +300,7 @@ Glatt, Welle oder Locke? Was wünschst du dir? Maßanfertigung aus Echthaar. and
 
 **Erster Kommentar von uns:** Glatt, Welle oder Locke?
 
-**Titelbild:** Sekunde 6,8
+**Titelbild:** Sekunde 1,5
 
 ---
 
@@ -334,7 +334,7 @@ Ziehen Extensions am Haar? Achte auf den Faden hinter ihr. Butterfly Weft aus Ec
 
 **Erster Kommentar von uns:** Was ist deine größte Sorge bei Extensions?
 
-**Titelbild:** Sekunde 5,4
+**Titelbild:** Sekunde 1,6
 
 ---
 
@@ -368,7 +368,7 @@ Echt oder nicht? Sie dreht es, sie lässt los. Genius Weft aus Echthaar. andreas
 
 **Erster Kommentar von uns:** Woran erkennst du echtes Haar?
 
-**Titelbild:** Sekunde 0,9
+**Titelbild:** Sekunde 0,7
 
 ---
 
@@ -400,7 +400,7 @@ Wer näht eigentlich dein Haar? „Alles selbst gemacht“, sagt Andrea. andreas
 
 **Erster Kommentar von uns:** Weißt du, wer deine Extensions genäht hat?
 
-**Titelbild:** Sekunde 4,4
+**Titelbild:** Sekunde 1,0
 
 ---
 
