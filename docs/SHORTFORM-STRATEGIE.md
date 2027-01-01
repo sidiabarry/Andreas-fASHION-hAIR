@@ -135,7 +135,7 @@ Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläg
 
 Oben im Profil anheften: Reel 1, Reel 4, Reel 2. Wer das Profil öffnet, versteht damit in zehn Sekunden Angebot, Beweis und Handhabung.
 
-**Extensions, Priorität mittel:** Das vorhandene Video zeigt nur den V-Topper, deshalb beginnt der Kanal mit ihm. Andreas Wunsch, Extensions in den Vordergrund zu stellen (`ANDREA-GESCHICHTE.md`), gilt weiter. Mit Andrea klären, wann das erste Extensions-Video gedreht wird und ab wann Extensions im Profil vorn stehen.
+**Extensions, seit 1. Januar 2027 drei Reels fertig:** Andreas Wunsch, Extensions in den Vordergrund zu stellen (`ANDREA-GESCHICHTE.md`), ist damit erfüllbar. „Such die Kante“ nimmt die Angst „das sieht man“, „Bis es klickt“ zeigt den einfachsten Einstieg, „Schwer oder leicht?“ holt Antworten in die Kommentare. Texte, offene Fragen an Andrea und Reihenfolge stehen in `REELS-EXTENSIONS-TEXTE.md`. Die Schnittregeln für alle weiteren Reels stehen in `.claude/skills/reels/SKILL.md`. Die Termine oben stammen vom 25. Dezember; sie verschieben sich, falls bis heute nichts gepostet ist.
 
 ## 8. Aus einem langen Video werden zwölf Beiträge
 

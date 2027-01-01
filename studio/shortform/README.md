@@ -310,6 +310,47 @@ So bleibt die Freistellung ruhig (`tools/zwickel.py`):
 - **Verwischtes Haar läuft weich aus** (`zwickel.schwung`). Schwingt das Haar schnell, zeigt der Film an den Spitzen Haar und Wand zugleich. Freigestellt und gefärbt stand es als braune Schaufel mit scharfem Rand da. Weil die Kamera steht, ist der leere Raum dahinter bekannt, und an jeder Stelle lässt sich ausrechnen, wie viel Haar die Mischung enthält. Dieser Anteil wird zur Deckung, die Wand wird aus der Farbe herausgerechnet. Das geschieht nur, wo das Haar sich schnell bewegt (gemessen am Bildfluss, `Umzug.tempo`), und nur so tief ins Haar hinein, wie die Bewegung reicht. Sehen Haar und Wand fast gleich aus, wird nicht geraten: Dort läuft nur der Umriss aus. Ruhiges Haar, Haut und Kleidung behalten ihre Kante. Hinter Andrea war der Raum nie zu sehen: Bis 45 Quellpixel über den gesehenen Rand hinaus wird er weitergeführt, dahinter läuft ebenfalls nur der Umriss aus. Schatten im Haar erkennt die Regel an der Farbrichtung, sonst hielte sie ihn für durchscheinende Wand.
 - Einzelbilder für Proben und Messungen (`PROBE`, `tools/farbprobe.py`) laufen ohne `ruhig`, ohne `gewicht`, ohne `stetig` und ohne `zimmer`, weil sie keinen Zeitverlauf haben: Dort entscheidet das Bild allein.
 
+## Zweiter Schnittplatz: ruhige Reels als Schleife
+
+Für Reels mit wenigen langen Einstellungen, Schrift an der echten Wand und geschlossener Schleife. Ohne Remotion, direkt aus dem Rohfilm. Die Regeln dafür stehen in `.claude/skills/reels/SKILL.md`, die Felder der Schnittliste im Kopf von `tools/koenig.py`, Beispiele in `reels/koenig/`.
+
+Einmalig die Schrift aus dem Paket holen (`public/` liegt nicht im Repo, `brotli` wird gebraucht):
+
+```bash
+mkdir -p public/schrift && python -c "
+from fontTools.ttLib import TTFont
+for a, b in (('normal', 'gerade'), ('italic', 'kursiv')):
+    f = TTFont(f'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-{a}.woff2'); f.flavor = None; f.save(f'public/schrift/{b}.ttf')"
+```
+
+Rohschnitt als schnelle Vorschau (jedes 15. Bild). In `FILME` liegen `v1.mp4`, `v2.mp4` … und dazu die gereinigten Stimmen `stimme1.wav`, `stimme2.wav` …
+
+```bash
+FILME=filme SPRUNG=15 python tools/koenig.py reels/koenig/buegel.json bild vorschau.mp4
+```
+
+Steht der Schnitt, die benutzten Bilder auflisten und mit `tools/hochrechnen.py` nach `hoch/v<Film>/hoch` rechnen:
+
+```bash
+FILME=filme python tools/koenig.py reels/koenig/buegel.json liste
+```
+
+Endfassung: Bild in voller Güte, Ton, beides zusammen.
+
+```bash
+FILME=filme HOCH=hoch python tools/koenig.py reels/koenig/buegel.json bild out/teile/buegel-1.mp4
+```
+
+```bash
+FILME=filme python tools/koenig.py reels/koenig/buegel.json ton out/buegel.wav
+```
+
+```bash
+KORN=5 python tools/master.py buegel out/fertig/extensions-a-bis-es-klickt.mp4
+```
+
+Der Look ist absichtlich keiner: `tools/licht.py` nimmt nur die Hälfte des Blaustichs aus den dunklen Flächen. Das Bild besteht zu 60 % aus dem hochgerechneten und zu 40 % aus dem originalen Bild, damit Haar und Haut nicht gemalt wirken. Musik und Geräusche rechnet `tools/klang.py` selbst, ohne fremde Aufnahmen.
+
 ## Felder in `reels/<name>.json`
 
 | Feld | Bedeutung |
