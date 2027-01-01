@@ -1,6 +1,6 @@
 # Extensions-Reels: Texte zum Posten
 
-Stand: 1. Januar 2027. Drei Reels aus Andreas Videos vom 27. Dezember. Alle drei sind geschlossene Schleifen: Das letzte Bild und das erste folgen im Rohvideo direkt aufeinander.
+Stand: 1. Januar 2027. Dreizehn Reels aus Andreas drei Videos vom 27. Dezember. Alle sind geschlossene Schleifen: Das letzte Bild und das erste folgen im Rohvideo direkt aufeinander.
 
 | Reel | Frage | Spiel | Produktseite |
 |---|---|---|---|
@@ -13,7 +13,10 @@ Stand: 1. Januar 2027. Drei Reels aus Andreas Videos vom 27. Dezember. Alle drei
 1. Ist das Haar in Video A Artikel 423, in B 424 und 425, in C 428? Die Zuordnung ist aus Farbe und Bauart geschlossen.
 2. Sind die Stücke noch da? Bei 423, 424 und 425 steht im Shop keine Angabe zum Bestand.
 3. Darf ihr Satz „Die Innovation ist das: ganz leicht“ (Video 1, 0:22) als Antwort auf unsere Frage laufen? Im Original steht er an anderer Stelle.
-4. Die Zeilen im Bild, die sie nicht selbst sagt: „Ohne Termin. Ohne Kleber.“, „Daran hängt das ganze Haar.“, „Hält das?“. Einverstanden?
+4. Die Zeilen im Bild, die sie nicht selbst sagt: „Daran hängt das ganze Haar.“, „Hält das?“. Einverstanden?
+5. Reel 9: „Es gibt keinen Druck in den Haaren“ ist ihre Erfahrung. Steht sie dazu, auch wenn eine Kundin nachfragt?
+6. Reel 6: „Zwei Minuten, bist du schon ganz anders“. Schafft das eine Kundin zu Hause, oder nur sie selbst?
+7. Reel 11: „Alles selbst gemacht“. Im Shop steht „handgefertigt in Iserlohn“. Gilt das für genau diese Stücke?
 
 Preis und Länge stehen nirgends im Bild und in keiner Caption. So bleibt das Reel gültig, wenn sich im Shop etwas ändert.
 
@@ -123,10 +126,360 @@ Schwer oder leicht? Butterfly Weft aus Echthaar: viel Haar an einem schmalen, fl
 
 ---
 
+# Die zehn neuen: ein goldener Faden, ein Satz von Andrea
+
+Jedes Reel hat eine Frage, einen Satz, den Andrea selbst sagt, und einen Moment, in dem ein goldener Faden an ihrer echten Wand etwas zeigt. Im Bild stehen höchstens zwei kurze Textstellen.
+
+Alle führen auf `/de/extensions`. Dort wartet der Technik-Finder mit vier Fragen, das ist der kürzeste Weg vom Zuschauen zum richtigen Stück.
+
+---
+
+## Reel 4 · „Jede Frau?“ (Clip-ins, Artikel 423)
+
+**Instagram und Facebook**
+
+```
+Jede Frau?
+
+Andrea sagt: ja. Ein Joker für zu Hause, „die jede Frau auch zu Hause haben muss“.
+
+Clip-ins aus Echthaar setzt du selbst ein und nimmst sie abends wieder heraus.
+
+Hast du deinen Joker schon?
+
+andreasfashionhair.com (Link in der Bio)
+
+#clipinextensions #echthaar #extensions #langehaare #iserlohn
+```
+
+**TikTok**
+
+```
+Der Joker, der zu Hause am Bügel wartet: Clip-in Extensions aus Echthaar. andreasfashionhair.com #clipinextensions #echthaar #extensions #langehaare
+```
+
+**YouTube Shorts, Titel:** Der Joker für zu Hause: Clip-in Extensions aus Echthaar
+
+**Alt-Text:** Ein goldener Faden zeichnet einen Kleiderbügel an die Wand. Andrea hebt den echten Bügel mit dunklem Echthaar genau darunter.
+
+**Erster Kommentar von uns:** Hast du schon welche zu Hause? Ja oder nein?
+
+**Titelbild:** Sekunde 11,0
+
+---
+
+## Reel 5 · „Warum Revolution?“ (Butterfly Weft, Artikel 428)
+
+**Instagram und Facebook**
+
+```
+„Eine Revolution.“ Warum eigentlich?
+
+Schau auf die Wand hinter Andrea.
+
+Butterfly Weft: Das Haar fällt zu beiden Seiten eines schmalen Bands, wie zwei Flügel. Echthaar, ganz fein gearbeitet.
+
+Wann hast du die Flügel gesehen?
+
+andreasfashionhair.com (Link in der Bio)
+
+#butterflyweft #extensions #echthaar #haarverlängerung #iserlohn
+```
+
+**TikTok**
+
+```
+Warum heißt das Butterfly? Schau auf die Wand hinter ihr. Echthaar, ganz fein gearbeitet. andreasfashionhair.com #butterflyweft #extensions #echthaar #haarverlängerung
+```
+
+**YouTube Shorts, Titel:** Warum heißt diese Extension Butterfly?
+
+**Alt-Text:** Andrea zeigt ein Butterfly Weft aus dunklem Echthaar. Hinter ihr zeichnet ein goldener Faden zwei Schmetterlingsflügel an die Wand.
+
+**Erster Kommentar von uns:** In welcher Sekunde hast du die Flügel gesehen?
+
+**Titelbild:** Sekunde 9,6
+
+---
+
+## Reel 6 · „Wie lange dauert schön?“ (Clip-ins, Artikel 423)
+
+**Instagram und Facebook**
+
+```
+Wie lange dauert schön?
+
+Andrea sagt: „Zwei Minuten, bist du schon ganz anders.“
+
+Clip-ins aus Echthaar: selbst einsetzen, ausgehen, abends herausnehmen.
+
+Was machst du sonst in zwei Minuten?
+
+andreasfashionhair.com (Link in der Bio)
+
+#clipinextensions #echthaar #extensions #schnellefrisur #iserlohn
+```
+
+**TikTok**
+
+```
+Wie lange dauert schön? Andrea hat eine Antwort. Clip-in Extensions aus Echthaar. andreasfashionhair.com #clipinextensions #echthaar #extensions #schnellefrisur
+```
+
+**YouTube Shorts, Titel:** Wie lange dauert schön? Clip-ins aus Echthaar
+
+**Alt-Text:** Andrea schwingt dunkle Clip-in Extensions. An der Wand läuft eine Uhr aus goldenem Faden.
+
+**Erster Kommentar von uns:** Was dauert bei dir morgens am längsten?
+
+**Titelbild:** Sekunde 6,4
+
+---
+
+## Reel 7 · „Dunkel oder blond?“ (Genius Weft, Artikel 424 und 425)
+
+**Instagram und Facebook**
+
+```
+Dunkel oder blond?
+
+Du darfst dich einmal entscheiden. Gut, zweimal.
+
+Genius Weft aus Echthaar, flach vernäht. Den passenden Farbton klärst du vor der Bestellung per Foto mit Andrea.
+
+Schreib deine Farbe in die Kommentare.
+
+andreasfashionhair.com (Link in der Bio)
+
+#geniusweft #extensions #echthaar #haarfarbe #iserlohn
+```
+
+**TikTok**
+
+```
+Dunkel oder blond? Entscheide dich, bevor der Faden durch ist. Genius Weft aus Echthaar. andreasfashionhair.com #geniusweft #extensions #echthaar #haarfarbe
+```
+
+**YouTube Shorts, Titel:** Dunkel oder blond? Genius Weft aus Echthaar
+
+**Alt-Text:** Das Bild ist durch einen goldenen Faden geteilt: links dunkles Echthaar, rechts blondes mit dunklem Ansatz.
+
+**Erster Kommentar von uns:** Team dunkel oder Team blond?
+
+**Titelbild:** Sekunde 5,8
+
+---
+
+## Reel 8 · „Was wünschst du dir?“ (Maßanfertigung)
+
+**Instagram und Facebook**
+
+```
+Was wünschst du dir?
+
+Glatt? Welle? Locke?
+
+„Wir werden ja fast jeden Wunsch erfüllen hier“, sagt Andrea. Maßanfertigung aus ihrer HaarManufaktur in Iserlohn: Länge, Farbe und Fülle besprecht ihr vorher.
+
+Schreib deinen Wunsch in einem Wort.
+
+andreasfashionhair.com (Link in der Bio)
+
+#maßanfertigung #echthaar #extensions #haarmanufaktur #iserlohn
+```
+
+**TikTok**
+
+```
+Glatt, Welle oder Locke? Was wünschst du dir? Maßanfertigung aus Echthaar. andreasfashionhair.com #maßanfertigung #echthaar #extensions #haarmanufaktur
+```
+
+**YouTube Shorts, Titel:** Glatt, Welle oder Locke? Haar nach deinem Wunsch
+
+**Alt-Text:** Andrea spricht in ihrem Atelier über Maßanfertigung. An der Wand wird ein goldener Faden erst zur Welle, dann zu Locken.
+
+**Erster Kommentar von uns:** Glatt, Welle oder Locke?
+
+**Titelbild:** Sekunde 6,8
+
+---
+
+## Reel 9 · „Ziehen Extensions?“ (Butterfly Weft, Artikel 428)
+
+**Instagram und Facebook**
+
+```
+Ziehen Extensions?
+
+Das fragen sich die meisten, bevor sie fragen.
+
+Andreas Antwort zum Butterfly Weft: „Es gibt keinen Druck in den Haaren.“ Ob die Technik zu deinem Haar passt, besprichst du vorher mit ihr.
+
+Was hält dich noch ab?
+
+andreasfashionhair.com (Link in der Bio)
+
+#butterflyweft #extensions #echthaar #feineshaar #iserlohn
+```
+
+**TikTok**
+
+```
+Ziehen Extensions? Achte auf den Faden hinter ihr. Butterfly Weft aus Echthaar. andreasfashionhair.com #butterflyweft #extensions #echthaar #feineshaar
+```
+
+**YouTube Shorts, Titel:** Ziehen Extensions? Andreas Antwort
+
+**Alt-Text:** Andrea hält ein Butterfly Weft in den Händen. Hinter ihr hängt ein straff gespannter goldener Faden auf einmal locker durch.
+
+**Erster Kommentar von uns:** Was ist deine größte Sorge bei Extensions?
+
+**Titelbild:** Sekunde 5,4
+
+---
+
+## Reel 10 · „Echt? Oder nicht?“ (Genius Weft, Artikel 424 und 425)
+
+**Instagram und Facebook**
+
+```
+Echt? Oder nicht?
+
+Sie dreht es. Sie lässt los. Schau, wie es fällt.
+
+Genius Weft aus Echthaar, blond mit dunklem Ansatz und in Naturdunkelbraun.
+
+Woran erkennst du echtes Haar?
+
+andreasfashionhair.com (Link in der Bio)
+
+#echthaar #geniusweft #extensions #blondehaare #iserlohn
+```
+
+**TikTok**
+
+```
+Echt oder nicht? Sie dreht es, sie lässt los. Genius Weft aus Echthaar. andreasfashionhair.com #echthaar #geniusweft #extensions #blondehaare
+```
+
+**YouTube Shorts, Titel:** Echt oder nicht? Schau, wie das Haar fällt
+
+**Alt-Text:** Andrea dreht blondes Echthaar zu einem Strang und lässt es los. Ein goldener Faden schreibt das Wort echt an die Wand.
+
+**Erster Kommentar von uns:** Woran erkennst du echtes Haar?
+
+**Titelbild:** Sekunde 0,9
+
+---
+
+## Reel 11 · „Wer macht dein Haar?“ (Genius Weft, Artikel 424 und 425)
+
+**Instagram und Facebook**
+
+```
+Wer macht dein Haar?
+
+„Es ist alles selbst gemacht“, sagt Andrea. Vernäht in ihrer HaarManufaktur in Iserlohn.
+
+Wusstest du vorher, wer deine Extensions näht?
+
+andreasfashionhair.com (Link in der Bio)
+
+#handgemacht #haarmanufaktur #extensions #echthaar #iserlohn
+```
+
+**TikTok**
+
+```
+Wer macht eigentlich dein Haar? Hier macht Andrea es selbst. andreasfashionhair.com #handgemacht #haarmanufaktur #extensions #echthaar
+```
+
+**YouTube Shorts, Titel:** Wer macht dein Haar? Hier: Andrea selbst
+
+**Alt-Text:** Andrea hält eine dunkle Tresse aus Echthaar. Ein goldener Faden mit Nadel schreibt das Wort selbst an die Wand.
+
+**Erster Kommentar von uns:** Weißt du, wer deine Extensions gemacht hat?
+
+**Titelbild:** Sekunde 4,4
+
+---
+
+## Reel 12 · „Gutes Haar in drei Worten?“ (Clip-ins, Artikel 423)
+
+**Instagram und Facebook**
+
+```
+Gutes Haar in drei Worten?
+
+Andrea: „Echthaar. Premium-Qualität. Perfekt.“
+
+Und deins? Schreib deine drei Worte darunter, ehrlich.
+
+andreasfashionhair.com (Link in der Bio)
+
+#echthaar #clipinextensions #extensions #haarliebe #iserlohn
+```
+
+**TikTok**
+
+```
+Gutes Haar in drei Worten? Andrea hat ihre. Und deins? andreasfashionhair.com #echthaar #clipinextensions #extensions #haarliebe
+```
+
+**YouTube Shorts, Titel:** Gutes Haar in drei Worten
+
+**Alt-Text:** Andrea lässt dunkles Echthaar am Bügel schwingen. Für jedes ihrer drei Worte setzt ein goldener Faden einen Stich an die Wand.
+
+**Erster Kommentar von uns:** Drei Worte, ganz ehrlich. Wer fängt an?
+
+**Titelbild:** Sekunde 1,2
+
+---
+
+## Reel 13 · „Schau auf die Spitzen“ (Clip-ins, Artikel 423)
+
+**Instagram und Facebook**
+
+```
+Schau nicht auf den Ansatz. Schau auf die Spitzen.
+
+Dort sieht man, ob Haar bis unten voll bleibt.
+
+Clip-ins aus Echthaar, von Andrea in ihrem Atelier gezeigt.
+
+Wie sehen deine Spitzen aus?
+
+andreasfashionhair.com (Link in der Bio)
+
+#echthaar #clipinextensions #volleshaar #extensions #iserlohn
+```
+
+**TikTok**
+
+```
+Der Test für gutes Haar: Schau auf die Spitzen. andreasfashionhair.com #echthaar #clipinextensions #volleshaar #extensions
+```
+
+**YouTube Shorts, Titel:** Der Spitzen-Test: So erkennst du volles Haar
+
+**Alt-Text:** Andrea lässt dunkles Echthaar fallen. Die Kamera fährt vom Ansatz bis zu den Spitzen.
+
+**Erster Kommentar von uns:** Ansatz oder Spitzen: Worauf schaust du zuerst?
+
+**Titelbild:** Sekunde 1,0
+
+---
+
 ## Reihenfolge (Vorschlag)
 
-1. **B zuerst.** Es nimmt die größte Angst bei Extensions, und das Suchspiel lädt zum zweiten Ansehen ein.
-2. **A zwei bis drei Tage später.** Der einfachste Einstieg, den sie allein ausprobieren kann.
-3. **C danach.** Die Frage lebt von Kommentaren, und die kommen leichter, wenn das Konto schon ein paar Zuschauerinnen kennt.
+Drei pro Woche, dann reicht das Material gut vier Wochen. Nie zwei Clip-in-Reels hintereinander, sonst wirkt das Profil gleich.
 
-Abgelesen wird nach 72 Stunden: noch da nach drei Sekunden, durchschnittliche Sehdauer geteilt durch Länge (bei einer Schleife kann der Wert über 100 % liegen), Kommentare mit Antwort auf die Frage.
+| Woche | Erstes | Zweites | Drittes |
+|---|---|---|---|
+| 1 | 5 „Warum Revolution?“ | 7 „Dunkel oder blond?“ | 4 „Jede Frau?“ |
+| 2 | B „Such die Kante“ | 6 „Wie lange dauert schön?“ | 11 „Wer macht dein Haar?“ |
+| 3 | 9 „Ziehen Extensions?“ | A „Bis es klickt“ | 10 „Echt? Oder nicht?“ |
+| 4 | 8 „Was wünschst du dir?“ | C „Schwer oder leicht?“ | 12 „Drei Worte“ |
+| Reserve | 13 „Schau auf die Spitzen“ | | |
+
+Abgelesen wird nach 72 Stunden: noch da nach drei Sekunden, durchschnittliche Sehdauer geteilt durch Länge (bei einer Schleife kann der Wert über 100 % liegen), gespeichert, geteilt, Klicks auf den Link im Profil. Nach Woche 1 bekommt das stärkste Muster zwei neue Fassungen.

@@ -335,6 +335,16 @@ Steht der Schnitt, die benutzten Bilder auflisten und mit `tools/hochrechnen.py`
 FILME=filme python tools/koenig.py reels/koenig/buegel.json liste
 ```
 
+### Goldener Faden
+
+Ein Faden zeichnet an Andreas echte Wand, hinter Haar und Händen: `faden` in der Schnittliste, entweder mit Punkten, mit Formen, die ineinander übergehen, oder mit `wort` (die Nadel schreibt). Beispiele: `fluegel.json` (Zeichnung), `druck.json` und `wunsch.json` (Formen), `minuten.json` (Uhr), `selbst.json` (Wort), `seiten.json` (zwei Aufnahmen, der Faden ist die Trennlinie).
+
+Einmalig je Film die leere Wand rechnen. `RVM` zeigt auf die Personenmaske aus dem Abschnitt „Einmalig“ oben:
+
+```bash
+RVM=models/rvm.onnx python tools/leerwand.py filme/v1.mp4
+```
+
 Endfassung: Bild in voller Güte, Ton, beides zusammen.
 
 ```bash

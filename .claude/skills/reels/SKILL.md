@@ -15,6 +15,21 @@ Ziel: Sie bleibt dran, glaubt dem Haar und weiß, was sie als Nächstes tun kann
 - Die letzte Zeile führt in die Frage zurück. Nach jeder Änderung am Schluss die Naht messen: Das letzte Rohbild muss direkt vor dem ersten liegen.
 - Die Texte sprechen die Kundin an, nie das Requisit. („Warum hängt hier Haar am Bügel?“ fiel durch, „Wie lange wartest du schon auf langes Haar?“ kam an.)
 - Mit den Menschen spielen: Sie rät, sucht oder tippt mit.
+- Wenig Schrift: nur was anhält oder hält. Höchstens zwei Textstellen je Reel (die Frage, ihr Satz oder die Rückfrage). Alles andere erzählen Haar, Faden und Stimme.
+
+## Die Serie „Goldener Faden“
+Ein Reel = eine Sorge oder ein Wunsch der Kundin + ein Satz, den Andrea wirklich sagt + ein Moment, den man noch nicht gesehen hat.
+- Der Faden zeichnet an ihre echte Wand, hinter Haar und Händen. Er erklärt den Satz: Flügel bei „Butterfly“, straff wird locker bei „kein Druck“, zwei Umläufe bei „zwei Minuten“, glatt wird Locke bei „fast jeder Wunsch“.
+- Was entsteht, darf man erst am Ende erkennen. Solange der Faden läuft, schaut sie zu.
+- Nie übers Gesicht und nie übers Haar. Deckt Andrea die Stelle immer zu, woanders zeichnen.
+- Redeschleife: Der letzte Satz wird vom ersten vollendet („… ist auch eine andere Joker“ → „die jede Frau auch zu Hause haben muss“).
+- Ein Reel ohne Faden ist erlaubt, wenn das Haar selbst das Schauspiel ist (drehen, loslassen).
+
+## Was draußen gemessen wurde (Stand Januar 2027)
+- TikTok: das Angebot in den ersten 3 Sekunden, die ersten 6 entscheiden, Spannung oder Überraschung, Ton an, Hochformat im sicheren Bereich, 3 bis 5 klar verschiedene Fassungen, Menschen zeigen, nicht zu glatt ([TikTok](https://ads.tiktok.com/help/article/creative-best-practices?lang=en)).
+- MrBeast: Was der Anfang verspricht, muss sofort eingelöst werden; ein Moment, den so niemand sonst zeigen kann ([Zusammenfassung des Handbuchs](https://simonwillison.net/2024/Sep/15/how-to-succeed-in-mrbeast-production/)).
+- Meta: 9:16, Ton, die unteren 35 % frei halten ([Meta](https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/reels-ads)).
+- Sorgen vor dem Kauf laut Händlerblogs, keine Umfrage: Schaden, Ziehen, Sichtbarkeit, dünne Spitzen, Haaren, Preis. Mit eigenen Kommentaren abgleichen, sobald es welche gibt.
 
 ## Ablauf
 1. **Material.** Um das Original bitten: in WhatsApp als Dokument oder über Drive, nie als normales Video. Wörter mit Zeiten und Standbilder alle 0,25 s erzeugen.
@@ -26,7 +41,7 @@ Ziel: Sie bleibt dran, glaubt dem Haar und weiß, was sie als Nächstes tun kann
 7. **Ton, Endfassung, eine Prüfrunde**, ausliefern, Lernprotokoll ergänzen.
 
 ## Schnitt
-- 15 bis 18 Sekunden, 6 bis 8 Einstellungen, jede 1,6 bis 3,5 s. Das schönste Bild darf länger stehen.
+- 10 bis 18 Sekunden, 4 bis 8 Einstellungen, jede 1,5 bis 3,5 s (länger nur, wenn im Bild etwas entsteht). Das schönste Bild darf länger stehen.
 - Erstes Bild: echtes Haar in Bewegung. Die Frage steht in der ersten halben Sekunde.
 - Alle 2 bis 3 Sekunden etwas Neues: neue Nähe, neue Seite, neue Frage.
 - In der Bewegung schneiden. Ähnliche Bilder nie nebeneinander.
@@ -56,4 +71,5 @@ Ziel: Sie bleibt dran, glaubt dem Haar und weiß, was sie als Nächstes tun kann
 | Datum | Was | Gelernt |
 |---|---|---|
 | 26.12.2026 | Reels 1 bis 4 | Umgefärbtes Haar und freigestellte Personen wirken sofort künstlich. |
+| 01.01.2027 | Extensions 4 bis 13 | Ihre eigenen Sätze tragen ein Reel, wenn das Bild sie zeigt statt sie abzuschreiben. Gesenkter Blick und ruhende Hände fielen durch („Salon“). Helle Haut und helle Wand verwechselt der Farbvergleich: immer die Personenmaske dazunehmen. |
 | 01.01.2027 | Extensions A bis C | Ein sichtbarer Look fiel durch. Rätsel über Requisiten fallen durch, Fragen an die Kundin tragen. Zahlen aus dem Konto fehlen noch. |
