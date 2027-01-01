@@ -11,6 +11,7 @@ Ziel: Sie bleibt dran, glaubt dem Haar und weiß, was sie als Nächstes tun kann
 - Haar und Hintergrund bleiben so natürlich wie möglich. Kein Look, keine Farbstimmung, keine Freistellung, nichts gemalt.
 - Königlich: ruhig, groß, sicher. Keine Blitze, kein Wackeln, keine Zoom-Stöße.
 - Jedes Reel ist eine geschlossene Schleife. Keine Schlusskarte.
+- Am Ende steht immer ein schöner Aufruf zur Website, mitten in der letzten Einstellung.
 - Die Texte sprechen die Kundin an, nie das Requisit. („Warum hängt hier Haar am Bügel?“ fiel durch, „Wie lange wartest du schon auf langes Haar?“ kam an.)
 - Mit den Menschen spielen: Sie rät, sucht oder tippt mit.
 
@@ -37,6 +38,12 @@ Ziel: Sie bleibt dran, glaubt dem Haar und weiß, was sie als Nächstes tun kann
 - Schrift steht dunkel an der echten Wand, Haar und Hände schwingen davor. Höchstens sechs Wörter je Einblendung, die Frage höchstens acht.
 - Über Händen und Haken nie das wichtigste Wort. Geht es nicht anders: hell auf dunklem Pullover.
 - Wichtiges liegt bei 1080 × 1920 zwischen y 150 und 1260, rechts unten frei lassen.
+
+## Aufruf am Ende
+- Er liegt über der letzten Einstellung, während das Haar weiterschwingt. So bleibt die Schleife geschlossen.
+- Der Satz beantwortet die Frage vom Anfang und führt zugleich zurück: „Wie lange wartest du …?“ wird zu „Es wartet auf dich.“, „Kann volles Haar leicht sein?“ zu „Und leicht zu finden.“
+- Ablauf: Satz an der Wand, rund 0,4 s später schreibt sich `andreasfashionhair.com` Buchstabe für Buchstabe, `.com` in Gold, darunter zieht sich der goldene Faden. Dazu fünf leise aufsteigende Töne.
+- Die Adresse steht mindestens 1,6 s. Hell auf dunklem Haar oder dunkel an der freien Wand, nie auf blondem Haar.
 
 ## Wortwahl
 - Kein Preis, keine Länge, keine Herkunft, keine Heilversprechen, keine Dauer als eigene Aussage im Bild.

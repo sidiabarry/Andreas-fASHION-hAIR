@@ -2,11 +2,11 @@
 
 Stand: 1. Januar 2027. Drei Reels aus Andreas Videos vom 27. Dezember. Alle drei sind geschlossene Schleifen: Das letzte Bild und das erste folgen im Rohvideo direkt aufeinander.
 
-| Reel | Frage | Spiel | Produktseite |
-|---|---|---|---|
-| A „Bis es klickt“ | Wie lange wartest du schon auf langes Haar? | Monate? Jahre? Oder nur, bis es klickt. | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
-| B „Such die Kante“ | Und wenn man es sieht? | Such die Kante. Näher. Da. Hält das? | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
-| C „Schwer oder leicht?“ | Kann volles Haar leicht sein? | Schwer? Oder leicht? Was tippst du? | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
+| Reel | Frage | Spiel | Aufruf am Ende, dazu andreasfashionhair.com | Produktseite |
+|---|---|---|---|---|
+| A „Bis es klickt“ | Wie lange wartest du schon auf langes Haar? | Monate? Jahre? Oder nur, bis es klickt. | Es wartet auf dich. | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
+| B „Such die Kante“ | Und wenn man es sieht? | Such die Kante. Näher. Da. Hält das? | Sieh genauer hin. | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
+| C „Schwer oder leicht?“ | Kann volles Haar leicht sein? | Schwer? Oder leicht? Was tippst du? | Und leicht zu finden. | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 

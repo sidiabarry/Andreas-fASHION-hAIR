@@ -129,7 +129,7 @@
    ]
   },
   {
-   "in": 1.0,
+   "in": 0.62,
    "out": 3.1,
    "ton": "sync",
    "kamera": [
@@ -140,7 +140,7 @@
      1.08
     ],
     [
-     1.9,
+     2.25,
      0.5,
      0.5,
      1.0
@@ -276,79 +276,100 @@
    "kursiv": 1
   },
   {
-   "text": "Langes Haar.",
+   "text": "Es wartet",
    "ort": "wand",
    "links": 1,
-   "x": 0.06,
-   "y": 0.108,
-   "gr": 116,
-   "at": 14.3,
-   "bis": 16.25
+   "x": 0.07,
+   "y": 0.105,
+   "gr": 122,
+   "at": 14.35,
+   "bis": 16.65
   },
   {
-   "text": "Wann",
+   "text": "auf dich.",
    "ort": "wand",
    "links": 1,
-   "x": 0.06,
+   "x": 0.07,
    "y": 0.165,
-   "gr": 116,
+   "gr": 122,
    "at": 14.5,
-   "bis": 16.25,
+   "bis": 16.65,
    "kursiv": 1
   },
   {
-   "text": "du willst.",
-   "ort": "wand",
+   "text": "andreasfashionhair",
+   "buchstaben": 1,
    "links": 1,
-   "x": 0.06,
-   "y": 0.222,
-   "gr": 116,
-   "at": 14.58,
-   "bis": 16.25,
-   "kursiv": 1
+   "x": 118,
+   "y": 1215,
+   "gr": 80,
+   "at": 14.85,
+   "bis": 16.65,
+   "strich": [
+    0.45,
+    0.7,
+    0.86
+   ],
+   "strichlang": 1.254
   },
   {
-   "text": "andreasfashionhair.com",
-   "x": 500,
-   "y": 1225,
-   "gr": 60,
-   "sperrung": 2,
-   "at": 14.9,
-   "bis": 16.25
+   "text": ".com",
+   "buchstaben": 1,
+   "links": 1,
+   "y": 1215,
+   "gr": 80,
+   "at": 15.27,
+   "bis": 16.65,
+   "farbe": [
+    0.45,
+    0.7,
+    0.86
+   ],
+   "x": 710.4688
   }
  ],
  "geraeusche": [
   {
    "art": "schwung",
    "at": 0.02,
-   "db": -6
+   "db": -3
   },
   {
    "art": "buegel",
    "at": 2.0,
-   "db": -9
+   "db": -6
+  },
+  {
+   "art": "tiefer_schlag",
+   "at": 2.15,
+   "db": -20
+  },
+  {
+   "art": "tiefer_schlag",
+   "at": 3.25,
+   "db": -15
   },
   {
    "art": "klick",
    "at": 4.95,
-   "db": -4
+   "db": 1
   },
   {
    "art": "tiefer_schlag",
    "at": 11.4,
-   "db": -4
+   "db": -11
   },
   {
    "art": "schwung",
-   "at": 14.2,
-   "db": -7
+   "at": 13.83,
+   "db": -4
   }
  ],
  "musik": {
   "art": "harfe",
   "ton": 0,
   "wende": 11.4,
-  "db": -9,
+  "db": -4,
   "stille": [
    [
     9.4,

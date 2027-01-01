@@ -155,6 +155,12 @@
    "in": 74.02,
    "out": 75.3,
    "at": 8.25
+  },
+  {
+   "in": 11.7,
+   "out": 11.98,
+   "at": 4.25,
+   "db": -7.8
   }
  ],
  "texte": [
@@ -231,37 +237,7 @@
    "y": 0.13,
    "gr": 106,
    "at": 13.6,
-   "bis": 14.95
-  },
-  {
-   "text": "Sieh noch",
-   "ort": "wand",
-   "links": 0,
-   "x": 0.69,
-   "y": 0.1,
-   "gr": 112,
-   "at": 15.05,
-   "bis": 16.8
-  },
-  {
-   "text": "mal hin.",
-   "ort": "wand",
-   "links": 0,
-   "x": 0.69,
-   "y": 0.158,
-   "gr": 112,
-   "at": 15.15,
-   "bis": 16.8,
-   "kursiv": 1
-  },
-  {
-   "text": "andreasfashionhair.com",
-   "x": 500,
-   "y": 1225,
-   "gr": 60,
-   "sperrung": 2,
-   "at": 15.2,
-   "bis": 16.8
+   "bis": 14.75
   },
   {
    "text": "Hält",
@@ -279,35 +255,84 @@
    "at": 10.05,
    "bis": 11.7,
    "kursiv": 1
+  },
+  {
+   "text": "Sieh genauer hin.",
+   "ort": "wand",
+   "links": 1,
+   "x": 0.38,
+   "y": 0.098,
+   "gr": 100,
+   "at": 14.85,
+   "bis": 16.85,
+   "kursiv": 1
+  },
+  {
+   "text": "andreasfashionhair",
+   "buchstaben": 1,
+   "links": 1,
+   "x": 0.38,
+   "y": 0.15,
+   "gr": 66,
+   "at": 15.2,
+   "bis": 16.85,
+   "strich": [
+    0.12,
+    0.3,
+    0.5
+   ],
+   "strichlang": 1.254,
+   "ort": "wand"
+  },
+  {
+   "text": ".com",
+   "buchstaben": 1,
+   "links": 1,
+   "y": 0.15,
+   "gr": 66,
+   "at": 15.62,
+   "bis": 16.85,
+   "farbe": [
+    0.12,
+    0.3,
+    0.5
+   ],
+   "x": 0.8043,
+   "ort": "wand"
   }
  ],
  "geraeusche": [
   {
    "art": "schwung",
    "at": 0.02,
-   "db": -6
+   "db": -3
   },
   {
    "art": "schwung",
-   "at": 4.25,
-   "db": -7
+   "at": 3.9,
+   "db": -3
   },
   {
    "art": "tiefer_schlag",
    "at": 9.6,
+   "db": -11
+  },
+  {
+   "art": "schwung",
+   "at": 13.07,
    "db": -4
   },
   {
    "art": "schwung",
    "at": 14.9,
-   "db": -7
+   "db": -6
   }
  ],
  "musik": {
   "art": "weit",
   "ton": -2,
   "wende": 9.6,
-  "db": -9,
+  "db": -4,
   "stille": [
    [
     7.55,
