@@ -100,7 +100,7 @@
  ],
  "texte": [
   {
-   "text": "Wer macht",
+   "text": "Wer näht",
    "ort": "wand",
    "links": 1,
    "x": 0.55,
@@ -124,9 +124,9 @@
  "faden": [
   {
    "wort": "selbst",
-   "x": 0.5,
+   "x": 0.47,
    "y": 0.135,
-   "breite": 0.44,
+   "breite": 0.42,
    "at": 2.0,
    "zug": 2.3,
    "bis": 5.9,

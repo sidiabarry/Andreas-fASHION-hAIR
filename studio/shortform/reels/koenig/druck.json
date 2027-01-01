@@ -100,23 +100,23 @@
  ],
  "texte": [
   {
-   "text": "Ziehen",
+   "text": "Ziehen Extensions",
    "ort": "wand",
    "links": 1,
    "x": 0.09,
    "y": 0.08,
-   "gr": 112,
-   "at": 0.1,
+   "gr": 108,
+   "at": 0.05,
    "bis": 2.1
   },
   {
-   "text": "Extensions?",
+   "text": "am Haar?",
    "ort": "wand",
    "links": 1,
    "x": 0.09,
-   "y": 0.132,
-   "gr": 112,
-   "at": 0.25,
+   "y": 0.13,
+   "gr": 108,
+   "at": 0.2,
    "bis": 2.1,
    "kursiv": 1
   }

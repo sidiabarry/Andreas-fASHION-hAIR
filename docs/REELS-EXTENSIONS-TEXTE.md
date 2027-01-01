@@ -134,14 +134,14 @@ Alle führen auf `/de/extensions`. Dort wartet der Technik-Finder mit vier Frage
 
 ---
 
-## Reel 4 · „Jede Frau?“ (Clip-ins, Artikel 423)
+## Reel 4 · „Was muss jede haben?“ (Clip-ins, Artikel 423)
 
 **Instagram und Facebook**
 
 ```
-Jede Frau?
+Was muss jede haben?
 
-Andrea sagt: ja. Ein Joker für zu Hause, „die jede Frau auch zu Hause haben muss“.
+Andrea sagt: einen Joker am Bügel, „die jede Frau auch zu Hause haben muss“.
 
 Clip-ins aus Echthaar setzt du selbst ein und nimmst sie abends wieder heraus.
 
@@ -164,7 +164,7 @@ Der Joker, der zu Hause am Bügel wartet: Clip-in Extensions aus Echthaar. andre
 
 **Erster Kommentar von uns:** Hast du schon welche zu Hause? Ja oder nein?
 
-**Titelbild:** Sekunde 11,0
+**Titelbild:** Sekunde 9,2
 
 ---
 
@@ -232,7 +232,7 @@ Wie lange dauert schön? Andrea hat eine Antwort. Clip-in Extensions aus Echthaa
 
 **Erster Kommentar von uns:** Was dauert bei dir morgens am längsten?
 
-**Titelbild:** Sekunde 6,4
+**Titelbild:** Sekunde 5,2
 
 ---
 
@@ -279,7 +279,7 @@ Was wünschst du dir?
 
 Glatt? Welle? Locke?
 
-„Wir werden ja fast jeden Wunsch erfüllen hier“, sagt Andrea. Maßanfertigung aus ihrer HaarManufaktur in Iserlohn: Länge, Farbe und Fülle besprecht ihr vorher.
+Fast jeden Wunsch erfüllt sie, sagt Andrea. Maßanfertigung aus ihrer HaarManufaktur in Iserlohn: Struktur, Länge, Farbe und Fülle besprecht ihr vorher.
 
 Schreib deinen Wunsch in einem Wort.
 
@@ -304,16 +304,16 @@ Glatt, Welle oder Locke? Was wünschst du dir? Maßanfertigung aus Echthaar. and
 
 ---
 
-## Reel 9 · „Ziehen Extensions?“ (Butterfly Weft, Artikel 428)
+## Reel 9 · „Ziehen Extensions am Haar?“ (Butterfly Weft, Artikel 428)
 
 **Instagram und Facebook**
 
 ```
-Ziehen Extensions?
+Ziehen Extensions am Haar?
 
-Das fragen sich die meisten, bevor sie fragen.
+Das fragen viele zuerst.
 
-Andreas Antwort zum Butterfly Weft: „Es gibt keinen Druck in den Haaren.“ Ob die Technik zu deinem Haar passt, besprichst du vorher mit ihr.
+Andreas Erfahrung mit dem Butterfly Weft: „Es gibt keinen Druck in den Haaren.“ Ob die Technik zu deinem Haar passt, besprichst du vorher mit ihr.
 
 Was hält dich noch ab?
 
@@ -325,10 +325,10 @@ andreasfashionhair.com (Link in der Bio)
 **TikTok**
 
 ```
-Ziehen Extensions? Achte auf den Faden hinter ihr. Butterfly Weft aus Echthaar. andreasfashionhair.com #butterflyweft #extensions #echthaar #feineshaar
+Ziehen Extensions am Haar? Achte auf den Faden hinter ihr. Butterfly Weft aus Echthaar. andreasfashionhair.com #butterflyweft #extensions #echthaar #feineshaar
 ```
 
-**YouTube Shorts, Titel:** Ziehen Extensions? Andreas Antwort
+**YouTube Shorts, Titel:** Ziehen Extensions am Haar? Andreas Erfahrung
 
 **Alt-Text:** Andrea hält ein Butterfly Weft in den Händen. Hinter ihr hängt ein straff gespannter goldener Faden auf einmal locker durch.
 
@@ -372,12 +372,12 @@ Echt oder nicht? Sie dreht es, sie lässt los. Genius Weft aus Echthaar. andreas
 
 ---
 
-## Reel 11 · „Wer macht dein Haar?“ (Genius Weft, Artikel 424 und 425)
+## Reel 11 · „Wer näht dein Haar?“ (Genius Weft, Artikel 424 und 425)
 
 **Instagram und Facebook**
 
 ```
-Wer macht dein Haar?
+Wer näht dein Haar?
 
 „Es ist alles selbst gemacht“, sagt Andrea. Vernäht in ihrer HaarManufaktur in Iserlohn.
 
@@ -391,14 +391,14 @@ andreasfashionhair.com (Link in der Bio)
 **TikTok**
 
 ```
-Wer macht eigentlich dein Haar? Hier macht Andrea es selbst. andreasfashionhair.com #handgemacht #haarmanufaktur #extensions #echthaar
+Wer näht eigentlich dein Haar? „Alles selbst gemacht“, sagt Andrea. andreasfashionhair.com #handgemacht #haarmanufaktur #extensions #echthaar
 ```
 
-**YouTube Shorts, Titel:** Wer macht dein Haar? Hier: Andrea selbst
+**YouTube Shorts, Titel:** Wer näht dein Haar? „Alles selbst gemacht“
 
 **Alt-Text:** Andrea hält eine dunkle Tresse aus Echthaar. Ein goldener Faden mit Nadel schreibt das Wort selbst an die Wand.
 
-**Erster Kommentar von uns:** Weißt du, wer deine Extensions gemacht hat?
+**Erster Kommentar von uns:** Weißt du, wer deine Extensions genäht hat?
 
 **Titelbild:** Sekunde 4,4
 
@@ -413,7 +413,7 @@ Gutes Haar in drei Worten?
 
 Andrea: „Echthaar. Premium-Qualität. Perfekt.“
 
-Und deins? Schreib deine drei Worte darunter, ehrlich.
+Und deine drei? Schreib sie darunter.
 
 andreasfashionhair.com (Link in der Bio)
 
@@ -423,7 +423,7 @@ andreasfashionhair.com (Link in der Bio)
 **TikTok**
 
 ```
-Gutes Haar in drei Worten? Andrea hat ihre. Und deins? andreasfashionhair.com #echthaar #clipinextensions #extensions #haarliebe
+Gutes Haar in drei Worten? Andrea hat ihre. Und deine drei? andreasfashionhair.com #echthaar #clipinextensions #extensions #haarliebe
 ```
 
 **YouTube Shorts, Titel:** Gutes Haar in drei Worten
@@ -457,10 +457,10 @@ andreasfashionhair.com (Link in der Bio)
 **TikTok**
 
 ```
-Der Test für gutes Haar: Schau auf die Spitzen. andreasfashionhair.com #echthaar #clipinextensions #volleshaar #extensions
+Schau auf die Spitzen. Clip-ins aus Echthaar, ganz nah. andreasfashionhair.com #echthaar #clipinextensions #volleshaar #extensions
 ```
 
-**YouTube Shorts, Titel:** Der Spitzen-Test: So erkennst du volles Haar
+**YouTube Shorts, Titel:** Schau auf die Spitzen: Clip-ins aus Echthaar
 
 **Alt-Text:** Andrea lässt dunkles Echthaar fallen. Die Kamera fährt vom Ansatz bis zu den Spitzen.
 
@@ -472,14 +472,14 @@ Der Test für gutes Haar: Schau auf die Spitzen. andreasfashionhair.com #echthaa
 
 ## Reihenfolge (Vorschlag)
 
-Drei pro Woche, dann reicht das Material gut vier Wochen. Nie zwei Clip-in-Reels hintereinander, sonst wirkt das Profil gleich.
+Drei pro Woche, dann reicht das Material vier Wochen. Nie zwei Clip-in-Reels hintereinander, sonst wirkt das Profil gleich.
 
 | Woche | Erstes | Zweites | Drittes |
 |---|---|---|---|
-| 1 | 5 „Warum Revolution?“ | 7 „Dunkel oder blond?“ | 4 „Jede Frau?“ |
-| 2 | B „Such die Kante“ | 6 „Wie lange dauert schön?“ | 11 „Wer macht dein Haar?“ |
-| 3 | 9 „Ziehen Extensions?“ | A „Bis es klickt“ | 10 „Echt? Oder nicht?“ |
-| 4 | 8 „Was wünschst du dir?“ | C „Schwer oder leicht?“ | 12 „Drei Worte“ |
-| Reserve | 13 „Schau auf die Spitzen“ | | |
+| 1 | 5 „Warum Revolution?“ | 7 „Dunkel oder blond?“ | 4 „Was muss jede haben?“ |
+| 2 | B „Such die Kante“ | 6 „Wie lange dauert schön?“ | 11 „Wer näht dein Haar?“ |
+| 3 | 9 „Ziehen Extensions am Haar?“ | A „Bis es klickt“ | 10 „Echt? Oder nicht?“ |
+| 4 | 8 „Was wünschst du dir?“ | C „Schwer oder leicht?“ | 13 „Schau auf die Spitzen“ |
+| Reserve | 12 „Drei Worte“ (schwächstes der Serie: Lob ohne Beweis, nur als Kommentarspiel) | | |
 
 Abgelesen wird nach 72 Stunden: noch da nach drei Sekunden, durchschnittliche Sehdauer geteilt durch Länge (bei einer Schleife kann der Wert über 100 % liegen), gespeichert, geteilt, Klicks auf den Link im Profil. Nach Woche 1 bekommt das stärkste Muster zwei neue Fassungen.
