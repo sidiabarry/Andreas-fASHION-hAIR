@@ -2,11 +2,11 @@
 
 Stand: 1. Januar 2027. Drei Reels aus Andreas Videos vom 27. Dezember. Alle drei sind geschlossene Schleifen: Das letzte Bild und das erste folgen im Rohvideo direkt aufeinander.
 
-| Reel | Frage | Spiel | Aufruf am Ende, dazu andreasfashionhair.com | Produktseite |
-|---|---|---|---|---|
-| A „Bis es klickt“ | Wie lange wartest du schon auf langes Haar? | Monate? Jahre? Oder nur, bis es klickt. | Es wartet auf dich. | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
-| B „Such die Kante“ | Und wenn man es sieht? | Such die Kante. Näher. Da. Hält das? | Sieh genauer hin. | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
-| C „Schwer oder leicht?“ | Kann volles Haar leicht sein? | Schwer? Oder leicht? Was tippst du? | Und leicht zu finden. | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
+| Reel | Frage | Spiel | Produktseite |
+|---|---|---|---|
+| A „Bis es klickt“ | Wie lange wartest du schon auf langes Haar? | Monate? Jahre? Oder nur, bis es klickt. | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
+| B „Such die Kante“ | Und wenn man es sieht? | Such die Kante. Näher. Da. Hält das? | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
+| C „Schwer oder leicht?“ | Kann volles Haar leicht sein? | Schwer? Oder leicht? Was tippst du? | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
@@ -16,6 +16,8 @@ Stand: 1. Januar 2027. Drei Reels aus Andreas Videos vom 27. Dezember. Alle drei
 4. Die Zeilen im Bild, die sie nicht selbst sagt: „Ohne Termin. Ohne Kleber.“, „Daran hängt das ganze Haar.“, „Hält das?“. Einverstanden?
 
 Preis und Länge stehen nirgends im Bild und in keiner Caption. So bleibt das Reel gültig, wenn sich im Shop etwas ändert.
+
+Im Bild steht auch keine Webadresse, damit die Schleife zu bleibt. Sie steht deshalb in den Texten hier und muss als Link im Profil stehen.
 
 ---
 
@@ -32,7 +34,7 @@ Ohne Termin. Ohne Kleber.
 
 Für welchen Tag würdest du sie als Erstes tragen?
 
-Link in der Bio.
+andreasfashionhair.com (Link in der Bio)
 
 #clipinextensions #echthaar #extensions #langehaare #iserlohn
 ```
@@ -40,7 +42,7 @@ Link in der Bio.
 **TikTok**
 
 ```
-Clip-in Extensions aus Echthaar: selbst einsetzen, abends wieder herausnehmen. Ohne Termin, ohne Kleber. #clipinextensions #echthaar #extensions #langehaare
+Clip-in Extensions aus Echthaar: selbst einsetzen, abends wieder herausnehmen. Ohne Termin, ohne Kleber. andreasfashionhair.com #clipinextensions #echthaar #extensions #langehaare
 ```
 
 **YouTube Shorts, Titel:** Langes Haar ohne Termin: Clip-in Extensions aus Echthaar
@@ -66,7 +68,7 @@ Das hier ist ein Genius Weft: Echthaar an einer besonders flachen Naht, die dich
 
 Hast du sie beim ersten Mal gesehen? Ja oder nein?
 
-Link in der Bio.
+andreasfashionhair.com (Link in der Bio)
 
 #geniusweft #extensions #echthaar #haarverlängerung #iserlohn
 ```
@@ -74,7 +76,7 @@ Link in der Bio.
 **TikTok**
 
 ```
-Sieht man die Kante bei Extensions? Such sie selbst. Genius Weft aus Echthaar, flache Naht, ganz nah gefilmt. #geniusweft #extensions #echthaar #haarverlängerung
+Sieht man die Kante bei Extensions? Such sie selbst. Genius Weft aus Echthaar, flache Naht, ganz nah gefilmt. andreasfashionhair.com #geniusweft #extensions #echthaar #haarverlängerung
 ```
 
 **YouTube Shorts, Titel:** Sieht man die Kante? Genius Weft aus Echthaar ganz nah
@@ -100,7 +102,7 @@ Das ist ein Butterfly Weft aus Echthaar. Das Haar fällt zu beiden Seiten eines 
 
 Was hast du getippt?
 
-Link in der Bio.
+andreasfashionhair.com (Link in der Bio)
 
 #butterflyweft #extensions #echthaar #volleshaar #iserlohn
 ```
@@ -108,7 +110,7 @@ Link in der Bio.
 **TikTok**
 
 ```
-Schwer oder leicht? Butterfly Weft aus Echthaar: viel Haar an einem schmalen, flachen Band. Was hast du getippt? #butterflyweft #extensions #echthaar #haarverlängerung
+Schwer oder leicht? Butterfly Weft aus Echthaar: viel Haar an einem schmalen, flachen Band. Was hast du getippt? andreasfashionhair.com #butterflyweft #extensions #echthaar #haarverlängerung
 ```
 
 **YouTube Shorts, Titel:** Kann volles Haar leicht sein? Butterfly Weft aus Echthaar

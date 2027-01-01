@@ -3,7 +3,6 @@ Aufruf: koenig.py reels/koenig/<id>.json bild|ton|liste [ausgabe]     Umgebung: 
 Liste (Sekunden im Rohfilm bzw. im Reel, Orte als Anteil 0..1 des Rohbilds):
  schnitte: in, out, kamera [[sekunde_in_der_einstellung, x, y, zoom], ...], tempo [[rohsekunde, faktor], ...] (nur >= 1), ton sync|stumm
  texte: text, kursiv, at, bis, x, y (Mitte auf 1080x1920 bzw. bei ort=wand im Rohbild 0..1), gr, ort: vorn|wand, links (x = linker Rand), farbe, folge [x, y] (Punkt im Rohbild, an dem die Schrift mitlaeuft)
- texte mit buchstaben: 1 bauen sich Buchstabe fuer Buchstabe auf; strich: [b, g, r] zieht darunter eine feine Linie (strichlang: Laenge in Zeilenbreiten)
  linien: von [x, y], nach [x, y], at, bis, folge [x, y] (alles im Rohbild)
  stimme: in, out, at, db     geraeusche: art, at, db     musik: art, ton, wende, db, stille [[von, bis]]"""
 import sys, os, json, subprocess, bisect, wave
@@ -75,32 +74,26 @@ def linie(o, a, b, u, deck):
 def schrift(z):
     """Deckkraft-Ebene der Zeile, Woerter einzeln (fuer den Einzug)"""
     F = ImageFont.truetype(f"{HIER}/public/schrift/{'kursiv' if z.get('kursiv') else 'gerade'}.ttf", z.get('gr', 104)); sp = z.get('sperrung', 0); worte = []; x = 0
-    for w in (z['text'] if z.get('buchstaben') else z['text'].split(' ')):
+    for w in z['text'].split(' '):
         b = 0
         for ch in w: b += F.getlength(ch) + sp
         im = Image.new('L', (int(b) + 60, int(F.size * 1.6)), 0); d = ImageDraw.Draw(im); q = 30.
         if sp:
             for ch in w: d.text((q, F.size * 1.1), ch, 255, F, anchor='ls'); q += F.getlength(ch) + sp
         else: d.text((q, F.size * 1.1), w, 255, F, anchor='ls')
-        worte.append((x, np.asarray(im, np.float32) / 255)); x += b + (0 if z.get('buchstaben') else F.size * .24)
-    return worte, x - (0 if z.get('buchstaben') else F.size * .24), F.size
+        worte.append((x, np.asarray(im, np.float32) / 255)); x += b + F.size * .24
+    return worte, x - F.size * .24, F.size
 
 def ebene(z, worte, t, form, cx, cy, mass=1.):
     """Zeile zur Reelzeit t: jedes Wort steigt ein kleines Stueck auf und wird scharf; raus als ruhige Blende"""
     teile, breite, gr = worte; cx += breite / 2 * mass if z.get('links') else 0; A = np.zeros(form, np.float32); raus = np.clip((z['bis'] - t) / .3, 0, 1)
     for i, (x, m) in enumerate(teile):
-        e = float(np.clip((t - z['at'] - i * (.025 if z.get('buchstaben') else .09)) / .55, 0, 1)); e = 1 - (1 - e) ** 3
+        e = float(np.clip((t - z['at'] - i * .09) / .55, 0, 1)); e = 1 - (1 - e) ** 3
         if e <= 0: continue
         if e < .98: m = cv2.GaussianBlur(m, (0, 0), .3 + 7 * (1 - e))
         M = np.float32([[mass, 0, cx + (x - 30 - breite / 2) * mass], [0, mass, cy + (gr * -.78 + 20 * (1 - e)) * mass]])
         A = np.maximum(A, cv2.warpAffine(m, M, (form[1], form[0]), flags=cv2.INTER_AREA if mass < 1 else cv2.INTER_LINEAR) * e * raus)
     return A
-
-def strich(z, worte, t, form, cx, cy):
-    """feine Linie unter der Zeile, zieht sich von links nach rechts auf"""
-    A = np.zeros(form, np.uint8); u = WEICH(float(np.clip((t - z['at'] - .2) / .9, 0, 1))); x0 = cx - (0 if z.get('links') else worte[1] / 2); y = cy + worte[2] * .53
-    if u > 0: cv2.line(A, (int(x0 * 16), int(y * 16)), (int((x0 + worte[1] * z.get('strichlang', 1) * u) * 16), int(y * 16)), 255, 3, cv2.LINE_AA, 4)
-    return A.astype(np.float32) / 255 * np.clip((z['bis'] - t) / .3, 0, 1)
 
 def verfolge(q, bilder, punkt):
     """Punkt am Produkt ueber die Einstellung mitfuehren (Lucas-Kanade auf den Rohbildern, geglaettet)"""
@@ -131,8 +124,7 @@ def stueck(a):
             if z.get('ort') == 'wand' and z['at'] <= t < z['bis']:                # Schrift steht an der echten Wand: Haar und Haende schwingen davor vorbei
                 if wand is None: wand = cv2.cvtColor(q.wand().astype(np.float32), cv2.COLOR_BGR2LAB)
                 d = np.sqrt((((cv2.cvtColor(f.astype(np.float32), cv2.COLOR_BGR2LAB) - wand) * (.9, 1.5, .8)) ** 2).sum(2)); frei = 1 - np.clip((cv2.GaussianBlur(d, (0, 0), 1.2) - 9) / 9, 0, 1)
-                A = (ebene(z, wo, t, (h, w), z['x'] * w, z['y'] * h, 1.0) * frei)[..., None]; f = f * (1 - A * (1 - np.float32(z.get('farbe', [.13, .17, .24])) * .9))
-                if 'strich' in z: f = f * (1 - (strich(z, wo, t, (h, w), z['x'] * w, z['y'] * h) * frei)[..., None] * (1 - np.float32(z['strich']) * .9))
+                A = (ebene(z, wo, t, (h, w), z['x'] * w, z['y'] * h, 1.0) * frei)[..., None]; f = f * (1 - A * (1 - np.float32([.13, .17, .24]) * .9))
         x, y, zo = kamera(c, ts); k = W / w * zo; bw, bh = W / k, H / k; x = np.clip(x * w, bw / 2, w - bw / 2); y = np.clip(y * h, bh / 2, h - bh / 2)
         M = np.float32([[k, 0, W / 2 - k * x], [0, k, H / 2 - k * y]]); o = cv2.warpAffine(f.astype(np.float32), M, (W, H), flags=cv2.INTER_LANCZOS4 if k > 1 else cv2.INTER_AREA)
         def mit(z, j):                                                            # Verschiebung des verfolgten Produktpunkts seit dem Einsatz
@@ -150,7 +142,6 @@ def stueck(a):
                 p = mit(z, j); cx, cy = k * p[0] * w + M[0, 2] + z.get('dx', 0), k * p[1] * h + M[1, 2] + z.get('dy', 0)
             A = ebene(z, wo, t, (H, W), cx, cy); S = cv2.GaussianBlur(cv2.resize(A, (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 3.2); S = np.clip(cv2.resize(S, (W, H)) * z.get('schatten', .95), 0, .6)[..., None]
             o = o * (1 - S); A = A[..., None]; o = o * (1 - A) + A * (np.float32(z.get('farbe', [.882, .949, .984])))
-            if 'strich' in z: A = strich(z, wo, t, (H, W), cx, cy)[..., None]; o = o * (1 - A) + A * np.float32(z['strich'])
         ff.stdin.write((np.clip(o, 0, 1) * 255 + np.random.default_rng(i).random((H, W, 1))).clip(0, 255).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait(); return ziel
 

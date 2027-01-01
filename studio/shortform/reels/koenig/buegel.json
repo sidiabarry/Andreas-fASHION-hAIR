@@ -129,7 +129,7 @@
    ]
   },
   {
-   "in": 0.62,
+   "in": 0.64,
    "out": 3.1,
    "ton": "sync",
    "kamera": [
@@ -276,56 +276,36 @@
    "kursiv": 1
   },
   {
-   "text": "Es wartet",
+   "text": "Langes Haar.",
    "ort": "wand",
    "links": 1,
-   "x": 0.07,
+   "x": 0.06,
    "y": 0.105,
-   "gr": 122,
-   "at": 14.35,
+   "gr": 95,
+   "at": 14.3,
    "bis": 16.65
   },
   {
-   "text": "auf dich.",
+   "text": "Wann",
    "ort": "wand",
    "links": 1,
-   "x": 0.07,
-   "y": 0.165,
-   "gr": 122,
+   "x": 0.06,
+   "y": 0.153,
+   "gr": 95,
    "at": 14.5,
    "bis": 16.65,
    "kursiv": 1
   },
   {
-   "text": "andreasfashionhair",
-   "buchstaben": 1,
+   "text": "du willst.",
+   "ort": "wand",
    "links": 1,
-   "x": 118,
-   "y": 1215,
-   "gr": 80,
-   "at": 14.85,
+   "x": 0.06,
+   "y": 0.2,
+   "gr": 95,
+   "at": 14.58,
    "bis": 16.65,
-   "strich": [
-    0.45,
-    0.7,
-    0.86
-   ],
-   "strichlang": 1.254
-  },
-  {
-   "text": ".com",
-   "buchstaben": 1,
-   "links": 1,
-   "y": 1215,
-   "gr": 80,
-   "at": 15.27,
-   "bis": 16.65,
-   "farbe": [
-    0.45,
-    0.7,
-    0.86
-   ],
-   "x": 710.4688
+   "kursiv": 1
   }
  ],
  "geraeusche": [
