@@ -222,6 +222,8 @@ Fast jeden Wunsch, sagt Andrea. Maßgefertigt, Toupets, Perücken. Was wäre dei
 
 ## Reel 6 · „Wunderbar, oder?“ (Clip-ins)
 
+**Titelbild:** Sekunde 0,0, also gleich das erste Bild (Andrea schaut in die Kamera, der Magnolienzweig steht in voller Blüte über dem Haar)
+
 **Instagram und Facebook**
 
 ```
@@ -251,6 +253,8 @@ Wunderbar, oder? Clip-in Extensions aus Echthaar, naturdunkelbraun. andreasfashi
 ---
 
 ## Reel 7 · „Tag oder Nacht?“ (Genius Weft)
+
+**Titelbild:** Sekunde 1,2 (Andrea schaut in die Kamera, das blonde Haar ist aufgefächert, Sonne und „Tag oder Nacht?“ sind ganz zu sehen)
 
 **Instagram und Facebook**
 
