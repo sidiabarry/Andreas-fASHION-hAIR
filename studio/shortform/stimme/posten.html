@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andreas Reel-Plan</title>
+<meta name="claude:search" content="Redaktionsplan für neun Reels von Andrea’s Fashion Hair. Neun goldene Gegenstände hängen an einer Wand, jeder steht für ein Reel mit Termin. Ein Tipp zeigt Bildtext, Alt-Text, Kommentar und Titel zum Kopieren, gepostete Reels lassen sich abhaken. Auch: Posting-Plan, Social-Media-Kalender, Captions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{--nacht:#1b1511;--wand:#e2cfae;--hell:#f5e9d3;--kante:#bfa77d;--gold:#e0a526;--olive:#4b5020;--papier:#fff;--tinte:#241a12;--leise:#6a5a49}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--papier);color:var(--tinte);color-scheme:light;font:16px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,summary,#wand span{font-family:"Cormorant Garamond",Garamond,"Times New Roman",serif;font-weight:600;line-height:1.08;font-variant-numeric:lining-nums}
+h1,h2,h3,p,dl,dd{margin:0}
+button,a,input,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #2a5bd7;outline-offset:3px}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--nacht);color:#f4efe8}
+header svg{width:42px;height:42px;color:var(--gold);flex:none}
+h1{font-size:clamp(22px,6vw,27px);flex:1;white-space:nowrap}
+#stand{font-size:15px;color:#d9cdbd;white-space:nowrap}
+#wand{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;padding:26px 16px 30px;background:radial-gradient(130% 100% at 15% 0,#eedfc4,var(--wand) 52%,#d2bb93);overflow:hidden}
+#wand::before,#wand::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--kante);box-shadow:inset 1px 1px 0 #f8eed9,1px 1px 0 #f8eed9}
+#wand::before{inset:12px}
+#wand::after{inset:19px;opacity:.55}
+#wand button{all:unset;position:relative;z-index:1;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wand button:focus-visible{outline:3px solid #2a5bd7;outline-offset:2px}
+#wand img{display:block;height:clamp(104px,28vw,158px);max-width:100%;object-fit:contain;transform-origin:50% 0}
+#wand .rechts{justify-self:end;margin-right:-16px;max-width:none}
+#wand .rechts img{object-position:100% 50%}
+#wand span{font-size:18px;padding:5px 9px 6px;border-radius:2px;white-space:nowrap}
+#wand [aria-current=true] span{background:var(--nacht);color:#f0c45a}
+#wand [aria-current=true] img{animation:schwing 1.1s ease-out}
+#wand #d5 img{scale:1.22;translate:0 -15%}
+#wand .da img{opacity:.42}
+#wand .da span::before{content:"✓ ";font-family:Geist,Arial,sans-serif;font-size:15px}
+#wand .da:not([aria-current=true]) span{color:var(--olive)}
+@keyframes schwing{0%{transform:rotate(0)}20%{transform:rotate(4deg)}45%{transform:rotate(-2.6deg)}70%{transform:rotate(1.3deg)}100%{transform:rotate(0)}}
+#vorab{background:var(--olive);color:#f7f2e4;padding:0 16px}
+summary{font-size:27px;padding:15px 0 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+#vorab>summary::after{content:"";width:11px;height:11px;border:solid;border-width:0 2px 2px 0;rotate:45deg;translate:-4px -3px;flex:none}
+#vorab[open]>summary::after{rotate:225deg;translate:-4px 3px}
+#vorab ol{list-style:none;margin:0;padding:0 0 22px;display:grid;gap:20px}
+#vorab li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 10px}
+#vorab input{appearance:none;margin:0;width:26px;height:26px;border:2px solid #d9d6ae;border-radius:3px;cursor:pointer;display:grid;place-items:center}
+#vorab input:checked{background:#f7f2e4;border-color:#f7f2e4}
+#vorab input:checked::after{content:"";width:7px;height:13px;border:solid var(--olive);border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px}
+#vorab label{font-weight:600;cursor:pointer}
+#vorab li>div{display:grid;gap:10px;justify-items:start;padding-top:1px}
+#vorab p{overflow-wrap:anywhere}
+#vorab button{background:#f7f2e4;border-color:#f7f2e4;color:#2c3010}
+#vorab details summary{font:500 15px/1.4 Geist,Arial,sans-serif;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:break-word;font:inherit}
+article,footer{padding:26px 16px 30px}
+article:focus{outline:0}
+h2{font-size:clamp(36px,10vw,46px)}
+.wann{margin-top:8px;font-size:17px}
+.dateien{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:18px 0 22px;padding:13px 14px;background:var(--hell)}
+.dateien dt{color:var(--leise)}
+.dateien dd{font-weight:500;overflow-wrap:anywhere}
+.dateien small{display:block;font-size:14px;font-weight:400;color:var(--leise)}
+.text{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:16px 0 18px;border-top:1px solid #e4d8c3}
+h3{font-size:16px;font-weight:600;line-height:1.3}
+.text pre{grid-column:1/-1;max-width:62ch}
+button{font:500 15px/1 Geist,Arial,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--nacht);border-radius:3px;background:none;color:var(--nacht);cursor:pointer}
+.text:first-of-type button,#fertig{background:var(--nacht);color:#f7ead0}
+button.ok{background:var(--gold)!important;border-color:var(--gold)!important;color:#1b1511!important}
+#fertig{width:100%;min-height:54px;font-size:17px;margin-top:6px}
+#fertig.da{background:none;color:var(--olive);border-color:var(--olive)}
+footer{background:var(--wand)}
+footer h2{font-size:27px;margin-bottom:8px}
+footer .text{border:0;padding-bottom:0}
+footer .text+p{margin-top:22px}
+footer p+p{margin-top:12px}
+@media(min-width:900px){
+header{position:sticky;top:0;z-index:3;height:62px}
+html{scroll-padding-top:62px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#wand{position:sticky;top:62px;min-height:calc(100vh - 62px);align-content:center;gap:24px 12px;padding-inline:28px}
+#wand img{height:clamp(104px,21vh,190px)}
+#wand .rechts{margin-right:-28px}
+#vorab,article,footer{padding-inline:clamp(24px,3vw,44px)}
+}
+@media(prefers-reduced-motion:reduce){#wand img{animation:none!important}}
+</style>
+</head>
+<body>
+<header><!--LOGO--><h1>Andreas Reel-Plan</h1><p id="stand" aria-live="polite"></p></header>
+<main>
+<nav id="wand" aria-label="Die neun Reels nach Termin"></nav>
+<div>
+<details id="vorab" open>
+<summary>Vor dem 5. Januar</summary>
+<ol>
+<li><input type="checkbox" id="v1"><div><label for="v1">Andrea beantwortet sieben Fragen</label><button data-was="andrea">Nachricht kopieren</button><details><summary>Nachricht lesen</summary><pre id="andrea"></pre></details></div></li>
+<li><input type="checkbox" id="v2"><div><label for="v2">Der Link im Profil zeigt auf die Übersicht</label><p id="l1">https://andreasfashionhair.com/<wbr>de/extensions</p><button data-was="l1">Link kopieren</button><p>Auf Instagram dazu als zweiter Link, für Reel 5:<br><span id="l2">https://andreasfashionhair.com/<wbr>de/anfrage?<wbr>thema=massanfertigung</span></p><button data-was="l2">Zweiten Link kopieren</button></div></li>
+<li><input type="checkbox" id="v3"><div><label for="v3">Jedes Reel ist einmal mit Kopfhörern gehört</label><p>Bei Reel 8 ab Sekunde 5,3 genau hinhören: Sagt Andrea „hier bei Andrea’s Fashion Hair“?</p></div></li>
+</ol>
+</details>
+<article id="blatt" tabindex="-1"></article>
+<footer>
+<h2>Gut zu wissen</h2>
+<div class="text"><h3>Das gezeigte Stück ist verkauft: Kommentar anheften</h3><button data-was="verkauft">Kopieren</button><pre id="verkauft"></pre></div>
+<p><b>Titelbild einsetzen:</b> Auf Instagram vor dem Teilen „Titelbild bearbeiten“ antippen und das Bild aus den Aufnahmen wählen. Auf TikTok vor dem Posten das Titelbild antippen und hochladen. Die Knöpfe heißen je nach App-Version etwas anders.</p>
+<p><b>Nach 72 Stunden:</b> Aufrufe aufschreiben. Läuft ein Reel deutlich besser als die anderen, bekommt es als Nächstes einen neuen Einstieg.</p>
+</footer>
+</div>
+</main>
+<script id="daten" type="application/json">/*DATEN*/</script>
+<script>{
+const D=JSON.parse(document.getElementById('daten').textContent),R=D.reels,$=i=>document.getElementById(i);
+const MON=['','Januar','Februar'],TAG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const wann=r=>new Date(2027,r.monat-1,r.tag,...r.uhr.split(':').map(Number));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={};try{S=JSON.parse(localStorage.getItem('reelplan'))||{}}catch{}
+const merke=()=>{try{localStorage.setItem('reelplan',JSON.stringify(S))}catch{}};
+const offen=()=>R.filter(r=>!S['r'+r.n]);
+/* Nichts abgehakt: nach Datum gehen. Sonst ist das erste offene Reel dran, auch wenn der Termin vorbei ist. */
+const naechstes=()=>{const o=offen();return(o.length===R.length&&R.find(r=>wann(r)>Date.now()-864e5))||o[0]||R[0]};
+let hier=R.find(r=>'#reel-'+r.n===location.hash)||naechstes();
+
+$('andrea').textContent=D.andrea;$('verkauft').textContent=D.verkauft;
+$('wand').innerHTML=R.map(r=>`<button id="d${r.n}" data-n="${r.n}"${r.n===6?' class="rechts"':''}><img src="${r.ding}" alt=""><span>${r.tag}. ${MON[r.monat]}</span></button>`).join('');
+
+function male(){
+  const r=hier,da=!!S['r'+r.n];
+  R.forEach(x=>{const b=$('d'+x.n);b.classList.toggle('da',!!S['r'+x.n]);b.setAttribute('aria-current',x===r);b.setAttribute('aria-label',`Reel ${x.n}, ${x.titel}, ${x.tag}. ${MON[x.monat]}${S['r'+x.n]?', gepostet':''}`)});
+  $('stand').textContent=`${R.length-offen().length}/${R.length} gepostet`;
+  $('blatt').innerHTML=`<h2>„${esc(r.titel)}“</h2><p class="wann">${TAG[wann(r).getDay()]}, ${r.tag}. ${MON[r.monat]}, ${r.uhr} Uhr. ${esc(r.auf)}.</p>
+<dl class="dateien"><dt>Film</dt><dd>${esc(r.film)}</dd><dt>Titelbild</dt><dd>${esc(r.bild)}${r.sek?`<small>Geht kein eigenes Bild: im Film Sekunde ${r.sek} wählen</small>`:''}</dd></dl>`
+  +r.texte.map(([k,t],i)=>`<div class="text"><h3>${esc(k)}</h3><button data-was="t${i}" aria-label="${esc(k)} kopieren">Kopieren</button><pre id="t${i}">${/^https/.test(t)?esc(t).replace(/(\w)\//g,'$1/<wbr>'):esc(t)}</pre></div>`).join('')
+  +`<button id="fertig"${da?' class="da"':''}>${da?'Gepostet. Häkchen wieder entfernen':`Reel ${r.n} ist gepostet`}</button>`;
+}
+function zeige(r,rollen){hier=r;male();try{location.hash='reel-'+r.n}catch{};if(rollen){$('blatt').focus({preventScroll:true});if(innerWidth<900)$('blatt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+
+async function kopiere(b){
+  const q=$(b.dataset.was),alt=b.dataset.alt||(b.dataset.alt=b.textContent);
+  try{await navigator.clipboard.writeText(q.textContent);b.textContent='Kopiert'}
+  catch{const g=document.createRange();q.closest('details:not([open])')?.setAttribute('open','');g.selectNodeContents(q);getSelection().removeAllRanges();getSelection().addRange(g);b.textContent='Markiert, jetzt kopieren'}
+  b.classList.add('ok');clearTimeout(b.uhr);b.uhr=setTimeout(()=>{b.textContent=alt;b.classList.remove('ok')},2200);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.was)kopiere(b);
+  else if(b.dataset.n)zeige(R.find(r=>r.n==b.dataset.n),true);
+  else if(b.id==='fertig'){const k='r'+hier.n;if(S[k]){delete S[k];merke();male()}else{S[k]=Date.now();merke();zeige(offen()[0]||hier,true)}}
+});
+const vor=['v1','v2','v3'],klappe=()=>{$('vorab').open=!vor.every(v=>S[v])};
+vor.forEach(v=>{$(v).checked=!!S[v];$(v).addEventListener('change',()=>{if($(v).checked)S[v]=1;else delete S[v];merke();if(vor.every(x=>S[x]))klappe()})});
+klappe();male();
+addEventListener('hashchange',()=>{const r=R.find(r=>'#reel-'+r.n===location.hash);if(r&&r!==hier){hier=r;male()}});
+}</script>
+</body>
+</html>

@@ -26,6 +26,22 @@ Diese neun ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2, 3 und 9 Artikel 428, in 4, 7 und 8 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
 7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Das Reel soll Anfragen bringen.
 
+**Nachricht an Andrea**
+
+```
+Hallo Andrea, die neun Reels aus den Videos vom 27. Dezember sind fertig. Bevor das erste am 5. Januar online geht, fehlen noch sieben kurze Antworten. Ja oder nein reicht, gern auch als Sprachnachricht.
+
+1. „Zwei Minuten, bist du schon ganz anders“: Schafft das eine Kundin zu Hause auch, oder geht es so schnell nur mit geübten Händen?
+2. „Früher ein paar Stunden, heutzutage drei Viertel, eine Stunde“: Gilt das beim Butterfly Weft für das ganze Einsetzen, von Anfang bis Ende?
+3. „Es gibt keinen Druck in den Haaren“: Kann der Satz so stehen bleiben, auch wenn eine Kundin nachfragt?
+4. „Alles selbst gemacht, hier in meinem Atelier“: Stimmt das für die beiden Genius Wefts aus dem Video, das dunkle und das blonde?
+5. In den Reels stehen die Sätze in einer neuen Reihenfolge. Ist das in Ordnung?
+6. Zugeordnet habe ich: Clip-ins 55 cm ist Artikel 423, Butterfly 50 cm ist 428, Genius dunkel ist 424, Genius blond ist 425. Richtig?
+7. Maßanfertigung, Toupets und Perücken: Werden zurzeit Aufträge angenommen, und wie viele im Monat?
+
+Danke! Sobald die Antworten da sind, geht es los.
+```
+
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
 
 **Wohin der Link im Profil zeigt, Priorität hoch**
