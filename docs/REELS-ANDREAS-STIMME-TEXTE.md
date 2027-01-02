@@ -26,6 +26,8 @@ Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Li
 
 ## Reel 1 · „Zwei Minuten“ (Clip-ins)
 
+**Titelbild:** Sekunde 0,8 (Stoppuhr, „Zwei Minuten.“ und das Haar am Bügel sind ganz zu sehen)
+
 **Instagram und Facebook**
 
 ```
