@@ -18,14 +18,18 @@ def pose(n,o):
     z=f"{ort.BL}/{ID}-{o['ding']}{'-grob' if GROB else ''}.json"
     if z not in POSE: POSE[z]={b['n']:b for b in json.load(open(z))['bilder']}
     return POSE[z].get(n-n%5 if GROB else n)
+def korn(x,r=2,e=.004):
+    """Rechenkorn in durchscheinendem Gewebe glaetten, Haerchen stehen lassen: gefuehrter Filter, nur wo die Flaeche im Mittel durchsichtig ist"""
+    I=x[...,3]; B=lambda y:cv2.blur(y,(2*r+1,2*r+1)); mI=B(I); mx=B(x); a=(B(x*I[...,None])-mx*mI[...,None])/(B(I*I)-mI*mI+e)[...,None]; k=np.clip((.95-mI)/.35,0,1)[...,None]*.85; return x*(1-k)+(B(a)*I[...,None]+B(mx-a*mI[...,None]))*k
 def ebene(n,o):
     """(RGBA vormultipliziert, Lage) im Rohbild"""
     d=f"{ort.BL}/z-{ID}-{o['ding']}"+('-grob' if GROB else ''); k=n-n%5 if GROB else n; p=f'{d}/{k:04d}.png'
     if not os.path.exists(p): return None
     a=cv2.imread(p,-1).astype(np.float32)/65535; x0,y0,x1,y1=o['feld']
+    if o.get('fein'): a=np.dstack([a[...,:3]*a[...,3:],a[...,3:]]); a=korn(a); a[...,:3]/=np.maximum(a[...,3:],1e-4)
     if a.shape[1]!=x1-x0: a=np.clip(cv2.resize(a,(x1-x0,y1-y0),interpolation=cv2.INTER_CUBIC),0,1)
     x=np.dstack([a[...,:3]*a[...,3:]*np.float32(o.get('hell',1.)),a[...,3:]]); w=cv2.resize(cv2.blur(4*a[...,3]*(1-a[...,3]),(11,11)),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); m=cv2.resize(cv2.GaussianBlur(np.clip((w-.18)/.22,0,1),(0,0),1.5),(x1-x0,y1-y0))[...,None]   # breite halbdurchsichtige Zone = Bewegungsunschaerfe: dort das Korn der Rechnung glaetten
-    f=cv2.GaussianBlur(x,(0,0),o.get('weich',.55)); return (f*(1-m)+cv2.GaussianBlur(x,(0,0),2.2)*m if m.max()>.02 else f),pose(n,o)
+    f=cv2.GaussianBlur(x,(0,0),o.get('weich',.55)); return (f*(1-m)+cv2.GaussianBlur(x,(0,0),2.2)*m if m.max()>.02 and not o.get('fein') else f),pose(n,o)
 def schatten(x,o,b):
     """Wurfschatten an der Wand: Licht kommt von links oben vorn; je weiter der Gegenstand vor der Wand haengt, desto weiter und weicher"""
     z=b.get('z',.075)+o.get('hoehe',.0); x0,y0,x1,y1=o['feld']; v=4; s=np.zeros((512,288),np.float32); q=cv2.resize(x[...,3],((x1-x0)//v,(y1-y0)//v),interpolation=cv2.INTER_AREA); s[y0//v:y0//v+q.shape[0],x0//v:x0//v+q.shape[1]]=q
@@ -48,14 +52,40 @@ def vergroessern(f,b,z):
     p=6/(6-b['z']-.02); cx,cy=576+(b['x']*1000-576)*p,1024+(b['y']*1000-1024)*p; r=.985*.21*1000*b.get('mass',1)*p; rx,ry=r*math.cos(math.radians(b['dreh'])),r*math.cos(math.radians(b['kipp'])); x0,x1,y0,y1=int(max(0,cx-r-2)),int(min(1152,cx+r+3)),int(max(0,cy-r-2)),int(min(2048,cy+r+3))
     if x1-x0<4 or y1-y0<4: return f
     y,x=np.mgrid[y0:y1,x0:x1].astype(np.float32); u,v=(x-cx)/rx,(y-cy)/ry; q=np.sqrt(u*u+v*v); g=(1/z)*(1+.42*np.clip(q,0,1)**4*(z-1)); s=cv2.remap(f.astype(np.float32),cx+(x-cx)*g,cy+(y-cy)*g,cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT); s=np.clip(s+.22*(s-cv2.GaussianBlur(s,(0,0),2)),0,1); s=s*(1-.28*np.clip((q-.72)/.28,0,1)**2)[...,None]; m=np.clip((1-q)*r,0,1)[...,None]; f=f.copy(); f[y0:y1,x0:x1]=f[y0:y1,x0:x1]*(1-m)+s*m; return f
+def wehen(z,t,form,C={}):
+    """Zeile an der Wand, die der Wind Buchstabe fuer Buchstabe bringt und mitnimmt. z['ruhe']=[[von,bis,her,hin],...]: von..bis steht sie; her/hin: -1 = links, 1 = rechts"""
+    k=json.dumps(z)
+    if k not in C:
+        from PIL import Image,ImageDraw,ImageFont
+        g=z['gr']; F=ImageFont.truetype(f"{K.HIER}/public/schrift/{'kursiv' if z.get('kursiv') else 'gerade'}.ttf",g); rg=np.random.default_rng(g+len(z['text'])); G=[]; x=0.
+        for w in z['text'].split(' '):
+            for i,ch in enumerate(w): m=Image.new('L',(2*g,2*g),0); ImageDraw.Draw(m).text((g-F.getlength(ch)/2,g*1.25),ch,255,F,anchor='ls'); G.append((x+F.getlength(w[:i+1])-F.getlength(ch)/2,np.asarray(m,np.float32)/255,rg.random(4)))
+            x+=F.getlength(w)+g*.24
+        C[k]=G,x-g*.24
+    G,b=C[k]; g=z['gr']; x0=z['x']*form[1]-(0 if z.get('links') else b/2); y0=z['y']*form[0]+.32*g-.25*g; A=np.zeros(form,np.float32)
+    for x,m,r in G:
+        L=[]
+        for a,e,her,hin in z['ruhe']: d=1.0+.35*r[1]; l=a-.30*x/b-.10*r[0]; s_=e+.30*x/b+.10*r[0]; L.append((max((l-t)/d,(t-s_)/d,0.),her if t<l else hin))      # 0 = steht, 1 = fort
+        u,seite=min(L)
+        if u>=1: continue
+        e=u**1.6; al=1-np.clip((u-.3)/.7,0,1)**1.5; w=math.radians(seite*(25+95*r[1])*e*(1 if r[3]>.3 else -1)); sx=math.cos(math.radians(300*(r[2]-.2)*e)); sk=1+.35*e; cx=x0+x+seite*(430+420*r[2])*e; cy=y0-(60+330*r[3])*e+46*math.sin(5*u+6*r[0])*u
+        M=np.float32([[math.cos(w)*sx*sk,-math.sin(w)*sk,0],[math.sin(w)*sx*sk,math.cos(w)*sk,0]]); h=int(g*1.45); M[:,2]=np.float32([h,h])-M[:,:2]@np.float32([g,g])+np.float32([cx-int(cx),cy-int(cy)]); q=cv2.warpAffine(m if e<.01 else cv2.GaussianBlur(m,(0,0),.2+5*e),M,(2*h,2*h),flags=cv2.INTER_LINEAR)*al
+        X,Y=int(cx)-h,int(cy)-h; a,b_,c_,d_=max(0,X),max(0,Y),min(form[1],X+2*h),min(form[0],Y+2*h)
+        if c_>a and d_>b_: A[b_:d_,a:c_]=np.maximum(A[b_:d_,a:c_],q[b_-Y:d_-Y,a-X:c_-X])
+    return A
 Q={}; TX=[(z,K.schrift(z)) for z in E.get('texte',[])]
 def bild(n):
     t=n/FPS; v,i,e,u=roh(t); q=Q.setdefault(v,K.Quelle(v)); f=q.bild(i).astype(np.float32); fr=None
     hin=[(o,x) for o in E['dinge'] if o['ort']=='hinten' and o['von']<=t<o['bis'] and (x:=ebene(n,o)) is not None]; wt=[(z,w) for z,w in TX if z.get('ort')=='wand' and z['at']<=t<z['bis']]
     if hin or wt: fr=frei(q,i,f)
-    for z,w in wt: A=(K.ebene(z,w,t,(2048,1152),z['x']*1152,z['y']*2048)*fr)[...,None]; f=f*(1-A*(1-np.float32([.13,.17,.24])*.9))
+    def tinte(f,z,w):
+        A=((wehen(z,t,(2048,1152)) if 'ruhe' in z else K.ebene(z,w,t,(2048,1152),z['x']*1152,z['y']*2048))*fr)[...,None]; return f*(1-A*(1-np.float32([.13,.17,.24])*.9))
+    for z,w in wt:
+        if not z.get('vor'): f=tinte(f,z,w)
     for o,(x,b) in hin:
         f=f*(1-(np.clip(schatten(x,o,b),0,1)*fr)[...,None]); x0,y0,x1,y1=o['feld']; m=fr[y0:y1,x0:x1,None]; f[y0:y1,x0:x1]=f[y0:y1,x0:x1]*(1-x[...,3:]*m)+x[...,:3]*m
+    for z,w in wt:
+        if z.get('vor'): f=tinte(f,z,w)                                                # Schluesselwort: liegt vor den Dingen an der Wand, damit nichts die Buchstaben verdeckt
     for o in E['dinge']:
         if o['ort']!='vorn' or not o['von']<=t<o['bis'] or (x:=ebene(n,o)) is None: continue
         x,b=x; x0,y0,x1,y1=o['feld']; s=np.zeros((2048,1152),np.float32); s[y0:y1,x0:x1]=x[...,3]; s=cv2.GaussianBlur(cv2.warpAffine(s,np.float32([[1,0,26],[0,1,44]]),(1152,2048)),(0,0),22)*o.get('vornschatten',.5); f=f*(1-s[...,None])

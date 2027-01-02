@@ -1,5 +1,5 @@
 """mischen.py <id>: Andreas Stimme + leise Gegenstandsgeraeusche (selbst erzeugt) -> <id>-mix.wav, -14 LUFS, Spitze -1,5 dB. Keine Musik."""
-import sys,json,wave,subprocess,re,numpy as np
+import sys,json,math,wave,subprocess,re,numpy as np
 import ort
 ID=sys.argv[1]; SR=48000; lies=lambda p:np.frombuffer((q:=wave.open(p)).readframes(q.getnframes()),'<i2').astype(float)/32768; rg=np.random.default_rng(3)
 def band(x,a,b): F=np.fft.rfft(x,2*len(x)); f=np.fft.rfftfreq(2*len(x),1/SR); return np.fft.irfft(F/np.sqrt(1+(a/np.maximum(f,1))**6)/np.sqrt(1+(f/b)**6))[:len(x)]
@@ -14,10 +14,25 @@ def kette():
     for i in range(16): a=rg.uniform(2600,6800); t=zeit(.07); p=int(min(.62,rg.exponential(.16))*SR); x[p:p+len(t)]+=np.sin(2*np.pi*a*t)*np.exp(-t/.012)*rg.uniform(.15,.5)+band(rg.normal(size=len(t))*np.exp(-t/.002),2500,9000)*.35
     return x
 def glanz(): t=zeit(.9); return sum(np.sin(2*np.pi*f*t)*np.exp(-t/d)*a for f,d,a in((2093,.28,.3),(3136,.22,.2),(4186,.16,.12)))*np.clip(t/.02,0,1)
-ART=dict(tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
-v=lies(f'loop/{ID}-ton.wav'); E=json.load(open(f'{ort.PLAN}/{ID}.json')); g=np.zeros(len(v)); spr=np.sqrt(np.mean(np.sort(v**2)[-len(v)//2:]))
+def boe(d=1.5,auf=.22,a=220,b=1900):
+    """Windstoss: Rauschen, dessen Hoehen mit der Staerke auf- und zugehen"""
+    t=zeit(d); u=t/d; h=np.where(u<auf,np.sin(np.pi/2*u/auf)**2,np.cos(np.pi/2*(u-auf)/(1-auf))**2); n=rg.normal(size=len(t)); w=1+.25*np.sin(2*np.pi*2.3*t+1)+.15*np.sin(2*np.pi*5.1*t); return (band(n,a,b*.45)*h*.8+band(n,a*2,b)*h**2*.6+band(n,5200,10500)*h**2*.8)*w
+def flatter(d=.8):
+    """duennes Papier im Wind: kurze weiche Schlaege, die schneller und leiser werden"""
+    x=np.zeros(int(d*SR)); p=0.
+    while p<d-.06: t=zeit(.045); i=int(p*SR); x[i:i+len(t)]+=band(rg.normal(size=len(t))*np.sin(np.pi*t/.045)**2*np.exp(-t/.014),900,6500)*(1-p/d)**1.3*rg.uniform(.5,1); p+=.055+.03*rg.random()
+    return x
+def band_(d=.55):
+    """Massband zieht durch: leises Schnurren der Striche, darunter ein Wischen"""
+    x=np.zeros(int((d+.08)*SR)); p=0.
+    while p<d: t=zeit(.02); i=int(p*SR); x[i:i+len(t)]+=band(rg.normal(size=len(t))*np.exp(-t/.0016),2200,8000)*(.35+.65*math.sin(math.pi*p/d)); p+=.011+.02*(p/d)**2
+    y=wusch(d,500,4200); x[:len(y)]+=y*.9; return x
+def tupf(): t=zeit(.28); return np.sin(2*np.pi*(392*t))*np.exp(-t/.05)*.6+np.sin(2*np.pi*784*t)*np.exp(-t/.035)*.25+band(rg.normal(size=len(t))*np.exp(-t/.006),600,3500)*.5
+ART=dict(boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
+v=lies(f'loop/{ID}-ton.wav'); E=json.load(open(f'{ort.PLAN}/{ID}.json')); g=np.zeros(len(v)); weich=np.zeros(len(v)); spr=np.sqrt(np.mean(np.sort(v**2)[-len(v)//2:]))
 for e in E.get('klang',[]):
-    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(g,i,x*spr*4*10**(e.get('db',-12)/20))
+    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e['art'] in ('boe','zurueck','flatter','band') else g,i,x*spr*4*10**(e.get('db',-12)/20))
+h=np.sqrt(np.convolve(v**2,np.ones(1920)/1920,'same')); h=np.clip(h/spr/.5,0,1); k=int(.06*SR); h=np.convolve(np.pad(h,k,'wrap'),np.hanning(2*k+1)/np.hanning(2*k+1).sum(),'same')[k:-k]; g+=weich*10**(-13*h/20)   # Wind und Flattern weichen aus, sobald Andrea spricht (bis 13 dB)
 r=rg.normal(size=int(.35*SR))*np.exp(-zeit(.35)/.07); r=band(r,300,4500); r/=np.sqrt((r**2).sum()); G=np.fft.irfft(np.fft.rfft(g)*np.fft.rfft(r,len(g)),len(g)); g=g+G*.16                                    # kleiner Raum, laeuft im Kreis: die Schleife hat keine Naht
 y=v+g; roh=f'loop/{ID}-mix0.wav'; w=wave.open(roh,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y*.7,-1,1)*32767).astype('<i2').tobytes()); w.close()
 f='loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json'; m=json.loads(re.search(r'\{[^{}]+\}',subprocess.run(['ffmpeg','-hide_banner','-i',roh,'-af',f,'-f','null','-'],capture_output=True,text=True).stderr)[0]); gain=-14-float(m['input_i'])

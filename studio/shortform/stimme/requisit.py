@@ -174,9 +174,82 @@ def schild():
     def st(b):
         l=b.get('laenge',.55); P.location=(b['x'],l-b['y'],b.get('z',.08)); P.rotation_euler=(R(b.get('kipp',0)),0,R(b.get('winkel',0))); K.location=(0,-l,0); K.rotation_euler=(0,R(b.get('dreh',0)),0); P.scale=(1,)*3
     return st
+def zart(name,farbe,durch=.42):
+    """duennes, durchscheinendes Gewebe (Haerchen, Federn): halb gestreut, halb durchleuchtet"""
+    m=bpy.data.materials.new(name); N,L=knoten(m); N.clear(); o=N.new('ShaderNodeOutputMaterial'); d=N.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(*farbe,1); t=N.new('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value=(*farbe,1); x=N.new('ShaderNodeMixShader'); x.inputs[0].default_value=durch; L.new(d.outputs[0],x.inputs[1]); L.new(t.outputs[0],x.inputs[2]); L.new(x.outputs[0],o.inputs[0]); return m
+def blume(nur_schirme=False):
+    """Pusteblume. Jede Lage bringt ihre Schirmchen fertig berechnet mit: s=[nr,x,y,z,qw,qx,qy,qz, nr,...] in Blender-Richtung (y nach oben), Ursprung in der Nabe des Schirms"""
+    import random; from mathutils import Quaternion
+    ma=AUF.get('mass',1.15); H_=zart('haerchen',tuple(AUF.get('haarfarbe',(.93,.90,.84))),.45); ST,*_=stoff('stielchen',(.60,.48,.30),0,.5); FR,*_=stoff('frucht',(.17,.095,.045),0,.55); M3=(H_,ST,FR)
+    def schirm(k):
+        rd=random.Random(k); V=[];F=[];I=[]
+        def rohr(Q,rad,mi,n=3):
+            b0=len(V)
+            for i,(p_,r_) in enumerate(zip(Q,rad)):
+                t_=(Q[min(i+1,len(Q)-1)]-Q[max(i-1,0)]).normalized(); a=t_.cross(Vector((.31,.77,.55))).normalized(); c_=t_.cross(a); V.extend(p_+a*(r_*math.cos(2*math.pi*j/n))+c_*(r_*math.sin(2*math.pi*j/n)) for j in range(n))
+            for i in range(len(Q)-1):
+                for j in range(n): F.append((b0+i*n+j,b0+i*n+(j+1)%n,b0+(i+1)*n+(j+1)%n,b0+(i+1)*n+j)); I.append(mi)
+        nh=AUF.get('haerchen',44)
+        for h in range(nh):
+            az=2*math.pi*(h+rd.uniform(-.35,.35))/nh; el=R(64+rd.uniform(-9,9)); l=.060*rd.uniform(.86,1.07); p_=Vector((0,0,0)); Q=[p_.copy()]
+            for i in range(5): w=el+R(-16+30*(i+.5)/5); p_=p_+Vector((math.sin(w)*math.cos(az),math.sin(w)*math.sin(az),math.cos(w)))*(l/5); Q.append(p_.copy())
+            rohr(Q,[AUF.get('haardicke',.00052)*(1-.55*i/5) for i in range(6)],0)
+        b1,b2=rd.uniform(-.004,.004),rd.uniform(-.004,.004); rohr([Vector((b1*math.sin(u*3.1),b2*math.sin(u*3.1),-.088*u)) for u in [i/7 for i in range(8)]],[.0008]*8,1,5); rohr([Vector((0,0,-.088-.022*u)) for u in [i/7 for i in range(8)]],[.0006,.0019,.0026,.0029,.0027,.0021,.0011,.0002],2,7)
+        me=bpy.data.meshes.new(f'schirm{k}'); me.from_pydata([tuple(v*ma) for v in V],[],F)
+        for m in M3: me.materials.append(m)
+        me.polygons.foreach_set('material_index',I); me.polygons.foreach_set('use_smooth',[True]*len(F)); me.update(); return me
+    FORM=[schirm(k) for k in range(5)]; SCH=[]
+    for i in range(AUF.get('schirme',150)): o=bpy.data.objects.new(f's{i}',FORM[i%5]); C.objects.link(o); o.rotation_mode='QUATERNION'; o.hide_render=True; SCH.append(o)
+    P=leer('kopf')
+    if not nur_schirme:
+        G_,N,L,b=stoff('stiel',(.34,.33,.13),0,.42,Coat_Weight=.15); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=14; x=N.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[6].default_value=(.30,.33,.12,1); x.inputs[7].default_value=(.42,.25,.13,1); co=N.new('ShaderNodeTexCoord'); L.new(co.outputs['Object'],n.inputs['Vector']); L.new(n.outputs[0],x.inputs[0]); L.new(x.outputs[2],b.inputs['Base Color'])
+        Q=[Vector((.12*(i/40)**2,-1.15*i/40,-.04*i/40)) for i in range(41)]; V=[(q.x+r_*math.cos(a),q.y,q.z+r_*math.sin(a)) for i,q in enumerate(Q) for r_ in [.0062+.0035*i/40] for a in [2*math.pi*j/16 for j in range(16)]]; an(P,netz('stiel',V,[(i*16+j,i*16+(j+1)%16,(i+1)*16+(j+1)%16,(i+1)*16+j) for i in range(40) for j in range(16)],G_))
+        B_,N,L,b=stoff('boden',(.30,.25,.13),0,.7); v=N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=190; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.7; bu.inputs['Distance'].default_value=.002; co=N.new('ShaderNodeTexCoord'); L.new(co.outputs['Object'],v.inputs['Vector']); L.new(v.outputs['Distance'],bu.inputs['Height']); L.new(bu.outputs['Normal'],b.inputs['Normal'])
+        k_=drehteil('boden',[(0,.0165)]+[(.0165*math.sin(a),.0165*math.cos(a)) for a in [math.pi*i/18 for i in range(1,18)]]+[(0,-.0165)],B_,48); k_.scale=(ma,)*3; an(P,k_)
+        for i in range(13):                                                                # zurueckgeschlagene Huellblaetter unter dem Kopf
+            a=2*math.pi*i/13; V=[]
+            for j in range(9): u=j/8; r_=.012+.030*math.sin(u*1.9); y=-.012-.050*u**1.3; w=.0042*math.sin(math.pi*min(1,.15+u*.85))+.0003; c_=Vector((math.cos(a),0,math.sin(a))); q=Vector((-math.sin(a),0,math.cos(a))); V+=[tuple(c_*r_+Vector((0,y,0))+q*w),tuple(c_*r_+Vector((0,y,0))-q*w)]
+            an(P,netz(f'blatt{i}',V,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(8)],G_))
+    if AUF.get('fokus'): global SCHAERFE; SCHAERFE=(AUF['fokus'],AUF.get('blende',3.5))
+    def st(b):
+        P.location=(b['x'],-b['y'],b.get('z',.2)); P.rotation_euler=(0,R(b.get('dreh',0)),R(b.get('winkel',0))); s=b['s']; da=set()
+        for k in range(0,len(s),8):
+            o=SCH[int(s[k])]; q=Quaternion(s[k+4:k+8]); o.location=s[k+1:k+4]; o.rotation_quaternion=-q if q.dot(o.rotation_quaternion)<0 else q; o.hide_render=False; da.add(int(s[k]))
+        for i,o in enumerate(SCH):
+            if i not in da: o.hide_render=True
+    return st
+def massband():
+    """Schneidermassband als Band im Wind. Lage: s = Weg der Messingspitze auf der Bahn, t = Zeit fuers Flattern. AUF: bahn=[[x,y,z],...] (Rohbild/1000, y nach unten), laenge, breite"""
+    import numpy as np; from PIL import Image,ImageDraw,ImageFont
+    L_,B_=AUF.get('laenge',1.9),AUF.get('breite',.062); q=2600; bw,bh=int(L_*q),int(B_*q); im=Image.new('RGB',(bw,bh),(236,224,196)); d=ImageDraw.Draw(im); F=ImageFont.truetype(AUF['schrift'],int(bh*.50)); cm=.046*q; k=1
+    for i in range(int(bw/cm*10)):
+        x=i*cm/10; h=.30 if i%10==0 else .21 if i%5==0 else .13; d.line([(x,0),(x,bh*h)],fill=(48,38,30),width=5 if i%10==0 else 3); d.line([(x,bh*(1-h*.72)),(x,bh)],fill=(48,38,30),width=3)
+        if i%10==5 and i>5: t=str(i//10+1); d.text((x+cm*.5-F.getlength(t)/2,bh*.80),t,(150,32,26) if (i//10+1)%10==0 else (40,32,26),F,anchor='ls') if x+cm<bw-.05*q else None
+    d.line([(0,2),(bw,2)],fill=(200,186,152),width=4); d.line([(0,bh-3),(bw,bh-3)],fill=(200,186,152),width=4); z=D+'massband.png'; im.save(z)
+    TU,N,K_,b=stoff('tuch',(1,1,1),0,.46,Coat_Weight=.18,Coat_Roughness=.3); t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(z); K_.new(t.outputs[0],b.inputs['Base Color']); w_=N.new('ShaderNodeTexWave'); w_.inputs['Scale'].default_value=260; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.10; bu.inputs['Distance'].default_value=.0006; co=N.new('ShaderNodeTexCoord'); K_.new(co.outputs['UV'],w_.inputs['Vector']); K_.new(w_.outputs['Color'],bu.inputs['Height']); K_.new(bu.outputs['Normal'],b.inputs['Normal'])
+    ME=messing('spitze',.24)
+    P=np.array(AUF['bahn'],float); n=len(P); m=np.gradient(P,axis=0); u=np.linspace(0,n-1,6000); i=np.minimum(u.astype(int),n-2); f=(u-i)[:,None]; B=(2*f**3-3*f**2+1)*P[i]+(f**3-2*f**2+f)*m[i]+(-2*f**3+3*f**2)*P[i+1]+(f**3-f**2)*m[i+1]; l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(B,axis=0),axis=1))]; print('Bahnlaenge',round(l[-1],3)); NX,NY=520,6
+    def punkte(b):
+        s=b['s']-L_*(1-np.arange(NX+1)/NX); X=np.stack([np.interp(s,l,B[:,j]) for j in range(3)],1); ue=np.maximum(0,s-l[-1])[:,None]; un=np.maximum(0,-s)[:,None]; X=X+ue*(B[-1]-B[-9])/np.linalg.norm(B[-1]-B[-9])-un*(B[8]-B[0])/np.linalg.norm(B[8]-B[0])
+        T=np.gradient(X,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; NO=np.stack([-T[:,1],T[:,0],T[:,0]*0],1); NO/=np.maximum(np.linalg.norm(NO,axis=1),1e-6)[:,None]
+        we=2*math.pi*(s/.62-1.1*b['t']); X=X+NO*(.016*np.sin(we))[:,None]; X[:,2]+=.045*np.sin(we*.8+1); ta=.55*np.sin(2*math.pi*(s/1.05-.5*b['t'])+.6); W_=NO*np.cos(ta)[:,None]+np.array([0,0,1])*np.sin(ta)[:,None]
+        V=X[:,None]+W_[:,None]*(np.linspace(-.5,.5,NY+1)*B_)[None,:,None]; V=V.reshape(-1,3); return np.stack([V[:,0],-V[:,1],V[:,2]],1).astype(np.float32).ravel()
+    FL=[(a*(NY+1)+j,(a+1)*(NY+1)+j,(a+1)*(NY+1)+j+1,a*(NY+1)+j+1) for a in range(NX) for j in range(NY)]; me=bpy.data.meshes.new('band'); me.from_pydata(punkte(AUF['bilder'][0]).reshape(-1,3).tolist(),[],FL); me.materials.append(TU); me.materials.append(ME); uv=me.uv_layers.new(name='uv')
+    for fl in me.polygons:
+        a,j=divmod(fl.index,NY); fl.use_smooth=True; fl.material_index=int(a<NX*.026/L_ or a>=NX*(1-.030/L_))
+        for li,(x,y) in zip(fl.loop_indices,((a,j),(a+1,j),(a+1,j+1),(a,j+1))): uv.data[li].uv=(x/NX,1-y/NY)
+    o=bpy.data.objects.new('band',me); C.objects.link(o); G0=o.shape_key_add(name='Basis'); G1=o.shape_key_add(name='bis')
+    def st(b): v=punkte(b); G0.data.foreach_set('co',v); G1.data.foreach_set('co',v); G1.value=0; me.update()
+    def form(a,b):                                                                     # verformtes Band: Bewegungsunschaerfe ueber die Form, nicht ueber die Lage
+        G0.data.foreach_set('co',punkte(a)); G1.data.foreach_set('co',punkte(b)); k=me.shape_keys; k.animation_data_clear()
+        for f_,x in ((1,0.),(2,1.)): G1.value=x; G1.keyframe_insert('value',frame=f_)
+        me.update()
+    st.form=form; return st
+SCHAERFE=None
 # ---- Zimmer: Kamera, Licht, Schattenwand
-stelle=dict(uhr=uhr,karte=karte,siegel=siegel,lupe=lupe,falter=falter,feder=feder,wanduhr=wanduhr,schild=schild)[WAS]()
+stelle=dict(uhr=uhr,karte=karte,siegel=siegel,lupe=lupe,falter=falter,feder=feder,wanduhr=wanduhr,schild=schild,blume=blume,schirme=lambda:blume(True),massband=massband)[WAS]()
 ca=bpy.data.cameras.new('k'); k=bpy.data.objects.new('k',ca); C.objects.link(k); S.camera=k; k.location=(.576,-1.024,6); ca.sensor_fit='HORIZONTAL'; ca.sensor_width=36; ca.lens=36*6/1.152
+if SCHAERFE: ca.dof.use_dof=True; ca.dof.focus_distance,ca.dof.aperture_fstop=SCHAERFE                 # Vordergrund unscharf wie durch eine lange Brennweite
 W=bpy.data.worlds.new('w'); S.world=W; N,L=knoten(W); N.clear(); o=N.new('ShaderNodeOutputWorld'); bg=N.new('ShaderNodeBackground'); t=N.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(D+'raum.png'); L.new(t.outputs[0],bg.inputs[0]); L.new(bg.outputs[0],o.inputs[0]); bg.inputs[1].default_value=AUF.get('raumlicht',1.25); tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(math.pi/2,0,0); L.new(tc.outputs['Generated'],mp.inputs[0]); L.new(mp.outputs[0],t.inputs[0])
 def lampe(ort,ziel,gr,watt,farbe):
     l=bpy.data.lights.new('l','AREA'); l.size=gr; l.energy=watt; l.color=farbe; o=bpy.data.objects.new('l',l); C.objects.link(o); o.location=ort; o.rotation_euler=(Vector(ziel)-Vector(ort)).to_track_quat('-Z','Y').to_euler(); return o
@@ -184,7 +257,7 @@ mitte=AUF.get('licht_auf',[.6,-.5,0]); lampe((-.9,.9,2.6),mitte,1.3,AUF.get('wat
 streif=lampe((-.6,.3,.9),mitte,.25,0,(1,.97,.9))
 if AUF.get('wand',1):
     we=netz('wand',[(-3,-6,0),(5,-6,0),(5,4,0),(-3,4,0)],[(0,1,2,3)],stoff('wand',(.78,.68,.54),0,.9)[0]); we.is_shadow_catcher=True
-S.render.engine='CYCLES'; cy=S.cycles; cy.device='CPU'; cy.samples=AUF.get('proben',48); cy.use_denoising=True; cy.use_light_tree=False; cy.denoiser='OPENIMAGEDENOISE'; cy.denoising_prefilter=AUF.get('vorfilter','ACCURATE'); cy.denoising_quality=AUF.get('entrauschen','HIGH'); cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.max_bounces=4; cy.transparent_max_bounces=6; cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indirect=6
+S.render.engine='CYCLES'; cy=S.cycles; cy.device='CPU'; cy.samples=AUF.get('proben',48); cy.use_denoising=True; cy.use_light_tree=False; cy.denoiser='OPENIMAGEDENOISE'; cy.denoising_prefilter=AUF.get('vorfilter','ACCURATE'); cy.denoising_quality=AUF.get('entrauschen','HIGH'); cy.use_adaptive_sampling=True; cy.adaptive_threshold=AUF.get('rauschen',.03); cy.adaptive_min_samples=AUF.get('mindest',0); cy.max_bounces=AUF.get('spruenge',4); cy.transparent_max_bounces=6; cy.caustics_reflective=False; cy.caustics_refractive=False; cy.sample_clamp_indirect=6
 S.render.film_transparent=True; S.view_settings.view_transform='Standard'; S.view_settings.look='None'; q=AUF.get('masstab',1); S.render.resolution_x,S.render.resolution_y=1152,2048; S.render.resolution_percentage=int(100*q); x0,y0,x1,y1=AUF['feld']; S.render.use_border=S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x=x0/1152,x1/1152; S.render.border_min_y,S.render.border_max_y=1-y1/2048,1-y0/2048
 im=S.render.image_settings; im.file_format='PNG'; im.color_mode='RGBA'; im.color_depth='16'; im.compression=30; S.render.threads_mode='FIXED'; S.render.threads=int(os.environ.get('KERNE',AUF.get('kerne',2))); S.render.use_persistent_data=True
 if AUF.get('unschaerfe',1): S.render.use_motion_blur=True; S.render.motion_blur_shutter=.5; S.render.motion_blur_position='START'; bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'
@@ -224,6 +297,7 @@ for nr,b in enumerate(AUF['bilder']):
             stelle(l)
             for o in C.objects:
                 if o.type in('EMPTY','MESH') : o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler',frame=f); o.keyframe_insert('scale',frame=f)
+        if hasattr(stelle,'form'): stelle.form(b,b['bis'])
         S.frame_set(1)
     else: stelle(b); S.frame_set(1)
     if rechne(z,K_): print('RAND',z,K_,flush=True); rechne(z,(FX0,FY0,FX1,FY1))
