@@ -50,6 +50,28 @@ Hallo Andrea, deine Reels sind fertig: neun aus den Videos vom 27. Dezember und 
 Danke! Sobald die Antworten da sind, geht es los.
 ```
 
+**Drehliste an Andrea**
+
+Die vier Videos sind ausgeschöpft: Jeder starke Satz steckt in einem der dreizehn Reels. Die nächste Serie braucht neuen Ton. Frage 1 ist die wichtigste, sie macht aus dem Versprechen von Reel 1 einen Beweis. Alle zwölf Fragen stehen in [`SHORTFORM-STRATEGIE.md`](SHORTFORM-STRATEGIE.md), Abschnitt 10.
+
+```
+Hallo Andrea, für die nächsten Reels brauche ich ein neues Video von dir. Du musst nichts vorbereiten: Ich frage, du antwortest in einem Satz und zeigst es dabei.
+
+1. „Zwei Minuten“, hast du gesagt. Setz einen Topper oder Clip-ins an einem Kopf ein, ich stoppe mit. (Bei dir oder bei jemandem, der mit dem Video einverstanden ist.)
+2. Woran erkenne ich Echthaar in fünf Sekunden?
+3. Was ist der häufigste Fehler beim Kauf von Extensions?
+4. Clip-in, Genius oder Butterfly: Für wen ist was?
+5. Wie viele Stunden steckst du in ein Stück?
+6. Auf welches Stück bist du am stolzesten? Hol es mal her.
+
+So wird es richtig gut:
+– Handy hochkant aufs Stativ und stehen lassen. Neben und über dir bleibt die Wand frei.
+– Nur Fensterlicht, Deckenlampe aus. Sonst sieht blondes Haar silbergrau aus.
+– Fang mit dem stärksten Wort an.
+– Jede Antwort zweimal, dazwischen eine Sekunde Stille.
+– Schick mir die Datei in WhatsApp über die Büroklammer als Dokument, nicht als Video. So bleibt sie scharf.
+```
+
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
 
 **Wohin der Link im Profil zeigt, Priorität hoch**

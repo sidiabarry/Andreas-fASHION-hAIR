@@ -115,6 +115,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:
 <div class="text"><h3>Das gezeigte Stück ist verkauft: Kommentar anheften</h3><button data-was="verkauft">Kopieren</button><pre id="verkauft"></pre></div>
 <p><b>Titelbild einsetzen:</b> Auf Instagram vor dem Teilen „Titelbild bearbeiten“ antippen und das Bild aus den Aufnahmen wählen. Auf TikTok vor dem Posten das Titelbild antippen und hochladen. Die Knöpfe heißen je nach App-Version etwas anders.</p>
 <p><b>Nach 72 Stunden:</b> Aufrufe aufschreiben. Läuft ein Reel deutlich besser als die anderen, bekommt es als Nächstes einen neuen Einstieg.</p>
+<div class="text"><h3>Für die nächste Serie: Drehliste an Andrea schicken</h3><button data-was="dreh">Kopieren</button><pre id="dreh"></pre></div>
 </footer>
 </div>
 </main>
@@ -131,7 +132,7 @@ const offen=()=>R.filter(r=>!S['r'+r.n]);
 const naechstes=()=>{const o=offen();return(o.length===R.length&&R.find(r=>wann(r)>Date.now()-864e5))||o[0]||R[0]};
 let hier=R.find(r=>'#reel-'+r.n===location.hash)||naechstes();
 
-$('andrea').textContent=D.andrea;$('verkauft').textContent=D.verkauft;
+$('andrea').textContent=D.andrea;$('verkauft').textContent=D.verkauft;$('dreh').textContent=D.dreh;
 $('wand').innerHTML=R.map(r=>`<button id="d${r.n}" data-n="${r.n}"${r.n===6?' class="rechts"':''}><img src="${r.ding}" alt=""><span>${r.tag}. ${MON[r.monat]}</span></button>`).join('')+'<p>Und dann? Das stärkste Reel bekommt einen neuen Einstieg.</p>';
 
 function male(){
