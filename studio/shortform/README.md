@@ -435,6 +435,7 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |
+| `ort.py` | Orte aller Dateien und die Bildfolge: Die Aufnahme läuft Bild für Bild durch, ohne den Zeitstempeln zu trauen (WhatsApp stempelt krumm, sonst steht alle 0,6 s ein Bild doppelt) |
 | `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
 | `wege.py <id> <ding>` | Findet Sprünge in einer Bewegung, bevor lange gerechnet wird; Schnitte und alles außerhalb des Bildes zählen nicht |
 | `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, Nahtstelle der Schleife gegen die Schnitte |

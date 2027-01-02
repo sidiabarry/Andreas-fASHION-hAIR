@@ -1,6 +1,6 @@
 """dreh.py <id> fertig <aus.mp4> | still <t,t,...> <aus.jpg>: setzt ein Sprech-Reel zusammen.
 Andreas Aufnahme im Takt des Tonschnitts (reels/<id>-ton.json), nur Blaustich raus; Gegenstaende aus Blender liegen an der echten Wand hinter Haar und Haenden (ort hinten) oder davor (vorn)."""
-import sys,os,json,bisect,subprocess,math
+import sys,os,json,subprocess,math
 import numpy as np,cv2
 sys.argv[3:]=[os.path.abspath(x) if x.endswith(('.mp4','.jpg')) else x for x in sys.argv[3:]]   # Ausgabewege gelten ab dem Ordner, in dem man steht
 import ort; B,R_=ort.B,ort.PLATZ; import koenig as K; from tageslicht import tageslicht; K.licht=tageslicht
@@ -8,10 +8,10 @@ W,H,FPS=1080,1920,30; GROB=bool(os.environ.get('GROB')); ID=sys.argv[1]; E=json.
 Z={v:sorted(json.load(open(f'{B}/v{v}.mp4.pts.json'))) for v in {p[0] for p in T['teile']}|{b['film'] for b in E.get('bilder',[])}}
 def roh(t):
     """(Film, Rohbild, Einstellung, Sekunde in der Einstellung); E['bilder'] legt andere Aufnahmen ueber die Stimme"""
+    n=round(t*FPS)
     for j,b in enumerate(E.get('bilder',[])):
-        if b['von']-1e-6<=t<b['bis']-1e-6: v,s,e,u=b['film'],b['in']+(t-b['von'])*b.get('tempo',1),f'b{j}',t-b['von']; break
-    else: i=[k for k,p in enumerate(T['teile']) if p[3]<=t+1e-6][-1]; p=T['teile'][i]; v,s,e,u=p[0],p[1]+t-p[3],i,t-p[3]
-    L=Z[v]; i=bisect.bisect_left(L,s); i=min((k for k in(i-1,i) if 0<=k<len(L)),key=lambda k:abs(L[k]-s)); return v,i,e,u
+        if b['von']-1e-6<=t<b['bis']-1e-6: return b['film'],ort.rohbild(Z[b['film']],b['in'],b['von'],b['bis'],n,b.get('tempo',1)),f'b{j}',t-b['von']
+    i=[k for k,p in enumerate(T['teile']) if p[3]<=t+1e-6][-1]; p=T['teile'][i]; bis=T['teile'][i+1][3] if i+1<len(T['teile']) else T['dauer']; return p[0],ort.rohbild(Z[p[0]],p[1],p[3],bis,n),i,t-p[3]
 POSE={}
 def pose(n,o):
     """Lage des Gegenstands in diesem Bild (aus dem Auftrag an Blender)"""

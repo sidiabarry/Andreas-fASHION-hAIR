@@ -1,11 +1,10 @@
 """hoch.py <id>: rechnet nur die Rohbilder hoch, die das Reel benutzt und die noch fehlen (nach hoch/v<film>/hoch). Zweiter Aufruf = nichts zu tun"""
-import sys,json,bisect,os,glob,subprocess
+import sys,json,os,glob,subprocess
 import ort
 def fehlt(e):
     """{Film: [(erstes, letztes), ...]} der fehlenden Rohbilder"""
-    D=json.load(open(f'{ort.PLAN}/{e}-ton.json')); S={}; O={}
-    for k in range(round(D['dauer']*30)):
-        t=k/30; p=[x for x in D['teile'] if x[3]<=t+1e-6][-1]; v=p[0]; T=sorted(json.load(open(f'v{v}.mp4.pts.json'))); s=p[1]+t-p[3]; i=bisect.bisect_left(T,s); S.setdefault(v,set()).add(min((j for j in(i-1,i) if 0<=j<len(T)),key=lambda j:abs(T[j]-s)))
+    D=json.load(open(f'{ort.PLAN}/{e}-ton.json')); S={}; O={}; T={v:sorted(json.load(open(f'v{v}.mp4.pts.json'))) for v in {p[0] for p in D['teile']}}; E=[p[3] for p in D['teile'][1:]]+[D['dauer']]
+    for k in range(round(D['dauer']*30)): j=[x for x,p in enumerate(D['teile']) if p[3]<=k/30+1e-6][-1]; p=D['teile'][j]; S.setdefault(p[0],set()).add(ort.rohbild(T[p[0]],p[1],p[3],E[j],k))
     for v,N in S.items():
         for x in sorted(N-{int(os.path.basename(f)[1:6]) for f in glob.glob(f'hoch/v{v}/hoch/o*')}):
             r=O.setdefault(v,[])
