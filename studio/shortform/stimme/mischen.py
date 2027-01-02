@@ -45,7 +45,7 @@ def einzug(d=.66):
 ART=dict(blueht=blueht,holz=holz,einzug=einzug,bluehtkurz=lambda:blueht(.34),boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
 v=lies(f'loop/{ID}-ton.wav'); E=json.load(open(f'{ort.PLAN}/{ID}.json')); g=np.zeros(len(v)); weich=np.zeros(len(v)); spr=np.sqrt(np.mean(np.sort(v**2)[-len(v)//2:]))
 for e in E.get('klang',[]):
-    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e['art'] in ('boe','zurueck','flatter','band','blueht','bluehtkurz','holz','einzug') else g,i,x*spr*4*10**(e.get('db',-12)/20))
+    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e.get('weich') or e['art'] in ('boe','zurueck','flatter','band','blueht','bluehtkurz','holz','einzug') else g,i,x*spr*4*10**(e.get('db',-12)/20))
 h=np.sqrt(np.convolve(v**2,np.ones(1920)/1920,'same')); h=np.clip(h/spr/.5,0,1); k=int(.06*SR); h=np.convolve(np.pad(h,k,'wrap'),np.hanning(2*k+1)/np.hanning(2*k+1).sum(),'same')[k:-k]; g+=weich*10**(-13*h/20)   # Wind und Flattern weichen aus, sobald Andrea spricht (bis 13 dB)
 r=rg.normal(size=int(.35*SR))*np.exp(-zeit(.35)/.07); r=band(r,300,4500); r/=np.sqrt((r**2).sum()); G=np.fft.irfft(np.fft.rfft(g)*np.fft.rfft(r,len(g)),len(g)); g=g+G*.16                                    # kleiner Raum, laeuft im Kreis: die Schleife hat keine Naht
 y=v+g; roh=f'loop/{ID}-mix0.wav'; w=wave.open(roh,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y*.7,-1,1)*32767).astype('<i2').tobytes()); w.close()

@@ -1,8 +1,8 @@
 # Reels „Andreas Stimme“: Texte zum Posten
 
-Stand: 2. Januar 2027. Sechs Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
+Stand: 2. Januar 2027. Sieben Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
 
-Diese sechs ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
+Diese sieben ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
 
 | Reel | Andreas erster Satz | Was dazu passiert | Produktseite |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Diese sechs ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md
 | 4 „Wie dünn ist das!“ | „Wie dünn ist das! Ganz dünn.“ | Lupe auf der echten Kante, Messingschild dreht sich um, Siegel auf „echten Haaren“ | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
 | 5 „Fast jeder Wunsch“ | „Wir werden ja fast jeden Wunsch erfüllen.“ | Eine Pusteblume verliert ihre Schirmchen, der Wind nimmt die Schrift mit, ein Maßband zieht durchs Bild, am Ende fliegt alles zurück | `/de/anfrage?thema=massanfertigung` |
 | 6 „Wunderbar, oder?“ | „Schauen Sie mal, dieser Teil. Wunderbar, oder?“ | Ein Magnolienzweig blüht mit jedem Lob weiter auf, Siegel auf „Echthaar“, Blütenblätter schweben bei „spektakulär“ vor dem Haar herab | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
+| 7 „Tag oder Nacht?“ | „Schauen Sie mal, wie toll das ist.“ | Beim blonden Haar steht eine goldene Sonne hinter ihr, beim dunklen zieht der Mond auf. Auf „Ich habe noch eine andere hier“ rastet das Himmelsuhrwerk Wort für Wort zurück zur Sonne | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
@@ -20,7 +21,7 @@ Diese sechs ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md
 3. „Es gibt keinen Druck in den Haaren“: Steht sie dazu, auch wenn eine Kundin nachfragt?
 4. „Alles selbst gemacht, hier in meinem Atelier“: Gilt das für genau diese Stücke? Im Shop steht „handgefertigt in Iserlohn“.
 5. Ihre Sätze stehen in neuer Reihenfolge. Einverstanden?
-6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2 und 3 Artikel 428, in 4 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
+6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2 und 3 Artikel 428, in 4 und 7 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
 7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Das Reel soll Anfragen bringen.
 
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
@@ -92,6 +93,8 @@ Haarverlängerung: früher ein paar Stunden, heute drei Viertel bis eine Stunde,
 ---
 
 ## Reel 3 · „Eine Revolution“ (Butterfly Weft)
+
+**Titelbild:** Sekunde 0,2 (Andrea lacht in die Kamera, „Eine Revolution.“ und der Falter sind ganz zu sehen)
 
 **Instagram und Facebook**
 
@@ -212,3 +215,33 @@ Wunderbar, oder? Clip-in Extensions aus Echthaar, naturdunkelbraun. andreasfashi
 **Alt-Text:** Andrea hält dunkle Clip-in Extensions am Bügel hoch und fährt mit der Hand durch das Haar. Hinter ihr blüht ein Magnolienzweig auf, an der Wand erscheint ein Siegel mit der Aufschrift Echthaar, Blütenblätter schweben herab.
 
 **Erster Kommentar von uns:** Schau noch einmal hin: Welche Blüte geht zuerst auf?
+
+---
+
+## Reel 7 · „Tag oder Nacht?“ (Genius Weft)
+
+**Instagram und Facebook**
+
+```
+Tag oder Nacht?
+
+Zweimal Genius Weft aus Echthaar: einmal Blond-Ombré, einmal naturdunkelbraun. Andrea zeigt dir beide direkt nacheinander.
+
+Welche wärst du: Team Tag oder Team Nacht?
+
+andreasfashionhair.com (Link in der Bio)
+
+#geniusweft #echthaar #haarverlängerung #extensions #iserlohn
+```
+
+**TikTok**
+
+```
+Team Tag oder Team Nacht? Genius Weft aus Echthaar, Blond-Ombré und Naturdunkelbraun. andreasfashionhair.com #geniusweft #echthaar #extensions #haartransformation
+```
+
+**YouTube Shorts, Titel:** Tag oder Nacht? Genius Weft in Blond und Dunkelbraun
+
+**Alt-Text:** Andrea lässt eine blonde Haartresse fliegen, hinter ihr steht eine goldene Sonne. Dann zeigt sie eine dunkle Tresse, und ein silberner Mond zieht hinter ihrem Kopf auf. Am Ende dreht sie sich zur Seite, um die nächste zu holen.
+
+**Erster Kommentar von uns:** Team Tag oder Team Nacht?

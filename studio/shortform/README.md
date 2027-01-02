@@ -417,10 +417,11 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 
 | Datei | Aufgabe |
 |---|---|
-| `tonschnitt.py`, `mischen.py`, `hoeren.py` | Sätze schneiden, leise Geräusche dazumischen (−14 LUFS, keine Musik), gegenhören |
+| `tonschnitt.py`, `mischen.py`, `hoeren.py` | Sätze schneiden, leise Geräusche dazumischen (−14 LUFS, keine Musik; `weich: 1` lässt ein Geräusch ausweichen, sobald Andrea spricht), gegenhören |
 | `tageslicht.py` | Blaustich ganz heraus, Helligkeit und warme Farben bleiben Punkt für Punkt |
 | `requisit.py` | Die Gegenstände: Stoppuhr, Karte, Siegel, Lupe, Falter, Feder, Wanduhr, Schild, Pusteblume, Maßband. Spiegelt Andreas echtes Zimmer |
 | `magnolie.py` | Magnolienzweig, der wächst und Blüte für Blüte aufgeht, dazu lose Blütenblätter |
+| `gestirn.py` | Sonne und Mond an Messingarmen, die hinter Andreas Kopf gelagert sind; die Mondkugel dreht sich von der Sichel zum Vollmond |
 | `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |
