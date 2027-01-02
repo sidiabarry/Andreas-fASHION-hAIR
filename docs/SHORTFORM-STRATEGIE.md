@@ -200,6 +200,32 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 9. Andrea packt den neutralen Karton.
 10. Andrea beantwortet fünf echte Fragen in je einem Satz.
 
+**Zwölf Fragen für die nächste Stimme-Serie**
+
+Aus den drei Filmen vom 27. Dezember sind alle starken Sätze verbaut (neun Reels, [`REELS-ANDREAS-STIMME-TEXTE.md`](REELS-ANDREAS-STIMME-TEXTE.md)). Für die nächsten braucht es neuen Ton. Andrea liest nichts ab: Eine Person fragt, Andrea antwortet in einem Satz und zeigt es dabei. So bleibt es wahr und klingt nach Andrea.
+
+1. Zwei Minuten, hast du gesagt. Zeig es mir, ich stoppe mit. *(das wichtigste: aus dem Satz wird ein Beweis, in einem Stück gefilmt)*
+2. Woran erkenne ich Echthaar in fünf Sekunden?
+3. Was ist der häufigste Fehler beim Kauf von Extensions?
+4. Was würdest du niemals mit Extensions machen?
+5. Clip-in, Genius oder Butterfly: Für wen ist was?
+6. Wie viele Stunden steckst du in ein Stück?
+7. Welches Stück war das schwerste, das du je gemacht hast?
+8. Was darf ich mit Echthaar machen, was mit Kunsthaar schiefgeht?
+9. Mit 19 hast du angefangen. Was hast du damals falsch gemacht?
+10. Was wünschen sich die meisten, und was brauchen sie wirklich?
+11. Was ist schwerer zu treffen, Blond oder Dunkelbraun?
+12. Auf welches Stück bist du am stolzesten? Hol es mal her.
+
+**So wird aus jeder Antwort ein Reel**
+
+- Das Handy steht auf dem Stativ und bleibt stehen, bis alles im Kasten ist. Nur vor einer ruhigen Kamera lässt sich die leere Wand rechnen, und dort stehen die Gegenstände.
+- Über und neben Andreas Kopf bleibt Wand frei. Das ist die Bühne.
+- Der Satz beginnt mit dem stärksten Wort: „Zwei Minuten …“ statt „Also ja, das sind dann so zwei Minuten …“. Jede Antwort zweimal, dazwischen eine Sekunde Stille.
+- Erst zeigen und ruhig halten, dann bewegen. Zwei Sekunden Ruhe reichen.
+- Ein Ansteckmikrofon oder ein zweites Handy als Aufnahmegerät nah am Mund. Der Ton trägt das Reel, er ist wichtiger als das Bild.
+- Keine Namen und keine Geschichten, an denen man eine Kundin erkennt. Keine Aussagen zu Krankheit oder Haarausfall.
+
 ## 11. Recht, Datenschutz, KI
 
 Allgemeine Orientierung, keine Rechtsberatung. Verbindlich prüft das eine Kanzlei für Wettbewerbs- und IT-Recht.
