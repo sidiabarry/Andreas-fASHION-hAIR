@@ -26,7 +26,7 @@ h1{font-size:clamp(22px,6vw,27px);flex:1;white-space:nowrap}
 #wand::after{inset:19px;opacity:.55}
 #wand button{all:unset;position:relative;z-index:1;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #wand button:focus-visible{outline:3px solid #2a5bd7;outline-offset:2px}
-#wand img{display:block;height:clamp(104px,28vw,158px);max-width:100%;object-fit:contain;transform-origin:50% 0}
+#wand img{display:block;height:clamp(84px,23vw,140px);max-width:100%;object-fit:contain;transform-origin:50% 0}
 #wand .rechts{justify-self:end;margin-right:-16px;max-width:none}
 #wand .rechts img{object-position:100% 50%}
 #wand span{font-size:18px;padding:5px 9px 6px;border-radius:2px;white-space:nowrap}
@@ -36,6 +36,7 @@ h1{font-size:clamp(22px,6vw,27px);flex:1;white-space:nowrap}
 #wand .da img{opacity:.42}
 #wand .da span::before{content:"✓ ";font-family:Geist,Arial,sans-serif;font-size:15px}
 #wand .da:not([aria-current=true]) span{color:var(--olive)}
+#wand p{grid-column:span 2;align-self:center;position:relative;z-index:1;padding:0 12px 0 4px;font:italic 600 clamp(20px,5.6vw,27px)/1.12 "Cormorant Garamond",Garamond,"Times New Roman",serif;color:#3a2a1c;text-wrap:balance}
 @keyframes schwing{0%{transform:rotate(0)}20%{transform:rotate(4deg)}45%{transform:rotate(-2.6deg)}70%{transform:rotate(1.3deg)}100%{transform:rotate(0)}}
 #vorab{background:var(--olive);color:#f7f2e4;padding:0 16px}
 summary{font-size:27px;padding:15px 0 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -79,12 +80,16 @@ footer h2{font-size:27px;margin-bottom:8px}
 footer .text{border:0;padding-bottom:0}
 footer .text+p{margin-top:22px}
 footer p+p{margin-top:12px}
+@media(min-width:600px){
+#wand{grid-template-columns:repeat(4,minmax(0,1fr))}
+#wand p{grid-column:span 3}
+}
 @media(min-width:900px){
 header{position:sticky;top:0;z-index:3;height:62px}
 html{scroll-padding-top:62px}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-#wand{position:sticky;top:62px;min-height:calc(100vh - 62px);align-content:center;gap:24px 12px;padding-inline:28px}
-#wand img{height:clamp(104px,21vh,190px)}
+#wand{position:sticky;top:62px;min-height:calc(100vh - 62px);align-content:center;gap:16px 12px;padding-inline:28px}
+#wand img{height:clamp(92px,calc((100vh - 350px)/4),170px)}
 #wand .rechts{margin-right:-28px}
 #vorab,article,footer{padding-inline:clamp(24px,3vw,44px)}
 }
@@ -127,7 +132,7 @@ const naechstes=()=>{const o=offen();return(o.length===R.length&&R.find(r=>wann(
 let hier=R.find(r=>'#reel-'+r.n===location.hash)||naechstes();
 
 $('andrea').textContent=D.andrea;$('verkauft').textContent=D.verkauft;
-$('wand').innerHTML=R.map(r=>`<button id="d${r.n}" data-n="${r.n}"${r.n===6?' class="rechts"':''}><img src="${r.ding}" alt=""><span>${r.tag}. ${MON[r.monat]}</span></button>`).join('');
+$('wand').innerHTML=R.map(r=>`<button id="d${r.n}" data-n="${r.n}"${r.n===6?' class="rechts"':''}><img src="${r.ding}" alt=""><span>${r.tag}. ${MON[r.monat]}</span></button>`).join('')+'<p>Und dann? Das stärkste Reel bekommt einen neuen Einstieg.</p>';
 
 function male(){
   const r=hier,da=!!S['r'+r.n];

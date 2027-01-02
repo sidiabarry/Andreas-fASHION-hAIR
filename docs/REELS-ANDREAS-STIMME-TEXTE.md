@@ -16,7 +16,7 @@ Sie ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS
 | 8 „Alles selbst gemacht“ | „Ist alles selbst gemacht.“ | 72 Goldteile und Perlen schweben wie ein Collier um sie und klicken auf ihre Worte zu einer Krone zusammen. Auf „Andrea’s“ sinkt die Krone auf ihr Haar, dann springt sie auseinander und alles beginnt von vorn | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
 | 9 „Sieht man das?“ | „Sieht man das? Ganz fein. Das heißt Butterfly.“ | An der Wand hängt eine Sehtafel aus Emaille. Ein Zeigestock tippt auf jedes ihrer Worte, die Zeile wird golden und die nächste ist kleiner. Die letzte ist winzig und verrät nicht, was sie sagt | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 | 10 „Tschüss, hallo!“ | „Tschüss! Hallo zusammen, noch eine Neuigkeit.“ | Ein Ladenschild an zwei Ketten spricht mit: Es klappt Wort für Wort um, seine Uhr läuft „in paar Minuten“. Bei „Verlängerung“ werden die Ketten länger, bei „Verdichtung“ dichter | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
-| 11 „Warum?“ | „Jede moderne Frau braucht so eine zuhause. Warum?“ | Ein Abreißkalender „Friseur“: Montag voll, Dienstag voll, Mittwoch voll. In jeder Sprechpause reißt ein Tag ab, bis „Heute“ dasteht. Auf „Joker“ springt die Karte heraus, dann fliegt die ganze Woche zurück | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
+| 11 „Warum?“ | „Jede moderne Frau braucht so eine zu Hause. Warum?“ | Ein Abreißkalender „Friseur“: Montag voll, Dienstag voll, Mittwoch voll. In jeder Sprechpause reißt ein Tag ab, bis „Heute“ dasteht. Auf „Joker“ springt die Karte heraus, dann fliegt die ganze Woche zurück | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
 | 12 „Trotzdem schön“ | „Wir arbeiten ganz viel, haben zu wenig Zeit.“ | Eine Sanduhr ist genau auf „Zeit“ leer und dreht sich bei jedem „trotzdem“ um. Bei „Das ist eine Lösung“ bleibt sie quer liegen: Die Zeit steht, und das Haar schwingt davor | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
 | 13 „Egal!“ | „Schwarz, blau, also ist egal.“ | Hinter ihr geht ein Farbfächer auf wie ein Pfauenrad. „Länger“ wächst, „Kürzer“ schrumpft, „Lockig“ ringelt sich | `/de/anfrage?thema=massanfertigung` |
 
@@ -91,9 +91,9 @@ Drei pro Woche, Extensions und Topper im Wechsel, nie zweimal hintereinander das
 | Di 19.01., 12:00 | 2 „Früher Stunden“ | nimmt die Angst vor dem langen Termin |
 | Do 21.01., 12:00 | 12 „Trotzdem schön“ | für alle, die morgens keine Zeit haben |
 | So 24.01., 12:00 | 8 „Alles selbst gemacht“ | Marke und Spiel: Wie viele Teile hat die Krone? |
-| Di 26.01., 12:00 | 6 „Wunderbar, oder?“ | Haar genießen, erinnert an die Clip-ins |
+| Di 26.01., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
 | Do 28.01., 12:00 | 7 „Tag oder Nacht?“ | Wahl zwischen Blond und Dunkel |
-| So 31.01., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
+| So 31.01., 12:00 | 6 „Wunderbar, oder?“ | Haar genießen, erinnert an die Clip-ins |
 | Di 02.02., 12:00 | 5 „Fast jeder Wunsch“ | erinnert an die Maßanfertigung |
 
 Vor dem ersten Termin klärt Andrea die neun Punkte oben, und eine Person hört jedes Reel einmal mit Kopfhörern. Läuft ein Reel nach 72 Stunden deutlich besser als die anderen, bekommt es als Nächstes einen neuen Einstieg, statt dass der Plan stur weiterläuft.
@@ -404,7 +404,7 @@ Kleiner Sehtest: Was steht in der letzten Zeile? Butterfly Weft aus Echthaar, ga
 
 ## Reel 10 · „Tschüss, hallo!“ (Topper)
 
-**Titelbild:** TITEL10
+**Titelbild:** `reel-10-tschuess-hallo.jpg`, notfalls Sekunde 0,5 (Andrea schaut in die Kamera, auf dem Schild steht „Tschüss!“)
 
 Der Anfang überrascht: Sie verabschiedet sich, bevor sie grüßt. Am Ende klappt das Schild auf „Tschüss!“ zurück, und die Schleife beginnt von vorn.
 
@@ -438,12 +438,12 @@ Länger oder voller? Andreas Topper aus Echthaar, mit kleinen Clips zum Selbstei
 
 ## Reel 11 · „Warum?“ (Topper)
 
-**Titelbild:** TITEL11
+**Titelbild:** `reel-11-warum.jpg`, notfalls Sekunde 0,3 (auf dem Kalender steht „Friseur, Mo, voll“, daneben „Jede braucht so eine.“)
 
 **Instagram und Facebook**
 
 ```
-„Jede moderne Frau braucht so eine zuhause. Warum?“
+„Jede moderne Frau braucht so eine zu Hause. Warum?“
 
 Weil der Friseur am Montag voll ist. Und am Dienstag. Und am Mittwoch. Andreas Topper aus Echthaar hängt zu Hause und ist heute bereit. Mit kleinen Clips, zum Selbsteinsetzen.
 
@@ -470,7 +470,7 @@ Friseur voll? Andreas Topper aus Echthaar ist heute bereit. Wie lange wartest du
 
 ## Reel 12 · „Trotzdem schön“ (Topper)
 
-**Titelbild:** TITEL12
+**Titelbild:** `reel-12-trotzdem-schoen.jpg`, notfalls Sekunde 3,8 (die Sanduhr ist frisch umgedreht, daneben steht „Trotzdem schön.“)
 
 **Instagram und Facebook**
 
@@ -502,7 +502,7 @@ Zu wenig Zeit, trotzdem schön. Andreas Topper aus Echthaar. Wie viele Minuten h
 
 ## Reel 13 · „Egal!“ (Maßanfertigung)
 
-**Titelbild:** TITEL13
+**Titelbild:** `reel-13-egal.jpg`, notfalls Sekunde 2,3 (der Farbfächer ist offen, vorn steht „Egal.“)
 
 Dieses Reel bringt Anfragen, deshalb führt der Link auf die Anfrage-Seite. Meint Andrea „blond“ statt „blau“, in allen Texten unten das Wort tauschen. Der Film stimmt in beiden Fällen.
 
