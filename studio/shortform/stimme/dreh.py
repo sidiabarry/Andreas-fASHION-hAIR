@@ -85,7 +85,10 @@ def bild(n):
     for z,w in wt:
         if not z.get('vor'): f=tinte(f,z,w)
     for o,(x,b) in hin:
-        f=f*(1-(np.clip(schatten(x,o,b),0,1)*fr)[...,None]); x0,y0,x1,y1=o['feld']; m=fr[y0:y1,x0:x1,None]; f[y0:y1,x0:x1]=f[y0:y1,x0:x1]*(1-x[...,3:]*m)+x[...,:3]*m
+        f=f*(1-(np.clip(schatten(x,o,b),0,1)*fr)[...,None]); x0,y0,x1,y1=o['feld']; m=fr
+        for a,b_,cx,cy,rx,ry in o.get('davor',[]):                                        # davor=[[von,bis,mitte x,y,radius x,y],...]: hier liegt der Gegenstand kurz vor allem (z. B. vor dem schnellen Buegelhaken, den die Maske nur halb erkennt)
+            if a<=t<b_: yy,xx=np.ogrid[:2048,:1152]; m=np.maximum(m,np.clip((1-np.sqrt(((xx/1000-cx)/rx)**2+((yy/1000-cy)/ry)**2))*min(rx,ry)*80,0,1).astype(np.float32))
+        m=m[y0:y1,x0:x1,None]; f[y0:y1,x0:x1]=f[y0:y1,x0:x1]*(1-x[...,3:]*m)+x[...,:3]*m
     for z,w in wt:
         if z.get('vor'): f=tinte(f,z,w)                                                # Schluesselwort: liegt vor den Dingen an der Wand, damit nichts die Buchstaben verdeckt
     for o in E['dinge']:

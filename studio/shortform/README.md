@@ -379,6 +379,12 @@ python ../tools/leerwand.py $ARBEIT/v1.mp4 && python entrauschen.py 1 && python 
 python wortlaut.py 1 loop/s1-moss.wav Systran/faster-whisper-large-v3 4 gross && python wortzeiten.py
 ```
 
+Klingt eine Stelle mehrdeutig, sagt `lesart.py`, welche Fassung der Ton am besten trägt (je näher an 0, desto besser). So zeigt es auch, ob ein Geräusch ein Wort verdeckt: einmal mit der trockenen Stimme, einmal mit der Mischung.
+
+```bash
+python lesart.py "2|12.3|13.7|perfekt|also perfekt"
+```
+
 **Plan.** Sätze in `plan.py`, Gegenstände, Kamera, Schrift und Geräusche in `reels/<id>.json`, Bewegungen in `szene-<id>.py`. Muster für die Gegenstände einmal zeichnen:
 
 ```bash
@@ -413,14 +419,20 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 |---|---|
 | `tonschnitt.py`, `mischen.py`, `hoeren.py` | Sätze schneiden, leise Geräusche dazumischen (−14 LUFS, keine Musik), gegenhören |
 | `tageslicht.py` | Blaustich ganz heraus, Helligkeit und warme Farben bleiben Punkt für Punkt |
-| `requisit.py` | Die Gegenstände: Stoppuhr, Karte, Siegel, Lupe, Falter, Feder, Wanduhr, Schild. Spiegelt Andreas echtes Zimmer |
+| `requisit.py` | Die Gegenstände: Stoppuhr, Karte, Siegel, Lupe, Falter, Feder, Wanduhr, Schild, Pusteblume, Maßband. Spiegelt Andreas echtes Zimmer |
+| `magnolie.py` | Magnolienzweig, der wächst und Blüte für Blüte aufgeht, dazu lose Blütenblätter |
+| `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |
 | `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
 | `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, Nahtstelle der Schleife gegen die Schnitte |
 | `wandheilen.py` | Hat ein Film eine verschmierte leere Wand, aus einem anderen Film derselben Kameraposition füllen |
 
-**Plan eines Gegenstands** in `dinge`: `ort` ist `hinten` (an der Wand, hinter Haar und Händen) oder `vorn`, `feld` das Rechteck der Rechnung im Rohbild. `hell` gleicht ihn an ihr Zimmerlicht an, `schatten` ist die Stärke des Wurfschattens, `schattenmax` zeigt ihn erst, wenn der Gegenstand der Wand so nahe ist (für alles, was angeflogen kommt).
+**Plan eines Gegenstands** in `dinge`: `ort` ist `hinten` (an der Wand, hinter Haar und Händen) oder `vorn`, `feld` das Rechteck der Rechnung im Rohbild. `hell` gleicht ihn an ihr Zimmerlicht an, `schatten` ist die Stärke des Wurfschattens, `schattenmax` zeigt ihn erst, wenn der Gegenstand der Wand so nahe ist (für alles, was angeflogen kommt). `fein` glättet das Korn in durchscheinendem Gewebe und lässt Härchen stehen. `davor` legt den Gegenstand für wenige Bilder vor alles, wenn die Maske etwas sehr Schnelles nur halb erkennt.
+
+**Schrift an der Wand** in `texte` mit `"ort": "wand"`: `ruhe` lässt den Wind die Buchstaben bringen und mitnehmen, `wisch` gibt sie hinter einem Gegenstand frei, der nach rechts wegzieht, `vor` hält ein Schlüsselwort vor den Dingen an der Wand, `hart` lässt sie bis zum Schnitt stehen.
+
+**Geräusche** in `klang`: Wind, Flattern, Knistern und Aufblühen weichen bis zu 13 dB aus, sobald Andrea spricht.
 
 **Grenzen.** Die leere Wand gilt nur, solange die Kamera steht. Wo Andrea im ganzen Film sitzt, ist die Wand unbekannt, dort kann nichts hinter ihr liegen. Die Spracherkennung ersetzt kein Ohr: Vor dem Posten muss ein Mensch jedes Reel einmal mit Kopfhörern hören.
 

@@ -1,8 +1,8 @@
 # Reels „Andreas Stimme“: Texte zum Posten
 
-Stand: 2. Januar 2027. Vier Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
+Stand: 2. Januar 2027. Sechs Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
 
-Diese vier ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
+Diese sechs ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
 
 | Reel | Andreas erster Satz | Was dazu passiert | Produktseite |
 |---|---|---|---|
@@ -10,6 +10,8 @@ Diese vier ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 | 2 „Früher Stunden“ | „Früher brauchte man ein paar Stunden. Heutzutage drei Viertel, eine Stunde.“ | Wanduhr rast vor und zurück, eine Feder landet auf der Tresse, Siegel auf „echten Haaren“ | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 | 3 „Eine Revolution“ | „Eine Revolution. Warum Revolution?“ | Ein Falter umkreist sie, landet bei „Butterfly“ auf dem Haar und fliegt es von oben nach unten ab | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 | 4 „Wie dünn ist das!“ | „Wie dünn ist das! Ganz dünn.“ | Lupe auf der echten Kante, Messingschild dreht sich um, Siegel auf „echten Haaren“ | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
+| 5 „Fast jeder Wunsch“ | „Wir werden ja fast jeden Wunsch erfüllen.“ | Eine Pusteblume verliert ihre Schirmchen, der Wind nimmt die Schrift mit, ein Maßband zieht durchs Bild, am Ende fliegt alles zurück | `/de/anfrage?thema=massanfertigung` |
+| 6 „Wunderbar, oder?“ | „Schauen Sie mal, dieser Teil. Wunderbar, oder?“ | Ein Magnolienzweig blüht mit jedem Lob weiter auf, Siegel auf „Echthaar“, Blütenblätter schweben bei „spektakulär“ vor dem Haar herab | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
@@ -18,7 +20,8 @@ Diese vier ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 3. „Es gibt keinen Druck in den Haaren“: Steht sie dazu, auch wenn eine Kundin nachfragt?
 4. „Alles selbst gemacht, hier in meinem Atelier“: Gilt das für genau diese Stücke? Im Shop steht „handgefertigt in Iserlohn“.
 5. Ihre Sätze stehen in neuer Reihenfolge. Einverstanden?
-6. Ist das Haar in Reel 1 Artikel 423, in 2 und 3 Artikel 428, in 4 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
+6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2 und 3 Artikel 428, in 4 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
+7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Das Reel soll Anfragen bringen.
 
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
 
@@ -57,6 +60,8 @@ Andreas Joker: zwei Minuten, und du bist ganz anders. Clip-in Extensions aus Ech
 ---
 
 ## Reel 2 · „Früher Stunden“ (Butterfly Weft)
+
+**Titelbild:** Sekunde 1,9 (Andrea schaut in die Kamera, „Früher Stunden.“ und die laufende Uhr sind ganz zu sehen)
 
 **Instagram und Facebook**
 
@@ -145,3 +150,65 @@ So dünn ist die Kante beim Genius Weft. Echthaar, selbst gemacht in Andreas Ate
 **Alt-Text:** Andrea hält eine dunkle Haartresse hoch, eine Lupe wandert über die Kante. Hinter ihr hängt ein Messingschild mit der Aufschrift „Selbst gemacht“, zum Schluss erscheint ein Siegel mit der Aufschrift Echthaar.
 
 **Erster Kommentar von uns:** Dunkel oder blond?
+
+---
+
+## Reel 5 · „Fast jeder Wunsch“ (Maßanfertigung)
+
+Dieses Reel verkauft kein Lagerstück, es bringt Anfragen. Darum führt der Link auf die Anfrage-Seite mit der Überschrift „Ein Stück, das nur für Sie entsteht.“
+
+**Instagram und Facebook**
+
+```
+„Wir werden ja fast jeden Wunsch erfüllen.“
+
+Toupets, Perücken, Topper, Extensions: Andrea arbeitet auch nach Maß. Du beschreibst, was du dir wünschst. Länge, Farbe und Dichte werden auf dich abgestimmt.
+
+Was wäre dein Wunsch?
+
+andreasfashionhair.com (Link in der Bio)
+
+#maßanfertigung #echthaar #perücke #toupet #iserlohn
+```
+
+**TikTok**
+
+```
+Fast jeden Wunsch, sagt Andrea. Maßgefertigt, Toupets, Perücken. Was wäre deiner? andreasfashionhair.com #perücke #toupet #echthaar #maßanfertigung
+```
+
+**YouTube Shorts, Titel:** Haar nach Wunsch: Andrea fertigt auch nach Maß
+
+**Alt-Text:** Andrea spricht in ihrem Atelier. Neben ihr steht eine Pusteblume, deren Schirmchen davonfliegen. Ein Maßband zieht durchs Bild, an der Wand erscheinen die Wörter Toupets und Perücken.
+
+**Erster Kommentar von uns:** Ein Wunsch frei: Länge, Farbe oder Fülle?
+
+---
+
+## Reel 6 · „Wunderbar, oder?“ (Clip-ins)
+
+**Instagram und Facebook**
+
+```
+„Schauen Sie mal. Wunderbar, oder?“
+
+Clip-in Extensions aus Echthaar, naturdunkelbraun. Andrea lässt sie schwingen und fährt mit der Hand hindurch. Schau auf die Spitzen.
+
+Wunderbar, oder?
+
+andreasfashionhair.com (Link in der Bio)
+
+#clipinextensions #echthaar #extensions #haarverlängerung #iserlohn
+```
+
+**TikTok**
+
+```
+Wunderbar, oder? Clip-in Extensions aus Echthaar, naturdunkelbraun. andreasfashionhair.com #clipinextensions #echthaar #extensions #haartransformation
+```
+
+**YouTube Shorts, Titel:** Wunderbar, oder? Clip-ins aus Echthaar ganz nah
+
+**Alt-Text:** Andrea hält dunkle Clip-in Extensions am Bügel hoch und fährt mit der Hand durch das Haar. Hinter ihr blüht ein Magnolienzweig auf, an der Wand erscheint ein Siegel mit der Aufschrift Echthaar, Blütenblätter schweben herab.
+
+**Erster Kommentar von uns:** Schau noch einmal hin: Welche Blüte geht zuerst auf?
