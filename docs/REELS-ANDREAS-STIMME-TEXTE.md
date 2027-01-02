@@ -332,6 +332,8 @@ Alles selbst gemacht, in Andreas Atelier in Iserlohn. Aus wie vielen Teilen best
 
 ## Reel 9 · „Sieht man das?“ (Butterfly Weft)
 
+**Titelbild:** `reel-9-sieht-man-das.jpg`, notfalls Sekunde 0,7 (Andrea lächelt neben dem Haar, auf der Tafel steht „Sieht man das?“ in Gold, der Zeigestock unterstreicht die Frage)
+
 Ein Sehtest in neun Sekunden. Ende und Anfang ergeben zusammen die Frage: „Es ist eine Zeile von Verlängerung … Sieht man das?“
 
 **Instagram und Facebook**
