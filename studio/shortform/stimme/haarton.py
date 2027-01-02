@@ -9,4 +9,4 @@ for n,g in lies(f,range(0,dreh.N,JE)).items():
     q=cv2.cvtColor(g.astype(np.float32)/255,cv2.COLOR_BGR2LAB)[cv2.erode((m>.9).astype(np.uint8),np.ones((25,25),np.uint8))>0]; q=q[(q[:,1]<9)&(q[:,0]>18)]      # ohne Rand, Haut und Schatten
     if len(q)>4000: R.append((n/30,*np.median(q,axis=0)))
 R=np.array(R); a,b=R[:,2]/(R[:,1]+16),R[:,3]/(R[:,1]+16); M=np.median(R,axis=0)
-print(f'{ID}: {len(R)} Bilder, L {M[1]:.1f} a {M[2]:.1f} b {M[3]:.1f} | rot a/(L+16) {np.median(a):.3f} (echt {A_:.3f}) | gelb b/(L+16) {np.median(b):.3f} (echt {B_:.3f}, Messwege {18/65:.3f} bis {24/65:.3f})'); print('am weitesten weg:',', '.join(f'{R[j,0]:.1f} s rot {a[j]:.3f} gelb {b[j]:.3f}' for j in np.argsort(-np.hypot(a-A_,(b-B_)/2))[:4]))
+print(f'{ID}: {len(R)} Bilder, L {M[1]:.1f} a {M[2]:.1f} b {M[3]:.1f} | rot a/(L+16) {np.median(a):.3f} (echt {A_:.3f}) | gelb b/(L+16) {np.median(b):.3f} (echt {B_:.3f}, Messwege {18/65:.3f} bis {24/65:.3f})'); print(f'je Bild: rot {a.min():.3f} bis {a.max():.3f}, gelb {b.min():.3f} bis {b.max():.3f}'); print('am weitesten weg:',', '.join(f'{R[j,0]:.1f} s rot {a[j]:.3f} gelb {b[j]:.3f}' for j in np.argsort(-np.hypot(a-A_,(b-B_)/2))[:4]))
