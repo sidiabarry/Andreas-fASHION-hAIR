@@ -1,8 +1,8 @@
 # Reels „Andreas Stimme“: Texte zum Posten
 
-Stand: 2. Januar 2027. Sieben Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
+Stand: 2. Januar 2027. Acht Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
 
-Diese sieben ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
+Diese acht ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
 
 | Reel | Andreas erster Satz | Was dazu passiert | Produktseite |
 |---|---|---|---|
@@ -13,15 +13,16 @@ Diese sieben ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.m
 | 5 „Fast jeder Wunsch“ | „Wir werden ja fast jeden Wunsch erfüllen.“ | Eine Pusteblume verliert ihre Schirmchen, der Wind nimmt die Schrift mit, ein Maßband zieht durchs Bild, am Ende fliegt alles zurück | `/de/anfrage?thema=massanfertigung` |
 | 6 „Wunderbar, oder?“ | „Schauen Sie mal, dieser Teil. Wunderbar, oder?“ | Ein Magnolienzweig blüht mit jedem Lob weiter auf, Siegel auf „Echthaar“, Blütenblätter schweben bei „spektakulär“ vor dem Haar herab | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
 | 7 „Tag oder Nacht?“ | „Schauen Sie mal, wie toll das ist.“ | Beim blonden Haar steht eine goldene Sonne hinter ihr, beim dunklen zieht der Mond auf. Auf „Ich habe noch eine andere hier“ rastet das Himmelsuhrwerk Wort für Wort zurück zur Sonne | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
+| 8 „Alles selbst gemacht“ | „Ist alles selbst gemacht.“ | 72 Goldteile und Perlen schweben wie ein Collier um sie und klicken auf ihre Worte zu einer Krone zusammen. Auf „Andrea’s“ sinkt die Krone auf ihr Haar, dann springt sie auseinander und alles beginnt von vorn | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
 1. „Zwei Minuten, bist du schon ganz anders“: Schafft das eine Kundin zu Hause, oder nur sie selbst?
 2. „Früher ein paar Stunden, heutzutage drei Viertel, eine Stunde“: Gilt das für das Einsetzen dieser Tresse, von Anfang bis Ende?
 3. „Es gibt keinen Druck in den Haaren“: Steht sie dazu, auch wenn eine Kundin nachfragt?
-4. „Alles selbst gemacht, hier in meinem Atelier“: Gilt das für genau diese Stücke? Im Shop steht „handgefertigt in Iserlohn“.
+4. „Alles selbst gemacht, hier in meinem Atelier“ (Reel 4 und 8, dort auch als Schrift): Gilt das für genau diese Stücke? Im Shop steht „handgefertigt in Iserlohn“.
 5. Ihre Sätze stehen in neuer Reihenfolge. Einverstanden?
-6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2 und 3 Artikel 428, in 4 und 7 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
+6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2 und 3 Artikel 428, in 4, 7 und 8 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
 7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Das Reel soll Anfragen bringen.
 
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
@@ -245,3 +246,37 @@ Team Tag oder Team Nacht? Genius Weft aus Echthaar, Blond-Ombré und Naturdunkel
 **Alt-Text:** Andrea lässt eine blonde Haartresse fliegen, hinter ihr steht eine goldene Sonne. Dann zeigt sie eine dunkle Tresse, und ein silberner Mond zieht hinter ihrem Kopf auf. Am Ende dreht sie sich zur Seite, um die nächste zu holen.
 
 **Erster Kommentar von uns:** Team Tag oder Team Nacht?
+
+---
+
+## Reel 8 · „Alles selbst gemacht“ (Genius Weft)
+
+Das Markenreel. Ende und Anfang ergeben zusammen einen Satz: „Hier bei Andrea’s Fashion Hair … ist alles selbst gemacht.“
+
+**Instagram und Facebook**
+
+```
+„Alles selbst gemacht.“
+
+Andrea arbeitet mit Haar, seit sie 19 ist. Heute fertigt sie in ihrem eigenen Atelier in Iserlohn.
+
+Und jetzt du: Aus wie vielen Teilen besteht die Krone?
+
+andreasfashionhair.com (Link in der Bio)
+
+#geniusweft #echthaar #handgemacht #haarverlängerung #iserlohn
+```
+
+**TikTok**
+
+```
+Alles selbst gemacht, in Andreas Atelier in Iserlohn. Aus wie vielen Teilen besteht die Krone? andreasfashionhair.com #echthaar #handgemacht #extensions #haarverlängerung
+```
+
+**YouTube Shorts, Titel:** Alles selbst gemacht: Andrea fertigt in ihrem Atelier
+
+**Alt-Text:** Andrea zeigt eine dunkle und eine blonde Haartresse. Um sie herum schweben goldene Teile und Perlen, die sich über ihrem Kopf zu einer Krone zusammensetzen. Als sie den Namen Andrea’s Fashion Hair sagt, sinkt die Krone auf ihr Haar.
+
+**Erster Kommentar von uns:** Schätz mal: Aus wie vielen Teilen besteht die Krone?
+
+**Auflösung, am nächsten Tag als Antwort:** 72. Sechs Stücke Reif, zwölf Zacken, sechs Steine, zwölf große und 36 kleine Perlen.

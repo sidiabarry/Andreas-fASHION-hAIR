@@ -422,10 +422,12 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `requisit.py` | Die Gegenstände: Stoppuhr, Karte, Siegel, Lupe, Falter, Feder, Wanduhr, Schild, Pusteblume, Maßband. Spiegelt Andreas echtes Zimmer |
 | `magnolie.py` | Magnolienzweig, der wächst und Blüte für Blüte aufgeht, dazu lose Blütenblätter |
 | `gestirn.py` | Sonne und Mond an Messingarmen, die hinter Andreas Kopf gelagert sind; die Mondkugel dreht sich von der Sichel zum Vollmond |
+| `krone.py` | Krone aus 72 Einzelteilen: schwebt als Collier, setzt sich Teil für Teil zusammen, fliegt wieder auseinander |
 | `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |
 | `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
+| `wege.py <id> <ding>` | Findet Sprünge in einer Bewegung, bevor lange gerechnet wird; Schnitte und alles außerhalb des Bildes zählen nicht |
 | `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, Nahtstelle der Schleife gegen die Schnitte |
 | `wandheilen.py` | Hat ein Film eine verschmierte leere Wand, aus einem anderen Film derselben Kameraposition füllen |
 
