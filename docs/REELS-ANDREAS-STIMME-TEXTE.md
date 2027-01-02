@@ -483,7 +483,7 @@ Länger oder voller? Andreas Topper aus Echthaar, mit kleinen Clips zum Selbstei
 ```
 „Jede moderne Frau braucht so eine zu Hause. Warum?“
 
-Weil der Friseur am Montag voll ist. Und am Dienstag. Und am Mittwoch. Andreas Topper aus Echthaar hängt zu Hause und ist heute bereit. Mit kleinen Clips, zum Selbsteinsetzen.
+Weil beim Friseur am Montag alles voll ist. Und am Dienstag. Und am Mittwoch. Andreas Topper aus Echthaar hängt zu Hause und ist heute bereit. Mit kleinen Clips, zum Selbsteinsetzen.
 
 Wie lange wartest du gerade auf einen Termin?
 
@@ -495,10 +495,10 @@ andreasfashionhair.com (Link in der Bio)
 **TikTok**
 
 ```
-Friseur voll? Andreas Topper aus Echthaar ist heute bereit. Wie lange wartest du auf deinen Termin? andreasfashionhair.com #haartopper #echthaar #friseur #haarteil
+Kein Termin beim Friseur? Andreas Topper aus Echthaar ist heute bereit. Wie lange wartest du auf deinen? andreasfashionhair.com #haartopper #echthaar #friseur #haarteil
 ```
 
-**YouTube Shorts, Titel:** Friseur voll? Andreas Joker hängt zu Hause
+**YouTube Shorts, Titel:** Kein Termin beim Friseur? Andreas Joker hängt zu Hause
 
 **Alt-Text:** Andrea zeigt einen blonden Topper aus Echthaar. An der Tür hängt ein Abreißkalender mit der Aufschrift Friseur. Von Montag bis Samstag steht auf jedem Blatt „voll“, am Sonntag „zu“. Ein Blatt nach dem anderen reißt ab, bis „Heute“ mit einem goldenen Haken dasteht. Dahinter springt eine Jokerkarte hervor, dann fliegen alle Blätter zurück.
 
