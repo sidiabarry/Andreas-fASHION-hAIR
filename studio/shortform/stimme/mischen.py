@@ -45,10 +45,26 @@ def holz(d=.55):
 def einzug(d=.66):
     """die Zeit laeuft zurueck: das Aufbluehen rueckwaerts und schneller, mit einem Sog, der abreisst"""
     a=blueht(d)[::-1]; t=zeit(d); u=t/d; a[:len(t)]+=band(rg.normal(size=len(t)),420,2600)*u**2.2*np.clip((1-u)/.10,0,1)*.55; return a
-ART=dict(blueht=blueht,holz=holz,einzug=einzug,bluehtkurz=lambda:blueht(.34),boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tipp=tipp,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
+def rassel(d=.36,dichte=1.,auf=False):
+    """Kette laeuft ueber eine Messingstange: Glied fuer Glied ein kurzer heller Klick, immer schneller (auf: rueckwaerts, sie wird eingeholt)"""
+    x=np.zeros(int((d+.09)*SR)); p=0.
+    while p<d: u=p/d; t=zeit(.07); i=int(p*SR); f=rg.uniform(3100,5600); x[i:i+len(t)]+=(np.sin(2*np.pi*f*t)*np.exp(-t/.011)*.5+np.sin(2*np.pi*f*1.52*t)*np.exp(-t/.006)*.3+band(rg.normal(size=len(t))*np.exp(-t/.0016),1800,9000)*.8)*rg.uniform(.45,1)*(.45+.55*u); p+=(.052-.032*u)/dichte*rg.uniform(.85,1.15)
+    return x[::-1] if auf else x
+def riesel(d):
+    """Sand rieselt durch den Hals einer Sanduhr: feines, koerniges Rauschen, oben und unten weich"""
+    t=zeit(d); x=band(rg.normal(size=len(t)),2600,8200)*.35; k=np.zeros(len(t)); i=rg.integers(0,len(t)-60,int(900*d)); k[i]=rg.uniform(.2,1,len(i))*rg.choice([-1,1],len(i)); x=x+band(np.convolve(k,np.exp(-np.arange(60)/9.),'same'),2200,9000)*1.6; return x*np.minimum(1,t/.12)*np.minimum(1,(d-t)/.18)
+def riss(d=.15):
+    """Kalenderblatt reisst ab: koerniges Reissen, das heller wird, danach flattert es kurz weg"""
+    n=zeit(d); u=n/d; k=np.repeat(rg.uniform(.15,1,int(d*SR/70)+2),70)[:len(n)]; a=band(rg.normal(size=len(n))*k*np.sin(np.pi*u**.55)**1.2,1100,7800)*1.5; b=flatter(.42); x=np.zeros(int((d+.42)*SR)); x[:len(a)]+=a; i=int(d*.75*SR); m=min(len(b),len(x)-i); x[i:i+m]+=b[:m]*.5; return x
+def riffel(d=.24,zu=False):
+    """Karten laufen auseinander oder zusammen: zwoelf kleine Kartenschnalzer, erst dicht, dann weiter"""
+    x=np.zeros(int((d+.1)*SR))
+    for i in range(12): u=i/11; t=zeit(.03); j=int((u**1.35)*d*SR); x[j:j+len(t)]+=band(rg.normal(size=len(t))*np.exp(-t/.0035),1300,7000)*(.55+.45*(1-u))*rg.uniform(.75,1)
+    y=wusch(d+.06,600,4200); x[:len(y)]+=y*.35; return x[::-1] if zu else x
+ART=dict(riss=riss,riffel=riffel,riffelzu=lambda:riffel(.22,True),rieselA=lambda:riesel(2.25),rieselB=lambda:riesel(1.38),rassel=rassel,perlen=lambda:rassel(.55,.75),aufroll=lambda:rassel(.44,1.1,True),blueht=blueht,holz=holz,einzug=einzug,bluehtkurz=lambda:blueht(.34),boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tipp=tipp,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
 v=lies(f'loop/{ID}-ton.wav'); E=json.load(open(f'{ort.PLAN}/{ID}.json')); g=np.zeros(len(v)); weich=np.zeros(len(v)); spr=np.sqrt(np.mean(np.sort(v**2)[-len(v)//2:]))
 for e in E.get('klang',[]):
-    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e.get('weich') or e['art'] in ('boe','zurueck','flatter','band','blueht','bluehtkurz','holz','einzug') else g,i,x*spr*4*10**(e.get('db',-12)/20))
+    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e.get('weich') or e['art'] in ('boe','zurueck','flatter','band','rassel','perlen','aufroll','riss','riffel','riffelzu','rieselA','rieselB','blueht','bluehtkurz','holz','einzug') else g,i,x*spr*4*10**(e.get('db',-12)/20))
 h=np.sqrt(np.convolve(v**2,np.ones(1920)/1920,'same')); h=np.clip(h/spr/.5,0,1); k=int(.06*SR); h=np.convolve(np.pad(h,k,'wrap'),np.hanning(2*k+1)/np.hanning(2*k+1).sum(),'same')[k:-k]; g+=weich*10**(-13*h/20)   # Wind und Flattern weichen aus, sobald Andrea spricht (bis 13 dB)
 r=rg.normal(size=int(.35*SR))*np.exp(-zeit(.35)/.07); r=band(r,300,4500); r/=np.sqrt((r**2).sum()); G=np.fft.irfft(np.fft.rfft(g)*np.fft.rfft(r,len(g)),len(g)); g=g+G*.16                                    # kleiner Raum, laeuft im Kreis: die Schleife hat keine Naht
 y=v+g; roh=f'loop/{ID}-mix0.wav'; w=wave.open(roh,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y*.7,-1,1)*32767).astype('<i2').tobytes()); w.close()

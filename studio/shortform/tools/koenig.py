@@ -38,8 +38,9 @@ def plan(R):
     return P, start
 
 class Quelle:
+    haar = None                                     # haar(n, f) -> f: gleicht nur das Haar aus, bevor licht() das ganze Bild abgleicht; das Bild ohne diesen Schritt liegt dann in vor[n]
     def __init__(s, v):
-        s.v = v; s.film = f'{FILME}/v{v}.mp4'; s.c = {}; s.r = {}; s.cap = None; s.pos = -1
+        s.v = v; s.film = f'{FILME}/v{v}.mp4'; s.c = {}; s.r = {}; s.vor = {}; s.cap = None; s.pos = -1
     def roh(s, n):
         if n in s.r: return s.r[n]
         if s.cap is None or n <= s.pos: s.cap = cv2.VideoCapture(s.film); s.pos = -1
@@ -54,6 +55,9 @@ class Quelle:
             if len(s.c) > 6: s.c.pop(next(iter(s.c)))
             if HOCH:                                                                  # 60 % Netz, 40 % Original, sanft geschaerft: Einzelheiten ohne gemalte Straehnen und ohne gebuegelte Haut
                 g = .6 * f.astype(np.float32) + .4 * cv2.resize(s.roh(n), (1152, 2048), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); f = np.clip(g + .45 * (g - cv2.GaussianBlur(g, (0, 0), 1.5)) + .5, 0, 255).astype(np.uint8)
+            if s.haar:
+                if len(s.vor) > 6: s.vor.pop(next(iter(s.vor)))
+                s.vor[n] = licht(f); f = s.haar(n, f)
             s.c[n] = licht(f)
         return s.c[n]
     def wand(s):

@@ -2,7 +2,7 @@
 Hier wird nur das Licht ausgeglichen, nicht das Haar gefaerbt: gemessen wird der grobe Farbverlauf im Haar (ueber rund 90 Bildpunkte), und nur dieser Verlauf rueckt zu ZUG an den echten Ton heran (docs/HAARFARBE-422.md).
 Jede Straehne behaelt ihre eigene Helligkeit und Farbe; helle Straehnen bleiben kuehler, dunkle waermer, im selben Verhaeltnis wie auf den Shopfotos. Ausserhalb der Haarmaske aendert sich nichts."""
 import numpy as np,cv2
-ZUG=.74; B_ZIEL,A_ZIEL=16.5,2.7; HELL=.80                                            # Anteil des Ausgleichs, Zielton der Laengen, Belichtung (Haar ist im Film heller als in echt)
+ZUG=.74; B_ZIEL,A_ZIEL=17.8,3.0; HELL=.76                                            # Anteil des Ausgleichs, Zielton der Laengen, Belichtung (Haar ist im Film heller als in echt)
 g=lambda x,u,v:(lambda t:t*t*(3-2*t))(np.clip((x-u)/(v-u),0,1))
 def grob(x,w,s,q=8):
     """gewichteter Mittelwert in der Umgebung: rechnet klein, das Ergebnis ist ohnehin weich"""

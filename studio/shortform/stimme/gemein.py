@@ -21,7 +21,7 @@ def spur(edit,t0,t1,punkt,rueck=False):
 def welt(px,py,z):
     """Bildpunkt (Rohbild/1000) -> Ort in der Szene, wenn der Gegenstand z vor der Wand schwebt (Kamera bei z = 6)"""
     k=(6-z)/6; return .576+(px-.576)*k,1.024+(py-1.024)*k
-def rund(b): return {k:([round(x,4) for x in v] if isinstance(v,(list,tuple)) else round(v,4)) for k,v in b.items()}
+def rund(b): return {k:([round(x,4) for x in v] if isinstance(v,(list,tuple)) else v if isinstance(v,str) else round(v,4)) for k,v in b.items()}
 def auftrag(edit,T,N,proben=18,schritt=5,masstab=.75,**k):
     for n,(f,Z,feld) in T.items():
         B=[]

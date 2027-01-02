@@ -1,0 +1,26 @@
+{
+"dinge": [
+  {"ding": "sanduhr", "ort": "hinten", "von": 0, "bis": 99, "feld": [0, 20, 660, 700], "hell": 1.0, "schatten": 0.44, "hoehe": -0.045}
+],
+"kamera": {
+  "0": [[0, 0.5, 0.5, 1.0], [6.7, 0.487, 0.455, 1.065], [7.5, 0.5, 0.5, 1.0], [11.6, 0.5, 0.5, 1.0]],
+  "1": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.5, 1.0]]
+},
+"texte": [
+  {"text": "Zu wenig", "kursiv": 1, "ort": "wand", "at": 11.6, "bis": 20, "x": 0.569, "y": 0.0843, "links": 1, "gr": 118},
+  {"text": "Zeit.", "kursiv": 1, "ort": "wand", "at": 11.72, "bis": 20, "x": 0.569, "y": 0.1312, "links": 1, "gr": 118},
+  {"text": "Zu wenig", "kursiv": 1, "ort": "wand", "at": -2, "bis": 2.3, "x": 0.569, "y": 0.0843, "links": 1, "gr": 118},
+  {"text": "Zeit.", "kursiv": 1, "ort": "wand", "at": -2, "bis": 2.3, "x": 0.569, "y": 0.1312, "links": 1, "gr": 118},
+  {"text": "Trotzdem", "kursiv": 1, "ort": "wand", "at": 2.62, "bis": 6.9, "x": 0.569, "y": 0.0843, "links": 1, "gr": 118},
+  {"text": "schön.", "kursiv": 1, "ort": "wand", "at": 3.3, "bis": 6.9, "x": 0.569, "y": 0.1312, "links": 1, "gr": 118}
+],
+"klang": [
+  {"art": "rieselA", "at": 11.93, "db": -25},
+  {"art": "klack", "at": 2.63, "db": -15},
+  {"art": "rieselB", "at": 2.7, "db": -25},
+  {"art": "klack", "at": 4.42, "db": -16},
+  {"art": "rieselB", "at": 4.5, "db": -25},
+  {"art": "klack", "at": 7.21, "db": -15},
+  {"art": "klack", "at": 11.9, "db": -17}
+]
+}

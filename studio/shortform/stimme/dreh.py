@@ -3,7 +3,7 @@ Andreas Aufnahme im Takt des Tonschnitts (reels/<id>-ton.json), nur Blaustich ra
 import sys,os,json,subprocess,math
 import numpy as np,cv2
 sys.argv[3:]=[os.path.abspath(x) if x.endswith(('.mp4','.jpg')) else x for x in sys.argv[3:]]   # Ausgabewege gelten ab dem Ordner, in dem man steht
-import ort; B,R_=ort.B,ort.PLATZ; import koenig as K; from tageslicht import tageslicht; K.licht=tageslicht
+import ort; B,R_=ort.B,ort.PLATZ; import koenig as K; from tageslicht import tageslicht; from blond import blond; K.licht=tageslicht
 W,H,FPS=1080,1920,30; GROB=bool(os.environ.get('GROB')); ID=sys.argv[1]; E=json.load(open(f'{ort.PLAN}/{ID}.json')); T=json.load(open(f'{ort.PLAN}/{ID}-ton.json')); N=round(T['dauer']*FPS)
 Z={v:sorted(json.load(open(f'{B}/v{v}.mp4.pts.json'))) for v in {p[0] for p in T['teile']}|{b['film'] for b in E.get('bilder',[])}}
 def roh(t):
@@ -73,11 +73,20 @@ def wehen(z,t,form,C={}):
         X,Y=int(cx)-h,int(cy)-h; a,b_,c_,d_=max(0,X),max(0,Y),min(form[1],X+2*h),min(form[0],Y+2*h)
         if c_>a and d_>b_: A[b_:d_,a:c_]=np.maximum(A[b_:d_,a:c_],q[b_-Y:d_-Y,a-X:c_-X])
     return A
+def haarmaske(v,n):
+    """0..1 im Rohbild, aus haarmaske.py; fehlt sie, wird abgebrochen statt eine Strähne in falscher Farbe zu zeigen"""
+    m=cv2.imread(f'{B}/hoch/v{v}/haar/{n:05d}.png',0)
+    if m is None and not os.environ.get('ROHBILD'): raise RuntimeError(f'Haarmaske fehlt: Film {v} Bild {n}')
+    return None if m is None else cv2.resize(m,(1152,2048),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255
+def quelle(v):
+    q=K.Quelle(v)
+    if v==4: q.haar=lambda n,f:f if (m:=haarmaske(4,n)) is None else (blond(f.astype(np.float32)/255,m)*255+.5).clip(0,255).astype(np.uint8)      # Topper: Laengen im Fensterblau, Ansatz im Lampengelb
+    return q
 Q={}; TX=[(z,K.schrift(z)) for z in E.get('texte',[])]
 def bild(n):
-    t=n/FPS; v,i,e,u=roh(t); q=Q.setdefault(v,K.Quelle(v)); f=q.bild(i).astype(np.float32); fr=None
+    t=n/FPS; v,i,e,u=roh(t); q=Q[v] if v in Q else Q.setdefault(v,quelle(v)); f=q.bild(i).astype(np.float32); fr=None
     hin=[(o,x) for o in E['dinge'] if o['ort']=='hinten' and o['von']<=t<o['bis'] and (x:=ebene(n,o)) is not None]; wt=[(z,w) for z,w in TX if z.get('ort')=='wand' and z['at']<=t<z['bis']]
-    if hin or wt: fr=frei(q,i,f)
+    if hin or wt: fr=frei(q,i,q.vor.get(i,f) if q.haar else f); fr=fr if not q.haar or (m:=haarmaske(v,i)) is None else fr*(1-np.clip(m*1.25-.1,0,1))      # ausgeglichenes Haar liegt farblich nah an der Wand: dort entscheidet die Maske
     def tinte(f,z,w):
         A=wehen(z,t,(2048,1152)) if 'ruhe' in z else K.ebene({**z,'bis':z['bis']+(.31 if z.get('hart') else 0)},w,t,(2048,1152),z['x']*1152,z['y']*2048)      # hart: steht bis zum Schnitt, ohne Blende
         if 'wisch' in z: A=A*np.clip((np.interp(t,*zip(*z['wisch']))-np.arange(1152,dtype=np.float32))/80,0,1)                # wisch=[[t,x],...]: ein Gegenstand zieht nach rechts weg und gibt die Schrift frei
