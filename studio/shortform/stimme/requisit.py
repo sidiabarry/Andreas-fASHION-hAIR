@@ -247,7 +247,7 @@ def massband():
     st.form=form; return st
 SCHAERFE=None
 # ---- Zimmer: Kamera, Licht, Schattenwand
-stelle=dict(uhr=uhr,karte=karte,siegel=siegel,lupe=lupe,falter=falter,feder=feder,wanduhr=wanduhr,schild=schild,blume=blume,schirme=lambda:blume(True),massband=massband)[WAS]()
+stelle=dict(uhr=uhr,karte=karte,siegel=siegel,lupe=lupe,falter=falter,feder=feder,wanduhr=wanduhr,schild=schild,blume=blume,schirme=lambda:blume(True),massband=massband,magnolie=lambda:__import__('magnolie').bau(globals()),blaetter=lambda:__import__('magnolie').lose(globals()))[WAS]()
 ca=bpy.data.cameras.new('k'); k=bpy.data.objects.new('k',ca); C.objects.link(k); S.camera=k; k.location=(.576,-1.024,6); ca.sensor_fit='HORIZONTAL'; ca.sensor_width=36; ca.lens=36*6/1.152
 if SCHAERFE: ca.dof.use_dof=True; ca.dof.focus_distance,ca.dof.aperture_fstop=SCHAERFE                 # Vordergrund unscharf wie durch eine lange Brennweite
 W=bpy.data.worlds.new('w'); S.world=W; N,L=knoten(W); N.clear(); o=N.new('ShaderNodeOutputWorld'); bg=N.new('ShaderNodeBackground'); t=N.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(D+'raum.png'); L.new(t.outputs[0],bg.inputs[0]); L.new(bg.outputs[0],o.inputs[0]); bg.inputs[1].default_value=AUF.get('raumlicht',1.25); tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(math.pi/2,0,0); L.new(tc.outputs['Generated'],mp.inputs[0]); L.new(mp.outputs[0],t.inputs[0])

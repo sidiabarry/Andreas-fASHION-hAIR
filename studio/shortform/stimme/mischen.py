@@ -28,10 +28,24 @@ def band_(d=.55):
     while p<d: t=zeit(.02); i=int(p*SR); x[i:i+len(t)]+=band(rg.normal(size=len(t))*np.exp(-t/.0016),2200,8000)*(.35+.65*math.sin(math.pi*p/d)); p+=.011+.02*(p/d)**2
     y=wusch(d,500,4200); x[:len(y)]+=y*.9; return x
 def tupf(): t=zeit(.28); return np.sin(2*np.pi*(392*t))*np.exp(-t/.05)*.6+np.sin(2*np.pi*784*t)*np.exp(-t/.035)*.25+band(rg.normal(size=len(t))*np.exp(-t/.006),600,3500)*.5
-ART=dict(boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
+def blueht(d=.62):
+    """Blueten gehen auf: viele winzige, weiche Papierlaute, die dichter werden und verebben, darunter ein warmes Anschwellen"""
+    x=np.zeros(int((d+.06)*SR)); p=0.
+    while p<d:
+        u=p/d; t=zeit(.010+.016*rg.random()); i=int(p*SR); h=math.sin(math.pi*u**.75)**1.4; x[i:i+len(t)]+=band(rg.normal(size=len(t))*np.sin(np.pi*t/t[-1])**2,1500+1800*u,5200+4200*u)*h*rg.uniform(.25,1); p+=.004+.010*rg.random()
+    t=zeit(d); u=t/d; x[:len(t)]+=np.sin(2*np.pi*(150*t+55*t*t/d))*np.sin(np.pi*u**.8)**2*.30+band(rg.normal(size=len(t)),350,1500)*np.sin(np.pi*u**.8)**2*.16; return x
+def holz(d=.55):
+    """der Zweig waechst: feines Knistern im Holz, sehr trocken"""
+    x=np.zeros(int((d+.06)*SR)); p=.02
+    while p<d: t=zeit(.030); i=int(p*SR); f=rg.uniform(520,1250); x[i:i+len(t)]+=(np.sin(2*np.pi*f*t)*np.exp(-t/.004)+band(rg.normal(size=len(t))*np.exp(-t/.0014),900,5200)*.9)*rg.uniform(.2,1)*math.sin(math.pi*p/d)**.8; p+=.018+.05*rg.random()
+    return x
+def einzug(d=.66):
+    """die Zeit laeuft zurueck: das Aufbluehen rueckwaerts und schneller, mit einem Sog, der abreisst"""
+    a=blueht(d)[::-1]; t=zeit(d); u=t/d; a[:len(t)]+=band(rg.normal(size=len(t)),420,2600)*u**2.2*np.clip((1-u)/.10,0,1)*.55; return a
+ART=dict(blueht=blueht,holz=holz,einzug=einzug,bluehtkurz=lambda:blueht(.34),boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
 v=lies(f'loop/{ID}-ton.wav'); E=json.load(open(f'{ort.PLAN}/{ID}.json')); g=np.zeros(len(v)); weich=np.zeros(len(v)); spr=np.sqrt(np.mean(np.sort(v**2)[-len(v)//2:]))
 for e in E.get('klang',[]):
-    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e['art'] in ('boe','zurueck','flatter','band') else g,i,x*spr*4*10**(e.get('db',-12)/20))
+    x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e['art'] in ('boe','zurueck','flatter','band','blueht','bluehtkurz','holz','einzug') else g,i,x*spr*4*10**(e.get('db',-12)/20))
 h=np.sqrt(np.convolve(v**2,np.ones(1920)/1920,'same')); h=np.clip(h/spr/.5,0,1); k=int(.06*SR); h=np.convolve(np.pad(h,k,'wrap'),np.hanning(2*k+1)/np.hanning(2*k+1).sum(),'same')[k:-k]; g+=weich*10**(-13*h/20)   # Wind und Flattern weichen aus, sobald Andrea spricht (bis 13 dB)
 r=rg.normal(size=int(.35*SR))*np.exp(-zeit(.35)/.07); r=band(r,300,4500); r/=np.sqrt((r**2).sum()); G=np.fft.irfft(np.fft.rfft(g)*np.fft.rfft(r,len(g)),len(g)); g=g+G*.16                                    # kleiner Raum, laeuft im Kreis: die Schleife hat keine Naht
 y=v+g; roh=f'loop/{ID}-mix0.wav'; w=wave.open(roh,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(y*.7,-1,1)*32767).astype('<i2').tobytes()); w.close()

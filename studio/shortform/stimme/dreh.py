@@ -79,7 +79,9 @@ def bild(n):
     hin=[(o,x) for o in E['dinge'] if o['ort']=='hinten' and o['von']<=t<o['bis'] and (x:=ebene(n,o)) is not None]; wt=[(z,w) for z,w in TX if z.get('ort')=='wand' and z['at']<=t<z['bis']]
     if hin or wt: fr=frei(q,i,f)
     def tinte(f,z,w):
-        A=((wehen(z,t,(2048,1152)) if 'ruhe' in z else K.ebene(z,w,t,(2048,1152),z['x']*1152,z['y']*2048))*fr)[...,None]; return f*(1-A*(1-np.float32([.13,.17,.24])*.9))
+        A=wehen(z,t,(2048,1152)) if 'ruhe' in z else K.ebene({**z,'bis':z['bis']+(.31 if z.get('hart') else 0)},w,t,(2048,1152),z['x']*1152,z['y']*2048)      # hart: steht bis zum Schnitt, ohne Blende
+        if 'wisch' in z: A=A*np.clip((np.interp(t,*zip(*z['wisch']))-np.arange(1152,dtype=np.float32))/80,0,1)                # wisch=[[t,x],...]: ein Gegenstand zieht nach rechts weg und gibt die Schrift frei
+        A=(A*fr)[...,None]; return f*(1-A*(1-np.float32([.13,.17,.24])*.9))
     for z,w in wt:
         if not z.get('vor'): f=tinte(f,z,w)
     for o,(x,b) in hin:
