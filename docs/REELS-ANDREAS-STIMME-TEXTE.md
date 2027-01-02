@@ -38,6 +38,16 @@ Ist das gezeigte Stück verkauft, diesen Kommentar anheften:
 Dieses Stück ist schon vergeben. Was gerade da ist und was Andrea nach Maß fertigt: andreasfashionhair.com/de/extensions
 ```
 
+**Titelbilder: immer die fertige Bilddatei hochladen**
+
+Im Profil zeigt Instagram vom Hochformat nur die mittleren 3:4, oben und unten fallen je 240 Bildpunkte weg ([Quelle](https://hubforcreators.com/instagram-reels-cover-size/), Stand Oktober 2026). TikTok schneidet ähnlich. Unsere Schrift steht oben an der Wand und wäre dort bei fast jedem Reel angeschnitten. Deshalb gibt es zu jedem Reel ein eigenes Titelbild, auf dem auch im Profil alles zu lesen ist. Es ist ein unverändertes Bild aus dem Film, oben mit dem Logo in einer dunklen Leiste.
+
+- **Instagram:** vor dem Teilen „Titelbild bearbeiten“, dann das Bild aus den Aufnahmen wählen.
+- **TikTok:** vor dem Posten das Titelbild antippen, dann das Bild hochladen.
+- **Pinterest:** dasselbe Bild als Pin mit Link zur Produktseite.
+
+Die Knöpfe heißen je nach App-Version etwas anders. Lässt sich kein Bild hochladen, die angegebene Sekunde wählen und auf Instagram den Ausschnitt fürs Profil ganz nach oben schieben.
+
 **Reihenfolge und Termine (Vorschlag)**
 
 Drei pro Woche, nie zweimal hintereinander dasselbe Haar. Zuerst das stärkste Versprechen, dann im Wechsel Beweis, Spiel und Marke. Die ersten vier um 19:30 Uhr, danach 12:00 Uhr: So zeigt der Vergleich, wann unsere Leute schauen.
@@ -60,7 +70,7 @@ Vor dem ersten Termin klärt Andrea die sieben Punkte oben, und eine Person hör
 
 ## Reel 1 · „Zwei Minuten“ (Clip-ins)
 
-**Titelbild:** Sekunde 0,8 (Stoppuhr, „Zwei Minuten.“ und das Haar am Bügel sind ganz zu sehen)
+**Titelbild:** `reel-1-zwei-minuten.jpg`, notfalls Sekunde 0,8 (Stoppuhr, „Zwei Minuten.“ und das Haar am Bügel sind ganz zu sehen)
 
 **Instagram und Facebook**
 
@@ -92,7 +102,7 @@ Andreas Joker: zwei Minuten, und du bist ganz anders. Clip-in Extensions aus Ech
 
 ## Reel 2 · „Früher Stunden“ (Butterfly Weft)
 
-**Titelbild:** Sekunde 1,9 (Andrea schaut in die Kamera, „Früher Stunden.“ und die laufende Uhr sind ganz zu sehen)
+**Titelbild:** `reel-2-frueher-stunden.jpg`, notfalls Sekunde 1,9 (Andrea schaut in die Kamera, „Früher Stunden.“ und die laufende Uhr sind ganz zu sehen)
 
 **Instagram und Facebook**
 
@@ -124,7 +134,7 @@ Haarverlängerung: früher ein paar Stunden, heute drei Viertel bis eine Stunde,
 
 ## Reel 3 · „Eine Revolution“ (Butterfly Weft)
 
-**Titelbild:** Sekunde 0,2 (Andrea lacht in die Kamera, „Eine Revolution.“ und der Falter sind ganz zu sehen)
+**Titelbild:** `reel-3-revolution.jpg`, notfalls Sekunde 0,2 (Andrea lacht in die Kamera, „Eine Revolution.“ und der Falter sind ganz zu sehen)
 
 **Instagram und Facebook**
 
@@ -156,7 +166,7 @@ Warum heißt das Butterfly? Schau auf das Band in der Mitte. Butterfly Weft aus 
 
 ## Reel 4 · „Wie dünn ist das!“ (Genius Weft)
 
-**Titelbild:** Sekunde 1,0 (die Lupe liegt auf der Kante, „Wie dünn ist das!“ ist ganz zu lesen)
+**Titelbild:** `reel-4-wie-duenn.jpg`, notfalls Sekunde 1,0 (die Lupe liegt auf der Kante, „Wie dünn ist das!“ ist ganz zu lesen)
 
 **Instagram und Facebook**
 
@@ -222,7 +232,7 @@ Fast jeden Wunsch, sagt Andrea. Maßgefertigt, Toupets, Perücken. Was wäre dei
 
 ## Reel 6 · „Wunderbar, oder?“ (Clip-ins)
 
-**Titelbild:** Sekunde 0,0, also gleich das erste Bild (Andrea schaut in die Kamera, der Magnolienzweig steht in voller Blüte über dem Haar)
+**Titelbild:** `reel-6-wunderbar-oder.jpg`, notfalls Sekunde 0,0, also gleich das erste Bild (Andrea schaut in die Kamera, der Magnolienzweig steht in voller Blüte über dem Haar)
 
 **Instagram und Facebook**
 
@@ -254,7 +264,7 @@ Wunderbar, oder? Clip-in Extensions aus Echthaar, naturdunkelbraun. andreasfashi
 
 ## Reel 7 · „Tag oder Nacht?“ (Genius Weft)
 
-**Titelbild:** Sekunde 1,2 (Andrea schaut in die Kamera, das blonde Haar ist aufgefächert, Sonne und „Tag oder Nacht?“ sind ganz zu sehen)
+**Titelbild:** `reel-7-tag-oder-nacht.jpg`, notfalls Sekunde 1,2 (Andrea schaut in die Kamera, das blonde Haar ist aufgefächert, Sonne und „Tag oder Nacht?“ sind ganz zu sehen)
 
 **Instagram und Facebook**
 
@@ -285,6 +295,8 @@ Team Tag oder Team Nacht? Genius Weft aus Echthaar, Blond-Ombré und Naturdunkel
 ---
 
 ## Reel 8 · „Alles selbst gemacht“ (Genius Weft)
+
+**Titelbild:** `reel-8-alles-selbst-gemacht.jpg`, notfalls Sekunde 0,2 (Andrea schaut in die Kamera, die Goldteile umkreisen ihren Kopf, „Selbst gemacht.“ ist ganz zu lesen; die fertige Krone verrät das Bild nicht)
 
 Das Markenreel. Ende und Anfang ergeben zusammen einen Satz: „Hier bei Andrea’s Fashion Hair … ist alles selbst gemacht.“
 

@@ -439,6 +439,7 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
 | `wege.py <id> <ding>` | Findet Sprünge in einer Bewegung, bevor lange gerechnet wird; Schnitte und alles außerhalb des Bildes zählen nicht |
 | `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, Nahtstelle der Schleife gegen die Schnitte |
+| `titelbild.py` | Titelbild zum Hochladen: `python titelbild.py <film> <sekunde> <bild.jpg>`. Filmbild um 240 nach unten gerückt, oben Kopfleiste mit Logo, damit im Profilraster (mittlere 3:4) nichts abgeschnitten ist |
 | `wandheilen.py` | Hat ein Film eine verschmierte leere Wand, aus einem anderen Film derselben Kameraposition füllen |
 
 **Plan eines Gegenstands** in `dinge`: `ort` ist `hinten` (an der Wand, hinter Haar und Händen) oder `vorn`, `feld` das Rechteck der Rechnung im Rohbild. `hell` gleicht ihn an ihr Zimmerlicht an, `schatten` ist die Stärke des Wurfschattens, `schattenmax` zeigt ihn erst, wenn der Gegenstand der Wand so nahe ist (für alles, was angeflogen kommt). `fein` glättet das Korn in durchscheinendem Gewebe und lässt Härchen stehen. `davor` legt den Gegenstand für wenige Bilder vor alles, wenn die Maske etwas sehr Schnelles nur halb erkennt.
