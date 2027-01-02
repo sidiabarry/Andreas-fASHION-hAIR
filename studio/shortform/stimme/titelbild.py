@@ -3,7 +3,8 @@ Im Profil zeigen Instagram und TikTok nur die mittleren 3:4 (Hoehe 240 bis 1680)
 Darueber sitzt die Kopfleiste mit dem Logo; man sieht sie nur, wo das ganze Hochformat steht (Reels-Reiter, Pinterest)."""
 import os,sys; f,s,z=os.path.abspath(sys.argv[1]),float(sys.argv[2]),os.path.abspath(sys.argv[3])
 from vorlagen import *
-V=cv2.VideoCapture(f); V.set(cv2.CAP_PROP_POS_FRAMES,round(s*30)); b=V.read()[1][...,::-1].astype(np.float32); h,w=240,1080
+from bildlesen import lies
+b=lies(f,[round(s*30)]).popitem()[1][...,::-1].astype(np.float32); h,w=240,1080
 k=np.linspace((22,18,15),(33,27,22),h)[:,None].repeat(w,1).astype(np.float32); au=np.linspace((233,196,124),(158,112,46),h)[:,None].repeat(w,1)
 F=G(35); t='ANDREA’S FASHION HAIR'; sp=7; x=(w-sum(F.getlength(c)+sp for c in t)+sp)/2; m=phx((h,w),w/2,92,112)
 for c in t: m=np.maximum(m,text((h,w),c,F,x,190,'lm')); x+=F.getlength(c)+sp

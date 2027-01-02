@@ -421,6 +421,12 @@ GROB=1 ROHBILD=1 python dreh.py zwei still 0,0.5,1.2,4.5,8.4 blick.jpg
 python pruefen.py ../out/fertig/stimme-1-zwei-minuten.mp4 zwei && python hoeren.py t ../out/fertig/stimme-1-zwei-minuten.mp4
 ```
 
+Bei den Topper-Reels (Film 4) zusätzlich die Haarfarbe in der fertigen Datei gegen das echte Stück messen, nicht nur in der Vorstufe:
+
+```bash
+python haarton.py ../out/fertig/stimme-10-tschuess-hallo.mp4 tschuess
+```
+
 Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegung, rechnet Blender nur die Bilder neu, deren Lage sich geändert hat. Gerechnet wird je Bild nur das Rechteck, in dem der Gegenstand steht (viermal so schnell, bildgleich geprüft).
 
 | Datei | Aufgabe |
@@ -436,8 +442,9 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `sanduhr.py` | Sanduhr aus Messing und Glas, drehbar um ihre Mitte. Der Sand läuft nach der Uhr des Tonschnitts, `menge()` in `szene-trotzdem.py` rechnet, wann er leer ist |
 | `kalender.py` | Abreißkalender: Blätter biegen sich, reißen und fliegen; unter dem letzten liegt die Jokerkarte verdeckt |
 | `faecher.py` | Farbfächer: zwölf Farbkarten und sieben Wortkarten an einem Niet. Die Wortkarten spielen ihr Wort: „Länger“ wächst, „Kürzer“ schrumpft, „Lockig“ ringelt sich |
-| `haarmaske.py` | Wo ist das Haar? Übernimmt vorhandene Masken und verfolgt es mit SAM 2.1 (klein, lokal) durch jedes weitere Bild; füllt einzelne Lücken entlang der Bewegung |
-| `blond.py` | Gleicht das Licht auf blondem Haar an (Film 4), nur innerhalb der Haarmaske. Der Farbton bleibt der des Stücks |
+| `haarmaske.py` | Wo ist das Haar? Übernimmt vorhandene Masken und verfolgt es mit SAM 2.1 (klein, lokal) durch jedes weitere Bild; füllt einzelne Lücken entlang der Bewegung und holt fliegende Strähnen zurück, die SAM verloren hat (`straehnen`, in Reel 10 gebraucht: Rohbilder 143 bis 153, Feld `441,361,600,698`) |
+| `blond.py` | Gleicht das Licht auf blondem Haar an (Film 4), nur innerhalb der Haarmaske und im hellen Saum, den das Handy darum zeichnet. Ziel ist der gemessene Ton des echten Stücks |
+| `haarton.py` | Misst die Haarfarbe in der fertigen Datei gegen das echte Stück; die Maske läuft durch Schnitt und Kamerafahrt mit |
 | `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |

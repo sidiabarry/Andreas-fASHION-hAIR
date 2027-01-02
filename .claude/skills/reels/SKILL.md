@@ -69,14 +69,14 @@ Die Serie „Goldener Faden“ (13 Reels) ist durchgefallen: Sie schmückte um A
 
 ## Prüfen
 - Naht messen: Sprung letztes zu erstem Bild darf nicht größer sein als die Bewegung davor und danach.
-- Fertiges Bild neben Rohbild legen: Haut, Wand, Haarfarbe.
+- Fertiges Bild neben Rohbild legen: Haut, Wand, Haarfarbe. Beim Topper (Artikel 422) die Haarfarbe zusätzlich messen: `python haarton.py <film> <id>`, Ziel in `docs/HAARFARBE-422.md`.
 - Jede Zeile in der fertigen Datei lesen, in Handygröße.
 - Sätze in der fertigen Mischung per Spracherkennung gegenlesen. Selbst hören kann hier niemand, das sagen wir dazu.
 
 ## Lernprotokoll
 | Datum | Was | Gelernt |
 |---|---|---|
-| 02.01.2027 | Topper-Serie (Reels 10 bis 13) | Kein künstliches Haar neben ihr echtes stellen, auch nicht als Muster: Farbkarten statt Strähnen. Ist ein Wort nicht sicher zu verstehen („blau“ oder „blond“), zeigt der Gegenstand etwas, das zu beiden Lesarten passt, und Andrea klärt den Text. Der Gegenstand spielt das Wort („Länger“ wächst), statt es nur zu zeigen. Nichts verraten, bevor sie es sagt: Die Jokerkarte liegt verdeckt, bis das Wort fällt. Flugbahnen so legen, dass kein Blatt über die Schrift zieht. Steht Schrift rechts an der Wand, darf die Kamera höchstens auf 1,03 heranfahren, sonst schneidet der Rand sie an. |
+| 02.01.2027 | Topper-Serie (Reels 10 bis 13) | Kein künstliches Haar neben ihr echtes stellen, auch nicht als Muster: Farbkarten statt Strähnen. Ist ein Wort nicht sicher zu verstehen („blau“ oder „blond“), zeigt der Gegenstand etwas, das zu beiden Lesarten passt, und Andrea klärt den Text. Der Gegenstand spielt das Wort („Länger“ wächst), statt es nur zu zeigen. Nichts verraten, bevor sie es sagt: Die Jokerkarte liegt verdeckt, bis das Wort fällt. Flugbahnen so legen, dass kein Blatt über die Schrift zieht. Steht Schrift rechts an der Wand, darf die Kamera höchstens auf 1,03 heranfahren, sonst schneidet der Rand sie an. Haarfarbe immer in der fertigen Datei gegen das echte Stück messen (`haarton.py`): Reel 10 war schon fertig gebaut und gefiel auf den ersten Blick, der Topper stand aber aschgrau statt dunkelblond im Bild. |
 | 02.01.2027 | Andreas Stimme 5 bis 9 | Ein Gegenstand trägt ein ganzes Reel, wenn er sich mit jedem Satz weiterentwickelt (Pusteblume, Zweig, Krone, Sehtafel). Die Schleife trägt, wenn Ende und Anfang einen Satz ergeben („Hier bei Andrea’s Fashion Hair … ist alles selbst gemacht“). Eine offene Frage am Gegenstand (letzte Zeile, Zahl der Teile) gibt einen Grund zum Kommentieren. |
 | 02.01.2027 | Andreas Stimme 1 bis 4 | Die Fadenserie fiel durch, weil sie um Andrea herum schmückte. Ihre Stimme trägt, ohne Musik. Ein Gegenstand braucht einen Ort im Raum, sonst wirkt er aufgeklebt: an der Wand mit Schatten, hinter Haar und Händen, landend auf einem Punkt, der mit dem Haar mitwandert. Eine Lupe hält auf dem, wovon sie spricht, statt darüber hinwegzufahren, und bleibt unter ihrem Mund. Elfenbein aus dem Rechner ist grauer als ihre Wand, also auf ihr Licht angleichen. Schatten eines weit entfernten Gegenstands fällt falsch auf Bügel und Hände: weglassen, bis er die Wand fast berührt. |
 | 26.12.2026 | Reels 1 bis 4 | Umgefärbtes Haar und freigestellte Personen wirken sofort künstlich. |
