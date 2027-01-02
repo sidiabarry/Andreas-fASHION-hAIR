@@ -13,7 +13,7 @@ def fehlt(e):
     return O
 if __name__=='__main__':
     import koenig                                                                     # legt v<film>.mp4.pts.json an, falls es fehlt
-    for v in (1,2,3): os.path.exists(f'v{v}.mp4') and koenig.zeiten(f'{ort.B}/v{v}.mp4')
+    for v in (1,2,3,4): os.path.exists(f'v{v}.mp4') and koenig.zeiten(f'{ort.B}/v{v}.mp4')
     for v,R in fehlt(sys.argv[1]).items():
         for a,b in R: subprocess.run([sys.executable,ort.PLATZ+'/tools/hochrechnen.py',f'{ort.B}/v{v}.mp4',f'{ort.B}/hoch/v{v}'],env={**os.environ,'NETZE':ort.M+'/sr','BISS':'0','BILDER':f'{a}-{b}'},check=True); print('Film',v,'Bilder',a,b,flush=True)
     print(sys.argv[1],'fehlen noch',sum(b-a+1 for R in fehlt(sys.argv[1]).values() for a,b in R))
