@@ -476,7 +476,7 @@ Länger oder voller? Andreas Topper aus Echthaar, mit kleinen Clips zum Selbstei
 
 ## Reel 11 · „Warum?“ (Topper)
 
-**Titelbild:** `reel-11-warum.jpg`, notfalls Sekunde 0,3 (auf dem Kalender steht „Friseur, Mo, voll“, daneben „Jede braucht so eine.“)
+**Titelbild:** `reel-11-warum.jpg`, notfalls Sekunde 0,6 (auf dem Kalender steht „Friseur, Mo, voll“, daneben „Jede braucht so eine.“)
 
 **Instagram und Facebook**
 

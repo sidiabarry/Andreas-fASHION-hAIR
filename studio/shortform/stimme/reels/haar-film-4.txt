@@ -1,7 +1,7 @@
 # Strähnen, die SAM in Film 4 verloren hat. Je Zeile: von bis (Rohbilder) x0,y0,x1,y1 (Feld im Rohbild 576 x 1024) [Abstand]
 # ohne Abstand: alles Blaugraue im Feld. Mit Abstand: nur dünne helle Linien vor dunklem Stoff, höchstens so viele Bildpunkte neben der vorhandenen Maske (Nähte, Logo und Schnallen bleiben draußen). Mit „blau“: nur deutlich Blaues, für Haar zwischen den Fingern (Hautschatten und Nägel bleiben draußen)
 # teil: von bis und je Bild die Klicks x,y,1 (gehört dazu) oder x,y,0 (gehört nicht dazu), hier die Innenseite des Toppers zwischen den Händen
-# weg: nimmt Rötliches im Feld heraus (Lederriemen). schleier: dünne Strähnen vor dem Tisch, die Maske läuft dort von oben nach unten weich aus. aus: spart eine Form aus (Ecken x,y,x,y,...), hinter der nur ein dünner Haarschleier hängt. raum von bis: hier lernt raum.py den leeren Raum und nimmt Tischseite und Fell heraus; nur dort eingetragen, wo die Maske sie wirklich mitnahm; mit 'fell' am Ende ohne Suche nach Strähnen davor
+# weg: nimmt Rötliches im Feld heraus (Lederriemen). schleier: dünne Strähnen vor dem Tisch, die Maske läuft dort von oben nach unten weich aus. aus: spart eine Form aus (Ecken x,y,x,y,...), hinter der nur ein dünner Haarschleier hängt. raum von bis: hier lernt leerraum.py den leeren Raum und nimmt Tischseite und Fell heraus; nur dort eingetragen, wo die Maske sie wirklich mitnahm; mit 'fell' am Ende ohne Suche nach Strähnen davor
 36 55 246,815,350,906 blau
 38 53 254,864,322,900
 39 41 246,828,335,852

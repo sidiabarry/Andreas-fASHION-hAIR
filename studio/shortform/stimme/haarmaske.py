@@ -64,7 +64,7 @@ elif sys.argv[2]=='straehnen':
         o=(o*(1-W_)).astype(np.uint8); cv2.imwrite(f'{Z}/mit/{n:05d}.png',o); sichern(n,ohne_raum(n,o)); z+=1
     print(z,'Bilder ergaenzt')
 elif sys.argv[2]=='raum':
-    import raum; os.makedirs(Z+'/vor',exist_ok=True); os.makedirs(Z+'/raum',exist_ok=True); da={int(os.path.basename(f)[:5]) for f in glob.glob(Z+'/?????.png')}
+    import leerraum; os.makedirs(Z+'/vor',exist_ok=True); os.makedirs(Z+'/raum',exist_ok=True); da={int(os.path.basename(f)[:5]) for f in glob.glob(Z+'/?????.png')}
     for n in da:
         if not os.path.exists(f'{Z}/vor/{n:05d}.png'): cv2.imwrite(f'{Z}/vor/{n:05d}.png',cv2.imread(f'{Z}/{n:05d}.png',0))
     maske=lambda n:cv2.imread(f'{Z}/mit/{n:05d}.png' if os.path.exists(f'{Z}/mit/{n:05d}.png') else f'{Z}/vor/{n:05d}.png',0)
@@ -74,8 +74,8 @@ elif sys.argv[2]=='raum':
             n=int(os.path.basename(f)[:5])
             if not any(a<=n<=b for a,b,_ in L): os.remove(f); sichern(n,maske(n))
     from multiprocessing import Pool
-    with Pool(int(os.environ.get('T',4)),initializer=lambda m:setattr(raum,'maske',m),initargs=(maske,)) as p:
-        for a,b,O in p.imap_unordered(raum.stueck,St,chunksize=1):
+    with Pool(int(os.environ.get('T',4)),initializer=lambda m:setattr(leerraum,'maske',m),initargs=(maske,)) as p:
+        for a,b,O in p.imap_unordered(leerraum.stueck,St,chunksize=1):
             for n,w_ in O:
                 f=f'{Z}/raum/{n:05d}.png'
                 if w_ is not None: cv2.imwrite(f,w_)
