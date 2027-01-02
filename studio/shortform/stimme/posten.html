@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andreas Reel-Plan</title>
-<meta name="claude:search" content="Redaktionsplan für neun Reels von Andrea’s Fashion Hair. Neun goldene Gegenstände hängen an einer Wand, jeder steht für ein Reel mit Termin. Ein Tipp zeigt Bildtext, Alt-Text, Kommentar und Titel zum Kopieren, gepostete Reels lassen sich abhaken. Auch: Posting-Plan, Social-Media-Kalender, Captions.">
+<meta name="claude:search" content="Redaktionsplan für dreizehn Reels von Andrea’s Fashion Hair. Dreizehn goldene Gegenstände hängen an einer Wand, jeder steht für ein Reel mit Termin. Ein Tipp zeigt Bildtext, Alt-Text, Kommentar und Titel zum Kopieren, gepostete Reels lassen sich abhaken. Auch: Posting-Plan, Social-Media-Kalender, Captions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -50,6 +50,11 @@ summary::-webkit-details-marker{display:none}
 #vorab label{font-weight:600;cursor:pointer}
 #vorab li>div{display:grid;gap:10px;justify-items:start;padding-top:1px}
 #vorab p{overflow-wrap:anywhere}
+#vorab .links{display:grid;gap:12px;width:100%}
+.links p{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.links b,.links b+span{display:block}
+.links b{font-weight:500}
+.links b+span{font-size:15px;color:#dcd8b4}
 #vorab button{background:#f7f2e4;border-color:#f7f2e4;color:#2c3010}
 #vorab details summary{font:500 15px/1.4 Geist,Arial,sans-serif;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 pre{margin:0;white-space:pre-wrap;overflow-wrap:break-word;font:inherit}
@@ -89,14 +94,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:
 <body>
 <header><!--LOGO--><h1>Andreas Reel-Plan</h1><p id="stand" aria-live="polite"></p></header>
 <main>
-<nav id="wand" aria-label="Die neun Reels nach Termin"></nav>
+<nav id="wand" aria-label="Die dreizehn Reels nach Termin"></nav>
 <div>
 <details id="vorab" open>
 <summary>Vor dem 5. Januar</summary>
 <ol>
-<li><input type="checkbox" id="v1"><div><label for="v1">Andrea beantwortet sieben Fragen</label><button data-was="andrea">Nachricht kopieren</button><details><summary>Nachricht lesen</summary><pre id="andrea"></pre></details></div></li>
-<li><input type="checkbox" id="v2"><div><label for="v2">Der Link im Profil zeigt auf die Übersicht</label><p id="l1">https://andreasfashionhair.com/<wbr>de/extensions</p><button data-was="l1">Link kopieren</button><p>Auf Instagram dazu als zweiter Link, für Reel 5:<br><span id="l2">https://andreasfashionhair.com/<wbr>de/anfrage?<wbr>thema=massanfertigung</span></p><button data-was="l2">Zweiten Link kopieren</button></div></li>
-<li><input type="checkbox" id="v3"><div><label for="v3">Jedes Reel ist einmal mit Kopfhörern gehört</label><p>Bei Reel 8 ab Sekunde 5,3 genau hinhören: Sagt Andrea „hier bei Andrea’s Fashion Hair“?</p></div></li>
+<li><input type="checkbox" id="v1"><div><label for="v1">Andrea beantwortet neun Fragen</label><button data-was="andrea">Nachricht kopieren</button><details><summary>Nachricht lesen</summary><pre id="andrea"></pre></details></div></li>
+<li><input type="checkbox" id="v2"><div><label for="v2">Die Links stehen im Profil</label><div class="links"><p><span><b>Instagram 1: Extensions</b><span id="l1">https://andreasfashionhair.com/<wbr>de/extensions</span></span><button data-was="l1" aria-label="Link kopieren: Instagram 1: Extensions">Kopieren</button></p><p><span><b>Instagram 2: Topper</b><span id="l2">https://andreasfashionhair.com/<wbr>de/kollektion?<wbr>kategorie=topper</span></span><button data-was="l2" aria-label="Link kopieren: Instagram 2: Topper">Kopieren</button></p><p><span><b>Instagram 3: Nach Maß</b><span id="l3">https://andreasfashionhair.com/<wbr>de/anfrage?<wbr>thema=massanfertigung</span></span><button data-was="l3" aria-label="Link kopieren: Instagram 3: Nach Maß">Kopieren</button></p><p><span><b>TikTok, nur ein Link</b><span id="l4">https://andreasfashionhair.com/<wbr>de/kollektion</span></span><button data-was="l4" aria-label="Link kopieren: TikTok, nur ein Link">Kopieren</button></p></div></div></li>
+<li><input type="checkbox" id="v3"><div><label for="v3">Jedes Reel ist einmal mit Kopfhörern gehört</label><p>Bei Reel 8 ab Sekunde 5,3: Sagt Andrea „hier bei Andrea’s Fashion Hair“? Bei Reel 13 am Anfang: „blau“ oder „blond“?</p></div></li>
 </ol>
 </details>
 <article id="blatt" tabindex="-1"></article>

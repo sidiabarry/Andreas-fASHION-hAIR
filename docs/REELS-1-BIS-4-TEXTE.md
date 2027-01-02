@@ -1,5 +1,7 @@
 # Reels 1 bis 4: Texte zum Kopieren
 
+> **Überholt seit 2. Januar 2027.** Diese vier Filme („Ihr Joker“, „Fünf Klicks“, „Nicht deine Farbe“, „Ist das echt?“) bitte nicht mehr posten: Ihr Hintergrund wirkt künstlich. Neu aus demselben Video sind Reel 10 bis 13 in [`REELS-ANDREAS-STIMME-TEXTE.md`](REELS-ANDREAS-STIMME-TEXTE.md), dort stehen auch Termine, Links und Fragen an Andrea. Weiter gültig sind hier nur die Hinweise zum Hochladen, zum Impressum, die Strichliste und die Nachricht zur Farbberatung.
+
 Stand: 25. Dezember 2026. Vor dem Posten im Shop prüfen: Ist Artikel 422 noch verfügbar und kostet 490 €?
 
 **Vor jedem Hochladen**

@@ -388,7 +388,7 @@ python lesart.py "2|12.3|13.7|perfekt|also perfekt"
 **Plan.** Sätze in `plan.py`, Gegenstände, Kamera, Schrift und Geräusche in `reels/<id>.json`, Bewegungen in `szene-<id>.py`. Muster für die Gegenstände einmal zeichnen:
 
 ```bash
-python raum.py && python vorlagen.py && python vorlagen2.py && python vorlagen3.py
+python raum.py && python vorlagen.py && python vorlagen2.py && python vorlagen3.py && python vorlagen4.py
 ```
 
 **Schrift der Sehtafel** einmal holen (Arvo Bold, freie Lizenz SIL OFL; `public/` liegt nicht im Repo, `brotli` wird gebraucht). Aus `studio/shortform`:
@@ -432,6 +432,12 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `gestirn.py` | Sonne und Mond an Messingarmen, die hinter Andreas Kopf gelagert sind; die Mondkugel dreht sich von der Sichel zum Vollmond |
 | `krone.py` | Krone aus 72 Einzelteilen: schwebt als Collier, setzt sich Teil für Teil zusammen, fliegt wieder auseinander |
 | `tafel.py` | Sehtafel aus Emaille an zwei Lederriemen, sechs Zeilen Buchstaben aus Lack, die hinter der Spitze des Zeigestocks golden werden. `satz()` rechnet den Schriftsatz ohne Blender |
+| `wendeschild.py` | Ladenschild an zwei Ketten, das Wort für Wort umklappt; mit laufender Uhr, Ketten, die länger und dichter werden |
+| `sanduhr.py` | Sanduhr aus Messing und Glas, drehbar um ihre Mitte. Der Sand läuft nach der Uhr des Tonschnitts, `menge()` in `szene-trotzdem.py` rechnet, wann er leer ist |
+| `kalender.py` | Abreißkalender: Blätter biegen sich, reißen und fliegen; unter dem letzten liegt die Jokerkarte verdeckt |
+| `faecher.py` | Farbfächer: zwölf Farbkarten und sieben Wortkarten an einem Niet. Die Wortkarten spielen ihr Wort: „Länger“ wächst, „Kürzer“ schrumpft, „Lockig“ ringelt sich |
+| `haarmaske.py` | Wo ist das Haar? Übernimmt vorhandene Masken und verfolgt es mit SAM 2.1 (klein, lokal) durch jedes weitere Bild; füllt einzelne Lücken entlang der Bewegung |
+| `blond.py` | Gleicht das Licht auf blondem Haar an (Film 4), nur innerhalb der Haarmaske. Der Farbton bleibt der des Stücks |
 | `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |

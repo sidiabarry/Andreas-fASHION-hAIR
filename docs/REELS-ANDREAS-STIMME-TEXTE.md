@@ -1,8 +1,8 @@
 # Reels „Andreas Stimme“: Texte zum Posten
 
-Stand: 2. Januar 2027. Neun Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
+Stand: 2. Januar 2027. Dreizehn Reels: neun aus Andreas drei Videos vom 27. Dezember (Extensions), vier aus dem Topper-Video vom 22. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
 
-Diese neun ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
+Sie ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)) und die vier älteren Topper-Reels ([`REELS-1-BIS-4-TEXTE.md`](REELS-1-BIS-4-TEXTE.md)). Die alten Dateien bitte nicht mehr posten.
 
 | Reel | Andreas erster Satz | Was dazu passiert | Produktseite |
 |---|---|---|---|
@@ -15,29 +15,37 @@ Diese neun ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 | 7 „Tag oder Nacht?“ | „Schauen Sie mal, wie toll das ist.“ | Beim blonden Haar steht eine goldene Sonne hinter ihr, beim dunklen zieht der Mond auf. Auf „Ich habe noch eine andere hier“ rastet das Himmelsuhrwerk Wort für Wort zurück zur Sonne | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
 | 8 „Alles selbst gemacht“ | „Ist alles selbst gemacht.“ | 72 Goldteile und Perlen schweben wie ein Collier um sie und klicken auf ihre Worte zu einer Krone zusammen. Auf „Andrea’s“ sinkt die Krone auf ihr Haar, dann springt sie auseinander und alles beginnt von vorn | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
 | 9 „Sieht man das?“ | „Sieht man das? Ganz fein. Das heißt Butterfly.“ | An der Wand hängt eine Sehtafel aus Emaille. Ein Zeigestock tippt auf jedes ihrer Worte, die Zeile wird golden und die nächste ist kleiner. Die letzte ist winzig und verrät nicht, was sie sagt | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
+| 10 „Tschüss, hallo!“ | „Tschüss! Hallo zusammen, noch eine Neuigkeit.“ | Ein Ladenschild an zwei Ketten spricht mit: Es klappt Wort für Wort um, seine Uhr läuft „in paar Minuten“. Bei „Verlängerung“ werden die Ketten länger, bei „Verdichtung“ dichter | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
+| 11 „Warum?“ | „Jede moderne Frau braucht so eine zuhause. Warum?“ | Ein Abreißkalender „Friseur“: Montag voll, Dienstag voll, Mittwoch voll. In jeder Sprechpause reißt ein Tag ab, bis „Heute“ dasteht. Auf „Joker“ springt die Karte heraus, dann fliegt die ganze Woche zurück | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
+| 12 „Trotzdem schön“ | „Wir arbeiten ganz viel, haben zu wenig Zeit.“ | Eine Sanduhr ist genau auf „Zeit“ leer und dreht sich bei jedem „trotzdem“ um. Bei „Das ist eine Lösung“ bleibt sie quer liegen: Die Zeit steht, und das Haar schwingt davor | `/de/produkt/v-toupet-46-cm-natuerliches-dunkelblond-422` |
+| 13 „Egal!“ | „Schwarz, blau, also ist egal.“ | Hinter ihr geht ein Farbfächer auf wie ein Pfauenrad. „Länger“ wächst, „Kürzer“ schrumpft, „Lockig“ ringelt sich | `/de/anfrage?thema=massanfertigung` |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
-1. „Zwei Minuten, bist du schon ganz anders“: Schafft das eine Kundin zu Hause, oder nur sie selbst?
+1. „Zwei Minuten, bist du schon ganz anders“ (Reel 1) und „in paar Minuten eine tolle Verlängerung oder Verdichtung“ (Reel 10): Schafft das eine Kundin zu Hause, oder nur sie selbst?
 2. „Früher ein paar Stunden, heutzutage drei Viertel, eine Stunde“: Gilt das für das Einsetzen dieser Tresse, von Anfang bis Ende?
 3. „Es gibt keinen Druck in den Haaren“: Steht sie dazu, auch wenn eine Kundin nachfragt?
 4. „Alles selbst gemacht, hier in meinem Atelier“ (Reel 4 und 8, dort auch als Schrift): Gilt das für genau diese Stücke? Im Shop steht „handgefertigt in Iserlohn“.
 5. Ihre Sätze stehen in neuer Reihenfolge. Einverstanden?
-6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2, 3 und 9 Artikel 428, in 4, 7 und 8 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
-7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Das Reel soll Anfragen bringen.
+6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2, 3 und 9 Artikel 428, in 4, 7 und 8 Artikel 424 und 425, in 10 bis 13 Artikel 422? Die Zuordnung ist aus Farbe und Bauart geschlossen.
+7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Reel 5 und 13 sollen Anfragen bringen.
+8. „Wir füllen jeden Wunsch aus. Jeder Teil von uns ist maßgefertigt“ (Reel 13): Im Shop hängen auch fertige Einzelstücke. Steht sie trotzdem zu dem Satz?
+9. Reel 13 fängt mit drei Wörtern an: „schwarz“, dann „blau“ oder „blond“, dann „also ist egal“. Das mittlere ist auf der Aufnahme (1:28) nicht sicher zu verstehen. Der Fächer zeigt beides, in den Texten unten steht „blau“.
 
 **Nachricht an Andrea**
 
 ```
-Hallo Andrea, die neun Reels aus den Videos vom 27. Dezember sind fertig. Bevor das erste am 5. Januar online geht, fehlen noch sieben kurze Antworten. Ja oder nein reicht, gern auch als Sprachnachricht.
+Hallo Andrea, deine Reels sind fertig: neun aus den Videos vom 27. Dezember und vier aus deinem Topper-Video. Bevor das erste am 5. Januar online geht, fehlen noch neun kurze Antworten. Ja oder nein reicht, gern auch als Sprachnachricht.
 
-1. „Zwei Minuten, bist du schon ganz anders“: Schafft das eine Kundin zu Hause auch, oder geht es so schnell nur mit geübten Händen?
+1. „Zwei Minuten, bist du schon ganz anders“ und beim Topper „in paar Minuten“: Schafft das eine Kundin zu Hause auch, oder geht es so schnell nur mit geübten Händen?
 2. „Früher ein paar Stunden, heutzutage drei Viertel, eine Stunde“: Gilt das beim Butterfly Weft für das ganze Einsetzen, von Anfang bis Ende?
 3. „Es gibt keinen Druck in den Haaren“: Kann der Satz so stehen bleiben, auch wenn eine Kundin nachfragt?
 4. „Alles selbst gemacht, hier in meinem Atelier“: Stimmt das für die beiden Genius Wefts aus dem Video, das dunkle und das blonde?
 5. In den Reels stehen die Sätze in einer neuen Reihenfolge. Ist das in Ordnung?
-6. Zugeordnet habe ich: Clip-ins 55 cm ist Artikel 423, Butterfly 50 cm ist 428, Genius dunkel ist 424, Genius blond ist 425. Richtig?
+6. Zugeordnet habe ich: Clip-ins 55 cm ist Artikel 423, Butterfly 50 cm ist 428, Genius dunkel ist 424, Genius blond ist 425, der Topper ist 422. Richtig?
 7. Maßanfertigung, Toupets und Perücken: Werden zurzeit Aufträge angenommen, und wie viele im Monat?
+8. „Wir füllen jeden Wunsch aus. Jeder Teil von uns ist maßgefertigt“: Kann der Satz so stehen bleiben, obwohl im Shop auch fertige Stücke hängen?
+9. Im Topper-Video sagst du bei Minute 1:28 „schwarz, …, also ist egal“. Heißt das Wort dazwischen „blau“ oder „blond“?
 
 Danke! Sobald die Antworten da sind, geht es los.
 ```
@@ -46,12 +54,16 @@ Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Li
 
 **Wohin der Link im Profil zeigt, Priorität hoch**
 
-`https://andreasfashionhair.com/de/extensions`, auf Instagram dazu als zweiter Link `https://andreasfashionhair.com/de/anfrage?thema=massanfertigung` (für Reel 5). Grund: Die Artikel 423, 424 und 425 gibt es je einmal. Am 2. Januar 2027 waren alle drei zu haben, ebenso 428. Wird eines verkauft, läuft das Reel weiter, aber die Produktseite führt ins Leere. Die Übersicht stimmt immer. Die Produktseiten in der Tabelle oben sind für Antworten auf Kommentare und Nachrichten da.
+- **Instagram, drei Links:** „Extensions“ `https://andreasfashionhair.com/de/extensions`, „Topper“ `https://andreasfashionhair.com/de/kollektion?kategorie=topper`, „Nach Maß“ `https://andreasfashionhair.com/de/anfrage?thema=massanfertigung` (für Reel 5 und 13).
+- **TikTok, ein Link:** `https://andreasfashionhair.com/de/kollektion`. Dort steht alles, sortiert nach Kategorie.
+- **Überall:** dazu das Impressum, `https://andreasfashionhair.com/de/impressum`. Bei TikTok als Text in die Profilbeschreibung (Einzelheiten in [`REELS-1-BIS-4-TEXTE.md`](REELS-1-BIS-4-TEXTE.md)).
+
+Grund: Die Artikel 422, 423, 424 und 425 gibt es je einmal. Am 2. Januar 2027 waren alle vier zu haben, ebenso 428. Wird eines verkauft, läuft das Reel weiter, aber die Produktseite führt ins Leere. Die Übersicht stimmt immer. Die Produktseiten in der Tabelle oben sind für Antworten auf Kommentare und Nachrichten da.
 
 Ist das gezeigte Stück verkauft, diesen Kommentar anheften:
 
 ```
-Dieses Stück ist schon vergeben. Was gerade da ist und was Andrea nach Maß fertigt: andreasfashionhair.com/de/extensions
+Dieses Stück ist schon vergeben. Was gerade da ist und was Andrea nach Maß fertigt: andreasfashionhair.com/de/kollektion
 ```
 
 **Titelbilder: immer die fertige Bilddatei hochladen**
@@ -66,21 +78,25 @@ Die Knöpfe heißen je nach App-Version etwas anders. Lässt sich kein Bild hoch
 
 **Reihenfolge und Termine (Vorschlag)**
 
-Drei pro Woche, nie zweimal hintereinander dasselbe Haar. Zuerst das stärkste Versprechen, dann im Wechsel Beweis, Spiel und Marke. Die ersten vier um 19:30 Uhr, danach 12:00 Uhr: So zeigt der Vergleich, wann unsere Leute schauen.
+Drei pro Woche, Extensions und Topper im Wechsel, nie zweimal hintereinander dasselbe Haar. So sehen wir nebenbei, welche Ware mehr Fragen bringt. Zuerst die stärksten Versprechen, dann im Wechsel Beweis, Spiel und Marke. Die ersten sechs um 19:30 Uhr, danach 12:00 Uhr: So zeigt der Vergleich, wann unsere Leute schauen.
 
 | Tag | Reel | Aufgabe |
 |---|---|---|
 | Di 05.01., 19:30 | 1 „Zwei Minuten“ | stärkstes Versprechen, verkauft Clip-ins |
-| Do 07.01., 19:30 | 9 „Sieht man das?“ | Spiel: letzte Zeile lesen, bringt Kommentare |
-| So 10.01., 19:30 | 4 „Wie dünn ist das!“ | Beweis mit der Lupe |
-| Di 12.01., 19:30 | 2 „Früher Stunden“ | nimmt die Angst vor dem langen Termin |
-| Do 14.01., 12:00 | 8 „Alles selbst gemacht“ | Marke und Spiel: Wie viele Teile hat die Krone? |
-| So 17.01., 12:00 | 5 „Fast jeder Wunsch“ | bringt Anfragen für Maßanfertigung |
-| Di 19.01., 12:00 | 7 „Tag oder Nacht?“ | Wahl zwischen Blond und Dunkel |
-| Do 21.01., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
-| So 24.01., 12:00 | 6 „Wunderbar, oder?“ | Haar genießen, erinnert an die Clip-ins |
+| Do 07.01., 19:30 | 11 „Warum?“ | kein Termin beim Friseur: das Problem, das jede kennt |
+| So 10.01., 19:30 | 9 „Sieht man das?“ | Spiel: letzte Zeile lesen, bringt Kommentare |
+| Di 12.01., 19:30 | 10 „Tschüss, hallo!“ | stellt den Topper vor: Länge oder Fülle? |
+| Do 14.01., 19:30 | 4 „Wie dünn ist das!“ | Beweis mit der Lupe |
+| So 17.01., 19:30 | 13 „Egal!“ | bringt Anfragen für Maßanfertigung |
+| Di 19.01., 12:00 | 2 „Früher Stunden“ | nimmt die Angst vor dem langen Termin |
+| Do 21.01., 12:00 | 12 „Trotzdem schön“ | für alle, die morgens keine Zeit haben |
+| So 24.01., 12:00 | 8 „Alles selbst gemacht“ | Marke und Spiel: Wie viele Teile hat die Krone? |
+| Di 26.01., 12:00 | 6 „Wunderbar, oder?“ | Haar genießen, erinnert an die Clip-ins |
+| Do 28.01., 12:00 | 7 „Tag oder Nacht?“ | Wahl zwischen Blond und Dunkel |
+| So 31.01., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
+| Di 02.02., 12:00 | 5 „Fast jeder Wunsch“ | erinnert an die Maßanfertigung |
 
-Vor dem ersten Termin klärt Andrea die sieben Punkte oben, und eine Person hört jedes Reel einmal mit Kopfhörern. Läuft ein Reel nach 72 Stunden deutlich besser als die anderen, bekommt es als Nächstes einen neuen Einstieg, statt dass der Plan stur weiterläuft.
+Vor dem ersten Termin klärt Andrea die neun Punkte oben, und eine Person hört jedes Reel einmal mit Kopfhörern. Läuft ein Reel nach 72 Stunden deutlich besser als die anderen, bekommt es als Nächstes einen neuen Einstieg, statt dass der Plan stur weiterläuft.
 
 ---
 
@@ -383,3 +399,135 @@ Kleiner Sehtest: Was steht in der letzten Zeile? Butterfly Weft aus Echthaar, ga
 **Erster Kommentar von uns:** Ohne Brille geschafft?
 
 **Auflösung, am nächsten Tag als Antwort:** „Gute Augen.“
+
+---
+
+## Reel 10 · „Tschüss, hallo!“ (Topper)
+
+**Titelbild:** TITEL10
+
+Der Anfang überrascht: Sie verabschiedet sich, bevor sie grüßt. Am Ende klappt das Schild auf „Tschüss!“ zurück, und die Schleife beginnt von vorn.
+
+**Instagram und Facebook**
+
+```
+„Tschüss! Hallo zusammen, noch eine Neuigkeit.“
+
+Andreas Neuigkeit ist ein Topper aus Echthaar: mehr Länge und mehr Fülle am Oberkopf. Er hält mit kleinen Clips in deinem eigenen Haar, abends nimmst du ihn wieder ab.
+
+Was hättest du lieber: länger oder voller?
+
+andreasfashionhair.com (Link in der Bio)
+
+#haartopper #echthaar #haarverdichtung #feineshaar #iserlohn
+```
+
+**TikTok**
+
+```
+Länger oder voller? Andreas Topper aus Echthaar, mit kleinen Clips zum Selbsteinsetzen. andreasfashionhair.com #haartopper #echthaar #haarverdichtung #feineshaar
+```
+
+**YouTube Shorts, Titel:** Länger oder voller? Andreas Topper aus Echthaar
+
+**Alt-Text:** Andrea hält einen blonden Topper aus Echthaar hoch. An der Tür hinter ihr hängt ein Ladenschild an zwei Ketten. Es klappt von „Tschüss!“ auf „Hallo!“ und auf „Neu“, zeigt eine laufende Uhr, rutscht an längeren Ketten nach unten und klappt am Ende wieder auf „Tschüss!“.
+
+**Erster Kommentar von uns:** Länger oder voller? Ein Wort reicht.
+
+---
+
+## Reel 11 · „Warum?“ (Topper)
+
+**Titelbild:** TITEL11
+
+**Instagram und Facebook**
+
+```
+„Jede moderne Frau braucht so eine zuhause. Warum?“
+
+Weil der Friseur am Montag voll ist. Und am Dienstag. Und am Mittwoch. Andreas Topper aus Echthaar hängt zu Hause und ist heute bereit. Mit kleinen Clips, zum Selbsteinsetzen.
+
+Wie lange wartest du gerade auf einen Termin?
+
+andreasfashionhair.com (Link in der Bio)
+
+#haartopper #echthaar #friseurtermin #haarteil #iserlohn
+```
+
+**TikTok**
+
+```
+Friseur voll? Andreas Topper aus Echthaar ist heute bereit. Wie lange wartest du auf deinen Termin? andreasfashionhair.com #haartopper #echthaar #friseur #haarteil
+```
+
+**YouTube Shorts, Titel:** Friseur voll? Andreas Joker hängt zu Hause
+
+**Alt-Text:** Andrea zeigt einen blonden Topper aus Echthaar. An der Tür hängt ein Abreißkalender mit der Aufschrift Friseur. Von Montag bis Samstag steht auf jedem Blatt „voll“, am Sonntag „zu“. Ein Blatt nach dem anderen reißt ab, bis „Heute“ mit einem goldenen Haken dasteht. Dahinter springt eine Jokerkarte hervor, dann fliegen alle Blätter zurück.
+
+**Erster Kommentar von uns:** Dein nächster Friseurtermin ist in … ?
+
+---
+
+## Reel 12 · „Trotzdem schön“ (Topper)
+
+**Titelbild:** TITEL12
+
+**Instagram und Facebook**
+
+```
+„Wir arbeiten ganz viel, haben zu wenig Zeit. Aber trotzdem muss es schön sein.“
+
+Andreas Lösung für volle Tage: ein Topper aus Echthaar. Auflegen, kleine Clips schließen, durchkämmen.
+
+Wie viele Minuten hast du morgens für dein Haar? Ehrlich.
+
+andreasfashionhair.com (Link in der Bio)
+
+#haartopper #echthaar #morgenroutine #feineshaar #iserlohn
+```
+
+**TikTok**
+
+```
+Zu wenig Zeit, trotzdem schön. Andreas Topper aus Echthaar. Wie viele Minuten hast du morgens für dein Haar? andreasfashionhair.com #haartopper #echthaar #morgenroutine #haarteil
+```
+
+**YouTube Shorts, Titel:** Zu wenig Zeit? Trotzdem schön. Andreas Topper aus Echthaar
+
+**Alt-Text:** Andrea spricht und hält einen blonden Topper aus Echthaar. An der Tür schwebt eine Sanduhr aus Messing und Glas. Ihr Sand ist leer, als Andrea „zu wenig Zeit“ sagt, bei jedem „trotzdem“ dreht sie sich um. Dann bleibt sie waagerecht stehen, während das Haar davor schwingt.
+
+**Erster Kommentar von uns:** Fünf Minuten? Zehn? Oder gar keine?
+
+---
+
+## Reel 13 · „Egal!“ (Maßanfertigung)
+
+**Titelbild:** TITEL13
+
+Dieses Reel bringt Anfragen, deshalb führt der Link auf die Anfrage-Seite. Meint Andrea „blond“ statt „blau“, in allen Texten unten das Wort tauschen. Der Film stimmt in beiden Fällen.
+
+**Instagram und Facebook**
+
+```
+Schwarz? Blau? „Also ist egal.“
+
+Länger, kürzer, lockig: Andrea fertigt nach Maß. Du beschreibst, was du dir wünschst. Farbe, Länge und Struktur werden auf dich abgestimmt.
+
+Welche Farbe würdest du nehmen?
+
+andreasfashionhair.com (Link in der Bio)
+
+#maßanfertigung #echthaar #haartopper #haarfarbe #iserlohn
+```
+
+**TikTok**
+
+```
+Schwarz, blau, länger, kürzer, lockig? Egal, sagt Andrea. Sie fertigt nach Maß. Welche Farbe wäre deine? andreasfashionhair.com #haartopper #echthaar #haarfarbe #maßanfertigung
+```
+
+**YouTube Shorts, Titel:** Farbe, Länge, Locken? Egal. Andrea fertigt nach Maß
+
+**Alt-Text:** Andrea zeigt einen blonden Topper aus Echthaar. Hinter ihrem Kopf öffnet sich ein Farbfächer mit zwölf Farbkarten, von Silberblond über Kupfer bis Blau. Weitere Karten zeigen die Wörter „Egal“, „Maßgefertigt“, „Länger“, „Kürzer“ und „Lockig“. Die Karte „Länger“ wächst, „Kürzer“ schrumpft, „Lockig“ ringelt sich.
+
+**Erster Kommentar von uns:** Zwölf Farben im Fächer. Welche nimmst du?

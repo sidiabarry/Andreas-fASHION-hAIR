@@ -135,21 +135,23 @@ Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläg
 
 Oben im Profil anheften: Reel 1, Reel 4, Reel 2. Wer das Profil öffnet, versteht damit in zehn Sekunden Angebot, Beweis und Handhabung.
 
-**Extensions, seit 2. Januar 2027 in der Machart „Andreas Stimme“:** Andreas Wunsch, Extensions in den Vordergrund zu stellen (`ANDREA-GESCHICHTE.md`), ist damit erfüllbar. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, und zu ihren Schlüsselwörtern erscheint je ein Gegenstand in ihrem Atelier. Neun Reels: „Zwei Minuten“ und „Wunderbar, oder?“ (Clip-ins), „Früher Stunden“, „Eine Revolution“ und „Sieht man das?“ (Butterfly Weft), „Wie dünn ist das!“ und „Tag oder Nacht?“ (Genius Weft), „Fast jeder Wunsch“ (Maßanfertigung), „Alles selbst gemacht“ (Marke). Texte, Reihenfolge, Termine und offene Fragen an Andrea stehen in `REELS-ANDREAS-STIMME-TEXTE.md`. Die dreizehn Reels davor („Goldener Faden“) werden nicht gepostet. Die Schnittregeln für alle weiteren Reels stehen in `.claude/skills/reels/SKILL.md`. Die Termine oben stammen vom 25. Dezember. Für Januar gilt der Plan in `REELS-ANDREAS-STIMME-TEXTE.md`; die Karussells und die Reels zum Topper (Artikel 422) füllen freie Tage.
+**Gültig ab 5. Januar 2027: dreizehn Reels in der Machart „Andreas Stimme“.** Andrea spricht selbst, von der ersten bis zur letzten Sekunde, und zu ihren Worten bewegt sich ein Gegenstand in ihrem Atelier. Neun für Extensions: „Zwei Minuten“ und „Wunderbar, oder?“ (Clip-ins), „Früher Stunden“, „Eine Revolution“ und „Sieht man das?“ (Butterfly Weft), „Wie dünn ist das!“ und „Tag oder Nacht?“ (Genius Weft), „Fast jeder Wunsch“ (Maßanfertigung), „Alles selbst gemacht“ (Marke). Damit stehen die Extensions vorn, wie Andrea es sich wünscht (`ANDREA-GESCHICHTE.md`). Vier für den Topper: „Tschüss, hallo!“, „Warum?“, „Trotzdem schön“ und „Egal!“.
+
+Texte, Termine, Links und offene Fragen an Andrea stehen in `REELS-ANDREAS-STIMME-TEXTE.md`, die Schnittregeln in `.claude/skills/reels/SKILL.md`. Extensions und Topper wechseln sich ab: So sehen wir nach zwei Wochen, welche Ware mehr Fragen bringt. Die Tabelle oben stammt vom 25. Dezember und gilt nur noch für die Karussells und die neuen Drehs, sie füllen freie Tage. **Nicht mehr posten:** die vier Topper-Reels vom 25. Dezember (ihr Hintergrund wirkt künstlich) und die Serie „Goldener Faden“.
 
 ## 8. Aus einem langen Video werden zwölf Beiträge
 
-Aus dem Zwei-Minuten-Video von Andrea sind vier Reels entstanden. Dieselbe Szene arbeitet weiter:
+Aus dem Zwei-Minuten-Video von Andrea sind vier Reels entstanden, seit 2. Januar in neuer Fassung (Reel 10 bis 13). Dieselbe Szene arbeitet weiter:
 
 | Quelle | Wird zu |
 |---|---|
 | Jedes Reel | Instagram, Facebook, TikTok, YouTube Shorts |
 | Titelbild jedes Reels | Pinterest-Pin mit Link zur Produktseite |
-| Reel 4 | stummer Loop auf der Produktseite 422 |
-| Reel 2 | Kurzanleitung im Paket als QR-Code und in der Versandmail |
-| Reel 3 | Antwortvideo in WhatsApp, wenn jemand nach Farben fragt |
-| Reel 1 | Anzeige mit kleinem Budget, sobald der Hook im Konto überzeugt |
-| Alle Reels | ohne Sprache neu beschriftet auf Englisch, Spanisch, Portugiesisch, passend zu den Shop-Sprachen |
+| „Tschüss, hallo!“ | stummer Loop auf der Produktseite 422 |
+| „Egal!“ | Antwortvideo in WhatsApp, wenn jemand nach Farbe oder Länge fragt |
+| „Warum?“ | Anzeige mit kleinem Budget, sobald der Hook im Konto überzeugt |
+| Neuer Dreh „Fünf Klicks“ | Kurzanleitung im Paket als QR-Code und in der Versandmail |
+| Alle Reels | mit Untertiteln auf Englisch, Spanisch, Portugiesisch, passend zu den Shop-Sprachen |
 
 **Noch ungenutzt: sieben echte Fotos von Artikel 422.** Am 27. November wurden sie durch die heutigen Bilder ersetzt, sie liegen aber noch in der Geschichte des Live-Zweigs (Commit `6f02bd5ee`, `public/assets/originals/422-0.jpg` bis `422-6.jpg`, je 1399 × 1866). Drei zeigen das Stück aus drei Richtungen auf einem Stoffkopf, vier zeigen es liegend, davon drei mit Blick auf das offene V.
 
@@ -172,7 +174,7 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 
 **Zum Wunsch nach 99 % Haltequote:** Das kann kein ehrliches Studio als Durchschnitt versprechen. Ein Anbieter nennt für 30-Sekunden-Videos 18 bis 24 % vollständig gesehen als Durchschnitt und mehr als 45 % als Wert der besten 5 %. Nach drei Sekunden sind im Schnitt noch 50 bis 58 % da, bei guten Videos 60 bis 70 % (Anbieterangabe, nicht unabhängig geprüft). Unser Ziel für die ersten Reels: drei von fünf bleiben nach drei Sekunden. Wir bauen so, dass jede Szene die nächste ankündigt, und messen dann.
 
-**Drei Links im Profil:** oben der Shop, darunter die Farbberatung per WhatsApp, zuletzt das Impressum. Sobald Reel 3 online ist, tauschen Shop und Farbberatung für eine Woche die Plätze. Alle Links stehen fertig in `REELS-1-BIS-4-TEXTE.md`, auch die Lösung für TikTok, wo nur ein Link geht.
+**Links im Profil:** Extensions, Topper, Nach Maß und das Impressum. Alle stehen fertig in `REELS-ANDREAS-STIMME-TEXTE.md`, auch die Lösung für TikTok, wo nur ein Link geht.
 
 **Welches Reel verkauft:** Linkklicks zeigt die Statistik der jeweiligen App, soweit sie das anbietet. Der Shop zählt nicht, woher jemand kommt. Das ist auch ein Versprechen: Seine Datenschutzerklärung schließt Analyse-Werkzeuge aus und ebenso, Logdateien für Statistik oder Marketing auszuwerten. Mess-Kürzel am Link bringen deshalb nichts. Andrea fragt stattdessen einmal nach und führt eine Strichliste ohne Namen, beides liegt fertig in `REELS-1-BIS-4-TEXTE.md`. Soll der Shop später selbst zählen, braucht es zuerst deine Entscheidung, einen angepassten Datenschutztext und den Blick der Kanzlei, Priorität niedrig.
 
@@ -202,7 +204,7 @@ Wir lesen die Werte 72 Stunden und 14 Tage nach dem Posten ab. Die Schwellen sin
 
 **Zwölf Fragen für die nächste Stimme-Serie**
 
-Aus den drei Filmen vom 27. Dezember sind alle starken Sätze verbaut (neun Reels, [`REELS-ANDREAS-STIMME-TEXTE.md`](REELS-ANDREAS-STIMME-TEXTE.md)). Für die nächsten braucht es neuen Ton. Andrea liest nichts ab: Eine Person fragt, Andrea antwortet in einem Satz und zeigt es dabei. So bleibt es wahr und klingt nach Andrea.
+Aus den drei Filmen vom 27. Dezember und dem Topper-Film vom 22. Dezember sind alle starken Sätze verbaut (dreizehn Reels, [`REELS-ANDREAS-STIMME-TEXTE.md`](REELS-ANDREAS-STIMME-TEXTE.md)). Für die nächsten braucht es neuen Ton. Andrea liest nichts ab: Eine Person fragt, Andrea antwortet in einem Satz und zeigt es dabei. So bleibt es wahr und klingt nach Andrea.
 
 1. Zwei Minuten, hast du gesagt. Zeig es mir, ich stoppe mit. *(das wichtigste: aus dem Satz wird ein Beweis, in einem Stück gefilmt)*
 2. Woran erkenne ich Echthaar in fünf Sekunden?

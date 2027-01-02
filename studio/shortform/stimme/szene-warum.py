@@ -24,8 +24,8 @@ def kalender(t):
     st=[(a,.9 if k%2 else -.9) for k,a in enumerate(AB)]+[(a,-.35) for a in AN]; pe=sum(s*math.exp(-2.4*(t-a))*math.sin(2*math.pi*1.25*(t-a)) for a,s in st if 0<=t-a<2.6)
     pe+=sum(s*math.exp(-2.4*(t+D-a))*math.sin(2*math.pi*1.25*(t+D-a)) for a,s in st if 0<=t+D-a<2.6) if t<2.6 else 0
     k=[]
-    if t>=AB[7]-HUB-.05 and t<AN[7]+.12:                                                  # Jokerkarte: liegt unter „Heute“, springt auf „Joker“ heraus
-        h=feder_(t,13.90,1.5,6.2)*(1-W(c(t,14.42,14.58))); dr=360*W(c(t,13.90,14.30)); k=[.02*h,-.031+.055*h,.0200+.33*h,dr,-5*h,.66+.27*h,-6*h*math.sin(3*(t-13.9))]
+    if t>=AB[7]-HUB-.05 and t<AN[7]+.12:                                                  # Jokerkarte: liegt verdeckt unter „Heute“ (Phoenix oben), dreht sich auf „Joker“ um und springt heraus
+        h=feder_(t,13.90,1.5,6.2)*(1-W(c(t,14.42,14.58))); dr=180+180*W(c(t,13.90,14.14)); k=[.02*h,-.031+.055*h,.0200+.33*h,dr,-5*h,.66+.27*h,-6*h*math.sin(3*(t-13.9))]
     ha=.0 if t<10.16 or t>=RUECK and not (t<AN[6]) else 1.0 if t>10.62 else .10+.82*(c(t,10.16,10.27)*.34+W(c(t,10.27,10.56))*.66)
     return dict(x=.302,y=.338,z=.032,mass=.95,pendel=pe,haken=ha,bl=bl,karte=k)
 if __name__=='__main__':
