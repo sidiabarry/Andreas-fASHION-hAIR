@@ -46,4 +46,4 @@ def tafel(t):
     return dict(x=mx,y=my,z=WZ,roll=roll,dreh=dreh,kipp=kipp,g=[gold(i,t) for i in range(6)],stock=stock(t%D if t<D else t-D))
 if __name__=='__main__':
     print('Tipper',[(round(a,2),Z[i]['text']) for a,i in TIPP]); x=max((math.hypot(stock((n+1)/30)[0]-stock(n/30)[0],stock((n+1)/30)[1]-stock(n/30)[1]),n/30) for n in range(N-1) if not any(n/30<q<=(n+1)/30 for q in C_)); print('schnellster Weg der Spitze je Bild',round(x[0]*1000),'bei',round(x[1],2),'| Naht',[round(a-b,4) for a,b in zip(stock(0),stock(D-1e-6))])
-    auftrag('tafel',dict(tafel=(tafel,[(0,D)],[0,0,760,800])),N,24,masstab=1.,rauschen=.04,mindest=8)
+    auftrag('tafel',dict(tafel=(tafel,[(0,D)],[0,0,760,800])),N,16,masstab=1.,rauschen=.06,mindest=8)
