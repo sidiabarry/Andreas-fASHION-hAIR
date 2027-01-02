@@ -37,10 +37,10 @@ Drei pro Woche, nie zweimal hintereinander dasselbe Haar. Zuerst das stärkste V
 | Di 05.01., 19:30 | 1 „Zwei Minuten“ | stärkstes Versprechen, verkauft Clip-ins |
 | Do 07.01., 19:30 | 9 „Sieht man das?“ | Spiel: letzte Zeile lesen, bringt Kommentare |
 | So 10.01., 19:30 | 4 „Wie dünn ist das!“ | Beweis mit der Lupe |
-| Di 12.01., 19:30 | 8 „Alles selbst gemacht“ | Marke und Spiel: Wie viele Teile hat die Krone? |
-| Do 14.01., 12:00 | 2 „Früher Stunden“ | nimmt die Angst vor dem langen Termin |
-| So 17.01., 12:00 | 7 „Tag oder Nacht?“ | Wahl zwischen Blond und Dunkel |
-| Di 19.01., 12:00 | 5 „Fast jeder Wunsch“ | bringt Anfragen für Maßanfertigung |
+| Di 12.01., 19:30 | 2 „Früher Stunden“ | nimmt die Angst vor dem langen Termin |
+| Do 14.01., 12:00 | 8 „Alles selbst gemacht“ | Marke und Spiel: Wie viele Teile hat die Krone? |
+| So 17.01., 12:00 | 5 „Fast jeder Wunsch“ | bringt Anfragen für Maßanfertigung |
+| Di 19.01., 12:00 | 7 „Tag oder Nacht?“ | Wahl zwischen Blond und Dunkel |
 | Do 21.01., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
 | So 24.01., 12:00 | 6 „Wunderbar, oder?“ | Haar genießen, erinnert an die Clip-ins |
 
