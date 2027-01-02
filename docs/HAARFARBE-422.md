@@ -1,6 +1,6 @@
 # Haarfarbe V-Topper, Artikel 422
 
-Stand: 25. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer.
+Stand: 25. Dezember 2026. Messung aus Kamerabildern, keine Messung mit einem Spektralfotometer. Die Reels 10 bis 13 stehen im Nachtrag vom 2. Januar 2027 weiter unten.
 
 **Ergebnis:** Das echte Stück ist ein warmes Dunkelblond, L* 49, a* 4,2, b* 21 (± 3 beim Gelbanteil), CIELAB unter D65. Das Handy hat es silbergrau gefilmt. In den vier Reels sitzt der Farbton wieder beim echten Stück. Nach der Farbkorrektur, vor dem Rendern, liegt der Farbabstand in 30 Szenen im Median bei 0,32 und höchstens bei 0,85. In den fertigen Dateien sind es im Median 0,4 und höchstens 2,05, in 27 von 30 Szenen unter 1. Im Rohvideo waren es 13,7 bis 23,5. Verglichen wird der Farbton, die Helligkeit haben wir entschieden (siehe Grenzen).
 
@@ -76,6 +76,29 @@ Warum die fertige Datei etwas höher liegt: Nach der Farbkorrektur zählen die g
 Gemessen wird je Szene an fünf Bildern, in drei sehr kurzen Szenen an weniger: „Maß“ in Reel 3 an drei, „Weil“ in Reel 1 und „Je nach“ in Reel 2 an vier. Es zählen nur die Längen des Haars, ohne Ansatz, Montur und Clips. Bei „Weil“ sieht man davon in der fertigen Datei nur einen schmalen Streifen am unteren Rand, und dort zählen nur drei Bilder. Dieser Wert sagt wenig aus.
 
 Reel 3 färbt das Haar nicht mehr um. Die Wunschfarben stehen dort als gezeichnete Mustersträhne in der Schrift, das gefilmte Haar bleibt in jeder Szene das echte Stück.
+
+## Nachtrag 2. Januar 2027: Reels 10 bis 13
+
+Derselbe Topper, derselbe Film vom 22. Dezember, aber ein anderer Weg: In dieser Serie bleibt der Raum, wie er gefilmt ist, nur der Blaustich geht heraus. Das Haar bekommt danach mit `stimme/blond.py` seinen eigenen Ausgleich, nur innerhalb der Haarmaske. Ziel ist derselbe echte Ton wie oben, gemessen wird mit `haarton.py` an der fertigen Datei.
+
+| Reel | L* | a* | b* | rot: a* / (L* + 16) | gelb: b* / (L* + 16) | gelb je Bild |
+|---|---|---|---|---|---|---|
+| 10 „Tschüss, hallo!“ | 59,4 | 4,8 | 23,7 | 0,063 | 0,311 | 0,304 bis 0,321 |
+| 11 „Warum?“ | 59,1 | 4,7 | 22,8 | 0,063 | 0,308 | 0,286 bis 0,327 |
+| 12 „Trotzdem schön“ | 59,7 | 4,8 | 23,2 | 0,064 | 0,309 | 0,297 bis 0,328 |
+| 13 „Egal!“ | 58,8 | 4,7 | 23,0 | 0,063 | 0,310 | 0,286 bis 0,318 |
+| **Echtes Stück** | 49 | 4,2 | 21 ± 3 | **0,065** | **0,323** | Messwege 0,277 bis 0,369 |
+
+Das Haar ist hier heller als am echten Stück, weil der ganze Raum heller steht. Vergleichbar sind deshalb nur die beiden Verhältnisse.
+
+Was unterwegs schiefging und jetzt anders ist:
+
+- **Zu aschig.** Die erste Fassung lag bei rot 0,017 und gelb 0,175. Das sah für sich genommen nach Blond aus, neben dem echten Ton war es grau.
+- **Ein fester Zielton färbt Schatten.** Dunkle Bilder wurden zu gelb (0,372), helle zu blass (0,291). Jetzt geht der Zielton mit der Helligkeit mit, denn dasselbe Haar behält in jedem Licht sein Verhältnis.
+- **Der goldene Ansatz galt als Haut.** Er ist genauso rötlich wie ein Finger, aber viel gelber. Seit der Schutz beides vergleicht, ist der Ansatz glatt, und die Finger bleiben unberührt.
+- **Beim Schreiben ging Farbe verloren.** Der schnelle Weg von ffmpeg verschiebt jedes Bild um rund eine Stufe (im Haar a* −0,8, b* +0,6). Abgestimmt wird deshalb nur noch an der fertigen Datei.
+- **Blauer Streifen an der Wand.** Das Handy verschmiert das Blau vom Haar bis zu 25 Bildpunkte auf die Wand. Dort gilt jetzt die Farbe der Wand daneben.
+- **Der Raum wurde mitgefärbt.** Wo die Haarspitzen vor Tisch und Fell auslaufen, hielt die Maske den Raum für Haar, und die Tischkante stand golden im Bild. Jetzt kennt `leerraum.py` den leeren Raum, und die Spitzen laufen weich aus.
 
 ## Die Fotos in den Reels
 

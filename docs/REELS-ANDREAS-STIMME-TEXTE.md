@@ -540,7 +540,7 @@ Zu wenig Zeit, trotzdem schön. Andreas Topper aus Echthaar. Wie viele Minuten h
 
 ## Reel 13 · „Egal!“ (Maßanfertigung)
 
-**Titelbild:** `reel-13-egal.jpg`, notfalls Sekunde 2,3 (der Farbfächer ist offen, vorn steht „Egal.“)
+**Titelbild:** `reel-13-egal.jpg`, notfalls Sekunde 2,5 (der Farbfächer ist offen, vorn steht „Egal.“)
 
 Dieses Reel bringt Anfragen, deshalb führt der Link auf die Anfrage-Seite. Meint Andrea „blond“ statt „blau“, in allen Texten unten das Wort tauschen. Der Film stimmt in beiden Fällen.
 
