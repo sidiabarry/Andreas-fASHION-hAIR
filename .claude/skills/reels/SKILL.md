@@ -12,18 +12,21 @@ Ziel: Sie bleibt dran, glaubt dem Haar und weiß, was sie als Nächstes tun kann
 - Königlich: ruhig, groß, sicher. Keine Blitze, kein Wackeln, keine Zoom-Stöße.
 - Jedes Reel ist eine geschlossene Schleife. Keine Schlusskarte.
 - Kein Aufruf und keine Webadresse im Bild. Am 1. Januar 2027 gebaut und verworfen: Ein Aufruf sagt „Ende“, und dann wischt sie weiter. Die Adresse gehört in die Caption, den ersten Kommentar und das Profil.
-- Die letzte Zeile führt in die Frage zurück. Nach jeder Änderung am Schluss die Naht messen: Das letzte Rohbild muss direkt vor dem ersten liegen.
+- Der Schluss führt in den Anfang zurück. Nach jeder Änderung am Schluss die Naht ansehen: letztes und erstes Bild nebeneinander.
 - Die Texte sprechen die Kundin an, nie das Requisit. („Warum hängt hier Haar am Bügel?“ fiel durch, „Wie lange wartest du schon auf langes Haar?“ kam an.)
 - Mit den Menschen spielen: Sie rät, sucht oder tippt mit.
-- Wenig Schrift: nur was anhält oder hält. Höchstens zwei Textstellen je Reel (die Frage, ihr Satz oder die Rückfrage). Alles andere erzählen Haar, Faden und Stimme.
+- Wenig Schrift: nur was anhält oder hält. Höchstens zwei Textstellen je Reel. Alles andere erzählen Stimme, Haar und Gegenstand.
 
-## Die Serie „Goldener Faden“
-Ein Reel = eine Sorge oder ein Wunsch der Kundin + ein Satz, den Andrea wirklich sagt + ein Moment, den man noch nicht gesehen hat.
-- Der Faden zeichnet an ihre echte Wand, hinter Haar und Händen. Er erklärt den Satz: Flügel bei „Butterfly“, straff wird locker bei „kein Druck“, zwei Umläufe bei „zwei Minuten“, glatt wird Locke bei „fast jeder Wunsch“.
-- Was entsteht, darf man erst am Ende erkennen. Solange der Faden läuft, schaut sie zu.
-- Nie übers Gesicht und nie übers Haar. Deckt Andrea die Stelle immer zu, woanders zeichnen.
-- Redeschleife: Der letzte Satz wird vom ersten vollendet („… ist auch eine andere Joker“ → „die jede Frau auch zu Hause haben muss“).
-- Ein Reel ohne Faden ist erlaubt, wenn das Haar selbst das Schauspiel ist (drehen, loslassen).
+## So bauen wir jetzt: ihre Stimme, ein Gegenstand je Wort (Auftrag vom 2. Januar 2027)
+Die Serie „Goldener Faden“ (13 Reels) ist durchgefallen: Sie schmückte um Andrea herum, statt sie reden zu lassen. Vorbild sind Reel 1 „Ihr Joker“ und Reel 2 „Fünf Klicks“: zuerst nehmen, was sie sagt, dann das Bild darum herum bauen.
+- **Ihre Stimme trägt das Reel.** Aus zwei Minuten Rohvideo bleiben die besten Sätze, 12 bis 19 Sekunden, in einer Reihenfolge, die man ohne Vorwissen versteht. Keine Musik, nur leise Geräusche der Gegenstände.
+- **Der Hook ist ihr stärkster Satz**, und er fängt bei Sekunde 0 an: „Zwei Minuten, bist du schon ganz anders.“ Nie eine Frage von uns davorsetzen.
+- **Keine toten Einzelworte.** „Spitze“ und „Verdichtung“ allein sagen nichts. Ganze Sätze oder weg damit. Was das Reel verspricht, muss man zählen können: „drei Worte“ bei zwei gesagten Worten fiel sofort auf.
+- **Ein fotorealistischer Gegenstand je Schlüsselwort**, genau auf die Silbe: Stoppuhr, Jokerkarte, Siegel, Lupe, Wanduhr, Feder, Falter, Messingschild. Alle aus einer Familie (Messing, Elfenbein, Phönix). Sie hängen an ihrer echten Wand, hinter Haar, Händen und Bügel, und werfen Schatten.
+- **Das Wort steht auf dem Gegenstand** (Karte „Joker“, Siegel „Echthaar“, Schild „Selbst gemacht“). Freie Schrift nur für den Hook und höchstens noch eine Stelle, dunkel an der Wand.
+- **Nie über ihr Gesicht**, weder Schrift noch Gegenstand. Auch nicht im Vorbeiflug.
+- **Der Blaustich muss ganz heraus.** Haar, Haut und Wand bleiben sonst, wie gefilmt.
+- **Die Schleife schließt der Gegenstand:** Die Uhr dreht zurück, der Falter kommt dort an, wo er losflog.
 
 ## Was draußen gemessen wurde (Stand Januar 2027)
 - TikTok: das Angebot in den ersten 3 Sekunden, die ersten 6 entscheiden, Spannung oder Überraschung, Ton an, Hochformat im sicheren Bereich, 3 bis 5 klar verschiedene Fassungen, Menschen zeigen, nicht zu glatt ([TikTok](https://ads.tiktok.com/help/article/creative-best-practices?lang=en)).
@@ -32,22 +35,25 @@ Ein Reel = eine Sorge oder ein Wunsch der Kundin + ein Satz, den Andrea wirklich
 - Sorgen vor dem Kauf laut Händlerblogs, keine Umfrage: Schaden, Ziehen, Sichtbarkeit, dünne Spitzen, Haaren, Preis. Mit eigenen Kommentaren abgleichen, sobald es welche gibt.
 
 ## Ablauf
-1. **Material.** Um das Original bitten: in WhatsApp als Dokument oder über Drive, nie als normales Video. Wörter mit Zeiten und Standbilder alle 0,25 s erzeugen.
-2. **Nahtstelle zuerst suchen.** Ein Moment, in dem das Haar schwingt und Andrea nichts sagt oder der Satz darüber hinwegläuft. Davor endet das Reel, danach beginnt es.
-3. **Eine Angst, eine Frage.** Aus der Angstliste der Strategie. Die Frage muss sie im Kopf beantworten können.
-4. **Spiel bauen.** Raten („Schwer? Oder leicht? Was tippst du?“), suchen („Such die Kante“) oder steigern („Monate? Jahre?“).
-5. **Schnittliste** in `reels/koenig/<id>.json`, Rohschnitt als Bogen ansehen, Texte umsetzen, die hinter Händen verschwinden.
-6. **Erst dann hochrechnen**, und nur die benutzten Stellen.
-7. **Ton, Endfassung, eine Prüfrunde**, ausliefern, Lernprotokoll ergänzen.
+1. **Material.** Um das Original bitten: in WhatsApp als Dokument oder über Drive, nie als normales Video.
+2. **Wortlaut.** Zwei verschiedene Spracherkennungen über das ganze Video, dann jede Silbe auf die Hundertstel legen. Erst lesen, was sie wirklich sagt, dann planen.
+3. **Hook wählen.** Ihr überraschendster Satz, der ohne Vorwissen zündet. Daneben schreiben, welche Frage er im Kopf öffnet. Öffnet er keine, nächster Satz.
+4. **Tonschnitt zuerst.** Hook, Antwort, Beweis, Haltung, zurück zum Anfang. Jede Schnittstelle liegt in einer echten Pause, nie in einer Silbe. Der Ton allein muss schon ein Reel sein.
+5. **Gegenstände.** Je Schlüsselwort einer, in der Form, die das Wort erklärt (Uhr für Dauer, Lupe für dünn). Plan in `reels/stimme/<id>.json`.
+6. **Grobe Vorschau** mit jedem fünften Bild. Hier fallen Fehler auf, die später Stunden kosten: Gegenstand im Gesicht, Schrift hinter Händen, Landung neben dem Haar.
+7. **Erst dann endgültig rechnen**, nur die benutzten Bilder, und je Bild nur das Rechteck, in dem der Gegenstand steht.
+8. **Prüfen, verbessern, ausliefern**, Lernprotokoll ergänzen.
 
 ## Schnitt
-- 10 bis 18 Sekunden, 4 bis 8 Einstellungen, jede 1,5 bis 3,5 s (länger nur, wenn im Bild etwas entsteht). Das schönste Bild darf länger stehen.
-- Erstes Bild: echtes Haar in Bewegung. Die Frage steht in der ersten halben Sekunde.
-- Alle 2 bis 3 Sekunden etwas Neues: neue Nähe, neue Seite, neue Frage.
-- In der Bewegung schneiden. Ähnliche Bilder nie nebeneinander.
-- Zauberschnitt: gleiche Linie, gleiche Höhe, gleicher Ausschnitt, anderes Haar. Der Text an der Wand bleibt dabei stehen.
-- Auflösung zwischen 50 und 75 %, davor eine bis zwei Sekunden ohne Musik. Danach sofort eine zweite kleine Frage („Hält das?“).
-- Andreas stiller Blick in die Kamera ist stark. Dort gehört die Frage an die Zuschauerin hin.
+- 12 bis 19 Sekunden. Geschnitten wird nach ihren Sätzen, nicht nach Takt. Zwischen zwei Teilen wechselt die Nähe deutlich, sonst sieht der Schnitt wie ein Hänger aus.
+- Alle 2 bis 3 Sekunden etwas Neues: neue Nähe, neuer Gegenstand, neues Haar im Bild.
+- Erstes Bild: ihr Gesicht, Haar in der Hand, der Gegenstand schon in Bewegung, der Hook schon zu lesen.
+- Ihre Sätze dürfen die Reihenfolge wechseln, der Sinn nicht. Nichts zusammensetzen, was sie so nie gemeint hat.
+
+## Ton
+- Kette: Original, Rauschen lokal entfernen, Klang an eine nahe Stimme angleichen, −14 LUFS. Stimme nie an fremde Dienste schicken.
+- **Geräusche nie auf Konsonanten.** Ein Uhrticken auf dem „Z“ machte aus „Zwei Minuten“ ein „So ein Minuten“, der Stempel verschluckte „Echthaar“. Geräusche gehören auf Vokale oder in Pausen.
+- Wo ihre Aussprache schwer zu verstehen ist, hilft das Wort auf dem Gegenstand („Genius Weft“ auf dem Schild).
 
 ## Kamera und Schrift
 - Langsame Fahrten, Zoom 1,0 bis 1,25. Naht: letzte und erste Einstellung bei Zoom 1,0 und Mitte.

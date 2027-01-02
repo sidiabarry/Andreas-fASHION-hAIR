@@ -361,6 +361,60 @@ KORN=5 python tools/master.py buegel out/fertig/extensions-a-bis-es-klickt.mp4
 
 Der Look ist absichtlich keiner: `tools/licht.py` nimmt nur die Hälfte des Blaustichs aus den dunklen Flächen. Das Bild besteht zu 60 % aus dem hochgerechneten und zu 40 % aus dem originalen Bild, damit Haar und Haut nicht gemalt wirken. Musik und Geräusche rechnet `tools/klang.py` selbst, ohne fremde Aufnahmen.
 
+## Dritter Schnittplatz: Andreas Stimme und echte Gegenstände
+
+So entstehen die Reels seit dem 2. Januar 2027. Andreas Sätze tragen das Reel, zu ihren Schlüsselwörtern steht je ein in Blender gerechneter Gegenstand in ihrem Zimmer, hinter Haar, Händen und Bügel. Alles liegt in `stimme/` und rechnet nur auf diesem Rechner, ohne Grafikkarte.
+
+Zwei Ordner außerhalb des Repos, per Umgebungsvariable gesetzt (Einzelheiten im Kopf von `stimme/ort.py`): `ARBEIT` mit den Rohfilmen `v1.mp4`, `v2.mp4`, `v3.mp4`, `MODELLE` mit den Netzen.
+
+**Einmalig je Film**, aus `stimme/`:
+
+```bash
+python ../tools/leerwand.py $ARBEIT/v1.mp4 && python entrauschen.py 1 && python klangbild.py 1
+```
+
+**Wortlaut.** Zwei Modelle gegeneinander lesen, den geprüften Text in `saetze.json` eintragen, dann silbengenau auf den Ton legen:
+
+```bash
+python wortlaut.py 1 loop/s1-moss.wav Systran/faster-whisper-large-v3 4 gross && python wortzeiten.py
+```
+
+**Plan.** Sätze in `plan.py`, Gegenstände, Kamera, Schrift und Geräusche in `reels/<id>.json`, Bewegungen in `szene-<id>.py`. Muster für die Gegenstände einmal zeichnen:
+
+```bash
+python raum.py && python vorlagen.py && python vorlagen2.py && python vorlagen3.py
+```
+
+**Grobe Vorschau**, ein bis zwei Minuten Rechenzeit, dann ansehen:
+
+```bash
+./bau.sh zwei grob
+```
+
+```bash
+GROB=1 ROHBILD=1 python dreh.py zwei still 0,0.5,1.2,4.5,8.4 blick.jpg
+```
+
+**Fertig bauen**, vom Tonschnitt bis zur Datei in `out/fertig/`:
+
+```bash
+./bau.sh zwei
+```
+
+Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegung, rechnet Blender nur die Bilder neu, deren Lage sich geändert hat. Gerechnet wird je Bild nur das Rechteck, in dem der Gegenstand steht (viermal so schnell, bildgleich geprüft).
+
+| Datei | Aufgabe |
+|---|---|
+| `tonschnitt.py`, `mischen.py`, `hoeren.py` | Sätze schneiden, leise Geräusche dazumischen (−14 LUFS, keine Musik), gegenhören |
+| `tageslicht.py` | Blaustich ganz heraus, Helligkeit und warme Farben bleiben Punkt für Punkt |
+| `requisit.py` | Die Gegenstände: Stoppuhr, Karte, Siegel, Lupe, Falter, Feder, Wanduhr, Schild. Spiegelt Andreas echtes Zimmer |
+| `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
+| `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |
+| `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
+| `wandheilen.py` | Hat ein Film eine verschmierte leere Wand, aus einem anderen Film derselben Kameraposition füllen |
+
+**Grenzen.** Die leere Wand gilt nur, solange die Kamera steht. Wo Andrea im ganzen Film sitzt, ist die Wand unbekannt, dort kann nichts hinter ihr liegen. Die Spracherkennung ersetzt kein Ohr: Vor dem Posten muss ein Mensch jedes Reel einmal mit Kopfhörern hören.
+
 ## Felder in `reels/<name>.json`
 
 | Feld | Bedeutung |

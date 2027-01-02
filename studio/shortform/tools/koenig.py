@@ -49,7 +49,7 @@ class Quelle:
     def bild(s, n):
         if n not in s.c:
             p = f'{HOCH}/v{s.v}/hoch/o{n:05d}.png'; f = (cv2.imread(p) if os.path.exists(p) else cv2.imread(p[:-3] + 'jpg')) if HOCH else None
-            if HOCH and f is None: raise SystemExit('fehlt ' + p)
+            if HOCH and f is None and not os.environ.get('ROHBILD'): raise RuntimeError('fehlt ' + p)
             if f is None: f = cv2.resize(s.roh(n), (1152, 2048), interpolation=cv2.INTER_CUBIC)
             if len(s.c) > 6: s.c.pop(next(iter(s.c)))
             if HOCH:                                                                  # 60 % Netz, 40 % Original, sanft geschaerft: Einzelheiten ohne gemalte Straehnen und ohne gebuegelte Haut

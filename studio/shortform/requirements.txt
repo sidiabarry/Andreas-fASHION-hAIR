@@ -9,3 +9,7 @@ openvino==2026.5.1     # zeitliches Netz (zeitnetz.py)
 colour-science==0.4.7  # Farbmessung (farbprobe.py, farbbericht.py)
 faster-whisper==1.2.1  # Tonpruefung (tonpruefung.py)
 Hershey-Fonts==2.1.0   # Strichfuehrung fuer den schreibenden Faden (koenig.py)
+bpy==5.3.1             # Blender als Paket: Gegenstaende rechnen (stimme/requisit.py)
+torchaudio==2.11.1     # Stimme entrauschen, Wortzeiten (stimme/)
+rotary-embedding-torch==0.9.2  # Netzcode von MossFormer2 (stimme/entrauschen.py)
+torchinfo==1.8.0       # ebenso
