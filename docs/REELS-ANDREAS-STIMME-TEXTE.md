@@ -468,7 +468,7 @@ Länger oder voller? Andreas Topper aus Echthaar, mit kleinen Clips zum Selbstei
 
 **YouTube Shorts, Titel:** Länger oder voller? Andreas Topper aus Echthaar
 
-**Alt-Text:** Andrea hält einen blonden Topper aus Echthaar hoch. An der Tür hinter ihr hängt ein Ladenschild an zwei Ketten. Es klappt von „Tschüss!“ auf „Hallo!“ und auf „Neu“, zeigt eine laufende Uhr, rutscht an längeren Ketten nach unten und klappt am Ende wieder auf „Tschüss!“.
+**Alt-Text:** Andrea hält einen blonden Topper aus Echthaar hoch. An der Tür hinter ihr hängt ein Ladenschild an zwei Ketten. Es klappt von „Tschüss!“ auf „Hallo!“ und auf „Neu!“, zeigt eine laufende Uhr, rutscht an längeren Ketten nach unten und klappt am Ende wieder auf „Tschüss!“.
 
 **Erster Kommentar von uns:** Länger oder voller? Ein Wort reicht.
 

@@ -114,7 +114,7 @@ def bild(n):
         A=K.ebene(z,w,t,(H,W),z['x'],z['y']); S=np.clip(cv2.resize(cv2.GaussianBlur(cv2.resize(A,(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),3.2),(W,H))*.95,0,.6)[...,None]; o=o*(1-S); A=A[...,None]; o=o*(1-A)+A*np.float32(z.get('farbe',[.882,.949,.984]))
     return (np.clip(o,0,1)*255+np.random.default_rng(n).random((H,W,1))).clip(0,255).astype(np.uint8)
 def stueck(a):
-    von,bis,z=a; s=int(os.environ.get('SPRUNG',1)); p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS/s),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','8','-threads','1',z],stdin=subprocess.PIPE)
+    von,bis,z=a; s=int(os.environ.get('SPRUNG',1)); p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS/s),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','8','-threads','1',z],stdin=subprocess.PIPE)
     for n in range(von,bis,s): p.stdin.write(bild(n).tobytes())
     p.stdin.close(); p.wait(); return z
 if __name__=='__main__':
