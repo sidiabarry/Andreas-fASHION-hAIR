@@ -91,10 +91,10 @@ Drei pro Woche, Extensions und Topper im Wechsel, nie zweimal hintereinander das
 | Di 19.01., 12:00 | 2 „Früher Stunden“ | nimmt die Angst vor dem langen Termin |
 | Do 21.01., 12:00 | 12 „Trotzdem schön“ | für alle, die morgens keine Zeit haben |
 | So 24.01., 12:00 | 8 „Alles selbst gemacht“ | Marke und Spiel: Wie viele Teile hat die Krone? |
-| Di 26.01., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
+| Di 26.01., 12:00 | 5 „Fast jeder Wunsch“ | erinnert an die Maßanfertigung |
 | Do 28.01., 12:00 | 7 „Tag oder Nacht?“ | Wahl zwischen Blond und Dunkel |
 | So 31.01., 12:00 | 6 „Wunderbar, oder?“ | Haar genießen, erinnert an die Clip-ins |
-| Di 02.02., 12:00 | 5 „Fast jeder Wunsch“ | erinnert an die Maßanfertigung |
+| Di 02.02., 12:00 | 3 „Eine Revolution“ | erklärt, warum Butterfly |
 
 Vor dem ersten Termin klärt Andrea die neun Punkte oben, und eine Person hört jedes Reel einmal mit Kopfhörern. Läuft ein Reel nach 72 Stunden deutlich besser als die anderen, bekommt es als Nächstes einen neuen Einstieg, statt dass der Plan stur weiterläuft.
 
