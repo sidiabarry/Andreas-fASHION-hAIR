@@ -11,8 +11,10 @@ def stoff(name,farbe=(.8,.8,.8),metall=0,rau=.4,**k):
     m=bpy.data.materials.new(name); N,L=knoten(m); b=next(n for n in N if n.type=='BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value=(*farbe,1); b.inputs['Metallic'].default_value=metall; b.inputs['Roughness'].default_value=rau
     for a,v in k.items(): b.inputs[a.replace('_',' ')].default_value=v
     return m,N,L,b
+def lade(p):      # unlesbares Bild sofort melden, Cycles rechnet es sonst stillschweigend pink
+    i=bpy.data.images.load(p); assert i.size[0],f'Bild nicht lesbar: {p}'; return i
 def bild(N,p,daten=False):
-    t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(D+p); t.interpolation='Cubic'
+    t=N.new('ShaderNodeTexImage'); t.image=lade(D+p); t.interpolation='Cubic'
     if daten: t.image.colorspace_settings.name='Non-Color'
     return t
 def messing(name='messing',rau=.2,farbe=(.86,.58,.22)):
@@ -225,8 +227,8 @@ def massband():
     for i in range(int(bw/cm*10)):
         x=i*cm/10; h=.30 if i%10==0 else .21 if i%5==0 else .13; d.line([(x,0),(x,bh*h)],fill=(48,38,30),width=5 if i%10==0 else 3); d.line([(x,bh*(1-h*.72)),(x,bh)],fill=(48,38,30),width=3)
         if i%10==5 and i>5: t=str(i//10+1); d.text((x+cm*.5-F.getlength(t)/2,bh*.80),t,(150,32,26) if (i//10+1)%10==0 else (40,32,26),F,anchor='ls') if x+cm<bw-.05*q else None
-    d.line([(0,2),(bw,2)],fill=(200,186,152),width=4); d.line([(0,bh-3),(bw,bh-3)],fill=(200,186,152),width=4); z=D+'massband.png'; im.save(z)
-    TU,N,K_,b=stoff('tuch',(1,1,1),0,.46,Coat_Weight=.18,Coat_Roughness=.3); t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(z); K_.new(t.outputs[0],b.inputs['Base Color']); w_=N.new('ShaderNodeTexWave'); w_.inputs['Scale'].default_value=260; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.10; bu.inputs['Distance'].default_value=.0006; co=N.new('ShaderNodeTexCoord'); K_.new(co.outputs['UV'],w_.inputs['Vector']); K_.new(w_.outputs['Color'],bu.inputs['Height']); K_.new(bu.outputs['Normal'],b.inputs['Normal'])
+    d.line([(0,2),(bw,2)],fill=(200,186,152),width=4); d.line([(0,bh-3),(bw,bh-3)],fill=(200,186,152),width=4); z=D+'massband.png'; im.save(t:=f'{z[:-4]}.{os.getpid()}.png'); os.replace(t,z)      # erst fertig schreiben, dann tauschen: sonst liest der zweite Arbeiter eine halbe Datei und rechnet pink
+    TU,N,K_,b=stoff('tuch',(1,1,1),0,.46,Coat_Weight=.18,Coat_Roughness=.3); t=N.new('ShaderNodeTexImage'); t.image=lade(z); K_.new(t.outputs[0],b.inputs['Base Color']); w_=N.new('ShaderNodeTexWave'); w_.inputs['Scale'].default_value=260; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.10; bu.inputs['Distance'].default_value=.0006; co=N.new('ShaderNodeTexCoord'); K_.new(co.outputs['UV'],w_.inputs['Vector']); K_.new(w_.outputs['Color'],bu.inputs['Height']); K_.new(bu.outputs['Normal'],b.inputs['Normal'])
     ME=messing('spitze',.24)
     P=np.array(AUF['bahn'],float); n=len(P); m=np.gradient(P,axis=0); u=np.linspace(0,n-1,6000); i=np.minimum(u.astype(int),n-2); f=(u-i)[:,None]; B=(2*f**3-3*f**2+1)*P[i]+(f**3-2*f**2+f)*m[i]+(-2*f**3+3*f**2)*P[i+1]+(f**3-f**2)*m[i+1]; l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(B,axis=0),axis=1))]; print('Bahnlaenge',round(l[-1],3)); NX,NY=520,6
     def punkte(b):
@@ -250,7 +252,7 @@ SCHAERFE=None
 stelle=dict(uhr=uhr,karte=karte,siegel=siegel,lupe=lupe,falter=falter,feder=feder,wanduhr=wanduhr,schild=schild,blume=blume,schirme=lambda:blume(True),massband=massband,magnolie=lambda:__import__('magnolie').bau(globals()),blaetter=lambda:__import__('magnolie').lose(globals()),gestirn=lambda:__import__('gestirn').bau(globals()),krone=lambda:__import__('krone').bau(globals()),tafel=lambda:__import__('tafel').bau(globals()))[WAS]()
 ca=bpy.data.cameras.new('k'); k=bpy.data.objects.new('k',ca); C.objects.link(k); S.camera=k; k.location=(.576,-1.024,6); ca.sensor_fit='HORIZONTAL'; ca.sensor_width=36; ca.lens=36*6/1.152
 if SCHAERFE: ca.dof.use_dof=True; ca.dof.focus_distance,ca.dof.aperture_fstop=SCHAERFE                 # Vordergrund unscharf wie durch eine lange Brennweite
-W=bpy.data.worlds.new('w'); S.world=W; N,L=knoten(W); N.clear(); o=N.new('ShaderNodeOutputWorld'); bg=N.new('ShaderNodeBackground'); t=N.new('ShaderNodeTexEnvironment'); t.image=bpy.data.images.load(D+'raum.png'); L.new(t.outputs[0],bg.inputs[0]); L.new(bg.outputs[0],o.inputs[0]); bg.inputs[1].default_value=AUF.get('raumlicht',1.25); tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(math.pi/2,0,0); L.new(tc.outputs['Generated'],mp.inputs[0]); L.new(mp.outputs[0],t.inputs[0])
+W=bpy.data.worlds.new('w'); S.world=W; N,L=knoten(W); N.clear(); o=N.new('ShaderNodeOutputWorld'); bg=N.new('ShaderNodeBackground'); t=N.new('ShaderNodeTexEnvironment'); t.image=lade(D+'raum.png'); L.new(t.outputs[0],bg.inputs[0]); L.new(bg.outputs[0],o.inputs[0]); bg.inputs[1].default_value=AUF.get('raumlicht',1.25); tc=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(math.pi/2,0,0); L.new(tc.outputs['Generated'],mp.inputs[0]); L.new(mp.outputs[0],t.inputs[0])
 def lampe(ort,ziel,gr,watt,farbe):
     l=bpy.data.lights.new('l','AREA'); l.size=gr; l.energy=watt; l.color=farbe; o=bpy.data.objects.new('l',l); C.objects.link(o); o.location=ort; o.rotation_euler=(Vector(ziel)-Vector(ort)).to_track_quat('-Z','Y').to_euler(); return o
 mitte=AUF.get('licht_auf',[.6,-.5,0]); lampe((-.9,.9,2.6),mitte,1.3,AUF.get('watt',82),(1,.95,.88))

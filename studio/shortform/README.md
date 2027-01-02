@@ -438,7 +438,7 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `ort.py` | Orte aller Dateien und die Bildfolge: Die Aufnahme läuft Bild für Bild durch, ohne den Zeitstempeln zu trauen (WhatsApp stempelt krumm, sonst steht alle 0,6 s ein Bild doppelt) |
 | `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
 | `wege.py <id> <ding>` | Findet Sprünge in einer Bewegung, bevor lange gerechnet wird; Schnitte und alles außerhalb des Bildes zählen nicht |
-| `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, Nahtstelle der Schleife gegen die Schnitte |
+| `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, pinke Bilder, Nahtstelle der Schleife gegen die Schnitte |
 | `titelbild.py` | Titelbild zum Hochladen: `python titelbild.py <film> <sekunde> <bild.jpg>`. Filmbild um 240 nach unten gerückt, oben Kopfleiste mit Logo, damit im Profilraster (mittlere 3:4) nichts abgeschnitten ist |
 | `posten.py` | `python posten.py <ziel.html>`: baut aus `docs/REELS-ANDREAS-STIMME-TEXTE.md` die Handy-Seite „Andreas Reel-Plan“ (Termine, alle Texte mit Kopier-Knopf, Abhaken). Vorlage `posten.html`, Gegenstände in `wand/`. Liegt als private Seite im Claude-Konto; nach Änderungen an den Texten neu bauen und dort neu veröffentlichen |
 | `wandheilen.py` | Hat ein Film eine verschmierte leere Wand, aus einem anderen Film derselben Kameraposition füllen |
@@ -448,6 +448,8 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 **Schrift an der Wand** in `texte` mit `"ort": "wand"`: `ruhe` lässt den Wind die Buchstaben bringen und mitnehmen, `wisch` gibt sie hinter einem Gegenstand frei, der nach rechts wegzieht, `vor` hält ein Schlüsselwort vor den Dingen an der Wand, `hart` lässt sie bis zum Schnitt stehen.
 
 **Geräusche** in `klang`: Wind, Flattern, Knistern und Aufblühen weichen bis zu 13 dB aus, sobald Andrea spricht.
+
+**Pink heißt: Blender konnte ein Oberflächenbild nicht lesen.** So geschehen beim Maßband, als zwei Arbeiter dieselbe Datei gleichzeitig schrieben und lasen. `requisit.py` bricht jetzt ab, statt pink weiterzurechnen, und `pruefen.py` sucht im fertigen Film danach. Wer in einem Gegenstand ein Bild erzeugt: unter eigenem Namen speichern, dann mit `os.replace` tauschen.
 
 **Grenzen.** Die leere Wand gilt nur, solange die Kamera steht. Wo Andrea im ganzen Film sitzt, ist die Wand unbekannt, dort kann nichts hinter ihr liegen. Die Spracherkennung ersetzt kein Ohr: Vor dem Posten muss ein Mensch jedes Reel einmal mit Kopfhörern hören.
 
