@@ -98,6 +98,22 @@ Im Profil zeigt Instagram vom Hochformat nur die mittleren 3:4, oben und unten f
 
 Die Knöpfe heißen je nach App-Version etwas anders. Lässt sich kein Bild hochladen, die angegebene Sekunde wählen und auf Instagram den Ausschnitt fürs Profil ganz nach oben schieben.
 
+**„Ist das KI?“: Schalter beim Hochladen und fertige Antwort**
+
+Den Schalter für KI-Inhalte aus lassen. Andrea, ihre Stimme, das Haar und der Raum sind gefilmt. Die Gegenstände sind in Blender gebaut und gerechnet, also klassisches 3D, keine KI hat sie erzeugt. Rechenhilfe gab es beim Schärfen, beim Vergrößern und beim Entrauschen der Stimme, und der Blaustich ist heraus.
+
+- **Instagram:** Seit Dezember 2026 empfiehlt Instagram realistische KI-Inhalte ohne Kennzeichnung nicht mehr an neue Leute. Kleine KI-Korrekturen sind ausgenommen, die Kennzeichnung selbst kostet laut Meta keine Reichweite ([TechCrunch](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/), 2. Dezember 2026). Meldet Instagram ein Reel trotzdem als KI, in der Benachrichtigung eine Überprüfung beantragen und die Antwort unten nutzen.
+- **YouTube:** Kennzeichnen muss man realistisch wirkende Inhalte, die mit KI erzeugt oder verändert wurden. Schärfen, Hochrechnen und Tonreparatur sind ausdrücklich ausgenommen ([YouTube-Hilfe](https://support.google.com/youtube/answer/14328491?hl=en)).
+- **TikTok:** Kennzeichnen muss man realistische Inhalte, die eine KI erzeugt hat ([TikTok-Hilfe](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content), nur als Suchauszug gelesen).
+
+Zu klassischem 3D äußert sich keine der drei Regeln ausdrücklich. Das ist unsere Einschätzung vom 2. Januar 2027, keine Rechtsberatung.
+
+Fragt jemand in den Kommentaren, diese Antwort nehmen:
+
+```
+Nein. Andrea, ihre Stimme und das Haar sind echt gefilmt. Nur die Gegenstände um sie herum sind am Computer gebaut.
+```
+
 **Reihenfolge und Termine (Vorschlag)**
 
 Drei pro Woche, Extensions und Topper im Wechsel, nie zweimal hintereinander dasselbe Haar. So sehen wir nebenbei, welche Ware mehr Fragen bringt. Zuerst die stärksten Versprechen, dann im Wechsel Beweis, Spiel und Marke. Die ersten sechs um 19:30 Uhr, danach 12:00 Uhr: So zeigt der Vergleich, wann unsere Leute schauen.

@@ -12,7 +12,7 @@ for s in teile:
     R.append(dict(n=n,titel=titel,art=art,tag=d,monat=m,uhr=uhr,auf=auf[0].upper()+auf[1:],film=f'stimme-{film}.mp4',bild=f'reel-{film}.jpg',sek=(re.search(r'Sekunde ([\d,]+\d)',bild) or [0,''])[1],ding='data:image/webp;base64,'+base64.b64encode((H/f'wand/{n}.webp').read_bytes()).decode(),
       texte=[x for x in (['Instagram und Facebook',block(s,'**Instagram und Facebook**')],['Alt-Text',zeile(s,'Alt-Text')],['Erster Kommentar',zeile(s,'Erster Kommentar von uns')],['TikTok',block(s,'**TikTok**')],['YouTube Shorts, Titel',zeile(s,'YouTube Shorts, Titel')],['Auflösung, am nächsten Tag als Antwort',zeile(s,'Auflösung, am nächsten Tag als Antwort')],['Link, wenn jemand nach dem Stück fragt','https://andreasfashionhair.com'+link[n]]) if x[1]]))
 R.sort(key=lambda r:(r['monat'],r['tag'])); assert len(R)==len(plan)==13 and all(len(r['texte'])>5 for r in R)
-D=dict(reels=R,andrea=block(kopf,'**Nachricht an Andrea**'),verkauft=block(kopf,'diesen Kommentar anheften:'),dreh=block(kopf,'**Drehliste an Andrea**'))
+D=dict(reels=R,andrea=block(kopf,'**Nachricht an Andrea**'),verkauft=block(kopf,'diesen Kommentar anheften:'),dreh=block(kopf,'**Drehliste an Andrea**'),ki=block(kopf,'diese Antwort nehmen:'))
 logo=re.sub(r' role="img" aria-label="[^"]*"',' aria-hidden="true"',(W/'public/assets/brand/phoenix.svg').read_text())
 Path(sys.argv[1]).write_text((H/'posten.html').read_text().replace('<!--LOGO-->',logo).replace('/*DATEN*/',json.dumps(D,ensure_ascii=False).replace('</','<\\/')))
 print([(r['n'],r['tag'],r['monat'],r['uhr'],r['sek'],[len(x[1]) for x in r['texte']]) for r in R])
