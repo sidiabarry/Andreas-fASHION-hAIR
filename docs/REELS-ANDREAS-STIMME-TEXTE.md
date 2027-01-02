@@ -1,8 +1,8 @@
 # Reels „Andreas Stimme“: Texte zum Posten
 
-Stand: 2. Januar 2027. Acht Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
+Stand: 2. Januar 2027. Neun Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
 
-Diese acht ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
+Diese neun ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
 
 | Reel | Andreas erster Satz | Was dazu passiert | Produktseite |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Diese acht ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 | 6 „Wunderbar, oder?“ | „Schauen Sie mal, dieser Teil. Wunderbar, oder?“ | Ein Magnolienzweig blüht mit jedem Lob weiter auf, Siegel auf „Echthaar“, Blütenblätter schweben bei „spektakulär“ vor dem Haar herab | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
 | 7 „Tag oder Nacht?“ | „Schauen Sie mal, wie toll das ist.“ | Beim blonden Haar steht eine goldene Sonne hinter ihr, beim dunklen zieht der Mond auf. Auf „Ich habe noch eine andere hier“ rastet das Himmelsuhrwerk Wort für Wort zurück zur Sonne | `/de/produkt/genius-weft-55-cm-blond-ombre-425` (dunkel: `genius-weft-55-cm-naturdunkelbraun-424`) |
 | 8 „Alles selbst gemacht“ | „Ist alles selbst gemacht.“ | 72 Goldteile und Perlen schweben wie ein Collier um sie und klicken auf ihre Worte zu einer Krone zusammen. Auf „Andrea’s“ sinkt die Krone auf ihr Haar, dann springt sie auseinander und alles beginnt von vorn | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
+| 9 „Sieht man das?“ | „Sieht man das? Ganz fein. Das heißt Butterfly.“ | An der Wand hängt eine Sehtafel aus Emaille. Ein Zeigestock tippt auf jedes ihrer Worte, die Zeile wird golden und die nächste ist kleiner. Die letzte ist winzig und verrät nicht, was sie sagt | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
@@ -22,7 +23,7 @@ Diese acht ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 3. „Es gibt keinen Druck in den Haaren“: Steht sie dazu, auch wenn eine Kundin nachfragt?
 4. „Alles selbst gemacht, hier in meinem Atelier“ (Reel 4 und 8, dort auch als Schrift): Gilt das für genau diese Stücke? Im Shop steht „handgefertigt in Iserlohn“.
 5. Ihre Sätze stehen in neuer Reihenfolge. Einverstanden?
-6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2 und 3 Artikel 428, in 4, 7 und 8 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
+6. Ist das Haar in Reel 1 und 6 Artikel 423, in 2, 3 und 9 Artikel 428, in 4, 7 und 8 Artikel 424 und 425? Die Zuordnung ist aus Farbe und Bauart geschlossen.
 7. „Fast jeden Wunsch“, „maßgefertigte Sachen“, „Toupets, Perücken“: Nimmt sie solche Aufträge zurzeit an, und wie viele im Monat? Das Reel soll Anfragen bringen.
 
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
@@ -126,6 +127,8 @@ Warum heißt das Butterfly? Schau auf das Band in der Mitte. Butterfly Weft aus 
 ---
 
 ## Reel 4 · „Wie dünn ist das!“ (Genius Weft)
+
+**Titelbild:** Sekunde 1,0 (die Lupe liegt auf der Kante, „Wie dünn ist das!“ ist ganz zu lesen)
 
 **Instagram und Facebook**
 
@@ -280,3 +283,39 @@ Alles selbst gemacht, in Andreas Atelier in Iserlohn. Aus wie vielen Teilen best
 **Erster Kommentar von uns:** Schätz mal: Aus wie vielen Teilen besteht die Krone?
 
 **Auflösung, am nächsten Tag als Antwort:** 72. Sechs Stücke Reif, zwölf Zacken, sechs Steine, zwölf große und 36 kleine Perlen.
+
+---
+
+## Reel 9 · „Sieht man das?“ (Butterfly Weft)
+
+Ein Sehtest in neun Sekunden. Ende und Anfang ergeben zusammen die Frage: „Es ist eine Zeile von Verlängerung … Sieht man das?“
+
+**Instagram und Facebook**
+
+```
+„Sieht man das?“
+
+Kleiner Sehtest: Was steht in der letzten Zeile?
+
+Der Butterfly Weft ist so fein, dass du zweimal hinschaust. Echthaar, naturdunkelbraun, glatt.
+
+Wie weit bist du gekommen?
+
+andreasfashionhair.com (Link in der Bio)
+
+#butterflyweft #echthaar #haarverlängerung #extensions #iserlohn
+```
+
+**TikTok**
+
+```
+Kleiner Sehtest: Was steht in der letzten Zeile? Butterfly Weft aus Echthaar, ganz fein. andreasfashionhair.com #butterflyweft #echthaar #extensions #haarverlängerung
+```
+
+**YouTube Shorts, Titel:** Sieht man das? Der Sehtest mit dem Butterfly Weft
+
+**Alt-Text:** Andrea hält eine sehr feine dunkle Haartresse hoch. An der Wand hinter ihr hängt eine Sehtafel an zwei Lederriemen. Ein Zeigestock tippt auf die Zeilen „Sieht man das?“, „Ganz fein“, „Butterfly“ und „Echte Haare“, die Buchstaben werden golden. Darunter steht eine sehr kleine letzte Zeile.
+
+**Erster Kommentar von uns:** Ohne Brille geschafft?
+
+**Auflösung, am nächsten Tag als Antwort:** „Gute Augen.“

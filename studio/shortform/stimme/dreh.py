@@ -27,7 +27,7 @@ def ebene(n,o):
     if not os.path.exists(p): return None
     a=cv2.imread(p,-1).astype(np.float32)/65535; x0,y0,x1,y1=o['feld']
     if o.get('fein'): a=np.dstack([a[...,:3]*a[...,3:],a[...,3:]]); a=korn(a); a[...,:3]/=np.maximum(a[...,3:],1e-4)
-    if a.shape[1]!=x1-x0: a=np.clip(cv2.resize(a,(x1-x0,y1-y0),interpolation=cv2.INTER_CUBIC),0,1)
+    if a.shape[1]!=x1-x0: a=np.clip(cv2.resize(a,(x1-x0,y1-y0),interpolation=cv2.INTER_AREA if a.shape[1]>x1-x0 else cv2.INTER_CUBIC),0,1)
     x=np.dstack([a[...,:3]*a[...,3:]*np.float32(o.get('hell',1.)),a[...,3:]]); w=cv2.resize(cv2.blur(4*a[...,3]*(1-a[...,3]),(11,11)),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); m=cv2.resize(cv2.GaussianBlur(np.clip((w-.18)/.22,0,1),(0,0),1.5),(x1-x0,y1-y0))[...,None]   # breite halbdurchsichtige Zone = Bewegungsunschaerfe: dort das Korn der Rechnung glaetten
     f=cv2.GaussianBlur(x,(0,0),o.get('weich',.55)); return (f*(1-m)+cv2.GaussianBlur(x,(0,0),2.2)*m if m.max()>.02 and not o.get('fein') else f),pose(n,o)
 def schatten(x,o,b):

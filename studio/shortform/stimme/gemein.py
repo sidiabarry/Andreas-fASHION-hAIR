@@ -22,10 +22,10 @@ def welt(px,py,z):
     """Bildpunkt (Rohbild/1000) -> Ort in der Szene, wenn der Gegenstand z vor der Wand schwebt (Kamera bei z = 6)"""
     k=(6-z)/6; return .576+(px-.576)*k,1.024+(py-1.024)*k
 def rund(b): return {k:([round(x,4) for x in v] if isinstance(v,(list,tuple)) else round(v,4)) for k,v in b.items()}
-def auftrag(edit,T,N,proben=18,schritt=5,**k):
+def auftrag(edit,T,N,proben=18,schritt=5,masstab=.75,**k):
     for n,(f,Z,feld) in T.items():
         B=[]
         for i in range(0,N,schritt if G else 1):
             if any(a-1e-6<=i/30<b for a,b in Z):
                 a=rund(f(i/30)); b=rund(f((i+1)/30)); B.append({**a,'n':i,**({} if G or a==b else {'bis':b})})
-        json.dump(dict(feld=feld,wand=0,bilder=B,proben=6 if G else proben,masstab=.4 if G else .75,vorfilter='FAST',unschaerfe=0 if G else 1,**k),open(f'{edit}-{n}{"-grob" if G else ""}.json','w')); print(edit,n,len(B))
+        json.dump(dict(feld=feld,wand=0,bilder=B,proben=6 if G else proben,masstab=min(.4,masstab) if G else masstab,vorfilter='FAST',unschaerfe=0 if G else 1,**k),open(f'{edit}-{n}{"-grob" if G else ""}.json','w')); print(edit,n,len(B))

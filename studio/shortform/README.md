@@ -391,6 +391,14 @@ python lesart.py "2|12.3|13.7|perfekt|also perfekt"
 python raum.py && python vorlagen.py && python vorlagen2.py && python vorlagen3.py
 ```
 
+**Schrift der Sehtafel** einmal holen (Arvo Bold, freie Lizenz SIL OFL; `public/` liegt nicht im Repo, `brotli` wird gebraucht). Aus `studio/shortform`:
+
+```bash
+npm pack @fontsource/arvo --pack-destination "${TMPDIR:-/tmp}" && tar -xzf "${TMPDIR:-/tmp}"/fontsource-arvo-*.tgz -C "${TMPDIR:-/tmp}" && mkdir -p public/schrift && python -c "
+import os; from fontTools.ttLib import TTFont
+f = TTFont(os.environ.get('TMPDIR', '/tmp') + '/package/files/arvo-latin-700-normal.woff2'); f.flavor = None; f.save('public/schrift/sehtafel.ttf')"
+```
+
 **Grobe Vorschau**, ein bis zwei Minuten Rechenzeit, dann ansehen:
 
 ```bash
@@ -423,6 +431,7 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `magnolie.py` | Magnolienzweig, der wächst und Blüte für Blüte aufgeht, dazu lose Blütenblätter |
 | `gestirn.py` | Sonne und Mond an Messingarmen, die hinter Andreas Kopf gelagert sind; die Mondkugel dreht sich von der Sichel zum Vollmond |
 | `krone.py` | Krone aus 72 Einzelteilen: schwebt als Collier, setzt sich Teil für Teil zusammen, fliegt wieder auseinander |
+| `tafel.py` | Sehtafel aus Emaille an zwei Lederriemen, sechs Zeilen Buchstaben aus Lack, die hinter der Spitze des Zeigestocks golden werden. `satz()` rechnet den Schriftsatz ohne Blender |
 | `lesart.py` | Vergleicht Lesarten einer Stelle am Ton |
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |

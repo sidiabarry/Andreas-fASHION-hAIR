@@ -28,6 +28,9 @@ def band_(d=.55):
     while p<d: t=zeit(.02); i=int(p*SR); x[i:i+len(t)]+=band(rg.normal(size=len(t))*np.exp(-t/.0016),2200,8000)*(.35+.65*math.sin(math.pi*p/d)); p+=.011+.02*(p/d)**2
     y=wusch(d,500,4200); x[:len(y)]+=y*.9; return x
 def tupf(): t=zeit(.28); return np.sin(2*np.pi*(392*t))*np.exp(-t/.05)*.6+np.sin(2*np.pi*784*t)*np.exp(-t/.035)*.25+band(rg.normal(size=len(t))*np.exp(-t/.006),600,3500)*.5
+def tipp():
+    """Zeigestock auf Emaille: kurzes hohles Holz, das duenne Blech dahinter antwortet"""
+    t=zeit(.22); return np.sin(2*np.pi*720*t)*np.exp(-t/.011)*.9+np.sin(2*np.pi*1580*t)*np.exp(-t/.007)*.5+band(rg.normal(size=len(t))*np.exp(-t/.0018),900,6500)*1.3+(np.sin(2*np.pi*2210*t)+.7*np.sin(2*np.pi*3480*t))*np.exp(-t/.045)*.07
 def blueht(d=.62):
     """Blueten gehen auf: viele winzige, weiche Papierlaute, die dichter werden und verebben, darunter ein warmes Anschwellen"""
     x=np.zeros(int((d+.06)*SR)); p=0.
@@ -42,7 +45,7 @@ def holz(d=.55):
 def einzug(d=.66):
     """die Zeit laeuft zurueck: das Aufbluehen rueckwaerts und schneller, mit einem Sog, der abreisst"""
     a=blueht(d)[::-1]; t=zeit(d); u=t/d; a[:len(t)]+=band(rg.normal(size=len(t)),420,2600)*u**2.2*np.clip((1-u)/.10,0,1)*.55; return a
-ART=dict(blueht=blueht,holz=holz,einzug=einzug,bluehtkurz=lambda:blueht(.34),boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
+ART=dict(blueht=blueht,holz=holz,einzug=einzug,bluehtkurz=lambda:blueht(.34),boe=boe,zurueck=lambda:boe(1.9,.80,260,2300),flatter=flatter,band=band_,tupf=tupf,tipp=tipp,tick=tick,klack=klack,wusch=wusch,karte=karte,siegel=siegel,kette=kette,glanz=glanz)
 v=lies(f'loop/{ID}-ton.wav'); E=json.load(open(f'{ort.PLAN}/{ID}.json')); g=np.zeros(len(v)); weich=np.zeros(len(v)); spr=np.sqrt(np.mean(np.sort(v**2)[-len(v)//2:]))
 for e in E.get('klang',[]):
     x=ART[e['art']](); x/=np.abs(x).max(); i=(int(e['at']*SR)+np.arange(len(x)))%len(v); np.add.at(weich if e.get('weich') or e['art'] in ('boe','zurueck','flatter','band','blueht','bluehtkurz','holz','einzug') else g,i,x*spr*4*10**(e.get('db',-12)/20))
