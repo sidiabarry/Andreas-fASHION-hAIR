@@ -28,6 +28,16 @@ Diese neun ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`
 
 Preis, Länge und Webadresse stehen nirgends im Bild. Die Adresse gehört als Link ins Profil und in den Text.
 
+**Wohin der Link im Profil zeigt, Priorität hoch**
+
+`https://andreasfashionhair.com/de/extensions`, auf Instagram dazu als zweiter Link `https://andreasfashionhair.com/de/anfrage?thema=massanfertigung` (für Reel 5). Grund: Die Artikel 423, 424 und 425 gibt es je einmal. Am 2. Januar 2027 waren alle drei zu haben, ebenso 428. Wird eines verkauft, läuft das Reel weiter, aber die Produktseite führt ins Leere. Die Übersicht stimmt immer. Die Produktseiten in der Tabelle oben sind für Antworten auf Kommentare und Nachrichten da.
+
+Ist das gezeigte Stück verkauft, diesen Kommentar anheften:
+
+```
+Dieses Stück ist schon vergeben. Was gerade da ist und was Andrea nach Maß fertigt: andreasfashionhair.com/de/extensions
+```
+
 **Reihenfolge und Termine (Vorschlag)**
 
 Drei pro Woche, nie zweimal hintereinander dasselbe Haar. Zuerst das stärkste Versprechen, dann im Wechsel Beweis, Spiel und Marke. Die ersten vier um 19:30 Uhr, danach 12:00 Uhr: So zeigt der Vergleich, wann unsere Leute schauen.
