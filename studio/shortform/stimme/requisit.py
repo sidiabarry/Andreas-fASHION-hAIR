@@ -81,7 +81,7 @@ def karte():
     return st
 def siegel():
     import numpy as np; from PIL import Image
-    r=.155; P=leer('siegel'); H=np.asarray(Image.open(D+'siegel-h.png').resize((512,512)),dtype=float)/65535; m,N,L,b=stoff('wachs',(.80,.50,.17),.92,.3,Coat_Weight=.25); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=40; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.12; bu.inputs['Distance'].default_value=.002; co=N.new('ShaderNodeTexCoord'); L.new(co.outputs['Object'],n.inputs['Vector']); L.new(n.outputs[0],bu.inputs['Height']); L.new(bu.outputs['Normal'],b.inputs['Normal'])
+    r=.155; P=leer('siegel'); H=np.asarray(Image.open(D+AUF.get('relief','siegel-h.png')).resize((512,512)),dtype=float)/65535; m,N,L,b=stoff('wachs',(.80,.50,.17),.92,.3,Coat_Weight=.25); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=40; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.12; bu.inputs['Distance'].default_value=.002; co=N.new('ShaderNodeTexCoord'); L.new(co.outputs['Object'],n.inputs['Vector']); L.new(n.outputs[0],bu.inputs['Height']); L.new(bu.outputs['Normal'],b.inputs['Normal'])
     na,nr=720,230; V=[(0,0,.02)]; F=[]; rg=np.random.default_rng(4); ph=rg.uniform(0,6.28,6)
     def aussen(a): return 1.13+.035*math.sin(3*a+ph[0])+.03*math.sin(5*a+ph[1])+.018*math.sin(8*a+ph[2])
     for j in range(1,nr+1):
@@ -163,7 +163,7 @@ def wanduhr():
     return st
 def schild():
     import bmesh
-    w,h,d,e=.46,.1985,.010,.022; P=leer('schild'); K=leer('platte',P); M=messing(); n=12; E=[(sx*(w/2-e)+e*math.cos(a),sy*(h/2-e)+e*math.sin(a)) for sx,sy,a0 in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)) for a in [R(a0+90*i/n) for i in range(n+1)]]
+    w,h,d,e=.46,.26,.010,.022; P=leer('schild'); K=leer('platte',P); M=messing(); n=12; E=[(sx*(w/2-e)+e*math.cos(a),sy*(h/2-e)+e*math.sin(a)) for sx,sy,a0 in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)) for a in [R(a0+90*i/n) for i in range(n+1)]]
     for nm,tex,z,sp in (('v','schild-v.png',d/2,1),('h','schild-h.png',-d/2,-1)):
         m=bpy.data.materials.new('s'+nm); N,L=knoten(m); b=next(q for q in N if q.type=='BSDF_PRINCIPLED'); t=bild(N,tex,True); mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[6].default_value=(.90,.62,.26,1); mx.inputs[7].default_value=(.045,.025,.012,1); L.new(t.outputs['Color'],mx.inputs[0]); L.new(mx.outputs[2],b.inputs['Base Color']); b.inputs['Metallic'].default_value=1; b.inputs['Roughness'].default_value=.3; no=N.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=14; mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1,28,1); co=N.new('ShaderNodeTexCoord'); L.new(co.outputs['Object'],mp.inputs[0]); L.new(mp.outputs[0],no.inputs['Vector']); r=N.new('ShaderNodeMapRange'); r.inputs['To Min'].default_value=.24; r.inputs['To Max'].default_value=.42; L.new(no.outputs[0],r.inputs['Value']); L.new(r.outputs['Result'],b.inputs['Roughness']); bu=N.new('ShaderNodeBump'); bu.invert=True; bu.inputs['Strength'].default_value=.7; bu.inputs['Distance'].default_value=.0016; L.new(t.outputs['Color'],bu.inputs['Height']); L.new(bu.outputs['Normal'],b.inputs['Normal'])
         o=netz('seite'+nm,[(x,y,z) for x,y in E],[tuple(range(len(E)))[::sp]],m,False,uv=(lambda c:(.5+c.x/w,.5+c.y/h)) if sp>0 else (lambda c:(.5-c.x/w,.5+c.y/h))); o.parent=K
@@ -189,7 +189,7 @@ S.render.film_transparent=True; S.view_settings.view_transform='Standard'; S.vie
 im=S.render.image_settings; im.file_format='PNG'; im.color_mode='RGBA'; im.color_depth='16'; im.compression=30; S.render.threads_mode='FIXED'; S.render.threads=int(os.environ.get('KERNE',AUF.get('kerne',2))); S.render.use_persistent_data=True
 if AUF.get('unschaerfe',1): S.render.use_motion_blur=True; S.render.motion_blur_shutter=.5; S.render.motion_blur_position='START'; bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'
 import numpy as np,cv2
-WP,HP=int(1152*q),int(2048*q); FX0,FY0,FX1,FY1=(round(v_*q) for v_ in (x0,y0,x1,y1))
+WP,HP=int(1152*q),int(2048*q); FX0,FY0,FX1,FY1=(min(g_,round(v_*q)) for v_,g_ in ((x0,WP),(y0,HP),(x1,WP),(y1,HP)))
 def kasten(lagen):
     """Bildrechteck des Gegenstands in diesen Lagen (Bildpunkte der Rechnung), mit Rand: nur dort wird gerechnet"""
     U=[];V=[]

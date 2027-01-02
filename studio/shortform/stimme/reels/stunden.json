@@ -1,7 +1,8 @@
 {
 "dinge": [
-  {"ding": "wanduhr", "ort": "hinten", "von": 0, "bis": 19, "feld": [20, 40, 700, 740], "hoehe": 0.03, "schatten": 0.6},
-  {"ding": "feder", "ort": "vorn", "von": 7.55, "bis": 12.72, "feld": [360, 0, 1152, 1700], "vornschatten": 0.35, "hell": 1.18}
+  {"ding": "wanduhr", "ort": "hinten", "von": 0, "bis": 19, "feld": [20, 40, 700, 740], "hoehe": 0.03, "schatten": 0.6, "hell": [1.03, 1.06, 1.08]},
+  {"ding": "feder", "ort": "vorn", "von": 7.55, "bis": 12.72, "feld": [360, 0, 1152, 1700], "vornschatten": 0.35, "hell": 1.18},
+  {"ding": "siegel", "ort": "hinten", "von": 14.724, "bis": 17.0, "feld": [560, 0, 1152, 660], "hoehe": 0.022, "schattenmax": 0.2}
 ],
 "kamera": {
   "0": [[0, 0.48, 0.42, 1.04], [0.55, 0.48, 0.415, 1.05]],
@@ -23,7 +24,7 @@
   {"text": "Stunden.", "kursiv": 1, "ort": "wand", "at": 1.3, "bis": 2.2, "x": 0.588, "y": 0.13, "links": 1, "gr": 100},
   {"text": "Heute", "ort": "wand", "at": 2.3, "bis": 5.6, "x": 0.592, "y": 0.084, "links": 1, "gr": 88},
   {"text": "1 Stunde.", "kursiv": 1, "ort": "wand", "at": 3.76, "bis": 5.6, "x": 0.588, "y": 0.13, "links": 1, "gr": 94},
-  {"text": "Kein Druck.", "kursiv": 1, "at": 11.15, "bis": 12.7, "x": 540, "y": 1450, "gr": 140}
+  {"text": "Kein Druck.", "kursiv": 1, "at": 11.5, "bis": 12.7, "x": 540, "y": 1085, "gr": 140}
 ],
 "klang": [
   {"art": "tick", "at": 0.15, "db": -17},
@@ -46,6 +47,9 @@
   {"art": "wusch", "at": 7.24, "db": -20},
   {"art": "tick", "at": 11.56, "db": -26},
   {"art": "wusch", "at": 12.9, "db": -17},
+  {"art": "wusch", "at": 14.46, "db": -18},
+  {"art": "siegel", "at": 14.775, "db": -10},
+  {"art": "wusch", "at": 16.58, "db": -20},
   {"art": "tick", "at": 16.7, "db": -24},
   {"art": "tick", "at": 16.785, "db": -24},
   {"art": "tick", "at": 16.87, "db": -24},

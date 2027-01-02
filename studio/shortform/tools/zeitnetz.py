@@ -10,7 +10,9 @@ Flaechen feine Linien, die es nicht gibt. Vorgabe ist deshalb 'treu'.
 
 Die Gewichte (je 7 MB) liegen nicht im Repo. Sie werden beim ersten Lauf geholt, gegen ihre Pruefsumme geprueft und im
 Ordner NETZE abgelegt (Vorgabe ~/.cache/shortform-netze). Gerechnet wird mit OpenVINO auf dem Prozessor (pip install openvino);
-auf Prozessoren mit AMX in halber Genauigkeit (bfloat16), das ist fuenfmal schneller und aendert das Bild im Mittel um 0,3 von 255."""
+auf Prozessoren mit AMX in halber Genauigkeit (bfloat16), das ist fuenfmal schneller und aendert das Bild im Mittel um 0,3 von 255.
+Ohne AMX nimmt es die 8-Bit-Fassung, wenn sie im Ordner NETZE liegt (einmal mit tools/zeitnetz8.py erzeugen, 90 Sekunden): gemessen
+1,6 statt 13 Sekunden je Bild auf vier Kernen, Abweichung im Mittel 0,7 von 255 als feines Rauschen. GENAU=1 erzwingt volle Genauigkeit."""
 import os, hashlib, urllib.request
 import numpy as np
 
@@ -30,7 +32,8 @@ def datei(satz):
 class Zeitnetz:
     def __init__(self, satz='treu', h=1024, w=576):
         import openvino as ov
-        kern = ov.Core(); m = kern.read_model(datei(satz)); m.reshape([1, N, 3, h, w])
+        kern = ov.Core(); acht = f'{ORT}/{satz}-int8.xml'; amx = 'BF16' in kern.get_property('CPU', 'OPTIMIZATION_CAPABILITIES')
+        m = kern.read_model(acht if os.path.exists(acht) and not amx and not os.environ.get('GENAU') else datei(satz)); m.reshape([1, N, 3, h, w])
         e = {'INFERENCE_NUM_THREADS': int(os.environ.get('OMP_NUM_THREADS', '1')), 'NUM_STREAMS': 1, 'PERFORMANCE_HINT': 'LATENCY',
              'ENABLE_CPU_PINNING': False}                                 # sonst setzt OpenVINO jeden Prozess auf denselben Kern
         try: c = kern.compile_model(m, 'CPU', {**e, 'INFERENCE_PRECISION_HINT': 'f32' if os.environ.get('GENAU') else 'bf16'})

@@ -24,12 +24,12 @@ def ebene(n,o):
     if not os.path.exists(p): return None
     a=cv2.imread(p,-1).astype(np.float32)/65535; x0,y0,x1,y1=o['feld']
     if a.shape[1]!=x1-x0: a=np.clip(cv2.resize(a,(x1-x0,y1-y0),interpolation=cv2.INTER_CUBIC),0,1)
-    x=np.dstack([a[...,:3]*a[...,3:]*o.get('hell',1.),a[...,3:]]); w=cv2.resize(cv2.blur(4*a[...,3]*(1-a[...,3]),(11,11)),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); m=cv2.resize(cv2.GaussianBlur(np.clip((w-.18)/.22,0,1),(0,0),1.5),(x1-x0,y1-y0))[...,None]   # breite halbdurchsichtige Zone = Bewegungsunschaerfe: dort das Korn der Rechnung glaetten
+    x=np.dstack([a[...,:3]*a[...,3:]*np.float32(o.get('hell',1.)),a[...,3:]]); w=cv2.resize(cv2.blur(4*a[...,3]*(1-a[...,3]),(11,11)),None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); m=cv2.resize(cv2.GaussianBlur(np.clip((w-.18)/.22,0,1),(0,0),1.5),(x1-x0,y1-y0))[...,None]   # breite halbdurchsichtige Zone = Bewegungsunschaerfe: dort das Korn der Rechnung glaetten
     f=cv2.GaussianBlur(x,(0,0),o.get('weich',.55)); return (f*(1-m)+cv2.GaussianBlur(x,(0,0),2.2)*m if m.max()>.02 else f),pose(n,o)
 def schatten(x,o,b):
     """Wurfschatten an der Wand: Licht kommt von links oben vorn; je weiter der Gegenstand vor der Wand haengt, desto weiter und weicher"""
     z=b.get('z',.075)+o.get('hoehe',.0); x0,y0,x1,y1=o['feld']; v=4; s=np.zeros((512,288),np.float32); q=cv2.resize(x[...,3],((x1-x0)//v,(y1-y0)//v),interpolation=cv2.INTER_AREA); s[y0//v:y0//v+q.shape[0],x0//v:x0//v+q.shape[1]]=q
-    s=cv2.warpAffine(s,np.float32([[1,0,680*z/v],[0,1,530*z/v]]),(288,512)); s=cv2.GaussianBlur(s,(0,0),max(.8,130*z/v)); return cv2.resize(s,(1152,2048),interpolation=cv2.INTER_CUBIC)*o.get('schatten',.5)*min(1,1.15-.9*z)
+    s=cv2.warpAffine(s,np.float32([[1,0,680*z/v],[0,1,530*z/v]]),(288,512)); s=cv2.GaussianBlur(s,(0,0),max(.8,130*z/v)); return cv2.resize(s,(1152,2048),interpolation=cv2.INTER_CUBIC)*o.get('schatten',.5)*min(1,1.15-.9*z)*(z<=o.get('schattenmax',9))
 _y,_x=np.mgrid[-1:1:128j,-1:1:72j]; BASIS=np.stack([_x*0+1,_x,_y,_x*_x,_x*_y,_y*_y],-1).reshape(-1,6).astype(np.float32); _y,_x=np.mgrid[-1:1:512j,-1:1:288j]; BASIS4=np.stack([_x*0+1,_x,_y,_x*_x,_x*_y,_y*_y],-1).astype(np.float32)
 def frei(q,n,f,WD={}):
     """1 = leere Wand, 0 = davor ist etwas (Andrea, Haar, Buegel, Clips, Haende). Abstand zur leeren Wand; die Automatik der Kamera (Helligkeit, Weissabgleich) wird als glatter Verlauf herausgerechnet, den nur sichere Wandstellen bestimmen"""

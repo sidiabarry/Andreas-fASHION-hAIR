@@ -1,5 +1,7 @@
 # Extensions-Reels: Texte zum Posten
 
+> **Nicht mehr posten.** Diese dreizehn Reels sind am 2. Januar 2027 durchgefallen: Sie schmücken um Andrea herum, statt sie reden zu lassen. Die Nachfolger stehen in [`REELS-ANDREAS-STIMME-TEXTE.md`](REELS-ANDREAS-STIMME-TEXTE.md). Die Texte hier bleiben als Vorrat für Captions.
+
 Stand: 1. Januar 2027. Dreizehn Reels aus Andreas drei Videos vom 27. Dezember. Alle sind geschlossene Schleifen: Das letzte Bild und das erste folgen im Rohvideo direkt aufeinander.
 
 | Reel | Frage | Spiel | Produktseite |

@@ -1,15 +1,15 @@
 # Reels „Andreas Stimme“: Texte zum Posten
 
-Stand: 2. Januar 2027. Vier Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Jedes Reel ist eine geschlossene Schleife.
+Stand: 2. Januar 2027. Vier Reels aus Andreas drei Videos vom 27. Dezember. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, ohne Musik. Zu ihren Worten erscheint je ein Gegenstand in ihrem Atelier. Sobald sie „Echthaar“ oder „echte Haare“ sagt, landet das Siegel: Das ist das wiederkehrende Zeichen der Marke. Jedes Reel ist eine geschlossene Schleife.
 
 Diese vier ersetzen die Serie „Goldener Faden“ ([`REELS-EXTENSIONS-TEXTE.md`](REELS-EXTENSIONS-TEXTE.md)).
 
 | Reel | Andreas erster Satz | Was dazu passiert | Produktseite |
 |---|---|---|---|
 | 1 „Zwei Minuten“ | „Zwei Minuten, bist du schon ganz anders.“ | Stoppuhr, Lupe, Jokerkarte, Siegel | `/de/produkt/clip-in-extensions-55-cm-naturdunkelbraun-3-teile-423` |
-| 2 „Früher Stunden“ | „Früher brauchte man ein paar Stunden. Heutzutage drei Viertel, eine Stunde.“ | Wanduhr rast vor und zurück, eine Feder landet auf der Tresse | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
+| 2 „Früher Stunden“ | „Früher brauchte man ein paar Stunden. Heutzutage drei Viertel, eine Stunde.“ | Wanduhr rast vor und zurück, eine Feder landet auf der Tresse, Siegel auf „echten Haaren“ | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
 | 3 „Eine Revolution“ | „Eine Revolution. Warum Revolution?“ | Ein Falter umkreist sie, landet bei „Butterfly“ auf dem Haar und fliegt es von oben nach unten ab | `/de/produkt/butterfly-weft-50-cm-naturdunkelbraun-glatt-428` |
-| 4 „Wie dünn ist das!“ | „Wie dünn ist das! Ganz dünn.“ | Lupe auf der echten Kante, Messingschild dreht sich um | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
+| 4 „Wie dünn ist das!“ | „Wie dünn ist das! Ganz dünn.“ | Lupe auf der echten Kante, Messingschild dreht sich um, Siegel auf „echten Haaren“ | `/de/produkt/genius-weft-55-cm-naturdunkelbraun-424` (blond: `genius-weft-55-cm-blond-ombre-425`) |
 
 **Vor dem Posten von Andrea bestätigen lassen**
 
@@ -78,7 +78,7 @@ Haarverlängerung: früher ein paar Stunden, heute drei Viertel bis eine Stunde,
 
 **YouTube Shorts, Titel:** Haarverlängerung in einer Stunde? Andrea erklärt es
 
-**Alt-Text:** Andrea spricht in ihrem Atelier. Über ihr läuft eine goldene Wanduhr, später schwebt eine weiße Feder auf eine dunkle Haartresse.
+**Alt-Text:** Andrea spricht in ihrem Atelier. Über ihr läuft eine goldene Wanduhr, später schwebt eine weiße Feder auf eine dunkle Haartresse. Zum Schluss erscheint ein Siegel mit der Aufschrift Echthaar.
 
 **Erster Kommentar von uns:** Dein längster Friseurtermin: Wie viele Stunden?
 
@@ -140,6 +140,6 @@ So dünn ist die Kante beim Genius Weft. Echthaar, selbst gemacht in Andreas Ate
 
 **YouTube Shorts, Titel:** So dünn ist ein Genius Weft: Andrea zeigt die Kante
 
-**Alt-Text:** Andrea hält eine dunkle Haartresse hoch, eine Lupe wandert über die Kante. Hinter ihr hängt ein Messingschild mit der Aufschrift „Selbst gemacht in meinem Atelier“.
+**Alt-Text:** Andrea hält eine dunkle Haartresse hoch, eine Lupe wandert über die Kante. Hinter ihr hängt ein Messingschild mit der Aufschrift „Selbst gemacht“, zum Schluss erscheint ein Siegel mit der Aufschrift Echthaar.
 
 **Erster Kommentar von uns:** Dunkel oder blond?

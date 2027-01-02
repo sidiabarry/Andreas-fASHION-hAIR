@@ -39,7 +39,7 @@ Die Serie „Goldener Faden“ (13 Reels) ist durchgefallen: Sie schmückte um A
 2. **Wortlaut.** Zwei verschiedene Spracherkennungen über das ganze Video, dann jede Silbe auf die Hundertstel legen. Erst lesen, was sie wirklich sagt, dann planen.
 3. **Hook wählen.** Ihr überraschendster Satz, der ohne Vorwissen zündet. Daneben schreiben, welche Frage er im Kopf öffnet. Öffnet er keine, nächster Satz.
 4. **Tonschnitt zuerst.** Hook, Antwort, Beweis, Haltung, zurück zum Anfang. Jede Schnittstelle liegt in einer echten Pause, nie in einer Silbe. Der Ton allein muss schon ein Reel sein.
-5. **Gegenstände.** Je Schlüsselwort einer, in der Form, die das Wort erklärt (Uhr für Dauer, Lupe für dünn). Plan in `reels/stimme/<id>.json`.
+5. **Gegenstände.** Je Schlüsselwort einer, in der Form, die das Wort erklärt (Uhr für Dauer, Lupe für dünn). Plan in `studio/shortform/stimme/reels/<id>.json`, Tonschnitt daneben in `<id>-ton.json`.
 6. **Grobe Vorschau** mit jedem fünften Bild. Hier fallen Fehler auf, die später Stunden kosten: Gegenstand im Gesicht, Schrift hinter Händen, Landung neben dem Haar.
 7. **Erst dann endgültig rechnen**, nur die benutzten Bilder, und je Bild nur das Rechteck, in dem der Gegenstand steht.
 8. **Prüfen, verbessern, ausliefern**, Lernprotokoll ergänzen.
@@ -63,7 +63,7 @@ Die Serie „Goldener Faden“ (13 Reels) ist durchgefallen: Sie schmückte um A
 
 ## Wortwahl
 - Kein Preis, keine Länge, keine Herkunft, keine Heilversprechen, keine Dauer als eigene Aussage im Bild.
-- Was Andrea sagt, steht in Anführungszeichen und wird nicht geglättet, bis der Sinn kippt.
+- Was Andrea sagt, wird nicht geglättet, bis der Sinn kippt. Anführungszeichen braucht es nur, wenn das Zitat allein steht (Caption, Titelbild). Spricht sie das Wort im selben Moment, steht es ohne.
 - Nichts versprechen, was das Bild nicht zeigt. „Man sieht nichts“ erst, wenn es ein Bild am Kopf gibt.
 - Caption und Produktangaben immer gegen den Live-Shop prüfen.
 
@@ -76,6 +76,7 @@ Die Serie „Goldener Faden“ (13 Reels) ist durchgefallen: Sie schmückte um A
 ## Lernprotokoll
 | Datum | Was | Gelernt |
 |---|---|---|
+| 02.01.2027 | Andreas Stimme 1 bis 4 | Die Fadenserie fiel durch, weil sie um Andrea herum schmückte. Ihre Stimme trägt, ohne Musik. Ein Gegenstand braucht einen Ort im Raum, sonst wirkt er aufgeklebt: an der Wand mit Schatten, hinter Haar und Händen, landend auf einem Punkt, der mit dem Haar mitwandert. Eine Lupe hält auf dem, wovon sie spricht, statt darüber hinwegzufahren, und bleibt unter ihrem Mund. Elfenbein aus dem Rechner ist grauer als ihre Wand, also auf ihr Licht angleichen. Schatten eines weit entfernten Gegenstands fällt falsch auf Bügel und Hände: weglassen, bis er die Wand fast berührt. |
 | 26.12.2026 | Reels 1 bis 4 | Umgefärbtes Haar und freigestellte Personen wirken sofort künstlich. |
 | 01.01.2027 | Extensions 4 bis 13, Redaktion | Zehn Pläne vor dem Rechnen von jemand Unabhängigem zerlegen lassen: acht wurden besser. Was die Schrift verspricht, muss das Bild groß zeigen („Spitzen“ brauchte eine eigene Kamerafahrt). Fragen auf Doppelsinn prüfen („Wer macht dein Haar?“ klingt nach Friseurtermin). Nach jeder Schnittänderung fehlende hochgerechnete Bilder zählen, sonst wartet der Bau still. Titelbild: Frage ganz zu lesen, Gesicht frei. |
 | 01.01.2027 | Extensions 4 bis 13 | Ihre eigenen Sätze tragen ein Reel, wenn das Bild sie zeigt statt sie abzuschreiben. Gesenkter Blick und ruhende Hände fielen durch („Salon“). Helle Haut und helle Wand verwechselt der Farbvergleich: immer die Personenmaske dazunehmen. |

@@ -162,7 +162,7 @@ Die goldene V-Linie auf die echte Kante der Montur legen. Verfolgt sind nur Clip
 python tools/vkante.py original.mp4 src/data/spur-v-topper.json src/data/v-kante.json kontrolle-v.jpg
 ```
 
-Alle Bilder hochrechnen, die die Reels brauchen (40 Minuten je Filmminute auf vier Kernen, ein abgebrochener Lauf macht weiter). Beim ersten Lauf lädt das Werkzeug die Netzgewichte und prüft ihre Prüfsumme, `NETZE` ist der Ordner dafür:
+Alle Bilder hochrechnen, die die Reels brauchen (40 Minuten je Filmminute auf vier Kernen, ein abgebrochener Lauf macht weiter). Beim ersten Lauf lädt das Werkzeug die Netzgewichte und prüft ihre Prüfsumme, `NETZE` ist der Ordner dafür. Fehlt dem Prozessor AMX (`grep amx /proc/cpuinfo` bleibt leer), vorher einmal `tools/zeitnetz8.py` laufen lassen, sonst dauert es achtmal so lange:
 
 ```bash
 NETZE=$Q/netze KERNE=4 python tools/hochrechnen.py original.mp4 $Q reels/joker.json reels/klicks.json
@@ -401,6 +401,12 @@ GROB=1 ROHBILD=1 python dreh.py zwei still 0,0.5,1.2,4.5,8.4 blick.jpg
 ./bau.sh zwei
 ```
 
+**Abnehmen**, in dieser Reihenfolge: messen, gegenhören, dann Bild für Bild ansehen, was `pruefen.py` als Sprung meldet:
+
+```bash
+python pruefen.py ../out/fertig/stimme-1-zwei-minuten.mp4 zwei && python hoeren.py t ../out/fertig/stimme-1-zwei-minuten.mp4
+```
+
 Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegung, rechnet Blender nur die Bilder neu, deren Lage sich geändert hat. Gerechnet wird je Bild nur das Rechteck, in dem der Gegenstand steht (viermal so schnell, bildgleich geprüft).
 
 | Datei | Aufgabe |
@@ -411,7 +417,10 @@ Was schon gerechnet ist und noch stimmt, bleibt liegen. Ändert sich eine Bewegu
 | `gemein.py`, `szene-<id>.py` | Bewegungen auf ihre Worte, Landen auf verfolgten Haarpunkten |
 | `dreh.py` | Setzt alles zusammen: leere Wand erkennen, Schatten, Lupenvergrößerung, Kamerafahrt, Schrift |
 | `schau.py` | Blicke während der Arbeit: volle Auflösung, Wandmaske, Raster, Wörter |
+| `pruefen.py` | Abnahme der fertigen Datei: Format, Lautheit, stehende Bilder, stärkste Sprünge hin und zurück, Nahtstelle der Schleife gegen die Schnitte |
 | `wandheilen.py` | Hat ein Film eine verschmierte leere Wand, aus einem anderen Film derselben Kameraposition füllen |
+
+**Plan eines Gegenstands** in `dinge`: `ort` ist `hinten` (an der Wand, hinter Haar und Händen) oder `vorn`, `feld` das Rechteck der Rechnung im Rohbild. `hell` gleicht ihn an ihr Zimmerlicht an, `schatten` ist die Stärke des Wurfschattens, `schattenmax` zeigt ihn erst, wenn der Gegenstand der Wand so nahe ist (für alles, was angeflogen kommt).
 
 **Grenzen.** Die leere Wand gilt nur, solange die Kamera steht. Wo Andrea im ganzen Film sitzt, ist die Wand unbekannt, dort kann nichts hinter ihr liegen. Die Spracherkennung ersetzt kein Ohr: Vor dem Posten muss ein Mensch jedes Reel einmal mit Kopfhörern hören.
 

@@ -5,3 +5,7 @@ Beim Einbinden wechselt das Programm nach ARBEIT, deshalb duerfen die Skripte ku
 import os,sys
 HIER=os.path.dirname(os.path.abspath(__file__)); PLATZ=os.path.dirname(HIER); PLAN=HIER+'/reels'; B=os.path.abspath(os.environ.get('ARBEIT',PLATZ+'/out/stimme')); M=os.path.abspath(os.environ.get('MODELLE',B+'/modelle')); BL=B+'/loop/bl'
 os.environ.update(FILME=B,HOCH=B+'/hoch',SCHNITTPLATZ=PLATZ,RVM=M+'/rvm.onnx'); sys.dont_write_bytecode=True; sys.path.insert(0,PLATZ+'/tools'); sys.path.insert(0,HIER); os.makedirs(BL,exist_ok=True); os.chdir(B)
+def schreibe(p,E):
+    """Plan als JSON, eine Zeile je Eintrag: bleibt lesbar, und Aenderungen sieht man im Vergleich"""
+    import json; j=lambda x:json.dumps(x,ensure_ascii=False); z=lambda a,e,L:a+'\n'+',\n'.join('  '+x for x in L)+'\n'+e; f=lambda k,v:f'{j(k)}: '+(z('[',']',map(j,v)) if isinstance(v,list) else z('{','}',(f'{j(a)}: {j(x)}' for a,x in v.items())) if isinstance(v,dict) else j(v))
+    open(p,'w').write('{\n'+',\n'.join(f(k,v) for k,v in E.items())+'\n}\n')

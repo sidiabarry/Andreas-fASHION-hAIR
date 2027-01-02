@@ -26,6 +26,11 @@ def bogen(form,s,F,cx,cy,r,mitte,sperr=0,innen=False):
 def misch(b,m,f): return b*(1-m[...,None])+m[...,None]*np.float32(f)
 def gold(m): return m
 SCHW,ELF,GO=(28,24,20),(247,239,223),(176,128,52)
+def siegel(unten,gr,sperr,aus):
+    """Relief des Siegels, Hoehe 0..1: Mulde, Schriftkranz, Phoenix. Oben steht immer ECHTHAAR, unten der Zusatz"""
+    n=2048; f=(n,n); c=n/2; h=np.zeros(f,np.float32)+.25; im=Image.new('L',(n,n),0); d=ImageDraw.Draw(im)
+    for rr,w in ((.935,16),(.63,12)): d.ellipse([c-c*rr,c-c*rr,c+c*rr,c+c*rr],outline=255,width=w)
+    m=np.maximum(np.asarray(im,np.float32)/255,phx(f,c,c,700)); m=np.maximum(m,bogen(f,'ECHTHAAR',G(250),c,c,c*.785,0,26)); m=np.maximum(m,bogen(f,unten,G(gr),c,c,c*.785,180,sperr,True)); h=h+.75*cv2.GaussianBlur(m,(0,0),5); Image.fromarray((h.clip(0,1)*65535).astype(np.uint16)).save(aus); return h
 if __name__=='__main__':
     # Zifferblatt
     n=2048; f=(n,n); c=n/2; b=np.ones((n,n,3),np.float32)*ELF; y,x=np.mgrid[:n,:n]; r=np.hypot(x-c,y-c)/c; b*=(1-.06*np.clip(r-.5,0,1))[...,None]; b+=np.random.default_rng(1).normal(0,1.1,(n,n,1))
@@ -58,8 +63,5 @@ if __name__=='__main__':
     b=np.ones((H,W,3),np.float32)*(22,18,16); im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im)
     for k in range(-H,W+H,92): d.line([(k,120),(k+H,120+H)],140,3); d.line([(k,120),(k-H,120+H)],140,3)
     m=np.asarray(im,np.float32)/255; yy,xx=np.mgrid[:H,:W]; in_=((xx>130)&(xx<W-130)&(yy>130)&(yy<H-130)); mr=np.hypot(xx-W/2,yy-H/2); m=m*in_*np.clip((mr-430)/40,0,1); im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im); d.rounded_rectangle([70,70,W-70,H-70],60,outline=255,width=10); d.rounded_rectangle([112,112,W-112,H-112],40,outline=255,width=4); d.ellipse([W/2-420,H/2-420,W/2+420,H/2+420],outline=255,width=10); go=np.maximum(np.maximum(m,np.asarray(im,np.float32)/255),phx(f,W/2,H/2,520)); b=misch(b,go,GO); cv2.imwrite('karte-h.png',b[...,::-1].clip(0,255)); cv2.imwrite('karte-h-gold.png',go*255)
-    # Siegel: Hoehe (0..1): Mulde, Schriftkranz, Phoenix
-    n=2048; f=(n,n); c=n/2; y,x=np.mgrid[:n,:n]; r=np.hypot(x-c,y-c)/c; h=np.zeros(f,np.float32)+.25; im=Image.new('L',(n,n),0); d=ImageDraw.Draw(im)
-    for rr,w in ((.935,16),(.63,12)): d.ellipse([c-c*rr,c-c*rr,c+c*rr,c+c*rr],outline=255,width=w)
-    m=np.maximum(np.asarray(im,np.float32)/255,phx(f,c,c,700)); m=np.maximum(m,bogen(f,'ECHTHAAR',G(250),c,c,c*.785,0,26)); m=np.maximum(m,bogen(f,'PREMIUM-QUALITÄT',G(150),c,c,c*.785,180,14,True)); h=h+.75*cv2.GaussianBlur(m,(0,0),5); Image.fromarray((h.clip(0,1)*65535).astype(np.uint16)).save('siegel-h.png')
+    siegel('PREMIUM-QUALITÄT',150,14,'siegel-h.png'); h=siegel('ANDREA’S FASHION HAIR',136,12,'siegel-marke-h.png')
     z=lambda p,s:cv2.resize(cv2.imread(p),s); cv2.imwrite('vorlagen.jpg',np.hstack([z('blatt.png',(900,900)),cv2.copyMakeBorder(z('karte-v.png',(620,868)),16,16,8,8,0),cv2.copyMakeBorder(z('karte-h.png',(620,868)),16,16,8,8,0),cv2.resize((h.clip(0,1)*255).astype(np.uint8),(900,900))[...,None].repeat(3,2)]),[1,88])

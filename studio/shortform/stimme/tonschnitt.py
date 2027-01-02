@@ -13,6 +13,6 @@ def bau(n):
         for vv,o in W:
             if vv==v: worte+=[[w,round(t+s-a,3),round(t+e-a,3),c] for w,s,e,c in o if s>=a-.06 and e<=b+.12 and (v,w) != (0,0)]
         out+=[x,np.zeros(int(p*SR))]; t+=(len(x)+int(p*SR))/SR
-    y=np.concatenate(out); json.dump(dict(teile=teile,worte=worte,dauer=t),open(f'{ort.PLAN}/{n}-ton.json','w'),ensure_ascii=False)
+    y=np.concatenate(out); ort.schreibe(f'{ort.PLAN}/{n}-ton.json',dict(teile=teile,worte=worte,dauer=t))
     q=wave.open(f'loop/{n}-ton.wav','wb'); q.setnchannels(1); q.setsampwidth(2); q.setframerate(SR); q.writeframes((np.clip(y*.9,-1,1)*32767).astype('<i2').tobytes()); q.close(); print(n,round(t,2),'s',' '.join(w[0] for w in worte))
 for n in (sys.argv[1:] or plan.P): bau(n)

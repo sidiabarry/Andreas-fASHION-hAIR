@@ -135,7 +135,7 @@ Drei Beiträge pro Woche sind realistisch. Termine und Uhrzeiten sind Vorschläg
 
 Oben im Profil anheften: Reel 1, Reel 4, Reel 2. Wer das Profil öffnet, versteht damit in zehn Sekunden Angebot, Beweis und Handhabung.
 
-**Extensions, seit 1. Januar 2027 drei Reels fertig:** Andreas Wunsch, Extensions in den Vordergrund zu stellen (`ANDREA-GESCHICHTE.md`), ist damit erfüllbar. „Such die Kante“ nimmt die Angst „das sieht man“, „Bis es klickt“ zeigt den einfachsten Einstieg, „Schwer oder leicht?“ holt Antworten in die Kommentare. Texte, offene Fragen an Andrea und Reihenfolge stehen in `REELS-EXTENSIONS-TEXTE.md`. Die Schnittregeln für alle weiteren Reels stehen in `.claude/skills/reels/SKILL.md`. Die Termine oben stammen vom 25. Dezember; sie verschieben sich, falls bis heute nichts gepostet ist.
+**Extensions, seit 2. Januar 2027 in der Machart „Andreas Stimme“:** Andreas Wunsch, Extensions in den Vordergrund zu stellen (`ANDREA-GESCHICHTE.md`), ist damit erfüllbar. Andrea spricht selbst, von der ersten bis zur letzten Sekunde, und zu ihren Schlüsselwörtern erscheint je ein Gegenstand in ihrem Atelier. Vier Reels: „Zwei Minuten“ (Clip-ins), „Früher Stunden“ und „Eine Revolution“ (Butterfly Weft), „Wie dünn ist das!“ (Genius Weft). Texte und offene Fragen an Andrea stehen in `REELS-ANDREAS-STIMME-TEXTE.md`. Die dreizehn Reels davor („Goldener Faden“) werden nicht gepostet. Die Schnittregeln für alle weiteren Reels stehen in `.claude/skills/reels/SKILL.md`. Die Termine oben stammen vom 25. Dezember; sie verschieben sich, falls bis heute nichts gepostet ist.
 
 ## 8. Aus einem langen Video werden zwölf Beiträge
 
